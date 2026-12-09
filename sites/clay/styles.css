@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--clay-paper);
+    color: var(--clay-ink);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--clay-paper);
+    color: var(--clay-ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display-clay {
+  font-family: var(--font-display);
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.font-mono-clay {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Clay Playful Tilt + Hard Offset Shadow Physics */
+.clay-tactile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1.5px solid var(--clay-ink);
+  border-radius: 12px;
+  font-weight: 700;
+  transition: transform 220ms var(--ease-bouncy), box-shadow 220ms var(--ease-snappy), background-color 180ms ease;
+  cursor: pointer;
+}
+
+.clay-tactile-btn:hover {
+  transform: translate(3px, -3px) rotate(-2deg);
+  box-shadow: -5px 5px 0 var(--clay-ink);
+}
+
+.clay-tactile-btn:active {
+  transform: translate(0, 0) rotate(0deg);
+  box-shadow: -2px 2px 0 var(--clay-ink);
+}
+
+.clay-dashed-box {
+  border: 1.5px dashed #bcb4a5;
+  border-radius: var(--radius-bento);
+}
+
+.clay-bento-card {
+  border: 1px solid var(--clay-border-oat);
+  border-radius: var(--radius-bento);
+  transition: transform 240ms var(--ease-bouncy), box-shadow 240ms var(--ease-snappy);
+}
+
+.clay-bento-card:hover {
+  transform: translateY(-3px);
+  box-shadow: -6px 6px 0 rgba(29, 32, 38, 0.08);
+}
+
+/* Dual Vertical Marquee Up / Down */
+@keyframes marquee-up {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes marquee-down {
+  0% {
+    transform: translateY(-50%);
+  }
+  100% {
+    transform: translateY(0%);
+  }
+}
+
+.track-up {
+  animation: marquee-up 24s linear infinite;
+}
+
+.track-down {
+  animation: marquee-down 24s linear infinite;
+}
+
+.marquee-stage:hover .track-up,
+.marquee-stage:hover .track-down {
+  animation-play-state: paused;
+}
+
+/* Active Waterfall Row Pulse Highlight (clean border/fill transition) */
+.waterfall-row-active {
+  background-color: var(--clay-mint-soft);
+  border-color: var(--clay-pine);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .clay-tactile-btn,
+  .clay-bento-card {
+    transition: none !important;
+    transform: none !important;
+  }
+  .track-up,
+  .track-down {
+    animation: none !important;
+  }
+}

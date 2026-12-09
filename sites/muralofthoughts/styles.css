@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    line-height: 1.75;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    /* Soft outer watercolor wash replicating page-with-bg */
+    background-image:
+      radial-gradient(circle at 12% 14%, rgba(225, 245, 253, 0.85) 0%, transparent 42%),
+      radial-gradient(circle at 88% 18%, rgba(245, 229, 243, 0.78) 0%, transparent 40%),
+      radial-gradient(circle at 20% 82%, rgba(236, 253, 253, 0.8) 0%, transparent 45%),
+      radial-gradient(circle at 84% 78%, rgba(229, 232, 248, 0.72) 0%, transparent 42%);
+    background-attachment: fixed;
+  }
+}
+
+/* Pastel theme fills */
+.tint-turquoise { background-color: var(--pastel-turquoise); }
+.tint-blue { background-color: var(--pastel-blue); }
+.tint-purple { background-color: var(--pastel-purple); }
+.tint-pink { background-color: var(--pastel-pink); }
+
+/* Signature 1: Tactile Illustrated Cardstock Tile (5px solid #121212 + inner bevel) */
+.zine-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  color: var(--color-ink);
+  border: 5px solid var(--color-ink);
+  box-shadow: var(--card-bevel);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-align: left;
+  cursor: pointer;
+}
+
+.zine-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-bevel-hover);
+}
+
+.zine-card:active {
+  transform: translateY(1px);
+  box-shadow: var(--card-bevel-active);
+}
+
+/* Signature 2: Choice Pill Button (.button-2 from Mural of Thoughts) */
+.choice-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+  min-height: 68px;
+  padding: 14px 20px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--color-ink);
+  border-radius: 50px;
+  border: 3px solid var(--color-ink);
+  box-shadow: var(--card-bevel);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  cursor: pointer;
+}
+
+.choice-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--card-bevel-hover);
+}
+
+.choice-pill:active {
+  transform: translateY(1px);
+  box-shadow: var(--card-bevel-active);
+}
+
+/* Signature 3: Pastel Highlighter Span (.emphasis.verse with clone decoration break) */
+.highlighter {
+  padding: 0.15em 0.35em;
+  border-radius: 5px;
+  font-weight: 700;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Smooth View Panel Transition */
+.stage-view {
+  animation: stageFade 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes stageFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zine-card,
+  .choice-pill,
+  .stage-view {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

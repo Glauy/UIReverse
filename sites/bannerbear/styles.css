@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--bb-white);
+    color: var(--bb-ink);
+    font-family: var(--font-display);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bb-white);
+    color: var(--bb-ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-mono-bb {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+/* Hard-edged tactile Mint CTA button */
+.bb-btn-mint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--bb-mint);
+  color: var(--bb-ink);
+  font-weight: 700;
+  border: 2px solid var(--bb-ink);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 4px 0 var(--bb-ink);
+  transition: transform 150ms var(--ease-snappy), box-shadow 150ms var(--ease-snappy), background-color 150ms ease;
+  cursor: pointer;
+}
+
+.bb-btn-mint:hover {
+  background-color: var(--bb-mint-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--bb-ink);
+}
+
+.bb-btn-mint:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--bb-ink);
+}
+
+.bb-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--bb-white);
+  color: var(--bb-ink);
+  font-weight: 600;
+  border: 2px solid var(--bb-ink);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 3px 0 var(--bb-ink);
+  transition: transform 150ms var(--ease-snappy), box-shadow 150ms var(--ease-snappy);
+  cursor: pointer;
+}
+
+.bb-btn-outline:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 var(--bb-ink);
+}
+
+.bb-btn-outline:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--bb-ink);
+}
+
+/* Signature layered artboard stack (.v5x-layer aesthetic) */
+.v5x-layer-stack {
+  position: relative;
+}
+
+.v5x-layer-card {
+  border: 2px solid var(--bb-ink);
+  border-radius: var(--radius-md);
+  background: var(--bb-white);
+  box-shadow: 0 8px 0 rgba(24, 36, 30, 0.12);
+  transition: transform 280ms var(--ease-snappy);
+}
+
+.v5x-layer-stack:hover .v5x-layer-float {
+  transform: translate(-6px, -6px);
+}
+
+/* Dracula code block styling */
+.dracula-panel {
+  background-color: var(--bb-dracula-bg);
+  color: var(--bb-dracula-fg);
+  border: 2px solid var(--bb-ink);
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 0 rgba(24, 36, 30, 0.18);
+  overflow: hidden;
+}
+
+.dracula-header {
+  background-color: var(--bb-dracula-deep);
+  border-bottom: 1px solid var(--bb-dracula-line);
+}
+
+/* Stamp animation on Test Render */
+@keyframes stampPop {
+  0% {
+    opacity: 0;
+    transform: scale(1.65) rotate(-14deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-6deg);
+  }
+}
+
+.stamp-verified {
+  animation: stampPop 320ms var(--ease-snappy) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bb-btn-mint,
+  .bb-btn-outline,
+  .v5x-layer-card,
+  .stamp-verified {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

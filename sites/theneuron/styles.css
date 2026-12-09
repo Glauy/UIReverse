@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--nr-surface);
+    color: var(--nr-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--nr-surface);
+    color: var(--nr-ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-mono-nr {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+/* Olive-Moss Primary & Tangerine Accent Actions */
+.nr-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--nr-primary);
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 0.65rem;
+  transition: background-color 180ms ease, transform 180ms var(--ease-crisp);
+  cursor: pointer;
+}
+
+.nr-btn-primary:hover {
+  background-color: var(--nr-secondary);
+  transform: translateY(-1px);
+}
+
+.nr-btn-tangerine {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--nr-tertiary);
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 0.65rem;
+  transition: filter 180ms ease, transform 180ms var(--ease-crisp);
+  cursor: pointer;
+}
+
+.nr-btn-tangerine:hover {
+  filter: brightness(0.95);
+  transform: translateY(-1px);
+}
+
+.nr-card {
+  border: 1px solid var(--nr-border);
+  border-radius: var(--radius-card);
+  background-color: var(--nr-surface);
+  transition: border-color 180ms ease, transform 200ms var(--ease-crisp);
+}
+
+.nr-card:hover {
+  border-color: var(--nr-primary);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .nr-btn-primary,
+  .nr-btn-tangerine,
+  .nr-card {
+    transition: none !important;
+    transform: none !important;
+  }
+}

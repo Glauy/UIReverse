@@ -1,0 +1,57 @@
+/*
+ * Theme 01: 策展手札 (Editorial Atelier) — Default
+ * High-luminance gallery ivory canvas (<2% warm undertone), crisp espresso ink,
+ * print vermilion 4-role ramp, and refined 2px archival framing.
+ */
+:root,
+:root[data-theme="atelier"] {
+  /* 60-30-10 Surface & Ink Hierarchy (Lightness >= 98% for breathable gallery wall) */
+  --ds-canvas: #fcfbf8;
+  --ds-header-bg: rgba(252, 251, 248, 0.92);
+  --ds-surface: #f5f3ec;
+  --ds-surface-raised: #ffffff;
+  --ds-ink: #21150f;
+  --ds-ink-muted: rgba(33, 21, 15, 0.66);
+  --ds-ink-subtle: rgba(33, 21, 15, 0.46);
+  --ds-border: rgba(33, 21, 15, 0.09);
+  --ds-border-strong: rgba(33, 21, 15, 0.22);
+
+  /* 4-Role Brand Accent Ramp */
+  --ds-accent: #d9381e;
+  --ds-accent-hover: #b82912;
+  --ds-accent-soft: rgba(217, 56, 30, 0.07);
+  --ds-accent-ink: #ffffff;
+  --ds-accent-secondary: #8a6d46;
+
+  /* Code / Contrast Block */
+  --ds-code-bg: #21150f;
+  --ds-code-ink: #fcfbf8;
+
+  /* Theme Typography & Radii */
+  --ds-font-display: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  --ds-display-style: italic;
+  --ds-radius-frame: 2px;
+  --ds-radius-panel: 2px;
+  --ds-radius-control: 2px;
+}
+
+:root[data-theme="atelier"].dark {
+  --ds-canvas: #0e0c0b;
+  --ds-header-bg: rgba(14, 12, 11, 0.92);
+  --ds-surface: #161311;
+  --ds-surface-raised: #1e1a17;
+  --ds-ink: #f3efe9;
+  --ds-ink-muted: rgba(243, 239, 233, 0.72);
+  --ds-ink-subtle: rgba(243, 239, 233, 0.50);
+  --ds-border: rgba(243, 239, 233, 0.10);
+  --ds-border-strong: rgba(243, 239, 233, 0.24);
+
+  --ds-accent: #ff5d38;
+  --ds-accent-hover: #ff7a5c;
+  --ds-accent-soft: rgba(255, 93, 56, 0.14);
+  --ds-accent-ink: #0e0c0b;
+  --ds-accent-secondary: #c9a87c;
+
+  --ds-code-bg: #080706;
+  --ds-code-ink: #f3efe9;
+}

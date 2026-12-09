@@ -1,0 +1,45 @@
+/* ==========================================================================
+   KELO Mobile Sauna Fleet — Design Tokens
+   Derived from Pizza Amici's retro street-poster color-block grammar,
+   monospaced engineering clarity, and spring-physics tabletop mechanics.
+   ========================================================================== */
+
+:root {
+  /* Core Swatches */
+  --swatch-navy: #0f2c56;
+  --swatch-ice: #c0deee;
+  --swatch-birch: #f2ede9;
+  --swatch-steam: #ece6e1;
+  --swatch-beige: #eae1da;
+  --swatch-cedar: #4f3c2c;
+  --swatch-cedar-dark: #2f241a;
+  --swatch-ember: #e3af04;
+  --swatch-stove: #c72531;
+  --swatch-pine: #128643;
+  --swatch-white: #ffffff;
+
+  /* Default Theme Tokens (theme-light) */
+  --theme-bg: var(--swatch-birch);
+  --theme-fg: var(--swatch-navy);
+  --theme-heading: var(--swatch-navy);
+  --theme-border: var(--swatch-navy);
+
+  /* Typography */
+  --font-display: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-hand: "Caveat", "Noto Serif SC", cursive;
+
+  /* Spacing & Radii */
+  --radius-card: 16px;
+  --radius-polaroid: 12px;
+  --radius-pill: 9999px;
+  --radius-btn: 10px;
+
+  /* Physical Shadows & Springs */
+  --shadow-card: 0 18px 36px rgba(15, 44, 86, 0.14);
+  --shadow-deck: 0 22px 48px rgba(15, 44, 86, 0.22);
+  --ease-spring-elastic: cubic-bezier(0.22, 1.32, 0.36, 1);
+  --ease-drawer-in: cubic-bezier(0.34, 1.38, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}

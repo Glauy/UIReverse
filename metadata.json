@@ -1,0 +1,6 @@
+{
+  "name": "JIAOCHANG Fermentary — Living Cultures & Pantry Lab",
+  "description": "Small-batch botanical fermentation studio & sensory archive crafting wild koji, barrel-aged miso, botanical vinegars, and smoked chili oils.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

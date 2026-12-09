@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   GRITWORK CYCLING LAB — Stylesheet
+   ========================================================================== */
+
+@layer base {
+  html {
+    background-color: var(--color-white);
+    color: var(--color-black);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--color-white);
+    color: var(--color-black);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Marquee Press Quote Ribbon */
+.press-marquee-wrap {
+  overflow: hidden;
+  width: 100%;
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.press-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 3.5rem;
+  animation: grit-marquee 26s linear infinite;
+}
+
+.press-marquee-wrap:hover .press-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes grit-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Concrete SKU Product Cards */
+.sku-card {
+  background-color: var(--color-light-gray);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  transition:
+    transform var(--duration-med) var(--ease-snappy),
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.sku-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-black);
+  background-color: var(--color-card-gray);
+}
+
+.sku-price {
+  color: var(--color-black);
+  transition: color var(--duration-fast) ease;
+}
+
+.sku-card:hover .sku-price {
+  color: var(--color-price-blue);
+}
+
+/* Expandable Formulation Accordion Cards */
+.spec-panel-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s var(--ease-snappy);
+}
+
+.spec-card[data-open='true'] .spec-panel-body {
+  grid-template-rows: 1fr;
+}
+
+.spec-panel-inner {
+  overflow: hidden;
+}
+
+/* Portrait Field Story Cards (9:16 equivalent framing) */
+.field-story-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background-color: var(--color-card-gray);
+}
+
+.field-story-card img {
+  transition: transform 0.6s var(--ease-snappy);
+}
+
+.field-story-card:hover img {
+  transform: scale(1.04);
+}
+
+/* Primary Action Pill / Brutalist Button */
+.btn-solid-black {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  border: 1px solid var(--color-black);
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    transform 0.15s ease;
+}
+
+.btn-solid-black:hover {
+  background-color: var(--color-price-blue);
+  border-color: var(--color-price-blue);
+}
+
+.btn-solid-black:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .press-marquee-track {
+    animation: none;
+  }
+  .sku-card:hover,
+  .field-story-card:hover img {
+    transform: none;
+  }
+}

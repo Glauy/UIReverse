@@ -1,0 +1,24 @@
+:root {
+  /* Extracted directly from Synthesia Studio System */
+  --syn-midnight: #090b22;
+  --syn-midnight-elevated: #0d0f2c;
+  --syn-indigo-deep: #171d4f;
+  --syn-cobalt: #3e57da;
+  --syn-cobalt-hover: #324298;
+  --syn-coral: #ff492c;
+
+  --syn-white: #ffffff;
+  --syn-grey-100: #f7f7f7;
+  --syn-grey-200: #e9e9eb;
+  --syn-ink: #18181b;
+  --syn-muted: #68686a;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Geometry & Motion */
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --ease-studio: cubic-bezier(0.16, 1, 0.3, 1);
+}

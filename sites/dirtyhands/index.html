@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CALCE STUDIO — architectural lime plaster &amp; scagliola frescoes</title>
+    <meta
+      name="description"
+      content="Calce Studio crafts hand-troweled slaked-lime wall reliefs, scagliola slabs, and acoustic mineral frescoes for restaurants, hotels, and quiet residences."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- Signature 1: Procedural Plaster-Relief Interactive Canvas Overlay -->
+    <canvas id="calce-canvas" aria-hidden="true"></canvas>
+
+    <!-- Sticky Minimal 3-Zone Editorial Top Bar -->
+    <header class="sticky top-0 z-50 border-b border-[var(--rule)] bg-[rgba(255,255,255,0.92)] backdrop-blur-sm">
+      <div class="mx-auto flex h-14 max-w-[1400px] items-center justify-between px-5 md:px-10">
+        <!-- Zone 1 -->
+        <div class="flex items-center gap-4 text-sm">
+          <a href="/" class="text-[var(--muted)] transition-colors hover:text-black" data-i18n="nav.hub">← Index</a>
+          <span class="text-[var(--rule)]" aria-hidden="true">/</span>
+          <a href="#top" class="font-medium tracking-tight text-black">CALCE STUDIO</a>
+        </div>
+
+        <!-- Zone 2: Nav + Live Ambient Sound Wave Toggle -->
+        <nav class="hidden items-center gap-7 text-sm md:flex" aria-label="Studio sections">
+          <a href="#founders" class="hover:opacity-55" data-i18n="nav.about">About</a>
+          <a href="#cases" class="hover:opacity-55" data-i18n="nav.cases">Cases</a>
+          <a href="#materials" class="hover:opacity-55" data-i18n="nav.samples">Samples</a>
+          <button
+            id="sound-toggle"
+            type="button"
+            aria-pressed="false"
+            class="snd-btn inline-flex items-center gap-2 border-l border-[var(--rule)] pl-5 text-sm hover:opacity-65"
+          >
+            <svg viewBox="0 0 18 12" class="h-3 w-4" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <line x1="0" y1="6" x2="18" y2="6" class="snd-wave-idle" />
+              <g class="snd-wave-live">
+                <path d="M1 6 Q4.5 1 9 6 T17 6" />
+              </g>
+            </svg>
+            <span data-i18n="nav.sound">Sound</span>
+          </button>
+        </nav>
+
+        <!-- Zone 3: Plaster Sweep Controls + Language + Commission -->
+        <div class="flex items-center gap-3 text-xs">
+          <button
+            id="wipe-plaster-btn"
+            type="button"
+            class="font-mono-dh border border-[var(--rule)] px-2.5 py-1.5 uppercase hover:border-black"
+            data-i18n="nav.wipe"
+          >
+            Wipe Plaster
+          </button>
+          <button
+            id="lang-toggle"
+            type="button"
+            class="font-mono-dh border border-[var(--rule)] px-2.5 py-1.5 uppercase hover:border-black"
+          >
+            EN / 中文
+          </button>
+          <button
+            id="open-commission-btn"
+            type="button"
+            class="bg-black px-3.5 py-1.5 font-medium text-white hover:opacity-80"
+            data-i18n="nav.order"
+          >
+            Order
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="mx-auto max-w-[1400px] px-5 md:px-10">
+      <!-- HERO: Monumental Condensed Headline + Swipe-to-Trowel Fanned Material Study -->
+      <section class="border-b border-[var(--rule)] pb-20 pt-14 md:pb-28 md:pt-20">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4 text-sm text-[var(--muted)]">
+          <span data-i18n="hero.kicker">Interior lime plaster &amp; scagliola studio · Milan / Girona</span>
+          <span class="font-mono-dh text-xs" data-i18n="hero.brushHint">
+            Move pointer or touch anywhere to trowel live mineral relief across the sheet
+          </span>
+        </div>
+
+        <h1 class="font-cinema text-[clamp(4.4rem,17vw,14.5rem)] tracking-[-0.02em] text-black">
+          CALCE STUDIO
+        </h1>
+
+        <!-- Ruled Paragraph + Fanned Exhibition Cards Row (Dirty Hands Signature) -->
+        <div class="mt-10 grid gap-12 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-5">
+            <p class="ruled-block text-[17px] text-black" data-i18n="hero.lead">
+              Architectural fresco provocations and deep hand-troweled mineral reliefs carved into wet marble-dust
+              plaster. Built on site or cast in portable panels for dining rooms, spas, and quiet public halls.
+            </p>
+            <div class="mt-7 flex items-center gap-6 text-sm">
+              <a href="#cases" class="border-b border-black pb-0.5 font-medium hover:opacity-55" data-i18n="hero.cta">
+                Inspect Built Walls ↓
+              </a>
+              <a
+                href="./analysis-report.md"
+                target="_blank"
+                rel="noopener"
+                class="text-[var(--muted)] hover:text-black"
+                data-i18n="hero.report"
+              >
+                Dissection Report ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Fanned Architectural Specimens -->
+          <div class="relative flex justify-center gap-4 pt-4 lg:col-span-7 lg:justify-end">
+            <div
+              class="fan-card w-44 -rotate-6 border border-[var(--rule)] bg-white p-2 shadow-sm sm:w-52"
+            >
+              <img
+                src="/src/assets/images/calce_pigment_slabs_1796785751857.jpg"
+                alt="Slaked lime pigment tiles"
+                referrerpolicy="no-referrer"
+                class="aspect-[4/3] w-full object-cover"
+              />
+              <p class="font-mono-dh mt-2 text-[10px] text-[var(--muted)]">SLAB 01 · RAW TRAVERTINE</p>
+            </div>
+            <div
+              class="fan-card z-10 w-44 translate-y-4 rotate-2 border border-[var(--rule)] bg-white p-2 shadow-md sm:w-52"
+            >
+              <img
+                src="/src/assets/images/calce_dining_fresco_1796785750894.jpg"
+                alt="Curved white carved dining hall bas relief"
+                referrerpolicy="no-referrer"
+                class="aspect-[4/3] w-full object-cover"
+              />
+              <p class="font-mono-dh mt-2 text-[10px] text-[var(--muted)]">BRERA WALL · 14m × 4.2m</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Studio Manifesto Film Frame + Founders on Ruled Paper + Scroll-Drawn Awards -->
+      <section id="founders" class="border-b border-[var(--rule)] py-20 md:py-28">
+        <div class="mb-14 overflow-hidden border border-[var(--rule)] bg-[var(--gray)]">
+          <img
+            src="/src/assets/images/calce_trowel_hands_1796785750525.jpg"
+            alt="Artisan carving a tall wet slaked lime plaster wall with a steel Japanese trowel"
+            referrerpolicy="no-referrer"
+            class="aspect-[16/9] w-full object-cover"
+          />
+        </div>
+
+        <div class="grid gap-14 lg:grid-cols-12">
+          <!-- Left: Two Founders stacked over Ruled Ledger lines -->
+          <div class="space-y-12 lg:col-span-7">
+            <article class="grid gap-6 sm:grid-cols-12">
+              <div class="sm:col-span-5">
+                <h2 class="font-cinema text-5xl md:text-6xl">CHIARA</h2>
+                <p class="mt-2 text-xs text-[var(--muted)]" data-i18n="founders.cRole">Co-founder · Mineral Chemistry</p>
+              </div>
+              <div class="sm:col-span-7">
+                <p class="ruled-block text-[17px]" data-i18n="founders.cBio">
+                  Architect and surface chemist slaking Dolomite quicklime in cedar pits for 36 months. Sees a wall
+                  not as flat drywall backing, but as the slowest living limestone formation inside a room.
+                </p>
+              </div>
+            </article>
+
+            <article class="grid gap-6 border-t border-[var(--rule)] pt-10 sm:grid-cols-12">
+              <div class="sm:col-span-5">
+                <h2 class="font-cinema text-5xl md:text-6xl">MATTEO</h2>
+                <p class="mt-2 text-xs text-[var(--muted)]" data-i18n="founders.mRole">Co-founder · Relief Carving</p>
+              </div>
+              <div class="sm:col-span-7">
+                <p class="ruled-block text-[17px]" data-i18n="founders.mBio">
+                  Trained alongside Catalan sgraffito restorers before moving into large architectural commissions. Works
+                  with custom bronze rakes while mortar remains damp across uninterrupted dawn shifts.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right: Scroll-Drawn Recognition Hairlines (.aw li signature from Dirty Hands) -->
+          <div class="lg:col-span-5">
+            <h3 class="mb-6 text-sm font-medium text-[var(--muted)]" data-i18n="awards.heading">
+              Awards &amp; Architectural Citations
+            </h3>
+            <ul id="award-list" class="award-list m-0 list-none p-0 text-[15px]">
+              <li class="award-row" style="--i: 0">
+                <span>Salone Satellite Mention</span>
+                <span class="font-mono-dh text-xs text-[var(--muted)]">2025</span>
+              </li>
+              <li class="award-row" style="--i: 1">
+                <span>FRAME Spatial Craft Award</span>
+                <span class="font-mono-dh text-xs text-[var(--muted)]">2024</span>
+              </li>
+              <li class="award-row" style="--i: 2">
+                <span>FAD Interior Surface Prize</span>
+                <span class="font-mono-dh text-xs text-[var(--muted)]">2024</span>
+              </li>
+              <li class="award-row" style="--i: 3">
+                <span>Venice Craft Biennial Shortlist</span>
+                <span class="font-mono-dh text-xs text-[var(--muted)]">2023</span>
+              </li>
+              <li class="award-row" style="--i: 4">
+                <span>Milan Material Lab Residency</span>
+                <span class="font-mono-dh text-xs text-[var(--muted)]">2022</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Architectural Projects List + Interactive Horizontal Case Drawer -->
+      <section id="cases" class="border-b border-[var(--rule)] py-20 md:py-28">
+        <div class="mb-12 flex flex-wrap items-end justify-between gap-4">
+          <h2 class="font-cinema text-[clamp(3.2rem,8vw,6.8rem)]" data-i18n="cases.title">OUR PROJECTS</h2>
+          <p class="text-sm text-[var(--muted)]" data-i18n="cases.hint">
+            Select any architectural wall commission to inspect relief close-ups
+          </p>
+        </div>
+
+        <div id="cases-grid" class="grid gap-12 md:grid-cols-2">
+          <!-- Commission Cards populated cleanly by main.js -->
+        </div>
+      </section>
+
+      <!-- SECTION 4: Scagliola Sample Slab Archive -->
+      <section id="materials" class="py-20 md:py-24">
+        <div class="grid items-center gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <img
+              src="/src/assets/images/calce_pigment_slabs_1796785751857.jpg"
+              alt="Architectural limestone & crushed marble sample boxes"
+              referrerpolicy="no-referrer"
+              class="aspect-[4/3] w-full border border-[var(--rule)] object-cover"
+            />
+          </div>
+          <div class="lg:col-span-6">
+            <h2 class="font-cinema text-5xl md:text-7xl" data-i18n="samples.title">SPECIMEN BOX</h2>
+            <p class="ruled-block mt-6 text-[17px]" data-i18n="samples.desc">
+              Architects may request a wooden studio tray containing eight 15×22cm wet-cured lime, travertine grit, and
+              beeswax soapstone tiles before finalizing site tonal balance.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4">
+              <button
+                id="request-box-btn"
+                type="button"
+                class="bg-black px-6 py-3.5 text-sm font-medium text-white hover:opacity-80"
+                data-i18n="samples.cta"
+              >
+                Request Architect Box · €95
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Crisp Minimalist Footer -->
+    <footer class="border-t border-[var(--rule)] py-10">
+      <div class="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-4 px-5 text-xs md:px-10">
+        <div class="flex items-center gap-4">
+          <span class="font-medium">CALCE STUDIO</span>
+          <span class="text-[var(--muted)]" data-i18n="footer.note">
+            MILAN · GIRONA · RECREATION STUDY OF DIRTYHANDS.SPACE
+          </span>
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="/" class="hover:underline" data-i18n="footer.hub">Archive Hub</a>
+          <a href="./analysis-report.md" target="_blank" rel="noopener" class="hover:underline" data-i18n="footer.report"
+            >UI Analysis Report ↗</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- Case Detail Horizontal Slider Drawer (cd-slider Overlay Signature) -->
+    <div id="case-overlay" class="case-overlay fixed inset-0 z-50 flex flex-col justify-between bg-white p-6 md:p-12">
+      <div class="flex items-center justify-between border-b border-[var(--rule)] pb-4">
+        <span id="overlay-meta" class="font-mono-dh text-xs uppercase text-[var(--muted)]">CASE 01 · MILAN</span>
+        <button id="close-overlay-btn" type="button" class="text-sm font-medium hover:opacity-55">
+          Close ×
+        </button>
+      </div>
+
+      <div class="my-auto grid max-w-[1280px] gap-10 py-8 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+          <div class="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2" id="overlay-slider">
+            <!-- Horizontal photographic slides injected here -->
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <h3 id="overlay-title" class="font-cinema text-5xl md:text-7xl">OSTERIA BRERA</h3>
+          <p id="overlay-caption" class="ruled-block mt-6 text-[17px]"></p>
+          <p id="overlay-specs" class="font-mono-dh mt-6 text-xs text-[var(--muted)]"></p>
+        </div>
+      </div>
+
+      <div class="border-t border-[var(--rule)] pt-4 text-xs text-[var(--muted)]" data-i18n="overlay.hint">
+        Scroll horizontally across slides · Click Close × to return to sheet
+      </div>
+    </div>
+
+    <!-- Commission / Sample Dialog -->
+    <dialog
+      id="order-dialog"
+      class="m-auto w-[min(92vw,440px)] border border-black bg-white p-7 text-black backdrop:bg-black/45"
+    >
+      <div class="flex items-start justify-between border-b border-[var(--rule)] pb-3">
+        <h3 class="font-cinema text-3xl" data-i18n="modal.title">COMMISSION INQUIRY</h3>
+        <button id="close-dialog-btn" type="button" class="text-xl leading-none">×</button>
+      </div>
+      <form id="order-form" class="mt-5 space-y-4">
+        <p class="text-sm text-[var(--muted)]" data-i18n="modal.desc">
+          Share square footage or request our 8-slab mineral plaster architectural sample box.
+        </p>
+        <input
+          type="email"
+          required
+          placeholder="architect@practice.eu"
+          class="w-full border border-[var(--rule)] px-3 py-2.5 text-sm outline-none focus:border-black"
+        />
+        <button type="submit" class="w-full bg-black py-3 text-sm font-medium text-white hover:opacity-85" data-i18n="modal.submit">
+          Send Studio Request
+        </button>
+        <p id="order-status" aria-live="polite" class="font-mono-dh text-xs text-black"></p>
+      </form>
+    </dialog>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

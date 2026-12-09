@@ -1,0 +1,17 @@
+:root {
+  --color-paper: #ffffff;
+  --color-ink: #121212;
+  --color-ink-muted: #555555;
+  --color-link: #0d68a8;
+
+  /* Mural of Thoughts Signature Pastel Tints */
+  --pastel-turquoise: #ecfdfd;
+  --pastel-blue: #e1f5fd;
+  --pastel-purple: #e5e8f8;
+  --pastel-pink: #f5e5f3;
+
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --card-bevel: inset 4px 5px #ffffff, inset -4px -5px rgba(0, 0, 0, 0.133), 0 10px 20px rgba(0, 0, 0, 0.085);
+  --card-bevel-hover: inset 4px 5px #ffffff, inset -4px -5px rgba(0, 0, 0, 0.133), 0 14px 26px rgba(0, 0, 0, 0.12);
+  --card-bevel-active: inset 2px 3px #ffffff, inset -2px -3px rgba(0, 0, 0, 0.133), 0 4px 8px rgba(0, 0, 0, 0.07);
+}

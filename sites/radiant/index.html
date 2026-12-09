@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Heliostat Bus — 800 VDC Industrial Microgrids &amp; Shore Power</title>
+    <meta
+      name="description"
+      content="One stack from utility grid feeder to 800V DC liquid-cooled maritime shore power and industrial battery substations."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- Top 3-Zone Obsidian Header -->
+    <header class="sticky top-0 z-40 border-b border-[var(--rad-hairline)] bg-[rgba(10,11,16,0.9)] backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-8 px-5 md:px-10">
+        <!-- Zone 1: Clean Brand Wordmark -->
+        <div class="flex items-center gap-4 shrink-0">
+          <a href="/" class="font-mono-rad text-xs text-[var(--rad-muted)] hover:text-white whitespace-nowrap shrink-0" data-i18n="nav.hub"
+            >← Hub</a
+          >
+          <span class="h-4 w-px bg-[var(--rad-hairline)]" aria-hidden="true"></span>
+          <a href="#top" class="text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0">
+            Heliostat Bus
+          </a>
+        </div>
+
+        <!-- Zone 2: Single-line Nav Links -->
+        <nav class="hidden items-center gap-7 text-sm font-medium text-[var(--rad-muted)] md:flex" aria-label="Primary">
+          <a href="#stack" class="hover:text-white whitespace-nowrap shrink-0" data-i18n="nav.stack">One Stack</a>
+          <a href="#berths" class="hover:text-white whitespace-nowrap shrink-0" data-i18n="nav.calc">800V Sizing</a>
+          <a href="#briefs" class="hover:text-white whitespace-nowrap shrink-0" data-i18n="nav.briefs">Engineering Briefs</a>
+          <a href="#faq" class="hover:text-white whitespace-nowrap shrink-0" data-i18n="nav.faq">Specs FAQ</a>
+        </nav>
+
+        <!-- Zone 3: Language Switcher + Vertical-Rolling Cobalt CTA -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            id="langToggle"
+            type="button"
+            class="font-mono-rad rounded-lg border border-[var(--rad-hairline)] px-2.5 py-1.5 text-xs text-[var(--rad-bone)] hover:border-white whitespace-nowrap shrink-0"
+          >
+            中文
+          </button>
+          <a href="#berths" class="rad-dup-trigger rad-btn-cobalt px-4 py-2 text-xs md:text-sm whitespace-nowrap shrink-0">
+            <span class="rad-dup-window">
+              <span class="rad-dup-stack">
+                <span data-i18n="nav.cta">Reserve Feeder</span>
+                <span aria-hidden="true" data-i18n="nav.cta">Reserve Feeder</span>
+              </span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section: Powered Infrastructure Statement + Full Concrete Hall -->
+      <section class="pt-14 pb-20 md:pt-20 md:pb-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="grid items-center gap-12 lg:grid-cols-12">
+            <div class="lg:col-span-6">
+              <p class="font-mono-rad text-xs uppercase tracking-widest text-[var(--rad-cobalt)]" data-i18n="hero.kicker">
+                800 VDC Industrial Substation Architecture
+              </p>
+              <h1
+                class="headline-balance mt-3 text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[3.75rem]"
+                data-i18n="hero.title"
+              >
+                We are powered port intelligence.
+              </h1>
+              <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-[var(--rad-muted)] md:text-lg" data-i18n="hero.subtitle">
+                One vertically integrated 800-volt DC architecture—from solid-state medium-voltage breakers to liquid-cooled maritime shore chargers and industrial microgrid racks.
+              </p>
+
+              <div class="mt-8 flex flex-wrap items-center gap-4">
+                <a href="#stack" class="rad-dup-trigger rad-btn-cobalt px-6 py-3.5 text-sm md:text-base whitespace-nowrap shrink-0">
+                  <span class="rad-dup-window">
+                    <span class="rad-dup-stack">
+                      <span data-i18n="hero.primaryCta">Explore 4-Layer Stack</span>
+                      <span aria-hidden="true" data-i18n="hero.primaryCta">Explore 4-Layer Stack</span>
+                    </span>
+                  </span>
+                </a>
+                <a href="#briefs" class="rad-dup-trigger rounded-lg border border-[var(--rad-hairline)] bg-[var(--rad-surface)] px-5 py-3.5 text-sm font-semibold text-white hover:border-white/40 md:text-base whitespace-nowrap shrink-0">
+                  <span class="rad-dup-window">
+                    <span class="rad-dup-stack">
+                      <span data-i18n="hero.secondaryCta">Read 800 VDC Primer</span>
+                      <span aria-hidden="true" data-i18n="hero.secondaryCta">Read 800 VDC Primer</span>
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div class="overflow-hidden rounded-2xl border border-[var(--rad-hairline)] bg-[var(--rad-surface)] p-2">
+                <div class="aspect-[16/9] w-full overflow-hidden rounded-xl bg-black">
+                  <img
+                    src="/src/assets/images/heliostat_dc_substation_1796807640841.jpg"
+                    alt="Modular matte charcoal 800V DC battery substation cabinets with cobalt telemetry light strips"
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="hidden h-full w-full items-center justify-center p-6">
+                    <span class="font-mono-rad text-sm text-[var(--rad-cobalt)]">800 VDC SUBSTATION HALL</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Mechanic 1: "One Stack" 4-Strata Architectural Switcher -->
+      <section id="stack" class="border-y border-[var(--rad-hairline)] bg-[var(--rad-surface)] py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="max-w-2xl">
+            <p class="font-mono-rad text-xs uppercase tracking-widest text-[var(--rad-cobalt)]" data-i18n="stack.kicker">
+              01 · One Stack Architecture
+            </p>
+            <h2 class="headline-balance mt-2 text-3xl font-bold tracking-tight text-white md:text-4xl" data-i18n="stack.title">
+              From utility substation to vessel berth without conversion waste
+            </h2>
+          </div>
+
+          <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-stretch">
+            <!-- Left 4 Strata Layers -->
+            <div class="grid gap-3 lg:col-span-5">
+              <button type="button" class="rad-layer-btn rounded-xl border border-[var(--rad-cobalt)] bg-[rgba(77,101,255,0.14)] p-5 text-left" data-layer="0">
+                <span class="font-mono-rad text-xs font-semibold text-[var(--rad-cobalt)]">STRATA 01</span>
+                <h3 class="mt-1 text-base font-bold text-white" data-i18n="stack.l0Title">800V DC Copper Busbar Spine</h3>
+              </button>
+              <button type="button" class="rad-layer-btn rounded-xl border border-[var(--rad-hairline)] bg-[var(--rad-obsidian)] p-5 text-left hover:border-white/35" data-layer="1">
+                <span class="font-mono-rad text-xs font-semibold text-[var(--rad-muted)]">STRATA 02</span>
+                <h3 class="mt-1 text-base font-bold text-white" data-i18n="stack.l1Title">Direct Liquid Coolant Loop</h3>
+              </button>
+              <button type="button" class="rad-layer-btn rounded-xl border border-[var(--rad-hairline)] bg-[var(--rad-obsidian)] p-5 text-left hover:border-white/35" data-layer="2">
+                <span class="font-mono-rad text-xs font-semibold text-[var(--rad-muted)]">STRATA 03</span>
+                <h3 class="mt-1 text-base font-bold text-white" data-i18n="stack.l2Title">Solid-State SiC Protection Bay</h3>
+              </button>
+              <button type="button" class="rad-layer-btn rounded-xl border border-[var(--rad-hairline)] bg-[var(--rad-obsidian)] p-5 text-left hover:border-white/35" data-layer="3">
+                <span class="font-mono-rad text-xs font-semibold text-[var(--rad-muted)]">STRATA 04</span>
+                <h3 class="mt-1 text-base font-bold text-white" data-i18n="stack.l3Title">Bare-Metal Berth Dispatch Telemetry</h3>
+              </button>
+            </div>
+
+            <!-- Right Detail View + Liquid-Cooled Copper Busbar Photo -->
+            <div class="rad-panel flex flex-col justify-between bg-[var(--rad-obsidian)] p-7 lg:col-span-7">
+              <div class="grid gap-6 md:grid-cols-12 md:items-center">
+                <div class="md:col-span-6">
+                  <span id="layerCode" class="font-mono-rad text-xs font-semibold text-[var(--rad-cobalt)]">STRATA 01 / 04</span>
+                  <h3 id="layerHeading" class="mt-2 text-2xl font-bold text-white">Solid Copper Dual-Polarity 800V Bus</h3>
+                  <p id="layerDesc" class="mt-3 text-sm leading-relaxed text-[var(--rad-muted)]">
+                    Eliminate redundant 400V step-down iron transformers. Doubling DC bus voltage slashes feeder copper mass by 58% across multi-acre port terminals.
+                  </p>
+                </div>
+                <div class="md:col-span-6">
+                  <div class="aspect-[4/3] w-full overflow-hidden rounded-xl border border-[var(--rad-hairline)] bg-black">
+                    <img
+                      src="/src/assets/images/heliostat_liquid_rack_1796807641340.jpg"
+                      alt="Machined solid copper liquid-cooled 800V DC busbar rails and braided coolant pipes"
+                      referrerpolicy="no-referrer"
+                      class="h-full w-full object-cover"
+                      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    />
+                    <div class="hidden h-full w-full items-center justify-center p-4">
+                      <span class="font-mono-rad text-xs text-[var(--rad-cobalt)]">800V COPPER BUSBAR</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 grid grid-cols-3 gap-4 border-t border-[var(--rad-hairline)] pt-5 font-mono-rad text-xs">
+                <div><span class="block text-[var(--rad-muted)]" data-i18n="stack.s1Label">PEAK EFFICIENCY</span><strong id="layerM1" class="mt-1 block text-xl text-white">98.4 %</strong></div>
+                <div><span class="block text-[var(--rad-muted)]" data-i18n="stack.s2Label">COPPER MASS</span><strong id="layerM2" class="mt-1 block text-xl text-[var(--rad-cobalt)]">-58 %</strong></div>
+                <div><span class="block text-[var(--rad-muted)]" data-i18n="stack.s3Label">THERMAL DELTA</span><strong id="layerM3" class="mt-1 block text-xl text-white">4.2 °C</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Mechanic 2: Interactive 800V vs 400V Berth Sizing Estimator -->
+      <section id="berths" class="bg-[var(--rad-obsidian)] py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-5">
+              <p class="font-mono-rad text-xs uppercase tracking-widest text-[var(--rad-cobalt)]" data-i18n="calc.kicker">
+                02 · Terminal Scaling Math
+              </p>
+              <h2 class="headline-balance mt-2 text-3xl font-bold tracking-tight text-white" data-i18n="calc.title">
+                Compare 400V AC feeders against Heliostat 800 VDC architecture
+              </h2>
+              <p class="mt-4 text-sm leading-relaxed text-[var(--rad-muted)]" data-i18n="calc.subtitle">
+                Slide container crane &amp; shore-charging berths below to calculate cable copper reduction and continuous peak capacity.
+              </p>
+
+              <div class="mt-7">
+                <div class="flex justify-between font-mono-rad text-xs">
+                  <span class="text-[var(--rad-muted)]" data-i18n="calc.berthLabel">ACTIVE TERMINAL BERTHS</span>
+                  <strong id="berthCountVal" class="text-white">8 BERTHS</strong>
+                </div>
+                <input
+                  id="berthSlider"
+                  type="range"
+                  min="2"
+                  max="24"
+                  value="8"
+                  class="mt-3 h-2 w-full cursor-pointer accent-[#4d65ff]"
+                />
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-3 lg:col-span-7">
+              <div class="rad-panel p-6">
+                <span class="font-mono-rad block text-xs text-[var(--rad-muted)]" data-i18n="calc.c1">CONTINUOUS DC DRAW</span>
+                <strong id="calcPower" class="font-mono-rad mt-2 block text-3xl font-bold text-white">9.6 MW</strong>
+              </div>
+              <div class="rad-panel p-6">
+                <span class="font-mono-rad block text-xs text-[var(--rad-muted)]" data-i18n="calc.c2">COPPER SAVED</span>
+                <strong id="calcCopper" class="font-mono-rad mt-2 block text-3xl font-bold text-[var(--rad-cobalt)]">14.4 t</strong>
+              </div>
+              <div class="rad-panel p-6">
+                <span class="font-mono-rad block text-xs text-[var(--rad-muted)]" data-i18n="calc.c3">ANNUAL LOSS SAVED</span>
+                <strong id="calcEnergy" class="font-mono-rad mt-2 block text-3xl font-bold text-white">416 MWh</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Mechanic 3: Interactive Engineering Briefs Carousel (Swiper pattern) -->
+      <section id="briefs" class="border-y border-[var(--rad-hairline)] bg-[var(--rad-surface)] py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="font-mono-rad text-xs uppercase tracking-widest text-[var(--rad-cobalt)]" data-i18n="briefs.kicker">
+                03 · Field Engineering Notes
+              </p>
+              <h2 class="headline-balance mt-2 text-3xl font-bold tracking-tight text-white" data-i18n="briefs.title">
+                Technical primers &amp; substation deployment briefs
+              </h2>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="prevBriefBtn" type="button" class="rounded-lg border border-[var(--rad-hairline)] bg-[var(--rad-obsidian)] px-3.5 py-2 font-mono-rad text-xs text-white hover:border-white">
+                ← Prev
+              </button>
+              <button id="nextBriefBtn" type="button" class="rounded-lg border border-[var(--rad-hairline)] bg-[var(--rad-obsidian)] px-3.5 py-2 font-mono-rad text-xs text-white hover:border-white">
+                Next →
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-8 grid gap-5 md:grid-cols-3" id="briefsTrack"></div>
+        </div>
+      </section>
+
+      <!-- Technical Specs FAQ -->
+      <section id="faq" class="bg-[var(--rad-obsidian)] py-16 md:py-24">
+        <div class="mx-auto max-w-[880px] px-5 md:px-10">
+          <h2 class="headline-balance text-center text-3xl font-bold text-white" data-i18n="faq.title">
+            Substation commissioning questions
+          </h2>
+
+          <div class="mt-8 grid gap-3">
+            <div class="rad-faq-item rounded-xl border border-[var(--rad-hairline)] bg-[var(--rad-surface)] px-6 py-4" data-open="true">
+              <button type="button" class="rad-faq-btn flex w-full items-center justify-between gap-4 text-left text-base font-bold text-white">
+                <span data-i18n="faq.q1">Why shift shore power distribution from 400V AC to 800 VDC?</span>
+                <span class="font-mono-rad text-lg text-[var(--rad-cobalt)]">+</span>
+              </button>
+              <div class="rad-faq-body">
+                <div class="rad-faq-inner pt-3 text-sm leading-relaxed text-[var(--rad-muted)]" data-i18n="faq.a1">
+                  Maritime gantry cranes and high-capacity battery storage operate natively on DC. Bridging them directly via a central 800V DC bus removes bulky step-down transformers and cuts copper gauge thickness more than half.
+                </div>
+              </div>
+            </div>
+
+            <div class="rad-faq-item rounded-xl border border-[var(--rad-hairline)] bg-[var(--rad-surface)] px-6 py-4" data-open="false">
+              <button type="button" class="rad-faq-btn flex w-full items-center justify-between gap-4 text-left text-base font-bold text-white">
+                <span data-i18n="faq.q2">How do solid-state SiC breakers isolate high-voltage DC arcs?</span>
+                <span class="font-mono-rad text-lg text-[var(--rad-cobalt)]">+</span>
+              </button>
+              <div class="rad-faq-body">
+                <div class="rad-faq-inner pt-3 text-sm leading-relaxed text-[var(--rad-muted)]" data-i18n="faq.a2">
+                  Silicon-carbide MOSFET arrays sense short-circuit current gradients and interrupt fault flow in 12 microseconds—over 400× faster than mechanical oil-filled breakers.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-[var(--rad-hairline)] bg-[var(--rad-obsidian)] py-10 text-xs text-[var(--rad-muted)]">
+      <div class="mx-auto flex max-w-[1320px] flex-col justify-between gap-4 px-5 sm:flex-row sm:items-center md:px-10">
+        <span class="font-bold text-white">Heliostat Bus · 800 VDC Industrial Microgrids</span>
+        <div class="flex items-center gap-6">
+          <a href="#stack" class="hover:text-white">One Stack</a>
+          <a href="#berths" class="hover:text-white">Sizing Math</a>
+          <a href="/" class="hover:text-white">UI Reverse Hub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

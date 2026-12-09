@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+html {
+  background-color: var(--tr-canvas);
+  color: var(--tr-ink);
+  font-family: var(--tr-font-sans);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background-color: var(--tr-canvas);
+  color: var(--tr-ink);
+}
+
+.font-serif-tr {
+  font-family: var(--tr-font-serif);
+}
+
+.font-mono-tr {
+  font-family: var(--tr-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+.tr-btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background-color: var(--tr-ink);
+  color: #ffffff;
+  font-weight: 600;
+  transition: background-color 180ms var(--tr-ease), transform 180ms var(--tr-ease);
+}
+
+.tr-btn-dark:hover {
+  background-color: #2d2d27;
+  transform: translateY(-1px);
+}
+
+.tr-btn-amber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background-color: var(--tr-accent);
+  color: #1a1a17;
+  font-weight: 700;
+  transition: background-color 180ms var(--tr-ease), transform 180ms var(--tr-ease);
+}
+
+.tr-btn-amber:hover {
+  background-color: var(--tr-accent-hover);
+  transform: translateY(-1px);
+}
+
+.tr-cat-tile {
+  transition: transform 200ms var(--tr-ease), border-color 180ms var(--tr-ease);
+}
+
+.tr-cat-tile:hover {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tr-btn-dark,
+  .tr-btn-amber,
+  .tr-cat-tile {
+    transition: none;
+  }
+  .tr-cat-tile:hover {
+    transform: none;
+  }
+}

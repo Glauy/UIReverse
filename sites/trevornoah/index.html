@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en" data-accent="coral">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kura Acoustics — Cinema Foley &amp; Field Recording Archive</title>
+    <meta
+      name="description"
+      content="Independent acoustic field recording collective and cinema foley vault documenting vanishing glaciers, monsoon forests, and analog vinyl monographs."
+    />
+    <meta property="og:title" content="Kura Acoustics — Cinema Foley & Field Recording Archive" />
+    <meta
+      property="og:description"
+      content="Independent acoustic field recording collective and cinema foley vault documenting vanishing glaciers, monsoon forests, and analog vinyl monographs."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Top Bar Contract: 3 clean zones separated by gap-8 -->
+    <header class="site-header">
+      <div class="mx-auto flex max-w-[1380px] items-center justify-between gap-8 px-6 py-4 lg:px-10">
+        <a
+          href="#top"
+          class="font-display text-xl font-bold tracking-tight text-[#f9fcf4] whitespace-nowrap shrink-0"
+          data-i18n="brand"
+        >
+          Kura Acoustics
+        </a>
+
+        <nav class="hidden items-center gap-7 text-sm font-medium md:flex" aria-label="Primary">
+          <a href="#tapes" class="nav-link whitespace-nowrap shrink-0" data-i18n="nav.tapes">Field Tapes</a>
+          <a href="#studio" class="nav-link whitespace-nowrap shrink-0" data-i18n="nav.studio">The Studio</a>
+          <a href="#dispatches" class="nav-link whitespace-nowrap shrink-0" data-i18n="nav.dispatches">Dispatches</a>
+          <a href="#editions" class="nav-link whitespace-nowrap shrink-0" data-i18n="nav.editions">Editions</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            id="open-commission-btn"
+            type="button"
+            class="btn-accent-pill cursor-pointer whitespace-nowrap shrink-0"
+            data-i18n="nav.cta"
+          >
+            Book Session
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 1. HERO STAGE CAROUSEL + ORBITING STAMPS + FLOATING CURLED WIDGET -->
+      <section class="hero-stage" data-accent-zone="coral" aria-label="Featured expeditions">
+        <div id="hero-carousel" class="relative h-full min-h-[clamp(580px,84svh,860px)] w-full">
+          <!-- Slide 1 -->
+          <article class="hero-slide is-selected" data-hero-slide="0">
+            <img
+              src="/src/assets/images/kura_glacier_hero_1796782424535.jpg"
+              alt="Field recordist operating a brass parabolic dish beside blue glacial ice at twilight"
+              referrerpolicy="no-referrer"
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+            <div class="hero-scrim"></div>
+          </article>
+
+          <!-- Slide 2 -->
+          <article class="hero-slide" data-hero-slide="1">
+            <img
+              src="/src/assets/images/kura_monsoon_foley_1796782427184.jpg"
+              alt="Analog cinema foley studio workbench with copper contact microphones and Nagra tape reel"
+              referrerpolicy="no-referrer"
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+            <div class="hero-scrim"></div>
+          </article>
+
+          <!-- Slide 3 -->
+          <article class="hero-slide" data-hero-slide="2">
+            <img
+              src="/src/assets/images/kura_volcano_wind_1796782427711.jpg"
+              alt="Aluminum acoustic wind-blimp microphone rigs anchored on volcanic moss canyon"
+              referrerpolicy="no-referrer"
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+            <div class="hero-scrim"></div>
+          </article>
+
+          <!-- Foreground Editorial Overlay -->
+          <div class="relative z-10 mx-auto flex min-h-[clamp(580px,84svh,860px)] max-w-[1380px] flex-col justify-between px-6 py-8 lg:px-10 lg:py-12">
+            <!-- Hero Utility Strip (metadata + bilingual switch) -->
+            <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-[#dde3f9]">
+              <div class="flex flex-wrap items-center gap-2 font-mono-tabular">
+                <span data-i18n="hero.meta1">Svalbard &amp; Kyoto</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="hero.meta2">1/4-inch Analog Master</span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="hero.meta3">Founded 2018</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button
+                  id="lang-toggle"
+                  type="button"
+                  class="cursor-pointer rounded-md border border-[#f9fcf4]/30 bg-[#14192d]/70 px-3 py-1.5 font-mono-tabular text-xs font-medium text-[#f9fcf4] backdrop-blur-sm transition-colors hover:border-[var(--color-accent)] hover:text-[var(--color-accent)] whitespace-nowrap shrink-0"
+                >
+                  中文
+                </button>
+              </div>
+            </div>
+
+            <!-- Main Hero Headline + Orbiting Cutout Stamps + Controls -->
+            <div class="mt-auto grid items-end gap-8 lg:grid-cols-12">
+              <div class="lg:col-span-8">
+                <p
+                  id="hero-slide-kicker"
+                  class="font-mono-tabular text-xs font-medium uppercase tracking-[0.14em] text-[var(--color-accent)]"
+                >
+                  Tape 07 · 78°13′N Svalbard Shelf
+                </p>
+                <h1
+                  id="hero-slide-title"
+                  class="mt-3 max-w-[14ch] font-display text-[clamp(2.85rem,6.4vw,6rem)] font-bold leading-[0.95] tracking-tight text-[#f9fcf4] [text-wrap:balance]"
+                >
+                  Voices under ancient ice
+                </h1>
+
+                <!-- Orbiting Tilted Stamp Tags (recreating gl-nav stamp behavior) -->
+                <div class="mt-6 flex flex-wrap items-center gap-3">
+                  <a href="#tapes" class="stamp-link whitespace-nowrap shrink-0" style="--stamp-rot: -10deg; --stamp-rot-active: -4deg;" data-i18n="stamp.tapes">
+                    Field Tapes
+                  </a>
+                  <a href="#studio" class="stamp-link whitespace-nowrap shrink-0" style="--stamp-rot: 11deg; --stamp-rot-active: 3deg;" data-i18n="stamp.foley">
+                    Foley Vault
+                  </a>
+                  <a href="#editions" class="stamp-link whitespace-nowrap shrink-0" style="--stamp-rot: -14deg; --stamp-rot-active: -5deg;" data-i18n="stamp.vinyl">
+                    180g Monographs
+                  </a>
+                  <button
+                    type="button"
+                    data-open-tape="0"
+                    class="stamp-link cursor-pointer whitespace-nowrap shrink-0"
+                    style="--stamp-rot: 9deg; --stamp-rot-active: 4deg;"
+                    data-i18n="stamp.listen"
+                  >
+                    Listen Reel
+                  </button>
+                </div>
+
+                <!-- Circular Countdown Ring Arrow Navigation -->
+                <div class="mt-7 flex items-center gap-3">
+                  <button
+                    id="hero-prev-btn"
+                    type="button"
+                    aria-label="Previous expedition slide"
+                    class="carousel-ring-btn"
+                  >
+                    <svg class="ring-svg" viewBox="0 0 48 48" aria-hidden="true">
+                      <circle class="ring-progress-circle" data-ring-circle="prev" cx="24" cy="24" r="22" />
+                    </svg>
+                    <span aria-hidden="true" class="text-base leading-none">&#8592;</span>
+                  </button>
+
+                  <button
+                    id="hero-next-btn"
+                    type="button"
+                    aria-label="Next expedition slide"
+                    class="carousel-ring-btn"
+                  >
+                    <svg class="ring-svg" viewBox="0 0 48 48" aria-hidden="true">
+                      <circle class="ring-progress-circle" data-ring-circle="next" cx="24" cy="24" r="22" />
+                    </svg>
+                    <span aria-hidden="true" class="text-base leading-none">&#8594;</span>
+                  </button>
+
+                  <span id="hero-counter" class="ml-2 font-mono-tabular text-xs text-[#dde3f9]">
+                    01 / 03
+                  </span>
+                </div>
+              </div>
+
+              <!-- Floating Curled-Corner Latest Dispatch Widget -->
+              <div class="lg:col-span-4 lg:flex lg:justify-end">
+                <button
+                  type="button"
+                  data-open-tape="1"
+                  class="hero-widget cursor-pointer text-left"
+                >
+                  <div
+                    class="peel-stage"
+                    data-peel-card
+                    data-scroll-peel
+                    data-fold-rest="92"
+                    data-fold-hover="28"
+                    data-aspect="16/10"
+                    data-image="/src/assets/images/kura_monsoon_foley_1796782427184.jpg"
+                  ></div>
+                  <div class="px-4 py-3.5">
+                    <div class="flex items-center justify-between text-xs text-[#dde3f9]/80">
+                      <span class="font-mono-tabular uppercase tracking-wider text-[var(--color-accent)]" data-i18n="widget.kicker">
+                        Latest Reel
+                      </span>
+                      <span class="font-mono-tabular">48kHz / 24-bit</span>
+                    </div>
+                    <div class="mt-1.5 overflow-hidden">
+                      <div class="widget-marquee-track text-sm font-semibold text-[#f9fcf4]">
+                        <span data-i18n="widget.marquee">Kyoto Rain Bamboo Foley · Analog Tape Reel 09 · Now Streaming</span>
+                        <span aria-hidden="true" data-i18n="widget.marquee">Kyoto Rain Bamboo Foley · Analog Tape Reel 09 · Now Streaming</span>
+                      </div>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. EDITORIAL STATEMENT + POINTER-FOLLOWING HOVER-FLOAT STICKER -->
+      <section class="py-20 lg:py-28" data-accent-zone="coral">
+        <div class="mx-auto max-w-[1380px] px-6 lg:px-10">
+          <div class="max-w-[1040px]" data-reveal>
+            <p class="font-display text-[var(--text-statement)] font-medium leading-[1.2] tracking-tight text-[#f9fcf4] [text-wrap:balance]">
+              <span data-i18n="statement.pre">Listening for the</span>
+              <span
+                class="hover-float-target accent-word italic"
+                data-hover-float="vu"
+                tabindex="0"
+                data-i18n="statement.accent"
+              >unheard</span>
+              <span data-i18n="statement.post">pulse inside silence — always recording, endlessly curious.</span>
+            </p>
+            <p class="mt-5 text-sm text-[#dde3f9]/75" data-i18n="statement.hint">
+              Hover or focus the highlighted word above to summon the calibrated field VU badge.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CURLED-CORNER FIELD TAPES GRID (EXP-01) -->
+      <section id="tapes" class="pb-20 pt-4 lg:pb-28" data-accent-zone="coral">
+        <div class="mx-auto max-w-[1380px] px-6 lg:px-10">
+          <div class="flex flex-wrap items-end justify-between gap-6 border-b border-[#f9fcf4]/15 pb-8" data-reveal>
+            <h2 class="font-display text-[var(--text-section)] font-bold leading-[0.98] tracking-tight text-[#f9fcf4]">
+              <span class="split-reveal-line"><span class="split-reveal-inner" data-i18n="tapes.title1">Tapes</span></span>
+              <span class="split-reveal-line"><span class="split-reveal-inner accent-word italic" data-i18n="tapes.title2">on the reel</span></span>
+            </h2>
+            <p class="max-w-[44ch] text-sm leading-relaxed text-[#dde3f9]/80" data-i18n="tapes.deck">
+              Select any curled field plate to peel open its acoustic notes and audition a synthesized field texture right in your browser.
+            </p>
+          </div>
+
+          <div class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- Card 0 -->
+            <article class="peel-card" data-open-tape="0" tabindex="0" role="button" aria-label="Open Glacier Melt Hydrophone reel">
+              <div
+                class="peel-stage"
+                data-peel-card
+                data-fold-rest="110"
+                data-fold-hover="28"
+                data-aspect="4/3"
+                data-image="/src/assets/images/kura_glacier_hero_1796782424535.jpg"
+              ></div>
+              <div class="peel-card-meta mt-4">
+                <div class="flex items-center gap-2 font-mono-tabular text-xs text-[#dde3f9]/65">
+                  <span>Svalbard</span>
+                  <span aria-hidden="true">·</span>
+                  <span>14m Depth</span>
+                </div>
+                <h3 class="peel-card-title mt-1.5 font-display text-xl font-semibold text-[#f9fcf4]" data-i18n="tape0.title">
+                  Glacier Cavern Hydrophone
+                </h3>
+                <p class="mt-1 text-sm text-[#dde3f9]/75" data-i18n="tape0.desc">
+                  Sub-glacial air bubbles cracking inside 400-year blue ice.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 1 -->
+            <article class="peel-card" data-open-tape="1" tabindex="0" role="button" aria-label="Open Kyoto Monsoon Foley reel">
+              <div
+                class="peel-stage"
+                data-peel-card
+                data-fold-rest="95"
+                data-fold-hover="22"
+                data-aspect="4/3"
+                data-image="/src/assets/images/kura_monsoon_foley_1796782427184.jpg"
+              ></div>
+              <div class="peel-card-meta mt-4">
+                <div class="flex items-center gap-2 font-mono-tabular text-xs text-[#dde3f9]/65">
+                  <span>Kyoto Studio</span>
+                  <span aria-hidden="true">·</span>
+                  <span>Nagra IV-S</span>
+                </div>
+                <h3 class="peel-card-title mt-1.5 font-display text-xl font-semibold text-[#f9fcf4]" data-i18n="tape1.title">
+                  Rain Bamboo &amp; Thunder Sheet
+                </h3>
+                <p class="mt-1 text-sm text-[#dde3f9]/75" data-i18n="tape1.desc">
+                  Copper contact transducers clamped onto wet cedar planks.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="peel-card" data-open-tape="2" tabindex="0" role="button" aria-label="Open Basalt Wind Harps reel">
+              <div
+                class="peel-stage"
+                data-peel-card
+                data-fold-rest="105"
+                data-fold-hover="26"
+                data-aspect="4/3"
+                data-image="/src/assets/images/kura_volcano_wind_1796782427711.jpg"
+              ></div>
+              <div class="peel-card-meta mt-4">
+                <div class="flex items-center gap-2 font-mono-tabular text-xs text-[#dde3f9]/65">
+                  <span>Iceland</span>
+                  <span aria-hidden="true">·</span>
+                  <span>48km/h Gust</span>
+                </div>
+                <h3 class="peel-card-title mt-1.5 font-display text-xl font-semibold text-[#f9fcf4]" data-i18n="tape2.title">
+                  Basalt Gorge Aeolian Rig
+                </h3>
+                <p class="mt-1 text-sm text-[#dde3f9]/75" data-i18n="tape2.desc">
+                  Tri-blimp surround capture along moss-covered volcanic ridges.
+                </p>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="peel-card" data-open-tape="3" tabindex="0" role="button" aria-label="Open Old-Growth Cedar Dusk reel">
+              <div
+                class="peel-stage"
+                data-peel-card
+                data-fold-rest="115"
+                data-fold-hover="30"
+                data-aspect="4/3"
+                data-image="/src/assets/images/kura_portrait_recordist_1796782427234.jpg"
+              ></div>
+              <div class="peel-card-meta mt-4">
+                <div class="flex items-center gap-2 font-mono-tabular text-xs text-[#dde3f9]/65">
+                  <span>Yakushima</span>
+                  <span aria-hidden="true">·</span>
+                  <span>04:30 AM</span>
+                </div>
+                <h3 class="peel-card-title mt-1.5 font-display text-xl font-semibold text-[#f9fcf4]" data-i18n="tape3.title">
+                  Cedar Canopy Dawn Chorus
+                </h3>
+                <p class="mt-1 text-sm text-[#dde3f9]/75" data-i18n="tape3.desc">
+                  Pre-dawn mist dripping onto fern fronds recorded in ORTF stereo.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TORN-PAPER EDGE TRANSITION #1: Navy (#1c233d) -> Deep Midnight Studio (#14192d) -->
+      <div class="paper-tear-band bg-[#1c233d]" data-paper-tear aria-hidden="true">
+        <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
+          <path
+            d="M0,18 L52,32 L98,12 L148,40 L205,16 L262,38 L320,10 L382,42 L440,18 L498,35 L555,14 L615,44 L672,19 L735,36 L792,11 L852,41 L910,16 L968,39 L1026,12 L1088,43 L1145,19 L1204,35 L1264,14 L1322,38 L1384,16 L1440,29 L1440,84 L0,84 Z"
+            fill="#14192d"
+          />
+        </svg>
+      </div>
+
+      <!-- 4. ABOUT THE STUDIO (Dark Midnight Layer, Tangerine Accent Shift) -->
+      <section id="studio" class="bg-[#14192d] py-20 lg:py-28" data-accent-zone="tangerine">
+        <div class="mx-auto max-w-[1380px] px-6 lg:px-10">
+          <div class="grid items-center gap-12 lg:grid-cols-12">
+            <div class="lg:col-span-5" data-reveal>
+              <div class="relative overflow-hidden rounded-2xl border border-[#f9fcf4]/14 bg-[#1c233d]">
+                <img
+                  src="/src/assets/images/kura_portrait_recordist_1796782427234.jpg"
+                  alt="Renji Mori holding a field logbook in misty cedar forest"
+                  referrerpolicy="no-referrer"
+                  class="aspect-[3/4] w-full object-cover"
+                />
+                <div class="border-t border-[#f9fcf4]/12 px-5 py-4 text-xs text-[#dde3f9]/80">
+                  <span class="font-semibold text-[var(--color-accent)]">Renji Mori</span>
+                  <span aria-hidden="true"> · </span>
+                  <span data-i18n="studio.caption">Lead Recordist · Field Log #418</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7" data-reveal>
+              <h2 class="font-display text-[var(--text-section)] font-bold leading-[0.98] tracking-tight text-[#f9fcf4]">
+                <span class="split-reveal-line"><span class="split-reveal-inner" data-i18n="studio.title1">About</span></span>
+                <span class="split-reveal-line"><span class="split-reveal-inner accent-word italic" data-i18n="studio.title2">The Archive</span></span>
+              </h2>
+
+              <p class="mt-6 max-w-[60ch] text-lg leading-relaxed text-[#dde3f9]" data-i18n="studio.lead">
+                Founded in Kyoto in 2018, Kura Acoustics pairs cinema-grade analog magnetic tape with rugged expedition hydrophones—building bespoke acoustic textures for feature films, museum installations, and attentive listeners.
+              </p>
+
+              <p class="mt-4 max-w-[60ch] text-base leading-relaxed text-[#dde3f9]/75" data-i18n="studio.sub">
+                Every recording enters our archive unclipped and unquantized: wind shear against volcanic rock, cedar sap freezing at dusk, and tactile foley objects struck inside our timber sound room.
+              </p>
+
+              <div class="mt-8 grid gap-6 border-t border-[#f9fcf4]/14 pt-6 sm:grid-cols-3">
+                <div>
+                  <span class="font-mono-tabular text-2xl font-bold text-[#f9fcf4]">418</span>
+                  <p class="mt-1 text-xs text-[#dde3f9]/70" data-i18n="studio.stat1">Field expeditions logged</p>
+                </div>
+                <div>
+                  <span class="font-mono-tabular text-2xl font-bold text-[#f9fcf4]">192 kHz</span>
+                  <p class="mt-1 text-xs text-[#dde3f9]/70" data-i18n="studio.stat2">Ultrasonic archive master</p>
+                </div>
+                <div>
+                  <span class="font-mono-tabular text-2xl font-bold text-[#f9fcf4]">34 Films</span>
+                  <p class="mt-1 text-xs text-[#dde3f9]/70" data-i18n="studio.stat3">Original foley credits</p>
+                </div>
+              </div>
+
+              <div class="mt-8">
+                <button
+                  type="button"
+                  data-open-tape="0"
+                  class="btn-accent-pill is-lg cursor-pointer"
+                  data-i18n="studio.cta"
+                >
+                  Open Listening Vault
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. EXPEDITION DISPATCHES TIMELINE ("Latest / Where is Kura?") -->
+      <section id="dispatches" class="bg-[#14192d] pb-24 pt-6" data-accent-zone="tangerine">
+        <div class="mx-auto max-w-[1380px] px-6 lg:px-10">
+          <div class="flex flex-wrap items-end justify-between gap-6 border-b border-[#f9fcf4]/15 pb-8" data-reveal>
+            <h2 class="font-display text-[var(--text-section)] font-bold leading-[0.98] tracking-tight text-[#f9fcf4]">
+              <span class="split-reveal-line"><span class="split-reveal-inner" data-i18n="disp.title1">Latest</span></span>
+              <span class="split-reveal-line"><span class="split-reveal-inner accent-word italic" data-i18n="disp.title2">Field Dispatches</span></span>
+            </h2>
+            <p class="text-sm text-[#dde3f9]/75" data-i18n="disp.sub">
+              Recent location recordings, vinyl pressings, and touring sound exhibitions.
+            </p>
+          </div>
+
+          <div class="divide-y divide-[#f9fcf4]/12">
+            <article class="grid gap-4 py-7 transition-colors hover:bg-[#1c233d]/55 md:grid-cols-12 md:items-baseline md:px-4">
+              <time class="font-mono-tabular text-sm font-medium text-[var(--color-accent)] md:col-span-3" datetime="2026-11-14">
+                14 Nov 26
+              </time>
+              <h3 class="font-display text-xl font-semibold text-[#f9fcf4] md:col-span-4" data-i18n="disp0.title">
+                Patagonia Sub-Ice Residency
+              </h3>
+              <p class="text-sm leading-relaxed text-[#dde3f9]/80 md:col-span-5" data-i18n="disp0.desc">
+                Twelve days lowering paired quartz hydrophones into Perito Moreno crevasses for the winter acoustic installation in Zurich.
+              </p>
+            </article>
+
+            <article class="grid gap-4 py-7 transition-colors hover:bg-[#1c233d]/55 md:grid-cols-12 md:items-baseline md:px-4">
+              <time class="font-mono-tabular text-sm font-medium text-[var(--color-accent)] md:col-span-3" datetime="2026-09-02">
+                02 Sep 26
+              </time>
+              <h3 class="font-display text-xl font-semibold text-[#f9fcf4] md:col-span-4" data-i18n="disp1.title">
+                Foley Vault Vol. IV: Rain &amp; Iron
+              </h3>
+              <p class="text-sm leading-relaxed text-[#dde3f9]/80 md:col-span-5" data-i18n="disp1.desc">
+                180-gram archival vinyl pressing cut directly from our Nagra IV-S master reels without digital limiting.
+              </p>
+            </article>
+
+            <article class="grid gap-4 py-7 transition-colors hover:bg-[#1c233d]/55 md:grid-cols-12 md:items-baseline md:px-4">
+              <time class="font-mono-tabular text-sm font-medium text-[var(--color-accent)] md:col-span-3" datetime="2026-06-19">
+                19 Jun 26
+              </time>
+              <h3 class="font-display text-xl font-semibold text-[#f9fcf4] md:col-span-4" data-i18n="disp2.title">
+                Reykjanes Geothermal Vent Survey
+              </h3>
+              <p class="text-sm leading-relaxed text-[#dde3f9]/80 md:col-span-5" data-i18n="disp2.desc">
+                High-temperature ceramic contact mics capturing steam resonance beneath basalt crusts before dawn.
+              </p>
+            </article>
+
+            <article class="grid gap-4 py-7 transition-colors hover:bg-[#1c233d]/55 md:grid-cols-12 md:items-baseline md:px-4">
+              <time class="font-mono-tabular text-sm font-medium text-[var(--color-accent)] md:col-span-3" datetime="2026-03-04">
+                04 Mar 26
+              </time>
+              <h3 class="font-display text-xl font-semibold text-[#f9fcf4] md:col-span-4" data-i18n="disp3.title">
+                Kyoto Listening Room Open Days
+              </h3>
+              <p class="text-sm leading-relaxed text-[#dde3f9]/80 md:col-span-5" data-i18n="disp3.desc">
+                Quadraphonic tape playback sessions inside our cedar studio for visiting sound designers and filmmakers.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- TORN-PAPER EDGE TRANSITION #2 (Inverted): Deep Midnight (#14192d) -> Indigo (#1c233d) -->
+      <div class="paper-tear-band bg-[#14192d]" data-paper-tear aria-hidden="true">
+        <svg viewBox="0 0 1440 84" preserveAspectRatio="none">
+          <path
+            d="M0,28 L64,14 L118,40 L176,16 L234,37 L290,11 L354,43 L415,17 L474,39 L536,12 L598,42 L658,19 L720,38 L780,10 L842,41 L905,15 L964,37 L1022,13 L1084,44 L1144,18 L1206,36 L1268,14 L1326,41 L1386,18 L1440,31 L1440,84 L0,84 Z"
+            fill="#1c233d"
+          />
+        </svg>
+      </div>
+
+      <!-- 6. PULL QUOTE SECTION (Glacier Accent Shift + Hairline Author Rule) -->
+      <section class="py-20 lg:py-28" data-accent-zone="glacier">
+        <div class="mx-auto max-w-[1020px] px-6 lg:px-10">
+          <blockquote data-reveal>
+            <p class="font-display text-[var(--text-quote)] font-medium leading-[1.28] text-[#f9fcf4] [text-wrap:balance]" data-i18n="quote.body">
+              “A glacier never repeats the same fracture twice. When you lower a microphone into dark meltwater, you are listening to three centuries of trapped winter exhale in a single second.”
+            </p>
+            <footer class="quote-author-line mt-8 flex flex-wrap items-center justify-between gap-4" data-reveal>
+              <div>
+                <cite class="not-italic font-semibold text-[var(--color-accent)]" data-hover-float="wave" tabindex="0">
+                  Renji Mori
+                </cite>
+                <span class="mx-2 text-[#dde3f9]/40">·</span>
+                <span class="text-sm text-[#dde3f9]/80" data-i18n="quote.source">Svalbard Field Log No. 07</span>
+              </div>
+              <time class="font-mono-tabular text-xs text-[#dde3f9]/65" datetime="2025-12-19">19 Dec 2025</time>
+            </footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- 7. MONOGRAPHS & PRESSED VINYL ("On the Page" High-Contrast Archival Paper Frame) -->
+      <section id="editions" class="pb-24 pt-6" data-accent-zone="glacier">
+        <div class="mx-auto max-w-[1380px] px-6 lg:px-10">
+          <div class="paper-section overflow-hidden rounded-3xl p-8 shadow-2xl lg:p-14">
+            <div class="grid items-center gap-10 lg:grid-cols-12">
+              <div class="lg:col-span-6" data-reveal>
+                <p class="font-mono-tabular text-xs font-semibold uppercase tracking-[0.14em] text-[#4a5475]" data-i18n="editions.kicker">
+                  Print Monograph &amp; 180g Vinyl
+                </p>
+                <h2 class="mt-3 font-display text-[clamp(2.2rem,4.4vw,4rem)] font-bold leading-[1.02] tracking-tight text-[#1c233d]">
+                  <span class="split-reveal-line"><span class="split-reveal-inner" data-i18n="editions.title1">Books &amp; Vinyl</span></span>
+                  <span class="split-reveal-line"><span class="split-reveal-inner italic" data-i18n="editions.title2">on the page</span></span>
+                </h2>
+                <p class="mt-5 max-w-[50ch] text-base leading-relaxed text-[#4a5475]" data-i18n="editions.desc">
+                  Paired linen-bound field logs and heavy matte vinyl editions featuring spectral hand-drawings, microphone placement sketches, and unedited Side A/B field masters.
+                </p>
+
+                <!-- Clean interactive edition switcher -->
+                <div class="mt-7 divide-y divide-[#1c233d]/12 border-y border-[#1c233d]/12">
+                  <button
+                    type="button"
+                    data-open-tape="0"
+                    class="flex w-full cursor-pointer items-center justify-between py-3.5 text-left transition-colors hover:text-[#e36625]"
+                  >
+                    <span class="font-semibold text-[#1c233d]" data-i18n="editions.item1">Vol. I — Botanical Soundscapes &amp; Meadow LP</span>
+                    <span class="font-mono-tabular text-xs text-[#4a5475]">142 pp · 180g</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-open-tape="2"
+                    class="flex w-full cursor-pointer items-center justify-between py-3.5 text-left transition-colors hover:text-[#e36625]"
+                  >
+                    <span class="font-semibold text-[#1c233d]" data-i18n="editions.item2">Vol. II — Basalt Wind &amp; Sub-Glacial Plates</span>
+                    <span class="font-mono-tabular text-xs text-[#4a5475]">168 pp · Double LP</span>
+                  </button>
+                </div>
+
+                <div class="mt-8">
+                  <button
+                    id="open-commission-btn-2"
+                    type="button"
+                    class="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#1c233d] px-7 py-3.5 text-sm font-semibold text-[#f9fcf4] transition-colors hover:bg-[#e36625]"
+                    data-i18n="editions.cta"
+                  >
+                    Request Archival Box Set
+                  </button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6">
+                <div class="overflow-hidden rounded-2xl border border-[#1c233d]/12 bg-[#e6eadf]">
+                  <img
+                    src="/src/assets/images/kura_vinyl_monograph_1796782428439.jpg"
+                    alt="Open linen-bound field recording monograph beside indigo 180g vinyl sleeve and brass tuning fork"
+                    referrerpolicy="no-referrer"
+                    class="aspect-[4/3] w-full object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. FOOTER: SCROLL-PEELED SEAL + GIANT STICKER-BACKLIT DIRECTORY -->
+    <footer id="sectionFooter" class="bg-[#14192d] pb-16 pt-20 text-[#f9fcf4]" data-accent-zone="coral">
+      <div class="mx-auto max-w-[1380px] px-6 lg:px-10">
+        <!-- Scroll-peeled studio emblem -->
+        <div class="mb-14 text-center">
+          <div id="footer-peel-seal" class="peel-seal-wrap" aria-hidden="true">
+            <div class="peel-seal-unpeeled">
+              <span class="font-mono-tabular text-[10px] uppercase tracking-[0.2em]">KURA</span>
+              <span class="font-display text-lg font-bold">48k</span>
+            </div>
+            <div class="peel-seal-peeled">
+              <span class="font-mono-tabular text-[10px] uppercase tracking-[0.2em]">KYOTO</span>
+              <span class="font-display text-lg font-bold">2018</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-4">
+            <p class="font-display text-2xl font-bold tracking-tight text-[#f9fcf4]" data-i18n="brand">
+              Kura Acoustics
+            </p>
+            <p class="mt-3 max-w-[32ch] text-sm leading-relaxed text-[#dde3f9]/75" data-i18n="footer.about">
+              Field recording expedition archive and analog cinema foley vault operating between Kyoto and Reykjavik.
+            </p>
+          </div>
+
+          <!-- Giant Sticker-Backlit Directory (EXP-05) -->
+          <nav class="lg:col-span-8" aria-label="Footer directory">
+            <ul class="border-t border-[#f9fcf4]/14">
+              <li class="footer-dir-item">
+                <div class="footer-dir-bg">
+                  <img
+                    src="/src/assets/images/kura_glacier_hero_1796782424535.jpg"
+                    alt=""
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+                <a href="#tapes" class="footer-dir-label">
+                  <span class="font-display text-[var(--text-menu)] font-bold leading-none" data-i18n="dir.tapes">Field Tapes</span>
+                  <span class="font-mono-tabular text-xs text-[#dde3f9]/65">01</span>
+                </a>
+              </li>
+
+              <li class="footer-dir-item">
+                <div class="footer-dir-bg">
+                  <img
+                    src="/src/assets/images/kura_monsoon_foley_1796782427184.jpg"
+                    alt=""
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+                <a href="#studio" class="footer-dir-label">
+                  <span class="font-display text-[var(--text-menu)] font-bold leading-none" data-i18n="dir.foley">Foley Vault</span>
+                  <span class="font-mono-tabular text-xs text-[#dde3f9]/65">02</span>
+                </a>
+              </li>
+
+              <li class="footer-dir-item">
+                <div class="footer-dir-bg">
+                  <img
+                    src="/src/assets/images/kura_vinyl_monograph_1796782428439.jpg"
+                    alt=""
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+                <a href="#editions" class="footer-dir-label">
+                  <span class="font-display text-[var(--text-menu)] font-bold leading-none" data-i18n="dir.editions">Books &amp; Vinyl</span>
+                  <span class="font-mono-tabular text-xs text-[#dde3f9]/65">03</span>
+                </a>
+              </li>
+
+              <li class="footer-dir-item">
+                <div class="footer-dir-bg">
+                  <img
+                    src="/src/assets/images/kura_portrait_recordist_1796782427234.jpg"
+                    alt=""
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+                <a href="#dispatches" class="footer-dir-label">
+                  <span class="font-display text-[var(--text-menu)] font-bold leading-none" data-i18n="dir.dispatches">Dispatches</span>
+                  <span class="font-mono-tabular text-xs text-[#dde3f9]/65">04</span>
+                </a>
+              </li>
+
+              <li class="footer-dir-item">
+                <div class="footer-dir-bg">
+                  <img
+                    src="/src/assets/images/kura_volcano_wind_1796782427711.jpg"
+                    alt=""
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover"
+                  />
+                </div>
+                <button
+                  id="footer-commission-link"
+                  type="button"
+                  class="footer-dir-label w-full cursor-pointer text-left"
+                >
+                  <span class="font-display text-[var(--text-menu)] font-bold leading-none" data-i18n="dir.commission">Commission</span>
+                  <span class="font-mono-tabular text-xs text-[#dde3f9]/65">05</span>
+                </button>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[#f9fcf4]/12 pt-8 text-xs text-[#dde3f9]/65">
+          <div class="flex flex-wrap items-center gap-4">
+            <span>© Kura Acoustics 2026</span>
+            <span>·</span>
+            <span data-i18n="footer.rights">Kyoto · Reykjavik</span>
+          </div>
+          <button
+            id="lang-toggle-footer"
+            type="button"
+            class="cursor-pointer font-mono-tabular underline underline-offset-4 hover:text-[var(--color-accent)]"
+          >
+            Switch Language (中文 / EN)
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Pointer-Following Hover-Float Tactile Sticker -->
+    <div id="hover-float-badge" class="hover-float-badge" aria-hidden="true">
+      <div class="rounded-xl border-2 border-[#f9fcf4] bg-[#14192d] px-4 py-2.5 shadow-2xl">
+        <div class="flex items-center gap-2.5">
+          <span class="font-mono-tabular text-xs font-bold uppercase tracking-wider text-[var(--color-accent)]" id="hover-float-label">
+            -18 dBFS
+          </span>
+          <svg width="46" height="18" viewBox="0 0 46 18" fill="none">
+            <path
+              d="M1 9 Q6 2, 11 9 T21 9 T31 9 T41 9 L45 9"
+              stroke="#f9fcf4"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Field Tape Listening & Spec Drawer -->
+    <div
+      id="tape-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawer-title"
+      class="fixed inset-0 z-50 hidden justify-end bg-black/65 backdrop-blur-sm"
+    >
+      <div class="flex h-full w-full max-w-[540px] flex-col bg-[#14192d] text-[#f9fcf4] shadow-2xl border-l border-[#f9fcf4]/15">
+        <div class="flex items-center justify-between border-b border-[#f9fcf4]/14 px-6 py-5">
+          <div>
+            <p id="drawer-kicker" class="font-mono-tabular text-xs text-[var(--color-accent)]">TAPE 07 · FIELD ARCHIVE</p>
+            <h3 id="drawer-title" class="mt-0.5 font-display text-2xl font-bold">Glacier Cavern Hydrophone</h3>
+          </div>
+          <button
+            id="drawer-close-btn"
+            type="button"
+            aria-label="Close drawer"
+            class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-[#f9fcf4]/25 text-lg hover:bg-[var(--color-accent)] hover:text-[#14192d]"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+          <img
+            id="drawer-img"
+            src="/src/assets/images/kura_glacier_hero_1796782424535.jpg"
+            alt=""
+            referrerpolicy="no-referrer"
+            class="aspect-[16/10] w-full rounded-xl object-cover border border-[#f9fcf4]/15"
+          />
+
+          <p id="drawer-desc" class="text-sm leading-relaxed text-[#dde3f9]/85"></p>
+
+          <!-- Web Audio Ambient Player -->
+          <div class="rounded-xl border border-[#f9fcf4]/16 bg-[#1c233d] p-5">
+            <div class="flex items-center justify-between gap-4">
+              <div>
+                <p class="font-mono-tabular text-xs uppercase tracking-wider text-[var(--color-accent)]" data-i18n="drawer.audition">
+                  Synthesized Field Texture
+                </p>
+                <p id="audio-status-text" class="mt-1 text-sm font-medium text-[#f9fcf4]" data-i18n="drawer.ready">
+                  Ready for playback
+                </p>
+              </div>
+              <button
+                id="audio-toggle-btn"
+                type="button"
+                class="btn-accent-pill cursor-pointer whitespace-nowrap shrink-0"
+              >
+                Play Texture
+              </button>
+            </div>
+            <canvas id="audio-wave-canvas" width="460" height="58" class="mt-4 w-full rounded bg-[#14192d]/80"></canvas>
+          </div>
+
+          <!-- Hardware & Coordinates Table -->
+          <dl class="divide-y divide-[#f9fcf4]/12 border-y border-[#f9fcf4]/12 text-sm">
+            <div class="flex justify-between py-3">
+              <dt class="text-[#dde3f9]/65" data-i18n="spec.coords">Coordinates</dt>
+              <dd id="drawer-coords" class="font-mono-tabular text-[#f9fcf4]">78°13'N 15°38'E</dd>
+            </div>
+            <div class="flex justify-between py-3">
+              <dt class="text-[#dde3f9]/65" data-i18n="spec.rig">Microphone Rig</dt>
+              <dd id="drawer-rig" class="text-right text-[#f9fcf4]">Sennheiser MKH 8020 + Quartz Hydrophone</dd>
+            </div>
+            <div class="flex justify-between py-3">
+              <dt class="text-[#dde3f9]/65" data-i18n="spec.tape">Tape Stock</dt>
+              <dd id="drawer-stock" class="font-mono-tabular text-[#f9fcf4]">SM911 · 15 ips</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- Commission Session Inquiry Modal -->
+    <div
+      id="commission-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="commission-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+    >
+      <div class="w-full max-w-[520px] rounded-2xl border border-[#f9fcf4]/18 bg-[#14192d] p-7 text-[#f9fcf4] shadow-2xl">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="font-mono-tabular text-xs uppercase tracking-wider text-[var(--color-accent)]" data-i18n="modal.kicker">
+              Bespoke Foley &amp; Field Dispatch
+            </p>
+            <h3 id="commission-title" class="mt-1 font-display text-2xl font-bold" data-i18n="modal.title">
+              Commission a Recording Session
+            </h3>
+          </div>
+          <button
+            id="commission-close-btn"
+            type="button"
+            aria-label="Close modal"
+            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#f9fcf4]/25 hover:bg-[var(--color-accent)] hover:text-[#14192d]"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form id="commission-form" class="mt-6 space-y-4">
+          <div>
+            <label class="mb-1.5 block text-xs font-medium text-[#dde3f9]/80" for="comm-name" data-i18n="form.name">
+              Your Name or Production Studio
+            </label>
+            <input
+              id="comm-name"
+              type="text"
+              required
+              placeholder="e.g. A24 Sound Dept / Akira Sato"
+              class="w-full rounded-lg border border-[#f9fcf4]/20 bg-[#1c233d] px-3.5 py-2.5 text-sm text-[#f9fcf4] outline-none focus:border-[var(--color-accent)]"
+            />
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-xs font-medium text-[#dde3f9]/80" for="comm-scope" data-i18n="form.scope">
+              Session Scope
+            </label>
+            <select
+              id="comm-scope"
+              class="w-full rounded-lg border border-[#f9fcf4]/20 bg-[#1c233d] px-3.5 py-2.5 text-sm text-[#f9fcf4] outline-none focus:border-[var(--color-accent)]"
+            >
+              <option value="film" data-i18n="form.opt1">Feature Film Foley &amp; Custom Stems</option>
+              <option value="expedition" data-i18n="form.opt2">Remote Field Expedition Capture</option>
+              <option value="vinyl" data-i18n="form.opt3">Monograph + 180g Archival Box Set</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="mb-1.5 block text-xs font-medium text-[#dde3f9]/80" for="comm-notes" data-i18n="form.notes">
+              Acoustic Brief or Timeline
+            </label>
+            <textarea
+              id="comm-notes"
+              rows="3"
+              required
+              placeholder="Describe the sonic texture, spatial format, or delivery window..."
+              class="w-full rounded-lg border border-[#f9fcf4]/20 bg-[#1c233d] px-3.5 py-2.5 text-sm text-[#f9fcf4] outline-none focus:border-[var(--color-accent)]"
+            ></textarea>
+          </div>
+
+          <p id="commission-feedback" class="hidden rounded-lg bg-[#1c233d] px-4 py-3 text-sm text-[var(--color-accent)]"></p>
+
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <button
+              id="commission-cancel-btn"
+              type="button"
+              class="cursor-pointer rounded-full border border-[#f9fcf4]/20 px-5 py-2.5 text-sm text-[#dde3f9] hover:border-[#f9fcf4]"
+              data-i18n="form.cancel"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="btn-accent-pill cursor-pointer"
+              data-i18n="form.submit"
+            >
+              Send Brief
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

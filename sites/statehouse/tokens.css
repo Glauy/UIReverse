@@ -1,0 +1,21 @@
+:root {
+  /* Extracted directly from Statehouse Filings Framer CSS */
+  --sh-ivory: #eeece6;
+  --sh-linen: #e6e3db;
+  --sh-white: #ffffff;
+  --sh-ink: #1b2028;
+  --sh-slate: #49515c;
+  --sh-crimson: #7b2c34;
+  --sh-crimson-soft: #b95862;
+  --sh-crimson-tint: rgba(123, 44, 52, 0.1);
+  --sh-verified-green: #114520;
+  --sh-border: rgba(27, 32, 40, 0.14);
+
+  /* Editorial Serif & CJK Sans Pairing */
+  --font-serif: 'Noto Serif SC', 'Playfair Display', Georgia, serif;
+  --font-sans: 'Noto Sans SC', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-seal: cubic-bezier(0.16, 1, 0.3, 1);
+}

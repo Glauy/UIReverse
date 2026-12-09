@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--color-void);
+    color: var(--color-stone);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-void);
+    color: var(--color-stone);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-ivory);
+    color: var(--color-void);
+  }
+}
+
+.font-display-nice {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.font-mono-nice {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Signature 1: Dual-Difference Custom Cursor (Nice Underground exact geometry) */
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+.nice-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+html.cursor-active .nice-cursor {
+  opacity: 1;
+}
+
+.nice-cursor-dot,
+.nice-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.nice-cursor-dot {
+  width: 7px;
+  height: 7px;
+  background-color: var(--color-ivory);
+}
+
+.nice-cursor-ring {
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid rgba(255, 250, 235, 0.65);
+  transition: width 0.35s var(--ease-nice), height 0.35s var(--ease-nice), border-color 0.25s ease;
+}
+
+html.cursor-hover .nice-cursor-ring {
+  width: 34px;
+  height: 34px;
+  border-color: var(--color-ivory);
+}
+
+@media (pointer: coarse) {
+  .nice-cursor {
+    display: none !important;
+  }
+}
+
+/* Signature 2: Staggered 12-Col Display Stage */
+.stagger-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 1rem;
+}
+
+/* Signature 3: Fixed Vertical-RL Sound Edge Button (Footer__sound from nice.css) */
+.sound-edge-btn {
+  position: fixed;
+  right: 1.15rem;
+  bottom: 4.5rem;
+  z-index: 45;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  color: var(--color-stone);
+  transition: color 0.2s ease;
+}
+
+.sound-edge-btn:hover {
+  color: #ffffff;
+}
+
+.sound-wave-svg {
+  display: block;
+  overflow: hidden;
+}
+
+.sound-wave-amp {
+  transform-box: view-box;
+  transform-origin: center;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.sound-edge-btn[aria-pressed="false"] .sound-wave-amp {
+  transform: scaleX(0.08);
+}
+
+@keyframes sound-flow {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(18px); }
+}
+
+.sound-wave-path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2px;
+  stroke-linecap: round;
+  animation: sound-flow 3.8s linear infinite;
+}
+
+.sound-edge-btn[aria-pressed="false"] .sound-wave-path {
+  animation-play-state: paused;
+}
+
+/* Archive row hover bar */
+.work-row {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.work-row:hover,
+.work-row.is-active {
+  background-color: rgba(213, 209, 199, 0.055);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sound-wave-path { animation: none; }
+  .nice-cursor-ring,
+  .sound-wave-amp { transition: none !important; }
+}

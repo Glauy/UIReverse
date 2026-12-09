@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loamworks — Intermodal Rail &amp; Cold-Chain Waterfall Routing</title>
+    <meta
+      name="description"
+      content="Enrich manifests from 40+ rail yards and customs registries in a single waterfall dispatch sheet built for cold-chain teams."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- Top 3-Zone Warm Paper Header -->
+    <header class="sticky top-0 z-40 border-b border-[var(--clay-border-oat)] bg-[rgba(241,239,234,0.92)] backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-8 px-5 md:px-10">
+        <!-- Zone 1: Brand Wordmark + Hub Link -->
+        <div class="flex items-center gap-4 shrink-0">
+          <a href="/" class="font-mono-clay text-xs text-[var(--clay-muted)] hover:text-black whitespace-nowrap shrink-0" data-i18n="nav.hub"
+            >← Hub</a
+          >
+          <span class="h-4 w-px bg-[var(--clay-border-oat)]" aria-hidden="true"></span>
+          <a href="#top" class="font-display-clay text-xl font-extrabold text-[var(--clay-ink)] whitespace-nowrap shrink-0">
+            Loamworks
+          </a>
+        </div>
+
+        <!-- Zone 2: Clean Single-Line Nav -->
+        <nav class="hidden items-center gap-7 text-sm font-medium text-[var(--clay-muted)] md:flex" aria-label="Primary">
+          <a href="#waterfall" class="hover:text-[var(--clay-ink)] whitespace-nowrap shrink-0" data-i18n="nav.waterfall">Waterfall Lookup</a>
+          <a href="#bento" class="hover:text-[var(--clay-ink)] whitespace-nowrap shrink-0" data-i18n="nav.bento">Rail Grid</a>
+          <a href="#network" class="hover:text-[var(--clay-ink)] whitespace-nowrap shrink-0" data-i18n="nav.network">Yard Network</a>
+          <a href="#roles" class="hover:text-[var(--clay-ink)] whitespace-nowrap shrink-0" data-i18n="nav.roles">Freight Teams</a>
+        </nav>
+
+        <!-- Zone 3: Quick Palette ⌘K + Language + Primary Tactile CTA -->
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button
+            id="cmdTrigger"
+            type="button"
+            class="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-[var(--clay-border-oat)] bg-[var(--clay-white)] px-2.5 py-1.5 font-mono-clay text-xs text-[var(--clay-muted)] hover:border-[var(--clay-ink)] hover:text-[var(--clay-ink)] whitespace-nowrap shrink-0"
+          >
+            <span>⌘ K</span>
+          </button>
+          <button
+            id="langToggle"
+            type="button"
+            class="font-mono-clay rounded-lg border border-[var(--clay-border-oat)] bg-[var(--clay-white)] px-2.5 py-1.5 text-xs font-bold text-[var(--clay-ink)] hover:border-[var(--clay-ink)] whitespace-nowrap shrink-0"
+          >
+            中文
+          </button>
+          <a
+            href="#waterfall"
+            class="clay-tactile-btn bg-[var(--clay-citrus)] px-4 py-2 text-xs md:text-sm text-[var(--clay-ink)] whitespace-nowrap shrink-0"
+            data-i18n="nav.cta"
+          >
+            Test Waterfall
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section: Oversized Tight-Tracked Headline + Framed Photographic Stage -->
+      <section class="pt-12 pb-16 md:pt-20 md:pb-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="mx-auto max-w-4xl text-center">
+            <p class="font-mono-clay text-xs uppercase tracking-widest text-[var(--clay-pine)]" data-i18n="hero.kicker">
+              Intermodal Rail &amp; Thermal Freight Orchestration
+            </p>
+            <h1
+              class="font-display-clay mt-3 text-4xl font-extrabold leading-[1.02] text-[var(--clay-ink)] sm:text-6xl lg:text-[4.5rem]"
+              data-i18n="hero.title"
+            >
+              Build systems to route every freight corridor
+            </h1>
+            <p class="mx-auto mt-5 max-w-[58ch] text-base leading-relaxed text-[var(--clay-muted)] md:text-lg" data-i18n="hero.subtitle">
+              Query 40+ European port manifests, rail siding schedules, and cold-storage telemetry in one sequential waterfall table—without fragmented freight spreadsheets.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <a href="#waterfall" class="clay-tactile-btn bg-[var(--clay-pine)] px-6 py-3.5 text-sm md:text-base text-white whitespace-nowrap shrink-0" data-i18n="hero.primaryCta">
+                Run Live Shipment Lookup
+              </a>
+              <button
+                id="openCmdFromHero"
+                type="button"
+                class="clay-tactile-btn bg-[var(--clay-white)] px-5 py-3.5 text-sm md:text-base text-[var(--clay-ink)] whitespace-nowrap shrink-0"
+                data-i18n="hero.secondaryCta"
+              >
+                Open Route Search (⌘K)
+              </button>
+            </div>
+          </div>
+
+          <!-- Dashed Frame Container wrapping Photographic Rail Yard Canvas -->
+          <div class="clay-dashed-box mt-12 bg-[var(--clay-cream)] p-3 md:p-5">
+            <div class="relative aspect-[16/9] w-full overflow-hidden rounded-[22px] border border-[var(--clay-border-oat)] bg-[var(--clay-mint-soft)]">
+              <img
+                src="/src/assets/images/loamworks_rail_yard_1796806891431.jpg"
+                alt="Sunlit European intermodal freight rail terminal with forest-green and cream cargo containers aligned on steel tracks"
+                referrerpolicy="no-referrer"
+                class="h-full w-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden h-full w-full items-center justify-center bg-[var(--clay-mint-soft)] p-6">
+                <span class="font-display-clay text-xl font-bold text-[var(--clay-pine)]">Loamworks Intermodal Yard</span>
+              </div>
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-6 md:p-8 text-white">
+                <div class="flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <p class="font-mono-clay text-xs text-[var(--clay-citrus)]" data-i18n="hero.captionTag">ROTTERDAM · GRAZ CORRIDOR · LIVE TELEMETRY</p>
+                    <p class="mt-1 text-lg font-bold md:text-xl" data-i18n="hero.captionText">
+                      98.4% cold-chain slot verification before locomotive departure
+                    </p>
+                  </div>
+                  <span class="font-mono-clay text-xs text-white/85">42 RAIL OPERATORS CONNECTED</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Interactive Mechanic 1: Multi-Provider Waterfall Enrichment Table -->
+      <section id="waterfall" class="border-y border-[var(--clay-border-oat)] bg-[var(--clay-cream)] py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div class="max-w-2xl">
+              <p class="font-mono-clay text-xs font-bold uppercase tracking-wider text-[var(--clay-pine)]" data-i18n="wf.kicker">
+                01 · Waterfall Carrier Lookup
+              </p>
+              <h2 class="font-display-clay mt-2 text-3xl font-extrabold text-[var(--clay-ink)] md:text-4xl" data-i18n="wf.title">
+                Waterfall enrichment across 4 sequential rail &amp; customs sources
+              </h2>
+              <p class="mt-3 text-base text-[var(--clay-muted)]" data-i18n="wf.subtitle">
+                If port manifest API lacks berth clearance, Loamworks automatically cascades through rail operator registries, cold-crate sensors, and bonded customs brokers until verified.
+              </p>
+            </div>
+            <button
+              id="runWaterfallBtn"
+              type="button"
+              class="clay-tactile-btn bg-[var(--clay-citrus)] px-5 py-3 text-sm text-[var(--clay-ink)] whitespace-nowrap shrink-0"
+              data-i18n="wf.runBtn"
+            >
+              Run Waterfall Lookup
+            </button>
+          </div>
+
+          <!-- Shipment Selector Tabs -->
+          <div class="mt-8 flex flex-wrap gap-3">
+            <button type="button" class="clay-ship-tab clay-tactile-btn bg-[var(--clay-ink)] px-4 py-2 text-xs text-white whitespace-nowrap shrink-0" data-ship="tw884">
+              Container #TW-884 · Antwerp → Milan
+            </button>
+            <button type="button" class="clay-ship-tab clay-tactile-btn bg-white px-4 py-2 text-xs text-[var(--clay-ink)] whitespace-nowrap shrink-0" data-ship="kl209">
+              Cryo-Reefer #KL-209 · Rotterdam → Zurich
+            </button>
+            <button type="button" class="clay-ship-tab clay-tactile-btn bg-white px-4 py-2 text-xs text-[var(--clay-ink)] whitespace-nowrap shrink-0" data-ship="bd512">
+              Flatcar #BD-512 · Graz → Hamburg
+            </button>
+          </div>
+
+          <!-- Waterfall Interactive Result Sheet -->
+          <div class="mt-6 grid gap-6 lg:grid-cols-12">
+            <div class="rounded-[24px] border border-[var(--clay-border-oat)] bg-white p-6 lg:col-span-7">
+              <div class="flex items-center justify-between border-b border-[var(--clay-border-oat)] pb-3">
+                <span id="wfSelectedTitle" class="font-display-clay text-lg font-bold">Container #TW-884 · Antwerp → Milan</span>
+                <span id="wfStatusText" class="font-mono-clay text-xs font-bold text-[var(--clay-pine)]">Ready</span>
+              </div>
+
+              <div class="mt-4 grid gap-3" id="waterfallSteps">
+                <!-- Steps rendered dynamically -->
+              </div>
+            </div>
+
+            <!-- Tactile Crate Hardware Preview -->
+            <div class="flex flex-col justify-between rounded-[24px] border border-[var(--clay-border-oat)] bg-[var(--clay-peach)] p-6 lg:col-span-5">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[var(--clay-border-oat)] bg-white">
+                <img
+                  src="/src/assets/images/loamworks_coldchain_crate_1796806892779.jpg"
+                  alt="Insulated thermal cold-chain shipping crate with steel clasps and analog thermometer on oat surface"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="hidden h-full w-full items-center justify-center bg-[var(--clay-cream)] p-4">
+                  <span class="font-mono-clay text-xs">THERMAL TELEMETRY UNIT</span>
+                </div>
+              </div>
+              <div class="mt-5 grid grid-cols-2 gap-4 rounded-xl border border-[var(--clay-border-oat)] bg-white p-4">
+                <div>
+                  <span class="font-mono-clay block text-[11px] text-[var(--clay-muted)]" data-i18n="wf.metricTemp">CHAMBER TEMP</span>
+                  <strong id="wfTemp" class="font-mono-clay mt-1 block text-lg font-bold text-[var(--clay-pine)]">-18.4 °C</strong>
+                </div>
+                <div>
+                  <span class="font-mono-clay block text-[11px] text-[var(--clay-muted)]" data-i18n="wf.metricBerth">CLEARED BERTH</span>
+                  <strong id="wfBerth" class="font-mono-clay mt-1 block text-lg font-bold text-[var(--clay-ink)]">Track 07 · 14:20</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Interactive Mechanic 2: Asymmetric Flavor-Swatch Bento Grid -->
+      <section id="bento" class="py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="max-w-2xl">
+            <p class="font-mono-clay text-xs font-bold uppercase tracking-wider text-[var(--clay-pine)]" data-i18n="bento.kicker">
+              02 · Asymmetric Routing Bento
+            </p>
+            <h2 class="font-display-clay mt-2 text-3xl font-extrabold text-[var(--clay-ink)] md:text-4xl" data-i18n="bento.title">
+              Every yard play organized into vibrant modular tiles
+            </h2>
+          </div>
+
+          <div class="mt-10 grid gap-5 lg:grid-cols-12">
+            <!-- Large Deep Pine Swatch Tile -->
+            <article class="clay-bento-card flex flex-col justify-between bg-[var(--clay-pine)] p-8 text-white lg:col-span-7">
+              <div>
+                <span class="font-mono-clay text-xs text-[var(--clay-citrus)]">01 · AUTOMATED RE-ROUTING</span>
+                <h3 class="font-display-clay mt-3 text-2xl font-bold md:text-3xl" data-i18n="bento.c1Title">
+                  Instant locomotive swap detection across Alpine tunnels
+                </h3>
+                <p class="mt-3 max-w-lg text-sm leading-relaxed text-white/85" data-i18n="bento.c1Desc">
+                  When Gotthard or Brenner freight passes slow beyond 25 minutes, Loamworks shifts cold-chain cargo onto parallel diesel-hybrid sidings before thermal buffers drain.
+                </p>
+              </div>
+              <div class="mt-8 grid grid-cols-3 gap-4 border-t border-white/20 pt-5 font-mono-clay text-xs">
+                <div><strong class="block text-xl text-[var(--clay-citrus)]">14.2m</strong><span data-i18n="bento.stat1">Median Reroute</span></div>
+                <div><strong class="block text-xl text-white">99.1%</strong><span data-i18n="bento.stat2">Customs Match</span></div>
+                <div><strong class="block text-xl text-white">0</strong><span data-i18n="bento.stat3">Manual Emails</span></div>
+              </div>
+            </article>
+
+            <!-- Soft Lavender Support Tile -->
+            <article class="clay-bento-card flex flex-col justify-between bg-[var(--clay-lavender)] p-8 lg:col-span-5">
+              <div>
+                <span class="font-mono-clay text-xs text-[var(--clay-muted)]">02 · THERMAL LOGS</span>
+                <h3 class="font-display-clay mt-3 text-2xl font-bold text-[var(--clay-ink)]" data-i18n="bento.c2Title">
+                  Signed chamber seals every 90 seconds
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-[var(--clay-muted)]" data-i18n="bento.c2Desc">
+                  Sub-zero telemetry streams from independent wagon sensors verify uninterrupted glycol circulation across border handoffs.
+                </p>
+              </div>
+              <div class="mt-6 rounded-xl border border-[var(--clay-border-oat)] bg-white p-4 font-mono-clay text-xs">
+                SENSOR LOG #A401 · -18.4°C SEALED
+              </div>
+            </article>
+
+            <!-- Dashed Citrus Accent Tile -->
+            <article class="clay-bento-card clay-dashed-box flex flex-col justify-between bg-[var(--clay-citrus)] p-8 lg:col-span-4">
+              <div>
+                <span class="font-mono-clay text-xs font-bold text-[var(--clay-ink)]">03 · DOCK SLOT LOCK</span>
+                <h3 class="font-display-clay mt-3 text-2xl font-bold text-[var(--clay-ink)]" data-i18n="bento.c3Title">
+                  Zero idling at port cranes
+                </h3>
+              </div>
+              <p class="mt-4 text-sm leading-relaxed text-[var(--clay-ink)]/85" data-i18n="bento.c3Desc">
+                Pre-assign crane bays via API 4 hours prior to vessel discharge.
+              </p>
+            </article>
+
+            <!-- Coral Highlight Stat Tile -->
+            <article class="clay-bento-card flex flex-col justify-between bg-white p-8 lg:col-span-8">
+              <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+                <div class="max-w-md">
+                  <span class="font-mono-clay text-xs font-bold text-[var(--clay-coral)]">04 · CARBON &amp; TARIFF AUDIT</span>
+                  <h3 class="font-display-clay mt-3 text-2xl font-bold text-[var(--clay-ink)]" data-i18n="bento.c4Title">
+                    Automated EU border emissions &amp; axle weight filing
+                  </h3>
+                  <p class="mt-3 text-sm leading-relaxed text-[var(--clay-muted)]" data-i18n="bento.c4Desc">
+                    Compile Scope-3 rail savings certificates and CBAM border declarations directly from locomotive traction draw records.
+                  </p>
+                </div>
+                <div class="rounded-2xl bg-[var(--clay-coral)] p-6 text-white shrink-0">
+                  <span class="font-mono-clay block text-xs uppercase opacity-90" data-i18n="bento.c4Badge">Diesel Offset</span>
+                  <strong class="font-display-clay mt-1 block text-4xl font-extrabold">-74%</strong>
+                  <span class="font-mono-clay text-xs opacity-90">CO2e per ton-km</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Interactive Mechanic 3: Dual-Column Opposing Vertical Marquee -->
+      <section id="network" class="border-y border-[var(--clay-border-oat)] bg-[var(--clay-cream)] py-16 md:py-24">
+        <div class="mx-auto grid max-w-[1320px] items-center gap-12 px-5 md:px-10 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <p class="font-mono-clay text-xs font-bold uppercase tracking-wider text-[var(--clay-pine)]" data-i18n="net.kicker">
+              03 · Connected Yards &amp; Carriers
+            </p>
+            <h2 class="font-display-clay mt-2 text-3xl font-extrabold text-[var(--clay-ink)] md:text-4xl" data-i18n="net.title">
+              Live schedules from 42 European rail hubs in one query
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-[var(--clay-muted)]" data-i18n="net.subtitle">
+              No brittle EDI parsing or phone follow-ups. Hover over the counter-scrolling terminal towers to pause and inspect connected freight hubs.
+            </p>
+          </div>
+
+          <div class="marquee-stage relative grid h-[320px] grid-cols-2 gap-4 overflow-hidden rounded-[24px] border border-[var(--clay-border-oat)] bg-[var(--clay-paper)] p-4 lg:col-span-7">
+            <!-- Left Column Moving Up -->
+            <div class="overflow-hidden">
+              <div class="track-up flex flex-col gap-3">
+                <div class="rounded-xl border border-[var(--clay-border-oat)] bg-white p-4 font-mono-clay text-xs font-bold">ROTTERDAM MAASVLAKTE II</div>
+                <div class="rounded-xl border border-[var(--clay-border-oat)] bg-[var(--clay-mint-soft)] p-4 font-mono-clay text-xs font-bold">BASEL KLEINHÜNINGEN</div>
+                <div class="rounded-xl border border-[var(--clay-border-oat)] bg-white p-4 font-mono-clay text-xs font-bold">ANTWERP RIGHT BANK</div>
+                <div class="rounded-xl border border-[var(--clay-border-oat)] bg-[var(--clay-peach)] p-4 font-mono-clay text-xs font-bold">MILANO SMISTAMENTO</div>
+                <div class="rounded-xl border border-[var(--clay-border-oat)] bg-white p-4 font-mono-clay text-xs font-bold">ROTTERDAM MAASVLAKTE II</div>
+                <div class="rounded-xl border border-[var(--clay-border-oat)] bg-[var(--clay-mint-soft)] p-4 font-mono-clay text-xs font-bold">BASEL KLEINHÜNINGEN</div>
+                <div class="rounded-xl border border-[var(--clay-border-oat)] bg-white p-4 font-mono-clay text-xs font-bold">ANTWERP RIGHT BANK</div>
+                <div class="rounded-xl border border-[var(--clay-border-oat)] bg-[var(--clay-peach)] p-4 font-mono-clay text-xs font-bold">MILANO SMISTAMENTO</div>
+              </div>
+            </div>
+
+            <!-- Right Column Moving Down -->
+            <div class="overflow-hidden">
+              <div class="track-down flex flex-col gap-3">
+                <div class="rounded-xl border border-[var(--clay-border-oat)] bg-[var(--clay-lavender)] p-4 font-mono-clay text-xs font-bold">HAMBURG WALTERSHOF</div>
+                <div class="rounded-xl border border-[var(--clay-border-oat)] bg-white p-4 font-mono-clay text-xs font-bold">GRAZ CARGO CENTER</div>
+                <div class="rounded-xl border border-[var(--clay-border-oat)] bg-[var(--clay-citrus)] p-4 font-mono-clay text-xs font-bold">ZURICH LIMMAT HUB</div>
+                <div class="rounded-xl border border-[var(--clay-border-oat)] bg-white p-4 font-mono-clay text-xs font-bold">GDANSK DEEPWATER RAIL</div>
+                <div class="rounded-xl border border-[var(--clay-border-oat)] bg-[var(--clay-lavender)] p-4 font-mono-clay text-xs font-bold">HAMBURG WALTERSHOF</div>
+                <div class="rounded-xl border border-[var(--clay-border-oat)] bg-white p-4 font-mono-clay text-xs font-bold">GRAZ CARGO CENTER</div>
+                <div class="rounded-xl border border-[var(--clay-border-oat)] bg-[var(--clay-citrus)] p-4 font-mono-clay text-xs font-bold">ZURICH LIMMAT HUB</div>
+                <div class="rounded-xl border border-[var(--clay-border-oat)] bg-white p-4 font-mono-clay text-xs font-bold">GDANSK DEEPWATER RAIL</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Freight Team Role Switcher -->
+      <section id="roles" class="py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <h2 class="font-display-clay text-3xl font-extrabold text-[var(--clay-ink)] md:text-4xl" data-i18n="roles.title">
+            Built for every hand along the steel corridor
+          </h2>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button type="button" class="clay-role-tab clay-tactile-btn bg-[var(--clay-pine)] px-4 py-2 text-xs text-white whitespace-nowrap shrink-0" data-role="dispatch" data-i18n="roles.t1">
+              Rail Dispatchers
+            </button>
+            <button type="button" class="clay-role-tab clay-tactile-btn bg-white px-4 py-2 text-xs text-[var(--clay-ink)] whitespace-nowrap shrink-0" data-role="coldchain" data-i18n="roles.t2">
+              Cold-Chain QA
+            </button>
+            <button type="button" class="clay-role-tab clay-tactile-btn bg-white px-4 py-2 text-xs text-[var(--clay-ink)] whitespace-nowrap shrink-0" data-role="customs" data-i18n="roles.t3">
+              Customs Brokers
+            </button>
+          </div>
+
+          <div id="rolePanel" class="mt-6 rounded-[24px] border border-[var(--clay-border-oat)] bg-white p-8 md:p-10">
+            <h3 id="roleHeadline" class="font-display-clay text-2xl font-bold text-[var(--clay-ink)]">
+              Orchestrate block trains without 12 browser tabs
+            </h3>
+            <p id="roleDesc" class="mt-3 max-w-2xl text-base leading-relaxed text-[var(--clay-muted)]">
+              Merge locomotive GPS telemetry with marshaling yard availability inside one live waterfall grid. Reserve backup diesel traction automatically when electric substations undergo maintenance.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Tactile ⌘K Quick Command Palette Modal -->
+    <div id="cmdModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="cmdHeading">
+      <div class="w-full max-w-lg rounded-[24px] border-2 border-[var(--clay-ink)] bg-[var(--clay-paper)] p-5 shadow-[-8px_8px_0_#1d2026]">
+        <div class="flex items-center justify-between border-b border-[var(--clay-border-oat)] pb-3">
+          <h3 id="cmdHeading" class="font-mono-clay text-xs font-bold uppercase text-[var(--clay-ink)]" data-i18n="cmd.title">
+            LOAMWORKS QUICK COMMANDS
+          </h3>
+          <button id="closeCmdBtn" type="button" class="font-mono-clay rounded border border-[var(--clay-ink)] bg-white px-2 py-0.5 text-xs font-bold">
+            ESC
+          </button>
+        </div>
+        <div class="mt-4 grid gap-2">
+          <a href="#waterfall" class="cmd-jump flex items-center justify-between rounded-xl border border-[var(--clay-border-oat)] bg-white px-4 py-3 text-sm font-semibold hover:bg-[var(--clay-citrus)]">
+            <span data-i18n="cmd.item1">Run Multi-Source Waterfall Lookup</span>
+            <span class="font-mono-clay text-xs">↵</span>
+          </a>
+          <a href="#bento" class="cmd-jump flex items-center justify-between rounded-xl border border-[var(--clay-border-oat)] bg-white px-4 py-3 text-sm font-semibold hover:bg-[var(--clay-citrus)]">
+            <span data-i18n="cmd.item2">Inspect Alpine Re-Routing Bento</span>
+            <span class="font-mono-clay text-xs">↵</span>
+          </a>
+          <a href="#network" class="cmd-jump flex items-center justify-between rounded-xl border border-[var(--clay-border-oat)] bg-white px-4 py-3 text-sm font-semibold hover:bg-[var(--clay-citrus)]">
+            <span data-i18n="cmd.item3">Browse 42 Connected Rail Hubs</span>
+            <span class="font-mono-clay text-xs">↵</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <footer class="border-t border-[var(--clay-border-oat)] bg-[var(--clay-cream)] py-10">
+      <div class="mx-auto flex max-w-[1320px] flex-col justify-between gap-4 px-5 text-xs text-[var(--clay-muted)] sm:flex-row sm:items-center md:px-10">
+        <span class="font-bold text-[var(--clay-ink)]">Loamworks · Intermodal Rail &amp; Cold-Chain Orchestrator</span>
+        <div class="flex items-center gap-6">
+          <a href="#waterfall" class="hover:text-black">Waterfall Lookup</a>
+          <a href="#bento" class="hover:text-black">Routing Bento</a>
+          <a href="/" class="hover:text-black">UI Reverse Hub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

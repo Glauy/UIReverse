@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Folio.press — Permanent Space for Bookbinders &amp; Printmakers</title>
+    <meta
+      name="description"
+      content="More than a link-in-bio — an open Bento portfolio and instant print edition desk for independent bookbinders and Risograph printmakers."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- Top 3-Zone Header matching Portrait minimal header -->
+    <header class="sticky top-0 z-40 border-b border-[var(--fp-border)] bg-white/88 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-6 px-5 md:px-10">
+        <div class="flex items-center gap-4">
+          <a href="/" class="font-mono-fp text-xs text-[var(--fp-muted)] hover:text-black" data-i18n="nav.hub"
+            >← Index</a
+          >
+          <span class="h-3.5 w-px bg-[var(--fp-border)]" aria-hidden="true"></span>
+          <a href="#top" class="text-base font-semibold tracking-tight">Folio.press</a>
+        </div>
+
+        <nav class="hidden items-center gap-7 text-sm font-medium text-[var(--fp-muted)] md:flex" aria-label="Primary">
+          <a href="#canvas-builder" class="hover:text-black" data-i18n="nav.canvas">Bento Builder</a>
+          <a href="#proximity" class="hover:text-black" data-i18n="nav.tools">Crafts Matrix</a>
+          <a href="#commerce" class="hover:text-black" data-i18n="nav.commerce">Edition Desk</a>
+          <a href="#plus" class="hover:text-black" data-i18n="nav.plus">Press Plus</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button
+            id="lang-toggle"
+            type="button"
+            class="font-mono-fp rounded-full border border-[var(--fp-border)] px-3 py-1.5 text-xs hover:border-black"
+          >
+            EN / 中文
+          </button>
+          <a
+            href="#claim-handle"
+            class="fp-pill rounded-full bg-[var(--fp-ink)] px-4 py-2 text-xs font-medium text-white shadow-sm hover:bg-black"
+            data-i18n="nav.signup"
+          >
+            Claim Press URL
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO: Portrait Centered Identity Statement + Interactive Handle Claim Input -->
+      <section id="claim-handle" class="mx-auto max-w-[960px] px-5 pb-12 pt-14 text-center md:pt-20">
+        <p class="font-mono-fp mb-3 text-xs text-[var(--fp-muted)]" data-i18n="hero.kicker">
+          THE TOOLS BINDERS ALREADY USE — WITHOUT ALGORITHM NOISE
+        </p>
+
+        <h1 class="text-[clamp(2.4rem,5.2vw,4.4rem)] font-semibold leading-[1.08] tracking-[-0.03em]">
+          <span data-i18n="hero.your">Your</span>
+          <span class="font-serif-fp italic font-medium text-[1.12em]" data-i18n="hero.forever">forever</span>
+          <span data-i18n="hero.space">press shelf for every edition you bind.</span>
+        </h1>
+
+        <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[var(--fp-muted)]" data-i18n="hero.sub">
+          More than a static link list — a tactile Bento portfolio to share Riso proofs, stitch patterns, colophon
+          essays, and small-batch editions in minutes.
+        </p>
+
+        <!-- Interactive Handle Reservation Pill Bar (Portrait `portrait.so/` exact UX) -->
+        <form
+          id="handle-form"
+          class="mx-auto mt-8 flex max-w-md items-center rounded-full border border-[var(--fp-border)] bg-[var(--fp-surface)] p-1.5 shadow-sm focus-within:border-black"
+        >
+          <span class="font-mono-fp pl-4 text-sm text-[var(--fp-muted)]">folio.press/</span>
+          <input
+            id="handle-input"
+            type="text"
+            value="maren-lund"
+            aria-label="Choose your Folio Press handle"
+            class="font-mono-fp min-w-0 flex-1 bg-transparent px-1 text-sm font-medium text-[var(--fp-ink)] outline-none"
+          />
+          <button
+            type="submit"
+            class="fp-pill rounded-full bg-[var(--fp-ink)] px-5 py-2.5 text-xs font-medium text-white hover:bg-black"
+            data-i18n="hero.claimBtn"
+          >
+            Claim
+          </button>
+        </form>
+        <p id="handle-status" aria-live="polite" class="font-mono-fp mt-3 text-xs text-[var(--fp-green)]">
+          ✓ folio.press/maren-lund is ready to publish
+        </p>
+
+        <div class="mt-4">
+          <a
+            href="./analysis-report.md"
+            target="_blank"
+            rel="noopener"
+            class="font-mono-fp text-xs text-[var(--fp-muted)] underline underline-offset-4 hover:text-black"
+            data-i18n="hero.report"
+            >UI Dissection Report ↗</a
+          >
+        </div>
+      </section>
+
+      <!-- SIGNATURE 1: Interactive Live Bento Grid Composer (Image / Quote / Link / Reset Toolbar + Irregular Spans) -->
+      <section id="canvas-builder" class="mx-auto max-w-[1060px] px-5 pb-20">
+        <!-- Floating Composer Controls (Portrait Add Image / Add Note / Add Link bar) -->
+        <div class="mb-6 flex flex-wrap items-center justify-center gap-2.5">
+          <button
+            type="button"
+            data-add="print"
+            class="fp-pill rounded-full border border-[var(--fp-border)] bg-white px-4 py-2 text-xs font-medium shadow-xs hover:border-black"
+            data-i18n="builder.addPrint"
+          >
+            + Add Riso Proof
+          </button>
+          <button
+            type="button"
+            data-add="colophon"
+            class="fp-pill rounded-full border border-[var(--fp-border)] bg-white px-4 py-2 text-xs font-medium shadow-xs hover:border-black"
+            data-i18n="builder.addNote"
+          >
+            + Add Colophon Note
+          </button>
+          <button
+            type="button"
+            data-add="link"
+            class="fp-pill rounded-full border border-[var(--fp-border)] bg-white px-4 py-2 text-xs font-medium shadow-xs hover:border-black"
+            data-i18n="builder.addLink"
+          >
+            + Add Workshop Link
+          </button>
+          <button
+            id="reset-bento-btn"
+            type="button"
+            class="font-mono-fp rounded-full px-3 py-2 text-xs text-[var(--fp-muted)] hover:text-black"
+            data-i18n="builder.reset"
+          >
+            Reset Grid
+          </button>
+        </div>
+
+        <div
+          id="bento-grid"
+          class="grid auto-rows-[190px] grid-cols-2 gap-4 md:auto-rows-[210px] lg:grid-cols-4 lg:gap-5"
+        >
+          <!-- Dynamic irregular Bento Tiles injected by main.js -->
+        </div>
+      </section>
+
+      <!-- SIGNATURE 2: Cursor Proximity-Scaling Craft Medium Constellation (`OneSimpleLink_logoScale` exact mechanic) -->
+      <section id="proximity" class="border-y border-[var(--fp-border)] bg-[var(--fp-surface)] py-20 md:py-24">
+        <div class="proximity-stage mx-auto flex max-w-[960px] flex-col items-center justify-center px-5 text-center" id="proximity-stage">
+          <!-- Floating Corner/Perimeter Material Badges scaling dynamically near cursor -->
+          <div class="prox-badge left-[6%] top-[10%] hidden h-12 w-12 items-center justify-center rounded-xl border border-black/10 bg-white shadow-sm md:flex font-mono-fp text-[10px] font-semibold">
+            RISO
+          </div>
+          <div class="prox-badge right-[8%] top-[14%] hidden h-12 w-12 items-center justify-center rounded-xl bg-[#ea580c] text-white shadow-sm md:flex font-mono-fp text-[10px] font-semibold">
+            SEWN
+          </div>
+          <div class="prox-badge left-[12%] bottom-[12%] hidden h-12 w-12 items-center justify-center rounded-xl bg-[#111827] text-white shadow-sm md:flex font-mono-fp text-[10px] font-semibold">
+            FOIL
+          </div>
+          <div class="prox-badge right-[10%] bottom-[14%] hidden h-12 w-12 items-center justify-center rounded-xl bg-[#2563eb] text-white shadow-sm md:flex font-mono-fp text-[10px] font-semibold">
+            LINO
+          </div>
+          <div class="prox-badge left-[3%] top-[48%] hidden h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-amber-100 text-amber-900 shadow-xs lg:flex font-mono-fp text-[10px] font-semibold">
+            300g
+          </div>
+          <div class="prox-badge right-[3%] top-[48%] hidden h-11 w-11 items-center justify-center rounded-xl border border-black/10 bg-emerald-100 text-emerald-900 shadow-xs lg:flex font-mono-fp text-[10px] font-semibold">
+            SOY
+          </div>
+
+          <p class="font-mono-fp mb-3 text-xs uppercase text-[var(--fp-muted)]" data-i18n="prox.kicker">
+            MOVE POINTER TO TEST PROXIMITY CONSTELLATION
+          </p>
+          <h2 class="max-w-xl text-3xl font-semibold leading-tight tracking-tight md:text-5xl" data-i18n="prox.title">
+            Print notes, stitch diagrams, and editions — in one place.
+          </h2>
+          <p class="mt-4 max-w-md text-sm text-[var(--fp-muted)]" data-i18n="prox.sub">
+            Works cleanly alongside your custom studio domain without forcing readers through five fractured apps.
+          </p>
+        </div>
+      </section>
+
+      <!-- SIGNATURE 3: Instant Edition Settlement Preview Card ("Creator Commerce / Instant Dollar Settlement") -->
+      <section id="commerce" class="mx-auto max-w-[1060px] px-5 py-20 md:py-28">
+        <div class="grid items-center gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="font-mono-fp text-xs uppercase text-[var(--fp-blue)]" data-i18n="comm.kicker">
+              DIRECT STUDIO SETTLEMENT · 0% PLATFORM CUT
+            </p>
+            <h2 class="mt-2 text-3xl font-semibold leading-tight tracking-tight md:text-4xl" data-i18n="comm.title">
+              Turn printed monographs straight into studio funding.
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-[var(--fp-muted)]" data-i18n="comm.sub">
+              Attach an acquisition card directly inside your Bento grid. Readers check out in two taps — proceeds
+              land directly in your press balance without marketplace fees.
+            </p>
+
+            <!-- Studio Wallet Balance Display (Mirroring Rowan Blake $421.67 Card) -->
+            <div class="mt-8 flex items-center justify-between rounded-2xl border border-[var(--fp-border)] bg-[var(--fp-surface)] p-5">
+              <div>
+                <span class="font-mono-fp block text-[11px] text-[var(--fp-muted)]">MAREN LUND · PRESS BALANCE</span>
+                <span id="studio-balance" class="font-mono-fp mt-1 block text-3xl font-semibold">$342.00</span>
+              </div>
+              <button
+                id="reset-balance-btn"
+                type="button"
+                class="font-mono-fp rounded-full border border-[var(--fp-border)] bg-white px-3 py-1.5 text-xs hover:border-black"
+                data-i18n="comm.playAgain"
+              >
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="bento-tile overflow-hidden bg-white p-5 shadow-md">
+              <img
+                src="/src/assets/images/folio_riso_prints_1796806404831.jpg"
+                alt="Hand-stitched Risograph geometry booklet stack"
+                referrerpolicy="no-referrer"
+                class="aspect-[4/3] w-full rounded-xl object-cover"
+              />
+              <div class="mt-5 flex items-center justify-between gap-4">
+                <div>
+                  <span class="font-mono-fp text-[11px] text-[var(--fp-muted)]">LIMITED PRINT · 150 COPIES</span>
+                  <h3 class="text-lg font-semibold" data-i18n="comm.productTitle">Red Thread Stitched Monograph</h3>
+                </div>
+                <span class="font-mono-fp text-lg font-semibold">$18</span>
+              </div>
+              <button
+                id="buy-zine-btn"
+                type="button"
+                class="fp-pill mt-5 w-full rounded-full bg-[var(--fp-ink)] py-3 text-xs font-medium text-white hover:bg-black"
+                data-i18n="comm.buyBtn"
+              >
+                Acquire Zine · Settle Instantly
+              </button>
+              <p id="settle-msg" aria-live="polite" class="font-mono-fp mt-2.5 min-h-4 text-center text-xs text-[var(--fp-green)]"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Plus & Custom Domain Strip -->
+      <section id="plus" class="border-t border-[var(--fp-border)] bg-[var(--fp-surface)] py-16">
+        <div class="mx-auto grid max-w-[1060px] gap-6 px-5 md:grid-cols-3">
+          <div class="rounded-2xl border border-[var(--fp-border)] bg-white p-6">
+            <h3 class="text-base font-semibold" data-i18n="plus.p1Title">Link custom domain</h3>
+            <p class="mt-2 text-sm text-[var(--fp-muted)]" data-i18n="plus.p1Desc">
+              Point marenlund.studio straight to your Bento canvas with zero DNS headache.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-[var(--fp-border)] bg-white p-6">
+            <h3 class="text-base font-semibold" data-i18n="plus.p2Title">Open Riso proofs</h3>
+            <p class="mt-2 text-sm text-[var(--fp-muted)]" data-i18n="plus.p2Desc">
+              Export print-ready PDF proofs and stitch instructions directly from uploaded tiles.
+            </p>
+          </div>
+          <div class="rounded-2xl border border-[var(--fp-border)] bg-white p-6">
+            <h3 class="text-base font-semibold" data-i18n="plus.p3Title">Portable open graph</h3>
+            <p class="mt-2 text-sm text-[var(--fp-muted)]" data-i18n="plus.p3Desc">
+              No platform lock-in: download your entire JSON folio archive in one tap anytime.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-[var(--fp-border)] bg-white py-10">
+      <div class="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-4 px-5 text-xs text-[var(--fp-muted)] md:px-10">
+        <span>Folio.press · Independent Printmakers Network · Recreation of Portrait.so</span>
+        <div class="flex gap-6">
+          <a href="/" class="hover:text-black" data-i18n="footer.hub">Archive Hub</a>
+          <a href="./analysis-report.md" target="_blank" rel="noopener" class="hover:text-black" data-i18n="footer.report"
+            >UI Analysis Report ↗</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

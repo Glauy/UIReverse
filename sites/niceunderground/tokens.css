@@ -1,0 +1,14 @@
+:root {
+  --color-void: #070707;
+  --color-surface: #0f0f0e;
+  --color-stone: #d5d1c7;
+  --color-stone-dim: rgba(213, 209, 199, 0.52);
+  --color-ivory: #fffaeb;
+  --color-grid: rgba(213, 209, 199, 0.14);
+
+  --font-display: "Syne", "Space Grotesk", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --ease-nice: cubic-bezier(0.16, 1, 0.3, 1);
+}

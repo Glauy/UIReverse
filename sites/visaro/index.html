@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PULSEPATH 脉准注册所 — 医疗器械与数字疗法全球临床合规注册平台</title>
+    <meta
+      name="description"
+      content="面向中国高端医疗硬件、手术机器人与 AI 数字疗法团队的 NMPA 三类、FDA 510(k) 与 EU MDR 一站式临床合规注册顾问。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- 3-Zone Top Navigation Contract -->
+    <header class="sticky top-0 z-40 border-b border-[var(--vp-border)] bg-[rgba(250,247,243,0.92)] backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-8 px-5 md:px-10">
+        <!-- Zone 1: Brand Wordmark -->
+        <div class="flex items-center gap-4 shrink-0">
+          <a
+            href="/"
+            class="font-mono-vp text-xs text-[var(--vp-ink-muted)] hover:text-[var(--vp-ink)] whitespace-nowrap shrink-0"
+            data-i18n="nav.hub"
+          >
+            ← 返回合集
+          </a>
+          <span class="h-4 w-px bg-[var(--vp-border)]" aria-hidden="true"></span>
+          <a
+            href="#top"
+            class="text-lg font-extrabold tracking-tight text-[var(--vp-ink)] whitespace-nowrap shrink-0"
+            data-i18n="nav.brand"
+          >
+            PULSEPATH 脉准
+          </a>
+        </div>
+
+        <!-- Zone 2: Clean Single-Line Links -->
+        <nav class="hidden items-center gap-7 text-sm font-medium text-[var(--vp-ink-muted)] md:flex" aria-label="Primary">
+          <a href="#diagnosis" class="hover:text-[var(--vp-ink)] whitespace-nowrap shrink-0" data-i18n="nav.diagnosis">发补诊断</a>
+          <a href="#pathways" class="hover:text-[var(--vp-ink)] whitespace-nowrap shrink-0" data-i18n="nav.pathways">注册路径</a>
+          <a href="#process" class="hover:text-[var(--vp-ink)] whitespace-nowrap shrink-0" data-i18n="nav.process">四步流转</a>
+          <a href="#cases" class="hover:text-[var(--vp-ink)] whitespace-nowrap shrink-0" data-i18n="nav.cases">获批实录</a>
+        </nav>
+
+        <!-- Zone 3: Language Toggle + Primary Terracotta CTA -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            id="langToggle"
+            type="button"
+            class="font-mono-vp cursor-pointer rounded-full border border-[var(--vp-border)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--vp-ink)] hover:border-[var(--vp-ink)] whitespace-nowrap shrink-0"
+          >
+            EN
+          </button>
+          <a
+            href="#assess"
+            class="vp-btn-primary px-4 py-2 text-xs md:text-sm whitespace-nowrap shrink-0"
+            data-i18n="nav.cta"
+          >
+            免费路线评估
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section + Adjacent Proof Strip + Live Docket Ticker -->
+      <section class="pt-10 pb-12 md:pt-14 md:pb-16">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="grid items-stretch gap-10 lg:grid-cols-12">
+            <!-- Left Typography Column -->
+            <div class="flex flex-col justify-center lg:col-span-6">
+              <p class="font-mono-vp text-xs font-semibold tracking-wider text-[var(--vp-sage)]" data-i18n="hero.kicker">
+                ISO 13485 · NMPA · FDA 510(k) · EU MDR · 覆盖 32 国临床准入
+              </p>
+              <h1 class="headline-balance mt-3 text-4xl font-extrabold leading-[1.06] tracking-tight text-[var(--vp-ink)] sm:text-5xl lg:text-[3.75rem]">
+                <span data-i18n="hero.titleLead">让精密医疗创新，更快抵达</span>
+                <em class="font-serif-vp italic font-semibold text-[var(--vp-accent)]" data-i18n="hero.titleAccent">合法上市</em>
+              </h1>
+              <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-[var(--vp-ink-muted)]" data-i18n="hero.subtitle">
+                从第一份分类界定问询到最终拿到注册证，一位资深前审评背景顾问全程统筹，告别外包层层转包、重复型检返工与动辄半年的发补延误。
+              </p>
+
+              <div class="mt-7 flex flex-wrap items-center gap-3.5">
+                <a href="#assess" class="vp-btn-primary px-6 py-3 text-sm whitespace-nowrap shrink-0" data-i18n="hero.primaryCta">
+                  预约 30 分钟路线预审
+                </a>
+                <a href="#process" class="vp-btn-outline px-6 py-3 text-sm whitespace-nowrap shrink-0" data-i18n="hero.secondaryCta">
+                  查看四步取证流转
+                </a>
+              </div>
+
+              <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--vp-border)] pt-5 text-xs text-[var(--vp-ink-muted)]">
+                <span>
+                  <strong class="font-mono-vp text-base font-bold text-[var(--vp-ink)]">98.3%</strong>
+                  <span data-i18n="hero.proof1"> 首次发补通过率 (2026)</span>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  <strong class="font-mono-vp text-base font-bold text-[var(--vp-ink)]">420+</strong>
+                  <span data-i18n="hero.proof2"> 获批三类与 FDA 证照</span>
+                </span>
+                <span aria-hidden="true">·</span>
+                <span data-i18n="hero.proof3">支持创新器械绿色通道</span>
+              </div>
+            </div>
+
+            <!-- Right Documentary Hardware Verification Photography -->
+            <div class="lg:col-span-6">
+              <div class="h-full overflow-hidden rounded-[22px] border border-[var(--vp-border)] bg-white p-2.5">
+                <div class="aspect-[16/10] w-full overflow-hidden rounded-[14px] bg-[var(--vp-surface)] lg:h-full">
+                  <img
+                    src="/src/assets/images/pulsepath_medtech_lab_1796816353739.jpg"
+                    alt="精密钛合金腔镜传感器原型、游标卡尺与 ISO 13485 合规图纸"
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="hidden h-full w-full items-center justify-center p-6 text-[var(--vp-ink)]">
+                    <span class="font-bold">PULSEPATH · 医疗器械合规检验实验室</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Signature Visaro Live Docket Ticker Strip -->
+          <div class="vp-marquee-wrap mt-10 overflow-hidden rounded-[14px] border border-[var(--vp-border)] bg-white py-3">
+            <div class="mb-2 flex items-center justify-between px-4 text-[11px] font-mono-vp text-[var(--vp-ink-subtle)]">
+              <span data-i18n="ticker.label">近期真实放行卷宗 · 今日同步更新（悬停暂停细读）</span>
+              <span>NMPA / FDA / MDR</span>
+            </div>
+            <div class="vp-marquee-track flex items-center gap-6 px-4 text-xs">
+              <div class="flex items-center gap-3 whitespace-nowrap rounded-lg bg-[var(--vp-surface)] px-3.5 py-2">
+                <strong class="text-[var(--vp-ink)]" data-i18n="ticker.c1">微创腔镜超声刀 · NMPA 三类</strong>
+                <span class="font-mono-vp text-[var(--vp-ink-muted)]" data-i18n="ticker.t1">11 周获批</span>
+                <span class="font-semibold text-[var(--vp-sage)]" data-i18n="ticker.status">✓ 已发证</span>
+              </div>
+              <div class="flex items-center gap-3 whitespace-nowrap rounded-lg bg-[var(--vp-surface)] px-3.5 py-2">
+                <strong class="text-[var(--vp-ink)]" data-i18n="ticker.c2">AI 眼底筛查软件 · FDA 510(k)</strong>
+                <span class="font-mono-vp text-[var(--vp-ink-muted)]" data-i18n="ticker.t2">9 周获批</span>
+                <span class="font-semibold text-[var(--vp-sage)]" data-i18n="ticker.status">✓ 已发证</span>
+              </div>
+              <div class="flex items-center gap-3 whitespace-nowrap rounded-lg bg-[var(--vp-surface)] px-3.5 py-2">
+                <strong class="text-[var(--vp-ink)]" data-i18n="ticker.c3">可降解镁合金骨钉 · EU MDR</strong>
+                <span class="font-mono-vp text-[var(--vp-ink-muted)]" data-i18n="ticker.t3">14 周获批</span>
+                <span class="font-semibold text-[var(--vp-sage)]" data-i18n="ticker.status">✓ 已发证</span>
+              </div>
+              <div class="flex items-center gap-3 whitespace-nowrap rounded-lg bg-[var(--vp-surface)] px-3.5 py-2">
+                <strong class="text-[var(--vp-ink)]" data-i18n="ticker.c4">便携式脑电监测仪 · 日本 PMDA</strong>
+                <span class="font-mono-vp text-[var(--vp-ink-muted)]" data-i18n="ticker.t4">10 周获批</span>
+                <span class="font-semibold text-[var(--vp-sage)]" data-i18n="ticker.status">✓ 已发证</span>
+              </div>
+              <div class="flex items-center gap-3 whitespace-nowrap rounded-lg bg-[var(--vp-surface)] px-3.5 py-2">
+                <strong class="text-[var(--vp-ink)]" data-i18n="ticker.c5">连续动态血糖传感器 · 新加坡 HSA</strong>
+                <span class="font-mono-vp text-[var(--vp-ink-muted)]" data-i18n="ticker.t5">7 周获批</span>
+                <span class="font-semibold text-[var(--vp-sage)]" data-i18n="ticker.status">✓ 已发证</span>
+              </div>
+              <!-- Seamless loop duplicate -->
+              <div class="flex items-center gap-3 whitespace-nowrap rounded-lg bg-[var(--vp-surface)] px-3.5 py-2" aria-hidden="true">
+                <strong class="text-[var(--vp-ink)]" data-i18n="ticker.c1">微创腔镜超声刀 · NMPA 三类</strong>
+                <span class="font-mono-vp text-[var(--vp-ink-muted)]" data-i18n="ticker.t1">11 周获批</span>
+                <span class="font-semibold text-[var(--vp-sage)]" data-i18n="ticker.status">✓ 已发证</span>
+              </div>
+              <div class="flex items-center gap-3 whitespace-nowrap rounded-lg bg-[var(--vp-surface)] px-3.5 py-2" aria-hidden="true">
+                <strong class="text-[var(--vp-ink)]" data-i18n="ticker.c2">AI 眼底筛查软件 · FDA 510(k)</strong>
+                <span class="font-mono-vp text-[var(--vp-ink-muted)]" data-i18n="ticker.t2">9 周获批</span>
+                <span class="font-semibold text-[var(--vp-sage)]" data-i18n="ticker.status">✓ 已发证</span>
+              </div>
+              <div class="flex items-center gap-3 whitespace-nowrap rounded-lg bg-[var(--vp-surface)] px-3.5 py-2" aria-hidden="true">
+                <strong class="text-[var(--vp-ink)]" data-i18n="ticker.c3">可降解镁合金骨钉 · EU MDR</strong>
+                <span class="font-mono-vp text-[var(--vp-ink-muted)]" data-i18n="ticker.t3">14 周获批</span>
+                <span class="font-semibold text-[var(--vp-sage)]" data-i18n="ticker.status">✓ 已发证</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Interactive Diagnostic Breakdown: 7/10 Could Be Avoided -->
+      <section id="diagnosis" class="border-y border-[var(--vp-border)] bg-white py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+            <div class="lg:col-span-5">
+              <p class="font-mono-vp text-xs font-semibold tracking-wider text-[var(--vp-accent)]" data-i18n="diag.kicker">
+                01 · 退审与发补归因诊断
+              </p>
+              <h2 class="headline-balance mt-2 text-3xl font-extrabold leading-tight text-[var(--vp-ink)] md:text-4xl">
+                <span data-i18n="diag.titleLead">缺少专业前置把关，走错一步就会耽误</span>
+                <em class="font-serif-vp italic font-semibold text-[var(--vp-accent)]" data-i18n="diag.titleAccent">数月研发周期</em>
+              </h2>
+              <div class="mt-7 flex items-baseline gap-3">
+                <span class="font-mono-vp text-6xl font-extrabold tracking-tighter text-[var(--vp-ink)]">7<span class="text-3xl text-[var(--vp-ink-subtle)]">/10</span></span>
+                <span class="text-sm font-medium text-[var(--vp-ink-muted)]" data-i18n="diag.statCaption">
+                  首次发补或撤回的注册申请本可提前规避
+                </span>
+              </div>
+
+              <!-- Dynamic Fix Prescription Card linked to clicked failure bar -->
+              <div class="mt-6 rounded-[18px] border border-[var(--vp-border)] bg-[var(--vp-canvas)] p-6">
+                <p class="font-mono-vp text-xs font-semibold text-[var(--vp-accent)]" id="diagSelectedTitle">
+                  临床等效性比对路径误选 · 占比 34%
+                </p>
+                <p class="mt-2.5 text-sm leading-relaxed text-[var(--vp-ink-muted)]" id="diagSelectedBody">
+                  常见于三类有源手术器械与体外诊断试剂：研发早期照搬了无法追溯核心设计参数的对比器械，导致技术要求与临床评价无法闭环。
+                </p>
+                <div class="mt-4 border-t border-[var(--vp-border)] pt-3 text-xs text-[var(--vp-ink)]">
+                  <strong data-i18n="diag.fixLabel">脉准预审对策：</strong>
+                  <span id="diagSelectedFix">在开模前完成同品种比对矩阵与免临床清单核验，平均缩短 14 周补正等待。</span>
+                </div>
+                <a href="#assess" class="vp-btn-primary mt-5 px-5 py-2.5 text-xs" data-i18n="diag.cta">
+                  自测我的合规风险项
+                </a>
+              </div>
+            </div>
+
+            <!-- Interactive Clickable Percentage Bars -->
+            <div class="space-y-3 lg:col-span-7" id="diagList" role="listbox" aria-label="发补原因拆解">
+              <!-- Populated & hydrated by main.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HERE -> THERE Journey Bridge + Dark Consultation Box -->
+      <section class="py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="grid gap-8 lg:grid-cols-12">
+            <!-- Left HERE -> THERE Archival Journey Panel -->
+            <div class="flex flex-col justify-between rounded-[24px] border border-[var(--vp-border)] bg-[var(--vp-surface)] p-7 lg:col-span-7 md:p-10">
+              <div>
+                <p class="font-mono-vp text-xs font-semibold tracking-wider text-[var(--vp-sage)]" data-i18n="bridge.kicker">
+                  02 · 以终为始的注册陪伴
+                </p>
+                <h2 class="headline-balance mt-2 text-3xl font-extrabold text-[var(--vp-ink)] md:text-4xl">
+                  <span data-i18n="bridge.titleLead">用真实</span>
+                  <em class="font-serif-vp italic font-semibold text-[var(--vp-accent)]" data-i18n="bridge.titleAccent">获批结果</em>
+                  <span data-i18n="bridge.titleTail">说话，而非空头承诺</span>
+                </h2>
+
+                <!-- Visual HERE -> THERE Track -->
+                <div class="mt-8 grid items-center gap-4 rounded-[16px] bg-white p-5 sm:grid-cols-3 border border-[var(--vp-border)]">
+                  <div>
+                    <span class="font-mono-vp text-[11px] font-semibold uppercase tracking-widest text-[var(--vp-ink-subtle)]">HERE</span>
+                    <p class="mt-1 text-sm font-bold text-[var(--vp-ink)]" data-i18n="bridge.here">工程样机定型，标准与临床路线尚不清晰</p>
+                  </div>
+                  <div class="flex items-center justify-center gap-2 text-xs font-semibold text-[var(--vp-accent)]">
+                    <span class="h-px w-8 bg-[var(--vp-accent)]/40" aria-hidden="true"></span>
+                    <span data-i18n="bridge.mid">脉准全程督办</span>
+                    <span class="h-px w-8 bg-[var(--vp-accent)]/40" aria-hidden="true"></span>
+                  </div>
+                  <div>
+                    <span class="font-mono-vp text-[11px] font-semibold uppercase tracking-widest text-[var(--vp-sage)]">THERE</span>
+                    <p class="mt-1 text-sm font-bold text-[var(--vp-ink)]" data-i18n="bridge.there">一次拿证放行，进院与出海销售合法合规</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-8 grid items-center gap-6 border-t border-[var(--vp-border)] pt-6 sm:grid-cols-12">
+                <div class="grid grid-cols-3 gap-4 sm:col-span-7">
+                  <div>
+                    <strong class="font-mono-vp block text-2xl font-extrabold text-[var(--vp-ink)]">420+</strong>
+                    <span class="text-xs text-[var(--vp-ink-muted)]" data-i18n="bridge.m1">累计服务企业</span>
+                  </div>
+                  <div>
+                    <strong class="font-mono-vp block text-2xl font-extrabold text-[var(--vp-ink)]">12 yr</strong>
+                    <span class="text-xs text-[var(--vp-ink-muted)]" data-i18n="bridge.m2">审评实战沉淀</span>
+                  </div>
+                  <div>
+                    <strong class="font-mono-vp block text-2xl font-extrabold text-[var(--vp-accent)]">98.3%</strong>
+                    <span class="text-xs text-[var(--vp-ink-muted)]" data-i18n="bridge.m3">首次递交获批率</span>
+                  </div>
+                </div>
+                <div class="aspect-[4/3] overflow-hidden rounded-[12px] border border-[var(--vp-border)] bg-white sm:col-span-5">
+                  <img
+                    src="/src/assets/images/pulsepath_cleanroom_audit_1796816353788.jpg"
+                    alt="光学医疗镜头模块洁净台校准现场"
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="hidden h-full w-full items-center justify-center p-3 text-xs text-[var(--vp-ink-muted)]">
+                    光学与电磁兼容测试现场
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Signature Dark Charcoal Consultation Card -->
+            <div class="flex flex-col justify-between rounded-[24px] bg-[var(--vp-ink)] p-7 text-white lg:col-span-5 md:p-10">
+              <div>
+                <p class="font-mono-vp text-xs tracking-wider text-white/60" data-i18n="consult.kicker">1 对 1 预审对话</p>
+                <h3 class="mt-2 text-2xl font-bold leading-snug text-white md:text-3xl" data-i18n="consult.title">
+                  预约 30 分钟合规路线诊断
+                </h3>
+                <ul class="mt-6 space-y-3.5 text-sm text-white/80">
+                  <li class="flex items-start gap-2.5">
+                    <span class="font-mono-vp text-[var(--vp-accent)]">01</span>
+                    <span data-i18n="consult.b1">30 分钟深度对表，无需签署任何预付款协议</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="font-mono-vp text-[var(--vp-accent)]">02</span>
+                    <span data-i18n="consult.b2">直接判定产品管理类别与临床豁免可行性</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="font-mono-vp text-[var(--vp-accent)]">03</span>
+                    <span data-i18n="consult.b3">给出透明的检验机构排队周期与法规预算清单</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="font-mono-vp text-[var(--vp-accent)]">04</span>
+                    <span data-i18n="consult.b4">严格签署双向 NDA，图纸与算法架构绝对保密</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="mt-8 border-t border-white/15 pt-6">
+                <a href="#assess" class="vp-btn-primary w-full py-3.5 text-sm" data-i18n="consult.cta">
+                  立即预约技术预审席位
+                </a>
+                <p class="mt-3 text-center font-mono-vp text-xs text-white/60" data-i18n="consult.sla">
+                  通常在 12 工作小时内由专职主审顾问联系
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive 4-Step Process Tracker -->
+      <section id="process" class="border-y border-[var(--vp-border)] bg-white py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="max-w-2xl">
+            <p class="font-mono-vp text-xs font-semibold tracking-wider text-[var(--vp-accent)]" data-i18n="proc.kicker">
+              03 · 透明可控的四步流转
+            </p>
+            <h2 class="headline-balance mt-2 text-3xl font-extrabold text-[var(--vp-ink)] md:text-4xl">
+              <span data-i18n="proc.titleLead">精准而有温度的</span>
+              <em class="font-serif-vp italic font-semibold text-[var(--vp-accent)]" data-i18n="proc.titleAccent">全周期伴跑</em>
+            </h2>
+          </div>
+
+          <div class="mt-10 grid gap-8 lg:grid-cols-12">
+            <!-- Step Selector Tabs -->
+            <div class="space-y-3 lg:col-span-5" id="stepTabs" role="tablist">
+              <!-- Populated by main.js -->
+            </div>
+
+            <!-- Active Step Dossier Card -->
+            <div class="rounded-[22px] border border-[var(--vp-border)] bg-[var(--vp-canvas)] p-7 lg:col-span-7 md:p-10" id="stepDetailPanel">
+              <!-- Populated by main.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filterable Regulatory Pathways Directory -->
+      <section id="pathways" class="py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p class="font-mono-vp text-xs font-semibold tracking-wider text-[var(--vp-sage)]" data-i18n="path.kicker">
+                04 · 全球主要市场准入路径库
+              </p>
+              <h2 class="headline-balance mt-2 text-3xl font-extrabold text-[var(--vp-ink)] md:text-4xl">
+                <span data-i18n="path.titleLead">为你的器械找到最稳妥的</span>
+                <em class="font-serif-vp italic font-semibold text-[var(--vp-accent)]" data-i18n="path.titleAccent">注册通道</em>
+              </h2>
+            </div>
+
+            <!-- Interactive Filter Buttons -->
+            <div class="flex flex-wrap gap-2" id="pathwayFilters" role="group" aria-label="按目标市场筛选">
+              <!-- Populated by main.js -->
+            </div>
+          </div>
+
+          <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="pathwayGrid">
+            <!-- Populated by main.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Client Outcomes & Verified Cases -->
+      <section id="cases" class="border-y border-[var(--vp-border)] bg-[var(--vp-surface)] py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p class="font-mono-vp text-xs font-semibold tracking-wider text-[var(--vp-accent)]" data-i18n="cases.kicker">
+                05 · 客户实证卷宗
+              </p>
+              <h2 class="headline-balance mt-2 text-3xl font-extrabold text-[var(--vp-ink)] md:text-4xl">
+                <span data-i18n="cases.titleLead">真实拿证团队的</span>
+                <em class="font-serif-vp italic font-semibold text-[var(--vp-accent)]" data-i18n="cases.titleAccent">时间与结果</em>
+              </h2>
+            </div>
+            <p class="font-mono-vp text-xs text-[var(--vp-ink-muted)]" data-i18n="cases.rating">
+              4.9 / 5.0 · 基于 310+ 家合作医疗研发机构实名反馈
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-6 lg:grid-cols-3">
+            <article class="flex flex-col justify-between rounded-[20px] border border-[var(--vp-border)] bg-white p-7">
+              <div>
+                <div class="flex items-center justify-between text-xs font-mono-vp text-[var(--vp-sage)]">
+                  <span>NMPA 三类有源器械</span>
+                  <span>✓ 9 周通过发补</span>
+                </div>
+                <p class="mt-4 text-sm leading-relaxed text-[var(--vp-ink)]" data-i18n="cases.q1">
+                  “此前两家代理在EMC整改与同品种临床对比上卡了整整十个月。脉准接手后重梳理了技术要求主文档，发补一次过审，按期赶上国采窗口。”
+                </p>
+              </div>
+              <div class="mt-6 border-t border-[var(--vp-border)] pt-4 text-xs">
+                <strong class="block text-[var(--vp-ink)]" data-i18n="cases.a1">周启明 · 苏州微视医疗联合创始人</strong>
+                <span class="text-[var(--vp-ink-muted)]" data-i18n="cases.r1">型检至发证共耗时 22 周 · 资料一次受理率 100%</span>
+              </div>
+            </article>
+
+            <article class="flex flex-col justify-between rounded-[20px] border border-[var(--vp-border)] bg-white p-7">
+              <div>
+                <div class="flex items-center justify-between text-xs font-mono-vp text-[var(--vp-sage)]">
+                  <span>FDA 510(k) SaMD</span>
+                  <span>✓ 68 天零额外发补</span>
+                </div>
+                <p class="mt-4 text-sm leading-relaxed text-[var(--vp-ink)]" data-i18n="cases.q2">
+                  “美国市场对 AI 软件网络安全 SBOM 与算法偏倚测试极其严苛。顾问逐行替我们重构了 Predicates 对标表，Pre-Sub 会议一次拿准临床样本量。”
+                </p>
+              </div>
+              <div class="mt-6 border-t border-[var(--vp-border)] pt-4 text-xs">
+                <strong class="block text-[var(--vp-ink)]" data-i18n="cases.a2">陈知远 · 杭州深脉智影 CTO</strong>
+                <span class="text-[var(--vp-ink-muted)]" data-i18n="cases.r2">510(k) 清关耗时 68 天 · 节省预算 42%</span>
+              </div>
+            </article>
+
+            <article class="flex flex-col justify-between rounded-[20px] border border-[var(--vp-border)] bg-white p-7">
+              <div>
+                <div class="flex items-center justify-between text-xs font-mono-vp text-[var(--vp-sage)]">
+                  <span>EU MDR Class IIb</span>
+                  <span>✓ 14 周获公告机构签发</span>
+                </div>
+                <p class="mt-4 text-sm leading-relaxed text-[var(--vp-ink)]" data-i18n="cases.q3">
+                  “MDR 新规下公告机构排期极满。脉准提前替我们把 CER 临床评估报告与生物相容性终点一次做透，直接免去二轮补充问询。”
+                </p>
+              </div>
+              <div class="mt-6 border-t border-[var(--vp-border)] pt-4 text-xs">
+                <strong class="block text-[var(--vp-ink)]" data-i18n="cases.a3">林舒雅 · 深圳骨源材料 RA 总监</strong>
+                <span class="text-[var(--vp-ink-muted)]" data-i18n="cases.r3">MDR 技术评审一次通过 · 已覆盖德法 18 家医院</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Pre-Submission Readiness Estimator & Booking Form -->
+      <section id="assess" class="py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="grid gap-10 lg:grid-cols-12">
+            <!-- Left Interactive Timeline & Risk Calculator -->
+            <div class="rounded-[24px] border border-[var(--vp-border)] bg-white p-7 lg:col-span-6 md:p-10">
+              <p class="font-mono-vp text-xs font-semibold tracking-wider text-[var(--vp-accent)]" data-i18n="calc.kicker">
+                06 · 在线取证周期与风险自测
+              </p>
+              <h2 class="mt-2 text-2xl font-extrabold text-[var(--vp-ink)] md:text-3xl" data-i18n="calc.title">
+                估算你的合规时间窗与关键卡点
+              </h2>
+
+              <div class="mt-6 space-y-5">
+                <div>
+                  <label class="block text-xs font-semibold text-[var(--vp-ink-muted)]" data-i18n="calc.qClass">1. 器械或软件属性</label>
+                  <div class="mt-2 grid grid-cols-3 gap-2" id="calcClassGroup">
+                    <button type="button" data-val="class2" class="calc-opt cursor-pointer rounded-lg border px-3 py-2 text-xs font-semibold">二类有源器械</button>
+                    <button type="button" data-val="class3" class="calc-opt cursor-pointer rounded-lg border px-3 py-2 text-xs font-semibold">三类 / 植入物</button>
+                    <button type="button" data-val="samd" class="calc-opt cursor-pointer rounded-lg border px-3 py-2 text-xs font-semibold">AI / SaMD 软件</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-[var(--vp-ink-muted)]" data-i18n="calc.qMarket">2. 优先申报市场</label>
+                  <div class="mt-2 grid grid-cols-3 gap-2" id="calcMarketGroup">
+                    <button type="button" data-val="nmpa" class="calc-opt cursor-pointer rounded-lg border px-3 py-2 text-xs font-semibold">中国 NMPA</button>
+                    <button type="button" data-val="fda" class="calc-opt cursor-pointer rounded-lg border px-3 py-2 text-xs font-semibold">美国 FDA 510(k)</button>
+                    <button type="button" data-val="mdr" class="calc-opt cursor-pointer rounded-lg border px-3 py-2 text-xs font-semibold">欧盟 MDR</button>
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-semibold text-[var(--vp-ink-muted)]" data-i18n="calc.qStage">3. 当前研发阶段</label>
+                  <div class="mt-2 grid grid-cols-3 gap-2" id="calcStageGroup">
+                    <button type="button" data-val="proto" class="calc-opt cursor-pointer rounded-lg border px-3 py-2 text-xs font-semibold">样机已定型</button>
+                    <button type="button" data-val="testing" class="calc-opt cursor-pointer rounded-lg border px-3 py-2 text-xs font-semibold">送检/临床中</button>
+                    <button type="button" data-val="deficiency" class="calc-opt cursor-pointer rounded-lg border px-3 py-2 text-xs font-semibold">收到发补通知</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Real-time Calculated Output -->
+              <div class="mt-7 rounded-[16px] bg-[var(--vp-surface)] p-5">
+                <div class="flex items-baseline justify-between gap-4">
+                  <span class="text-xs font-semibold text-[var(--vp-ink-muted)]" data-i18n="calc.resLabel">预计合规交付周期</span>
+                  <strong class="font-mono-vp text-2xl font-extrabold text-[var(--vp-accent)]" id="calcTimeline">5.5 – 7.5 个月</strong>
+                </div>
+                <p class="mt-2 text-xs leading-relaxed text-[var(--vp-ink)]" id="calcAdvice">
+                  核心建议：在进入检验所排队前，先完成注册单元划分与电磁兼容整改摸底，可压缩约 35% 返工耗时。
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Validated Consultation Form -->
+            <div class="rounded-[24px] border border-[var(--vp-border)] bg-white p-7 lg:col-span-6 md:p-10">
+              <h3 class="text-2xl font-extrabold text-[var(--vp-ink)]" data-i18n="form.title">
+                提交产品简况，预约前审评顾问 1 对 1 预审
+              </h3>
+              <p class="mt-2 text-sm text-[var(--vp-ink-muted)]" data-i18n="form.subtitle">
+                我们将根据你选择的申报市场与产品分类，附带发送对应模板的《预审技术资料核查清单》。
+              </p>
+
+              <form id="consultForm" class="mt-6 space-y-4" novalidate>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="fName" class="block text-xs font-semibold text-[var(--vp-ink)]" data-i18n="form.name">联系人与职务</label>
+                    <input
+                      id="fName"
+                      name="name"
+                      type="text"
+                      required
+                      placeholder="例如：张明 / 研发负责人"
+                      class="mt-1.5 w-full rounded-xl border border-[var(--vp-border-strong)] bg-[var(--vp-canvas)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--vp-accent)]"
+                    />
+                  </div>
+                  <div>
+                    <label for="fEmail" class="block text-xs font-semibold text-[var(--vp-ink)]" data-i18n="form.email">工作邮箱或电话</label>
+                    <input
+                      id="fEmail"
+                      name="contact"
+                      type="text"
+                      required
+                      placeholder="name@medtech.cn / 138xxxx"
+                      class="mt-1.5 w-full rounded-xl border border-[var(--vp-border-strong)] bg-[var(--vp-canvas)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--vp-accent)]"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="fDevice" class="block text-xs font-semibold text-[var(--vp-ink)]" data-i18n="form.device">器械预期用途与核心痛点</label>
+                  <textarea
+                    id="fDevice"
+                    name="device"
+                    rows="3"
+                    required
+                    placeholder="简述产品工作原理、是否含 AI 算法或临床比对困惑…"
+                    class="mt-1.5 w-full rounded-xl border border-[var(--vp-border-strong)] bg-[var(--vp-canvas)] px-3.5 py-2.5 text-sm outline-none focus:border-[var(--vp-accent)]"
+                  ></textarea>
+                </div>
+
+                <button type="submit" class="vp-btn-primary w-full cursor-pointer py-3.5 text-sm" data-i18n="form.submit">
+                  提交并锁定 30 分钟免费预审
+                </button>
+
+                <div
+                  id="formFeedback"
+                  aria-live="polite"
+                  class="min-h-[1.5rem] text-xs font-medium text-[var(--vp-ink-muted)]"
+                ></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-[var(--vp-border)] bg-[var(--vp-surface)] py-10">
+      <div class="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-4 px-5 text-xs text-[var(--vp-ink-muted)] sm:flex-row sm:items-center md:px-10">
+        <div>
+          <strong class="font-bold text-[var(--vp-ink)]">PULSEPATH 脉准医疗注册所</strong>
+          <span class="mx-2" aria-hidden="true">·</span>
+          <span data-i18n="footer.note">基于 Visaro 视觉语法与诊断交互体系的跨领域合规服务原型</span>
+        </div>
+        <div class="flex items-center gap-5">
+          <a href="#diagnosis" class="hover:text-[var(--vp-ink)]" data-i18n="nav.diagnosis">发补诊断</a>
+          <a href="#pathways" class="hover:text-[var(--vp-ink)]" data-i18n="nav.pathways">注册路径</a>
+          <a href="/" class="hover:text-[var(--vp-ink)]" data-i18n="nav.hub">← 返回合集</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

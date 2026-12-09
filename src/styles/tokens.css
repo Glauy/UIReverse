@@ -1,0 +1,19 @@
+/*
+ * Base Structural Design Tokens (Theme-Agnostic Scale)
+ * Controls type hierarchy, spacing discipline, radii baselines, and motion curves.
+ */
+:root {
+  /* Typography Families (Overridden by active theme) */
+  --ds-font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --ds-font-display: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  --ds-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii Scale (Overridden per visual direction) */
+  --ds-radius-frame: 2px;
+  --ds-radius-panel: 2px;
+  --ds-radius-control: 2px;
+
+  /* Motion & Elevation */
+  --ds-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ds-shadow-panel: 0 24px 48px -12px rgba(0, 0, 0, 0.22);
+}

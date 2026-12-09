@@ -1,0 +1,15 @@
+:root {
+  --bg: #ffffff;
+  --ink: #000000;
+  --muted: #6b6b6b;
+  --gray: #f2f2f2;
+  --rule: #d9d9d9;
+  --ph: rgba(169, 169, 169, 0.14);
+
+  --font-display: "Antonio", "Barlow Condensed", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --line-step: 24px;
+}

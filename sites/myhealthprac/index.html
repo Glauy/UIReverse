@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terrametrics — Predictive Subsoil &amp; Vineyard Diagnostics</title>
+    <meta
+      name="description"
+      content="Predictive soil biology, cation exchange assays, and vintage carbon guidance for estate growers and consulting agronomists."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- Top 3-Zone Clean Nav Bar -->
+    <header class="sticky top-0 z-40 border-b border-[var(--mhp-border)] bg-[rgba(241,241,241,0.9)] backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-6 px-5 md:px-10">
+        <!-- Zone 1: Brand + Hub Return -->
+        <div class="flex items-center gap-4">
+          <a href="/" class="font-mono-tm text-xs text-[var(--mhp-muted)] hover:text-black" data-i18n="nav.hub"
+            >← Index</a
+          >
+          <span class="h-3.5 w-px bg-[var(--mhp-border)]" aria-hidden="true"></span>
+          <a href="#top" class="text-lg font-semibold tracking-tight">Terrametrics</a>
+        </div>
+
+        <!-- Zone 2: Nav Links -->
+        <nav class="hidden items-center gap-7 text-sm font-medium text-[var(--mhp-muted)] md:flex" aria-label="Primary">
+          <a href="#assays" class="hover:text-black" data-i18n="nav.assays">Soil Assays</a>
+          <a href="#horizon" class="hover:text-black" data-i18n="nav.horizon">Timeline</a>
+          <a href="#modes" class="hover:text-black" data-i18n="nav.modes">Care Modes</a>
+          <a href="#personas" class="hover:text-black" data-i18n="nav.personas">For Growers</a>
+          <a href="#faq" class="hover:text-black" data-i18n="nav.faq">FAQ</a>
+        </nav>
+
+        <!-- Zone 3: Locale + Primary Pill Action -->
+        <div class="flex items-center gap-3">
+          <button
+            id="lang-toggle"
+            type="button"
+            class="font-mono-tm border border-[var(--mhp-border)] bg-white px-2.5 py-1.5 text-xs hover:border-black"
+          >
+            EN / 中文
+          </button>
+          <a href="#waitlist" class="tm-pill-btn">
+            <span data-i18n="nav.waitlist">Join Waitlist</span>
+            <span class="tm-circle-orb" aria-hidden="true">
+              <span class="tm-arrow tm-arrow-primary">↗</span>
+              <span class="tm-arrow tm-arrow-secondary">↗</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO: Mineral Editorial Spread -->
+      <section class="mx-auto max-w-[1360px] px-5 pb-16 pt-12 md:px-10 md:pb-24 md:pt-20">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-8">
+            <p class="font-mono-tm mb-4 text-xs uppercase tracking-[0.12em] text-[var(--mhp-muted)]" data-i18n="hero.kicker">
+              PREDICTIVE SOIL BIOLOGY · FOR ESTATE GROWERS &amp; AGRONOMISTS
+            </p>
+            <h1 class="text-[clamp(2.5rem,5.5vw,5rem)] font-medium leading-[1.02] tracking-[-0.03em] text-balance" data-i18n="hero.title">
+              See Beneath the Vine. Read Every Root Layer.
+            </h1>
+          </div>
+          <div class="lg:col-span-4">
+            <p class="text-base leading-relaxed text-[var(--mhp-muted)]" data-i18n="hero.sub">
+              Most growers react after chlorosis or mildew has already damaged yields. Terrametrics pairs deep soil core
+              assays with live root-zone telemetry to guide amendments weeks before budbreak.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center gap-5">
+              <a href="#waitlist" class="tm-pill-btn">
+                <span data-i18n="hero.cta">Request Estate Kit</span>
+                <span class="tm-circle-orb" aria-hidden="true">
+                  <span class="tm-arrow tm-arrow-primary">↗</span>
+                  <span class="tm-arrow tm-arrow-secondary">↗</span>
+                </span>
+              </a>
+              <a
+                href="./analysis-report.md"
+                target="_blank"
+                rel="noopener"
+                class="text-xs font-medium underline underline-offset-4 hover:opacity-65"
+                data-i18n="hero.report"
+                >Dissection Report ↗</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-12 overflow-hidden rounded-2xl border border-[var(--mhp-border)] bg-[var(--mhp-grey)]">
+          <img
+            src="/src/assets/images/terrametrics_soil_cores_1796806403079.jpg"
+            alt="Three glass laboratory subsoil core cylinders on travertine slab"
+            referrerpolicy="no-referrer"
+            class="aspect-[16/9] w-full object-cover"
+          />
+        </div>
+      </section>
+
+      <!-- SIGNATURE 1: Quantitative Soil Biomarker Marquee with 5-Cube Meters -->
+      <section id="assays" class="border-y border-[var(--mhp-border)] bg-[var(--mhp-grey)]/55 py-16">
+        <div class="mx-auto mb-8 max-w-[1360px] px-5 md:px-10">
+          <p class="font-mono-tm text-xs uppercase tracking-[0.12em] text-[var(--mhp-muted)]" data-i18n="assay.kicker">
+            LIVE SUBSOIL MARKERS · 48-HOUR SPECTROSCOPY PANEL
+          </p>
+          <h2 class="mt-1 text-2xl font-medium tracking-tight md:text-3xl" data-i18n="assay.title">
+            What our mineral &amp; fungal panels quantify across every block
+          </h2>
+        </div>
+
+        <div class="assay-marquee overflow-hidden">
+          <div class="assay-marquee-track" id="assay-marquee-track">
+            <!-- Populated cleanly by main.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SIGNATURE 2: Dark Orbital Horizon Timeline Dial -->
+      <section id="horizon" class="bg-[var(--mhp-dark)] py-20 text-[var(--mhp-white)] md:py-28">
+        <div class="mx-auto max-w-[1360px] px-5 md:px-10">
+          <div class="mb-12 flex flex-wrap items-end justify-between gap-6 border-b border-white/15 pb-8">
+            <div>
+              <p class="font-mono-tm text-xs uppercase tracking-[0.14em] text-[var(--mhp-beige)]" data-i18n="horizon.kicker">
+                CONTINUOUS VINTAGE HORIZON
+              </p>
+              <h2 class="mt-2 text-3xl font-medium tracking-tight md:text-4xl" data-i18n="horizon.title">
+                Clarity calibrated across seasons
+              </h2>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                data-step="0"
+                class="horizon-tab rounded-full border border-white/30 bg-white px-4 py-2 text-xs font-medium text-black"
+                data-i18n="horizon.t0"
+              >
+                Within 48h
+              </button>
+              <button
+                type="button"
+                data-step="1"
+                class="horizon-tab rounded-full border border-white/25 px-4 py-2 text-xs font-medium text-white hover:border-white"
+                data-i18n="horizon.t1"
+              >
+                Within 30 Days
+              </button>
+              <button
+                type="button"
+                data-step="2"
+                class="horizon-tab rounded-full border border-white/25 px-4 py-2 text-xs font-medium text-white hover:border-white"
+                data-i18n="horizon.t2"
+              >
+                Full Vintage
+              </button>
+            </div>
+          </div>
+
+          <div class="grid items-center gap-12 lg:grid-cols-12">
+            <div class="flex justify-center lg:col-span-5">
+              <div class="dial-ring flex items-center justify-center p-10 text-center">
+                <div class="dial-sweep" id="dial-sweep" aria-hidden="true"></div>
+                <div>
+                  <span id="dial-badge" class="font-mono-tm text-xs uppercase tracking-[0.16em] text-[var(--mhp-beige)]">
+                    48 HOURS
+                  </span>
+                  <div id="dial-headline" class="mt-3 text-3xl font-medium">Core Assay</div>
+                  <p id="dial-sub" class="mt-2 text-sm text-white/65">52 soil minerals &amp; pH horizons mapped</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="space-y-4 lg:col-span-7" id="horizon-bullets">
+              <!-- Dynamic horizon insights populated by main.js -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIGNATURE 3: 5 Care Modes Interactive Bar & Dual Audience Split -->
+      <section id="modes" class="mx-auto max-w-[1360px] px-5 py-20 md:px-10 md:py-28">
+        <div class="mb-10 text-center">
+          <p class="font-mono-tm text-xs uppercase tracking-[0.12em] text-[var(--mhp-muted)]" data-i18n="modes.kicker">
+            FIVE OPERATIONAL LENSES
+          </p>
+          <h2 class="mt-2 text-3xl font-medium tracking-tight md:text-4xl" data-i18n="modes.title">
+            Your vineyard telemetry tailored to each moment
+          </h2>
+        </div>
+
+        <div class="mx-auto flex max-w-3xl flex-wrap justify-center gap-2" id="modes-tab-bar">
+          <!-- Mode buttons populated by main.js -->
+        </div>
+
+        <div class="mt-10 grid items-center gap-8 rounded-2xl border border-[var(--mhp-border)] bg-[var(--mhp-paper)] p-6 md:grid-cols-12 md:p-10">
+          <div class="md:col-span-6">
+            <img
+              src="/src/assets/images/terrametrics_vineyard_hills_1796806404587.jpg"
+              alt="Dry-farmed terraced organic vineyard slope"
+              referrerpolicy="no-referrer"
+              class="aspect-[4/3] w-full rounded-xl object-cover"
+            />
+          </div>
+          <div class="md:col-span-6">
+            <span id="mode-kicker" class="font-mono-tm text-xs uppercase text-[var(--mhp-muted)]">MODE 01 · ROOT PROBES</span>
+            <h3 id="mode-title" class="mt-2 text-2xl font-medium md:text-3xl">Sub-surface Moisture &amp; EC Nodes</h3>
+            <p id="mode-desc" class="mt-3 text-base leading-relaxed text-[var(--mhp-muted)]"></p>
+            <div class="mt-6 grid grid-cols-2 gap-4 border-t border-[var(--mhp-border)] pt-5">
+              <div>
+                <span class="font-mono-tm text-xs text-[var(--mhp-muted)]" data-i18n="modes.metricLabel">KEY TARGET</span>
+                <p id="mode-stat-a" class="mt-1 text-xl font-medium">35–90cm Zone</p>
+              </div>
+              <div>
+                <span class="font-mono-tm text-xs text-[var(--mhp-muted)]" data-i18n="modes.cadenceLabel">CADENCE</span>
+                <p id="mode-stat-b" class="mt-1 text-xl font-medium">15-Min Pulse</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dual Audience Comparison Cards (For You vs For Professionals) -->
+        <div id="personas" class="mt-16 grid gap-6 md:grid-cols-2">
+          <article class="rounded-2xl border border-[var(--mhp-border)] bg-[var(--mhp-paper)] p-8">
+            <span class="font-mono-tm text-xs uppercase text-[var(--mhp-muted)]" data-i18n="dual.leftKicker">FOR ESTATE GROWERS</span>
+            <h3 class="mt-2 text-2xl font-medium" data-i18n="dual.leftTitle">Single-Block Stewardship</h3>
+            <p class="mt-2 text-sm text-[var(--mhp-muted)]" data-i18n="dual.leftDesc">
+              Plain-English compost tea ratios, cover-crop timing, and drought-stress alerts without agronomist jargon.
+            </p>
+            <ul class="mt-6 space-y-2.5 border-t border-[var(--mhp-border)] pt-5 text-sm">
+              <li data-i18n="dual.l1">· Seasonal soil carbon &amp; microbial balance index</li>
+              <li data-i18n="dual.l2">· Automatic deficit-irrigation pause windows</li>
+              <li data-i18n="dual.l3">· Parcel-by-parcel mineral deficiency prevention</li>
+            </ul>
+          </article>
+
+          <article class="rounded-2xl bg-[var(--mhp-beige)]/35 border border-[var(--mhp-border)] p-8">
+            <span class="font-mono-tm text-xs uppercase text-[var(--mhp-muted)]" data-i18n="dual.rightKicker">FOR CONSULTING AGRONOMISTS</span>
+            <h3 class="mt-2 text-2xl font-medium" data-i18n="dual.rightTitle">Multi-Estate Lab Synthesis</h3>
+            <p class="mt-2 text-sm text-[var(--mhp-muted)]" data-i18n="dual.rightDesc">
+              Compare 200+ regional blocks side by side, batch-sign soil prescriptions, and export ISO lab tables.
+            </p>
+            <ul class="mt-6 space-y-2.5 border-t border-[var(--mhp-border)] pt-5 text-sm">
+              <li data-i18n="dual.r1">· Raw ICP-MS trace-metal CSV &amp; lab signature export</li>
+              <li data-i18n="dual.r2">· Pattern flags across limestone, clay, and schist slopes</li>
+              <li data-i18n="dual.r3">· Shareable client PDF prescription dossiers</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAQ ACCORDION + WAITLIST SECTION -->
+      <section id="faq" class="border-t border-[var(--mhp-border)] bg-[var(--mhp-paper)] py-20 md:py-24">
+        <div class="mx-auto grid max-w-[1360px] gap-12 px-5 md:px-10 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <p class="font-mono-tm text-xs uppercase text-[var(--mhp-muted)]" data-i18n="faq.kicker">QUICK ANSWERS</p>
+            <h2 class="mt-2 text-3xl font-medium tracking-tight" data-i18n="faq.title">Frequently asked by vineyards</h2>
+          </div>
+          <div class="divide-y divide-[var(--mhp-border)] border-y border-[var(--mhp-border)] lg:col-span-7" id="faq-list">
+            <!-- FAQ items populated by main.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Beige Waitlist Band matching MyHealthPrac warm closing -->
+      <section id="waitlist" class="bg-[var(--mhp-beige)]/45 py-20">
+        <div class="mx-auto max-w-xl px-5 text-center">
+          <h2 class="text-3xl font-medium tracking-tight md:text-4xl" data-i18n="waitlist.title">
+            Soil holds the archive — we help you read it.
+          </h2>
+          <p class="mt-3 text-sm text-[var(--mhp-muted)]" data-i18n="waitlist.sub">
+            Reserve Q1 pre-budbreak core assay kits for your estate or consultancy practice.
+          </p>
+          <form id="waitlist-form" class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <input
+              type="email"
+              required
+              placeholder="viticulture@estate.org"
+              class="flex-1 rounded-full border border-[var(--mhp-border)] bg-white px-5 py-3 text-sm outline-none focus:border-black"
+            />
+            <button type="submit" class="tm-pill-btn justify-center">
+              <span data-i18n="waitlist.submit">Join Waitlist</span>
+              <span class="tm-circle-orb" aria-hidden="true">
+                <span class="tm-arrow tm-arrow-primary">↗</span>
+                <span class="tm-arrow tm-arrow-secondary">↗</span>
+              </span>
+            </button>
+          </form>
+          <p id="waitlist-status" aria-live="polite" class="font-mono-tm mt-4 text-xs text-black"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-[var(--mhp-border)] bg-[var(--mhp-white)] py-10">
+      <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-5 text-xs text-[var(--mhp-muted)] md:px-10">
+        <span>Terrametrics · Soil &amp; Root Diagnostics · Recreation of MyHealthPrac.com</span>
+        <div class="flex gap-6">
+          <a href="/" class="hover:text-black" data-i18n="footer.hub">Archive Hub</a>
+          <a href="./analysis-report.md" target="_blank" rel="noopener" class="hover:text-black" data-i18n="footer.report"
+            >UI Analysis Report ↗</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

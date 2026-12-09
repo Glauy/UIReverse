@@ -1,0 +1,13 @@
+:root {
+  --color-paper: #fefefd;
+  --color-black: #000000;
+  --color-grey: #8d8d8a;
+  --color-separator: rgba(0, 0, 0, 0.08);
+  --color-separator-strong: rgba(0, 0, 0, 0.18);
+  --color-live-red: #fe2a30;
+
+  --font-display: "Space Grotesk", "Inter", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-alpha: cubic-bezier(0.22, 1, 0.36, 1);
+}

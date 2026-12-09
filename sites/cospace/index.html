@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>邻栖茶寮 LINQI — 24 小时静音自习茶室与社区共创客厅</title>
+    <meta
+      name="description"
+      content="把一个人的居家孤单专注，变成步行可达的静音自习茶席、隔音播客舱与周末思想客厅。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- Top 3-Zone Warm Sand Header -->
+    <header class="sticky top-0 z-40 border-b border-[var(--cs-border)] bg-[rgba(243,239,228,0.92)] backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-8 px-5 md:px-10">
+        <!-- Zone 1: Brand Wordmark -->
+        <div class="flex items-center gap-4 shrink-0">
+          <a href="/" class="font-mono-cs text-xs text-[var(--cs-muted)] hover:text-black whitespace-nowrap shrink-0" data-i18n="nav.hub"
+            >← 返回合集</a
+          >
+          <span class="h-4 w-px bg-[var(--cs-border)]" aria-hidden="true"></span>
+          <a href="#top" class="text-lg font-extrabold tracking-tight text-[var(--cs-espresso)] whitespace-nowrap shrink-0" data-i18n="nav.brand">
+            邻栖茶寮
+          </a>
+        </div>
+
+        <!-- Zone 2: Clean Nav Links -->
+        <nav class="hidden items-center gap-7 text-sm font-semibold text-[var(--cs-stone)] md:flex" aria-label="Primary">
+          <a href="#desks" class="hover:text-[var(--cs-vermilion)] whitespace-nowrap shrink-0" data-i18n="nav.desks">选座试坐</a>
+          <a href="#numbers" class="hover:text-[var(--cs-vermilion)] whitespace-nowrap shrink-0" data-i18n="nav.numbers">建筑参数</a>
+          <a href="#membership" class="hover:text-[var(--cs-vermilion)] whitespace-nowrap shrink-0" data-i18n="nav.pricing">会员通卡</a>
+          <a href="#visit" class="hover:text-[var(--cs-vermilion)] whitespace-nowrap shrink-0" data-i18n="nav.visit">预约探店</a>
+        </nav>
+
+        <!-- Zone 3: Language Switcher + Primary Vermilion CTA -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            id="langToggle"
+            type="button"
+            class="font-mono-cs rounded-full border border-[var(--cs-border)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--cs-espresso)] hover:border-black whitespace-nowrap shrink-0"
+          >
+            EN
+          </button>
+          <a href="#visit" class="cs-btn-vermilion px-4 py-2 text-xs md:text-sm whitespace-nowrap shrink-0" data-i18n="nav.cta">
+            预约体验席位
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section: Full-Bleed Architectural Teahouse Study Stage -->
+      <section class="pt-10 pb-16 md:pt-14 md:pb-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="grid items-end gap-8 lg:grid-cols-12">
+            <div class="lg:col-span-8">
+              <p class="font-mono-cs text-xs font-semibold uppercase tracking-widest text-[var(--cs-vermilion)]" data-i18n="hero.kicker">
+                上海安福路 · 杭州天目里 · 成都玉林街区
+              </p>
+              <h1
+                class="headline-balance mt-3 text-4xl font-extrabold leading-[1.06] tracking-tight text-[var(--cs-espresso)] sm:text-6xl lg:text-[4.25rem]"
+                data-i18n="hero.title"
+              >
+                把一个人的独处书房，变成有温热茶香的街头客厅
+              </h1>
+            </div>
+            <div class="lg:col-span-4">
+              <p class="text-base leading-relaxed text-[var(--cs-muted)]" data-i18n="hero.subtitle">
+                专为中国远程开发者、考研读书人与独立创作者设计的 24 小时静音实木自习茶室：下楼 5 分钟可达，既有 36 分贝声学独坐舱，也备好现泡凤凰单丛与夜场沙龙。
+              </p>
+              <div class="mt-6 flex flex-wrap gap-3">
+                <a href="#desks" class="cs-btn-vermilion px-5 py-3 text-sm whitespace-nowrap shrink-0" data-i18n="hero.primaryCta">
+                  查看四种实时席位
+                </a>
+                <a href="#membership" class="cs-btn-chartreuse px-5 py-3 text-sm whitespace-nowrap shrink-0" data-i18n="hero.secondaryCta">
+                  对比三档通卡
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wide Warm Interior Photograph -->
+          <div class="mt-10 overflow-hidden rounded-[26px] border border-[var(--cs-border)] bg-white p-2.5">
+            <div class="aspect-[16/9] w-full overflow-hidden rounded-[18px] bg-[var(--cs-stone)]">
+              <img
+                src="/src/assets/images/linqi_study_teahouse_1796808171800.jpg"
+                alt="上海老洋房风静音实木自习茶室与后方现泡工夫茶台实景"
+                referrerpolicy="no-referrer"
+                class="h-full w-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden h-full w-full items-center justify-center p-6 text-white">
+                <span class="font-bold">邻栖茶寮 · 静音自习茶室实景</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Interactive Mechanic 1: Pick Your Desk Interactive Seat Selector -->
+      <section id="desks" class="border-y border-[var(--cs-border)] bg-white py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p class="font-mono-cs text-xs font-semibold uppercase tracking-wider text-[var(--cs-vermilion)]" data-i18n="desk.kicker">
+                01 · 挑一张合心意的书桌
+              </p>
+              <h2 class="headline-balance mt-2 text-3xl font-extrabold text-[var(--cs-espresso)] md:text-4xl" data-i18n="desk.title">
+                点选不同分区，核对今日余位、降噪分贝与桌面光照
+              </h2>
+            </div>
+          </div>
+
+          <div class="mt-8 grid gap-8 lg:grid-cols-12 lg:items-center">
+            <!-- Left Interactive Zone Picker -->
+            <div class="grid gap-3 lg:col-span-5">
+              <button type="button" class="cs-desk-btn rounded-2xl border-2 border-[var(--cs-vermilion)] bg-[#fff6f3] p-5 text-left" data-desk="solo">
+                <div class="flex items-center justify-between">
+                  <strong class="text-base font-extrabold text-[var(--cs-espresso)]" data-i18n="desk.d1">静音羊毛毡独坐舱（二楼南窗）</strong>
+                  <span class="font-mono-cs text-xs font-bold text-[var(--cs-vermilion)]">余 7 席</span>
+                </div>
+                <p class="mt-1 text-xs text-[var(--cs-muted)]" data-i18n="desk.d1Sub">适合深度编码、论文写作、考公闭关冲刺</p>
+              </button>
+
+              <button type="button" class="cs-desk-btn rounded-2xl border border-[var(--cs-border)] bg-[var(--cs-sand)] p-5 text-left hover:border-black" data-desk="oak">
+                <div class="flex items-center justify-between">
+                  <strong class="text-base font-extrabold text-[var(--cs-espresso)]" data-i18n="desk.d2">10 米白蜡木共读长桌（一楼采光区）</strong>
+                  <span class="font-mono-cs text-xs font-bold text-[var(--cs-stone)]">余 14 席</span>
+                </div>
+                <p class="mt-1 text-xs text-[var(--cs-muted)]" data-i18n="desk.d2Sub">适合轻度办公、双人协同设计与午后阅读</p>
+              </button>
+
+              <button type="button" class="cs-desk-btn rounded-2xl border border-[var(--cs-border)] bg-[var(--cs-sand)] p-5 text-left hover:border-black" data-desk="podcast">
+                <div class="flex items-center justify-between">
+                  <strong class="text-base font-extrabold text-[var(--cs-espresso)]" data-i18n="desk.d3">全封闭声学播客 / 视频面试间</strong>
+                  <span class="font-mono-cs text-xs font-bold text-[var(--cs-stone)]">余 2 间</span>
+                </div>
+                <p class="mt-1 text-xs text-[var(--cs-muted)]" data-i18n="desk.d3Sub">配 Shure SM7B 麦臂与双机位柔和面光灯</p>
+              </button>
+
+              <button type="button" class="cs-desk-btn rounded-2xl border border-[var(--cs-border)] bg-[var(--cs-sand)] p-5 text-left hover:border-black" data-desk="tea">
+                <div class="flex items-center justify-between">
+                  <strong class="text-base font-extrabold text-[var(--cs-espresso)]" data-i18n="desk.d4">庭院石板 6 人茶席小会客间</strong>
+                  <span class="font-mono-cs text-xs font-bold text-[var(--cs-stone)]">余 1 间</span>
+                </div>
+                <p class="mt-1 text-xs text-[var(--cs-muted)]" data-i18n="desk.d4Sub">适合客户面谈、项目复盘与小型读书会</p>
+              </button>
+            </div>
+
+            <!-- Right Selected Desk Detail + Cozy Acoustic Booth Photo -->
+            <div class="cs-card overflow-hidden bg-[var(--cs-sand)] p-6 lg:col-span-7">
+              <div class="grid gap-6 md:grid-cols-12 md:items-center">
+                <div class="md:col-span-6">
+                  <div class="aspect-[4/3] w-full overflow-hidden rounded-2xl border border-[var(--cs-border)] bg-white">
+                    <img
+                      src="/src/assets/images/linqi_acoustic_pod_1796808172748.jpg"
+                      alt="暖羊毛毡声学包裹的实木静音自习单人隔间配黄铜护眼台灯与粗陶茶杯"
+                      referrerpolicy="no-referrer"
+                      class="h-full w-full object-cover"
+                      onerror="this.style.display='none';"
+                    />
+                  </div>
+                </div>
+                <div class="md:col-span-6">
+                  <span id="deskZoneCode" class="font-mono-cs text-xs font-bold text-[var(--cs-vermilion)]">ZONE · QUIET POD</span>
+                  <h3 id="deskHeading" class="mt-2 text-2xl font-extrabold text-[var(--cs-espresso)]">静音羊毛毡独坐舱</h3>
+                  <p id="deskDetail" class="mt-2.5 text-sm leading-relaxed text-[var(--cs-muted)]">
+                    三面 18mm 高密度毛毡吸音包裹，每座配备 65W PD 氮化镓直插供电与 4000K 显色黄铜阅读台灯，严禁语音通话。
+                  </p>
+                  <div class="mt-5 grid grid-cols-2 gap-3 rounded-xl border border-[var(--cs-border)] bg-white p-3.5 font-mono-cs text-xs">
+                    <div><span class="block text-[var(--cs-muted)]" data-i18n="desk.statDb">实测环境音</span><strong id="deskDb" class="text-base text-[var(--cs-espresso)]">34 dB</strong></div>
+                    <div><span class="block text-[var(--cs-muted)]" data-i18n="desk.statPower">工位宽度</span><strong id="deskWidth" class="text-base text-[var(--cs-espresso)]">110 cm</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Section: "The building, by the numbers" Dark Architectural Counter -->
+      <section id="numbers" class="bg-[var(--cs-espresso)] py-16 text-[var(--cs-sand)] md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <p class="font-mono-cs text-xs uppercase tracking-widest text-[var(--cs-chartreuse)]" data-i18n="num.kicker">
+            02 · 空间硬核物理数据
+          </p>
+          <h2 class="headline-balance mt-2 text-3xl font-extrabold text-white md:text-4xl" data-i18n="num.title">
+            拒绝拥挤格子间：看得到的物理尺度与声学标准
+          </h2>
+
+          <div class="mt-10 grid grid-cols-2 gap-8 border-t border-white/15 pt-10 lg:grid-cols-4">
+            <div>
+              <strong class="font-mono-cs block text-4xl font-extrabold text-[var(--cs-chartreuse)] md:text-5xl">1,420 ㎡</strong>
+              <span class="mt-2 block text-sm text-white/80" data-i18n="num.n1">双层独栋洋房与露台晒太阳区</span>
+            </div>
+            <div>
+              <strong class="font-mono-cs block text-4xl font-extrabold text-white md:text-5xl">36 dB</strong>
+              <span class="mt-2 block text-sm text-white/80" data-i18n="num.n2">深夜静音区实测声压上限</span>
+            </div>
+            <div>
+              <strong class="font-mono-cs block text-4xl font-extrabold text-[var(--cs-vermilion)] md:text-5xl">24 / 7</strong>
+              <span class="mt-2 block text-sm text-white/80" data-i18n="num.n3">全年无休刷脸门禁与夜归照明</span>
+            </div>
+            <div>
+              <strong class="font-mono-cs block text-4xl font-extrabold text-white md:text-5xl">100%</strong>
+              <span class="mt-2 block text-sm text-white/80" data-i18n="num.n4">免费续杯武夷冷萃岩茶与小食</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Interactive Mechanic 2: Simple Membership Tiers (CoSpace $250/$450/$1,400 mapped to CNY Monthly Tiers) -->
+      <section id="membership" class="bg-[var(--cs-sand)] py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p class="font-mono-cs text-xs font-semibold uppercase tracking-wider text-[var(--cs-vermilion)]" data-i18n="mem.kicker">
+                03 · 明码标价随用随停会员卡
+              </p>
+              <h2 class="headline-balance mt-2 text-3xl font-extrabold text-[var(--cs-espresso)] md:text-4xl" data-i18n="mem.title">
+                不玩储值套路：按月结算、全国四城门店通坐
+              </h2>
+            </div>
+
+            <!-- Monthly / Quarterly Toggle -->
+            <div class="inline-flex rounded-full border border-[var(--cs-border)] bg-white p-1">
+              <button type="button" class="cs-bill-btn rounded-full bg-[var(--cs-espresso)] px-4 py-1.5 text-xs font-bold text-white" data-bill="month" data-i18n="mem.bMonth">
+                按月灵活用
+              </button>
+              <button type="button" class="cs-bill-btn rounded-full px-4 py-1.5 text-xs font-semibold text-[var(--cs-muted)]" data-bill="season" data-i18n="mem.bSeason">
+                季卡省 15%
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-10 grid gap-6 lg:grid-cols-3">
+            <!-- Tier 1 -->
+            <article class="cs-card flex flex-col justify-between p-7">
+              <div>
+                <h3 class="text-lg font-extrabold text-[var(--cs-espresso)]" data-i18n="mem.t1Title">晚间及周末自习卡</h3>
+                <p class="mt-1 text-xs text-[var(--cs-muted)]" data-i18n="mem.t1Sub">适合白天上班、晚间/周末备考写代码</p>
+                <strong id="priceTier1" class="font-mono-cs mt-5 block text-4xl font-extrabold text-[var(--cs-espresso)]">¥399 / 月</strong>
+                <ul class="mt-5 grid gap-2 text-sm text-[var(--cs-stone)]">
+                  <li data-i18n="mem.t1f1">• 工作日 18:30–02:00 及全天周末入座</li>
+                  <li data-i18n="mem.t1f2">• 畅饮大堂冷萃单丛茶与过滤直饮水</li>
+                  <li data-i18n="mem.t1f3">• 每月 4 小时隔音播客/电话舱抵扣</li>
+                </ul>
+              </div>
+              <a href="#visit" class="cs-btn-vermilion mt-8 py-3 text-sm" data-i18n="mem.pickBtn">预约体验此档</a>
+            </article>
+
+            <!-- Tier 2 (Chartreuse Highlight Border) -->
+            <article class="cs-card flex flex-col justify-between border-2 border-[var(--cs-espresso)] bg-[#fcfaf2] p-7 shadow-[-6px_6px_0_#211d18]">
+              <div>
+                <div class="flex items-center justify-between">
+                  <h3 class="text-lg font-extrabold text-[var(--cs-espresso)]" data-i18n="mem.t2Title">24 小时全时段通坐卡</h3>
+                  <span class="font-mono-cs rounded bg-[var(--cs-chartreuse)] px-2 py-0.5 text-[11px] font-bold">最受欢迎</span>
+                </div>
+                <p class="mt-1 text-xs text-[var(--cs-muted)]" data-i18n="mem.t2Sub">适合全职远程开发、独立设计师与数字游民</p>
+                <strong id="priceTier2" class="font-mono-cs mt-5 block text-4xl font-extrabold text-[var(--cs-vermilion)]">¥980 / 月</strong>
+                <ul class="mt-5 grid gap-2 text-sm text-[var(--cs-stone)]">
+                  <li data-i18n="mem.t2f1">• 随时刷脸入场二楼南窗静音独坐区</li>
+                  <li data-i18n="mem.t2f2">• 赠送专属带锁实木文件储物柜 + 快递代收</li>
+                  <li data-i18n="mem.t2f3">• 每月 12 小时会客茶室 &amp; 周末夜谈沙龙直通</li>
+                </ul>
+              </div>
+              <a href="#visit" class="cs-btn-chartreuse mt-8 py-3 text-sm" data-i18n="mem.pickBtn">预约体验此档</a>
+            </article>
+
+            <!-- Tier 3 -->
+            <article class="cs-card flex flex-col justify-between p-7">
+              <div>
+                <h3 class="text-lg font-extrabold text-[var(--cs-espresso)]" data-i18n="mem.t3Title">3–4 人初创小型独立隔间</h3>
+                <p class="mt-1 text-xs text-[var(--cs-muted)]" data-i18n="mem.t3Sub">适合早期孵化团队、独立游戏三人小组</p>
+                <strong id="priceTier3" class="font-mono-cs mt-5 block text-4xl font-extrabold text-[var(--cs-espresso)]">¥2,680 / 月</strong>
+                <ul class="mt-5 grid gap-2 text-sm text-[var(--cs-stone)]">
+                  <li data-i18n="mem.t3f1">• 实体门禁独立锁闭空间，可放置显示器过夜</li>
+                  <li data-i18n="mem.t3f2">• 支持企业专票与工商集群注册辅助配合</li>
+                  <li data-i18n="mem.t3f3">• 无限次预约 6 人投影白板复盘室</li>
+                </ul>
+              </div>
+              <a href="#visit" class="cs-btn-vermilion mt-8 py-3 text-sm" data-i18n="mem.pickBtn">预约体验此档</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Tour Booking Band -->
+      <section id="visit" class="border-t border-[var(--cs-border)] bg-white py-16">
+        <div class="mx-auto max-w-[780px] px-5 text-center md:px-10">
+          <h2 class="headline-balance text-3xl font-extrabold text-[var(--cs-espresso)]" data-i18n="visit.title">
+            先来喝杯乌龙茶，免费试坐半天再决定
+          </h2>
+          <p class="mt-3 text-sm text-[var(--cs-muted)]" data-i18n="visit.subtitle">
+            留下一位手机号与意向门店城市，店长将即时发送当日门禁临时通行码。
+          </p>
+          <form id="visitForm" class="mt-6 flex flex-col gap-3 sm:flex-row" novalidate>
+            <select id="visitCity" class="rounded-full border border-[var(--cs-border)] bg-[var(--cs-sand)] px-5 py-3 text-sm font-semibold">
+              <option value="上海安福店">上海 · 安福路店</option>
+              <option value="杭州天目店">杭州 · 天目里店</option>
+              <option value="成都玉林店">成都 · 玉林西路店</option>
+            </select>
+            <input
+              id="visitPhone"
+              type="text"
+              required
+              placeholder="您的微信或手机号"
+              class="flex-1 rounded-full border border-[var(--cs-border)] bg-[var(--cs-sand)] px-5 py-3 text-sm focus:border-[var(--cs-espresso)] focus:outline-none"
+            />
+            <button type="submit" class="cs-btn-vermilion px-7 py-3 text-sm whitespace-nowrap shrink-0" data-i18n="visit.btn">
+              领取半日体验码
+            </button>
+          </form>
+          <p id="visitConfirm" class="font-mono-cs mt-3 hidden text-xs font-bold text-[#1f6e43]" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-[var(--cs-border)] bg-[var(--cs-espresso)] py-10 text-xs text-white/75">
+      <div class="mx-auto flex max-w-[1320px] flex-col justify-between gap-4 px-5 sm:flex-row sm:items-center md:px-10">
+        <span class="font-bold text-white">邻栖茶寮 LINQI HOUSE · 24 小时静音自习茶室与社区客厅</span>
+        <div class="flex items-center gap-6">
+          <a href="#desks" class="hover:text-white">空间选座</a>
+          <a href="#membership" class="hover:text-white">透明会籍</a>
+          <a href="/" class="hover:text-white">返回 UI Reverse 合集</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

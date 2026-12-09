@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ATELIER KILN® — EST. 2026 JINGDEZHEN, CN</title>
+    <meta
+      name="description"
+      content="Architect-run experimental ceramic facade and brutalist stoneware house operating as spatial archive, firing lab, and object edition gallery."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- Top 3-Zone Architectural Header -->
+    <header
+      class="sticky top-0 z-40 border-b border-[var(--color-separator)] bg-[rgba(254,254,253,0.92)] backdrop-blur-sm"
+    >
+      <div class="flex h-14 items-center justify-between px-4 md:px-8">
+        <!-- Zone 1: Minimal Comma-Delimited Directory Links -->
+        <nav class="flex items-center gap-3 text-xs font-medium uppercase tracking-[-0.03em]" aria-label="Gallery sections">
+          <a
+            href="/"
+            class="font-mono-ga text-[11px] text-[var(--color-grey)] transition-colors hover:text-black"
+            data-i18n="nav.hub"
+            >← HUB</a
+          >
+          <span class="text-[var(--color-separator-strong)]" aria-hidden="true">/</span>
+          <a href="#index-stage" class="transition-opacity hover:opacity-45" data-i18n="nav.index">Index,</a>
+          <a href="#collections" class="transition-opacity hover:opacity-45" data-i18n="nav.collections"
+            >Collections,</a
+          >
+          <a href="#about" class="transition-opacity hover:opacity-45" data-i18n="nav.about">About</a>
+        </nav>
+
+        <!-- Zone 2: Live Exhibition Opening Notice -->
+        <button
+          id="open-reception-btn"
+          type="button"
+          class="hidden items-center gap-2 border border-[var(--color-separator-strong)] px-3 py-1 text-[11px] uppercase tracking-[-0.02em] transition-colors hover:border-black md:inline-flex"
+        >
+          <span class="live-beacon h-2 w-2 rounded-full bg-[var(--color-live-red)]" aria-hidden="true"></span>
+          <span data-i18n="nav.reception">ANAGAMA KILN #09 · OPEN STUDIO OCT 24</span>
+        </button>
+
+        <!-- Zone 3: Locale & Bag Trigger -->
+        <div class="flex items-center gap-3 text-xs font-medium uppercase tracking-[-0.03em]">
+          <button
+            id="lang-toggle"
+            type="button"
+            class="font-mono-ga border border-[var(--color-separator-strong)] px-2 py-1 text-[11px] hover:border-black"
+          >
+            EN / 中文
+          </button>
+          <button
+            id="open-cart-btn"
+            type="button"
+            class="bg-black px-3 py-1.5 text-[11px] text-white transition-opacity hover:opacity-80"
+          >
+            <span data-i18n="nav.bag">Cart</span> (<span id="cart-count-badge">0</span>)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- SIGNATURE 1: Spatial 3D Perspective Exhibition Cloud + Watermark Wall Essay + Blend-Difference Lockup -->
+      <section id="index-stage" class="spatial-stage border-b border-[var(--color-separator)] bg-[var(--color-paper)]">
+        <!-- Central Swiss Triple-Axis Hairlines (dashed | solid | dashed) -->
+        <div
+          class="axis-lines pointer-events-none absolute inset-y-0 left-1/2 flex -translate-x-1/2 gap-2.5"
+          aria-hidden="true"
+        >
+          <div class="h-full border-l border-dashed border-[var(--color-separator-strong)]"></div>
+          <div class="h-full border-l border-[var(--color-separator-strong)]"></div>
+          <div class="h-full border-l border-dashed border-[var(--color-separator-strong)]"></div>
+        </div>
+
+        <!-- Subtle Watermark Wall Essay Layer (opacity-5 signature from GA) -->
+        <div
+          class="pointer-events-none absolute inset-0 grid grid-cols-12 gap-6 px-4 pt-6 opacity-[0.055] select-none md:px-8"
+          aria-hidden="true"
+        >
+          <div class="col-span-6 space-y-10 text-base font-medium leading-snug md:col-span-4">
+            <p class="indent-40">
+              Welcome to the kiln yard. A counter-architectural ceramic workshop rooted in raw clay veins where the
+              vessel expands into spatial facade relief and acoustic masonry.
+            </p>
+            <p class="indent-40">
+              Built for sculptors and structural thinkers, this house operates as both physical edition depository and
+              living firing archive: visible through iron-flecked ash, elusive inside unglazed fractures.
+            </p>
+          </div>
+          <div class="hidden col-span-4 col-start-9 space-y-10 text-base font-medium leading-snug md:block">
+            <p class="indent-40">
+              1,340°C pine-wood flame leaves asymmetric carbon scars across extruded stone clay blocks. Every kiln cycle
+              produces unrepeatable surface topography.
+            </p>
+          </div>
+        </div>
+
+        <!-- Interactive Drag / Orbit Spatial Sculpture Cloud -->
+        <div id="spatial-cards-layer" class="absolute inset-0"></div>
+
+        <!-- Blend-Difference Bottom-Left Monumental Display Lockup (GA Signature) -->
+        <div
+          class="pointer-events-none absolute bottom-0 left-0 z-20 flex w-full flex-col items-start gap-4 px-4 pb-6 text-white mix-blend-difference md:px-8 md:pb-8"
+        >
+          <a
+            href="#about"
+            class="pointer-events-auto group flex items-center gap-2.5 text-xs font-medium uppercase tracking-[-0.02em]"
+          >
+            <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+            <span data-i18n="hero.more">More about Atelier Kiln</span>
+          </a>
+          <h1 class="heading-ga text-[clamp(2.2rem,5.4vw,4.7rem)]">
+            <span class="block">ATELIER KILN<span class="align-baseline text-[0.75em]">®</span></span>
+            <span class="block">EST. 2026</span>
+            <span class="block">JINGDEZHEN, CN</span>
+          </h1>
+        </div>
+
+        <!-- Drag Hint Badge -->
+        <div
+          class="font-mono-ga pointer-events-none absolute right-4 top-4 z-20 text-[10px] uppercase tracking-[0.08em] text-[var(--color-grey)] md:right-8"
+          data-i18n="hero.dragHint"
+        >
+          DRAG SPACE TO PAN ARCHIVE · CLICK PIECE TO INSPECT
+        </div>
+      </section>
+
+      <!-- SIGNATURE 2: Sparse Museum Collections & Architectural Editions Catalog -->
+      <section id="collections" class="border-b border-[var(--color-separator)] bg-[var(--color-paper)] px-4 py-16 md:px-8 md:py-24">
+        <div class="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--color-separator)] pb-6">
+          <div>
+            <p class="font-mono-ga text-[11px] uppercase tracking-[0.06em] text-[var(--color-grey)]" data-i18n="col.kicker">
+              CATALOGUE · KILN FIRING SERIES 09
+            </p>
+            <h2 class="heading-ga mt-2 text-[clamp(1.75rem,3.6vw,3rem)]" data-i18n="col.title">
+              COLLECTIBLE OBJECTS &amp; FACADES
+            </h2>
+          </div>
+
+          <div class="flex gap-2">
+            <button
+              type="button"
+              data-filter="all"
+              class="filter-chip border border-black bg-black px-3 py-1.5 text-[11px] font-medium uppercase text-white"
+              data-i18n="col.all"
+            >
+              All Works
+            </button>
+            <button
+              type="button"
+              data-filter="vessel"
+              class="filter-chip border border-[var(--color-separator-strong)] px-3 py-1.5 text-[11px] font-medium uppercase hover:border-black"
+              data-i18n="col.vessels"
+            >
+              Vessels
+            </button>
+            <button
+              type="button"
+              data-filter="tile"
+              class="filter-chip border border-[var(--color-separator-strong)] px-3 py-1.5 text-[11px] font-medium uppercase hover:border-black"
+              data-i18n="col.tiles"
+            >
+              Architectural Tiles
+            </button>
+          </div>
+        </div>
+
+        <div id="catalog-grid" class="grid gap-px bg-[var(--color-separator)] md:grid-cols-2 lg:grid-cols-4">
+          <!-- Cards rendered cleanly by main.js -->
+        </div>
+      </section>
+
+      <!-- SIGNATURE 3: Architectural Manifesto & Scheduled Kiln Exhibition Directory (#about) -->
+      <section id="about" class="bg-[var(--color-paper)] px-4 py-20 md:px-8 md:py-28">
+        <div class="grid gap-12 md:grid-cols-12">
+          <div class="md:col-span-5">
+            <p class="font-mono-ga text-[11px] uppercase tracking-[0.06em] text-[var(--color-grey)]" data-i18n="about.kicker">
+              THE HOUSE · PLATFORM &amp; ARCHIVE
+            </p>
+            <h2 class="heading-ga mt-3 text-[clamp(1.8rem,3.2vw,2.8rem)]" data-i18n="about.title">
+              RAW CLAY AS STRUCTURAL DIALOGUE
+            </h2>
+            <div class="mt-8 overflow-hidden border border-[var(--color-separator-strong)]">
+              <img
+                src="/src/assets/images/kiln_studio_exhibition_1796784101827.jpg"
+                alt="Atelier Kiln industrial ceramic exhibition hall with monolithic clay totems"
+                referrerpolicy="no-referrer"
+                class="aspect-[16/10] w-full object-cover"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between gap-10 md:col-span-6 md:col-start-7">
+            <div class="space-y-6 text-base font-medium leading-relaxed tracking-[-0.02em] md:text-lg">
+              <p class="indent-40" data-i18n="about.p1">
+                Atelier Kiln operates between Jingdezhen’s former porcelain machine hall and an outpost courtyard in
+                Lisbon. Each quarter, invited architects and ceramicists feed raw mineral grog into a single six-day pine
+                reduction firing.
+              </p>
+              <p class="indent-40 text-[var(--color-grey)]" data-i18n="about.p2">
+                Nothing is mass-cast or glazed for glossy uniformity. Relief acoustic wall tiles, brutalist columns, and
+                ash-encrusted vessels remain indexed sequentially before public release.
+              </p>
+            </div>
+
+            <!-- Scheduled Kiln Opening Index Box -->
+            <div class="border border-[var(--color-separator-strong)] p-6">
+              <div class="flex items-center justify-between border-b border-[var(--color-separator)] pb-3">
+                <span class="flex items-center gap-2 text-xs font-medium uppercase">
+                  <span class="live-beacon h-2 w-2 rounded-full bg-[var(--color-live-red)]" aria-hidden="true"></span>
+                  <span data-i18n="about.nextShow">UPCOMING RECEPTION · APPOINTMENT ONLY</span>
+                </span>
+                <span class="font-mono-ga text-[11px] text-[var(--color-grey)]">29.29°N / 117.20°E</span>
+              </div>
+              <div class="mt-4 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <h3 class="heading-ga text-xl" data-i18n="about.showTitle">ANAGAMA UNLOADING #09</h3>
+                  <p class="font-mono-ga mt-1 text-xs text-[var(--color-grey)]" data-i18n="about.showMeta">
+                    OCT 24, 2026 · 14:00–19:00 CST · SANBAO VALLEY YARD
+                  </p>
+                </div>
+                <button id="about-rsvp-btn" type="button" class="ga-btn">
+                  <span class="ga-btn-label" data-i18n="about.rsvpCta">Book Viewing</span>
+                  <span class="ga-btn-arrow">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Swiss Sparse Footer -->
+    <footer class="border-t border-[var(--color-separator)] bg-[var(--color-paper)] px-4 py-8 md:px-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 text-xs uppercase tracking-[-0.02em]">
+        <div class="flex items-center gap-6">
+          <span class="font-medium">ATELIER KILN®</span>
+          <span class="font-mono-ga text-[11px] text-[var(--color-grey)]" data-i18n="footer.note">
+            RECREATION OF GENERALADMISSION.HOUSE ARCHITECTURE
+          </span>
+        </div>
+        <div class="flex items-center gap-6 font-mono-ga text-[11px]">
+          <a href="/" class="hover:underline" data-i18n="footer.hub">ARCHIVE HUB</a>
+          <a href="./analysis-report.md" target="_blank" rel="noopener" class="hover:underline" data-i18n="footer.report"
+            >ANALYSIS REPORT ↗</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- Slide-Over Cart Drawer (Matching GA Exact Anatomy: White Tray + Sticky Subtotal + Black Total CTA Band) -->
+    <div id="cart-drawer" class="cart-drawer-backdrop fixed inset-0 z-50 flex justify-end bg-black/35">
+      <div class="cart-drawer-panel flex h-full w-full max-w-lg flex-col justify-between bg-[var(--color-paper)]">
+        <div class="flex items-center justify-between border-b border-[var(--color-separator)] px-6 py-4">
+          <span class="text-xs font-medium uppercase tracking-[-0.02em]" data-i18n="cart.heading">
+            Collector Bag (<span id="drawer-cart-count">0</span>)
+          </span>
+          <button id="close-cart-btn" type="button" class="text-xs uppercase hover:opacity-50" data-i18n="cart.close">
+            Close ×
+          </button>
+        </div>
+
+        <div id="cart-items-body" class="flex-1 overflow-y-auto px-6 py-8">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="border-t border-[var(--color-separator)]">
+          <div class="flex items-baseline justify-between px-6 py-5">
+            <div>
+              <span class="block text-sm font-medium" data-i18n="cart.subtotal">Subtotal</span>
+              <span class="text-xs text-[var(--color-grey)]" data-i18n="cart.tax">
+                Wooden crate crating &amp; courier quote at invoice.
+              </span>
+            </div>
+            <span id="cart-subtotal-val" class="font-mono-ga text-base">$0</span>
+          </div>
+
+          <div class="flex items-center justify-between bg-black px-6 py-5 text-white">
+            <div>
+              <span class="block text-[11px] uppercase opacity-70" data-i18n="cart.total">Total</span>
+              <span id="cart-total-val" class="heading-ga text-xl">$0</span>
+            </div>
+            <button
+              id="cart-checkout-btn"
+              type="button"
+              class="ga-btn text-white"
+              style="--hover-bg: #fefefd; --hover-fg: #000"
+            >
+              <span class="ga-btn-label" data-i18n="cart.cta">Request Acquisition</span>
+              <span class="ga-btn-arrow">→</span>
+            </button>
+          </div>
+          <p id="cart-confirm-msg" aria-live="polite" class="bg-black px-6 pb-3 text-xs text-emerald-300"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exhibition Appointment Dialog -->
+    <dialog
+      id="reception-dialog"
+      class="m-auto w-[min(92vw,440px)] border border-black bg-[var(--color-paper)] p-6 text-black backdrop:bg-black/45"
+    >
+      <div class="flex items-start justify-between border-b border-[var(--color-separator)] pb-3">
+        <div>
+          <p class="font-mono-ga text-[10px] uppercase text-[var(--color-live-red)]">● LIVE INVITATION</p>
+          <h3 class="heading-ga mt-1 text-xl" data-i18n="rsvp.title">Anagama Firing #09 Viewing</h3>
+        </div>
+        <button id="close-reception-btn" type="button" class="text-xl leading-none">×</button>
+      </div>
+      <form id="reception-form" class="mt-5 space-y-4">
+        <p class="text-xs leading-relaxed text-[var(--color-grey)]" data-i18n="rsvp.desc">
+          Entry to the kiln yard in Sanbao Valley is staggered in 45-minute groups of 12 visitors.
+        </p>
+        <input
+          type="email"
+          required
+          placeholder="studio@architect.org"
+          class="w-full border border-[var(--color-separator-strong)] px-3 py-2.5 text-sm outline-none focus:border-black"
+        />
+        <button type="submit" class="ga-btn w-full justify-center">
+          <span class="ga-btn-label flex-1 justify-center" data-i18n="rsvp.submit">Confirm Pass</span>
+          <span class="ga-btn-arrow">→</span>
+        </button>
+        <p id="rsvp-status" aria-live="polite" class="font-mono-ga text-xs text-emerald-700"></p>
+      </form>
+    </dialog>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

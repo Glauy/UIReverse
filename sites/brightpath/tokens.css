@@ -1,0 +1,25 @@
+:root {
+  /* Extracted from BrightPath Framer CSS tokens */
+  --bp-ivory: #f4f0e5;
+  --bp-ivory-deep: #eae4d3;
+  --bp-surface: #ffffff;
+  --bp-pine: #14261d;
+  --bp-pine-soft: #1b3428;
+  --bp-sage: #45564b;
+  --bp-persimmon: #e8722c;
+  --bp-persimmon-dark: #c95c1c;
+  --bp-border: rgba(20, 38, 29, 0.14);
+
+  /* Four Signature Pastel Program Tiles */
+  --bp-track-sky: #c9e0f2;
+  --bp-track-peach: #f9d8c0;
+  --bp-track-lime: #d6e59a;
+  --bp-track-rose: #f6d7e8;
+
+  /* Typography */
+  --font-display: 'Noto Sans SC', 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-lab: cubic-bezier(0.16, 1, 0.3, 1);
+}

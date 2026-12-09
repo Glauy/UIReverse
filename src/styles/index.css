@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@import "./tokens.css";
+@import "./themes/editorial-atelier.css";
+@import "./themes/swiss-specimen.css";
+@import "./themes/botanical-archive.css";
+
+@layer base {
+  html {
+    background-color: var(--ds-canvas);
+    color: var(--ds-ink);
+    font-family: var(--ds-font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--ds-canvas);
+    color: var(--ds-ink);
+    transition: background-color 200ms var(--ds-ease), color 200ms var(--ds-ease);
+  }
+}
+
+.font-editorial {
+  font-family: var(--ds-font-display);
+  font-style: var(--ds-display-style, italic);
+}
+
+.font-code {
+  font-family: var(--ds-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    transition: none;
+  }
+}

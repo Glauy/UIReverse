@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-bg);
+  }
+}
+
+.font-serif-ed {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+.hairline-b {
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--color-hairline);
+}
+
+/* Signature 1: Inline Word Hover Previews (style & materials overlays) */
+.hover-word-trigger {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.hover-word-trigger .word-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.06em;
+  height: 1.5px;
+  background-color: currentColor;
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-expo);
+}
+
+.hover-word-trigger:hover .word-underline,
+.hover-word-trigger.is-active .word-underline {
+  transform: scaleX(0.45);
+}
+
+.inline-word-popover {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(8px) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 40;
+  transition: opacity 0.35s var(--ease-expo), transform 0.4s var(--ease-expo);
+}
+
+.hover-word-trigger:hover .inline-word-popover,
+.hover-word-trigger:focus-visible .inline-word-popover,
+.hover-word-trigger.is-active .inline-word-popover {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+/* Signature 2: 24-Hour Orbital Clock Dial */
+.clock-stage {
+  position: relative;
+  background-color: var(--color-dark);
+  color: var(--color-bg);
+  overflow: hidden;
+}
+
+.clock-orbit-ring {
+  position: relative;
+  width: min(370px, 78vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(245, 242, 235, 0.14);
+}
+
+.clock-orbit-bead {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 0.75s var(--ease-expo);
+}
+
+.clock-orbit-bead::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  box-shadow: 0 0 18px rgba(201, 138, 59, 0.85);
+}
+
+.clock-hour-btn {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(245, 242, 235, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.clock-hour-btn:hover {
+  color: var(--color-bg);
+}
+
+.clock-hour-btn[aria-pressed="true"] {
+  color: var(--color-dark);
+  background: var(--color-bg);
+  font-weight: 500;
+}
+
+/* Signature 3: Concentric Swatch Configurator */
+.swatch-btn {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  padding: 4px;
+  border-radius: 50%;
+  background: var(--color-surface-elevated);
+  outline: 1.5px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color 0.2s ease, transform 0.2s ease;
+  cursor: pointer;
+}
+
+.swatch-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+.swatch-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--variant-fill);
+  transition: transform 0.55s var(--ease-swatch);
+}
+
+.swatch-btn:not([aria-pressed="true"]):hover .swatch-fill {
+  transform: scale(0.75);
+}
+
+.swatch-btn[aria-pressed="true"] {
+  outline-color: var(--color-ink);
+}
+
+/* Optic Tint Overlay on Preview Viewport */
+.optic-tint-layer {
+  transition: background 0.55s var(--ease-expo), filter 0.55s var(--ease-expo);
+}
+
+/* Reveal utility */
+.reveal-fade {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s var(--ease-expo), transform 0.7s var(--ease-expo);
+}
+
+.reveal-fade.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .clock-orbit-bead,
+  .swatch-fill,
+  .inline-word-popover,
+  .reveal-fade {
+    transition: none !important;
+  }
+  .reveal-fade {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,54 @@
+/*
+ * Theme 03: 森系博物 (Botanical Archive)
+ * Crisp high-luminance morning paper (<2% natural whisper, zero muddy gray-green),
+ * deep pine ink, emerald focal accent, organic rounded frames.
+ */
+:root[data-theme="botanical"] {
+  --ds-canvas: #fafbf9;
+  --ds-header-bg: rgba(250, 251, 249, 0.92);
+  --ds-surface: #f1f4ef;
+  --ds-surface-raised: #ffffff;
+  --ds-ink: #122119;
+  --ds-ink-muted: rgba(18, 33, 25, 0.66);
+  --ds-ink-subtle: rgba(18, 33, 25, 0.46);
+  --ds-border: rgba(18, 33, 25, 0.09);
+  --ds-border-strong: rgba(18, 33, 25, 0.22);
+
+  /* 4-Role Brand Accent Ramp */
+  --ds-accent: #1f6b4c;
+  --ds-accent-hover: #155239;
+  --ds-accent-soft: rgba(31, 107, 76, 0.07);
+  --ds-accent-ink: #ffffff;
+  --ds-accent-secondary: #b45309;
+
+  --ds-code-bg: #122119;
+  --ds-code-ink: #fafbf9;
+
+  /* Humanist Fraunces Display + Tactile Rounded Bookbinding Radii */
+  --ds-font-display: "Fraunces", "Noto Serif SC", Georgia, serif;
+  --ds-display-style: italic;
+  --ds-radius-frame: 12px;
+  --ds-radius-panel: 14px;
+  --ds-radius-control: 8px;
+}
+
+:root[data-theme="botanical"].dark {
+  --ds-canvas: #0a110e;
+  --ds-header-bg: rgba(10, 17, 14, 0.92);
+  --ds-surface: #111c17;
+  --ds-surface-raised: #17261f;
+  --ds-ink: #ecf2ed;
+  --ds-ink-muted: rgba(236, 242, 237, 0.72);
+  --ds-ink-subtle: rgba(236, 242, 237, 0.50);
+  --ds-border: rgba(236, 242, 237, 0.10);
+  --ds-border-strong: rgba(236, 242, 237, 0.24);
+
+  --ds-accent: #43a87d;
+  --ds-accent-hover: #62c298;
+  --ds-accent-soft: rgba(67, 168, 125, 0.14);
+  --ds-accent-ink: #0a110e;
+  --ds-accent-secondary: #e59338;
+
+  --ds-code-bg: #050a08;
+  --ds-code-ink: #ecf2ed;
+}

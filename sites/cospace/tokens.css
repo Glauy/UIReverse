@@ -1,0 +1,20 @@
+:root {
+  /* Extracted directly from CoSpace Framer CSS */
+  --cs-sand: #f3efe4;
+  --cs-white: #ffffff;
+  --cs-espresso: #211d18;
+  --cs-stone: #37332f;
+  --cs-muted: #6c6258;
+  --cs-vermilion: #e64626;
+  --cs-terracotta: #c9623f;
+  --cs-chartreuse: #cfe84d;
+  --cs-border: rgba(33, 29, 24, 0.14);
+
+  /* Typography */
+  --font-display: 'Noto Sans SC', 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Noto Serif SC', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-house: cubic-bezier(0.16, 1, 0.3, 1);
+}

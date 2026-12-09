@@ -1,0 +1,33 @@
+:root {
+  /* Core Surfaces & Inks */
+  --color-bg: #f5f2eb;
+  --color-surface: #ece7dc;
+  --color-surface-elevated: #ffffff;
+  --color-dark: #121210;
+  --color-dark-soft: #262522;
+  --color-ink: #141311;
+  --color-ink-muted: #6e6a61;
+  --color-hairline: rgba(20, 19, 17, 0.12);
+  --color-hairline-strong: rgba(20, 19, 17, 0.24);
+  --color-validate: #3b6e22;
+  --color-amber: #c98a3b;
+
+  /* Typography */
+  --font-serif: "Newsreader", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.72rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.02rem;
+  --text-lg: clamp(1.2rem, 1.5vw, 1.45rem);
+  --text-xl: clamp(1.85rem, 3.2vw, 3.1rem);
+  --text-hero: clamp(2.4rem, 5.2vw, 4.9rem);
+
+  /* Motion & Layout */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-swatch: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --gutter: clamp(1.25rem, 3vw, 3rem);
+  --max-w: 1360px;
+}

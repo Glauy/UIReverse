@@ -1,0 +1,54 @@
+/*
+ * Theme 02: 瑞士理性 (Swiss Specimen)
+ * Museum-grade crisp cool gallery white (<2% cool undertone), obsidian ink,
+ * international cobalt accent, pure 0px architectural grid.
+ */
+:root[data-theme="swiss"] {
+  --ds-canvas: #fafbfc;
+  --ds-header-bg: rgba(250, 251, 252, 0.92);
+  --ds-surface: #f1f4f8;
+  --ds-surface-raised: #ffffff;
+  --ds-ink: #0d1117;
+  --ds-ink-muted: rgba(13, 17, 23, 0.66);
+  --ds-ink-subtle: rgba(13, 17, 23, 0.46);
+  --ds-border: rgba(13, 17, 23, 0.09);
+  --ds-border-strong: rgba(13, 17, 23, 0.24);
+
+  /* 4-Role Brand Accent Ramp */
+  --ds-accent: #1d4ed8;
+  --ds-accent-hover: #1e40af;
+  --ds-accent-soft: rgba(29, 78, 216, 0.07);
+  --ds-accent-ink: #ffffff;
+  --ds-accent-secondary: #0f766e;
+
+  --ds-code-bg: #0d1117;
+  --ds-code-ink: #f1f5f9;
+
+  /* Geometric Sans Display + Strict 0px Swiss Grid */
+  --ds-font-display: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, sans-serif;
+  --ds-display-style: normal;
+  --ds-radius-frame: 0px;
+  --ds-radius-panel: 0px;
+  --ds-radius-control: 0px;
+}
+
+:root[data-theme="swiss"].dark {
+  --ds-canvas: #080b10;
+  --ds-header-bg: rgba(8, 11, 16, 0.92);
+  --ds-surface: #10151f;
+  --ds-surface-raised: #171e2c;
+  --ds-ink: #f1f5f9;
+  --ds-ink-muted: rgba(241, 245, 249, 0.72);
+  --ds-ink-subtle: rgba(241, 245, 249, 0.50);
+  --ds-border: rgba(241, 245, 249, 0.10);
+  --ds-border-strong: rgba(241, 245, 249, 0.24);
+
+  --ds-accent: #3b82f6;
+  --ds-accent-hover: #60a5fa;
+  --ds-accent-soft: rgba(59, 130, 246, 0.14);
+  --ds-accent-ink: #080b10;
+  --ds-accent-secondary: #2dd4bf;
+
+  --ds-code-bg: #040609;
+  --ds-code-ink: #e2e8f0;
+}

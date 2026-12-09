@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>印契 YINQI — 出海创作者与数字企业跨境存证备案所</title>
+    <meta
+      name="description"
+      content="专为中国独立游戏团队、出海电商与数字创作者打造的全球版权存证、海牙公证双认证及海外主体一站式备案服务台。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- Top 3-Zone Warm Ivory Header -->
+    <header class="sticky top-0 z-40 border-b border-[var(--sh-border)] bg-[rgba(238,236,230,0.92)] backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-8 px-5 md:px-10">
+        <!-- Zone 1: Brand Wordmark -->
+        <div class="flex items-center gap-4 shrink-0">
+          <a href="/" class="font-mono-sh text-xs text-[var(--sh-slate)] hover:text-black whitespace-nowrap shrink-0" data-i18n="nav.hub"
+            >← 返回合集</a
+          >
+          <span class="h-4 w-px bg-[var(--sh-border)]" aria-hidden="true"></span>
+          <a href="#top" class="font-serif-sh text-xl font-bold tracking-tight text-[var(--sh-ink)] whitespace-nowrap shrink-0" data-i18n="nav.brand">
+            印契 YINQI
+          </a>
+        </div>
+
+        <!-- Zone 2: Concise Nav Links -->
+        <nav class="hidden items-center gap-7 text-sm font-medium text-[var(--sh-slate)] md:flex" aria-label="Primary">
+          <a href="#pillars" class="hover:text-[var(--sh-crimson)] whitespace-nowrap shrink-0" data-i18n="nav.pillars">四类契约</a>
+          <a href="#calculator" class="hover:text-[var(--sh-crimson)] whitespace-nowrap shrink-0" data-i18n="nav.calc">规费透明算</a>
+          <a href="#process" class="hover:text-[var(--sh-crimson)] whitespace-nowrap shrink-0" data-i18n="nav.process">盖印流程</a>
+          <a href="#intake" class="hover:text-[var(--sh-crimson)] whitespace-nowrap shrink-0" data-i18n="nav.intake">预审立案</a>
+        </nav>
+
+        <!-- Zone 3: Language Switcher + Crimson Seal Primary CTA -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            id="langToggle"
+            type="button"
+            class="font-mono-sh rounded border border-[var(--sh-border)] bg-white px-2.5 py-1.5 text-xs font-medium text-[var(--sh-ink)] hover:border-black whitespace-nowrap shrink-0"
+          >
+            EN
+          </button>
+          <a href="#intake" class="sh-btn-seal px-4 py-2 text-xs md:text-sm whitespace-nowrap shrink-0" data-i18n="nav.cta">
+            提交存证预审
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Editorial Dossier Band -->
+      <section class="border-b border-[var(--sh-border)] pt-14 pb-16 md:pt-20 md:pb-24">
+        <div class="mx-auto grid max-w-[1280px] items-center gap-12 px-5 md:px-10 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="font-mono-sh text-xs font-medium uppercase tracking-widest text-[var(--sh-crimson)]" data-i18n="hero.kicker">
+              数字版权存证 · 海牙公证 · 海外合规主体
+            </p>
+            <h1
+              class="font-serif-sh mt-3 text-4xl font-bold leading-[1.15] text-[var(--sh-ink)] sm:text-5xl lg:text-[3.5rem]"
+              data-i18n="hero.title"
+            >
+              主体设立、公证与存证，一次办妥。
+            </h1>
+            <p class="mt-5 max-w-[52ch] text-base leading-relaxed text-[var(--sh-slate)] md:text-lg" data-i18n="hero.subtitle">
+              中国独立游戏开发者、短剧发行方与出海品牌往往在一辈子只填一次的跨境合规文书上耗掉一整周。印契为您标准化处理中英双语公证、USCO 版权登记与离岸年报托管。
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a href="#pillars" class="sh-btn-seal px-6 py-3.5 text-sm md:text-base whitespace-nowrap shrink-0" data-i18n="hero.primaryCta">
+                查看四类核心办事清单
+              </a>
+              <a href="#calculator" class="sh-btn-outline px-5 py-3.5 text-sm md:text-base whitespace-nowrap shrink-0" data-i18n="hero.secondaryCta">
+                试算透明官方规费
+              </a>
+            </div>
+
+            <div class="mt-6 flex flex-wrap items-center gap-6 font-mono-sh text-xs text-[var(--sh-verified-green)]">
+              <span data-i18n="hero.t1">● 持牌涉外公证协作网络</span>
+              <span data-i18n="hero.t2">● 规费明细先行确认 · 零加价隐费</span>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="sh-dossier-card overflow-hidden p-2.5">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-lg bg-[var(--sh-linen)]">
+                <img
+                  src="/src/assets/images/yinqi_archival_seals_1796808171743.jpg"
+                  alt="暖宣纸桌面上陈列的深炭精装法律卷宗、朱砂石印与硬件安全密钥"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="hidden h-full w-full items-center justify-center p-6">
+                  <span class="font-serif-sh text-lg font-bold text-[var(--sh-crimson)]">印契归档卷宗</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial Pain-Point Statement Band -->
+      <section class="border-b border-[var(--sh-border)] bg-[var(--sh-linen)] py-12">
+        <div class="mx-auto grid max-w-[1280px] gap-8 px-5 md:grid-cols-3 md:px-10">
+          <div>
+            <span class="font-mono-sh text-xs font-semibold text-[var(--sh-crimson)]">01 · NO MORE BACK-AND-FORTH</span>
+            <h2 class="font-serif-sh mt-2 text-lg font-bold" data-i18n="stat.t1">拒绝对接碎片化中介</h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-[var(--sh-slate)]" data-i18n="stat.d1">
+              一套材料同时流转国内公证处、海牙附加证明与海外注册代理，不再重复邮寄身份证件。
+            </p>
+          </div>
+          <div>
+            <span class="font-mono-sh text-xs font-semibold text-[var(--sh-crimson)]">02 · VERIFIED TIMELINES</span>
+            <h2 class="font-serif-sh mt-2 text-lg font-bold" data-i18n="stat.t2">明确倒计时回执</h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-[var(--sh-slate)]" data-i18n="stat.d2">
+              每个节点均签发带时间戳的扫描档案，直接满足 Steam、Apple App Store 或 Stripe 审核要求。
+            </p>
+          </div>
+          <div>
+            <span class="font-mono-sh text-xs font-semibold text-[var(--sh-crimson)]">03 · PERMANENT CUSTODY</span>
+            <h2 class="font-serif-sh mt-2 text-lg font-bold" data-i18n="stat.t3">年审节点自动预警</h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-[var(--sh-slate)]" data-i18n="stat.d3">
+              告别海外银行账户因漏报零税表或注册地址逾期导致的突然冻结封户。
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Interactive Mechanic 1: 4-Pillar Registry Dossier Switcher -->
+      <section id="pillars" class="bg-white py-16 md:py-24">
+        <div class="mx-auto max-w-[1280px] px-5 md:px-10">
+          <div class="max-w-2xl">
+            <p class="font-mono-sh text-xs uppercase tracking-widest text-[var(--sh-crimson)]" data-i18n="pil.kicker">
+              四大标准化跨境契约矩阵
+            </p>
+            <h2 class="font-serif-sh mt-2 text-3xl font-bold text-[var(--sh-ink)] md:text-4xl" data-i18n="pil.title">
+              覆盖出海企业与数字创作者全周期的关键法务备案
+            </h2>
+          </div>
+
+          <div class="mt-10 grid gap-8 lg:grid-cols-12">
+            <!-- Left Vertical Tab Selector -->
+            <div class="grid gap-3 lg:col-span-4">
+              <button type="button" class="sh-pillar-btn rounded-lg border-2 border-[var(--sh-crimson)] bg-[var(--sh-crimson-tint)] p-4 text-left" data-pillar="copyright">
+                <span class="font-mono-sh text-xs font-semibold text-[var(--sh-crimson)]">01 · IP REGISTRY</span>
+                <strong class="mt-1 block text-base font-bold text-[var(--sh-ink)]" data-i18n="pil.p1">数字作品与代码版权加急存证</strong>
+              </button>
+              <button type="button" class="sh-pillar-btn rounded-lg border border-[var(--sh-border)] bg-[var(--sh-ivory)] p-4 text-left hover:border-black" data-pillar="notary">
+                <span class="font-mono-sh text-xs font-semibold text-[var(--sh-slate)]">02 · APOSTILLE NOTARY</span>
+                <strong class="mt-1 block text-base font-bold text-[var(--sh-ink)]" data-i18n="pil.p2">涉外授权书与海牙附加证明（Apostille）</strong>
+              </button>
+              <button type="button" class="sh-pillar-btn rounded-lg border border-[var(--sh-border)] bg-[var(--sh-ivory)] p-4 text-left hover:border-black" data-pillar="entity">
+                <span class="font-mono-sh text-xs font-semibold text-[var(--sh-slate)]">03 · OVERSEAS ENTITY</span>
+                <strong class="mt-1 block text-base font-bold text-[var(--sh-ink)]" data-i18n="pil.p3">香港 / 新加坡 / 特拉华合规主体设立</strong>
+              </button>
+              <button type="button" class="sh-pillar-btn rounded-lg border border-[var(--sh-border)] bg-[var(--sh-ivory)] p-4 text-left hover:border-black" data-pillar="annual">
+                <span class="font-mono-sh text-xs font-semibold text-[var(--sh-slate)]">04 · ANNUAL COMPLIANCE</span>
+                <strong class="mt-1 block text-base font-bold text-[var(--sh-ink)]" data-i18n="pil.p4">离岸年审、法定秘书与税务零申报</strong>
+              </button>
+            </div>
+
+            <!-- Right Dossier Breakdown -->
+            <div class="rounded-xl border border-[var(--sh-border)] bg-[var(--sh-ivory)] p-7 md:p-9 lg:col-span-8">
+              <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--sh-border)] pb-4">
+                <div>
+                  <span id="pilCode" class="font-mono-sh text-xs font-semibold text-[var(--sh-crimson)]">FILE CLASS · 01</span>
+                  <h3 id="pilHeading" class="font-serif-sh mt-1 text-2xl font-bold text-[var(--sh-ink)]">
+                    美国版权局 USCO 与中国版权中心双轨存证
+                  </h3>
+                </div>
+                <span id="pilEta" class="font-mono-sh text-xs font-bold text-[var(--sh-verified-green)]">周期：5–7 个工作日</span>
+              </div>
+
+              <p id="pilDesc" class="mt-4 text-sm leading-relaxed text-[var(--sh-slate)]">
+                针对海外发行的独立游戏原画、短剧成片、字体与 SaaS 源代码：在维权发函前即取得美国版权局官方回执或时间戳公证证书，大幅提升平台下架侵权品的胜率。
+              </p>
+
+              <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                <div class="rounded-lg border border-[var(--sh-border)] bg-white p-4">
+                  <span class="font-mono-sh text-xs font-bold text-[var(--sh-ink)]" data-i18n="pil.inclLabel">交付成果清单</span>
+                  <ul id="pilDeliverables" class="mt-2.5 grid gap-1.5 text-xs text-[var(--sh-slate)]"></ul>
+                </div>
+                <div class="rounded-lg border border-[var(--sh-border)] bg-white p-4">
+                  <span class="font-mono-sh text-xs font-bold text-[var(--sh-ink)]" data-i18n="pil.reqLabel">您只需准备</span>
+                  <ul id="pilNeeds" class="mt-2.5 grid gap-1.5 text-xs text-[var(--sh-slate)]"></ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Interactive Mechanic 2: Transparent Fee & Rush Estimator -->
+      <section id="calculator" class="border-y border-[var(--sh-border)] bg-[var(--sh-linen)] py-16 md:py-24">
+        <div class="mx-auto grid max-w-[1280px] items-center gap-12 px-5 md:px-10 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="font-mono-sh text-xs uppercase tracking-widest text-[var(--sh-crimson)]" data-i18n="calc.kicker">
+              官方规费与契约服务透明算
+            </p>
+            <h2 class="font-serif-sh mt-2 text-3xl font-bold text-[var(--sh-ink)]" data-i18n="calc.title">
+              每一分政府规费与翻译工本费提前明示
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-[var(--sh-slate)]" data-i18n="calc.subtitle">
+              选择拟办理的司法管辖区与加急等级，立即核算实际总预算与预期签章工作日。
+            </p>
+
+            <div class="mt-6 grid grid-cols-3 gap-2.5">
+              <button type="button" class="sh-jur-btn rounded border-2 border-[var(--sh-crimson)] bg-white py-2.5 text-xs font-bold text-[var(--sh-crimson)]" data-jur="hk" data-i18n="calc.jHK">
+                中国香港
+              </button>
+              <button type="button" class="sh-jur-btn rounded border border-[var(--sh-border)] bg-white py-2.5 text-xs font-semibold text-[var(--sh-slate)] hover:text-black" data-jur="sg" data-i18n="calc.jSG">
+                新加坡 ACRA
+              </button>
+              <button type="button" class="sh-jur-btn rounded border border-[var(--sh-border)] bg-white py-2.5 text-xs font-semibold text-[var(--sh-slate)] hover:text-black" data-jur="us" data-i18n="calc.jUS">
+                美国特拉华 / USCO
+              </button>
+            </div>
+
+            <label class="mt-5 flex cursor-pointer items-center gap-3 rounded-lg border border-[var(--sh-border)] bg-white p-4">
+              <input id="rushCheckbox" type="checkbox" class="h-4 w-4 accent-[#7b2c34]" />
+              <span class="text-sm font-semibold text-[var(--sh-ink)]" data-i18n="calc.rushLabel">
+                勾选 48 小时双语加急绿色通道（+¥900）
+              </span>
+            </label>
+          </div>
+
+          <!-- Transparent Ledger Summary Card -->
+          <div class="sh-dossier-card p-7 md:p-9 lg:col-span-6">
+            <div class="flex items-center justify-between border-b border-[var(--sh-border)] pb-3">
+              <span class="font-serif-sh text-lg font-bold" data-i18n="calc.cardHead">预计费用构成清单</span>
+              <span id="calcEtaBadge" class="font-mono-sh text-xs font-bold text-[var(--sh-verified-green)]">约 6 个工作日</span>
+            </div>
+            <div class="mt-5 grid gap-3 text-sm">
+              <div class="flex justify-between text-[var(--sh-slate)]">
+                <span data-i18n="calc.rowGov">官方政府注册/存证规费</span>
+                <strong id="calcGovFee" class="font-mono-sh text-[var(--sh-ink)]">¥1,720</strong>
+              </div>
+              <div class="flex justify-between text-[var(--sh-slate)]">
+                <span data-i18n="calc.rowService">印契文书起草与核验服务费</span>
+                <strong id="calcServiceFee" class="font-mono-sh text-[var(--sh-ink)]">¥1,480</strong>
+              </div>
+              <div class="flex justify-between text-[var(--sh-slate)]">
+                <span data-i18n="calc.rowRush">绿色加急通道费</span>
+                <strong id="calcRushFee" class="font-mono-sh text-[var(--sh-ink)]">¥0</strong>
+              </div>
+              <div class="mt-2 flex items-baseline justify-between border-t border-[var(--sh-border)] pt-4">
+                <span class="font-bold text-[var(--sh-ink)]" data-i18n="calc.rowTotal">全包总计</span>
+                <strong id="calcTotal" class="font-mono-sh text-3xl font-bold text-[var(--sh-crimson)]">¥3,200</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Beijing Courtyard Studio + Intake Docket Form -->
+      <section id="process" class="bg-[var(--sh-ivory)] py-16 md:py-24">
+        <div class="mx-auto grid max-w-[1280px] items-center gap-12 px-5 md:px-10 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <div class="sh-dossier-card overflow-hidden p-2">
+              <div class="aspect-[16/9] w-full overflow-hidden rounded-lg bg-[var(--sh-linen)]">
+                <img
+                  src="/src/assets/images/yinqi_courtyard_office_1796808172088.jpg"
+                  alt="北京东城区极简灰泥合院法务会议室内团队围坐白蜡木长桌审阅契约案卷"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="hidden h-full w-full items-center justify-center p-6">
+                  <span class="font-serif-sh text-base">北京合规事务合院办公室</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="intake" class="sh-dossier-card p-7 md:p-9 lg:col-span-6">
+            <h2 class="font-serif-sh text-2xl font-bold text-[var(--sh-ink)]" data-i18n="intake.title">
+              在线提交存证 / 备案预审意向
+            </h2>
+            <p class="mt-2 text-sm text-[var(--sh-slate)]" data-i18n="intake.subtitle">
+              填写团队名称与微信/工作邮箱，顾问将在 2 小时内回传对应辖区核验清单。
+            </p>
+            <form id="intakeForm" class="mt-6 grid gap-4" novalidate>
+              <input
+                id="intakeTeam"
+                type="text"
+                required
+                placeholder="工作室 / 企业简称（如：松石互动网络）"
+                class="rounded border border-[var(--sh-border)] bg-[var(--sh-ivory)] px-3.5 py-2.5 text-sm focus:border-[var(--sh-crimson)] focus:outline-none"
+              />
+              <input
+                id="intakeContact"
+                type="text"
+                required
+                placeholder="工作邮箱或微信号"
+                class="rounded border border-[var(--sh-border)] bg-[var(--sh-ivory)] px-3.5 py-2.5 text-sm focus:border-[var(--sh-crimson)] focus:outline-none"
+              />
+              <button type="submit" class="sh-btn-seal px-6 py-3 text-sm" data-i18n="intake.btn">
+                生成专属契约清单
+              </button>
+              <p id="intakeResult" class="font-mono-sh hidden text-xs text-[var(--sh-verified-green)]" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-[var(--sh-border)] bg-[var(--sh-ink)] py-10 text-xs text-white/75">
+      <div class="mx-auto flex max-w-[1280px] flex-col justify-between gap-4 px-5 sm:flex-row sm:items-center md:px-10">
+        <span class="font-semibold text-white">印契 YINQI · 中国出海团队跨境合规与数字产权备案所</span>
+        <div class="flex items-center gap-6">
+          <a href="#pillars" class="hover:text-white">契约矩阵</a>
+          <a href="#calculator" class="hover:text-white">透明规费</a>
+          <a href="/" class="hover:text-white">返回 UI Reverse 合集</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

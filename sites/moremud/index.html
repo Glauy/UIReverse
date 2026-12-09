@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GRITWORK — Everyday Care for Wet-Weather Bikes</title>
+    <meta
+      name="description"
+      content="PTFE-free hot-melt chain wax, pH-neutral DWR shell wash, and ultrasonic drivetrain care formulated for foul-weather riders."
+    />
+    <meta property="og:title" content="GRITWORK — Everyday Care for Wet-Weather Bikes" />
+    <meta
+      property="og:description"
+      content="PTFE-free hot-melt chain wax, pH-neutral DWR shell wash, and ultrasonic drivetrain care formulated for foul-weather riders."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,700;1,500&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Slim Dismissible Shipping Strip (32px) + Sticky Storefront Header -->
+    <div id="promo-strip" class="flex h-8 w-full items-center justify-center bg-black px-4 text-center">
+      <p class="font-mono-tabular text-[11px] font-medium uppercase tracking-[0.14em] text-white" data-i18n="top.shipping">
+        FREE UK &amp; EU DISPATCH ON ORDERS £45+ · ZERO PTFE FORMULATIONS
+      </p>
+    </div>
+
+    <header class="sticky top-0 z-40 border-b border-black/15 bg-white/95 backdrop-blur-sm">
+      <div class="mx-auto flex max-w-[1380px] items-center justify-between gap-8 px-6 py-4 lg:px-10">
+        <a href="#top" class="text-xl font-bold tracking-tight lowercase whitespace-nowrap shrink-0" data-i18n="brand">
+          gritwork™
+        </a>
+
+        <nav class="hidden items-center gap-7 text-xs font-semibold uppercase tracking-wider md:flex" aria-label="Primary">
+          <a href="#shop" class="hover:text-[#0695f9] whitespace-nowrap shrink-0" data-i18n="nav.shop">Shop All</a>
+          <a href="#science" class="hover:text-[#0695f9] whitespace-nowrap shrink-0" data-i18n="nav.science">Drivetrain Math</a>
+          <a href="#discover" class="hover:text-[#0695f9] whitespace-nowrap shrink-0" data-i18n="nav.formulation">Formulation</a>
+          <a href="#inuse" class="hover:text-[#0695f9] whitespace-nowrap shrink-0" data-i18n="nav.field">In Use</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            id="open-bag-btn"
+            type="button"
+            class="btn-solid-black cursor-pointer px-4 py-2 text-xs font-semibold uppercase tracking-wider whitespace-nowrap shrink-0"
+          >
+            <span data-i18n="nav.bag">Bag</span> (<span id="bag-count" class="font-mono-tabular">0</span>)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 1. HERO: Brutalist Mud-Spray Campaign + Shop Entry -->
+      <section class="mx-auto max-w-[1380px] px-6 pb-12 pt-6 lg:px-10">
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-4 text-xs text-black/65">
+          <div class="flex items-center gap-2 font-mono-tabular">
+            <span data-i18n="hero.loc">Glasgow Lab</span>
+            <span aria-hidden="true">·</span>
+            <span data-i18n="hero.spec">100% Biodegradable Wax</span>
+            <span aria-hidden="true">·</span>
+            <span>Batch 09</span>
+          </div>
+          <button
+            id="lang-toggle"
+            type="button"
+            class="cursor-pointer rounded border border-black/30 px-2.5 py-1 font-mono-tabular text-xs font-semibold uppercase hover:bg-black hover:text-white whitespace-nowrap shrink-0"
+          >
+            中文
+          </button>
+        </div>
+
+        <div class="relative overflow-hidden rounded-[20px] bg-black text-white">
+          <img
+            src="/src/assets/images/gritwork_hero_gravel_1796783046689.jpg"
+            alt="Gravel cyclist riding fast through wet slate moorland puddles"
+            referrerpolicy="no-referrer"
+            class="h-[62svh] min-h-[460px] max-h-[680px] w-full object-cover opacity-82"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent"></div>
+
+          <div class="absolute inset-x-0 bottom-0 flex flex-col justify-between gap-6 p-7 sm:flex-row sm:items-end lg:p-12">
+            <div>
+              <h1 class="max-w-[14ch] text-[var(--text-h1)] font-bold uppercase leading-[0.96] tracking-tight [text-wrap:balance]" data-i18n="hero.title">
+                Everyday essentials for wet-weather bikes
+              </h1>
+              <p class="mt-3 max-w-[46ch] text-sm text-white/80" data-i18n="hero.sub">
+                Hot-melt paraffin drive protection and membrane-safe rain washes engineered in Scotland.
+              </p>
+            </div>
+            <a
+              href="#shop"
+              class="inline-flex items-center justify-center rounded-lg bg-white px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-black transition-colors hover:bg-[#0695f9] hover:text-white whitespace-nowrap shrink-0"
+              data-i18n="hero.cta"
+            >
+              Shop Kits
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DUAL-TRACK BLACK PRESS MARQUEE RIBBON -->
+      <section class="press-marquee-wrap py-5 border-y border-black" aria-label="Press quotes">
+        <div class="press-marquee-track text-sm font-medium tracking-wide">
+          <span data-i18n="press.q1">“gritwork™ signals a quiet revolution in gravel care.”</span>
+          <span class="text-[#0695f9]">·</span>
+          <span data-i18n="press.q2">“Best New Workshop Essential.”</span>
+          <span class="text-[#0695f9]">·</span>
+          <span data-i18n="press.q3">“Kills chain paste without stripping gore membranes.”</span>
+          <span class="text-[#0695f9]">·</span>
+          <span data-i18n="press.q4">“Tested through 400km of Highland bog.”</span>
+          <span class="text-[#0695f9]">·</span>
+          <span data-i18n="press.q1">“gritwork™ signals a quiet revolution in gravel care.”</span>
+          <span class="text-[#0695f9]">·</span>
+          <span data-i18n="press.q2">“Best New Workshop Essential.”</span>
+          <span class="text-[#0695f9]">·</span>
+          <span data-i18n="press.q3">“Kills chain paste without stripping gore membranes.”</span>
+          <span class="text-[#0695f9]">·</span>
+          <span data-i18n="press.q4">“Tested through 400km of Highland bog.”</span>
+          <span class="text-[#0695f9]">·</span>
+        </div>
+      </section>
+
+      <!-- 3. FEATURED SKU GRID (Neutral Concrete Trays + Price-Blue Hover) -->
+      <section id="shop" class="mx-auto max-w-[1380px] px-6 py-16 lg:px-10 lg:py-24">
+        <div class="flex flex-wrap items-end justify-between gap-4 border-b border-black/15 pb-6">
+          <div>
+            <p class="font-mono-tabular text-xs uppercase tracking-widest text-black/55" data-i18n="shop.kicker">
+              Core Workshop Lineup
+            </p>
+            <h2 class="mt-1 text-[var(--text-h2)] font-bold tracking-tight" data-i18n="shop.title">
+              Shop Everyday Lab
+            </h2>
+          </div>
+          <p class="font-mono-tabular text-xs text-black/60" data-i18n="shop.meta">
+            3 Formulations · Direct Workshop Dispatch
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-8 md:grid-cols-3">
+          <!-- SKU 1 -->
+          <article class="sku-card flex flex-col justify-between p-5">
+            <div>
+              <div class="overflow-hidden rounded-xl bg-[#cecec7]">
+                <img
+                  src="/src/assets/images/gritwork_wax_bottle_1796783045868.jpg"
+                  alt="Gritwork Solid Paraffin Chain Wax Brick and Wash Bottle"
+                  referrerpolicy="no-referrer"
+                  class="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+              <div class="mt-5 flex items-baseline justify-between gap-4">
+                <h3 class="text-lg font-bold tracking-tight" data-i18n="sku1.title">Wax Brick 02 (Paraffin + Tungsten)</h3>
+                <span class="sku-price font-mono-tabular text-base font-bold">£28</span>
+              </div>
+              <p class="mt-1 text-xs text-black/65" data-i18n="sku1.desc">
+                500g dry hot-melt block · Zero road-grit magnet, 900km per dip.
+              </p>
+
+              <!-- Variant Selector -->
+              <div class="mt-4 flex items-center gap-2">
+                <button type="button" data-variant="sku1" data-size="500g" data-price="28" class="variant-btn cursor-pointer rounded border border-black bg-black px-2.5 py-1 font-mono-tabular text-xs text-white">
+                  500g
+                </button>
+                <button type="button" data-variant="sku1" data-size="1kg" data-price="46" class="variant-btn cursor-pointer rounded border border-black/25 px-2.5 py-1 font-mono-tabular text-xs text-black hover:border-black">
+                  1kg
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              data-add-sku="sku1"
+              class="btn-solid-black mt-6 w-full cursor-pointer py-3 text-xs font-bold uppercase tracking-wider"
+              data-i18n="shop.add"
+            >
+              Add to Bag
+            </button>
+          </article>
+
+          <!-- SKU 2 -->
+          <article class="sku-card flex flex-col justify-between p-5">
+            <div>
+              <div class="overflow-hidden rounded-xl bg-[#cecec7]">
+                <img
+                  src="/src/assets/images/gritwork_chain_lab_1796783047186.jpg"
+                  alt="Ultrasonic brushed steel bicycle cassette and brass brush"
+                  referrerpolicy="no-referrer"
+                  class="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+              <div class="mt-5 flex items-baseline justify-between gap-4">
+                <h3 class="text-lg font-bold tracking-tight" data-i18n="sku2.title">Cassette Prep Bath 01</h3>
+                <span class="sku-price font-mono-tabular text-base font-bold">£22</span>
+              </div>
+              <p class="mt-1 text-xs text-black/65" data-i18n="sku2.desc">
+                Biodegradable citrus-ester strip solution prior to first wax melt.
+              </p>
+
+              <div class="mt-4 flex items-center gap-2">
+                <button type="button" data-variant="sku2" data-size="500ml" data-price="22" class="variant-btn cursor-pointer rounded border border-black bg-black px-2.5 py-1 font-mono-tabular text-xs text-white">
+                  500ml
+                </button>
+                <button type="button" data-variant="sku2" data-size="1000ml" data-price="36" class="variant-btn cursor-pointer rounded border border-black/25 px-2.5 py-1 font-mono-tabular text-xs text-black hover:border-black">
+                  1000ml
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              data-add-sku="sku2"
+              class="btn-solid-black mt-6 w-full cursor-pointer py-3 text-xs font-bold uppercase tracking-wider"
+              data-i18n="shop.add"
+            >
+              Add to Bag
+            </button>
+          </article>
+
+          <!-- SKU 3 -->
+          <article class="sku-card flex flex-col justify-between p-5">
+            <div>
+              <div class="overflow-hidden rounded-xl bg-[#cecec7]">
+                <img
+                  src="/src/assets/images/gritwork_hero_gravel_1796783046689.jpg"
+                  alt="Waterproof storm shell riding through highland puddles"
+                  referrerpolicy="no-referrer"
+                  class="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+              <div class="mt-5 flex items-baseline justify-between gap-4">
+                <h3 class="text-lg font-bold tracking-tight" data-i18n="sku3.title">DWR Shell Rescue Wash</h3>
+                <span class="sku-price font-mono-tabular text-base font-bold">£24</span>
+              </div>
+              <p class="mt-1 text-xs text-black/65" data-i18n="sku3.desc">
+                pH 7.0 non-ionic wash + pore restore · Zero residue on waterproof film.
+              </p>
+
+              <div class="mt-4 flex items-center gap-2">
+                <button type="button" data-variant="sku3" data-size="500ml" data-price="24" class="variant-btn cursor-pointer rounded border border-black bg-black px-2.5 py-1 font-mono-tabular text-xs text-white">
+                  500ml
+                </button>
+                <button type="button" data-variant="sku3" data-size="Refill 2L" data-price="58" class="variant-btn cursor-pointer rounded border border-black/25 px-2.5 py-1 font-mono-tabular text-xs text-black hover:border-black">
+                  Refill 2L
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              data-add-sku="sku3"
+              class="btn-solid-black mt-6 w-full cursor-pointer py-3 text-xs font-bold uppercase tracking-wider"
+              data-i18n="shop.add"
+            >
+              Add to Bag
+            </button>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. SCIENCE COMPARISON & PROVOCATION ("We don't ruin your membrane / 14x less abrasion") -->
+      <section id="science" class="bg-[#cecec7]/55 py-16 lg:py-24">
+        <div class="mx-auto max-w-[1380px] px-6 lg:px-10">
+          <div class="grid items-start gap-12 lg:grid-cols-12">
+            <div class="lg:col-span-6">
+              <p class="font-editorial text-xs uppercase tracking-[0.16em] text-black/65" data-i18n="sci.kicker">
+                For riders who clean properly
+              </p>
+              <h2 class="mt-3 text-[var(--text-h2)] font-bold uppercase leading-[0.98] tracking-tight [text-wrap:balance]" data-i18n="sci.title">
+                We don’t clog waterproof pores.
+              </h2>
+              <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-black/75" data-i18n="sci.body">
+                Wet oil lubricants turn road silica into grinding paste within 15 kilometers. And standard household detergent coats DWR membranes in optical brighteners that kill beading overnight.
+              </p>
+
+              <!-- Interactive Bench Toggle -->
+              <div class="mt-7 inline-flex rounded-lg border border-black/20 bg-white p-1">
+                <button
+                  type="button"
+                  data-bench-mode="wax"
+                  class="bench-tab cursor-pointer rounded-md bg-black px-4 py-2 text-xs font-bold uppercase text-white"
+                  data-i18n="bench.tab1"
+                >
+                  Solid Wax vs Wet Oil
+                </button>
+                <button
+                  type="button"
+                  data-bench-mode="membrane"
+                  class="bench-tab cursor-pointer rounded-md px-4 py-2 text-xs font-bold uppercase text-black/70 hover:text-black"
+                  data-i18n="bench.tab2"
+                >
+                  Shell Wash vs Soap
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <div class="rounded-[20px] border border-black/15 bg-white p-8">
+                <div class="flex items-baseline justify-between border-b border-black/10 pb-5">
+                  <span id="bench-label" class="font-mono-tabular text-xs font-semibold uppercase tracking-widest text-black/55">
+                    Highland Wet Abrasion Test · 500km
+                  </span>
+                  <span id="bench-delta" class="font-mono-tabular text-3xl font-bold text-[#0695f9]">
+                    14× Less Wear
+                  </span>
+                </div>
+
+                <div class="mt-6 space-y-5">
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold uppercase">
+                      <span id="bench-a-name">Gritwork Wax Brick 02</span>
+                      <span id="bench-a-val" class="font-mono-tabular">0.08% chain stretch</span>
+                    </div>
+                    <div class="mt-2 h-3 w-full overflow-hidden rounded-full bg-[#f0f0f0]">
+                      <div id="bench-a-bar" class="h-full bg-[#0695f9] transition-all duration-300" style="width: 14%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-xs font-semibold uppercase text-black/65">
+                      <span id="bench-b-name">Conventional Wet Lube</span>
+                      <span id="bench-b-val" class="font-mono-tabular">1.12% chain stretch</span>
+                    </div>
+                    <div class="mt-2 h-3 w-full overflow-hidden rounded-full bg-[#f0f0f0]">
+                      <div id="bench-b-bar" class="h-full bg-black transition-all duration-300" style="width: 92%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <p id="bench-note" class="mt-6 text-xs leading-relaxed text-black/65">
+                  Measured on 12-speed stainless gravel chains across 500km wet slate fire roads with zero mid-ride oil top-ups.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. EXPANDABLE SPECIMEN FORMULATION CARDS -->
+      <section id="discover" class="mx-auto max-w-[1380px] px-6 py-16 lg:px-10 lg:py-24">
+        <h2 class="text-[var(--text-h2)] font-bold tracking-tight" data-i18n="disc.title">
+          Inside the Formula
+        </h2>
+
+        <div class="mt-8 grid gap-5 md:grid-cols-3">
+          <article class="spec-card rounded-2xl border border-black/15 bg-[#f0f0f0] p-6" data-open="true">
+            <button type="button" class="spec-toggle flex w-full cursor-pointer items-center justify-between text-left">
+              <span class="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#0695f9]">01 · Melting Point</span>
+              <span class="text-lg font-bold">+</span>
+            </button>
+            <h3 class="mt-3 text-xl font-bold" data-i18n="spec1.title">74°C Low-Drag Hydrophobic Melt</h3>
+            <div class="spec-panel-body">
+              <div class="spec-panel-inner">
+                <p class="mt-3 text-sm leading-relaxed text-black/75" data-i18n="spec1.desc">
+                  Formulated with food-grade refined paraffin and micronized WS2 (tungsten disulfide) to shed water droplets without attracting mud paste.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="spec-card rounded-2xl border border-black/15 bg-[#f0f0f0] p-6" data-open="false">
+            <button type="button" class="spec-toggle flex w-full cursor-pointer items-center justify-between text-left">
+              <span class="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#0695f9]">02 · Neutral pH</span>
+              <span class="text-lg font-bold">+</span>
+            </button>
+            <h3 class="mt-3 text-xl font-bold" data-i18n="spec2.title">7.0 pH Zero-Optical Shell Wash</h3>
+            <div class="spec-panel-body">
+              <div class="spec-panel-inner">
+                <p class="mt-3 text-sm leading-relaxed text-black/75" data-i18n="spec2.desc">
+                  Zero perfumes, softeners, or hydrophobic silicones—cleans salt crust cleanly while preserving factory ePTFE breathability.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="spec-card rounded-2xl border border-black/15 bg-[#f0f0f0] p-6" data-open="false">
+            <button type="button" class="spec-toggle flex w-full cursor-pointer items-center justify-between text-left">
+              <span class="font-mono-tabular text-xs font-bold uppercase tracking-widest text-[#0695f9]">03 · Zero PTFE</span>
+              <span class="text-lg font-bold">+</span>
+            </button>
+            <h3 class="mt-3 text-xl font-bold" data-i18n="spec3.title">Runoff-Safe Trail Chemistry</h3>
+            <div class="spec-panel-body">
+              <div class="spec-panel-inner">
+                <p class="mt-3 text-sm leading-relaxed text-black/75" data-i18n="spec3.desc">
+                  Every flake that wears off along highland streams contains zero persistent fluoropolymers or petroleum solvents.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. STARK STATEMENT BANNER ("TESTED IN REAL LIFE.") -->
+      <section class="bg-black py-16 text-white lg:py-24">
+        <div class="mx-auto max-w-[1380px] px-6 text-center lg:px-10">
+          <p class="font-mono-tabular text-xs uppercase tracking-[0.2em] text-[#a9bad6]" data-i18n="banner.kicker">
+            Field Standard
+          </p>
+          <h2 class="mx-auto mt-3 max-w-[16ch] text-[clamp(2rem,4.8vw,4.25rem)] font-bold uppercase leading-[0.98] tracking-tight" data-i18n="banner.title">
+            Tested in real downpours. Riders love it.
+          </h2>
+        </div>
+      </section>
+
+      <!-- 7. PORTRAIT FIELD USAGE STRIP ("gritwork™ in use") -->
+      <section id="inuse" class="mx-auto max-w-[1380px] px-6 py-16 lg:px-10 lg:py-24">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <h2 class="text-[var(--text-h2)] font-bold tracking-tight lowercase" data-i18n="inuse.title">
+            gritwork™ in use
+          </h2>
+          <span class="font-mono-tabular text-xs text-black/60">@gritwork.lab · Cairngorms &amp; Skye</span>
+        </div>
+
+        <div class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <article class="field-story-card">
+            <img
+              src="/src/assets/images/gritwork_hero_gravel_1796783046689.jpg"
+              alt="Bog crossing during Cairngorms 400"
+              referrerpolicy="no-referrer"
+              class="aspect-[9/14] w-full object-cover"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-4 text-white">
+              <p class="font-mono-tabular text-[11px] text-[#a9bad6]">01 · 310 KM</p>
+              <p class="mt-0.5 text-sm font-semibold" data-i18n="use1.title">Peat Crossing Wax Test</p>
+            </div>
+          </article>
+
+          <article class="field-story-card">
+            <img
+              src="/src/assets/images/gritwork_chain_lab_1796783047186.jpg"
+              alt="Dry waxed cassette brushing after winter commute"
+              referrerpolicy="no-referrer"
+              class="aspect-[9/14] w-full object-cover"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-4 text-white">
+              <p class="font-mono-tabular text-[11px] text-[#a9bad6]">02 · ZERO PASTE</p>
+              <p class="mt-0.5 text-sm font-semibold" data-i18n="use2.title">Dry Brush Cassette Reset</p>
+            </div>
+          </article>
+
+          <article class="field-story-card">
+            <img
+              src="/src/assets/images/gritwork_wax_bottle_1796783045868.jpg"
+              alt="Workshop refill bottles and wax bar"
+              referrerpolicy="no-referrer"
+              class="aspect-[9/14] w-full object-cover"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-4 text-white">
+              <p class="font-mono-tabular text-[11px] text-[#a9bad6]">03 · REFILL</p>
+              <p class="mt-0.5 text-sm font-semibold" data-i18n="use3.title">Aluminum Workshop Batch</p>
+            </div>
+          </article>
+
+          <article class="field-story-card">
+            <img
+              src="/src/assets/images/gritwork_hero_gravel_1796783046689.jpg"
+              alt="Monochrome mist gravel climb"
+              referrerpolicy="no-referrer"
+              class="aspect-[9/14] w-full object-cover grayscale contrast-125"
+            />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-4 text-white">
+              <p class="font-mono-tabular text-[11px] text-[#a9bad6]">04 · 30°C WASH</p>
+              <p class="mt-0.5 text-sm font-semibold" data-i18n="use4.title">DWR Storm Jacket Care</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. 16-COLUMN SWISS ARCHITECTURAL FOOTER + DISPATCH NEWSLETTER -->
+    <footer class="border-t border-black/15 bg-white py-16 lg:py-20">
+      <div class="mx-auto max-w-[1380px] px-6 lg:px-10">
+        <div class="grid gap-10 md:grid-cols-16">
+          <div class="md:col-span-6">
+            <p class="text-2xl font-bold tracking-tight lowercase">gritwork™</p>
+            <p class="mt-3 max-w-[34ch] text-sm text-black/65" data-i18n="footer.lead">
+              Join the clean-drivetrain dispatch for small-batch wax drops and winter test logs.
+            </p>
+            <form id="newsletter-form" class="mt-5 flex max-w-[380px] gap-2">
+              <input
+                id="newsletter-email"
+                type="email"
+                required
+                placeholder="you@atelier.cc"
+                class="flex-1 rounded-lg border border-black/25 px-3.5 py-2.5 text-sm outline-none focus:border-[#0695f9]"
+              />
+              <button
+                type="submit"
+                class="btn-solid-black cursor-pointer px-5 py-2.5 text-xs font-bold uppercase tracking-wider whitespace-nowrap shrink-0"
+                data-i18n="footer.signup"
+              >
+                Sign Up
+              </button>
+            </form>
+            <p id="newsletter-status" class="mt-2 hidden text-xs font-medium text-[#0695f9]"></p>
+          </div>
+
+          <div class="md:col-span-3">
+            <p class="font-mono-tabular text-xs font-bold uppercase tracking-wider text-black/50" data-i18n="footer.col1">Quick Links</p>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li><a href="#shop" class="hover:text-[#0695f9]" data-i18n="nav.shop">Shop All</a></li>
+              <li><a href="#science" class="hover:text-[#0695f9]" data-i18n="nav.science">Drivetrain Math</a></li>
+              <li><a href="#discover" class="hover:text-[#0695f9]" data-i18n="nav.formulation">Formulation</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3">
+            <p class="font-mono-tabular text-xs font-bold uppercase tracking-wider text-black/50" data-i18n="footer.col2">Workshop</p>
+            <ul class="mt-3 space-y-2 text-sm">
+              <li>Glasgow, Scotland</li>
+              <li>Batch 09 Active</li>
+              <li><a href="#inuse" class="hover:text-[#0695f9]">@gritwork.lab</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-4 flex flex-col justify-between">
+            <div>
+              <p class="font-mono-tabular text-xs font-bold uppercase tracking-wider text-black/50">Language</p>
+              <button
+                id="lang-toggle-footer"
+                type="button"
+                class="mt-3 cursor-pointer text-sm underline underline-offset-4 hover:text-[#0695f9]"
+              >
+                Switch EN / 中文
+              </button>
+            </div>
+            <p class="mt-6 font-mono-tabular text-xs text-black/50">© 2026 gritwork™ · All rights reserved</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Slide-Over Workshop Gear Bag Drawer -->
+    <div
+      id="bag-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="bag-title"
+      class="fixed inset-0 z-50 hidden justify-end bg-black/55 backdrop-blur-xs"
+    >
+      <div class="flex h-full w-full max-w-[440px] flex-col bg-white text-black shadow-2xl">
+        <div class="flex items-center justify-between border-b border-black/15 px-6 py-5">
+          <div>
+            <h3 id="bag-title" class="text-lg font-bold uppercase tracking-tight" data-i18n="bag.title">Workshop Bag</h3>
+            <p id="bag-shipping-note" class="mt-0.5 font-mono-tabular text-xs text-[#0695f9]"></p>
+          </div>
+          <button
+            id="bag-close-btn"
+            type="button"
+            aria-label="Close bag"
+            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-black/20 hover:bg-black hover:text-white"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div id="bag-items-list" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
+
+        <div class="border-t border-black/15 bg-[#f0f0f0] px-6 py-5">
+          <div class="flex items-center justify-between text-base font-bold">
+            <span data-i18n="bag.subtotal">Subtotal</span>
+            <span id="bag-subtotal" class="font-mono-tabular">£0</span>
+          </div>
+          <button
+            id="bag-checkout-btn"
+            type="button"
+            class="btn-solid-black mt-4 w-full cursor-pointer py-3.5 text-xs font-bold uppercase tracking-widest"
+            data-i18n="bag.checkout"
+          >
+            Dispatch Order
+          </button>
+          <p id="bag-order-msg" class="mt-3 hidden text-xs font-semibold text-[#0695f9]"></p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

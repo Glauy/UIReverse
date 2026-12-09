@@ -1,0 +1,28 @@
+:root {
+  /* Extracted directly from live BrightPath Framer CSS custom properties */
+  --tb-cream: #f4f0e5;
+  --tb-linen: #f1ebe2;
+  --tb-paper: #f2eee8;
+  --tb-white: #ffffff;
+  --tb-ink: #1f2022;
+  --tb-espresso: #211a14;
+  --tb-muted: #6e6357;
+  --tb-sage: #497e64;
+  --tb-border: rgba(31, 32, 34, 0.14);
+
+  /* Signature 4 Jewel-Earth Program Tokens from BrightPath */
+  --tb-indigo: #2f2f68;
+  --tb-plum: #5e1f35;
+  --tb-forest: #497e64;
+  --tb-terracotta: #cf610c;
+  --tb-olive: #a0af64;
+  --tb-mauve: #be8fa9;
+
+  /* Typography */
+  --font-display: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-studio: cubic-bezier(0.16, 1, 0.3, 1);
+}

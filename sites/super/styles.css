@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--super-bg);
+    color: var(--super-ink);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--super-bg);
+    color: var(--super-ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display-sp {
+  font-family: var(--font-display);
+}
+
+.font-mono-sp {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature 1: 3D Pointer-Tilt Metal Pass Card Stage */
+.tilt-card-wrap {
+  perspective: 1100px;
+}
+
+.tilt-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.25s var(--ease-snap);
+}
+
+.tilt-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 45, 135, 0.25), transparent 55%);
+  transition: opacity 0.25s ease;
+}
+
+/* Signature 2: Interactive Mascot Companion (Sparky geometric pink emblem inspired by Spottie) */
+@keyframes floatBot {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.sparky-bot {
+  animation: floatBot 4s ease-in-out infinite;
+}
+
+.sparky-pupil {
+  transition: transform 0.12s ease-out;
+}
+
+/* Range Slider Styling matching Hot Pink Vibe */
+input[type="range"].pink-slider {
+  accent-color: var(--super-pink);
+  width: 100%;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sparky-bot { animation: none; }
+  .tilt-card,
+  .sparky-pupil { transition: none !important; }
+}

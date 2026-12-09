@@ -1,0 +1,49 @@
+/* ==========================================================================
+   GRITWORK CYCLING LAB — Design Tokens
+   Derived from Brutalist Concrete Editorial Storefront Grammar (moremud.co)
+   ========================================================================== */
+
+:root {
+  /* Core Neutral Cement & Gallery Palette */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-cement: #cecec7;
+  --color-card-gray: #d9d9d9;
+  --color-light-gray: #f0f0f0;
+  --color-ink-muted: rgba(0, 0, 0, 0.62);
+  --color-border-subtle: rgba(0, 0, 0, 0.12);
+
+  /* Focused Electric Cobalt / Price-Blue Accent (10% budget) */
+  --color-price-blue: #0695f9;
+  --color-slate-blue: #a9bad6;
+
+  /* Typography — Crisp Swiss Neo-Grotesque + Editorial Serif Subheads + CJK */
+  --font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Type Scale */
+  --text-h1: clamp(2.3rem, 5.2vw, 4.75rem);
+  --text-h2: clamp(1.9rem, 3.8vw, 3.35rem);
+  --text-h3: clamp(1.25rem, 2vw, 1.75rem);
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-xs: 0.75rem;
+
+  /* Radii (calibrated Swiss utility) */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+
+  /* Motion */
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-med: 320ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-med: 0ms;
+  }
+}

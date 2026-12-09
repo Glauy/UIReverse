@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--bp-ivory);
+    color: var(--bp-pine);
+    font-family: var(--font-display);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bp-ivory);
+    color: var(--bp-pine);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-mono-bp {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+/* Primary Persimmon & Pine Buttons */
+.bp-btn-persimmon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--bp-persimmon);
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 9999px;
+  border: 1.5px solid var(--bp-pine);
+  transition: transform 180ms var(--ease-lab), background-color 180ms ease;
+  cursor: pointer;
+}
+
+.bp-btn-persimmon:hover {
+  background-color: var(--bp-persimmon-dark);
+  transform: translateY(-2px);
+}
+
+.bp-btn-pine {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--bp-pine);
+  color: var(--bp-ivory);
+  font-weight: 700;
+  border-radius: 9999px;
+  border: 1.5px solid var(--bp-pine);
+  transition: transform 180ms var(--ease-lab), background-color 180ms ease;
+  cursor: pointer;
+}
+
+.bp-btn-pine:hover {
+  background-color: var(--bp-pine-soft);
+  transform: translateY(-2px);
+}
+
+/* Four Signature Pastel Track Tiles */
+.bp-track-tile {
+  border-radius: 22px;
+  border: 1.5px solid rgba(20, 38, 29, 0.16);
+  transition: transform 200ms var(--ease-lab), box-shadow 200ms var(--ease-lab), border-color 160ms ease;
+  cursor: pointer;
+}
+
+.bp-track-tile:hover {
+  transform: translateY(-3px);
+  border-color: var(--bp-pine);
+}
+
+.bp-track-tile.is-active {
+  border: 2px solid var(--bp-pine);
+  box-shadow: -5px 5px 0 var(--bp-pine);
+  transform: translate(-2px, -2px);
+}
+
+.bp-card {
+  border: 1px solid var(--bp-border);
+  border-radius: 22px;
+  background-color: var(--bp-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .bp-btn-persimmon,
+  .bp-btn-pine,
+  .bp-track-tile {
+    transition: none !important;
+    transform: none !important;
+  }
+}

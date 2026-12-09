@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--bg);
+  }
+}
+
+.font-cinema {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 0.91;
+  letter-spacing: -0.01em;
+}
+
+.font-mono-dh {
+  font-family: var(--font-mono);
+}
+
+/* Signature 1: Full-Viewport Plaster Relief Heightfield Canvas (clay.js mechanism) */
+#calce-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 60;
+  pointer-events: none;
+  mix-blend-mode: difference;
+}
+
+/* Signature 2: Ruled Notebook Hairlines directly behind body paragraphs (.rules) */
+.ruled-block {
+  position: relative;
+  line-height: var(--line-step);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--line-step) - 1px),
+    var(--rule) calc(var(--line-step) - 1px),
+    var(--rule) var(--line-step)
+  );
+}
+
+/* Signature 3: Award Rows with Scroll-Drawn Horizontal Hairlines (.aw li) */
+.award-row {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 36px;
+}
+
+.award-row::before,
+.award-row:last-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--rule);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.95s var(--ease) calc(var(--i, 0) * 0.1s);
+}
+
+.award-row:last-child::after {
+  top: auto;
+  bottom: 0;
+  transition-delay: calc((var(--i, 0) + 1) * 0.1s);
+}
+
+.award-list.is-drawn .award-row::before,
+.award-list.is-drawn .award-row:last-child::after {
+  transform: scaleX(1);
+}
+
+/* Signature 4: Animated Sound Line Switch */
+.snd-line {
+  transition: opacity 0.25s ease;
+}
+
+.snd-btn[aria-pressed="true"] .snd-wave-idle {
+  display: none;
+}
+
+.snd-btn[aria-pressed="false"] .snd-wave-live {
+  display: none;
+}
+
+@keyframes sndPulse {
+  0%, 100% { transform: scaleY(0.55); }
+  50% { transform: scaleY(1.25); }
+}
+
+.snd-wave-live path {
+  transform-origin: center;
+  animation: sndPulse 1.3s ease-in-out infinite;
+}
+
+/* Signature 5: Fanned Material Cards */
+.fan-card {
+  transition: transform 0.45s var(--ease), box-shadow 0.35s ease;
+}
+
+.fan-card:hover {
+  transform: translateY(-10px) rotate(0deg) !important;
+  z-index: 20;
+}
+
+/* Case Overlay Sheet & Slider */
+.case-overlay {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--ease);
+}
+
+.case-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .award-row::before,
+  .award-row:last-child::after,
+  .snd-wave-live path,
+  .fan-card,
+  .case-overlay {
+    transition: none !important;
+    animation: none !important;
+  }
+  .award-row::before,
+  .award-row:last-child::after {
+    transform: scaleX(1);
+  }
+}

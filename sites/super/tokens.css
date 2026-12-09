@@ -1,0 +1,16 @@
+:root {
+  --super-bg: #0b0b0d;
+  --super-surface: #151519;
+  --super-surface-hi: #1d1d23;
+  --super-pink: #ff2d87;
+  --super-pink-hover: #ff4798;
+  --super-ink: #ffffff;
+  --super-muted: #a1a1aa;
+  --super-border: rgba(255, 255, 255, 0.12);
+
+  --font-display: "Outfit", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+}

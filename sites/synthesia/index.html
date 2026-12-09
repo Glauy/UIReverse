@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cadence Stage — Multilingual Museum Audio &amp; Exhibition Docent Studio</title>
+    <meta
+      name="description"
+      content="Produce museum-grade docent narrations, hall-calibrated acoustic profiles, and 28-language gallery guides from a single curatorial manuscript."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- Midnight Header -->
+    <header class="sticky top-0 z-40 border-b border-white/10 bg-[rgba(9,11,34,0.92)] text-white backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-8 px-5 md:px-10">
+        <!-- Zone 1: Clean Brand Wordmark -->
+        <div class="flex items-center gap-4 shrink-0">
+          <a href="/" class="font-mono-syn text-xs text-white/60 hover:text-white whitespace-nowrap shrink-0" data-i18n="nav.hub"
+            >← Hub</a
+          >
+          <span class="h-4 w-px bg-white/15" aria-hidden="true"></span>
+          <a href="#top" class="text-lg font-bold tracking-tight text-white whitespace-nowrap shrink-0">
+            Cadence Stage
+          </a>
+        </div>
+
+        <!-- Zone 2: Concise Nav Links -->
+        <nav class="hidden items-center gap-7 text-sm font-medium text-white/75 md:flex" aria-label="Primary">
+          <a href="#workflow" class="hover:text-white whitespace-nowrap shrink-0" data-i18n="nav.workflow">Workflow</a>
+          <a href="#acoustics" class="hover:text-white whitespace-nowrap shrink-0" data-i18n="nav.acoustics">Hall Acoustics</a>
+          <a href="#security" class="hover:text-white whitespace-nowrap shrink-0" data-i18n="nav.security">Archival Trust</a>
+          <a href="#faq" class="hover:text-white whitespace-nowrap shrink-0" data-i18n="nav.faq">FAQ</a>
+        </nav>
+
+        <!-- Zone 3: Language Toggle + Primary Cobalt Action -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            id="langToggle"
+            type="button"
+            class="font-mono-syn rounded-lg border border-white/20 bg-white/10 px-2.5 py-1.5 text-xs font-medium text-white hover:bg-white/20 whitespace-nowrap shrink-0"
+          >
+            中文
+          </button>
+          <a
+            href="#acoustics"
+            class="syn-btn-primary px-4 py-2 text-xs md:text-sm whitespace-nowrap shrink-0"
+            data-i18n="nav.cta"
+          >
+            Audition Studio
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Midnight Enterprise Hero Stage -->
+      <section class="bg-[var(--syn-midnight)] pt-14 pb-20 text-white md:pt-20 md:pb-24">
+        <div class="mx-auto grid max-w-[1320px] items-center gap-12 px-5 md:px-10 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="font-mono-syn text-xs uppercase tracking-widest text-[#8fa1ff]" data-i18n="hero.kicker">
+              Exhibition Audio &amp; Docent Narration Studio
+            </p>
+            <h1
+              class="headline-balance mt-3 text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.5rem]"
+              data-i18n="hero.title"
+            >
+              One curatorial script for every gallery room
+            </h1>
+            <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-white/75 md:text-lg" data-i18n="hero.subtitle">
+              Transform printed exhibition wall texts into 28 localized museum docent tracks—calibrated for stone rotundas, whisper vitrines, and plinth QR audio guides in minutes.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a href="#workflow" class="syn-btn-primary px-6 py-3.5 text-sm md:text-base whitespace-nowrap shrink-0" data-i18n="hero.primaryCta">
+                Explore Studio Pipeline
+              </a>
+              <button
+                id="heroPlayBtn"
+                type="button"
+                class="inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/5 px-5 py-3.5 text-sm font-semibold text-white hover:bg-white/10 md:text-base whitespace-nowrap shrink-0"
+                data-i18n="hero.secondaryCta"
+              >
+                Listen to Gallery Preview
+              </button>
+            </div>
+          </div>
+
+          <!-- Embedded Live Docent Player Card -->
+          <div class="lg:col-span-6">
+            <div class="overflow-hidden rounded-2xl border border-white/15 bg-[var(--syn-midnight-elevated)] p-3 shadow-2xl">
+              <div class="relative aspect-[16/9] w-full overflow-hidden rounded-xl bg-[var(--syn-indigo-deep)]">
+                <img
+                  src="/src/assets/images/cadence_museum_rotunda_1796806893141.jpg"
+                  alt="Dramatic museum sculpture rotunda lit with gallery spotlights over marble works"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="hidden h-full w-full items-center justify-center bg-[var(--syn-indigo-deep)] p-6">
+                  <span class="font-mono-syn text-sm text-white/80">SCULPTURE ROTUNDA STAGE</span>
+                </div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#090b22]/90 via-transparent to-transparent"></div>
+
+                <!-- Stage Player Overlay Controls -->
+                <div class="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/15 bg-[#090b22]/85 p-3 backdrop-blur-md">
+                  <div class="flex items-center gap-3">
+                    <button
+                      id="stageTogglePlay"
+                      type="button"
+                      class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--syn-cobalt)] text-xs font-bold text-white hover:bg-[var(--syn-cobalt-hover)]"
+                      aria-label="Play gallery preview"
+                    >
+                      ▶
+                    </button>
+                    <div>
+                      <p id="stageTrackLabel" class="text-xs font-semibold text-white">Room 04 · Marble Torso Study</p>
+                      <p id="stageScriptLine" class="font-mono-syn text-[11px] text-white/70">EN · Calm Curator Voice (48kHz)</p>
+                    </div>
+                  </div>
+
+                  <!-- Equalizer Visual -->
+                  <div id="stageEq" class="flex h-6 items-end gap-1" aria-hidden="true">
+                    <span class="eq-bar w-1 h-4 rounded-full bg-[var(--syn-cobalt)]"></span>
+                    <span class="eq-bar w-1 h-6 rounded-full bg-[#8fa1ff]" style="animation-delay:0.15s"></span>
+                    <span class="eq-bar w-1 h-5 rounded-full bg-[var(--syn-cobalt)]" style="animation-delay:0.3s"></span>
+                    <span class="eq-bar w-1 h-6 rounded-full bg-[#8fa1ff]" style="animation-delay:0.45s"></span>
+                    <span class="eq-bar w-1 h-3 rounded-full bg-[var(--syn-coral)]" style="animation-delay:0.22s"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4-Language Switcher Row inside Stage Frame -->
+              <div class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                <button type="button" class="syn-voice-btn rounded-lg border border-[var(--syn-cobalt)] bg-[var(--syn-cobalt)]/20 px-3 py-2 text-left text-xs font-semibold text-white" data-voice="en">
+                  EN · London
+                </button>
+                <button type="button" class="syn-voice-btn rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-left text-xs font-medium text-white/75 hover:bg-white/10" data-voice="zh">
+                  ZH · 策展原声
+                </button>
+                <button type="button" class="syn-voice-btn rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-left text-xs font-medium text-white/75 hover:bg-white/10" data-voice="fr">
+                  FR · Conservateur
+                </button>
+                <button type="button" class="syn-voice-btn rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-left text-xs font-medium text-white/75 hover:bg-white/10" data-voice="ja">
+                  JA · 美術館案内
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Continuous Institutional Logo Marquee (logo-slides) -->
+      <section class="border-b border-[var(--syn-grey-200)] bg-[var(--syn-grey-100)] py-6">
+        <div class="syn-logo-marquee overflow-hidden">
+          <div class="syn-logo-track flex items-center gap-14 px-6 font-mono-syn text-xs font-medium tracking-widest text-[var(--syn-muted)]">
+            <span>KUNSTHAUS ZÜRICH</span>
+            <span>PRADO DIGITAL LAB</span>
+            <span>MORI ART MUSEUM</span>
+            <span>KYOTO HERITAGE PRESS</span>
+            <span>NORDIC PAVILION OSLO</span>
+            <span>FOUNDATION BEYELER</span>
+            <span>KUNSTHAUS ZÜRICH</span>
+            <span>PRADO DIGITAL LAB</span>
+            <span>MORI ART MUSEUM</span>
+            <span>KYOTO HERITAGE PRESS</span>
+            <span>NORDIC PAVILION OSLO</span>
+            <span>FOUNDATION BEYELER</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Interactive Mechanic 1: Auto-Cycling fillCircle Workflow Tabs -->
+      <section id="workflow" class="bg-white py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="max-w-2xl">
+            <p class="font-mono-syn text-xs font-semibold uppercase tracking-wider text-[var(--syn-cobalt)]" data-i18n="wf.kicker">
+              01 · Timed Curatorial Pipeline
+            </p>
+            <h2 class="headline-balance mt-2 text-3xl font-bold tracking-tight text-[var(--syn-ink)] md:text-4xl" data-i18n="wf.title">
+              One platform for your entire exhibition audio workflow
+            </h2>
+          </div>
+
+          <div class="mt-10 grid gap-10 lg:grid-cols-12 lg:items-center">
+            <!-- Left: 4 Timed SVG Ring Steps -->
+            <div class="grid gap-3 lg:col-span-5" id="circleStepsList">
+              <button
+                type="button"
+                class="syn-step-btn flex items-start gap-4 rounded-2xl border border-[var(--syn-cobalt)] bg-[#f4f6ff] p-5 text-left transition-colors"
+                data-step="0"
+              >
+                <svg class="mt-0.5 h-7 w-7 shrink-0 -rotate-90" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" fill="none" stroke="#dadadd" stroke-width="2" />
+                  <circle class="syn-step-ring syn-ring-active" cx="12" cy="12" r="10" fill="none" stroke="#3e57da" stroke-width="2.2" />
+                </svg>
+                <div>
+                  <h3 class="text-base font-bold text-[var(--syn-ink)]" data-i18n="wf.s0Title">Import Wall Text Manuscript</h3>
+                  <p class="mt-1 text-sm text-[var(--syn-muted)]" data-i18n="wf.s0Desc">
+                    Paste catalog essays or DOCX exhibition scripts with automatic pronunciation dictionaries.
+                  </p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="syn-step-btn flex items-start gap-4 rounded-2xl border border-[var(--syn-grey-200)] bg-white p-5 text-left transition-colors hover:bg-[var(--syn-grey-100)]"
+                data-step="1"
+              >
+                <svg class="mt-0.5 h-7 w-7 shrink-0 -rotate-90" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" fill="none" stroke="#dadadd" stroke-width="2" />
+                  <circle class="syn-step-ring" cx="12" cy="12" r="10" fill="none" stroke="#3e57da" stroke-width="2.2" style="stroke-dasharray:62.83; stroke-dashoffset:62.83;" />
+                </svg>
+                <div>
+                  <h3 class="text-base font-bold text-[var(--syn-ink)]" data-i18n="wf.s1Title">Assign Curator Voice &amp; Pace</h3>
+                  <p class="mt-1 text-sm text-[var(--syn-muted)]" data-i18n="wf.s1Desc">
+                    Preserve pauses before dense artwork transitions so visitors actually look at the canvas.
+                  </p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="syn-step-btn flex items-start gap-4 rounded-2xl border border-[var(--syn-grey-200)] bg-white p-5 text-left transition-colors hover:bg-[var(--syn-grey-100)]"
+                data-step="2"
+              >
+                <svg class="mt-0.5 h-7 w-7 shrink-0 -rotate-90" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" fill="none" stroke="#dadadd" stroke-width="2" />
+                  <circle class="syn-step-ring" cx="12" cy="12" r="10" fill="none" stroke="#3e57da" stroke-width="2.2" style="stroke-dasharray:62.83; stroke-dashoffset:62.83;" />
+                </svg>
+                <div>
+                  <h3 class="text-base font-bold text-[var(--syn-ink)]" data-i18n="wf.s2Title">Localize Into 28 Languages</h3>
+                  <p class="mt-1 text-sm text-[var(--syn-muted)]" data-i18n="wf.s2Desc">
+                    Translate artist bios once and retain authentic native diction for historical periods.
+                  </p>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                class="syn-step-btn flex items-start gap-4 rounded-2xl border border-[var(--syn-grey-200)] bg-white p-5 text-left transition-colors hover:bg-[var(--syn-grey-100)]"
+                data-step="3"
+              >
+                <svg class="mt-0.5 h-7 w-7 shrink-0 -rotate-90" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" fill="none" stroke="#dadadd" stroke-width="2" />
+                  <circle class="syn-step-ring" cx="12" cy="12" r="10" fill="none" stroke="#3e57da" stroke-width="2.2" style="stroke-dasharray:62.83; stroke-dashoffset:62.83;" />
+                </svg>
+                <div>
+                  <h3 class="text-base font-bold text-[var(--syn-ink)]" data-i18n="wf.s3Title">Publish NFC &amp; Plinth QR</h3>
+                  <p class="mt-1 text-sm text-[var(--syn-muted)]" data-i18n="wf.s3Desc">
+                    Export offline WAV packs for rental handsets alongside lightweight web audio QR stops.
+                  </p>
+                </div>
+              </button>
+            </div>
+
+            <!-- Right: Dynamic Step Preview Card -->
+            <div class="rounded-3xl border border-[var(--syn-grey-200)] bg-[var(--syn-grey-100)] p-7 md:p-10 lg:col-span-7">
+              <span id="wfBadge" class="font-mono-syn text-xs font-semibold text-[var(--syn-cobalt)]">STEP 01 / 04</span>
+              <h3 id="wfPreviewHeading" class="mt-3 text-2xl font-bold text-[var(--syn-ink)] md:text-3xl">
+                Clean pronunciation locks for archival artist names
+              </h3>
+              <p id="wfPreviewBody" class="mt-3 max-w-xl text-base leading-relaxed text-[var(--syn-muted)]">
+                Upload glossary tables once per retrospective so sculpture terms, Latin provenance dates, and regional surnames are spoken consistently across every wing.
+              </p>
+              <div id="wfPreviewSpec" class="mt-7 grid grid-cols-3 gap-4 rounded-2xl border border-[var(--syn-grey-200)] bg-white p-5 font-mono-syn text-xs">
+                <div><span class="block text-[var(--syn-muted)]">SAMPLE RATE</span><strong class="mt-1 block text-base text-[var(--syn-ink)]">48 kHz</strong></div>
+                <div><span class="block text-[var(--syn-muted)]">GLOSSARY LOCK</span><strong class="mt-1 block text-base text-[var(--syn-cobalt)]">Active</strong></div>
+                <div><span class="block text-[var(--syn-muted)]">EXPORT TIME</span><strong class="mt-1 block text-base text-[var(--syn-ink)]">1.8s / stop</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Interactive Mechanic 2: Acoustic Room Simulator + Curator Portrait -->
+      <section id="acoustics" class="border-y border-[var(--syn-grey-200)] bg-[var(--syn-grey-100)] py-16 md:py-24">
+        <div class="mx-auto grid max-w-[1320px] items-center gap-12 px-5 md:px-10 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <div class="overflow-hidden rounded-3xl border border-[var(--syn-grey-200)] bg-white p-2.5">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[var(--syn-midnight)]">
+                <img
+                  src="/src/assets/images/cadence_docent_studio_1796806891627.jpg"
+                  alt="Museum curator wearing matte-navy headphones in front of illuminated artifact display case"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="hidden h-full w-full items-center justify-center bg-[var(--syn-midnight)] p-6">
+                  <span class="font-mono-syn text-sm text-white">CURATOR AUDIO BOOTH</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <p class="font-mono-syn text-xs font-semibold uppercase tracking-wider text-[var(--syn-cobalt)]" data-i18n="aco.kicker">
+              02 · Room Acoustic Calibration
+            </p>
+            <h2 class="headline-balance mt-2 text-3xl font-bold tracking-tight text-[var(--syn-ink)]" data-i18n="aco.title">
+              Tailored EQ curves for whispering galleries &amp; open stone vaults
+            </h2>
+            <p class="mt-3 text-base text-[var(--syn-muted)]" data-i18n="aco.subtitle">
+              Select a physical architectural envelope below to inspect EQ roll-off specs and audition the acoustic tone profile.
+            </p>
+
+            <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              <button type="button" class="syn-room-btn rounded-xl border border-[var(--syn-cobalt)] bg-[var(--syn-cobalt)] px-3.5 py-3 text-left text-xs font-semibold text-white" data-room="rotunda" data-i18n="aco.r1">
+                Stone Rotunda
+              </button>
+              <button type="button" class="syn-room-btn rounded-xl border border-[var(--syn-grey-200)] bg-white px-3.5 py-3 text-left text-xs font-semibold text-[var(--syn-ink)] hover:border-[var(--syn-ink)]" data-room="alcove" data-i18n="aco.r2">
+                Whisper Alcove
+              </button>
+              <button type="button" class="syn-room-btn rounded-xl border border-[var(--syn-grey-200)] bg-white px-3.5 py-3 text-left text-xs font-semibold text-[var(--syn-ink)] hover:border-[var(--syn-ink)]" data-room="atrium" data-i18n="aco.r3">
+                Glass Atrium
+              </button>
+              <button type="button" class="syn-room-btn rounded-xl border border-[var(--syn-grey-200)] bg-white px-3.5 py-3 text-left text-xs font-semibold text-[var(--syn-ink)] hover:border-[var(--syn-ink)]" data-room="ruins" data-i18n="aco.r4">
+                Courtyard Ruins
+              </button>
+            </div>
+
+            <div class="mt-5 grid gap-4 rounded-2xl border border-[var(--syn-grey-200)] bg-white p-6 sm:grid-cols-3">
+              <div>
+                <span class="font-mono-syn block text-[11px] text-[var(--syn-muted)]" data-i18n="aco.statDecay">HALL DECAY (RT60)</span>
+                <strong id="roomDecay" class="font-mono-syn mt-1 block text-xl font-bold text-[var(--syn-ink)]">2.4 sec</strong>
+              </div>
+              <div>
+                <span class="font-mono-syn block text-[11px] text-[var(--syn-muted)]" data-i18n="aco.statFilter">LOW-END ROLL-OFF</span>
+                <strong id="roomFilter" class="font-mono-syn mt-1 block text-xl font-bold text-[var(--syn-cobalt)]">140 Hz</strong>
+              </div>
+              <div>
+                <span class="font-mono-syn block text-[11px] text-[var(--syn-muted)]" data-i18n="aco.statTone">STUDIO ACTION</span>
+                <button id="auditionRoomBtn" type="button" class="syn-btn-primary mt-1 px-3.5 py-1.5 text-xs whitespace-nowrap" data-i18n="aco.auditionBtn">
+                  Audition Tone
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Enterprise Archival Governance -->
+      <section id="security" class="bg-white py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="max-w-2xl">
+            <p class="font-mono-syn text-xs font-semibold uppercase tracking-wider text-[var(--syn-cobalt)]" data-i18n="sec.kicker">
+              03 · Institutional Compliance
+            </p>
+            <h2 class="headline-balance mt-2 text-3xl font-bold tracking-tight text-[var(--syn-ink)]" data-i18n="sec.title">
+              Loved by curators. Approved by museum registrars &amp; legal.
+            </h2>
+          </div>
+
+          <div class="mt-10 grid gap-6 md:grid-cols-3">
+            <article class="rounded-2xl border border-[var(--syn-grey-200)] bg-[var(--syn-grey-100)] p-7">
+              <span class="font-mono-syn text-xs font-semibold text-[var(--syn-cobalt)]">01 · CONSENT LOCK</span>
+              <h3 class="mt-3 text-lg font-bold" data-i18n="sec.c1Title">Written Docent Voice Rights</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--syn-muted)]" data-i18n="sec.c1Desc">
+                Every cloned curator voice is bound to an exhibition sunset date and automatically revokes synth permissions when touring shows close.
+              </p>
+            </article>
+            <article class="rounded-2xl border border-[var(--syn-grey-200)] bg-[var(--syn-grey-100)] p-7">
+              <span class="font-mono-syn text-xs font-semibold text-[var(--syn-cobalt)]">02 · ACCESSIBILITY</span>
+              <h3 class="mt-3 text-lg font-bold" data-i18n="sec.c2Title">WCAG AAA Transcripts &amp; Loops</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--syn-muted)]" data-i18n="sec.c2Desc">
+                Every audio track outputs word-timed VTT captions, descriptive visual-impairment alt guides, and T-coil hearing-loop friendly compression.
+              </p>
+            </article>
+            <article class="rounded-2xl border border-[var(--syn-grey-200)] bg-[var(--syn-grey-100)] p-7">
+              <span class="font-mono-syn text-xs font-semibold text-[var(--syn-cobalt)]">03 · ARCHIVAL EXPORT</span>
+              <h3 class="mt-3 text-lg font-bold" data-i18n="sec.c3Title">Zero-Lockdown Lossless Masters</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--syn-muted)]" data-i18n="sec.c3Desc">
+                Download uncompressed 24-bit WAV masters alongside JSON waypoint manifests for eternal museum preservation.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clean Accordion FAQ -->
+      <section id="faq" class="border-t border-[var(--syn-grey-200)] bg-[var(--syn-grey-100)] py-16 md:py-24">
+        <div class="mx-auto max-w-[880px] px-5 md:px-10">
+          <h2 class="headline-balance text-center text-3xl font-bold tracking-tight text-[var(--syn-ink)]" data-i18n="faq.title">
+            Common questions from museum teams
+          </h2>
+
+          <div class="mt-8 grid gap-3">
+            <div class="syn-faq-item rounded-2xl border border-[var(--syn-grey-200)] bg-white px-6 py-4" data-open="true">
+              <button type="button" class="syn-faq-trigger flex w-full items-center justify-between gap-4 text-left text-base font-bold text-[var(--syn-ink)]">
+                <span data-i18n="faq.q1">Can guides run completely offline inside thick stone basements?</span>
+                <span class="font-mono-syn text-lg text-[var(--syn-cobalt)]">+</span>
+              </button>
+              <div class="syn-faq-body">
+                <div class="syn-faq-inner pt-3 text-sm leading-relaxed text-[var(--syn-muted)]" data-i18n="faq.a1">
+                  Yes. Cadence Stage packages compact pre-rendered MP3/WAV asset bundles plus progressive offline caches so visitors retain playback where cellular reception drops to zero.
+                </div>
+              </div>
+            </div>
+
+            <div class="syn-faq-item rounded-2xl border border-[var(--syn-grey-200)] bg-white px-6 py-4" data-open="false">
+              <button type="button" class="syn-faq-trigger flex w-full items-center justify-between gap-4 text-left text-base font-bold text-[var(--syn-ink)]">
+                <span data-i18n="faq.q2">How quickly can we revise a narration if a loaned painting is recalled?</span>
+                <span class="font-mono-syn text-lg text-[var(--syn-cobalt)]">+</span>
+              </button>
+              <div class="syn-faq-body">
+                <div class="syn-faq-inner pt-3 text-sm leading-relaxed text-[var(--syn-muted)]" data-i18n="faq.a2">
+                  Edit a single paragraph in your gallery project, press Regenerate All Languages, and updated audio stops propagate to plinth QR links in under 45 seconds without re-printing plaques.
+                </div>
+              </div>
+            </div>
+
+            <div class="syn-faq-item rounded-2xl border border-[var(--syn-grey-200)] bg-white px-6 py-4" data-open="false">
+              <button type="button" class="syn-faq-trigger flex w-full items-center justify-between gap-4 text-left text-base font-bold text-[var(--syn-ink)]">
+                <span data-i18n="faq.q3">Does Cadence Stage support specialized art-history terminology?</span>
+                <span class="font-mono-syn text-lg text-[var(--syn-cobalt)]">+</span>
+              </button>
+              <div class="syn-faq-body">
+                <div class="syn-faq-inner pt-3 text-sm leading-relaxed text-[var(--syn-muted)]" data-i18n="faq.a3">
+                  Curators can bind phonetic IPA hints for French, Italian, Chinese, and Sanskrit period terms directly inside the studio dictionary before batch synthesis.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Midnight Navy Enterprise Closing Band -->
+      <section class="bg-[var(--syn-midnight)] py-16 text-white md:py-20">
+        <div class="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-8 px-5 md:flex-row md:items-center md:px-10">
+          <div>
+            <h2 class="headline-balance text-3xl font-bold tracking-tight text-white" data-i18n="closing.title">
+              Ready to voice your next exhibition across 28 languages?
+            </h2>
+            <p class="mt-2 text-base text-white/75" data-i18n="closing.subtitle">
+              Create your first gallery room stop free or book an acoustic walkthrough with our studio engineers.
+            </p>
+          </div>
+          <a href="#workflow" class="syn-btn-primary px-7 py-4 text-base whitespace-nowrap shrink-0" data-i18n="closing.cta">
+            Start Free Curatorial Stop
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-white/10 bg-[var(--syn-midnight)] py-10 text-xs text-white/60">
+      <div class="mx-auto flex max-w-[1320px] flex-col justify-between gap-4 px-5 sm:flex-row sm:items-center md:px-10">
+        <span class="font-semibold text-white">Cadence Stage · Exhibition Audio &amp; Docent Platform</span>
+        <div class="flex items-center gap-6">
+          <a href="#workflow" class="hover:text-white">Workflow</a>
+          <a href="#acoustics" class="hover:text-white">Hall Acoustics</a>
+          <a href="/" class="hover:text-white">UI Reverse Hub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

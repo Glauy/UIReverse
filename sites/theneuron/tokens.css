@@ -1,0 +1,20 @@
+:root {
+  /* Directly extracted from live theneuron.ai CSS custom properties */
+  --nr-primary: #353a1e;
+  --nr-secondary: #596229;
+  --nr-tertiary: #f57227;
+  --nr-surface: #ffffff;
+  --nr-sunken: #fafafa;
+  --nr-inverse: #18181b;
+  --nr-ink: #000000;
+  --nr-muted: #565656;
+  --nr-border: #e4e4e7;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Radii & Motion */
+  --radius-card: 1rem;
+  --ease-crisp: cubic-bezier(0.16, 1, 0.3, 1);
+}

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roast &amp; Crumb — Green-Bean Crop Dispatches &amp; Roastery Tool Index</title>
+    <meta
+      name="description"
+      content="Stay ahead of every coffee harvest. Daily origin price alerts, thermodynamic roast logs, and verified hardware benchmarks for independent roasters."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- Top 3-Zone Editorial Bar -->
+    <header class="sticky top-0 z-40 border-b border-[var(--nr-border)] bg-[rgba(255,255,255,0.92)] backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-8 px-5 md:px-10">
+        <!-- Zone 1: Brand Wordmark -->
+        <div class="flex items-center gap-4 shrink-0">
+          <a href="/" class="font-mono-nr text-xs text-[var(--nr-muted)] hover:text-black whitespace-nowrap shrink-0" data-i18n="nav.hub"
+            >← Hub</a
+          >
+          <span class="h-4 w-px bg-[var(--nr-border)]" aria-hidden="true"></span>
+          <a href="#top" class="text-lg font-extrabold tracking-tight text-[var(--nr-primary)] whitespace-nowrap shrink-0">
+            Roast &amp; Crumb
+          </a>
+        </div>
+
+        <!-- Zone 2: Clean Nav Links -->
+        <nav class="hidden items-center gap-7 text-sm font-semibold text-[var(--nr-muted)] md:flex" aria-label="Primary">
+          <a href="#tools" class="hover:text-[var(--nr-primary)] whitespace-nowrap shrink-0" data-i18n="nav.tools">Roaster Tools</a>
+          <a href="#dispatches" class="hover:text-[var(--nr-primary)] whitespace-nowrap shrink-0" data-i18n="nav.dispatches">Dispatches</a>
+          <a href="#archive" class="hover:text-[var(--nr-primary)] whitespace-nowrap shrink-0" data-i18n="nav.archive">Crop Archive</a>
+          <a href="#experts" class="hover:text-[var(--nr-primary)] whitespace-nowrap shrink-0" data-i18n="nav.experts">Head Cuppers</a>
+        </nav>
+
+        <!-- Zone 3: Language Switcher + Tangerine Subscribe CTA -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            id="langToggle"
+            type="button"
+            class="font-mono-nr rounded-lg border border-[var(--nr-border)] px-2.5 py-1.5 text-xs font-medium text-[var(--nr-ink)] hover:border-black whitespace-nowrap shrink-0"
+          >
+            中文
+          </button>
+          <a href="#subscribeBox" class="nr-btn-tangerine px-4 py-2 text-xs md:text-sm whitespace-nowrap shrink-0" data-i18n="nav.cta">
+            Get Weekly Report
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section: Asymmetric Editorial + Live Email Dispatch Lead Capture -->
+      <section class="border-b border-[var(--nr-border)] bg-white pt-12 pb-16 md:pt-16 md:pb-20">
+        <div class="mx-auto grid max-w-[1280px] items-center gap-12 px-5 md:px-10 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="font-mono-nr text-xs font-semibold uppercase tracking-wider text-[var(--nr-secondary)]" data-i18n="hero.kicker">
+              Green-Bean Agronomy &amp; Roastery Intelligence
+            </p>
+            <h1
+              class="headline-balance mt-3 text-4xl font-extrabold leading-[1.06] tracking-tight text-[var(--nr-ink)] sm:text-5xl lg:text-[3.5rem]"
+              data-i18n="hero.title"
+            >
+              Stay ahead of every single coffee harvest.
+            </h1>
+            <p class="mt-4 max-w-[54ch] text-base leading-relaxed text-[var(--nr-muted)] md:text-lg" data-i18n="hero.subtitle">
+              Join 44,000+ head roasters, green buyers, and café operators reading our zero-fluff origin moisture logs, curve benchmarks, and container freight briefings every Tuesday.
+            </p>
+
+            <!-- Inline Dispatch Subscription Form -->
+            <form id="subscribeBox" class="mt-7 flex flex-col gap-3 sm:flex-row" novalidate>
+              <label for="dispatchEmail" class="sr-only">Email address</label>
+              <input
+                id="dispatchEmail"
+                type="email"
+                required
+                placeholder="head.roaster@yourcafe.com"
+                class="flex-1 rounded-xl border-2 border-[var(--nr-border)] bg-[var(--nr-sunken)] px-4 py-3 text-sm font-medium text-black placeholder:text-neutral-400 focus:border-[var(--nr-primary)] focus:outline-none"
+              />
+              <button
+                type="submit"
+                class="nr-btn-primary px-6 py-3 text-sm whitespace-nowrap shrink-0"
+                data-i18n="hero.ctaBtn"
+              >
+                Subscribe Free
+              </button>
+            </form>
+            <p id="subFeedback" class="font-mono-nr mt-3 text-xs text-[var(--nr-secondary)]" aria-live="polite" data-i18n="hero.note">
+              Free weekly dispatch · Direct Ethiopia, Colombia &amp; Yunnan farm quotes
+            </p>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="overflow-hidden rounded-2xl border border-[var(--nr-border)] bg-[var(--nr-sunken)] p-2.5">
+              <div class="aspect-[4/3] w-full overflow-hidden rounded-xl bg-[var(--nr-primary)]">
+                <img
+                  src="/src/assets/images/roastcrumb_green_beans_1796807640900.jpg"
+                  alt="Raw olive-green coffee beans in steel grading tray beside orange notebook and roast curve logs"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="hidden h-full w-full items-center justify-center p-6 text-white">
+                  <span class="font-mono-nr text-sm">ROAST &amp; CRUMB LAB</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Interactive Mechanic 1: Filterable Roastery Tool & Guide Directory -->
+      <section id="tools" class="bg-[var(--nr-sunken)] py-16 md:py-24">
+        <div class="mx-auto max-w-[1280px] px-5 md:px-10">
+          <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p class="font-mono-nr text-xs font-semibold uppercase tracking-wider text-[var(--nr-tertiary)]" data-i18n="tools.kicker">
+                01 · Tested Roastery Index
+              </p>
+              <h2 class="headline-balance mt-2 text-3xl font-extrabold tracking-tight text-[var(--nr-ink)] md:text-4xl" data-i18n="tools.title">
+                The best hardware &amp; software to run your roastery
+              </h2>
+            </div>
+
+            <!-- Live Directory Search Input -->
+            <div class="w-full md:w-72">
+              <label for="toolSearch" class="sr-only">Filter roaster tools</label>
+              <input
+                id="toolSearch"
+                type="search"
+                placeholder="Search meters, loggers, water..."
+                class="w-full rounded-xl border border-[var(--nr-border)] bg-white px-4 py-2.5 text-sm text-black focus:border-[var(--nr-primary)] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <!-- Functional Segmented Category Controls -->
+          <div class="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="Tool Categories">
+            <button type="button" class="nr-cat-btn rounded-lg bg-[var(--nr-primary)] px-4 py-2 text-xs font-bold text-white whitespace-nowrap shrink-0" data-cat="all" data-i18n="tools.cAll">
+              All Verified
+            </button>
+            <button type="button" class="nr-cat-btn rounded-lg border border-[var(--nr-border)] bg-white px-4 py-2 text-xs font-semibold text-[var(--nr-muted)] hover:text-black whitespace-nowrap shrink-0" data-cat="loggers" data-i18n="tools.cLog">
+              Roast Loggers
+            </button>
+            <button type="button" class="nr-cat-btn rounded-lg border border-[var(--nr-border)] bg-white px-4 py-2 text-xs font-semibold text-[var(--nr-muted)] hover:text-black whitespace-nowrap shrink-0" data-cat="moisture" data-i18n="tools.cMoist">
+              Moisture &amp; Aw
+            </button>
+            <button type="button" class="nr-cat-btn rounded-lg border border-[var(--nr-border)] bg-white px-4 py-2 text-xs font-semibold text-[var(--nr-muted)] hover:text-black whitespace-nowrap shrink-0" data-cat="water" data-i18n="tools.cWater">
+              Water Chemistry
+            </button>
+          </div>
+
+          <!-- Dynamic Card Grid -->
+          <div id="toolsGrid" class="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3"></div>
+          <p id="toolsEmpty" class="mt-8 hidden text-center text-sm text-[var(--nr-muted)]" data-i18n="tools.empty">
+            No matching roastery hardware found for that query.
+          </p>
+        </div>
+      </section>
+
+      <!-- Dark Inverse Roastery Dispatch Showcase (#18181b + #f57227 highlight) -->
+      <section id="dispatches" class="bg-[var(--nr-inverse)] py-16 text-white md:py-24">
+        <div class="mx-auto grid max-w-[1280px] items-center gap-12 px-5 md:px-10 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <div class="overflow-hidden rounded-2xl border border-white/15 bg-black p-2">
+              <div class="aspect-[16/9] w-full overflow-hidden rounded-xl bg-[var(--nr-primary)]">
+                <img
+                  src="/src/assets/images/roastcrumb_drum_roaster_1796807640244.jpg"
+                  alt="Artisanal coffee roastery featuring olive-green cast iron drum roaster and burlap origin sacks"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="hidden h-full w-full items-center justify-center p-6">
+                  <span class="font-mono-nr text-sm text-white">DRUM ROASTER HOUSE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <p class="font-mono-nr text-xs font-semibold uppercase tracking-wider text-[var(--nr-tertiary)]" data-i18n="disp.kicker">
+              02 · Featured Field Report
+            </p>
+            <h2 class="headline-balance mt-2 text-3xl font-extrabold tracking-tight text-white md:text-4xl" data-i18n="disp.title">
+              Why 2026 Washed Guji lots demand 18% shorter Maillard windows
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-neutral-300" data-i18n="disp.subtitle">
+              Unusually cool nocturnal dew in southern Oromia dense-packed endosperm cell walls. Cutting gas by 12% right at yellowing prevents scorched tip bitterness across cast-iron drums.
+            </p>
+            <div class="mt-6 grid grid-cols-3 gap-4 border-t border-white/15 pt-5 font-mono-nr text-xs">
+              <div><span class="block text-neutral-400">WATER ACTIVITY</span><strong class="mt-1 block text-lg text-[var(--nr-tertiary)]">0.54 Aw</strong></div>
+              <div><span class="block text-neutral-400">DROP TEMP</span><strong class="mt-1 block text-lg text-white">198.5 °C</strong></div>
+              <div><span class="block text-neutral-400">DTR TARGET</span><strong class="mt-1 block text-lg text-white">13.4 %</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Newsletter Issue Archive with Live Modal/Drawer Dispatch Preview -->
+      <section id="archive" class="bg-white py-16 md:py-24">
+        <div class="mx-auto max-w-[1280px] px-5 md:px-10">
+          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p class="font-mono-nr text-xs font-semibold uppercase tracking-wider text-[var(--nr-secondary)]" data-i18n="arch.kicker">
+                03 · Past Crop Briefings
+              </p>
+              <h2 class="headline-balance mt-2 text-3xl font-extrabold tracking-tight text-[var(--nr-ink)]" data-i18n="arch.title">
+                Read recent weekly origin &amp; equipment breakdowns
+              </h2>
+            </div>
+          </div>
+
+          <div class="mt-8 grid gap-4">
+            <article class="nr-card flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center">
+              <div>
+                <div class="font-mono-nr text-xs text-[var(--nr-muted)]">ISSUE #184 · DEC 02, 2026 · YUNNAN ANAEROBIC</div>
+                <h3 class="mt-1 text-lg font-bold text-[var(--nr-ink)]" data-i18n="arch.i1Title">
+                  Puer Menglian high-altitude washed Catimor breaks 87.5 SCA ceiling
+                </h3>
+              </div>
+              <button
+                type="button"
+                class="nr-read-issue nr-btn-primary px-4 py-2 text-xs whitespace-nowrap shrink-0"
+                data-issue="184"
+                data-i18n="arch.readBtn"
+              >
+                Read Dispatch
+              </button>
+            </article>
+
+            <article class="nr-card flex flex-col justify-between gap-4 p-6 sm:flex-row sm:items-center">
+              <div>
+                <div class="font-mono-nr text-xs text-[var(--nr-muted)]">ISSUE #183 · NOV 25, 2026 · FREIGHT &amp; BAGS</div>
+                <h3 class="mt-1 text-lg font-bold text-[var(--nr-ink)]" data-i18n="arch.i2Title">
+                  Hermetic GrainPro vs vacuum foil over 90-day Suez rerouting
+                </h3>
+              </div>
+              <button
+                type="button"
+                class="nr-read-issue nr-btn-primary px-4 py-2 text-xs whitespace-nowrap shrink-0"
+                data-issue="183"
+                data-i18n="arch.readBtn"
+              >
+                Read Dispatch
+              </button>
+            </article>
+          </div>
+
+          <!-- Inline Selected Dispatch Reader Sheet -->
+          <div id="issueReader" class="mt-6 hidden rounded-2xl border-2 border-[var(--nr-primary)] bg-[var(--nr-sunken)] p-7">
+            <div class="flex items-center justify-between gap-4 border-b border-[var(--nr-border)] pb-3">
+              <strong id="readerTitle" class="text-lg font-extrabold text-[var(--nr-primary)]"></strong>
+              <button id="closeReaderBtn" type="button" class="font-mono-nr text-xs font-bold text-[var(--nr-muted)] hover:text-black">
+                Close ✕
+              </button>
+            </div>
+            <p id="readerBody" class="mt-4 text-sm leading-relaxed text-[var(--nr-ink)]"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Head Cuppers / Community Strip -->
+      <section id="experts" class="border-t border-[var(--nr-border)] bg-[var(--nr-sunken)] py-16">
+        <div class="mx-auto max-w-[1280px] px-5 md:px-10">
+          <h2 class="headline-balance text-2xl font-extrabold tracking-tight text-[var(--nr-ink)]" data-i18n="exp.title">
+            Contributed by working Q-Graders &amp; kiln technicians
+          </h2>
+          <div class="mt-8 grid gap-5 md:grid-cols-3">
+            <article class="rounded-2xl border border-[var(--nr-border)] bg-white p-6">
+              <strong class="block text-base font-bold">Maren Lindqvist</strong>
+              <span class="font-mono-nr text-xs text-[var(--nr-muted)]">Head Buyer · Gothenburg Micro-Roasters</span>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--nr-muted)]" data-i18n="exp.q1">
+                “Replaced three erratic green-broker PDFs with Roast &amp; Crumb’s moisture benchmarks—saved two full container lots from faded-crop stasis.”
+              </p>
+            </article>
+            <article class="rounded-2xl border border-[var(--nr-border)] bg-white p-6">
+              <strong class="block text-base font-bold">Chen Hao-Ran</strong>
+              <span class="font-mono-nr text-xs text-[var(--nr-muted)]">Roast Lead · Kunming Origin Lab</span>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--nr-muted)]" data-i18n="exp.q2">
+                “The Maillard drop curves for high-density Yunnan harvests cut our sample waste in half within two production weeks.”
+              </p>
+            </article>
+            <article class="rounded-2xl border border-[var(--nr-border)] bg-white p-6">
+              <strong class="block text-base font-bold">Mateo Morales</strong>
+              <span class="font-mono-nr text-xs text-[var(--nr-muted)]">Exporter · Huila Growers Guild</span>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--nr-muted)]" data-i18n="exp.q3">
+                “Independent cafes finally understand farmgate parchment drying math before negotiating FOB price floors.”
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-[var(--nr-border)] bg-[var(--nr-primary)] py-10 text-xs text-white/80">
+      <div class="mx-auto flex max-w-[1280px] flex-col justify-between gap-4 px-5 sm:flex-row sm:items-center md:px-10">
+        <span class="font-bold text-white">Roast &amp; Crumb · Green-Bean Crop Reports &amp; Roastery Index</span>
+        <div class="flex items-center gap-6">
+          <a href="#tools" class="hover:text-white">Roaster Tools</a>
+          <a href="#archive" class="hover:text-white">Archive</a>
+          <a href="/" class="hover:text-white">UI Reverse Hub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

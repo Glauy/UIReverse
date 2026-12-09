@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-black);
+    font-family: var(--font-display);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-black);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--color-black);
+    color: var(--color-paper);
+  }
+}
+
+.font-mono-ga {
+  font-family: var(--font-mono);
+}
+
+.heading-ga {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+}
+
+.border-hair {
+  border-color: var(--color-separator);
+}
+
+.indent-40 {
+  text-indent: 2.5rem;
+}
+
+/* Signature 1: Spatial 3D Perspective Exhibition Stage */
+.spatial-stage {
+  position: relative;
+  height: min(76vh, 690px);
+  min-height: 490px;
+  perspective: 680px;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.spatial-stage:active {
+  cursor: grabbing;
+}
+
+.spatial-card {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: box-shadow 0.25s ease;
+}
+
+/* Signature 2: Architectural Axis Crosshairs */
+.axis-lines {
+  pointer-events: none;
+}
+
+/* Signature 3: Notched GA Rectangular Arrow Button */
+.ga-btn {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  font-size: 13px;
+}
+
+.ga-btn-label {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 14px;
+  border: 1px solid currentColor;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.ga-btn-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 100%;
+  border: 1px solid currentColor;
+  border-left: 0;
+  transition: background-color 0.22s ease, color 0.22s ease;
+}
+
+.ga-btn:hover .ga-btn-label,
+.ga-btn:hover .ga-btn-arrow {
+  background-color: var(--hover-bg, #000);
+  color: var(--hover-fg, #fefefd);
+}
+
+/* Signature 4: Slide-Over Cart Drawer */
+.cart-drawer-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease-alpha);
+}
+
+.cart-drawer-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cart-drawer-panel {
+  transform: translateX(100%);
+  transition: transform 0.38s var(--ease-alpha);
+}
+
+.cart-drawer-backdrop.is-open .cart-drawer-panel {
+  transform: translateX(0);
+}
+
+/* Crimson live exhibition beacon */
+@keyframes livePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.82); }
+}
+
+.live-beacon {
+  animation: livePulse 2.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .live-beacon { animation: none; }
+  .cart-drawer-backdrop,
+  .cart-drawer-panel,
+  .spatial-card {
+    transition: none !important;
+  }
+}

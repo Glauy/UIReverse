@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>植愈手帐 · Petal Clinic Zine</title>
+    <meta
+      name="description"
+      content="一本给阳台与书桌绿植护工准备的交互式情绪缓释与盆栽急诊决策手帐。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <!-- Clean 3-Zone Top Bar -->
+    <header class="sticky top-0 z-30 border-b border-black/10 bg-white/80 backdrop-blur-md">
+      <div class="mx-auto flex h-14 max-w-[960px] items-center justify-between gap-4 px-4">
+        <a
+          href="/"
+          class="whitespace-nowrap text-xs font-semibold text-[#555] transition-colors hover:text-[#121212]"
+          data-i18n="nav.hub"
+          >← 返回总览</a
+        >
+
+        <nav class="flex items-center gap-6 text-sm font-medium">
+          <button
+            id="nav-home-btn"
+            type="button"
+            class="whitespace-nowrap underline-offset-4 hover:underline"
+            data-i18n="nav.wall"
+          >
+            症状墙壁
+          </button>
+          <button
+            id="nav-saved-btn"
+            type="button"
+            class="whitespace-nowrap underline-offset-4 hover:underline"
+          >
+            <span data-i18n="nav.saved">已存手帐</span> (<span id="saved-count">0</span>)
+          </button>
+        </nav>
+
+        <button
+          id="lang-toggle"
+          type="button"
+          class="whitespace-nowrap rounded-full border-2 border-[#121212] bg-white px-3 py-1 text-xs font-semibold hover:bg-[#ecfdfd]"
+        >
+          中文 / EN
+        </button>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[960px] flex-1 px-4 pb-16 pt-8">
+      <!-- STAGE 1: Tactile Illustrated Mural Wall (Home Grid) -->
+      <section id="view-home" class="stage-view">
+        <div class="mx-auto max-w-[560px] text-center">
+          <h1 class="text-3xl font-bold tracking-tight md:text-4xl" data-i18n="hero.title">植愈手帐</h1>
+          <p class="mt-2.5 text-base text-[var(--color-ink-muted)]" data-i18n="hero.lede">
+            别慌，叶子只是在用慢动作说话——挑一张符合此刻焦虑的卡片开始拆解。
+          </p>
+        </div>
+
+        <h2
+          class="mt-10 mb-6 text-center text-base font-medium text-[#666]"
+          data-i18n="topics.heading"
+        >
+          探索植物信号主题
+        </h2>
+
+        <div id="topic-cards-grid" class="mx-auto grid max-w-[900px] grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Rendered cleanly by main.js -->
+        </div>
+      </section>
+
+      <!-- STAGE 2: Interactive Decision Tree Branching Page (Mural `topic-main`) -->
+      <section id="view-question" class="stage-view hidden py-6">
+        <div class="mx-auto max-w-[820px]">
+          <div class="mb-4 text-center">
+            <button
+              type="button"
+              class="back-home-trigger text-sm font-medium text-[#555] underline underline-offset-4 hover:text-[#121212]"
+              data-i18n="flow.backWall"
+            >
+              ← 回到所有植物手帐
+            </button>
+          </div>
+
+          <div class="mx-auto max-w-[440px] text-center">
+            <div
+              id="q-visual-wrap"
+              class="mx-auto aspect-[4/3] w-4/5 overflow-hidden rounded-xl border-4 border-[#121212] bg-white"
+            ></div>
+            <h2 id="q-title" class="mt-5 text-2xl font-bold leading-snug"></h2>
+            <p id="q-prompt" class="mt-2 text-sm text-[#555]"></p>
+          </div>
+
+          <div id="q-choices-grid" class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <!-- 4 pill choice-buttons rendered here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- STAGE 3: Intimate Centered Answer & Highlighter Care Sheet (Mural `answer-page`) -->
+      <section id="view-answer" class="stage-view hidden py-4">
+        <article class="mx-auto max-w-[480px]">
+          <div id="a-header-visual" class="mx-auto mb-5 w-3/4 overflow-hidden rounded-xl border-4 border-[#121212]"></div>
+
+          <h2 id="a-title" class="text-center text-2xl font-bold leading-snug"></h2>
+
+          <div
+            id="a-body"
+            class="mt-6 space-y-5 text-left text-[1.04rem] leading-[1.85]"
+          ></div>
+
+          <div class="mt-8 grid grid-cols-2 gap-3.5">
+            <button
+              id="save-note-btn"
+              type="button"
+              class="choice-pill tint-turquoise col-span-2 !min-h-[56px] !text-base"
+              data-i18n="answer.save"
+            >
+              夹进我的阳台上账簿
+            </button>
+            <button
+              id="rechoose-btn"
+              type="button"
+              class="choice-pill !min-h-[54px] bg-white !text-sm"
+              data-i18n="answer.otherChoice"
+            >
+              换个症状分支
+            </button>
+            <button
+              type="button"
+              class="back-home-trigger choice-pill !min-h-[54px] bg-white !text-sm"
+              data-i18n="answer.allTopics"
+            >
+              回到首页卡片墙
+            </button>
+          </div>
+          <p id="save-feedback" aria-live="polite" class="mt-3 text-center text-sm font-medium text-[#0d68a8]"></p>
+        </article>
+      </section>
+
+      <!-- STAGE 4: Saved Leaf Notebook Drawer/View -->
+      <section id="view-saved" class="stage-view hidden py-4">
+        <div class="mx-auto max-w-[680px]">
+          <div class="mb-6 flex items-center justify-between">
+            <h2 class="text-2xl font-bold" data-i18n="saved.title">我收藏的植物急救处方</h2>
+            <button
+              type="button"
+              class="back-home-trigger text-sm font-medium text-[#555] underline underline-offset-4"
+              data-i18n="flow.backWall"
+            >
+              ← 回到所有植物手帐
+            </button>
+          </div>
+          <div id="saved-list" class="space-y-4"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quiet Centered Footer -->
+    <footer class="border-t border-black/10 py-10 text-center">
+      <div class="mx-auto max-w-[560px] px-4">
+        <p class="text-sm font-semibold text-[#666]" data-i18n="footer.copy">
+          © 2026 植愈手帐 PETAL CLINIC ZINE
+        </p>
+        <p class="mt-1 text-xs text-[#777]" data-i18n="footer.sub">
+          参考 MURALOFTHOUGHTS.ORG 温暖纸本卡片交互重构 · 慢慢养花，不必自责
+        </p>
+        <div class="mt-4 flex justify-center gap-5 text-xs">
+          <a href="/" class="text-[#0d68a8] underline" data-i18n="footer.hub">返回展示总览</a>
+          <a href="./analysis-report.md" target="_blank" rel="noopener" class="text-[#0d68a8] underline" data-i18n="footer.report"
+            >查看中文逆向分析报告 ↗</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

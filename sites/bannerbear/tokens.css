@@ -1,0 +1,40 @@
+:root {
+  /* Sunlit Daylight & Dracula Code Polarity */
+  --bb-sunlight: #fff6d1;
+  --bb-sunlight-soft: #fef9e7;
+  --bb-white: #ffffff;
+  --bb-sky: #eef6ff;
+  --bb-ink: #18241e;
+  --bb-muted: #526058;
+  --bb-border: #e4dec3;
+  --bb-border-dark: #18241e;
+
+  /* Signature Mint Action & Marigold */
+  --bb-mint: #69cf95;
+  --bb-mint-hover: #53bf82;
+  --bb-marigold: #ffd84d;
+
+  /* Dracula Developer Surface */
+  --bb-dracula-bg: #282a36;
+  --bb-dracula-deep: #21222c;
+  --bb-dracula-line: #44475a;
+  --bb-dracula-fg: #f8f8f2;
+  --bb-dracula-comment: #8a96bd;
+  --bb-dracula-green: #50fa7b;
+  --bb-dracula-pink: #ff79c6;
+  --bb-dracula-cyan: #8be9fd;
+  --bb-dracula-yellow: #f1fa8c;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Geometry & Tactile Motion */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+  --shadow-hard: 0 4px 0 #18241e;
+  --shadow-card: 0 14px 36px -14px rgba(24, 36, 30, 0.14);
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+}

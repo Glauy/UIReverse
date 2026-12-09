@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--rad-obsidian);
+    color: var(--rad-bone);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--rad-obsidian);
+    color: var(--rad-bone);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-mono-rad {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+/* Signature Radiant Vertical Duplicate Text Roll (--text-duplicate-distance: 1.5em) */
+.rad-dup-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.rad-dup-window {
+  position: relative;
+  display: inline-block;
+  height: var(--text-duplicate-distance);
+  line-height: var(--text-duplicate-distance);
+  overflow: hidden;
+}
+
+.rad-dup-stack {
+  display: flex;
+  flex-direction: column;
+  transition: transform 280ms var(--ease-rad);
+}
+
+.rad-dup-trigger:hover .rad-dup-stack {
+  transform: translateY(calc(-1 * var(--text-duplicate-distance)));
+}
+
+/* Cobalt Action & Structural Hairline Surfaces */
+.rad-btn-cobalt {
+  background-color: var(--rad-cobalt);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.6rem;
+  transition: background-color 180ms ease;
+}
+
+.rad-btn-cobalt:hover {
+  background-color: var(--rad-cobalt-hover);
+}
+
+.rad-panel {
+  border: 1px solid var(--rad-hairline);
+  background-color: var(--rad-surface);
+  border-radius: 1rem;
+}
+
+/* Clean 0fr -> 1fr Technical FAQ */
+.rad-faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 240ms var(--ease-rad);
+}
+
+.rad-faq-item[data-open='true'] .rad-faq-body {
+  grid-template-rows: 1fr;
+}
+
+.rad-faq-inner {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rad-dup-stack,
+  .rad-faq-body {
+    transition: none !important;
+  }
+  .rad-dup-trigger:hover .rad-dup-stack {
+    transform: none !important;
+  }
+}

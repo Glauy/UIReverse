@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" class="has-cursor">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>syntax botanica · Nora Lindqvist, ecological media artist</title>
+    <meta
+      name="description"
+      content="syntax botanica is the algorithmic ecology practice of Nora Lindqvist. Installations that run on rules, atmospheric data, and living organisms."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@400;500&family=Syne:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- Signature 1: Dual-Difference Reticle Cursor -->
+    <div class="nice-cursor" aria-hidden="true">
+      <div class="nice-cursor-dot" id="cursor-dot"></div>
+      <div class="nice-cursor-ring" id="cursor-ring"></div>
+    </div>
+
+    <!-- Fixed 3-Zone Top Header -->
+    <header
+      class="fixed inset-x-0 top-0 z-40 border-b border-[var(--color-grid)] bg-[rgba(7,7,7,0.78)] backdrop-blur-md"
+    >
+      <div class="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-5 md:px-10">
+        <!-- Zone 1 -->
+        <div class="flex items-center gap-4 font-mono-nice">
+          <a href="/" class="text-[var(--color-stone-dim)] hover:text-white" data-i18n="nav.hub">← INDEX</a>
+          <span class="text-[var(--color-grid)]" aria-hidden="true">/</span>
+          <span class="text-[var(--color-stone)]">SYNTAX BOTANICA</span>
+        </div>
+
+        <!-- Zone 2 -->
+        <nav class="hidden items-center gap-7 font-mono-nice md:flex" aria-label="Sections">
+          <a href="#stage" class="text-[var(--color-stone-dim)] hover:text-white" data-i18n="nav.stage">01 ENGINE</a>
+          <a href="#works" class="text-[var(--color-stone-dim)] hover:text-white" data-i18n="nav.works">02 INDEX</a>
+          <a href="#plates" class="text-[var(--color-stone-dim)] hover:text-white" data-i18n="nav.plates">03 PLATES</a>
+        </nav>
+
+        <!-- Zone 3 -->
+        <div class="flex items-center gap-3 font-mono-nice">
+          <button
+            id="rule-cycle-btn"
+            type="button"
+            class="border border-[var(--color-grid)] px-2.5 py-1 text-[10px] hover:border-[var(--color-stone)]"
+            data-i18n="nav.cycle"
+          >
+            MUTATE RULE ↻
+          </button>
+          <button
+            id="lang-toggle"
+            type="button"
+            class="border border-[var(--color-grid)] px-2.5 py-1 text-[10px] hover:border-[var(--color-stone)]"
+          >
+            EN / 中文
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Signature 2: Edge-Pinned Vertical Sound Synthesizer Button -->
+    <button
+      id="sound-toggle"
+      type="button"
+      class="sound-edge-btn font-mono-nice"
+      aria-pressed="false"
+      aria-label="Toggle live generative Web Audio synth"
+    >
+      <svg class="sound-wave-svg" width="12" height="22" viewBox="0 0 12 36" aria-hidden="true">
+        <g class="sound-wave-amp">
+          <path
+            class="sound-wave-path"
+            d="M6 0 Q11 4.5 6 9 Q1 13.5 6 18 Q11 22.5 6 27 Q1 31.5 6 36"
+          />
+        </g>
+      </svg>
+      <span id="sound-status-text" data-i18n="sound.off">SOUND OFF</span>
+    </button>
+
+    <main>
+      <!-- STAGE: Full-Viewport Rule-Driven Canvas + Staggered 12-Col Scramble Headlines -->
+      <section
+        id="stage"
+        class="relative flex min-h-[92vh] flex-col justify-between overflow-hidden border-b border-[var(--color-grid)] px-5 pb-10 pt-24 md:px-10 md:pb-14 md:pt-28"
+      >
+        <canvas id="rule-field-canvas" class="pointer-events-none absolute inset-0 h-full w-full"></canvas>
+
+        <!-- Top Practice ID Strip -->
+        <div class="relative z-10 stagger-grid items-start">
+          <div class="col-span-12 md:col-span-4">
+            <p class="text-base font-medium leading-tight text-[var(--color-stone)]">Nora Lindqvist</p>
+            <p class="mt-0.5 text-sm text-[var(--color-stone-dim)]" data-i18n="hero.role">
+              Parametric Ecology &amp; Media Artist
+            </p>
+          </div>
+          <div class="col-span-12 mt-4 font-mono-nice text-[var(--color-stone-dim)] md:col-span-4 md:col-start-9 md:mt-0 md:text-right">
+            <span>ACTIVE RULE: </span>
+            <span id="active-rule-badge" class="text-[var(--color-ivory)]">BOOLEAN_CANOPY_V4</span>
+          </div>
+        </div>
+
+        <!-- Center: Staggered 12-Col Display Manifesto with Scramble Decode -->
+        <div class="relative z-10 my-auto py-12">
+          <h1 class="font-display-nice stagger-grid gap-y-2 text-[clamp(2.3rem,6.3vw,5.8rem)]">
+            <span class="scramble-line col-span-12 md:col-start-1" data-text-en="ARTWORKS THAT RUN" data-text-zh="由规则、气候"
+              >ARTWORKS THAT RUN</span
+            >
+            <span class="scramble-line col-span-12 md:col-start-3" data-text-en="ON RULES, SOIL," data-text-zh="与生物群体"
+              >ON RULES, SOIL,</span
+            >
+            <span class="scramble-line col-span-12 md:col-start-5" data-text-en="AND WEATHER." data-text-zh="实时驱动的媒介装置。"
+              >AND WEATHER.</span
+            >
+          </h1>
+        </div>
+
+        <!-- Bottom: Offset Intro Statement (col 6 span 5 matching Nice Underground CSS) -->
+        <div class="relative z-10 stagger-grid items-end">
+          <p
+            class="col-span-12 max-w-[52ch] text-sm leading-relaxed text-[var(--color-stone)] md:col-span-5 md:col-start-7"
+            data-i18n="hero.intro"
+          >
+            Rather than pre-rendered spectacles, each piece below is compiled as a deterministic system responding to
+            wind vectors, moss electrical resistance, or visitor movement. Move cursor across the void to perturb
+            the active field.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Interactive Rule-System Practice Index (2016–2026) -->
+      <section id="works" class="border-b border-[var(--color-grid)] px-5 py-20 md:px-10 md:py-28">
+        <div class="mx-auto max-w-[1440px]">
+          <div class="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p class="font-mono-nice text-[var(--color-stone-dim)]" data-i18n="works.kicker">
+                CHRONOLOGICAL INDEX · 2016—2026
+              </p>
+              <h2 class="font-display-nice mt-2 text-[clamp(1.6rem,3.4vw,2.8rem)]" data-i18n="works.title">
+                EXECUTED INSTALLATIONS
+              </h2>
+            </div>
+            <p class="font-mono-nice text-[var(--color-stone-dim)]" data-i18n="works.hint">
+              CLICK ANY ROW TO COMPILE RULE IN VIEWPORT &amp; OPEN DOSSIER
+            </p>
+          </div>
+
+          <div class="grid gap-10 lg:grid-cols-12">
+            <!-- Left 7 cols: Brutalist Table Index -->
+            <div class="border-t border-[var(--color-grid)] lg:col-span-7" id="works-table">
+              <!-- Populated by main.js -->
+            </div>
+
+            <!-- Right 5 cols: Live Dossier Card -->
+            <aside class="lg:col-span-5">
+              <div class="sticky top-20 border border-[var(--color-grid)] bg-[var(--color-surface)] p-6">
+                <div class="flex items-center justify-between border-b border-[var(--color-grid)] pb-3 font-mono-nice">
+                  <span id="dossier-code">SB-01 · 2025</span>
+                  <span id="dossier-location" class="text-[var(--color-stone-dim)]">STOCKHOLM</span>
+                </div>
+                <div class="mt-4 overflow-hidden border border-[var(--color-grid)]">
+                  <img
+                    id="dossier-img"
+                    src="/src/assets/images/syntax_lidar_canopy_1796784102587.jpg"
+                    alt="Active botanical lidar installation"
+                    referrerpolicy="no-referrer"
+                    class="aspect-[16/10] w-full object-cover"
+                  />
+                </div>
+                <h3 id="dossier-title" class="font-display-nice mt-5 text-2xl">booleanCanopy</h3>
+                <p id="dossier-rule" class="font-mono-nice mt-2 text-[var(--color-ivory)]">
+                  RULE: IF wind_gust > 4.2m/s THEN prune(node_child)
+                </p>
+                <p id="dossier-desc" class="mt-3 text-sm leading-relaxed text-[var(--color-stone-dim)]"></p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Darkroom Hardware & Soil Telemetry Plates -->
+      <section id="plates" class="px-5 py-20 md:px-10 md:py-28">
+        <div class="mx-auto max-w-[1440px]">
+          <div class="mb-12 border-b border-[var(--color-grid)] pb-6">
+            <p class="font-mono-nice text-[var(--color-stone-dim)]" data-i18n="plates.kicker">
+              DOCUMENTATION · HARDWARE &amp; BIO-ARRAY
+            </p>
+            <h2 class="font-display-nice mt-2 text-[clamp(1.6rem,3.4vw,2.8rem)]" data-i18n="plates.title">
+              SUBSTRATE OBSERVATIONS
+            </h2>
+          </div>
+
+          <div class="grid gap-8 md:grid-cols-2">
+            <figure class="border border-[var(--color-grid)] bg-[var(--color-surface)] p-4">
+              <img
+                src="/src/assets/images/syntax_lidar_canopy_1796784102587.jpg"
+                alt="Suspended point cloud optical botanical canopy in pitch dark gallery"
+                referrerpolicy="no-referrer"
+                class="aspect-[16/9] w-full object-cover"
+              />
+              <figcaption class="mt-4 flex items-center justify-between font-mono-nice">
+                <span data-i18n="plates.p1">PLATE 01 · LASER POINT-CLOUD CANOPY</span>
+                <span class="text-[var(--color-stone-dim)]">KUNSTHAL CHARLOTTENBORG</span>
+              </figcaption>
+            </figure>
+
+            <figure class="border border-[var(--color-grid)] bg-[var(--color-surface)] p-4">
+              <img
+                src="/src/assets/images/syntax_sensor_matrix_1796784102612.jpg"
+                alt="Conductive brass electrodes embedded into dark moss substrate trays"
+                referrerpolicy="no-referrer"
+                class="aspect-[16/9] w-full object-cover"
+              />
+              <figcaption class="mt-4 flex items-center justify-between font-mono-nice">
+                <span data-i18n="plates.p2">PLATE 02 · GALVANIC BRYOPHYTE SOIL ARRAY</span>
+                <span class="text-[var(--color-stone-dim)]">0.42 mV POTENTIAL</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Monospace Sparse Footer (Matching Nice Underground Footer__links) -->
+    <footer class="border-t border-[var(--color-grid)] bg-[var(--color-void)] px-5 py-8 md:px-10">
+      <div class="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 font-mono-nice">
+        <span class="text-[var(--color-stone-dim)]" data-i18n="footer.note">
+          SYNTAX BOTANICA · RECREATION STUDY OF NICEUNDERGROUND.XYZ
+        </span>
+        <div class="flex items-center gap-6">
+          <a href="/" class="hover:text-white" data-i18n="footer.hub">ARCHIVE HUB</a>
+          <a href="./analysis-report.md" target="_blank" rel="noopener" class="hover:text-white" data-i18n="footer.report"
+            >ANALYSIS REPORT ↗</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

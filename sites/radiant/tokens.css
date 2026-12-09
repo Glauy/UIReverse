@@ -1,0 +1,19 @@
+:root {
+  /* Extracted directly from Radiant / Ori system */
+  --rad-obsidian: #0a0b10;
+  --rad-surface: #14151c;
+  --rad-graphite: #1a1a1a;
+  --rad-cobalt: #4d65ff;
+  --rad-cobalt-hover: #3d52d6;
+  --rad-bone: #f4f4f0;
+  --rad-muted: #989aa8;
+  --rad-hairline: rgba(244, 244, 240, 0.14);
+  --text-duplicate-distance: 1.5em;
+
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-rad: cubic-bezier(0.16, 1, 0.3, 1);
+}

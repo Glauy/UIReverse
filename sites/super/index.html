@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SparkSwap — Borrow Tools, Fix Appliances, Earn Back</title>
+    <meta
+      name="description"
+      content="Neighborhood tool library, instant hardware repair rebates, and cargo bike pass — anti-landfill utility wrapped in one obsidian member card."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- 3-Zone Top Header -->
+    <header class="sticky top-0 z-40 border-b border-[var(--super-border)] bg-[rgba(11,11,13,0.9)] backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-6 px-5 md:px-10">
+        <div class="flex items-center gap-4">
+          <a href="/" class="font-mono-sp text-xs text-[var(--super-muted)] hover:text-white" data-i18n="nav.hub"
+            >← Index</a
+          >
+          <span class="h-3.5 w-px bg-[var(--super-border)]" aria-hidden="true"></span>
+          <a href="#top" class="font-display-sp text-xl font-bold tracking-tight">SparkSwap</a>
+        </div>
+
+        <nav class="hidden items-center gap-7 text-sm font-medium text-[var(--super-muted)] md:flex" aria-label="Main">
+          <a href="#pillars" class="hover:text-white" data-i18n="nav.pillars">3 Perks</a>
+          <a href="#calculator" class="hover:text-white" data-i18n="nav.calc">Savings Calculator</a>
+          <a href="#bench" class="hover:text-white" data-i18n="nav.bench">Tool Bench</a>
+          <a href="#reviews" class="hover:text-white" data-i18n="nav.reviews">Members</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button
+            id="lang-toggle"
+            type="button"
+            class="font-mono-sp rounded-full border border-[var(--super-border)] px-3 py-1.5 text-xs hover:border-white"
+          >
+            EN / 中文
+          </button>
+          <button
+            id="open-join-btn"
+            type="button"
+            class="rounded-full bg-[var(--super-pink)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--super-pink-hover)]"
+            data-i18n="nav.cta"
+          >
+            Get Member Pass
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO: Bold Anti-Fintech Vibe + Interactive 3D Metal Card & Playful Mascot -->
+      <section class="mx-auto max-w-[1280px] px-5 pb-20 pt-14 md:px-10 md:pb-28 md:pt-20">
+        <div class="grid items-center gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <div class="mb-5 flex items-center gap-3">
+              <!-- Playful Orbiting SVG Companion ("Sparky") with Eye-Tracking Gaze -->
+              <svg viewBox="0 0 44 44" class="sparky-bot h-11 w-11 shrink-0" aria-hidden="true">
+                <circle cx="22" cy="22" r="20" fill="#ff2d87" />
+                <circle cx="16" cy="20" r="4.5" fill="#ffffff" />
+                <circle cx="28" cy="20" r="4.5" fill="#ffffff" />
+                <circle cx="16" cy="20" r="2" fill="#0b0b0d" class="sparky-pupil" />
+                <circle cx="28" cy="20" r="2" fill="#0b0b0d" class="sparky-pupil" />
+                <path d="M15 29 Q22 34 29 29" fill="none" stroke="#0b0b0d" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+              <span class="font-mono-sp text-xs uppercase tracking-[0.12em] text-[var(--super-pink)]" data-i18n="hero.kicker">
+                ANTI-BUYING HARDWARE CLUB · SAVE $1,400+/YR
+              </span>
+            </div>
+
+            <h1 class="font-display-sp text-[clamp(2.7rem,5.4vw,4.9rem)] font-bold leading-[1.02] tracking-[-0.03em] text-balance" data-i18n="hero.title">
+              Borrow pro gear. Fix what you own. Pocket the rebate.
+            </h1>
+
+            <p class="mt-5 max-w-xl text-base leading-relaxed text-[var(--super-muted)]" data-i18n="hero.sub">
+              One matte metal pass unlocks 45 neighborhood tool lockers, 25% instant cashback on local appliance repairs,
+              and zero-deposit weekend camping &amp; cargo bike gear.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <button
+                id="hero-join-btn"
+                type="button"
+                class="rounded-full bg-[var(--super-pink)] px-7 py-3.5 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5 hover:bg-[var(--super-pink-hover)]"
+                data-i18n="hero.cta"
+              >
+                Claim Pass · $9/mo
+              </button>
+              <a
+                href="#calculator"
+                class="rounded-full border border-[var(--super-border)] px-6 py-3.5 text-sm font-medium hover:border-white"
+                data-i18n="hero.calcBtn"
+              >
+                Calculate Savings ↓
+              </a>
+              <a
+                href="./analysis-report.md"
+                target="_blank"
+                rel="noopener"
+                class="font-mono-sp text-xs text-[var(--super-muted)] underline underline-offset-4 hover:text-white"
+                data-i18n="hero.report"
+                >Dissection Report ↗</a
+              >
+            </div>
+          </div>
+
+          <!-- 3D Pointer-Reactive Metallic Keycard Visual -->
+          <div class="tilt-card-wrap lg:col-span-6">
+            <div
+              id="tilt-card"
+              class="tilt-card overflow-hidden rounded-3xl border border-white/15 bg-[var(--super-surface)] shadow-2xl"
+            >
+              <img
+                src="/src/assets/images/sparkswap_metal_pass_1796806403446.jpg"
+                alt="Matte black anodized SparkSwap pass with electric hot-pink lanyard"
+                referrerpolicy="no-referrer"
+                class="aspect-[4/3] w-full object-cover"
+              />
+              <div class="tilt-glare" id="tilt-glare"></div>
+              <div class="flex items-center justify-between border-t border-white/10 bg-[var(--super-surface)] px-6 py-4">
+                <div>
+                  <span class="font-mono-sp block text-[11px] text-[var(--super-pink)]">NFC METAL PASS · ZONE 01–04</span>
+                  <span class="font-display-sp text-lg font-semibold" data-i18n="hero.cardLabel">
+                    Tap to unlock locker #18B
+                  </span>
+                </div>
+                <span class="font-mono-sp text-sm font-medium text-white">$0 Deposit</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIGNATURE 2: 3-Pillar Interactive Ecosystem Tabs (SuperShop / SuperTravel / SuperCash -> Borrow / Fix / Cargo) -->
+      <section id="pillars" class="border-y border-[var(--super-border)] bg-[var(--super-surface)] py-20 md:py-24">
+        <div class="mx-auto max-w-[1280px] px-5 md:px-10">
+          <div class="mb-10 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <p class="font-mono-sp text-xs uppercase text-[var(--super-pink)]" data-i18n="pillars.kicker">
+                THREE WAYS THE PASS PAYS FOR ITSELF
+              </p>
+              <h2 class="font-display-sp mt-2 text-3xl font-bold md:text-4xl" data-i18n="pillars.title">
+                One locker key across three everyday pillars
+              </h2>
+            </div>
+
+            <div class="flex flex-wrap gap-2" id="pillar-tabs">
+              <!-- Populated by main.js -->
+            </div>
+          </div>
+
+          <div class="grid gap-8 rounded-3xl border border-[var(--super-border)] bg-[var(--super-bg)] p-7 md:grid-cols-12 md:p-10">
+            <div class="md:col-span-6">
+              <span id="pillar-badge" class="font-mono-sp text-xs uppercase text-[var(--super-pink)]">PILLAR 01</span>
+              <h3 id="pillar-heading" class="font-display-sp mt-2 text-3xl font-bold">Borrow $400 Tools for $0</h3>
+              <p id="pillar-copy" class="mt-4 text-base leading-relaxed text-[var(--super-muted)]"></p>
+              <ul id="pillar-perks" class="mt-6 space-y-2.5 text-sm"></ul>
+            </div>
+            <div class="md:col-span-6">
+              <div class="overflow-hidden rounded-2xl border border-[var(--super-border)] bg-[var(--super-surface)]">
+                <img
+                  id="bench"
+                  src="/src/assets/images/sparkswap_tool_bench_1796806406003.jpg"
+                  alt="Curated torque drivers, Japanese pliers, and digital calipers inside SparkSwap bench kit"
+                  referrerpolicy="no-referrer"
+                  class="aspect-[16/10] w-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SIGNATURE 3: Interactive Gamified Neighborhood Savings Calculator -->
+      <section id="calculator" class="mx-auto max-w-[1280px] px-5 py-20 md:px-10 md:py-28">
+        <div class="grid gap-12 rounded-3xl border border-[var(--super-border)] bg-[var(--super-surface)] p-7 lg:grid-cols-12 md:p-12">
+          <div class="lg:col-span-7">
+            <p class="font-mono-sp text-xs uppercase text-[var(--super-pink)]" data-i18n="calc.kicker">
+              LIVE SAVINGS ESTIMATOR
+            </p>
+            <h2 class="font-display-sp mt-2 text-3xl font-bold md:text-4xl" data-i18n="calc.title">
+              Stop buying drills for two shelf holes
+            </h2>
+
+            <div class="mt-8 space-y-6">
+              <div>
+                <div class="mb-2 flex justify-between text-sm">
+                  <span data-i18n="calc.q1">Power drills, sanders &amp; saws borrowed per year</span>
+                  <span id="val-tools" class="font-mono-sp text-[var(--super-pink)]">5 items</span>
+                </div>
+                <input id="range-tools" type="range" min="1" max="14" value="5" class="pink-slider" />
+              </div>
+
+              <div>
+                <div class="mb-2 flex justify-between text-sm">
+                  <span data-i18n="calc.q2">Local bike / coffee machine repairs ($/yr)</span>
+                  <span id="val-repair" class="font-mono-sp text-[var(--super-pink)]">$240</span>
+                </div>
+                <input id="range-repair" type="range" min="0" max="800" step="20" value="240" class="pink-slider" />
+              </div>
+
+              <div>
+                <div class="mb-2 flex justify-between text-sm">
+                  <span data-i18n="calc.q3">Weekend rooftop / camping pack trips per year</span>
+                  <span id="val-camp" class="font-mono-sp text-[var(--super-pink)]">3 trips</span>
+                </div>
+                <input id="range-camp" type="range" min="0" max="10" value="3" class="pink-slider" />
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-2xl border border-[var(--super-pink)]/40 bg-[var(--super-bg)] p-8 lg:col-span-5">
+            <div>
+              <span class="font-mono-sp text-xs uppercase text-[var(--super-muted)]" data-i18n="calc.outLabel">
+                ESTIMATED ANNUAL CASH KEPT
+              </span>
+              <div id="calc-total-saved" class="font-display-sp mt-3 text-6xl font-extrabold text-[var(--super-pink)]">
+                $1,292
+              </div>
+              <p class="mt-3 text-sm text-[var(--super-muted)]" data-i18n="calc.outDesc">
+                Net savings after deducting $108 annual SparkSwap locker pass fees.
+              </p>
+            </div>
+            <button
+              id="calc-join-btn"
+              type="button"
+              class="mt-8 w-full rounded-full bg-[var(--super-pink)] py-3.5 text-sm font-semibold text-white hover:bg-[var(--super-pink-hover)]"
+              data-i18n="calc.cta"
+            >
+              Start Borrowing Today →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Member Reviews Trust Strip -->
+      <section id="reviews" class="border-t border-[var(--super-border)] bg-[var(--super-surface)] py-16 md:py-20">
+        <div class="mx-auto max-w-[1280px] px-5 md:px-10">
+          <div class="grid gap-6 md:grid-cols-3">
+            <blockquote class="rounded-2xl border border-[var(--super-border)] bg-[var(--super-bg)] p-6">
+              <p class="text-sm leading-relaxed text-white/90" data-i18n="rev.r1">
+                “Checked out a Milwaukee hammer drill at 8am, returned it at noon, zero storage closet clutter.”
+              </p>
+              <footer class="font-mono-sp mt-4 text-xs text-[var(--super-muted)]">Maya Chen · Brooklyn Locker #04</footer>
+            </blockquote>
+            <blockquote class="rounded-2xl border border-[var(--super-border)] bg-[var(--super-bg)] p-6">
+              <p class="text-sm leading-relaxed text-white/90" data-i18n="rev.r2">
+                “Got $65 instant cashback fixing my espresso boiler instead of binning a 4-year-old machine.”
+              </p>
+              <footer class="font-mono-sp mt-4 text-xs text-[var(--super-muted)]">Jonas Lind · Repair Partner</footer>
+            </blockquote>
+            <blockquote class="rounded-2xl border border-[var(--super-border)] bg-[var(--super-bg)] p-6">
+              <p class="text-sm leading-relaxed text-white/90" data-i18n="rev.r3">
+                “The hot pink pass already covered itself five times over before our second Hudson Valley weekend.”
+              </p>
+              <footer class="font-mono-sp mt-4 text-xs text-[var(--super-muted)]">Devin Park · Early Member</footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-[var(--super-border)] py-10">
+      <div class="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-5 text-xs text-[var(--super-muted)] md:px-10">
+        <span>SparkSwap Hardware Commons · Recreation Study of Super.com</span>
+        <div class="flex gap-6">
+          <a href="/" class="hover:text-white" data-i18n="footer.hub">Archive Hub</a>
+          <a href="./analysis-report.md" target="_blank" rel="noopener" class="hover:text-white" data-i18n="footer.report"
+            >UI Analysis Report ↗</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- Pass Activation Modal -->
+    <dialog
+      id="join-dialog"
+      class="m-auto w-[min(92vw,440px)] rounded-3xl border border-white/20 bg-[var(--super-surface)] p-7 text-white backdrop:bg-black/70"
+    >
+      <div class="flex items-start justify-between">
+        <div>
+          <span class="font-mono-sp text-[10px] uppercase text-[var(--super-pink)]">INSTANT PASS ACTIVATION</span>
+          <h3 class="font-display-sp mt-1 text-2xl font-bold" data-i18n="modal.title">Claim Obsidian Member Card</h3>
+        </div>
+        <button id="close-join-btn" type="button" class="text-xl opacity-65 hover:opacity-100">×</button>
+      </div>
+      <form id="join-form" class="mt-5 space-y-4">
+        <p class="text-xs text-[var(--super-muted)]" data-i18n="modal.desc">
+          Unlocks digital Apple Wallet NFC locker access immediately; laser-etched card ships in 3 days.
+        </p>
+        <input
+          type="email"
+          required
+          placeholder="member@neighborhood.org"
+          class="w-full rounded-xl border border-white/20 bg-[var(--super-bg)] px-4 py-3 text-sm text-white outline-none focus:border-[var(--super-pink)]"
+        />
+        <button type="submit" class="w-full rounded-full bg-[var(--super-pink)] py-3 text-sm font-semibold text-white hover:bg-[var(--super-pink-hover)]" data-i18n="modal.submit">
+          Activate $9/mo Pass
+        </button>
+        <p id="join-status" aria-live="polite" class="font-mono-sp text-xs text-[var(--super-pink)]"></p>
+      </form>
+    </dialog>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--fp-bg);
+    color: var(--fp-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--fp-bg);
+    color: var(--fp-ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-serif-fp {
+  font-family: var(--font-serif);
+}
+
+.font-mono-fp {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature 1: Tactile Bento Canvas Grid */
+.bento-tile {
+  border-radius: 22px;
+  border: 1px solid var(--fp-border);
+  background-color: var(--fp-tile);
+  transition: transform 0.25s var(--ease-spring), box-shadow 0.25s ease;
+}
+
+.bento-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(15, 23, 42, 0.06);
+}
+
+/* Signature 2: Cursor Proximity-Scaling Constellation (OneSimpleLink_logoScale from Portrait.so) */
+.proximity-stage {
+  position: relative;
+  min-height: 360px;
+}
+
+.prox-badge {
+  position: absolute;
+  will-change: transform;
+  transition: transform 0.09s ease-out;
+}
+
+/* Pill shadow press matching Portrait.so rounded buttons */
+.fp-pill {
+  transition: transform 0.16s var(--ease-spring), box-shadow 0.2s ease;
+}
+
+.fp-pill:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bento-tile,
+  .prox-badge,
+  .fp-pill {
+    transition: none !important;
+    transform: none !important;
+  }
+}

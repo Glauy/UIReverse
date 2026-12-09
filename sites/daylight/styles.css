@@ -1,0 +1,191 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   SOLARIUM CHRONO — Stylesheet
+   ========================================================================== */
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink-light);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--color-cream);
+    color: var(--color-ink-light);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary Warm Amber Action Button */
+.btn-amber {
+  background-color: var(--color-amber);
+  color: var(--color-night);
+  border-radius: 999px;
+  font-weight: 600;
+  transition:
+    background-color var(--duration-fast) ease,
+    box-shadow var(--duration-med) var(--ease-calm),
+    transform 0.16s ease;
+}
+
+.btn-amber:hover {
+  box-shadow: 0 0 28px rgba(255, 157, 0, 0.45);
+  transform: translateY(-1px);
+}
+
+.btn-amber:active {
+  transform: scale(0.98);
+}
+
+/* Interactive Distraction Word Burst */
+.noise-word {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  border-bottom: 2px dashed rgba(24, 25, 15, 0.35);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.noise-word.is-active {
+  color: var(--color-alert-coral);
+  border-color: var(--color-alert-coral);
+}
+
+.noise-burst-chip {
+  position: absolute;
+  pointer-events: none;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--color-alert-coral);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(6px) scale(0.8);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s var(--ease-calm);
+}
+
+.noise-word.is-active .noise-burst-chip {
+  opacity: 1;
+  transform: translateY(-4px) scale(1);
+}
+
+/* Floating Section Index Rail */
+.index-rail {
+  position: fixed;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 35;
+}
+
+.index-rail-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: rgba(120, 118, 108, 0.72);
+  transition: color 0.2s ease;
+}
+
+.index-rail-link .rail-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.index-rail-link.is-active {
+  color: var(--color-amber);
+  font-weight: 600;
+}
+
+.index-rail-link.is-active .rail-dot {
+  transform: scale(1.45);
+  background-color: var(--color-amber);
+}
+
+/* Live Sunlight-to-Campfire Chronometer Dial Card */
+.dial-preview-stage {
+  border-radius: var(--radius-xl);
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.dial-face {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  margin-inline: auto;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.dial-hand-hour,
+.dial-hand-min,
+.dial-hand-sec {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  transform-origin: center bottom;
+  border-radius: 999px;
+}
+
+/* Custom Range Slider */
+.amber-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #faf5f2 0%, #ff9d00 100%);
+  outline: none;
+}
+
+.amber-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  border: 2px solid var(--color-night);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .btn-amber:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mintpress Labs — Automated Exhibition Plates &amp; Blueprint Spec API</title>
+    <meta
+      name="description"
+      content="Programmatic drafting API that turns structured building schedules and curatorial manifests into print-ready architectural plaques and vector PDFs."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- Top 3-Zone Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-[var(--bb-border)] bg-[rgba(255,246,209,0.94)] backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-8 px-5 md:px-10">
+        <!-- Zone 1: Clean single-line brand wordmark -->
+        <div class="flex items-center gap-4 shrink-0">
+          <a href="/" class="font-mono-bb text-xs text-[var(--bb-muted)] hover:text-black whitespace-nowrap shrink-0" data-i18n="nav.hub"
+            >← Hub</a
+          >
+          <span class="h-4 w-px bg-[var(--bb-border)]" aria-hidden="true"></span>
+          <a href="#top" class="text-lg font-extrabold tracking-tight text-[var(--bb-ink)] whitespace-nowrap shrink-0">
+            Mintpress
+          </a>
+        </div>
+
+        <!-- Zone 2: Single-line nav links -->
+        <nav class="hidden items-center gap-7 text-sm font-semibold text-[var(--bb-ink)] md:flex" aria-label="Primary">
+          <a href="#playground" class="hover:underline whitespace-nowrap shrink-0" data-i18n="nav.playground">Live Plotter</a>
+          <a href="#layers" class="hover:underline whitespace-nowrap shrink-0" data-i18n="nav.layers">Layer Anatomy</a>
+          <a href="#sdk" class="hover:underline whitespace-nowrap shrink-0" data-i18n="nav.sdk">REST &amp; SDKs</a>
+          <a href="#sectors" class="hover:underline whitespace-nowrap shrink-0" data-i18n="nav.sectors">Industries</a>
+        </nav>
+
+        <!-- Zone 3: Language Switcher + Primary Mint CTA -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            id="langToggle"
+            type="button"
+            class="font-mono-bb rounded-md border border-[var(--bb-ink)] bg-white px-2.5 py-1.5 text-xs font-semibold text-[var(--bb-ink)] hover:bg-[var(--bb-sunlight-soft)] whitespace-nowrap shrink-0"
+            aria-label="Switch language"
+          >
+            中文
+          </button>
+          <a
+            href="#playground"
+            class="bb-btn-mint px-4 py-2 text-xs md:text-sm whitespace-nowrap shrink-0"
+            data-i18n="nav.cta"
+          >
+            Try Plate API
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section: Sunlit Yellow Field + Layered Spec Card Stack -->
+      <section class="border-b-2 border-[var(--bb-ink)] bg-[var(--bb-sunlight)] py-14 md:py-20">
+        <div class="mx-auto grid max-w-[1280px] items-center gap-12 px-5 md:px-10 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <p class="font-mono-bb mb-3 text-xs font-semibold uppercase tracking-wider text-[var(--bb-muted)]" data-i18n="hero.kicker">
+              Architectural Drafting &amp; Museum Plate API
+            </p>
+            <h1
+              class="headline-balance text-4xl font-extrabold leading-[1.06] tracking-tight text-[var(--bb-ink)] sm:text-5xl lg:text-[3.5rem]"
+              data-i18n="hero.title"
+            >
+              Automate &amp; scale your print specification plates
+            </h1>
+            <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-[var(--bb-muted)] md:text-lg" data-i18n="hero.subtitle">
+              Turn messy CAD schedules, museum catalog spreadsheets, and BIM payloads into pixel-sharp exhibition wall plaques, steel title blocks, and vector PDFs with one REST call.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <a href="#playground" class="bb-btn-mint px-6 py-3.5 text-base whitespace-nowrap shrink-0" data-i18n="hero.primaryCta">
+                Launch Live Playground
+              </a>
+              <a href="#sdk" class="bb-btn-outline px-5 py-3.5 text-base whitespace-nowrap shrink-0" data-i18n="hero.secondaryCta">
+                Inspect JSON Payload
+              </a>
+            </div>
+
+            <p class="font-mono-bb mt-4 text-xs text-[var(--bb-muted)]" data-i18n="hero.note">
+              250 free test plates · Vector PDF &amp; 300 DPI PNG outputs · Zero seat licenses
+            </p>
+          </div>
+
+          <!-- Layered Artboard Stack (Bannerbear .v5x-layer signature) -->
+          <div class="v5x-layer-stack lg:col-span-6">
+            <div class="relative mx-auto max-w-[540px]">
+              <!-- Base studio photography backing -->
+              <div class="v5x-layer-card overflow-hidden bg-white p-2.5">
+                <div class="relative aspect-[4/3] w-full overflow-hidden rounded-lg border border-[var(--bb-border)] bg-[var(--bb-sunlight-soft)]">
+                  <img
+                    src="/src/assets/images/mintpress_spec_plate_1796806890301.jpg"
+                    alt="Printed architectural specification cards, brass calipers, and mint-green blueprint proof sheets on sunlit drafting desk"
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="hidden h-full w-full items-center justify-center bg-[var(--bb-sky)] p-6 text-center">
+                    <span class="font-mono-bb text-sm font-semibold">SPECIFICATION PLATE 01</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Overlapping Floating Dracula JSON Chip -->
+              <div class="v5x-layer-card v5x-layer-float mt-4 bg-[var(--bb-dracula-bg)] p-4 text-[var(--bb-dracula-fg)] md:absolute md:-bottom-7 md:-left-6 md:mt-0 md:w-[330px]">
+                <div class="flex items-center justify-between border-b border-[var(--bb-dracula-line)] pb-2 text-[11px] font-mono-bb text-[var(--bb-dracula-comment)]">
+                  <span>POST /v3/plates/render</span>
+                  <span class="text-[var(--bb-dracula-green)]">201 OK · 142ms</span>
+                </div>
+                <pre class="font-mono-bb mt-2.5 overflow-x-auto text-[11px] leading-relaxed"><code>{
+  <span style="color:var(--bb-dracula-cyan)">"template"</span>: <span style="color:var(--bb-dracula-yellow)">"plate_kunsthalle_a4"</span>,
+  <span style="color:var(--bb-dracula-cyan)">"hall_code"</span>: <span style="color:var(--bb-dracula-yellow)">"NORTH ATRIUM · 04"</span>,
+  <span style="color:var(--bb-dracula-cyan)">"material"</span>: <span style="color:var(--bb-dracula-yellow)">"Brushed Limestone"</span>
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Studio Trust Strip -->
+      <section class="border-b border-neutral-200 bg-white py-6">
+        <div class="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-6 px-5 md:px-10">
+          <span class="font-mono-bb text-xs font-medium text-[var(--bb-muted)]" data-i18n="trust.label">
+            TRUSTED BY REGISTRARS, FABRICATORS &amp; ARCHIVES
+          </span>
+          <div class="flex flex-wrap items-center gap-8 text-sm font-bold tracking-tight text-neutral-700">
+            <span>KUNSTHALLE BASEL</span>
+            <span>NORDIC TIMBER LAB</span>
+            <span>ATELIER ROME</span>
+            <span>METRO SIGNAGE CO.</span>
+            <span>CIVIC PRINT PRESS</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Interactive Workbench: Live Plate & JSON Playground -->
+      <section id="playground" class="bg-[var(--bb-white)] py-16 md:py-24">
+        <div class="mx-auto max-w-[1280px] px-5 md:px-10">
+          <div class="max-w-2xl">
+            <p class="font-mono-bb text-xs font-semibold uppercase tracking-wider text-[#267349]" data-i18n="play.kicker">
+              01 · Live Template Engine
+            </p>
+            <h2 class="headline-balance mt-2 text-3xl font-extrabold tracking-tight text-[var(--bb-ink)] md:text-4xl" data-i18n="play.title">
+              Modify structured fields, inspect live JSON &amp; render your plate
+            </h2>
+            <p class="mt-3 text-base text-[var(--bb-muted)]" data-i18n="play.subtitle">
+              Edit parameters directly below or switch studio presets. Every change regenerates the Dracula API payload and updates the physical plaque proof synchronously.
+            </p>
+          </div>
+
+          <!-- Preset Selector Buttons -->
+          <div class="mt-8 flex flex-wrap gap-3" role="tablist" aria-label="Template Presets">
+            <button
+              type="button"
+              class="bb-preset-btn bb-btn-mint px-4 py-2 text-xs font-bold whitespace-nowrap shrink-0"
+              data-preset="kunsthalle"
+              data-i18n="play.presetGallery"
+            >
+              Kunsthalle Wall Plaque
+            </button>
+            <button
+              type="button"
+              class="bb-preset-btn bb-btn-outline px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0"
+              data-preset="timber"
+              data-i18n="play.presetTimber"
+            >
+              Timber Joinery Spec
+            </button>
+            <button
+              type="button"
+              class="bb-preset-btn bb-btn-outline px-4 py-2 text-xs font-semibold whitespace-nowrap shrink-0"
+              data-preset="transit"
+              data-i18n="play.presetTransit"
+            >
+              Transit Wayfinding Plate
+            </button>
+          </div>
+
+          <!-- Two-Column Live Workbench -->
+          <div class="mt-6 grid gap-8 lg:grid-cols-12 lg:items-stretch">
+            <!-- Left: Form Controls + Dracula Live JSON -->
+            <div class="flex flex-col gap-5 lg:col-span-5">
+              <div class="rounded-2xl border-2 border-[var(--bb-ink)] bg-[var(--bb-sunlight-soft)] p-5">
+                <div class="grid gap-4">
+                  <label class="block">
+                    <span class="font-mono-bb text-xs font-semibold text-[var(--bb-ink)]" data-i18n="play.fieldTitle">EXHIBITION / SPEC TITLE</span>
+                    <input
+                      id="inputTitle"
+                      type="text"
+                      maxlength="48"
+                      value="Monolith Relief Study IV"
+                      class="mt-1.5 w-full rounded-lg border-2 border-[var(--bb-ink)] bg-white px-3 py-2 text-sm font-semibold text-[var(--bb-ink)] focus:outline-none focus:ring-2 focus:ring-[var(--bb-mint)]"
+                    />
+                  </label>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <label class="block">
+                      <span class="font-mono-bb text-xs font-semibold text-[var(--bb-ink)]" data-i18n="play.fieldHall">GALLERY / ZONE CODE</span>
+                      <input
+                        id="inputHall"
+                        type="text"
+                        maxlength="24"
+                        value="WEST WING · B2"
+                        class="font-mono-bb mt-1.5 w-full rounded-lg border-2 border-[var(--bb-ink)] bg-white px-3 py-2 text-xs font-semibold text-[var(--bb-ink)] focus:outline-none"
+                      />
+                    </label>
+                    <label class="block">
+                      <span class="font-mono-bb text-xs font-semibold text-[var(--bb-ink)]" data-i18n="play.fieldMaterial">MATERIAL SPEC</span>
+                      <input
+                        id="inputMaterial"
+                        type="text"
+                        maxlength="28"
+                        value="Honed Jura Limestone"
+                        class="mt-1.5 w-full rounded-lg border-2 border-[var(--bb-ink)] bg-white px-3 py-2 text-xs font-semibold text-[var(--bb-ink)] focus:outline-none"
+                      />
+                    </label>
+                  </div>
+
+                  <div class="flex items-center justify-between pt-1">
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono-bb text-xs font-semibold text-[var(--bb-ink)]" data-i18n="play.fieldAccent">PLATE SWATCH</span>
+                      <div class="flex items-center gap-1.5">
+                        <button type="button" class="bb-swatch h-6 w-6 rounded-full border-2 border-[var(--bb-ink)] bg-[#69cf95]" data-color="#69cf95" aria-label="Mint accent"></button>
+                        <button type="button" class="bb-swatch h-6 w-6 rounded-full border-2 border-[var(--bb-ink)] bg-[#ffd84d]" data-color="#ffd84d" aria-label="Marigold accent"></button>
+                        <button type="button" class="bb-swatch h-6 w-6 rounded-full border-2 border-[var(--bb-ink)] bg-[#8be9fd]" data-color="#8be9fd" aria-label="Blueprint cyan accent"></button>
+                      </div>
+                    </div>
+                    <button
+                      id="renderProofBtn"
+                      type="button"
+                      class="bb-btn-mint px-4 py-2 text-xs font-bold whitespace-nowrap shrink-0"
+                      data-i18n="play.renderBtn"
+                    >
+                      Stamp Test Plate
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Dracula JSON Mirror -->
+              <div class="dracula-panel flex-1">
+                <div class="dracula-header flex items-center justify-between px-4 py-2.5">
+                  <span class="font-mono-bb text-xs text-[var(--bb-dracula-comment)]">payload.json · live-sync</span>
+                  <span id="jsonStatus" class="font-mono-bb text-[11px] text-[var(--bb-dracula-green)]">VALID SCHEMA</span>
+                </div>
+                <pre id="liveJsonOutput" class="font-mono-bb overflow-x-auto p-4 text-xs leading-relaxed text-[var(--bb-dracula-fg)]"></pre>
+              </div>
+            </div>
+
+            <!-- Right: Rendered Physical Spec Plate Preview -->
+            <div class="flex flex-col justify-between rounded-2xl border-2 border-[var(--bb-ink)] bg-[var(--bb-sky)] p-6 md:p-8 lg:col-span-7">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-bb text-xs font-semibold text-[var(--bb-muted)]" data-i18n="play.outputLabel">
+                  GENERATED OUTPUT · 2480 × 1748 PX · 300 DPI
+                </span>
+                <span id="renderLatency" class="font-mono-bb text-xs font-semibold text-[#1f6e43]">
+                  Rendered in 118ms
+                </span>
+              </div>
+
+              <!-- Dynamic Artboard Card -->
+              <div class="relative my-6 rounded-xl border-2 border-[var(--bb-ink)] bg-white p-6 md:p-8 shadow-[0_10px_0_rgba(24,36,30,0.12)]">
+                <div class="flex items-start justify-between gap-4 border-b-2 border-[var(--bb-ink)] pb-4">
+                  <div>
+                    <p id="previewHall" class="font-mono-bb text-xs font-bold tracking-widest text-[var(--bb-muted)]">WEST WING · B2</p>
+                    <h3 id="previewTitle" class="mt-2 text-2xl font-extrabold tracking-tight text-[var(--bb-ink)] md:text-3xl">
+                      Monolith Relief Study IV
+                    </h3>
+                  </div>
+                  <div
+                    id="previewSwatch"
+                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border-2 border-[var(--bb-ink)] font-mono-bb text-xs font-bold text-[var(--bb-ink)]"
+                    style="background-color: #69cf95;"
+                  >
+                    A4
+                  </div>
+                </div>
+
+                <div class="mt-6 grid grid-cols-2 gap-6 sm:grid-cols-3">
+                  <div>
+                    <span class="font-mono-bb block text-[11px] text-[var(--bb-muted)]" data-i18n="play.metaMaterial">SUBSTRATE</span>
+                    <strong id="previewMaterial" class="mt-1 block text-sm font-bold text-[var(--bb-ink)]">Honed Jura Limestone</strong>
+                  </div>
+                  <div>
+                    <span class="font-mono-bb block text-[11px] text-[var(--bb-muted)]" data-i18n="play.metaTolerance">TOLERANCE</span>
+                    <strong class="font-mono-bb mt-1 block text-sm font-bold text-[var(--bb-ink)]">± 0.15 mm</strong>
+                  </div>
+                  <div>
+                    <span class="font-mono-bb block text-[11px] text-[var(--bb-muted)]" data-i18n="play.metaScale">DRAWING RATIO</span>
+                    <strong class="font-mono-bb mt-1 block text-sm font-bold text-[var(--bb-ink)]">1 : 10 METRIC</strong>
+                  </div>
+                </div>
+
+                <div class="mt-6 flex items-center justify-between border-t border-neutral-200 pt-4">
+                  <div class="font-mono-bb text-[11px] text-[var(--bb-muted)]">
+                    MINTPRESS ENGINE · LAYER LOCKED · CMYK READY
+                  </div>
+                  <!-- SVG Precision Crosshair Mark -->
+                  <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                    <circle cx="14" cy="14" r="9" stroke="#18241e" stroke-width="1.5"/>
+                    <line x1="14" y1="1" x2="14" y2="27" stroke="#18241e" stroke-width="1.5"/>
+                    <line x1="1" y1="14" x2="27" y2="14" stroke="#18241e" stroke-width="1.5"/>
+                  </svg>
+                </div>
+
+                <!-- Press-verified Stamp (shown on click) -->
+                <div
+                  id="pressStamp"
+                  class="pointer-events-none absolute right-6 bottom-6 hidden rounded border-2 border-[#1f6e43] bg-[#e9fbf0]/95 px-3 py-1 font-mono-bb text-xs font-extrabold tracking-widest text-[#1f6e43]"
+                  data-i18n="play.stamp"
+                >
+                  PLATE APPROVED · PDF READY
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--bb-muted)]">
+                <span class="font-mono-bb">GET /exports/plate_04.pdf · GET /exports/plate_04.png</span>
+                <span data-i18n="play.hint">Instant preview runs locally in browser · zero queue wait</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Layer Anatomy + Museum Wall Photography -->
+      <section id="layers" class="border-y border-neutral-200 bg-[#fafafa] py-16 md:py-24">
+        <div class="mx-auto grid max-w-[1280px] items-center gap-12 px-5 md:px-10 lg:grid-cols-12">
+          <div class="lg:col-span-6">
+            <div class="overflow-hidden rounded-2xl border-2 border-[var(--bb-ink)] bg-white p-2 shadow-[0_8px_0_rgba(24,36,30,0.08)]">
+              <div class="aspect-[16/9] w-full overflow-hidden rounded-xl bg-neutral-100">
+                <img
+                  src="/src/assets/images/mintpress_gallery_wall_1796806891581.jpg"
+                  alt="Minimalist architecture gallery wall with mounted anodized aluminum spec plaques next to plaster relief panels"
+                  referrerpolicy="no-referrer"
+                  class="h-full w-full object-cover"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="hidden h-full w-full items-center justify-center bg-[var(--bb-sunlight-soft)] p-6 text-center">
+                  <span class="font-mono-bb text-sm font-semibold">GALLERY EXHIBITION PLAQUES</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <p class="font-mono-bb text-xs font-semibold uppercase tracking-wider text-[#267349]" data-i18n="layers.kicker">
+              02 · Parametric Template Anatomy
+            </p>
+            <h2 class="headline-balance mt-2 text-3xl font-extrabold tracking-tight text-[var(--bb-ink)]" data-i18n="layers.title">
+              Design once in layers, batch-plot 1,200 room labels overnight
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-[var(--bb-muted)]" data-i18n="layers.subtitle">
+              Lock millimeter gutters, scale bars, and multilingual type tracks inside reusable master boards. Feed CSV manifests or Airtable rows to produce uniform plates without touching InDesign.
+            </p>
+
+            <div class="mt-6 grid gap-3 sm:grid-cols-2">
+              <div class="rounded-xl border border-neutral-300 bg-white p-4">
+                <span class="font-mono-bb text-xs font-bold text-[#267349]">LAYER 01</span>
+                <h3 class="mt-1 text-sm font-bold" data-i18n="layers.l1Title">Dynamic Text Fit</h3>
+                <p class="mt-1 text-xs leading-relaxed text-[var(--bb-muted)]" data-i18n="layers.l1Desc">
+                  Auto-scales German &amp; Japanese museum titles so plaque margins never clip.
+                </p>
+              </div>
+              <div class="rounded-xl border border-neutral-300 bg-white p-4">
+                <span class="font-mono-bb text-xs font-bold text-[#267349]">LAYER 02</span>
+                <h3 class="mt-1 text-sm font-bold" data-i18n="layers.l2Title">Vector QR &amp; Barcodes</h3>
+                <p class="mt-1 text-xs leading-relaxed text-[var(--bb-muted)]" data-i18n="layers.l2Desc">
+                  Crisp SVG artifact URLs generated at plot time for wall plaque etching.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Multi-Language SDK Switcher (Dracula Developer Showcase) -->
+      <section id="sdk" class="bg-[var(--bb-dracula-deep)] py-16 text-[var(--bb-dracula-fg)] md:py-24">
+        <div class="mx-auto max-w-[1280px] px-5 md:px-10">
+          <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-5">
+              <p class="font-mono-bb text-xs font-semibold uppercase tracking-wider text-[var(--bb-dracula-green)]" data-i18n="sdk.kicker">
+                03 · REST API &amp; Official Libraries
+              </p>
+              <h2 class="headline-balance mt-2 text-3xl font-extrabold tracking-tight text-white md:text-4xl" data-i18n="sdk.title">
+                Clean SDKs for Node, Python, Ruby, and cURL pipelines
+              </h2>
+              <p class="mt-4 text-base leading-relaxed text-[#b9bfd6]" data-i18n="sdk.subtitle">
+                Integrate automated print generation directly into your BIM exports, museum CMS webhooks, or ERP fabrication bills of material.
+              </p>
+
+              <div class="mt-7 flex flex-wrap gap-2" role="tablist" aria-label="SDK Language Tabs">
+                <button type="button" class="bb-sdk-tab rounded-md border border-[var(--bb-dracula-green)] bg-[var(--bb-dracula-green)] px-3.5 py-2 font-mono-bb text-xs font-bold text-[#18241e] whitespace-nowrap shrink-0" data-lang="node">
+                  Node.js
+                </button>
+                <button type="button" class="bb-sdk-tab rounded-md border border-[var(--bb-dracula-line)] bg-[var(--bb-dracula-bg)] px-3.5 py-2 font-mono-bb text-xs font-semibold text-[#f8f8f2] hover:border-white whitespace-nowrap shrink-0" data-lang="python">
+                  Python
+                </button>
+                <button type="button" class="bb-sdk-tab rounded-md border border-[var(--bb-dracula-line)] bg-[var(--bb-dracula-bg)] px-3.5 py-2 font-mono-bb text-xs font-semibold text-[#f8f8f2] hover:border-white whitespace-nowrap shrink-0" data-lang="ruby">
+                  Ruby
+                </button>
+                <button type="button" class="bb-sdk-tab rounded-md border border-[var(--bb-dracula-line)] bg-[var(--bb-dracula-bg)] px-3.5 py-2 font-mono-bb text-xs font-semibold text-[#f8f8f2] hover:border-white whitespace-nowrap shrink-0" data-lang="curl">
+                  cURL
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7">
+              <div class="dracula-panel">
+                <div class="dracula-header flex items-center justify-between px-4 py-3">
+                  <span id="sdkFilename" class="font-mono-bb text-xs text-[var(--bb-dracula-cyan)]">render-plate.mjs</span>
+                  <button
+                    id="copyCodeBtn"
+                    type="button"
+                    class="rounded border border-[var(--bb-dracula-line)] bg-[var(--bb-dracula-bg)] px-3 py-1 font-mono-bb text-xs text-[var(--bb-dracula-fg)] hover:border-[var(--bb-dracula-green)]"
+                    data-i18n="sdk.copy"
+                  >
+                    Copy snippet
+                  </button>
+                </div>
+                <pre id="sdkCodeBlock" class="font-mono-bb overflow-x-auto p-5 text-xs md:text-sm leading-relaxed text-[var(--bb-dracula-fg)]"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Industry Blueprint Use Cases -->
+      <section id="sectors" class="bg-[var(--bb-white)] py-16 md:py-24">
+        <div class="mx-auto max-w-[1280px] px-5 md:px-10">
+          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p class="font-mono-bb text-xs font-semibold uppercase tracking-wider text-[#267349]" data-i18n="sectors.kicker">
+                04 · Proven Workflows
+              </p>
+              <h2 class="headline-balance mt-2 text-3xl font-extrabold tracking-tight text-[var(--bb-ink)]" data-i18n="sectors.title">
+                Built for physical teams that ship real-world artifacts
+              </h2>
+            </div>
+          </div>
+
+          <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+            <article class="rounded-2xl border-2 border-[var(--bb-ink)] bg-[var(--bb-sunlight-soft)] p-6">
+              <span class="font-mono-bb text-xs font-bold text-[var(--bb-muted)]">01 · GALLERIES</span>
+              <h3 class="mt-3 text-lg font-extrabold" data-i18n="sectors.s1Title">Exhibition Registrars</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--bb-muted)]" data-i18n="sectors.s1Desc">
+                Generate 400 bilingual wall labels and lender credit lines directly from TMS collection exports.
+              </p>
+            </article>
+
+            <article class="rounded-2xl border-2 border-[var(--bb-ink)] bg-[var(--bb-sky)] p-6">
+              <span class="font-mono-bb text-xs font-bold text-[var(--bb-muted)]">02 · STRUCTURAL</span>
+              <h3 class="mt-3 text-lg font-extrabold" data-i18n="sectors.s2Title">Fabrication Title Blocks</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--bb-muted)]" data-i18n="sectors.s2Desc">
+                Stamp revision logs, weld tolerances, and batch barcodes onto shop-floor PDF traveler sheets.
+              </p>
+            </article>
+
+            <article class="rounded-2xl border-2 border-[var(--bb-ink)] bg-white p-6">
+              <span class="font-mono-bb text-xs font-bold text-[var(--bb-muted)]">03 · WAYFINDING</span>
+              <h3 class="mt-3 text-lg font-extrabold" data-i18n="sectors.s3Title">Civic Transit Signage</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--bb-muted)]" data-i18n="sectors.s3Desc">
+                Maintain WCAG contrast ratios and arrow geometry across hundreds of station platform boards.
+              </p>
+            </article>
+
+            <article class="rounded-2xl border-2 border-[var(--bb-ink)] bg-[#e9fbf0] p-6">
+              <span class="font-mono-bb text-xs font-bold text-[var(--bb-muted)]">04 · ARCHIVES</span>
+              <h3 class="mt-3 text-lg font-extrabold" data-i18n="sectors.s4Title">Specimen Catalogs</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--bb-muted)]" data-i18n="sectors.s4Desc">
+                Bind multi-page botanical &amp; material sample folios overnight using paginated template loops.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final Sunlit Conversion Band -->
+      <section class="border-t-2 border-[var(--bb-ink)] bg-[var(--bb-sunlight)] py-16">
+        <div class="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-8 px-5 md:flex-row md:items-center md:px-10">
+          <div>
+            <h2 class="headline-balance text-2xl font-extrabold tracking-tight text-[var(--bb-ink)] md:text-3xl" data-i18n="cta.title">
+              Ready to automate your specification press?
+            </h2>
+            <p class="mt-2 text-base text-[var(--bb-muted)]" data-i18n="cta.subtitle">
+              Start plotting print-grade PDFs and SVG wall plates with 250 complimentary API renders.
+            </p>
+          </div>
+          <a href="#playground" class="bb-btn-mint px-7 py-4 text-base whitespace-nowrap shrink-0" data-i18n="cta.btn">
+            Test Plate Engine Free
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-neutral-200 bg-white py-10">
+      <div class="mx-auto flex max-w-[1280px] flex-col justify-between gap-4 px-5 text-xs text-[var(--bb-muted)] sm:flex-row sm:items-center md:px-10">
+        <span class="font-semibold text-[var(--bb-ink)]">Mintpress Labs · Automated Exhibition &amp; Blueprint Spec Engine</span>
+        <div class="flex items-center gap-6">
+          <a href="#playground" class="hover:text-black">Playground</a>
+          <a href="#sdk" class="hover:text-black">API Reference</a>
+          <a href="/" class="hover:text-black">UI Reverse Hub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

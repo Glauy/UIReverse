@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KELO Mobile Sauna — Wood-Fired Sauna &amp; Cold Plunge Fleet</title>
+    <meta
+      name="description"
+      content="Handcrafted mobile wood-fired sauna trailers and copper cold-plunge rigs for lakeside retreats, outdoor festivals, and team offsites."
+    />
+    <meta property="og:title" content="KELO Mobile Sauna — Wood-Fired Sauna & Cold Plunge Fleet" />
+    <meta
+      property="og:description"
+      content="Handcrafted mobile wood-fired sauna trailers and copper cold-plunge rigs for lakeside retreats, outdoor festivals, and team offsites."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="theme-light">
+    <!-- Top Capacity Ticker Strip + Sticky Poster Header -->
+    <div class="bg-[#0f2c56] px-4 py-2 text-center font-mono-spec text-[11px] uppercase tracking-[0.14em] text-[#c0deee]">
+      <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-center gap-x-8 gap-y-1">
+        <span data-i18n="top.sessions">1,200+ Lake &amp; Festival Firings</span>
+        <span>·</span>
+        <span data-i18n="top.since">On the Road Since 2019</span>
+        <span>·</span>
+        <span data-i18n="top.capacity">12–60 Guests / Hour</span>
+      </div>
+    </div>
+
+    <header class="sticky top-0 z-40 border-b-2 border-[#0f2c56] bg-[#f2ede9]/95 backdrop-blur-sm">
+      <div class="mx-auto flex max-w-[1360px] items-center justify-between px-5 py-3.5 lg:px-8">
+        <a href="#top" class="flex items-center gap-2.5 text-[#0f2c56]" aria-label="KELO Mobile Sauna">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#0f2c56] bg-[#e3af04] font-display text-lg font-bold">
+            K
+          </span>
+          <span class="font-display text-2xl font-bold tracking-tight">Kelo Sauna</span>
+        </a>
+
+        <nav class="hidden items-center gap-8 text-sm font-semibold text-[#0f2c56] lg:flex" aria-label="Primary">
+          <a href="#fleet" class="link-sweep" data-i18n="nav.fleet">Sauna Fleet</a>
+          <a href="#steps" class="link-sweep" data-i18n="nav.steps">How It Works</a>
+          <a href="#reviews" class="link-sweep" data-i18n="nav.reviews">Camp Stories</a>
+          <a href="#split" class="link-sweep" data-i18n="nav.contrast">Heat &amp; Ice</a>
+          <button
+            id="lang-toggle"
+            type="button"
+            class="cursor-pointer rounded-md border-2 border-[#0f2c56] px-2.5 py-1 font-mono-spec text-xs font-bold uppercase hover:bg-[#0f2c56] hover:text-[#f2ede9]"
+          >
+            中文
+          </button>
+          <a href="#book" class="btn-ember px-4 py-2 text-sm font-bold" data-i18n="nav.book">
+            Book a Unit
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2 lg:hidden">
+          <button
+            id="lang-toggle-mobile"
+            type="button"
+            class="rounded-md border-2 border-[#0f2c56] px-2 py-1 font-mono-spec text-xs font-bold uppercase"
+          >
+            中文
+          </button>
+          <button
+            id="mobile-nav-btn"
+            type="button"
+            class="rounded-md border-2 border-[#0f2c56] bg-[#c0deee] px-3 py-1.5 text-xs font-bold uppercase"
+            data-i18n="nav.menu"
+          >
+            Menu
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="mobile-nav-panel" class="hidden border-t-2 border-[#0f2c56] bg-[#c0deee] px-5 py-5 lg:hidden">
+        <div class="flex flex-col gap-3 text-base font-bold text-[#0f2c56]">
+          <a href="#fleet" data-mobile-link data-i18n="nav.fleet">Sauna Fleet</a>
+          <a href="#steps" data-mobile-link data-i18n="nav.steps">How It Works</a>
+          <a href="#reviews" data-mobile-link data-i18n="nav.reviews">Camp Stories</a>
+          <a href="#split" data-mobile-link data-i18n="nav.contrast">Heat &amp; Ice</a>
+          <a href="#book" data-mobile-link class="btn-ember mt-2 inline-block px-4 py-2 text-center" data-i18n="nav.book">
+            Book a Unit
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 1. HERO: Lakeside Scene + Momentum-Hover Spec Booking Card -->
+      <section class="relative overflow-hidden bg-[#0f2c56]">
+        <div class="relative min-h-[78vh] w-full">
+          <img
+            src="/src/assets/images/sauna_lakeside_hero_1796782047626.jpg"
+            alt="Cedar wood-fired mobile sauna beside a misty Nordic lake"
+            class="absolute inset-0 h-full w-full object-cover opacity-88"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0f2c56]/75 via-[#0f2c56]/20 to-transparent"></div>
+
+          <div class="relative z-10 mx-auto flex min-h-[78vh] max-w-[1360px] flex-col justify-end px-5 py-10 lg:flex-row lg:items-end lg:justify-between lg:px-8 lg:py-14">
+            <div class="max-w-[540px] text-[#f2ede9]">
+              <span class="inline-block -rotate-2 rounded-full border-2 border-[#0f2c56] bg-[#e3af04] px-3.5 py-1 font-mono-spec text-xs font-bold uppercase text-[#0f2c56]">
+                Est. 2019 · Nordics &amp; Alps
+              </span>
+              <h1 class="mt-4 font-display text-[clamp(2.8rem,6.4vw,5.4rem)] font-bold leading-[0.94] tracking-tight drop-shadow-sm" data-i18n-html="hero.title">
+                Wheely good<br />
+                <span class="italic text-[#c0deee]">wood-fired</span> steam
+              </h1>
+            </div>
+
+            <!-- Momentum-Physics Floating Spec Card -->
+            <div data-momentum-card class="mt-8 w-full max-w-[430px] lg:mt-0">
+              <div
+                data-momentum-target
+                class="rounded-[18px] border-2 border-[#0f2c56] bg-[#f2ede9] p-6 text-[#0f2c56] shadow-[0_18px_40px_rgba(15,44,86,0.35)] lg:p-7"
+              >
+                <div class="flex items-center justify-between border-b border-[#0f2c56]/20 pb-3 font-mono-spec text-xs uppercase">
+                  <span data-i18n="hero.cardTag">Mobile Sauna Trailer</span>
+                  <span class="font-bold text-[#c72531]" data-i18n="hero.cardPrice">From €480 / day</span>
+                </div>
+
+                <p class="mt-4 text-sm leading-relaxed text-[#0f2c56]/85" data-i18n="hero.cardDesc">
+                  Authentic birch-fired cedar saunas and hammered copper cold plunges towed directly to your lakefront, festival meadow, or team offsite. Ready to steam in 45 minutes.
+                </p>
+
+                <div class="mt-5 grid grid-cols-2 gap-3 border-y border-[#0f2c56]/15 py-3 font-mono-spec text-xs">
+                  <div>
+                    <span class="block text-[10px] uppercase opacity-60" data-i18n="hero.stat1Label">Throughput</span>
+                    <strong class="text-base" data-i18n="hero.stat1Val">60 guests/hr</strong>
+                  </div>
+                  <div>
+                    <span class="block text-[10px] uppercase opacity-60" data-i18n="hero.stat2Label">Setup Power</span>
+                    <strong class="text-base" data-i18n="hero.stat2Val">Off-grid wood</strong>
+                  </div>
+                </div>
+
+                <a
+                  href="#book"
+                  class="btn-ember mt-5 block w-full py-3 text-center text-sm font-bold"
+                  data-i18n="hero.cta"
+                >
+                  Check Fleet Dates
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DRAGGABLE VELOCITY-REACTIVE STAGGERED PHOTO MARQUEE -->
+      <section class="theme-light py-14 lg:py-20">
+        <div class="mx-auto mb-6 flex max-w-[1360px] items-end justify-between px-5 lg:px-8">
+          <div>
+            <p class="font-mono-spec text-xs uppercase tracking-[0.14em] text-[#c72531]" data-i18n="marquee.kicker">
+              [ Drag or flick the reel ]
+            </p>
+            <h2 class="mt-1 font-display text-3xl font-bold lg:text-5xl" data-i18n-html="marquee.title">
+              Built to roll into <span class="italic">wild</span> places
+            </h2>
+          </div>
+          <span id="marquee-dir-label" class="hidden font-mono-spec text-xs uppercase opacity-60 sm:inline">
+            ← DRIFTING
+          </span>
+        </div>
+
+        <div id="draggable-marquee" class="draggable-marquee-wrap py-6">
+          <div id="draggable-marquee-track" class="draggable-marquee-track items-start gap-6 px-4"></div>
+        </div>
+      </section>
+
+      <!-- Scallop Transition: Birch Light -> Deep Navy -->
+      <div class="scallop-border bg-[#f2ede9]" aria-hidden="true">
+        <svg viewBox="0 0 1200 28" preserveAspectRatio="none">
+          <path d="M0 28 Q 30 0, 60 28 T 120 28 T 180 28 T 240 28 T 300 28 T 360 28 T 420 28 T 480 28 T 540 28 T 600 28 T 660 28 T 720 28 T 780 28 T 840 28 T 900 28 T 960 28 T 1020 28 T 1080 28 T 1140 28 T 1200 28 L 1200 28 L 0 28 Z" fill="#0f2c56" />
+        </svg>
+      </div>
+
+      <!-- 3. FLEET CAROUSEL (theme-dark) + ROLLING COUNTER + ELASTIC SPEC DRAWER -->
+      <section id="fleet" class="theme-dark py-16 lg:py-24">
+        <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+          <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p class="font-mono-spec text-xs uppercase tracking-[0.16em] text-[#e3af04]" data-i18n="fleet.kicker">
+                [ Click any rig for dimensions &amp; stacked deck ]
+              </p>
+              <h2 class="mt-2 font-display text-4xl font-bold leading-none lg:text-6xl" data-i18n-html="fleet.title">
+                Our mobile <span class="italic text-[#f2ede9]">sauna</span> fleet
+              </h2>
+            </div>
+
+            <!-- Rolling Digit Pagination + Arrows -->
+            <div class="flex items-center gap-4">
+              <div class="flex items-center gap-1 font-mono-spec text-lg font-bold text-[#c0deee]">
+                <span id="fleet-digit-slot" class="rolling-digit-slot">
+                  <span class="rolling-digit-inner">1</span>
+                </span>
+                <span class="opacity-40">/</span>
+                <span id="fleet-total">5</span>
+              </div>
+              <button
+                id="fleet-prev"
+                type="button"
+                aria-label="Previous sauna unit"
+                class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-2 border-[#c0deee] text-[#c0deee] transition-colors hover:bg-[#e3af04] hover:border-[#e3af04] hover:text-[#0f2c56]"
+              >
+                ←
+              </button>
+              <button
+                id="fleet-next"
+                type="button"
+                aria-label="Next sauna unit"
+                class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border-2 border-[#c0deee] text-[#c0deee] transition-colors hover:bg-[#e3af04] hover:border-[#e3af04] hover:text-[#0f2c56]"
+              >
+                →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="fleet-track" class="fleet-track mx-auto mt-6 max-w-[1440px]"></div>
+      </section>
+
+      <!-- Scallop Transition: Deep Navy -> Cedar Brown -->
+      <div class="scallop-border bg-[#0f2c56]" aria-hidden="true">
+        <svg viewBox="0 0 1200 28" preserveAspectRatio="none">
+          <path d="M0 28 Q 30 0, 60 28 T 120 28 T 180 28 T 240 28 T 300 28 T 360 28 T 420 28 T 480 28 T 540 28 T 600 28 T 660 28 T 720 28 T 780 28 T 840 28 T 900 28 T 960 28 T 1020 28 T 1080 28 T 1140 28 T 1200 28 L 1200 28 L 0 28 Z" fill="#4f3c2c" />
+        </svg>
+      </div>
+
+      <!-- 4. HOW IT WORKS: 4 STEPS (theme-brown) -->
+      <section id="steps" class="theme-brown py-16 lg:py-24">
+        <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+          <h2 class="font-display text-4xl font-bold lg:text-6xl" data-i18n-html="steps.title">
+            How the <span class="italic text-[#e3af04]">ritual</span> rolls
+          </h2>
+
+          <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <article class="rounded-[16px] border-2 border-[#c0deee]/40 bg-[#2f241a]/60 p-6">
+              <span class="font-mono-spec text-xs font-bold uppercase text-[#e3af04]" data-i18n="step.1.tag">Step 01</span>
+              <h3 class="mt-2 font-display text-2xl font-bold text-[#f2ede9]" data-i18n="step.1.title">Site &amp; Date Check</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#c0deee]/85" data-i18n="step.1.desc">
+                Share your guest count, lakefront or festival access, and desired steam hours for an instant rig match.
+              </p>
+            </article>
+
+            <article class="rounded-[16px] border-2 border-[#c0deee]/40 bg-[#2f241a]/60 p-6">
+              <span class="font-mono-spec text-xs font-bold uppercase text-[#e3af04]" data-i18n="step.2.tag">Step 02</span>
+              <h3 class="mt-2 font-display text-2xl font-bold text-[#f2ede9]" data-i18n="step.2.title">72h Birch Seasoning</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#c0deee]/85" data-i18n="step.2.desc">
+                We pack kiln-dried silver birch logs, basalt stone trays, and essential pine/eucalyptus infusions before roll-out.
+              </p>
+            </article>
+
+            <article class="rounded-[16px] border-2 border-[#c0deee]/40 bg-[#2f241a]/60 p-6">
+              <span class="font-mono-spec text-xs font-bold uppercase text-[#e3af04]" data-i18n="step.3.tag">Step 03</span>
+              <h3 class="mt-2 font-display text-2xl font-bold text-[#f2ede9]" data-i18n="step.3.title">45-Min Hitch &amp; Level</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#c0deee]/85" data-i18n="step.3.desc">
+                Our crew arrives 90 minutes early, levels the trailer on gravel, grass, or boardwalk, and fires the stove to 90°C.
+              </p>
+            </article>
+
+            <article class="rounded-[16px] border-2 border-[#c0deee]/40 bg-[#2f241a]/60 p-6">
+              <span class="font-mono-spec text-xs font-bold uppercase text-[#e3af04]" data-i18n="step.4.tag">Step 04</span>
+              <h3 class="mt-2 font-display text-2xl font-bold text-[#f2ede9]" data-i18n="step.4.title">Steam &amp; Ice Cycles</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#c0deee]/85" data-i18n="step.4.desc">
+                Dedicated sauna hosts tend the embers, pour botanical steam rounds, and refresh the copper cold plunges nonstop.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scallop Transition: Cedar Brown -> Glacial Blue -->
+      <div class="scallop-border bg-[#4f3c2c]" aria-hidden="true">
+        <svg viewBox="0 0 1200 28" preserveAspectRatio="none">
+          <path d="M0 28 Q 30 0, 60 28 T 120 28 T 180 28 T 240 28 T 300 28 T 360 28 T 420 28 T 480 28 T 540 28 T 600 28 T 660 28 T 720 28 T 780 28 T 840 28 T 900 28 T 960 28 T 1020 28 T 1080 28 T 1140 28 T 1200 28 L 1200 28 L 0 28 Z" fill="#c0deee" />
+        </svg>
+      </div>
+
+      <!-- 5. MOMENTUM RIBBONS + 7-CARD FANNED FLICK REVIEW DECK (theme-blue) -->
+      <section id="reviews" class="theme-blue py-16 lg:py-24">
+        <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+          <!-- Momentum-Physics Award Ribbons -->
+          <div class="flex flex-wrap items-center justify-center gap-5 pb-12">
+            <div data-momentum-card class="-rotate-2">
+              <div data-momentum-target class="award-ribbon font-mono-spec text-xs font-bold uppercase">
+                <span class="h-2.5 w-2.5 rounded-full bg-[#e3af04]"></span>
+                <span data-i18n="ribbon.1">On the road since 2019</span>
+              </div>
+            </div>
+            <div data-momentum-card class="rotate-1">
+              <div data-momentum-target class="award-ribbon font-mono-spec text-xs font-bold uppercase">
+                <span class="h-2.5 w-2.5 rounded-full bg-[#c72531]"></span>
+                <span data-i18n="ribbon.2">Best Wellness Camp · Solstice Fest</span>
+              </div>
+            </div>
+            <div data-momentum-card class="-rotate-1">
+              <div data-momentum-target class="award-ribbon font-mono-spec text-xs font-bold uppercase">
+                <span class="h-2.5 w-2.5 rounded-full bg-[#128643]"></span>
+                <span data-i18n="ribbon.3">1,200+ Lakeside &amp; Festival Sessions</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center">
+            <p class="font-hand text-2xl text-[#0f2c56]" data-i18n="reviews.hand">Steam-tested in rain, snow &amp; festival dust</p>
+            <h2 class="mt-1 font-display text-4xl font-bold lg:text-6xl" data-i18n-html="reviews.title">
+              What <span class="italic">camp hosts</span> say
+            </h2>
+            <p class="mt-2 font-mono-spec text-xs uppercase tracking-widest opacity-70" data-i18n="reviews.hint">
+              Drag horizontally or click a side card to flick
+            </p>
+          </div>
+
+          <!-- 7-Card Fanned Interactive Flick Deck -->
+          <div id="flick-deck" class="flick-stage mt-8"></div>
+
+          <div class="mt-4 flex justify-center gap-3">
+            <button
+              id="flick-prev"
+              type="button"
+              class="cursor-pointer rounded-full border-2 border-[#0f2c56] bg-[#f2ede9] px-5 py-2 text-xs font-bold uppercase text-[#0f2c56] hover:bg-[#e3af04]"
+              data-i18n="reviews.prev"
+            >
+              ← Prev Card
+            </button>
+            <button
+              id="flick-next"
+              type="button"
+              class="cursor-pointer rounded-full border-2 border-[#0f2c56] bg-[#f2ede9] px-5 py-2 text-xs font-bold uppercase text-[#0f2c56] hover:bg-[#e3af04]"
+              data-i18n="reviews.next"
+            >
+              Next Card →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scallop Transition: Glacial Blue -> Birch Light -->
+      <div class="scallop-border bg-[#c0deee]" aria-hidden="true">
+        <svg viewBox="0 0 1200 28" preserveAspectRatio="none">
+          <path d="M0 28 Q 30 0, 60 28 T 120 28 T 180 28 T 240 28 T 300 28 T 360 28 T 420 28 T 480 28 T 540 28 T 600 28 T 660 28 T 720 28 T 780 28 T 840 28 T 900 28 T 960 28 T 1020 28 T 1080 28 T 1140 28 T 1200 28 L 1200 28 L 0 28 Z" fill="#f2ede9" />
+        </svg>
+      </div>
+
+      <!-- 6. DUAL SPLIT EXPERIENCE (Wood Sauna vs Cold Plunge) + MOMENTUM BENEFITS -->
+      <section id="split" class="theme-light py-16 lg:py-24">
+        <div class="mx-auto max-w-[1360px] px-5 lg:px-8">
+          <div class="grid gap-8 lg:grid-cols-2">
+            <!-- Wood-Fired Sauna -->
+            <div data-momentum-card class="overflow-hidden rounded-[18px] border-2 border-[#0f2c56] bg-[#ece6e1]">
+              <div data-momentum-target>
+                <div class="aspect-[16/10] overflow-hidden border-b-2 border-[#0f2c56]">
+                  <img
+                    src="/src/assets/images/sauna_birch_steam_1796782049613.jpg"
+                    alt="Hot basalt stones and birch steam inside mobile sauna"
+                    class="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="p-7">
+                  <span class="font-mono-spec text-xs font-bold uppercase text-[#c72531]">85°C – 95°C · Birch Smoke</span>
+                  <h3 class="mt-2 font-display text-3xl font-bold" data-i18n="split.saunaTitle">Wood-Fired Sauna Rigs</h3>
+                  <p class="mt-2 text-sm leading-relaxed opacity-85" data-i18n="split.saunaDesc">
+                    Kiln-dried red cedar benches, cast-iron Harvia stoves packed with 120kg of olivine stones, and guided herbal Aufguss steam sessions.
+                  </p>
+                  <div class="mt-5 flex flex-wrap gap-3">
+                    <a href="#fleet" class="btn-navy px-4 py-2 text-xs font-bold uppercase" data-i18n="split.inspect">Inspect Units</a>
+                    <a href="#book" class="btn-ember px-4 py-2 text-xs font-bold uppercase" data-i18n="nav.book">Book a Unit</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hammered Copper Cold Plunge -->
+            <div data-momentum-card class="overflow-hidden rounded-[18px] border-2 border-[#0f2c56] bg-[#ece6e1]">
+              <div data-momentum-target>
+                <div class="aspect-[16/10] overflow-hidden border-b-2 border-[#0f2c56]">
+                  <img
+                    src="/src/assets/images/sauna_cold_plunge_1796782050671.jpg"
+                    alt="Copper cold plunge tub beside cedar sauna deck"
+                    class="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="p-7">
+                  <span class="font-mono-spec text-xs font-bold uppercase text-[#128643]">4°C – 7°C · Circulating Chill</span>
+                  <h3 class="mt-2 font-display text-3xl font-bold" data-i18n="split.plungeTitle">Copper Cold-Plunge Decks</h3>
+                  <p class="mt-2 text-sm leading-relaxed opacity-85" data-i18n="split.plungeDesc">
+                    Dual-tub cedar-clad copper plunges with continuous UV filtration, ice replenishment, and heated robe benches for effortless contrast therapy.
+                  </p>
+                  <div class="mt-5 flex flex-wrap gap-3">
+                    <a href="#fleet" class="btn-navy px-4 py-2 text-xs font-bold uppercase" data-i18n="split.inspect">Inspect Units</a>
+                    <a href="#book" class="btn-ember px-4 py-2 text-xs font-bold uppercase" data-i18n="nav.book">Book a Unit</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Booking / Inquiry Strip -->
+          <div id="book" class="mt-16 rounded-[18px] border-2 border-[#0f2c56] bg-[#c0deee] p-7 lg:p-10">
+            <div class="grid items-center gap-8 lg:grid-cols-12">
+              <div class="lg:col-span-6">
+                <p class="font-mono-spec text-xs font-bold uppercase text-[#0f2c56]" data-i18n="book.kicker">
+                  [ Transparent flat rate · zero hidden tow fees ]
+                </p>
+                <h2 class="mt-2 font-display text-3xl font-bold lg:text-5xl" data-i18n-html="book.title">
+                  Reserve a <span class="italic">mobile sauna</span> for your camp
+                </h2>
+                <p class="mt-3 text-sm leading-relaxed opacity-85" data-i18n="book.desc">
+                  Backed by 42 certified sauna hosts, fire-marshal inspected chimneys, and full off-grid operation anywhere a trailer can park.
+                </p>
+              </div>
+
+              <form id="booking-form" class="grid gap-3 sm:grid-cols-2 lg:col-span-6">
+                <input
+                  type="text"
+                  required
+                  placeholder="Event / Lakefront Location"
+                  data-i18n-placeholder="book.locPh"
+                  class="rounded-lg border-2 border-[#0f2c56] bg-[#f2ede9] px-4 py-3 text-sm outline-none focus:border-[#e3af04]"
+                />
+                <input
+                  type="email"
+                  required
+                  placeholder="Organizer Email"
+                  data-i18n-placeholder="book.emailPh"
+                  class="rounded-lg border-2 border-[#0f2c56] bg-[#f2ede9] px-4 py-3 text-sm outline-none focus:border-[#e3af04]"
+                />
+                <button type="submit" class="btn-ember py-3 text-sm font-bold sm:col-span-2 cursor-pointer" data-i18n="book.submit">
+                  Request Fleet Availability
+                </button>
+                <p id="booking-status" class="hidden text-xs font-bold text-[#128643] sm:col-span-2"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Scallop Transition: Birch Light -> Deep Navy Footer -->
+    <div class="scallop-border bg-[#f2ede9]" aria-hidden="true">
+      <svg viewBox="0 0 1200 28" preserveAspectRatio="none">
+        <path d="M0 28 Q 30 0, 60 28 T 120 28 T 180 28 T 240 28 T 300 28 T 360 28 T 420 28 T 480 28 T 540 28 T 600 28 T 660 28 T 720 28 T 780 28 T 840 28 T 900 28 T 960 28 T 1020 28 T 1080 28 T 1140 28 T 1200 28 L 1200 28 L 0 28 Z" fill="#0f2c56" />
+      </svg>
+    </div>
+
+    <!-- 7. FOOTER (theme-dark) -->
+    <footer class="theme-dark px-5 pb-12 pt-14 lg:px-8">
+      <div class="mx-auto grid max-w-[1360px] gap-10 md:grid-cols-4">
+        <div>
+          <span class="font-display text-3xl font-bold text-[#f2ede9]">Kelo Sauna</span>
+          <p class="mt-3 text-xs leading-relaxed text-[#c0deee]/75" data-i18n="footer.tag">
+            Mobile wood-fired sauna &amp; cold-plunge fleet built for wild lakes, boutique festivals, and restorative retreats.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-mono-spec text-xs font-bold uppercase text-[#e3af04]" data-i18n="footer.col1">Fleet</h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="#fleet" class="link-sweep" data-i18n="footer.l1">Kelo Barrel S</a></li>
+            <li><a href="#fleet" class="link-sweep" data-i18n="footer.l2">Nordic Glass M</a></li>
+            <li><a href="#fleet" class="link-sweep" data-i18n="footer.l3">Solstice Festival Coach</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-mono-spec text-xs font-bold uppercase text-[#e3af04]" data-i18n="footer.col2">Ritual</h3>
+          <ul class="mt-3 space-y-2 text-sm">
+            <li><a href="#steps" class="link-sweep" data-i18n="nav.steps">How It Works</a></li>
+            <li><a href="#reviews" class="link-sweep" data-i18n="nav.reviews">Camp Stories</a></li>
+            <li><a href="#split" class="link-sweep" data-i18n="nav.contrast">Heat &amp; Ice</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-mono-spec text-xs font-bold uppercase text-[#e3af04]" data-i18n="footer.col3">Dispatch Yard</h3>
+          <ul class="mt-3 space-y-2 text-sm text-[#c0deee]/85">
+            <li>Fjordveien 14, Bergen</li>
+            <li>hello@kelomobilesauna.example</li>
+            <li class="font-mono-spec text-xs">+47 55 19 84 20</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mx-auto mt-12 flex max-w-[1360px] flex-wrap items-center justify-between gap-4 border-t border-[#c0deee]/20 pt-6 font-mono-spec text-xs text-[#c0deee]/55">
+        <span>© 2026 KELO Mobile Sauna</span>
+        <span data-i18n="footer.cert">42 Certified Aufguss Masters · Fire &amp; Safety Inspected</span>
+      </div>
+    </footer>
+
+    <!-- Elastic Slide-Over Spec Drawer with Shuffleable Stacked Polaroid Deck -->
+    <div id="fleet-drawer" class="fleet-drawer-overlay fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true" aria-hidden="true">
+      <div id="fleet-drawer-backdrop" class="fleet-drawer-backdrop absolute inset-0 bg-[#0f2c56]"></div>
+      <aside class="fleet-drawer-panel relative flex h-full w-full max-w-[540px] flex-col overflow-y-auto border-l-2 border-[#0f2c56] bg-[#f2ede9] p-6 text-[#0f2c56] lg:p-8">
+        <div class="flex items-center justify-between border-b border-[#0f2c56]/20 pb-4">
+          <span class="font-mono-spec text-xs font-bold uppercase text-[#c72531]" data-i18n="drawer.kicker">Rig Specification</span>
+          <button
+            id="fleet-drawer-close"
+            type="button"
+            aria-label="Close drawer"
+            class="cursor-pointer rounded-md border-2 border-[#0f2c56] px-3 py-1 font-mono-spec text-xs font-bold uppercase hover:bg-[#0f2c56] hover:text-[#f2ede9]"
+          >
+            ✕
+          </button>
+        </div>
+
+        <h2 id="drawer-title" class="mt-5 font-display text-4xl font-bold"></h2>
+        <p id="drawer-desc" class="mt-2 text-sm leading-relaxed text-[#0f2c56]/80"></p>
+
+        <!-- Shuffleable Stacked Polaroid Deck -->
+        <div class="mt-6">
+          <div id="stacked-deck" class="stacked-deck"></div>
+          <div class="mt-4 flex justify-center">
+            <button
+              id="shuffle-deck-btn"
+              type="button"
+              class="cursor-pointer rounded-full border-2 border-[#0f2c56] bg-[#c0deee] px-5 py-2 font-mono-spec text-xs font-bold uppercase text-[#0f2c56] hover:bg-[#e3af04]"
+              data-i18n="drawer.shuffle"
+            >
+              Shuffle Deck ↻
+            </button>
+          </div>
+        </div>
+
+        <!-- Engineering Specs Grid -->
+        <div class="mt-7 grid grid-cols-2 gap-3 border-t border-[#0f2c56]/20 pt-5 font-mono-spec text-xs">
+          <div class="rounded-lg border border-[#0f2c56]/20 bg-white/50 p-3">
+            <span class="block text-[10px] uppercase opacity-60" data-i18n="drawer.capLabel">Capacity / hr</span>
+            <strong id="drawer-cap" class="mt-1 block text-base"></strong>
+          </div>
+          <div class="rounded-lg border border-[#0f2c56]/20 bg-white/50 p-3">
+            <span class="block text-[10px] uppercase opacity-60" data-i18n="drawer.sizeLabel">Footprint</span>
+            <strong id="drawer-size" class="mt-1 block text-base"></strong>
+          </div>
+          <div class="rounded-lg border border-[#0f2c56]/20 bg-white/50 p-3">
+            <span class="block text-[10px] uppercase opacity-60" data-i18n="drawer.fuelLabel">Heating / Power</span>
+            <strong id="drawer-fuel" class="mt-1 block text-sm"></strong>
+          </div>
+          <div class="rounded-lg border border-[#0f2c56]/20 bg-white/50 p-3">
+            <span class="block text-[10px] uppercase opacity-60" data-i18n="drawer.certLabel">Safety</span>
+            <strong id="drawer-cert" class="mt-1 block text-sm"></strong>
+          </div>
+        </div>
+
+        <a
+          id="drawer-book-link"
+          href="#book"
+          class="btn-ember mt-7 block w-full py-3 text-center text-sm font-bold"
+          data-i18n="drawer.bookBtn"
+        >
+          Book This Sauna Unit
+        </a>
+      </aside>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

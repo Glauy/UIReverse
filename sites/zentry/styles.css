@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--zen-obsidian);
+    color: var(--zen-ice);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--zen-obsidian);
+    color: var(--zen-ice);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-display-zen {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.font-mono-zen {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature Polygonal Clip-Path Viewport Frame */
+.zen-polygon-frame {
+  clip-path: polygon(10% 0%, 92% 4%, 100% 94%, 0% 100%);
+  transition: clip-path 550ms var(--ease-kinetic), transform 550ms var(--ease-kinetic);
+}
+
+.zen-polygon-frame.is-expanded,
+.zen-polygon-frame:hover {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+/* Angled Hero Button with Kinetic Diagonal Accent */
+.zen-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--zen-lime);
+  color: #000000;
+  font-weight: 700;
+  border-radius: 9999px;
+  transition: transform 200ms var(--ease-kinetic), background-color 200ms ease;
+  cursor: pointer;
+}
+
+.zen-cta-btn:hover {
+  transform: scale(1.03);
+  background-color: #f4ff99;
+}
+
+/* Signature 3D Bento Tilt + Cursor Radial Beam */
+.bento-tilt {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--zen-border-dark);
+  border-radius: 1.25rem;
+  background: var(--zen-void);
+  transform-style: preserve-3d;
+  transition: transform 240ms var(--ease-kinetic), border-color 220ms ease;
+}
+
+.bento-tilt::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgba(85, 66, 255, 0.22),
+    transparent 65%
+  );
+  transition: opacity 250ms ease;
+}
+
+.bento-tilt:hover::before {
+  opacity: 1;
+}
+
+.bento-tilt:hover {
+  border-color: rgba(223, 223, 242, 0.42);
+}
+
+/* Audio Equalizer Indicator Bars */
+@keyframes sonarBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.sonar-bar {
+  width: 3px;
+  height: 14px;
+  border-radius: 99px;
+  background-color: var(--zen-ice);
+  transform-origin: center;
+  transform: scaleY(0.35);
+}
+
+.audio-active .sonar-bar {
+  background-color: var(--zen-lime);
+  animation: sonarBar 0.75s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .zen-polygon-frame,
+  .bento-tilt,
+  .zen-cta-btn {
+    transition: none !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+  .audio-active .sonar-bar {
+    animation: none !important;
+  }
+}

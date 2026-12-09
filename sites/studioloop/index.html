@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JIAOCHANG Fermentary — Living Cultures &amp; Pantry Lab</title>
+    <meta
+      name="description"
+      content="Small-batch botanical fermentation studio & sensory archive crafting wild koji, barrel-aged miso, botanical vinegars, and smoked chili oils."
+    />
+    <meta property="og:title" content="JIAOCHANG Fermentary — Living Cultures & Pantry Lab" />
+    <meta
+      property="og:description"
+      content="Small-batch botanical fermentation studio & sensory archive crafting wild koji, barrel-aged miso, botanical vinegars, and smoked chili oils."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Subtle tactile paper grain unifying dark cellar & cream surfaces -->
+    <div aria-hidden="true" class="paper-grain-overlay"></div>
+
+    <!-- Floating Spring-Physics Tasting Note Cursor Badge -->
+    <div id="cursor-tasting-badge" class="cursor-tasting-badge" aria-hidden="true">
+      <div class="cursor-tasting-badge-inner" data-i18n="cursor.badge">Inspect Batch →</div>
+    </div>
+
+    <!-- Fixed Auto-Inverting Header -->
+    <header
+      id="site-header"
+      class="site-header fixed inset-x-0 top-0 z-50 flex items-center justify-between px-[28px] py-5 lg:px-8"
+    >
+      <a href="#top" class="flex items-center gap-2.5 text-base font-semibold tracking-tight" aria-label="JIAOCHANG Home">
+        <svg class="h-7 w-7 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="1.6" />
+          <path d="M12 22c2-6 10-6 12 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+          <circle cx="14.5" cy="13.5" r="1.8" fill="#fe3d06" />
+          <circle cx="21.5" cy="12.5" r="1.4" fill="currentColor" />
+        </svg>
+        <span class="lowercase tracking-[-0.03em]" data-i18n="brand.mark">jiaochang</span>
+      </a>
+
+      <nav class="header-nav hidden items-center gap-10 lg:flex" aria-label="Primary">
+        <a href="#crafts" class="text-[15px] font-medium" data-i18n="nav.crafts">Crafts</a>
+        <a href="#culture" class="text-[15px] font-medium" data-i18n="nav.culture">Culture</a>
+        <a href="#archive" class="text-[15px] font-medium" data-i18n="nav.archive">Micro-Batches</a>
+        <a href="#stockists" class="text-[15px] font-medium" data-i18n="nav.stockists">Stockists</a>
+        <button
+          id="lang-toggle-desktop"
+          type="button"
+          class="lang-toggle-btn rounded-full px-3 py-1 text-xs font-semibold tracking-wider uppercase cursor-pointer"
+        >
+          中文
+        </button>
+        <button
+          type="button"
+          data-open-modal
+          class="header-cta-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium cursor-pointer"
+        >
+          <span class="h-2 w-2 rounded-full bg-[#fe3d06] animate-pulse"></span>
+          <span data-i18n="nav.cta">Reserve Tasting</span>
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-3 lg:hidden">
+        <button
+          id="lang-toggle-mobile"
+          type="button"
+          class="lang-toggle-btn rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase"
+        >
+          中文
+        </button>
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          class="flex h-10 w-10 items-center justify-center rounded-full border border-current/25"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 8h16M4 16h16" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Fullscreen Staggered Navigation Drawer -->
+    <div
+      id="mobile-drawer"
+      class="mobile-drawer fixed inset-0 z-40 flex flex-col justify-between bg-[#2c180f] px-[28px] pb-10 pt-24 text-[#f6f5ee] lg:hidden"
+      aria-hidden="true"
+    >
+      <nav class="grid grid-cols-6 gap-y-6 pt-6" aria-label="Mobile Primary">
+        <a href="#crafts" data-drawer-link class="col-start-1 col-span-4 text-[clamp(2rem,9vw,3.5rem)] lowercase text-[#bfbef5]" data-i18n="nav.crafts">crafts</a>
+        <a href="#culture" data-drawer-link class="col-start-3 col-span-4 font-editorial italic text-[clamp(2.1rem,9.5vw,3.8rem)] lowercase text-[#f6f5ee]" data-i18n="nav.culture">culture</a>
+        <a href="#archive" data-drawer-link class="col-start-2 col-span-5 text-[clamp(2rem,9vw,3.5rem)] lowercase text-[#fe3d06]" data-i18n="nav.archive">micro-batches</a>
+        <a href="#stockists" data-drawer-link class="col-start-3 col-span-4 text-[clamp(2rem,9vw,3.5rem)] lowercase text-[#bfbef5]" data-i18n="nav.stockists">stockists</a>
+        <button
+          type="button"
+          data-open-modal
+          data-drawer-link
+          class="col-start-2 col-span-5 text-left font-editorial italic text-[clamp(2.1rem,9.5vw,3.8rem)] lowercase text-[#fe3d06]"
+          data-i18n="nav.cta"
+        >
+          reserve tasting
+        </button>
+      </nav>
+      <div class="flex items-center justify-between text-xs uppercase opacity-55">
+        <span data-i18n="meta.craft">Fermentation as a craft</span>
+        <span>[ <span class="font-editorial italic" data-i18n="meta.origin">from cedar barrel to table</span> ]</span>
+        <span>2026</span>
+      </div>
+    </div>
+
+    <!-- Main Curtain Container (Scrolls up to reveal fixed cellar footer) -->
+    <main id="top" class="main-curtain bg-[#F7F6F0]">
+      <!-- 1. HERO: 13-Slot Diagonal Endless Collage Loop + Flickering Cellar Lantern -->
+      <section class="hero-stage flex flex-col justify-between">
+        <div id="hero-collage-canvas" class="hero-collage-canvas" aria-label="Rotating cellar artifacts"></div>
+
+        <!-- Flanking Kinetic Micro-Wordmarks -->
+        <div class="pointer-events-none relative z-10 flex flex-1 items-center justify-between px-[28px] pt-24 lg:px-14">
+          <div class="editorial-clip-word">
+            <span class="editorial-clip-inner font-editorial italic text-xl tracking-wide text-[#f6f5ee]/90 lg:text-3xl" data-i18n="hero.leftWord">
+              living
+            </span>
+          </div>
+          <div class="editorial-clip-word">
+            <span class="editorial-clip-inner delay-2 text-lg font-medium tracking-tight text-[#f6f5ee]/90 lg:text-3xl" data-i18n="hero.rightWord">
+              &amp; time
+            </span>
+          </div>
+        </div>
+
+        <!-- Subtle Bottom Scroll Cue & Colophon Bar -->
+        <div class="relative z-20 px-[28px] py-4 text-[13px] uppercase text-[#f5f3ee] lg:px-8 lg:text-[14.45px]">
+          <div class="flex items-center gap-3 lg:gap-6">
+            <span class="hidden md:contents">
+              <p class="shrink-0 opacity-[0.47]" data-i18n="meta.craft">Fermentation as a craft</p>
+              <span class="h-px min-w-3 flex-1 bg-[#f5f3ee] opacity-[0.23]"></span>
+            </span>
+            <p class="shrink-0 opacity-[0.47]">
+              [ <span class="font-editorial italic lowercase text-[1.08em]" data-i18n="meta.origin">from cedar barrel to table</span> ]
+            </p>
+            <span class="h-px min-w-3 flex-1 bg-[#f5f3ee] opacity-[0.23]"></span>
+            <p class="shrink-0 opacity-[0.47]">2026</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CRAFTS INDEX: Staggered 12-Col Scroll-Centered Spotlight -->
+      <section id="crafts" class="relative w-full bg-[#2c180f] pb-20 pt-10 lg:pb-28 lg:pt-20">
+        <!-- Row 01 -->
+        <div class="craft-row is-lit" data-craft-row>
+          <div class="grid grid-cols-6 px-[28px] py-10 lg:hidden">
+            <div class="col-start-1 col-span-6 flex items-baseline gap-3">
+              <p class="craft-num shrink-0 text-[14px] font-bold uppercase tracking-[-0.8px]">(01)</p>
+              <p class="text-[32px] leading-tight tracking-[-1px]" data-i18n-html="craft.01">
+                Wild-Starter <span class="craft-accent font-editorial italic">Koji</span>
+              </p>
+            </div>
+          </div>
+          <div class="hidden grid-cols-12 items-baseline gap-10 px-8 py-12 lg:grid">
+            <p class="craft-num col-start-1 justify-self-end text-[24px] font-bold uppercase tracking-[-0.8px]">(01)</p>
+            <p class="col-start-2 col-span-11 text-[64px] leading-[1.12] tracking-[-1.9px]" data-i18n-html="craft.01">
+              Wild-Starter <span class="craft-accent font-editorial italic">Koji</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="h-px w-full bg-[#f5f3ee]/10"></div>
+
+        <!-- Row 02 (Deliberate single-letter italic break on "Mi[s]o") -->
+        <div class="craft-row" data-craft-row>
+          <div class="grid grid-cols-6 px-[28px] py-10 lg:hidden">
+            <div class="col-start-2 col-span-5 flex items-baseline gap-3">
+              <p class="craft-num shrink-0 text-[14px] font-bold uppercase tracking-[-0.8px]">(02)</p>
+              <p class="text-[32px] leading-tight tracking-[-1px]" data-i18n-html="craft.02">
+                Barrel Mi<span class="craft-accent font-editorial italic">s</span>o
+              </p>
+            </div>
+          </div>
+          <div class="hidden grid-cols-12 items-baseline gap-10 px-8 py-12 lg:grid">
+            <p class="craft-num col-start-4 justify-self-end text-[24px] font-bold uppercase tracking-[-0.8px]">(02)</p>
+            <p class="col-start-5 col-span-8 text-[64px] leading-[1.12] tracking-[-1.6px]" data-i18n-html="craft.02">
+              Barrel Mi<span class="craft-accent font-editorial italic">s</span>o
+            </p>
+          </div>
+        </div>
+
+        <div class="h-px w-full bg-[#f5f3ee]/10"></div>
+
+        <!-- Row 03 -->
+        <div class="craft-row" data-craft-row>
+          <div class="grid grid-cols-6 px-[28px] py-10 lg:hidden">
+            <div class="col-start-3 col-span-4 flex items-baseline gap-3">
+              <p class="craft-num shrink-0 text-[14px] font-bold uppercase tracking-[-0.8px]">(03)</p>
+              <p class="text-[32px] leading-tight tracking-[-1px]" data-i18n-html="craft.03">
+                Botanical <span class="craft-accent font-editorial italic">Vinegars</span>
+              </p>
+            </div>
+          </div>
+          <div class="hidden grid-cols-12 items-baseline gap-10 px-8 py-12 lg:grid">
+            <p class="craft-num col-start-6 justify-self-end text-[24px] font-bold uppercase tracking-[-0.8px]">(03)</p>
+            <p class="col-start-7 col-span-6 text-[64px] leading-[1.12] tracking-[-1.6px]" data-i18n-html="craft.03">
+              Botanical <span class="craft-accent font-editorial italic">Vinegars</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="h-px w-full bg-[#f5f3ee]/10"></div>
+
+        <!-- Row 04 -->
+        <div class="craft-row" data-craft-row>
+          <div class="grid grid-cols-6 px-[28px] py-10 lg:hidden">
+            <div class="col-start-1 col-span-6 flex items-baseline gap-3">
+              <p class="craft-num shrink-0 text-[14px] font-bold uppercase tracking-[-0.8px]">(04)</p>
+              <p class="text-[32px] leading-tight tracking-[-1px]" data-i18n-html="craft.04">
+                <span class="font-editorial italic">Smoked</span> Chili <span class="craft-accent">Oils</span>
+              </p>
+            </div>
+          </div>
+          <div class="hidden grid-cols-12 items-baseline gap-10 px-8 py-12 lg:grid">
+            <p class="craft-num col-start-1 justify-self-end text-[24px] font-bold uppercase tracking-[-0.8px]">(04)</p>
+            <p class="col-start-2 col-span-11 text-[64px] leading-[1.12] tracking-[-1.6px]" data-i18n-html="craft.04">
+              <span class="font-editorial italic">Smoked</span> Chili <span class="craft-accent">Oils</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="h-px w-full bg-[#f5f3ee]/10"></div>
+
+        <!-- Row 05 -->
+        <div class="craft-row" data-craft-row>
+          <div class="grid grid-cols-6 px-[28px] py-10 lg:hidden">
+            <div class="col-start-1 col-span-6 flex items-baseline justify-end gap-3">
+              <p class="craft-num shrink-0 text-[14px] font-bold uppercase tracking-[-0.8px]">(05)</p>
+              <p class="text-[32px] leading-tight tracking-[-1px]" data-i18n-html="craft.05">
+                Cellar <span class="craft-accent font-editorial italic">Tastings</span>
+              </p>
+            </div>
+          </div>
+          <div class="hidden grid-cols-12 items-baseline gap-10 px-8 py-12 lg:grid">
+            <p class="craft-num col-start-8 justify-self-end text-[24px] font-bold uppercase tracking-[-0.8px]">(05)</p>
+            <p class="col-start-9 col-span-4 text-[64px] leading-[1.12] tracking-[-1.6px]" data-i18n-html="craft.05">
+              Cellar <span class="craft-accent font-editorial italic">Tastings</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. OUR CULTURE: Manifesto + Interactive 21-Spore Pop-Away Dot Playground -->
+      <section id="culture" data-header-invert="true" class="relative w-full overflow-hidden bg-[#F7F6F0] px-[28px] py-20 lg:px-8 lg:py-36">
+        <div class="mx-auto max-w-[1340px]">
+          <p class="mb-10 text-sm tracking-wide text-[#2b190f]" data-i18n="culture.kicker">[ Our Culture ]</p>
+
+          <div class="relative py-6 lg:py-16">
+            <!-- 21 Interactive Ferment Spores SVG Playground -->
+            <svg
+              id="spore-field-svg"
+              viewBox="0 0 841.89 595.28"
+              class="absolute inset-0 h-full w-full scale-[1.2] lg:scale-105"
+              aria-label="Interactive living spore bubbles"
+            ></svg>
+
+            <p
+              class="pointer-events-none relative z-10 max-w-[980px] text-[clamp(1.6rem,3.1vw,2.65rem)] font-normal leading-[1.42] tracking-[-0.02em] text-[#2b190f]"
+              data-i18n-html="culture.body"
+            >
+              A small-batch fermentary with one patient conviction: letting wild spores and
+              <span class="font-editorial font-semibold italic">living seasons</span>
+              do the unhurried work.<br />
+              <span class="text-[#2b190f]/45">
+                By marrying heirloom grains with <span class="font-editorial">cedar-aged</span> patience in every jar, we turn everyday pantry rituals into quiet
+                <span class="font-editorial underline">alchemy</span>.
+              </span>
+            </p>
+          </div>
+
+          <div class="mt-10 flex items-center justify-between gap-6">
+            <a href="#archive" class="link-relay-underline text-sm tracking-[0.7px] text-[#2b190f] lg:text-base" data-i18n="culture.link">
+              Inspect seasonal batches
+            </a>
+            <span class="hidden text-xs uppercase tracking-widest text-[#2b190f]/40 sm:inline" data-i18n="culture.hint">
+              Hover or tap the orange spores
+            </span>
+          </div>
+        </div>
+
+        <!-- Subtle Editorial Divider Strip -->
+        <div class="mt-20 border-t border-[#2b190f]/15 pt-5 text-[13px] uppercase text-[#2b190f]/55 lg:mt-28 lg:text-[14.45px]">
+          <div class="flex items-center justify-between gap-6">
+            <div class="hidden shrink-0 lg:block">
+              <span class="block text-[10px]">jiaochang</span>
+              <span class="font-editorial italic lowercase text-base">spores. cedar. patience</span>
+            </div>
+            <span class="hidden h-px flex-1 bg-[#2b190f]/25 lg:block"></span>
+            <p class="shrink-0">[ <span class="font-editorial italic lowercase" data-i18n="meta.origin">from cedar barrel to table</span> ]</p>
+            <span class="h-px flex-1 bg-[#2b190f]/25"></span>
+            <p class="shrink-0">2026</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. MICRO-BATCH ARCHIVE: Pinned Horizontal Rotating-Spine Gallery (Desktop) + Vertical Stack (Mobile) -->
+      <div id="archive" data-header-invert="true" class="bg-[#F7F6F0]">
+        <!-- Desktop Pinned Horizontal Accordion -->
+        <section id="archive-desktop" class="archive-pin-height hidden lg:block" data-header-invert="true">
+          <div class="archive-sticky-viewport">
+            <div id="archive-track" class="archive-track"></div>
+          </div>
+        </section>
+
+        <!-- Mobile Vertical Accordion -->
+        <section id="archive-mobile" class="px-[28px] py-12 lg:hidden" data-header-invert="true"></section>
+      </div>
+
+      <!-- 5. STOCKISTS MARQUEE -->
+      <section id="stockists" data-header-invert="true" class="relative w-full overflow-hidden bg-[#F7F6F0] pt-16 lg:pt-40">
+        <p class="mb-8 px-[28px] text-xs uppercase tracking-[0.14em] text-[#2b190f]/45 lg:px-8" data-i18n="stockists.kicker">
+          [ Found on tables &amp; shelves at ]
+        </p>
+
+        <div class="relative overflow-hidden py-4">
+          <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 z-10 w-24 bg-gradient-to-r from-[#F7F6F0] to-transparent lg:w-48"></div>
+          <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-[#F7F6F0] to-transparent lg:w-48"></div>
+
+          <div class="marquee-track items-center gap-14 pr-14 opacity-45 lg:gap-24 lg:pr-24">
+            <span class="font-editorial italic text-3xl text-[#2c180f] lg:text-4xl">Noma Pantry</span>
+            <span class="text-xl font-bold tracking-[0.18em] uppercase text-[#2c180f]">TARTINE</span>
+            <span class="font-editorial text-3xl tracking-tight text-[#2c180f] lg:text-4xl">Osteria Sera</span>
+            <span class="text-xl font-semibold tracking-tight text-[#2c180f]">KISSA LAB</span>
+            <span class="font-editorial italic text-3xl text-[#2c180f] lg:text-4xl">Aoyama Table</span>
+            <span class="text-xl font-bold tracking-widest uppercase text-[#2c180f]">MAZI</span>
+            <span class="font-editorial text-3xl text-[#2c180f] lg:text-4xl">Larder &amp; Co.</span>
+            <span class="text-xl font-semibold tracking-wider uppercase text-[#2c180f]">SOLSTICE</span>
+            <!-- Duplicate set for seamless loop -->
+            <span class="font-editorial italic text-3xl text-[#2c180f] lg:text-4xl">Noma Pantry</span>
+            <span class="text-xl font-bold tracking-[0.18em] uppercase text-[#2c180f]">TARTINE</span>
+            <span class="font-editorial text-3xl tracking-tight text-[#2c180f] lg:text-4xl">Osteria Sera</span>
+            <span class="text-xl font-semibold tracking-tight text-[#2c180f]">KISSA LAB</span>
+            <span class="font-editorial italic text-3xl text-[#2c180f] lg:text-4xl">Aoyama Table</span>
+            <span class="text-xl font-bold tracking-widest uppercase text-[#2c180f]">MAZI</span>
+            <span class="font-editorial text-3xl text-[#2c180f] lg:text-4xl">Larder &amp; Co.</span>
+            <span class="text-xl font-semibold tracking-wider uppercase text-[#2c180f]">SOLSTICE</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. FINAL CTA + STOP-MOTION DOODLES + PERFORATED TICKET NEWSLETTER -->
+      <section data-header-invert="true" class="relative w-full overflow-hidden bg-[#F7F6F0] px-[28px] pb-24 pt-24 lg:px-8 lg:pb-36 lg:pt-36">
+        <div class="relative mx-auto flex max-w-[1120px] flex-col items-center text-center">
+          <!-- Stop-motion fermentation crock (left) -->
+          <svg
+            aria-hidden="true"
+            class="cta-stopmotion-crock pointer-events-none absolute -left-2 top-4 w-14 text-[#2c180f] lg:left-4 lg:top-8 lg:w-24"
+            viewBox="0 0 100 110"
+            fill="none"
+          >
+            <rect x="22" y="34" width="56" height="62" rx="10" stroke="currentColor" stroke-width="2.5" />
+            <path d="M18 34h64" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            <rect x="34" y="20" width="32" height="14" rx="4" stroke="currentColor" stroke-width="2.5" />
+            <circle cx="44" cy="58" r="3" fill="#fe3d06" />
+            <circle cx="57" cy="68" r="2.2" fill="#fe3d06" />
+            <circle cx="48" cy="77" r="2.5" fill="currentColor" />
+          </svg>
+
+          <!-- Stop-motion tasting spoon (right) -->
+          <svg
+            aria-hidden="true"
+            class="cta-stopmotion-spoon pointer-events-none absolute right-0 top-12 w-14 text-[#fe3d06] lg:right-6 lg:top-16 lg:w-24"
+            viewBox="0 0 100 100"
+            fill="none"
+          >
+            <ellipse cx="64" cy="34" rx="18" ry="13" transform="rotate(-25 64 34)" stroke="currentColor" stroke-width="2.5" />
+            <path d="M48 42L18 82" stroke="#2c180f" stroke-width="3" stroke-linecap="round" />
+            <circle cx="64" cy="34" r="4" fill="currentColor" />
+          </svg>
+
+          <h2 class="relative max-w-[880px] text-[var(--text-cta-hero)] leading-[1.01] tracking-[-0.03em] text-[#2c180f]" data-i18n-html="cta.headline">
+            <span class="font-bold">Let's</span> ferment <span class="font-editorial italic">something</span><br />
+            worth <span class="font-editorial italic text-[#fe3d06]">waiting</span>
+          </h2>
+
+          <button
+            type="button"
+            data-open-modal
+            class="mt-6 cursor-pointer text-lg text-[#29180e] lg:mt-8 lg:text-[26px]"
+            data-i18n-html="cta.subcta"
+          >
+            Your next pantry ritual starts <span class="font-editorial italic underline">brewing</span> here
+          </button>
+
+          <!-- Perforated Ticket Newsletter Card -->
+          <div class="relative mt-14 w-full max-w-[980px] rounded-[14px] border border-dashed border-[#29180e]/35 bg-[#efede3]/75 px-6 py-7 text-left lg:mt-20 lg:px-10 lg:py-8">
+            <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:gap-10">
+              <div class="flex items-center gap-4 lg:flex-1">
+                <svg class="h-14 w-14 shrink-0 text-[#fe3d06]" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M32 6l4.5 18.5L55 20l-14.5 12L55 44l-18.5-4.5L32 58l-4.5-18.5L9 44l14.5-12L9 20l18.5 4.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                </svg>
+                <p class="text-[15px] leading-[1.38] text-[#29180e] lg:text-[21px]" data-i18n-html="newsletter.pitch">
+                  <span class="font-bold">Get weekly cellar dispatches</span><br />
+                  and small-batch unbarrelings
+                </p>
+              </div>
+
+              <form id="cta-newsletter-form" class="w-full lg:ml-auto lg:w-[380px]">
+                <div class="pantry-field">
+                  <input id="cta-email-input" type="email" placeholder=" " required />
+                  <label for="cta-email-input" data-i18n="newsletter.label">Your email</label>
+                  <button
+                    type="submit"
+                    aria-label="Subscribe"
+                    class="group absolute bottom-2 right-0 cursor-pointer text-[#29180e]"
+                  >
+                    <svg class="h-5 w-7 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none">
+                      <path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                </div>
+                <p id="cta-newsletter-status" class="mt-2 hidden text-sm text-[#2c180f]"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Drifting Wavy Craft Divider -->
+        <div class="mt-20 overflow-hidden opacity-30 lg:mt-28" aria-hidden="true">
+          <div class="divider-drift-track">
+            <svg class="h-10 w-1/2 shrink-0 text-[#2c180f]" viewBox="0 0 1200 60" preserveAspectRatio="none" fill="none">
+              <path d="M0 30 Q 75 5, 150 30 T 300 30 T 450 30 T 600 30 T 750 30 T 900 30 T 1050 30 T 1200 30" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+            <svg class="h-10 w-1/2 shrink-0 text-[#2c180f]" viewBox="0 0 1200 60" preserveAspectRatio="none" fill="none">
+              <path d="M0 30 Q 75 5, 150 30 T 300 30 T 450 30 T 600 30 T 750 30 T 900 30 T 1050 30 T 1200 30" stroke="currentColor" stroke-width="1.5" />
+            </svg>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7. CURTAIN-REVEAL FIXED DARK FOOTER + FANNED SPRING PHOTO STACK -->
+    <footer id="footer" class="cellar-footer relative w-full overflow-hidden bg-[#2b190f] text-[#f2f0eb]">
+      <div id="footer-inner" class="mx-auto flex max-w-[1402px] flex-col justify-between px-[28px] pb-10 pt-16 lg:px-10 lg:pt-20">
+        <!-- Top Contact & Action Row -->
+        <div class="flex flex-col justify-between gap-10 lg:flex-row lg:items-start">
+          <div class="flex flex-col gap-5">
+            <a href="mailto:cellar@jiaochang.kitchen" class="flex items-center gap-3 text-white/80">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 text-xs">@</span>
+              <span class="link-relay-underline text-[15px]">cellar@jiaochang.kitchen</span>
+            </a>
+            <a href="#archive" class="flex items-center gap-3 text-white/80">
+              <span class="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 text-xs">#</span>
+              <span class="link-relay-underline text-[15px]" data-i18n="footer.wholesale">Wholesale &amp; Chef Allocations</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col items-start gap-4 lg:items-end lg:text-right">
+            <p class="max-w-[340px] text-[15px] leading-[1.45] text-[#f2f0eb]/75" data-i18n="footer.joinCopy">
+              Get first access to seasonal barrel releases, kitchen notes, and private cellar tastings.
+            </p>
+            <button
+              type="button"
+              data-open-modal
+              class="flex h-[44px] cursor-pointer items-center justify-center rounded-full bg-[#f5f3ee] px-6 text-[#2b190f] transition-opacity hover:opacity-90"
+            >
+              <span class="font-editorial text-[14px] font-bold italic uppercase tracking-[1px]" data-i18n="footer.joinBtn">
+                Join the cellar
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Editorial Hairline Colophon -->
+        <div class="my-10 border-t border-[#f2f0eb]/25 pt-5 text-[13px] uppercase text-[#f2f0eb]/55">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="block text-[10px]">jiaochang</span>
+              <span class="font-editorial italic lowercase text-base">spores. cedar. patience</span>
+            </div>
+            <span class="hidden h-px flex-1 bg-[#f2f0eb]/20 lg:block"></span>
+            <span>[ <span class="font-editorial italic lowercase" data-i18n="meta.origin">from cedar barrel to table</span> ]</span>
+            <span class="hidden h-px flex-1 bg-[#f2f0eb]/20 lg:block"></span>
+            <span>2026</span>
+          </div>
+        </div>
+
+        <!-- 5-Card Physics-Reacting Fanned Cellar Photo Stack -->
+        <div id="footer-photo-stage" class="relative mx-auto mt-2 h-[240px] w-full max-w-[1160px] lg:h-[300px]">
+          <div class="footer-polaroid-card absolute left-[4%] top-6 h-[190px] w-[140px] -rotate-12 lg:h-[260px] lg:w-[190px]" data-footer-card="0">
+            <img src="/src/assets/images/ferment_jar_amber_1796781204150.jpg" alt="Preserved yuzu koji jar" class="h-full w-full object-cover" loading="lazy" />
+          </div>
+          <div class="footer-polaroid-card absolute left-[24%] top-2 h-[190px] w-[140px] rotate-6 lg:h-[260px] lg:w-[190px]" data-footer-card="1">
+            <img src="/src/assets/images/ferment_crock_stoneware_1796781203721.jpg" alt="Stoneware fermentation crock" class="h-full w-full object-cover" loading="lazy" />
+          </div>
+          <div class="footer-polaroid-card absolute left-[44%] top-8 h-[190px] w-[140px] -rotate-3 lg:h-[260px] lg:w-[190px]" data-footer-card="2">
+            <img src="/src/assets/images/ferment_koji_cedar_1796781204776.jpg" alt="Cedar tray blooming rice koji" class="h-full w-full object-cover" loading="lazy" />
+          </div>
+          <div class="footer-polaroid-card absolute left-[64%] top-1 h-[190px] w-[140px] rotate-12 lg:h-[260px] lg:w-[190px]" data-footer-card="3">
+            <img src="/src/assets/images/ferment_shoyu_bottle_1796781205289.jpg" alt="Barrel-aged botanical shoyu" class="h-full w-full object-cover" loading="lazy" />
+          </div>
+          <div class="footer-polaroid-card absolute right-[2%] top-6 h-[190px] w-[140px] -rotate-6 lg:h-[260px] lg:w-[190px]" data-footer-card="4">
+            <img src="/src/assets/images/ferment_cellar_tasting_1796781205749.jpg" alt="Cellar tasting table" class="h-full w-full object-cover" loading="lazy" />
+          </div>
+        </div>
+
+        <div class="mt-8 flex items-center justify-between text-[11px] text-[#f2f0eb]/35">
+          <span data-i18n="footer.rights">© 2026 JIAOCHANG Fermentary</span>
+          <div class="flex gap-6">
+            <a href="#culture" class="hover:text-[#f2f0eb]" data-i18n="footer.notes">Cellar Notes</a>
+            <a href="#archive" class="hover:text-[#f2f0eb]" data-i18n="footer.ledger">Batch Ledger</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Cellar Dispatch / Tasting Reservation Modal -->
+    <div id="cellar-modal" class="cellar-modal fixed inset-0 z-[120] grid place-items-center p-[28px]" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+      <div id="cellar-modal-backdrop" class="cellar-modal-backdrop absolute inset-0 bg-black"></div>
+      <div class="cellar-modal-panel relative flex max-h-[86vh] w-full max-w-[520px] flex-col overflow-hidden rounded-[16px] bg-[#F7F6F0] text-[#2c180f]">
+        <div class="flex items-center justify-between gap-4 px-7 pt-8">
+          <p class="text-[12px] uppercase tracking-[1px] opacity-60" data-i18n="modal.kicker">[ Join the cellar ]</p>
+          <button
+            id="modal-close-btn"
+            type="button"
+            aria-label="Close"
+            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#2c180f]/10 transition-colors hover:bg-[#2c180f]/10"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="overflow-y-auto px-7 pb-9 pt-6">
+          <h3 id="modal-title" class="text-[32px] leading-[1.1]" data-i18n-html="modal.title">
+            Let's <span class="font-editorial italic">cultivate</span> together.
+          </h3>
+          <p class="mt-3 text-[15px] leading-[1.45] opacity-75" data-i18n="modal.desc">
+            Leave your email for Friday cellar tastings, chef sample kits, and seasonal unbarrelings.
+          </p>
+
+          <form id="modal-form" class="mt-6 flex flex-col gap-5">
+            <div class="pantry-field">
+              <input id="modal-email-input" type="email" placeholder=" " required />
+              <label for="modal-email-input" data-i18n="newsletter.label">Your email</label>
+              <button type="submit" aria-label="Submit" class="group absolute bottom-2 right-0 cursor-pointer text-[#29180e]">
+                <svg class="h-5 w-7 transition-transform duration-200 group-hover:translate-x-1" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 12H20M20 12L14 6M20 12L14 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+            <p id="modal-status" class="hidden text-sm font-medium text-[#fe3d06]"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

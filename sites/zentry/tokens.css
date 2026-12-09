@@ -1,0 +1,19 @@
+:root {
+  /* Extracted & Grounded in Zentry Polarity (#000000 / #DFDFF2) */
+  --zen-obsidian: #000000;
+  --zen-void: #0a0b10;
+  --zen-ice: #dfdff2;
+  --zen-ice-soft: #f0effa;
+  --zen-violet: #5542ff;
+  --zen-lime: #edff66;
+  --zen-muted: #9a9ab0;
+  --zen-border-dark: rgba(223, 223, 242, 0.16);
+
+  /* Typography */
+  --font-display: 'Antonio', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion */
+  --ease-kinetic: cubic-bezier(0.16, 1, 0.3, 1);
+}

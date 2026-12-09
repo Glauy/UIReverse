@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solarium — A Calmer Desk Chronometer</title>
+    <meta
+      name="description"
+      content="Solar-reflective paper dial chronometer with pure zero-blue campfire amber illumination and solid brass acoustic chime."
+    />
+    <meta property="og:title" content="Solarium — A Calmer Desk Chronometer" />
+    <meta
+      property="og:description"
+      content="Solar-reflective paper dial chronometer with pure zero-blue campfire amber illumination and solid brass acoustic chime."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Top Bar Contract: 3 clean zones -->
+    <header class="sticky top-0 z-40 border-b border-[#18190f]/10 bg-[#faf5f2]/92 backdrop-blur-md">
+      <div class="mx-auto flex max-w-[1380px] items-center justify-between gap-8 px-6 py-4 lg:px-10">
+        <a
+          href="#top"
+          class="font-editorial text-xl font-bold tracking-tight text-[#18190f] whitespace-nowrap shrink-0"
+          data-i18n="brand"
+        >
+          Solarium
+        </a>
+
+        <nav class="hidden items-center gap-7 text-sm font-medium text-[#18190f]/75 md:flex" aria-label="Primary">
+          <a href="#manifesto" class="hover:text-[#18190f] whitespace-nowrap shrink-0" data-i18n="nav.manifesto">Manifesto</a>
+          <a href="#optics" class="hover:text-[#18190f] whitespace-nowrap shrink-0" data-i18n="nav.optics">Paper Dial</a>
+          <a href="#circadian" class="hover:text-[#18190f] whitespace-nowrap shrink-0" data-i18n="nav.circadian">Circadian</a>
+          <a href="#charter" class="hover:text-[#18190f] whitespace-nowrap shrink-0" data-i18n="nav.charter">Charter</a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            id="open-reserve-btn"
+            type="button"
+            class="btn-amber cursor-pointer px-5 py-2.5 text-xs uppercase tracking-wider whitespace-nowrap shrink-0"
+            data-i18n="nav.cta"
+          >
+            Reserve C-01
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Chapter Index Rail (Desktop) -->
+    <nav class="index-rail hidden xl:block" aria-label="Section index">
+      <ul class="space-y-2.5">
+        <li><a href="#top" class="index-rail-link is-active" data-rail-target="top"><span>01</span><span class="rail-dot"></span></a></li>
+        <li><a href="#manifesto" class="index-rail-link" data-rail-target="manifesto"><span>02</span><span class="rail-dot"></span></a></li>
+        <li><a href="#optics" class="index-rail-link" data-rail-target="optics"><span>03</span><span class="rail-dot"></span></a></li>
+        <li><a href="#circadian" class="index-rail-link" data-rail-target="circadian"><span>04</span><span class="rail-dot"></span></a></li>
+        <li><a href="#charter" class="index-rail-link" data-rail-target="charter"><span>05</span><span class="rail-dot"></span></a></li>
+      </ul>
+    </nav>
+
+    <main>
+      <!-- 1. HERO: Sunlit Travertine Workspace ("Time, de-invented") -->
+      <section id="top" data-rail-section="top" class="mx-auto max-w-[1380px] px-6 pb-16 pt-8 lg:px-10 lg:pb-24">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-4 text-xs text-[#18190f]/60">
+          <div class="flex flex-wrap items-center gap-2 font-mono-tabular">
+            <span data-i18n="hero.meta1">Model C-01</span>
+            <span aria-hidden="true">·</span>
+            <span data-i18n="hero.meta2">Zero Blue Light</span>
+            <span aria-hidden="true">·</span>
+            <span data-i18n="hero.meta3">6-Month Solar Reserve</span>
+          </div>
+          <button
+            id="lang-toggle"
+            type="button"
+            class="cursor-pointer rounded-full border border-[#18190f]/25 px-3 py-1 font-mono-tabular text-xs font-medium hover:bg-[#18190f] hover:text-[#faf5f2] whitespace-nowrap shrink-0"
+          >
+            中文
+          </button>
+        </div>
+
+        <div class="grid items-stretch gap-8 lg:grid-cols-12">
+          <div class="flex flex-col justify-between rounded-3xl bg-[#e8ded8]/65 p-8 lg:col-span-5 lg:p-11">
+            <div>
+              <h1 class="font-editorial text-[var(--text-hero)] font-semibold leading-[0.98] tracking-tight text-[#18190f] [text-wrap:balance]" data-i18n="hero.title">
+                The clock, de-invented.
+              </h1>
+              <p class="mt-5 max-w-[40ch] text-base leading-relaxed text-[#18190f]/75" data-i18n="hero.sub">
+                Meet Solarium C-01. A quiet solar-reflective desk chronometer and solid brass acoustic chime built for deep studio work.
+              </p>
+            </div>
+
+            <div class="mt-8 flex flex-wrap items-center gap-4">
+              <button
+                id="hero-reserve-btn"
+                type="button"
+                class="btn-amber cursor-pointer px-7 py-3.5 text-sm"
+                data-i18n="hero.cta"
+              >
+                Reserve Edition C-01
+              </button>
+              <a
+                href="#optics"
+                class="text-sm font-medium text-[#18190f] underline underline-offset-4 hover:text-[#ff9d00]"
+                data-i18n="hero.secondary"
+              >
+                Explore Paper Dial
+              </a>
+            </div>
+          </div>
+
+          <div class="overflow-hidden rounded-3xl bg-[#e8ded8] lg:col-span-7">
+            <img
+              src="/src/assets/images/solarium_sunlit_desk_1796783047691.jpg"
+              alt="Minimalist matte aluminum desk chronometer on sunlit travertine table beside linen notebook"
+              referrerpolicy="no-referrer"
+              class="h-full min-h-[360px] w-full object-cover"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. MANIFESTO + INTERACTIVE DISTRACTION WORD BURST (EXP-01) -->
+      <section id="manifesto" data-rail-section="manifesto" class="border-y border-[#18190f]/10 bg-[#faf5f2] py-20 lg:py-28">
+        <div class="mx-auto max-w-[1040px] px-6 text-center lg:px-10">
+          <h2 class="font-editorial text-[clamp(1.85rem,3.8vw,3.35rem)] font-medium leading-[1.22] tracking-tight text-[#18190f] [text-wrap:balance]">
+            <span data-i18n="mani.pre">We refuse to accept a future where knowing the hour means staring into</span>
+            <span
+              id="distracting-word"
+              class="noise-word mx-1 italic"
+              tabindex="0"
+              role="button"
+              aria-label="Reveal distraction burst example"
+            >
+              <span data-i18n="mani.word">pinging</span>
+              <span class="noise-burst-chip" style="top: -22px; left: -18px;">+12 Alerts</span>
+              <span class="noise-burst-chip" style="top: -28px; right: -24px; background-color: #18190f;">Sync Now</span>
+              <span class="noise-burst-chip" style="bottom: -20px; left: 20%; background-color: #e36625;">450nm Glare</span>
+            </span>
+            <span data-i18n="mani.post">screens that steal our mornings.</span>
+          </h2>
+          <p class="mt-6 text-sm text-[#18190f]/60" data-i18n="mani.hint">
+            Hover or click the underlined word above to see the notification clutter Solarium leaves behind.
+          </p>
+
+          <p class="mt-10 font-editorial text-2xl text-[#18190f] lg:text-3xl">
+            <span data-i18n="mani.intro1">Introducing</span>
+            <em class="italic text-[#e36625]" data-i18n="brand">Solarium</em>
+            <span data-i18n="mani.intro2">— a gentler instrument for attention.</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. PAPER DIAL & INTERACTIVE SUNLIGHT-TO-CAMPFIRE SIMULATOR (EXP-02) -->
+      <section id="optics" data-rail-section="optics" class="bg-[#e8ded8]/45 py-20 lg:py-28">
+        <div class="mx-auto max-w-[1380px] px-6 lg:px-10">
+          <div class="grid items-center gap-12 lg:grid-cols-12">
+            <div class="lg:col-span-6">
+              <p class="font-mono-tabular text-xs uppercase tracking-[0.14em] text-[#18190f]/60" data-i18n="optics.kicker">
+                Reflective Paper Faceplate
+              </p>
+              <h2 class="mt-3 font-editorial text-[var(--text-h2)] font-semibold leading-[1.06] tracking-tight text-[#18190f] [text-wrap:balance]" data-i18n="optics.title">
+                Sunlit crispness by day, zero-blue amber at dusk.
+              </h2>
+              <p class="mt-5 max-w-[52ch] text-base leading-relaxed text-[#18190f]/75" data-i18n="optics.body">
+                Our micro-textured ceramic dial reflects ambient window sunlight with zero emissive glare. After sunset, drag the dial illumination to pure 2100K campfire amber—protecting natural melatonin.
+              </p>
+
+              <!-- Interactive Ambience Slider -->
+              <div class="mt-8 rounded-2xl border border-[#18190f]/14 bg-[#faf5f2] p-6">
+                <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider">
+                  <span data-i18n="slider.day">Morning Sunlit Paper</span>
+                  <span id="kelvin-readout" class="font-mono-tabular text-[#e36625]">5600K Matte</span>
+                  <span data-i18n="slider.night">Campfire Amber</span>
+                </div>
+                <input
+                  id="amber-slider"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="20"
+                  aria-label="Adjust ambient light from daylight to campfire amber"
+                  class="amber-slider mt-4"
+                />
+              </div>
+
+              <!-- 3 Core Pillars -->
+              <div class="mt-8 grid gap-6 sm:grid-cols-3">
+                <div>
+                  <h3 class="font-semibold text-[#18190f]" data-i18n="pil1.t">Silent Sweep</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-[#18190f]/70" data-i18n="pil1.d">60Hz continuous gear train with zero audible ticking.</p>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-[#18190f]" data-i18n="pil2.t">PWM-Free Light</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-[#18190f]/70" data-i18n="pil2.d">Analog constant-current LED eliminates eye fatigue.</p>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-[#18190f]" data-i18n="pil3.t">Brass Acoustic</h3>
+                  <p class="mt-1 text-xs leading-relaxed text-[#18190f]/70" data-i18n="pil3.d">Optional gentle single-strike chime for studio sessions.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Interactive Chronometer Dial Stage -->
+            <div class="lg:col-span-6">
+              <div
+                id="dial-preview-stage"
+                class="dial-preview-stage border border-[#18190f]/14 bg-[#faf5f2] p-10 text-center shadow-xl"
+              >
+                <div
+                  id="dial-face"
+                  class="dial-face border-4 border-[#18190f]/80 bg-[#faf5f2]"
+                  aria-label="Live simulated chronometer dial"
+                >
+                  <!-- Subtle dial markers -->
+                  <span class="absolute left-1/2 top-3 -translate-x-1/2 font-mono-tabular text-xs font-bold opacity-60">12</span>
+                  <span class="absolute right-3.5 top-1/2 -translate-y-1/2 font-mono-tabular text-xs font-bold opacity-60">3</span>
+                  <span class="absolute bottom-3 left-1/2 -translate-x-1/2 font-mono-tabular text-xs font-bold opacity-60">6</span>
+                  <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono-tabular text-xs font-bold opacity-60">9</span>
+
+                  <div id="hand-hour" class="dial-hand-hour h-[58px] w-[5px] bg-[#18190f]" style="transform: translateX(-50%) rotate(305deg);"></div>
+                  <div id="hand-min" class="dial-hand-min h-[84px] w-[3px] bg-[#18190f]" style="transform: translateX(-50%) rotate(60deg);"></div>
+                  <div id="hand-sec" class="dial-hand-sec h-[92px] w-[1.5px] bg-[#ff9d00]" style="transform: translateX(-50%) rotate(140deg);"></div>
+                  <div class="absolute left-1/2 top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#ff9d00]"></div>
+                </div>
+
+                <p id="dial-time-readout" class="mt-6 font-mono-tabular text-sm font-medium tracking-widest opacity-80">
+                  10:12:24 · PAPER REFLECTANCE
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. NIGHT CAMPFIRE SECTION: Zero-Blue Circadian Proof & Quotes (EXP-04) -->
+      <section id="circadian" data-rail-section="circadian" class="bg-[#18190f] py-20 text-[#faf5f2] lg:py-28">
+        <div class="mx-auto max-w-[1380px] px-6 lg:px-10">
+          <div class="grid items-center gap-12 lg:grid-cols-12">
+            <div class="lg:col-span-6">
+              <div class="overflow-hidden rounded-3xl border border-[#faf5f2]/14 bg-[#232417]">
+                <img
+                  src="/src/assets/images/solarium_amber_night_1796783048278.jpg"
+                  alt="Obsidian desk clock glowing softly with pure warm campfire amber light on dark timber desk"
+                  referrerpolicy="no-referrer"
+                  class="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <p class="font-mono-tabular text-xs uppercase tracking-[0.14em] text-[#ff9d00]" data-i18n="night.kicker">
+                Goodbye Blue Light
+              </p>
+              <h2 class="mt-3 font-editorial text-[var(--text-h2)] font-semibold leading-[1.04] tracking-tight [text-wrap:balance]" data-i18n="night.title">
+                Pure amber after dusk. In sync with sleep.
+              </h2>
+              <p class="mt-5 max-w-[52ch] text-base leading-relaxed text-[#faf5f2]/75" data-i18n="night.body">
+                Even night-mode smartphones emit sharp 450nm wavelengths that suppress melatonin. Solarium emits strictly 590nm–630nm campfire amber—letting your studio wind down naturally.
+              </p>
+
+              <!-- Spectrum Comparison Strip -->
+              <div class="mt-8 space-y-4 rounded-2xl border border-[#faf5f2]/12 bg-[#232417] p-6">
+                <div>
+                  <div class="flex justify-between font-mono-tabular text-xs">
+                    <span data-i18n="spec.solarium">Solarium 2100K Amber</span>
+                    <span class="text-[#ff9d00]">0.0% 450nm Blue</span>
+                  </div>
+                  <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#18190f]">
+                    <div class="h-full bg-[#ff9d00]" style="width: 82%"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between font-mono-tabular text-xs text-[#faf5f2]/60">
+                    <span data-i18n="spec.phone">Typical Night-Mode Screen</span>
+                    <span>38% Blue Spike</span>
+                  </div>
+                  <div class="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-[#18190f]">
+                    <div class="h-full bg-[#60a5fa]" style="width: 38%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Attributable Studio Testimonials -->
+          <div class="mt-20 border-t border-[#faf5f2]/12 pt-16">
+            <h3 class="font-editorial text-3xl font-semibold" data-i18n="quotes.title">What studios are saying</h3>
+            <div class="mt-8 grid gap-6 md:grid-cols-3">
+              <article class="rounded-2xl border border-[#faf5f2]/12 bg-[#232417] p-6">
+                <p class="text-sm leading-relaxed text-[#faf5f2]/85" data-i18n="q1.body">
+                  “Replacing my studio phone timer with C-01 cut late-night screen checking in half during our autumn architecture book layout.”
+                </p>
+                <div class="mt-5 border-t border-[#faf5f2]/10 pt-4 text-xs">
+                  <p class="font-semibold text-[#ff9d00]">Clara Lindqvist</p>
+                  <p class="text-[#faf5f2]/60">Principal Architect · Studio Nord</p>
+                </div>
+              </article>
+
+              <article class="rounded-2xl border border-[#faf5f2]/12 bg-[#232417] p-6">
+                <p class="text-sm leading-relaxed text-[#faf5f2]/85" data-i18n="q2.body">
+                  “In bright south-facing light the paper dial reads like ink on stone. At midnight the amber glow never jars your eyes.”
+                </p>
+                <div class="mt-5 border-t border-[#faf5f2]/10 pt-4 text-xs">
+                  <p class="font-semibold text-[#ff9d00]">Kenji Takahashi</p>
+                  <p class="text-[#faf5f2]/60">Bookbinder · Kyoto Press</p>
+                </div>
+              </article>
+
+              <article class="rounded-2xl border border-[#faf5f2]/12 bg-[#232417] p-6">
+                <p class="text-sm leading-relaxed text-[#faf5f2]/85" data-i18n="q3.body">
+                  “Zero apps, zero firmware updates—just brass, anodized aluminum, and an honest forty-five-minute chime.”
+                </p>
+                <div class="mt-5 border-t border-[#faf5f2]/10 pt-4 text-xs">
+                  <p class="font-semibold text-[#ff9d00]">Elena Vance</p>
+                  <p class="text-[#faf5f2]/60">Mastering Engineer · Alder Audio</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. PUBLIC CRAFT CHARTER & AT-A-GLANCE HARDWARE (EXP-05) -->
+      <section id="charter" data-rail-section="charter" class="bg-[#faf5f2] py-20 lg:py-28">
+        <div class="mx-auto max-w-[1380px] px-6 lg:px-10">
+          <div class="grid items-start gap-12 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+              <p class="font-mono-tabular text-xs uppercase tracking-[0.14em] text-[#e36625]" data-i18n="charter.kicker">
+                Public Craft Charter
+              </p>
+              <h2 class="mt-3 font-editorial text-[var(--text-h2)] font-semibold leading-[1.06] tracking-tight text-[#18190f]" data-i18n="charter.title">
+                Built to outlast attention cycles.
+              </h2>
+
+              <div class="mt-6 max-w-[65ch] space-y-4 text-base leading-relaxed text-[#18190f]/80">
+                <p data-i18n="charter.p1">
+                  Most modern hardware fails us not because engineers lack care, but because the business model rewards distraction, subscriptions, and planned obsolescence.
+                </p>
+                <p data-i18n="charter.p2">
+                  Solarium is chartered as a long-horizon craft workshop: user-serviceable quartz solar cells, machined brass chime bridges, and zero wireless radios inside your quiet spaces.
+                </p>
+              </div>
+
+              <div class="mt-8 overflow-hidden rounded-2xl border border-[#18190f]/12 bg-[#e8ded8]">
+                <img
+                  src="/src/assets/images/solarium_chime_craft_1796783047447.jpg"
+                  alt="CNC milled matte aluminum housing, solid brass acoustic resonator, and cream paper dial"
+                  referrerpolicy="no-referrer"
+                  class="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div class="rounded-3xl border border-[#18190f]/15 bg-[#e8ded8]/65 p-8 lg:col-span-5 lg:sticky lg:top-24">
+              <h3 class="font-editorial text-2xl font-bold text-[#18190f]" data-i18n="glance.title">C-01 at a glance</h3>
+              <ul class="mt-5 divide-y divide-[#18190f]/12 text-sm text-[#18190f]/85">
+                <li class="flex justify-between py-3"><span data-i18n="g1.k">Dial</span><span class="font-medium" data-i18n="g1.v">Reflective Ceramic Paper</span></li>
+                <li class="flex justify-between py-3"><span data-i18n="g2.k">Night Light</span><span class="font-medium" data-i18n="g2.v">Zero-Blue 2100K Amber</span></li>
+                <li class="flex justify-between py-3"><span data-i18n="g3.k">Chime</span><span class="font-medium" data-i18n="g3.v">Machined Solid Brass Rod</span></li>
+                <li class="flex justify-between py-3"><span data-i18n="g4.k">Power</span><span class="font-medium" data-i18n="g4.v">Solar Cell (180-Day Dark)</span></li>
+                <li class="flex justify-between py-3"><span data-i18n="g5.k">Batch Lead</span><span class="font-mono-tabular font-medium">3–5 Days</span></li>
+              </ul>
+
+              <button
+                id="charter-reserve-btn"
+                type="button"
+                class="btn-amber mt-7 w-full cursor-pointer py-4 text-sm"
+                data-i18n="nav.cta"
+              >
+                Reserve C-01
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quiet Architectural Footer -->
+    <footer class="border-t border-[#18190f]/12 bg-[#faf5f2] py-12">
+      <div class="mx-auto flex max-w-[1380px] flex-wrap items-center justify-between gap-4 px-6 text-xs text-[#18190f]/60 lg:px-10">
+        <div class="flex flex-wrap items-center gap-4">
+          <span class="font-editorial text-sm font-bold text-[#18190f]">Solarium Chrono</span>
+          <span>·</span>
+          <span>© 2026 Solarium Instrument Co.</span>
+        </div>
+        <button
+          id="lang-toggle-footer"
+          type="button"
+          class="cursor-pointer font-mono-tabular underline underline-offset-4 hover:text-[#18190f]"
+        >
+          Switch EN / 中文
+        </button>
+      </div>
+    </footer>
+
+    <!-- Hardware Edition Reserve Modal -->
+    <div
+      id="reserve-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reserve-title"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-[#18190f]/75 p-4 backdrop-blur-sm"
+    >
+      <div class="w-full max-w-[500px] rounded-3xl border border-[#18190f]/15 bg-[#faf5f2] p-8 text-[#18190f] shadow-2xl">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <p class="font-mono-tabular text-xs uppercase tracking-widest text-[#e36625]">Edition C-01 · Batch 04</p>
+            <h3 id="reserve-title" class="mt-1 font-editorial text-2xl font-bold" data-i18n="modal.title">
+              Configure Your Solarium C-01
+            </h3>
+          </div>
+          <button
+            id="reserve-close-btn"
+            type="button"
+            aria-label="Close modal"
+            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[#18190f]/20 hover:bg-[#18190f] hover:text-[#faf5f2]"
+          >
+            ✕
+          </button>
+        </div>
+
+        <form id="reserve-form" class="mt-6 space-y-5">
+          <div>
+            <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-[#18190f]/65" data-i18n="form.finish">
+              Chassis Finish
+            </p>
+            <div class="grid grid-cols-2 gap-3">
+              <button type="button" data-finish="Raw Aluminum" class="finish-btn cursor-pointer rounded-xl border-2 border-[#18190f] bg-white p-3 text-left text-xs font-semibold">
+                <span data-i18n="form.f1">Raw Brushed Aluminum</span>
+              </button>
+              <button type="button" data-finish="Obsidian Anodized" class="finish-btn cursor-pointer rounded-xl border border-[#18190f]/20 bg-white/50 p-3 text-left text-xs font-semibold">
+                <span data-i18n="form.f2">Obsidian Anodized</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="res-email" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-[#18190f]/65" data-i18n="form.email">
+              Dispatch Notification Email
+            </label>
+            <input
+              id="res-email"
+              type="email"
+              required
+              placeholder="studio@domain.com"
+              class="w-full rounded-xl border border-[#18190f]/25 bg-white px-4 py-3 text-sm outline-none focus:border-[#ff9d00]"
+            />
+          </div>
+
+          <div class="flex items-center justify-between border-t border-[#18190f]/12 pt-4">
+            <div>
+              <span class="block text-xs text-[#18190f]/60" data-i18n="form.price">Batch Allocation</span>
+              <span class="font-mono-tabular text-xl font-bold">$480</span>
+            </div>
+            <button type="submit" class="btn-amber cursor-pointer px-7 py-3 text-sm" data-i18n="form.confirm">
+              Confirm Allocation
+            </button>
+          </div>
+
+          <p id="reserve-feedback" class="hidden rounded-xl bg-[#e8ded8] px-4 py-3 text-xs font-medium text-[#18190f]"></p>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

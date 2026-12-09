@@ -1,0 +1,81 @@
+/* ==========================================================================
+   KURA ACOUSTICS — Design Tokens
+   Derived from Night-Sky Ink × Warm Archival Paper × Tactile Zine Mechanics
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces & Inks (60-30-10 architecture) */
+  --color-bg: #1c233d;
+  --color-bg-deep: #14192d;
+  --color-bg-elevated: #252e4f;
+  --color-paper: #f9fcf4;
+  --color-paper-muted: #e6eadf;
+  --color-ink-on-navy: #f9fcf4;
+  --color-para-on-navy: #dde3f9;
+  --color-ink-on-paper: #1c233d;
+  --color-muted-on-paper: #4a5475;
+  --color-border-navy: rgba(249, 252, 244, 0.14);
+  --color-border-paper: rgba(28, 35, 61, 0.14);
+
+  /* Dynamic Scroll Accent System (mutates smoothly via [data-accent]) */
+  --color-accent: #ff9bb4;
+  --color-accent-ink: #1c233d;
+
+  /* Typography — 2+1 Editorial Pairing + CJK */
+  --font-display: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Fluid Type Scale */
+  --text-hero: clamp(2.85rem, 6.4vw, 6.25rem);
+  --text-section: clamp(2.35rem, 5.2vw, 4.75rem);
+  --text-statement: clamp(1.75rem, 3.6vw, 3.35rem);
+  --text-quote: clamp(1.65rem, 3.1vw, 2.85rem);
+  --text-menu: clamp(2.1rem, 4.4vw, 4.1rem);
+  --text-body: clamp(1rem, 0.96rem + 0.18vw, 1.125rem);
+  --text-small: 0.875rem;
+  --text-xs: 0.75rem;
+
+  /* Radii (calibrated 3-level system) */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-pill: 999px;
+
+  /* Motion & Tactile Spring Curves */
+  --ease-editorial: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-bounce-soft: cubic-bezier(0.4, 1.65, 0.3, 1);
+  --ease-bounce: cubic-bezier(0.17, 0.67, 0.3, 1.33);
+  --duration-fast: 180ms;
+  --duration-med: 420ms;
+  --duration-slow: 680ms;
+
+  /* Interaction Parameters */
+  --carousel-interval-ms: 6000;
+  --peel-rest-default: 92;
+  --peel-hover-default: 34;
+}
+
+/* Scroll-Driven Accent Theme States */
+html[data-accent='coral'] {
+  --color-accent: #ff9bb4;
+  --color-accent-ink: #1c233d;
+}
+
+html[data-accent='tangerine'] {
+  --color-accent: #f07b3f;
+  --color-accent-ink: #14192d;
+}
+
+html[data-accent='glacier'] {
+  --color-accent: #7ce2c3;
+  --color-accent-ink: #14192d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-med: 0ms;
+    --duration-slow: 0ms;
+  }
+}

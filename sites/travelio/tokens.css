@@ -1,0 +1,29 @@
+/*
+ * Extracted Design Tokens from Travelio (https://travelio-wbs.framer.website/)
+ * Crisp white editorial ground, soft structural slate, warm charcoal ink,
+ * signature 5-pastel category spectrum, sunlit amber accent, and mixed sans + italic serif.
+ */
+:root {
+  --tr-canvas: #ffffff;
+  --tr-surface: #f7f7f7;
+  --tr-ink: #1a1a17;
+  --tr-ink-muted: #5e5e5e;
+  --tr-ink-subtle: rgba(26, 26, 23, 0.52);
+  --tr-border: rgba(26, 26, 23, 0.10);
+  --tr-border-strong: rgba(26, 26, 23, 0.24);
+
+  /* Signature Travelio Pastel Discipline Swatches */
+  --tr-peach: #ffdfcd;
+  --tr-blush: #fedbe5;
+  --tr-butter: #fff6c7;
+  --tr-sky: #d2e6f6;
+  --tr-mist: #eff3ee;
+
+  --tr-accent: #fa8f21;
+  --tr-accent-hover: #e0780c;
+
+  --tr-font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --tr-font-serif: "Fraunces", "Noto Serif SC", Georgia, serif;
+  --tr-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tr-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

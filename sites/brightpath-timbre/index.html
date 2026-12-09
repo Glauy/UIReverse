@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TIMBRE 声律集 — 现代器乐、指弹编曲与室内乐 1 对 1 伴学社</title>
+    <meta
+      name="description"
+      content="告别枯燥音阶考级与年卡捆绑套路：由专业院团乐手与独立音乐人提供 1 对 1 古典钢琴、木吉他指弹、大提琴室内乐及合成器采样私教陪练。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- Top 3-Zone Warm Parchment Header -->
+    <header class="sticky top-0 z-40 border-b border-[var(--tb-border)] bg-[rgba(244,240,229,0.92)] backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-8 px-5 md:px-10">
+        <!-- Zone 1: Wordmark -->
+        <div class="flex items-center gap-4 shrink-0">
+          <a href="/" class="font-mono-tb text-xs text-[var(--tb-muted)] hover:text-[var(--tb-ink)] whitespace-nowrap shrink-0" data-i18n="nav.hub">
+            ← 返回合集
+          </a>
+          <span class="h-4 w-px bg-[var(--tb-border)]" aria-hidden="true"></span>
+          <a href="#top" class="font-display-tb text-lg font-bold tracking-tight text-[var(--tb-ink)] whitespace-nowrap shrink-0" data-i18n="nav.brand">
+            TIMBRE 声律集
+          </a>
+        </div>
+
+        <!-- Zone 2: Clean Nav Links -->
+        <nav class="hidden items-center gap-7 text-sm font-medium text-[var(--tb-muted)] md:flex" aria-label="Primary">
+          <a href="#programs" class="hover:text-[var(--tb-ink)] whitespace-nowrap shrink-0" data-i18n="nav.programs">四门声部方向</a>
+          <a href="#how" class="hover:text-[var(--tb-ink)] whitespace-nowrap shrink-0" data-i18n="nav.how">伴学三步</a>
+          <a href="#mentors" class="hover:text-[var(--tb-ink)] whitespace-nowrap shrink-0" data-i18n="nav.mentors">合作演奏家</a>
+          <a href="#plans" class="hover:text-[var(--tb-ink)] whitespace-nowrap shrink-0" data-i18n="nav.plans">透明课时费</a>
+        </nav>
+
+        <!-- Zone 3: Language Switcher + Primary Sage Action -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            id="langToggle"
+            type="button"
+            class="font-mono-tb rounded-full border border-[var(--tb-border)] bg-white px-3 py-1.5 text-xs font-medium text-[var(--tb-ink)] hover:border-[var(--tb-ink)] whitespace-nowrap shrink-0"
+          >
+            EN
+          </button>
+          <a href="#book" class="tb-btn-primary px-4 py-2 text-xs md:text-sm whitespace-nowrap shrink-0" data-i18n="nav.cta">
+            预约 30 分钟诊断
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Split: Two-Tone Editorial Headline + Acoustic Practice Studio Photograph -->
+      <section class="pt-10 pb-14 md:pt-14 md:pb-20">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="grid items-stretch gap-10 lg:grid-cols-12">
+            <!-- Left Typography -->
+            <div class="flex flex-col justify-center lg:col-span-6">
+              <p class="font-mono-tb text-xs font-medium tracking-wider text-[var(--tb-sage)]" data-i18n="hero.kicker">
+                上海安福路 · 杭州西湖 · 线上双机位直出
+              </p>
+              <h1 class="font-display-tb headline-balance mt-3 text-4xl font-bold leading-[1.08] tracking-tight text-[var(--tb-ink)] sm:text-5xl lg:text-[3.75rem]">
+                <span data-i18n="hero.titleLead">让练琴节奏真正贴合你的</span>
+                <em class="italic text-[var(--tb-sage)] font-semibold" data-i18n="hero.titleAccent">生活频率</em>
+              </h1>
+              <p class="mt-5 max-w-[54ch] text-base leading-relaxed text-[var(--tb-muted)]" data-i18n="hero.subtitle">
+                不要求成年人像考级琴童一样从机械音阶熬起。在声律集，由交响乐团弦乐手与独立编曲人 1 对 1 陪你拆解最想弹会的那几首歌，每次课按节拍留存慢速示范音频，零年卡捆绑压力。
+              </p>
+
+              <div class="mt-7 flex flex-wrap items-center gap-3.5">
+                <a href="#programs" class="tb-btn-primary px-6 py-3 text-sm whitespace-nowrap shrink-0" data-i18n="hero.primaryCta">
+                  挑选乐器方向并试听
+                </a>
+                <a href="#mentors" class="tb-btn-outline px-6 py-3 text-sm whitespace-nowrap shrink-0" data-i18n="hero.secondaryCta">
+                  认识演奏导师
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Documentary Photography -->
+            <div class="lg:col-span-6">
+              <div class="h-full overflow-hidden rounded-[28px] border border-[var(--tb-border)] bg-white p-2.5">
+                <div class="aspect-[16/10] w-full overflow-hidden rounded-[20px] bg-[var(--tb-linen)] lg:h-full">
+                  <img
+                    src="/src/assets/images/timbre_music_studio_1796810326541.jpg"
+                    alt="暖阳洒入的声学木质琴房，配胡桃木立式钢琴、窗边大提琴与纸质巴赫乐谱"
+                    referrerpolicy="no-referrer"
+                    class="h-full w-full object-cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                  />
+                  <div class="hidden h-full w-full items-center justify-center p-6 text-[var(--tb-ink)]">
+                    <span class="font-display-tb text-lg font-bold">TIMBRE 声律集 · 静音木质琴房</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Signature BrightPath Dark Stats Band (900+ / 92% / 4.9/5) -->
+          <div class="mt-12 grid gap-6 rounded-[28px] bg-[var(--tb-ink)] px-7 py-9 text-[var(--tb-cream)] sm:grid-cols-3 md:px-12 md:py-10">
+            <div>
+              <strong class="font-display-tb block text-4xl font-bold tracking-tight text-[var(--tb-cream)] md:text-5xl tabular-nums">900+</strong>
+              <span class="mt-2 block text-xs leading-relaxed text-[var(--tb-cream)]/75 md:text-sm" data-i18n="stats.s1">
+                零基础成年人与青少年已独立完成个人首支完整曲目演奏
+              </span>
+            </div>
+            <div>
+              <strong class="font-display-tb block text-4xl font-bold tracking-tight text-[var(--tb-olive)] md:text-5xl tabular-nums">92%</strong>
+              <span class="mt-2 block text-xs leading-relaxed text-[var(--tb-cream)]/75 md:text-sm" data-i18n="stats.s2">
+                学员在连续学习 6 个月后依然保持每周 3 次自主练琴习惯
+              </span>
+            </div>
+            <div>
+              <strong class="font-display-tb block text-4xl font-bold tracking-tight text-[var(--tb-cream)] md:text-5xl tabular-nums">4.9/5</strong>
+              <span class="mt-2 block text-xs leading-relaxed text-[var(--tb-cream)]/75 md:text-sm" data-i18n="stats.s3">
+                来自上千条真实课后复盘录音的学员与家长长期伴学满意度
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Mechanic 1: Pick Your Program (4 Jewel-Earth Cards + Real WebAudio Chord Sampler) -->
+      <section id="programs" class="border-y border-[var(--tb-border)] bg-[var(--tb-linen)] py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p class="font-mono-tb text-xs font-medium tracking-wider text-[var(--tb-sage)]" data-i18n="prog.kicker">
+                01 · 挑选你的声音方向
+              </p>
+              <h2 class="font-display-tb headline-balance mt-2 text-3xl font-bold text-[var(--tb-ink)] md:text-4xl">
+                <span data-i18n="prog.titleLead">点亮一块</span>
+                <em class="italic text-[var(--tb-sage)]" data-i18n="prog.titleAccent">乐器色块</em>
+              </h2>
+            </div>
+            <p class="max-w-md text-xs leading-relaxed text-[var(--tb-muted)]" data-i18n="prog.hint">
+              点击四张主题卡片即可查看 12 周阶梯曲目清单，并点击试听按钮实时聆听该乐器的代表性声学和弦音色。
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-8 lg:grid-cols-12 lg:items-start">
+            <!-- Left 2x2 Jewel-Earth Cards -->
+            <div class="grid gap-4 sm:grid-cols-2 lg:col-span-6">
+              <button type="button" class="tb-program-tile is-active p-6 text-left" style="background-color: var(--tb-indigo);" data-inst="piano">
+                <span class="font-mono-tb text-[11px] uppercase tracking-wider opacity-75">01 · PIANO &amp; HARMONY</span>
+                <h3 class="font-display-tb mt-2 text-xl font-bold" data-i18n="prog.p1Name">古典钢琴与和声曲式</h3>
+                <p class="mt-1.5 text-xs leading-relaxed opacity-85" data-i18n="prog.p1Sub">
+                  从久石让、坂本龙一配乐到巴赫二部创意曲与爵士九和弦即兴
+                </p>
+                <span class="font-mono-tb mt-4 inline-block text-xs font-medium underline underline-offset-4" data-i18n="prog.inspect">展开曲目路线 →</span>
+              </button>
+
+              <button type="button" class="tb-program-tile p-6 text-left" style="background-color: var(--tb-plum);" data-inst="guitar">
+                <span class="font-mono-tb text-[11px] uppercase tracking-wider opacity-75">02 · FINGERSTYLE GUITAR</span>
+                <h3 class="font-display-tb mt-2 text-xl font-bold" data-i18n="prog.p2Name">木吉他指弹与民谣编曲</h3>
+                <p class="mt-1.5 text-xs leading-relaxed opacity-85" data-i18n="prog.p2Sub">
+                  摆脱机械扫弦伴奏，用一把云杉面单弹出旋律与低音并行的独奏
+                </p>
+                <span class="font-mono-tb mt-4 inline-block text-xs font-medium underline underline-offset-4" data-i18n="prog.inspect">展开曲目路线 →</span>
+              </button>
+
+              <button type="button" class="tb-program-tile p-6 text-left" style="background-color: var(--tb-forest);" data-inst="cello">
+                <span class="font-mono-tb text-[11px] uppercase tracking-wider opacity-75">03 · CELLO &amp; CHAMBER</span>
+                <h3 class="font-display-tb mt-2 text-xl font-bold" data-i18n="prog.p3Name">大提琴与室内乐重奏</h3>
+                <p class="mt-1.5 text-xs leading-relaxed opacity-85" data-i18n="prog.p3Sub">
+                  零基础运弓松弛发力、音准听觉建立与双人/三重奏合拍排练
+                </p>
+                <span class="font-mono-tb mt-4 inline-block text-xs font-medium underline underline-offset-4" data-i18n="prog.inspect">展开曲目路线 →</span>
+              </button>
+
+              <button type="button" class="tb-program-tile p-6 text-left" style="background-color: var(--tb-terracotta);" data-inst="synth">
+                <span class="font-mono-tb text-[11px] uppercase tracking-wider opacity-75">04 · SYNTH &amp; ABLETON</span>
+                <h3 class="font-display-tb mt-2 text-xl font-bold" data-i18n="prog.p4Name">合成器采样与数字作曲</h3>
+                <p class="mt-1.5 text-xs leading-relaxed opacity-85" data-i18n="prog.p4Sub">
+                  零乐理负担起步，用 Ableton Live 与模拟振荡器拼出你的首张 EP
+                </p>
+                <span class="font-mono-tb mt-4 inline-block text-xs font-medium underline underline-offset-4" data-i18n="prog.inspect">展开曲目路线 →</span>
+              </button>
+            </div>
+
+            <!-- Right Curriculum & Live WebAudio Sampler Card -->
+            <div class="tb-card p-7 md:p-8 lg:col-span-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--tb-border)] pb-5">
+                <div>
+                  <span id="instCode" class="font-mono-tb text-xs font-semibold text-[var(--tb-sage)]">TRACK 01 · PIANO &amp; HARMONY</span>
+                  <h3 id="instHeading" class="font-display-tb mt-1 text-2xl font-bold text-[var(--tb-ink)]">
+                    古典钢琴与和声曲式
+                  </h3>
+                </div>
+                <button
+                  id="playSampleBtn"
+                  type="button"
+                  class="tb-btn-primary px-4 py-2.5 text-xs whitespace-nowrap shrink-0"
+                >
+                  ▶ 试听示范和弦（Cmaj9）
+                </button>
+              </div>
+
+              <p id="instSummary" class="mt-5 text-sm leading-relaxed text-[var(--tb-muted)]">
+                先学会双手的呼吸感与踏板留白，而非盲目竞速。前 4 周攻克《Merry Christmas Mr. Lawrence》主旋律织体，第 8 周能读谱重构爵士和弦走向。
+              </p>
+
+              <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                <div class="rounded-2xl bg-[var(--tb-cream)] p-4">
+                  <span class="font-mono-tb text-[11px] text-[var(--tb-muted)]" data-i18n="prog.gearLabel">入门器材建议</span>
+                  <strong id="instGear" class="mt-1 block text-xs font-bold text-[var(--tb-ink)]">88 键重锤电钢琴（支持静音耳机夜练）</strong>
+                </div>
+                <div class="rounded-2xl bg-[var(--tb-cream)] p-4">
+                  <span class="font-mono-tb text-[11px] text-[var(--tb-muted)]" data-i18n="prog.goalLabel">12 周可登台曲目</span>
+                  <strong id="instGoal" class="mt-1 block text-xs font-bold text-[var(--tb-ink)]">3 首完整改编曲 + 季度沙龙独奏录像</strong>
+                </div>
+              </div>
+
+              <ul id="instMilestones" class="mt-5 space-y-2 border-t border-[var(--tb-border)] pt-5 text-sm text-[var(--tb-ink)]/85">
+                <!-- Populated dynamically -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Section: How It Works (3 Warm Editorial Steps) -->
+      <section id="how" class="bg-[var(--tb-cream)] py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <p class="font-mono-tb text-xs font-medium tracking-wider text-[var(--tb-sage)]" data-i18n="how.kicker">
+            02 · 轻盈无压力的三步伴学
+          </p>
+          <h2 class="font-display-tb headline-balance mt-2 text-3xl font-bold text-[var(--tb-ink)] md:text-4xl">
+            <span data-i18n="how.titleLead">好的学琴体验，应该如何</span>
+            <em class="italic text-[var(--tb-sage)]" data-i18n="how.titleAccent">运转起来</em>
+          </h2>
+
+          <div class="mt-10 grid gap-6 md:grid-cols-3">
+            <article class="tb-card p-7">
+              <span class="font-display-tb text-3xl font-bold text-[var(--tb-sage)]">01</span>
+              <h3 class="mt-3 text-lg font-bold text-[var(--tb-ink)]" data-i18n="how.s1Title">聊歌单，不考音阶</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--tb-muted)]" data-i18n="how.s1Desc">
+                首节 30 分钟体验课不测试乐理死记硬背，导师先听你平时单曲循环的 3 首歌，据此倒推贴合你手指条件的专属编曲谱。
+              </p>
+            </article>
+
+            <article class="tb-card p-7">
+              <span class="font-display-tb text-3xl font-bold text-[var(--tb-sage)]">02</span>
+              <h3 class="mt-3 text-lg font-bold text-[var(--tb-ink)]" data-i18n="how.s2Title">固定演奏家，双向合拍</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--tb-muted)]" data-i18n="how.s2Desc">
+                绝不流水线随机派单换老师。每位导师均经过声学示范与教学耐心双轮试讲，若首周磨合未达预期，免费重配一位更契合的乐手。
+              </p>
+            </article>
+
+            <article class="tb-card p-7">
+              <span class="font-display-tb text-3xl font-bold text-[var(--tb-sage)]">03</span>
+              <h3 class="mt-3 text-lg font-bold text-[var(--tb-ink)]" data-i18n="how.s3Title">每次课带走慢速分轨复习包</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[var(--tb-muted)]" data-i18n="how.s3Desc">
+                下课不是终点。系统自动生成当晚练琴重点标注：包含 60% 慢速左右手分轨示范录音与呼吸记号 PDF 乐谱，回家练不卡壳。
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Section: Meet the Mentors (Filterable Conservatory Musicians + Documentary Portraits) -->
+      <section id="mentors" class="border-y border-[var(--tb-border)] bg-[var(--tb-paper)] py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <p class="font-mono-tb text-xs font-medium tracking-wider text-[var(--tb-sage)]" data-i18n="mentor.kicker">
+                03 · 院团乐手与独立制作人
+              </p>
+              <h2 class="font-display-tb headline-balance mt-2 text-3xl font-bold text-[var(--tb-ink)] md:text-4xl">
+                <span data-i18n="mentor.titleLead">认识陪你练好第一首歌的</span>
+                <em class="italic text-[var(--tb-sage)]" data-i18n="mentor.titleAccent">演奏导师</em>
+              </h2>
+            </div>
+
+            <!-- Interactive Instrument Filter -->
+            <div class="inline-flex flex-wrap gap-1 rounded-full border border-[var(--tb-border)] bg-white p-1" role="group" aria-label="Filter mentors by instrument">
+              <button type="button" class="tb-mentor-filter rounded-full bg-[var(--tb-ink)] px-3.5 py-1.5 text-xs font-semibold text-[var(--tb-cream)]" data-m-filter="all" data-i18n="mentor.fAll">
+                全部声部
+              </button>
+              <button type="button" class="tb-mentor-filter rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--tb-muted)] hover:text-[var(--tb-ink)]" data-m-filter="piano" data-i18n="mentor.fPiano">
+                钢琴
+              </button>
+              <button type="button" class="tb-mentor-filter rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--tb-muted)] hover:text-[var(--tb-ink)]" data-m-filter="guitar" data-i18n="mentor.fGuitar">
+                吉他
+              </button>
+              <button type="button" class="tb-mentor-filter rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--tb-muted)] hover:text-[var(--tb-ink)]" data-m-filter="cello" data-i18n="mentor.fCello">
+                大提琴
+              </button>
+              <button type="button" class="tb-mentor-filter rounded-full px-3.5 py-1.5 text-xs font-medium text-[var(--tb-muted)] hover:text-[var(--tb-ink)]" data-m-filter="synth" data-i18n="mentor.fSynth">
+                合成器
+              </button>
+            </div>
+          </div>
+
+          <div id="mentorGrid" class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- Dynamically rendered by main.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Section: Learn Where You Learn Best (Studio vs Dual-Cam Live Toggle) -->
+      <section id="spaces" class="bg-[var(--tb-cream)] py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-5">
+              <p class="font-mono-tb text-xs font-medium tracking-wider text-[var(--tb-sage)]" data-i18n="space.kicker">
+                04 · 两种零门槛上课方式
+              </p>
+              <h2 class="font-display-tb headline-balance mt-2 text-3xl font-bold text-[var(--tb-ink)] md:text-4xl">
+                <span data-i18n="space.titleLead">去你最容易松弛的</span>
+                <em class="italic text-[var(--tb-sage)]" data-i18n="space.titleAccent">声音角落</em>
+              </h2>
+              <p class="mt-4 text-sm leading-relaxed text-[var(--tb-muted)]" data-i18n="space.subtitle">
+                周末可以走进街区里的吸音木质琴房摸真琴，工作日加班到晚上九点，也能打开家里的电钢连上双机位慢速直播，不再因为通勤把爱好熬没了。
+              </p>
+
+              <div class="mt-6 flex gap-2">
+                <button type="button" class="tb-space-tab rounded-full bg-[var(--tb-ink)] px-4 py-2 text-xs font-semibold text-[var(--tb-cream)]" data-space="studio" data-i18n="space.tabStudio">
+                  线下木质琴房
+                </button>
+                <button type="button" class="tb-space-tab rounded-full border border-[var(--tb-border)] bg-white px-4 py-2 text-xs font-semibold text-[var(--tb-muted)]" data-space="online" data-i18n="space.tabOnline">
+                  居家双机位伴练
+                </button>
+              </div>
+            </div>
+
+            <div class="tb-card bg-white p-7 md:p-9 lg:col-span-7">
+              <span id="spaceBadge" class="font-mono-tb text-xs font-semibold text-[var(--tb-sage)]">STUDIO · 线下沉浸声场</span>
+              <h3 id="spaceTitle" class="font-display-tb mt-2 text-2xl font-bold text-[var(--tb-ink)]">
+                街区独立声学琴房 · 拎包直接上手演奏
+              </h3>
+              <p id="spaceDesc" class="mt-3 text-sm leading-relaxed text-[var(--tb-muted)]">
+                上海安福路、杭州天目里及成都玉林街区共 6 间全浮筑隔音木屋，室内标配原木立式钢琴、云杉面单木吉他与高碳大提琴，无需自备乐器即可下班直接推门练琴。
+              </p>
+              <div id="spaceSpecs" class="mt-6 grid gap-4 border-t border-[var(--tb-border)] pt-5 sm:grid-cols-3 font-mono-tb text-xs">
+                <div><span class="block text-[var(--tb-muted)]">开放时间</span><strong class="text-sm text-[var(--tb-ink)]">10:00 – 22:30</strong></div>
+                <div><span class="block text-[var(--tb-muted)]">声学底噪</span><strong class="text-sm text-[var(--tb-ink)]">NC-22 静音级</strong></div>
+                <div><span class="block text-[var(--tb-muted)]">琴房使用费</span><strong class="text-sm text-[var(--tb-sage)]">上课学员全免</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Section: Simple Plans & FAQ Accordion (No Stress, No Surprises) -->
+      <section id="plans" class="border-t border-[var(--tb-border)] bg-[var(--tb-linen)] py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p class="font-mono-tb text-xs font-medium tracking-wider text-[var(--tb-sage)]" data-i18n="plan.kicker">
+                05 · 透明无套路 · NO STRESS, NO SURPRISES
+              </p>
+              <h2 class="font-display-tb headline-balance mt-2 text-3xl font-bold text-[var(--tb-ink)] md:text-4xl">
+                <span data-i18n="plan.titleLead">清晰计费，拒绝推销</span>
+                <em class="italic text-[var(--tb-sage)]" data-i18n="plan.titleAccent">大额年卡</em>
+              </h2>
+            </div>
+
+            <div class="inline-flex rounded-full border border-[var(--tb-border)] bg-white p-1">
+              <button type="button" class="tb-mode-btn rounded-full bg-[var(--tb-ink)] px-4 py-1.5 text-xs font-semibold text-[var(--tb-cream)]" data-pmode="solo" data-i18n="plan.mSolo">
+                1 对 1 独奏私教
+              </button>
+              <button type="button" class="tb-mode-btn rounded-full px-4 py-1.5 text-xs font-semibold text-[var(--tb-muted)]" data-pmode="duo" data-i18n="plan.mDuo">
+                双人室内乐重奏
+              </button>
+            </div>
+          </div>
+
+          <div class="mt-10 grid gap-6 lg:grid-cols-3">
+            <article class="tb-card flex flex-col justify-between p-7">
+              <div>
+                <h3 class="text-lg font-bold text-[var(--tb-ink)]" data-i18n="plan.p1Title">30 分钟诊断体验课</h3>
+                <p class="mt-1 text-xs text-[var(--tb-muted)]" data-i18n="plan.p1Sub">先摸琴对话并带走你的定制曲目规划</p>
+                <strong id="price1" class="font-display-tb mt-5 block text-4xl font-bold text-[var(--tb-ink)] tabular-nums">¥168 / 次</strong>
+                <ul class="mt-5 space-y-2 text-sm text-[var(--tb-muted)]">
+                  <li data-i18n="plan.p1f1">• 1 对 1 手型放松度与乐感评估</li>
+                  <li data-i18n="plan.p1f2">• 免费提供琴房全部品牌入门乐器试弹</li>
+                  <li data-i18n="plan.p1f3">• 现场不设顾问逼单或续费话术</li>
+                </ul>
+              </div>
+              <a href="#book" class="tb-btn-outline mt-8 py-3 text-sm" data-i18n="plan.cta">预约单次试听</a>
+            </article>
+
+            <article class="tb-card flex flex-col justify-between border-2 border-[var(--tb-sage)] bg-[var(--tb-cream)] p-7">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-lg font-bold text-[var(--tb-ink)]" data-i18n="plan.p2Title">月度轻伴学 4 课包</h3>
+                  <span class="font-mono-tb text-xs font-semibold text-[var(--tb-sage)]" data-i18n="plan.popular">最常选</span>
+                </div>
+                <p class="mt-1 text-xs text-[var(--tb-muted)]" data-i18n="plan.p2Sub">每周 1 次 60 分钟，兼顾工作与爱好平衡</p>
+                <strong id="price2" class="font-display-tb mt-5 block text-4xl font-bold text-[var(--tb-sage)] tabular-nums">¥1,120 / 月</strong>
+                <ul class="mt-5 space-y-2 text-sm text-[var(--tb-ink)]/85">
+                  <li data-i18n="plan.p2f1">• 每课含课后慢速分轨示范 + 乐谱批注</li>
+                  <li data-i18n="plan.p2f2">• 赠送每月 4 小时线下琴房自主练琴额度</li>
+                  <li data-i18n="plan.p2f3">• 提前 12 小时线上自助无痛改期</li>
+                </ul>
+              </div>
+              <a href="#book" class="tb-btn-primary mt-8 py-3 text-sm" data-i18n="plan.cta">选择月度陪伴</a>
+            </article>
+
+            <article class="tb-card flex flex-col justify-between p-7">
+              <div>
+                <h3 class="text-lg font-bold text-[var(--tb-ink)]" data-i18n="plan.p3Title">季度演奏 12 课包</h3>
+                <p class="mt-1 text-xs text-[var(--tb-muted)]" data-i18n="plan.p3Sub">完整打磨 3 首拿手保留曲目并录制个人影像</p>
+                <strong id="price3" class="font-display-tb mt-5 block text-4xl font-bold text-[var(--tb-ink)] tabular-nums">¥3,060 / 季</strong>
+                <ul class="mt-5 space-y-2 text-sm text-[var(--tb-muted)]">
+                  <li data-i18n="plan.p3f1">• 含季度街区客厅重奏沙龙免票登台资格</li>
+                  <li data-i18n="plan.p3f2">• 季度末专业双机位收音录制 1 首作品视频</li>
+                  <li data-i18n="plan.p3f3">• 未消耗课时支持随时按原价比例无损退费</li>
+                </ul>
+              </div>
+              <a href="#book" class="tb-btn-outline mt-8 py-3 text-sm" data-i18n="plan.cta">预约季度规划</a>
+            </article>
+          </div>
+
+          <!-- Interactive FAQ Accordion -->
+          <div class="mt-14 grid gap-4 md:grid-cols-2" id="faqList">
+            <details class="tb-card p-6 group" open>
+              <summary class="cursor-pointer list-none font-bold text-[var(--tb-ink)] flex items-center justify-between gap-4">
+                <span data-i18n="faq.q1">完全没接触过五线谱、手指僵硬的成年人也能学吗？</span>
+                <span class="font-mono-tb text-[var(--tb-sage)]">+</span>
+              </summary>
+              <p class="mt-3 text-xs leading-relaxed text-[var(--tb-muted)]" data-i18n="faq.a1">
+                完全可以。我们 74% 的学员都是工作后零基础开启第一门乐器。导师会用节奏图形谱结合手腕重力放松训练，让你避开盲目硬掰手指的挫败期，通常第 2 节课就能弹奏一段完整旋律。
+              </p>
+            </details>
+
+            <details class="tb-card p-6 group">
+              <summary class="cursor-pointer list-none font-bold text-[var(--tb-ink)] flex items-center justify-between gap-4">
+                <span data-i18n="faq.q2">需要先买几千上万元的真琴才能报名上课吗？</span>
+                <span class="font-mono-tb text-[var(--tb-sage)]">+</span>
+              </summary>
+              <p class="mt-3 text-xs leading-relaxed text-[var(--tb-muted)]" data-i18n="faq.a2">
+                不需要冲动消费。前 4 周可使用门店提供的各价位电钢、单板吉他与大提琴上课及自习，确定自己真正享受这门乐器的手感后，导师再陪你挑一台预算内性价比最高的回家练琴设备。
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Dark Confidence Booking Banner -->
+      <section id="book" class="bg-[var(--tb-ink)] py-16 text-[var(--tb-cream)] md:py-24">
+        <div class="mx-auto max-w-[1040px] px-5 md:px-10">
+          <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-5">
+              <h2 class="font-display-tb headline-balance text-3xl font-bold text-[var(--tb-cream)] md:text-4xl">
+                <span data-i18n="book.titleLead">用从容与笃定</span>
+                <em class="italic text-[var(--tb-olive)]" data-i18n="book.titleAccent">奏出第一个音</em>
+              </h2>
+              <p class="mt-4 text-sm leading-relaxed text-[var(--tb-cream)]/75" data-i18n="book.subtitle">
+                填写你想尝试的乐器与平时最常听的曲风，琴房主理人将为你匹配同城/线上最合拍的演奏家发出 30 分钟体验邀约。
+              </p>
+            </div>
+
+            <div class="rounded-[24px] bg-[var(--tb-cream)] p-6 text-[var(--tb-ink)] md:p-8 lg:col-span-7">
+              <form id="bookForm" class="grid gap-4" novalidate>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="learnerName" class="block text-xs font-bold" data-i18n="book.nameLabel">您的称呼</label>
+                    <input
+                      id="learnerName"
+                      type="text"
+                      required
+                      placeholder="例如：林先生 / 周同学"
+                      class="mt-1.5 w-full rounded-xl border border-[var(--tb-border)] bg-white px-4 py-2.5 text-sm focus:border-[var(--tb-sage)] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="learnerContact" class="block text-xs font-bold" data-i18n="book.contactLabel">微信或手机号</label>
+                    <input
+                      id="learnerContact"
+                      type="text"
+                      required
+                      placeholder="方便发送试听时段与琴房位置"
+                      class="mt-1.5 w-full rounded-xl border border-[var(--tb-border)] bg-white px-4 py-2.5 text-sm focus:border-[var(--tb-sage)] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="bookInstSelect" class="block text-xs font-bold" data-i18n="book.instLabel">想尝试的乐器</label>
+                    <select
+                      id="bookInstSelect"
+                      class="mt-1.5 w-full rounded-xl border border-[var(--tb-border)] bg-white px-4 py-2.5 text-sm font-semibold focus:border-[var(--tb-sage)] focus:outline-none"
+                    >
+                      <option value="piano" data-i18n="prog.p1Name">古典钢琴与和声曲式</option>
+                      <option value="guitar" data-i18n="prog.p2Name">木吉他指弹与民谣编曲</option>
+                      <option value="cello" data-i18n="prog.p3Name">大提琴与室内乐重奏</option>
+                      <option value="synth" data-i18n="prog.p4Name">合成器采样与数字作曲</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="bookCitySelect" class="block text-xs font-bold" data-i18n="book.cityLabel">上课方式 / 门店</label>
+                    <select
+                      id="bookCitySelect"
+                      class="mt-1.5 w-full rounded-xl border border-[var(--tb-border)] bg-white px-4 py-2.5 text-sm font-semibold focus:border-[var(--tb-sage)] focus:outline-none"
+                    >
+                      <option value="上海安福路琴房">上海 · 安福路木屋琴房</option>
+                      <option value="杭州天目里琴房">杭州 · 天目里声学室</option>
+                      <option value="成都玉林琴房">成都 · 玉林西路室</option>
+                      <option value="线上双机位直播">线上双机位伴练</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button type="submit" class="tb-btn-primary mt-2 w-full py-3.5 text-sm" data-i18n="book.submitBtn">
+                  预约 30 分钟音频诊断体验
+                </button>
+                <p id="bookConfirm" class="font-mono-tb hidden rounded-xl bg-[var(--tb-olive)]/35 px-4 py-3 text-xs font-semibold text-[var(--tb-ink)]" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-[var(--tb-border)] bg-[var(--tb-cream)] py-10 text-xs text-[var(--tb-muted)]">
+      <div class="mx-auto flex max-w-[1320px] flex-col justify-between gap-4 px-5 sm:flex-row sm:items-center md:px-10">
+        <span class="font-display-tb font-bold text-[var(--tb-ink)]">TIMBRE 声律集 · 私人器乐与室内乐研习社</span>
+        <div class="flex items-center gap-6">
+          <a href="#programs" class="hover:text-[var(--tb-ink)]">声部方向</a>
+          <a href="#mentors" class="hover:text-[var(--tb-ink)]">演奏导师</a>
+          <a href="#plans" class="hover:text-[var(--tb-ink)]">透明计费</a>
+          <a href="/" class="hover:text-[var(--tb-ink)]">返回 UI Reverse 合集</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

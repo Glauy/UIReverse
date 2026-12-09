@@ -1,0 +1,15 @@
+:root {
+  --mhp-white: #f1f1f1;
+  --mhp-paper: #ffffff;
+  --mhp-grey: #d4d2cf;
+  --mhp-black: #1f1f1f;
+  --mhp-dark: #111111;
+  --mhp-beige: #c5b197;
+  --mhp-muted: #68655f;
+  --mhp-border: rgba(31, 31, 31, 0.14);
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

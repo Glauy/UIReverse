@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--syn-white);
+    color: var(--syn-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--syn-white);
+    color: var(--syn-ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-mono-syn {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+/* Primary Studio Cobalt CTA */
+.syn-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--syn-cobalt);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.65rem;
+  transition: transform 180ms var(--ease-studio), background-color 180ms ease;
+  cursor: pointer;
+}
+
+.syn-btn-primary:hover {
+  background-color: var(--syn-cobalt-hover);
+  transform: translateY(-1px);
+}
+
+/* Signature @keyframes fillCircle SVG ring countdown */
+@keyframes fillCircle {
+  from {
+    stroke-dashoffset: 62.83;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.syn-ring-active {
+  stroke-dasharray: 62.83;
+  stroke-dashoffset: 62.83;
+  animation: fillCircle 5.5s linear forwards;
+}
+
+/* Continuous institutional marquee (logo-slides) */
+@keyframes logo-slides {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.syn-logo-track {
+  display: flex;
+  width: max-content;
+  animation: logo-slides 28s linear infinite;
+}
+
+.syn-logo-marquee:hover .syn-logo-track {
+  animation-play-state: paused;
+}
+
+/* Smooth 0fr -> 1fr FAQ accordion */
+.syn-faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 260ms var(--ease-studio);
+}
+
+.syn-faq-item[data-open='true'] .syn-faq-body {
+  grid-template-rows: 1fr;
+}
+
+.syn-faq-inner {
+  overflow: hidden;
+}
+
+/* Acoustic Equalizer Bars when playing preview */
+@keyframes eqBounce {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  transform: scaleY(0.32);
+}
+
+.is-playing .eq-bar {
+  animation: eqBounce 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .syn-ring-active,
+  .syn-logo-track,
+  .is-playing .eq-bar,
+  .syn-faq-body,
+  .syn-btn-primary {
+    animation: none !important;
+    transition: none !important;
+  }
+}

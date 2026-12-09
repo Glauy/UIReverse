@@ -1,0 +1,362 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   KELO Mobile Sauna Fleet — Component & Theme Stylesheet
+   ========================================================================== */
+
+@layer base {
+  html {
+    background-color: var(--swatch-navy);
+    color: var(--swatch-navy);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+    background-color: var(--swatch-birch);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-spec {
+  font-family: var(--font-mono);
+}
+
+.font-hand {
+  font-family: var(--font-hand);
+}
+
+/* Color-Block Themes */
+.theme-light {
+  --theme-bg: var(--swatch-birch);
+  --theme-fg: var(--swatch-navy);
+  background-color: var(--swatch-birch);
+  color: var(--swatch-navy);
+}
+
+.theme-dark {
+  --theme-bg: var(--swatch-navy);
+  --theme-fg: var(--swatch-ice);
+  background-color: var(--swatch-navy);
+  color: var(--swatch-ice);
+}
+
+.theme-brown {
+  --theme-bg: var(--swatch-cedar);
+  --theme-fg: var(--swatch-ice);
+  background-color: var(--swatch-cedar);
+  color: var(--swatch-ice);
+}
+
+.theme-blue {
+  --theme-bg: var(--swatch-ice);
+  --theme-fg: var(--swatch-navy);
+  background-color: var(--swatch-ice);
+  color: var(--swatch-navy);
+}
+
+.btn-ember {
+  background-color: var(--swatch-ember);
+  color: var(--swatch-navy);
+  border: 2px solid var(--swatch-navy);
+  border-radius: var(--radius-btn);
+  box-shadow: 0 4px 0 var(--swatch-navy);
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.btn-ember:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 0 6px 0 var(--swatch-navy);
+}
+
+.btn-ember:active {
+  transform: translate(1px, 2px);
+  box-shadow: 0 2px 0 var(--swatch-navy);
+}
+
+.btn-navy {
+  background-color: var(--swatch-navy);
+  color: var(--swatch-birch);
+  border: 2px solid var(--swatch-navy);
+  border-radius: var(--radius-btn);
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.btn-navy:hover {
+  background-color: transparent;
+  color: var(--swatch-navy);
+}
+
+/* Scalloped Awning Section Borders */
+.scallop-border {
+  position: relative;
+  width: 100%;
+  height: 28px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.scallop-border svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Underline Sweep Links */
+.link-sweep {
+  position: relative;
+  display: inline-block;
+}
+
+.link-sweep::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 280ms var(--ease-smooth);
+}
+
+.link-sweep:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Momentum Hover Target */
+[data-momentum-target] {
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   Draggable Velocity-Reactive Staggered Photo Marquee
+   -------------------------------------------------------------------------- */
+.draggable-marquee-wrap {
+  position: relative;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.draggable-marquee-wrap.is-grabbing {
+  cursor: grabbing;
+}
+
+.draggable-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.draggable-marquee-item {
+  transition: transform 280ms var(--ease-spring-elastic);
+}
+
+.draggable-marquee-wrap.is-grabbing .draggable-marquee-item {
+  transform: scale(0.95) !important;
+}
+
+/* --------------------------------------------------------------------------
+   Fleet Carousel + Rolling Pagination Counter
+   -------------------------------------------------------------------------- */
+.fleet-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 20px 28px 28px;
+}
+
+.fleet-track::-webkit-scrollbar {
+  display: none;
+}
+
+.fleet-card {
+  flex: 0 0 auto;
+  width: min(82vw, 340px);
+  scroll-snap-align: start;
+  border-radius: var(--radius-card);
+  background-color: var(--swatch-birch);
+  color: var(--swatch-navy);
+  border: 2px solid var(--swatch-ice);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform 340ms var(--ease-spring-elastic), border-color 220ms ease;
+}
+
+.fleet-card:hover {
+  border-color: var(--swatch-ember);
+  transform: translateY(-6px) rotate(0deg) !important;
+}
+
+/* Rolling digit container */
+.rolling-digit-slot {
+  position: relative;
+  display: inline-block;
+  width: 1.4ch;
+  height: 1.3em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.rolling-digit-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 300ms var(--ease-smooth), opacity 300ms ease;
+}
+
+.rolling-digit-inner.from-bottom {
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+.rolling-digit-inner.from-top {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.rolling-digit-inner.to-top {
+  transform: translateY(-100%);
+  opacity: 0;
+}
+
+.rolling-digit-inner.to-bottom {
+  transform: translateY(100%);
+  opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Elastic Slide-Over Drawer + Shuffleable Stacked Polaroid Deck
+   -------------------------------------------------------------------------- */
+.fleet-drawer-overlay {
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 400ms;
+}
+
+.fleet-drawer-overlay.is-open {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.fleet-drawer-backdrop {
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+.fleet-drawer-overlay.is-open .fleet-drawer-backdrop {
+  opacity: 0.62;
+}
+
+.fleet-drawer-panel {
+  transform: translateX(102%);
+  transition: transform 520ms var(--ease-drawer-in);
+}
+
+.fleet-drawer-overlay.is-open .fleet-drawer-panel {
+  transform: translateX(0%);
+}
+
+.stacked-deck {
+  position: relative;
+  height: 290px;
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+  user-select: none;
+}
+
+.stacked-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  border: 6px solid #ffffff;
+  background-color: #ffffff;
+  box-shadow: var(--shadow-deck);
+  overflow: hidden;
+  transition: transform 620ms var(--ease-spring-elastic), opacity 300ms ease;
+  cursor: grab;
+}
+
+.stacked-card:active {
+  cursor: grabbing;
+}
+
+/* --------------------------------------------------------------------------
+   Interactive 7-Card Fanned Flick Review Deck
+   -------------------------------------------------------------------------- */
+.flick-stage {
+  position: relative;
+  height: 390px;
+  width: 100%;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.flick-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.flick-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(84vw, 350px);
+  min-height: 300px;
+  margin-left: calc(min(84vw, 350px) / -2);
+  margin-top: -155px;
+  border-radius: var(--radius-card);
+  border: 2px solid var(--swatch-navy);
+  background-color: var(--swatch-birch);
+  color: var(--swatch-navy);
+  box-shadow: var(--shadow-deck);
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  will-change: transform, opacity;
+}
+
+.flick-card.with-transition {
+  transition: transform 580ms var(--ease-spring-elastic), opacity 420ms ease;
+}
+
+/* Vintage Tilted Award Ribbon */
+.award-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 2px solid var(--swatch-navy);
+  background-color: var(--swatch-birch);
+  color: var(--swatch-navy);
+  padding: 12px 22px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 5px 0 var(--swatch-navy);
+}
+
+/* Reduced Motion Safeguards */
+@media (prefers-reduced-motion: reduce) {
+  .fleet-card,
+  .stacked-card,
+  .flick-card.with-transition,
+  .fleet-drawer-panel {
+    transition: none;
+  }
+}

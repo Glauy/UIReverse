@@ -1,0 +1,513 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   KURA ACOUSTICS — Stylesheet
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--color-bg);
+  color: var(--color-ink-on-navy);
+  font-family: var(--font-body);
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-color: var(--color-bg);
+  color: var(--color-ink-on-navy);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  transition: --color-accent 0.45s ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Header & Top Bar Contract */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: rgba(28, 35, 61, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border-navy);
+  transition: background-color 0.25s ease;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 0.25rem 0;
+  color: var(--color-para-on-navy);
+  transition: color var(--duration-fast) ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.28s var(--ease-editorial);
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--color-ink-on-navy);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Primary Pill CTA with Expanding Color Fill */
+.btn-accent-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-pill);
+  padding: 0.65rem 1.35rem;
+  background-color: var(--color-paper);
+  color: var(--color-bg);
+  font-weight: 600;
+  font-size: 0.875rem;
+  line-height: 1;
+  overflow: hidden;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    transform 0.2s var(--ease-bounce-soft);
+}
+
+.btn-accent-pill:hover {
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  transform: translateY(-1px);
+}
+
+.btn-accent-pill:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-accent-pill.is-lg {
+  padding: 1rem 2rem;
+  font-size: 1rem;
+}
+
+/* Accent Color Text */
+.accent-word {
+  color: var(--color-accent);
+  transition: color 0.45s ease;
+}
+
+/* Split-Line Section Titles (mask reveal on enter) */
+.split-reveal-line {
+  display: block;
+  overflow: hidden;
+}
+
+.split-reveal-inner {
+  display: block;
+  transform: translateY(105%);
+  opacity: 0;
+  transition:
+    transform var(--duration-slow) var(--ease-editorial),
+    opacity var(--duration-slow) ease;
+}
+
+.is-inview .split-reveal-inner {
+  transform: translateY(0%);
+  opacity: 1;
+}
+
+.is-inview .split-reveal-line:nth-child(2) .split-reveal-inner {
+  transition-delay: 90ms;
+}
+
+/* Hero Carousel + Orbiting Stamp Tags */
+.hero-stage {
+  position: relative;
+  min-height: clamp(580px, 84svh, 860px);
+  overflow: hidden;
+  background-color: var(--color-bg-deep);
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.03);
+  transition:
+    opacity 0.65s var(--ease-editorial),
+    transform 0.9s var(--ease-editorial);
+}
+
+.hero-slide.is-selected {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(20, 25, 45, 0.92) 0%,
+    rgba(20, 25, 45, 0.48) 45%,
+    rgba(20, 25, 45, 0.35) 100%
+  );
+}
+
+/* Orbiting Tilted Stamp Links inside Hero Carousel */
+.stamp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(249, 252, 244, 0.28);
+  background-color: rgba(20, 25, 45, 0.72);
+  color: var(--color-paper);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(8px);
+  transform: rotate(var(--stamp-rot, -6deg));
+  transition:
+    transform 0.55s var(--ease-bounce-soft),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.hero-slide.is-selected .stamp-link {
+  transform: rotate(var(--stamp-rot-active, -4deg));
+}
+
+.stamp-link:hover {
+  transform: rotate(0deg) translateY(-3px) scale(1.04) !important;
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+/* Circular Arrow Control with SVG Countdown Ring */
+.carousel-ring-btn {
+  position: relative;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(20, 25, 45, 0.72);
+  color: var(--color-paper);
+  border: 1px solid rgba(249, 252, 244, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-bounce-soft), background-color 0.2s ease;
+}
+
+.carousel-ring-btn:hover {
+  transform: scale(1.08);
+  background-color: rgba(20, 25, 45, 0.95);
+}
+
+.carousel-ring-btn svg.ring-svg {
+  position: absolute;
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.ring-progress-circle {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2.25;
+  stroke-linecap: round;
+  transition: stroke 0.35s ease;
+}
+
+/* Floating Hero Curled-Corner Dispatch Widget */
+.hero-widget {
+  position: relative;
+  width: min(100%, 300px);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: var(--color-bg-elevated);
+  border: 1px solid rgba(249, 252, 244, 0.16);
+  box-shadow: 0 22px 48px rgba(7, 10, 20, 0.48);
+  transition: transform 0.45s var(--ease-bounce-soft);
+}
+
+.hero-widget:hover {
+  transform: translateY(-4px) rotate(-1deg);
+}
+
+.widget-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 1.5rem;
+  animation: kura-marquee 14s linear infinite;
+}
+
+.hero-widget:hover .widget-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes kura-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Curled Paper-Peel SVG Media Cards */
+.peel-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  transform-origin: center center;
+  transition: transform 0.55s var(--ease-bounce);
+}
+
+.peel-card:hover {
+  transform: rotate(-1.5deg) translateY(-3px);
+}
+
+.peel-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: visible;
+}
+
+.peel-stage svg.peel-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.peel-card-meta {
+  transition: color 0.25s ease;
+}
+
+.peel-card:hover .peel-card-title {
+  color: var(--color-accent);
+}
+
+/* Pointer-Following Hover-Float Tactile Stickers */
+.hover-float-target {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+  text-decoration-color: currentColor;
+}
+
+.hover-float-badge {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-999px, -999px, 0) scale(0.7);
+  transition: opacity 0.2s ease;
+  will-change: transform, opacity;
+}
+
+.hover-float-badge.is-visible {
+  opacity: 1;
+}
+
+/* Torn Paper Edge Transition Band */
+.paper-tear-band {
+  position: relative;
+  width: 100%;
+  height: clamp(46px, 6vw, 84px);
+  overflow: hidden;
+  line-height: 0;
+  pointer-events: none;
+}
+
+.paper-tear-band svg {
+  display: block;
+  width: 104%;
+  height: 100%;
+  margin-left: -2%;
+  will-change: transform;
+}
+
+/* Quote Hairline Author Rule */
+.quote-author-line {
+  position: relative;
+  padding-top: 1.25rem;
+}
+
+.quote-author-line::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-border-navy);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.8s var(--ease-editorial);
+}
+
+.quote-author-line.is-inview::before {
+  transform: scaleX(1);
+}
+
+/* Scroll-Peeled Footer Seal */
+.peel-seal-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-inline: auto;
+}
+
+.peel-seal-unpeeled,
+.peel-seal-peeled {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.peel-seal-unpeeled {
+  background-color: var(--color-bg-elevated);
+  border: 1.5px solid var(--color-border-navy);
+  color: var(--color-para-on-navy);
+}
+
+.peel-seal-peeled {
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  clip-path: inset(calc((1 - var(--peel-progress, 0.3)) * 100%) 0 0 0);
+  transition: clip-path 0.08s linear;
+}
+
+/* Giant Sticker-Backlit Footer Directory */
+.footer-dir-item {
+  position: relative;
+  border-bottom: 1px solid var(--color-border-navy);
+  padding: 1.15rem 0;
+}
+
+.footer-dir-bg {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  width: clamp(140px, 18vw, 230px);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, -50%, 0) rotate(-12deg) scale(0.78);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+  border: 3px solid var(--color-paper);
+  z-index: 1;
+  transition:
+    opacity 0.25s ease,
+    transform 0.5s var(--ease-bounce-soft);
+}
+
+.footer-dir-item:hover .footer-dir-bg,
+.footer-dir-item:focus-within .footer-dir-bg {
+  opacity: 1;
+  transform: translate3d(0, -50%, 0) rotate(4deg) scale(1);
+}
+
+.footer-dir-label {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+  transition: transform 0.42s var(--ease-bounce-soft), color 0.2s ease;
+}
+
+.footer-dir-item:hover .footer-dir-label,
+.footer-dir-item:focus-within .footer-dir-label {
+  transform: translateX(0.75rem);
+  color: var(--color-accent);
+  text-shadow:
+    0 2px 0 var(--color-bg-deep),
+    0 -2px 0 var(--color-bg-deep),
+    2px 0 0 var(--color-bg-deep),
+    -2px 0 0 var(--color-bg-deep);
+}
+
+/* Light Archival Paper Section */
+.paper-section {
+  background-color: var(--color-paper);
+  color: var(--color-ink-on-paper);
+}
+
+/* Reduced Motion & Touch Safeguards */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .widget-marquee-track {
+    animation: none;
+  }
+  .split-reveal-inner {
+    transform: none;
+    opacity: 1;
+    transition: none;
+  }
+  .quote-author-line::before {
+    transform: scaleX(1);
+    transition: none;
+  }
+  .peel-card:hover,
+  .hero-widget:hover,
+  .stamp-link:hover,
+  .footer-dir-item:hover .footer-dir-bg {
+    transform: none;
+  }
+}

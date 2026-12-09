@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>经纬行研所 MERIDIAN FIELD — 全球建筑、非遗工艺与地质田野考察路线</title>
+    <meta
+      name="description"
+      content="专为建筑师、设计师、手艺人及自然研究者打造的沉浸式田野研学路线：深入京都木构工坊、景德镇柴窑、冰岛玄武岩峡谷与摩洛哥夯土村落。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- 3-Zone Editorial Top Bar -->
+    <header class="sticky top-0 z-40 border-b border-[var(--tr-border)] bg-white/92 backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-8 px-5 md:px-10">
+        <!-- Zone 1: Brand Wordmark -->
+        <div class="flex items-center gap-4 shrink-0">
+          <a
+            href="/"
+            class="font-mono-tr text-xs text-[var(--tr-ink-muted)] hover:text-[var(--tr-ink)] whitespace-nowrap shrink-0"
+            data-i18n="nav.hub"
+          >
+            ← 返回合集
+          </a>
+          <span class="h-4 w-px bg-[var(--tr-border)]" aria-hidden="true"></span>
+          <a
+            href="#top"
+            class="text-lg font-extrabold tracking-tight text-[var(--tr-ink)] whitespace-nowrap shrink-0"
+            data-i18n="nav.brand"
+          >
+            经纬行研所 MERIDIAN
+          </a>
+        </div>
+
+        <!-- Zone 2: Clean Nav Links -->
+        <nav class="hidden items-center gap-7 text-sm font-medium text-[var(--tr-ink-muted)] md:flex" aria-label="Primary">
+          <a href="#disciplines" class="hover:text-[var(--tr-ink)] whitespace-nowrap shrink-0" data-i18n="nav.disciplines">考察学科</a>
+          <a href="#expeditions" class="hover:text-[var(--tr-ink)] whitespace-nowrap shrink-0" data-i18n="nav.expeditions">当季路线</a>
+          <a href="#destinations" class="hover:text-[var(--tr-ink)] whitespace-nowrap shrink-0" data-i18n="nav.destinations">坐标档案</a>
+          <a href="#journal" class="hover:text-[var(--tr-ink)] whitespace-nowrap shrink-0" data-i18n="nav.journal">田野手记</a>
+        </nav>
+
+        <!-- Zone 3: Language Switcher + Primary Action -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            id="langToggle"
+            type="button"
+            class="font-mono-tr cursor-pointer rounded-full border border-[var(--tr-border)] bg-[var(--tr-surface)] px-3 py-1.5 text-xs font-medium text-[var(--tr-ink)] hover:border-[var(--tr-ink)] whitespace-nowrap shrink-0"
+          >
+            EN
+          </button>
+          <a
+            href="#custom-plan"
+            class="tr-btn-dark px-4 py-2 text-xs md:text-sm whitespace-nowrap shrink-0"
+            data-i18n="nav.cta"
+          >
+            定制考察行程
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Immersive Hero Stage + Live Inline Search -->
+      <section class="px-3 pt-4 md:px-6">
+        <div class="relative mx-auto max-w-[1380px] overflow-hidden rounded-[28px] bg-[#1a1a17]">
+          <img
+            src="/src/assets/images/meridian_kyoto_timber_1796816354176.jpg"
+            alt="京都清晨日光穿透格子门照亮百年桧木榫卯工坊"
+            referrerpolicy="no-referrer"
+            class="h-[540px] w-full object-cover opacity-85 md:h-[620px]"
+            onerror="this.style.display='none';"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/82 via-black/42 to-black/20"
+            aria-hidden="true"
+          ></div>
+
+          <div class="absolute inset-0 flex flex-col justify-end p-7 md:p-14">
+            <p class="font-mono-tr text-xs font-medium tracking-wider text-white/80" data-i18n="hero.kicker">
+              自 2012 年起深耕建筑、工艺与自然田野现场 · 36 条非公开路线
+            </p>
+            <h1 class="headline-balance mt-3 max-w-3xl text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[4rem]">
+              <span data-i18n="hero.titleLead">越过观光手册，走进</span>
+              <em class="font-serif-tr italic font-semibold text-[var(--tr-peach)]" data-i18n="hero.titleAccent">真实的田野现场</em>
+            </h1>
+            <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 md:text-base" data-i18n="hero.subtitle">
+              由在地建筑学者、工艺传人与地质研究者带队：每团不超过 10 人，推开不对外开放的木构工坊、古龙窑口与冰川研究站。
+            </p>
+
+            <!-- Travelio Signature Inline Search Input -->
+            <form id="heroSearchForm" class="mt-7 flex max-w-xl flex-col gap-2.5 sm:flex-row">
+              <label class="relative flex flex-1 items-center">
+                <input
+                  id="heroSearchInput"
+                  type="text"
+                  placeholder="搜索目的地、建筑或工艺关键词（如 京都 / 柴窑 / 冰岛）…"
+                  class="w-full rounded-full bg-white/96 px-5 py-3.5 text-sm text-[var(--tr-ink)] outline-none placeholder:text-[var(--tr-ink-subtle)] focus:ring-2 focus:ring-[var(--tr-accent)]"
+                />
+              </label>
+              <button type="submit" class="tr-btn-amber cursor-pointer px-6 py-3.5 text-sm whitespace-nowrap shrink-0" data-i18n="hero.searchBtn">
+                检索路线
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Travelio 5 Pastel Category Tiles -->
+      <section id="disciplines" class="py-16 md:py-22">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p class="font-mono-tr text-xs font-semibold tracking-wider text-[var(--tr-ink-subtle)]" data-i18n="cat.kicker">
+                01 · 五大研究光谱
+              </p>
+              <h2 class="headline-balance mt-2 text-3xl font-extrabold text-[var(--tr-ink)] md:text-4xl">
+                <span data-i18n="cat.titleLead">选择最契合你视角的</span>
+                <em class="font-serif-tr italic font-semibold" data-i18n="cat.titleAccent">观察尺度</em>
+              </h2>
+            </div>
+            <button
+              type="button"
+              id="resetFilterBtn"
+              class="cursor-pointer self-start text-xs font-semibold text-[var(--tr-ink-muted)] underline underline-offset-4 hover:text-[var(--tr-ink)] md:self-auto"
+              data-i18n="cat.viewAll"
+            >
+              显示全部学科路线
+            </button>
+          </div>
+
+          <!-- 5 Pastel Swatch Cards matching Travelio #ffdfcd, #fedbe5, #fff6c7, #d2e6f6, #eff3ee -->
+          <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5" id="categoryTiles" role="group" aria-label="考察学科筛选">
+            <!-- Hydrated by main.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Our Promise to You: 4-Pillar Craft Standards -->
+      <section class="border-y border-[var(--tr-border)] bg-[var(--tr-surface)] py-14 md:py-20">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <h2 class="headline-balance max-w-3xl text-3xl font-extrabold leading-tight text-[var(--tr-ink)] md:text-4xl">
+            <span data-i18n="promise.lead">我们不贩卖打卡景点，而是组织能陪伴你多年的</span>
+            <em class="font-serif-tr italic font-semibold text-[#c45c11]" data-i18n="promise.accent">空间与物质记忆</em>
+          </h2>
+
+          <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="border-t border-[var(--tr-border-strong)] pt-4">
+              <span class="font-mono-tr text-xs text-[var(--tr-ink-subtle)]">01</span>
+              <h3 class="mt-2 text-base font-bold text-[var(--tr-ink)]" data-i18n="promise.p1t">在地建筑学者领队</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-[var(--tr-ink-muted)]" data-i18n="promise.p1d">由一线执业建筑师、高校田野研究员或非遗策展人全程伴随讲解与测绘。</p>
+            </div>
+            <div class="border-t border-[var(--tr-border-strong)] pt-4">
+              <span class="font-mono-tr text-xs text-[var(--tr-ink-subtle)]">02</span>
+              <h3 class="mt-2 text-base font-bold text-[var(--tr-ink)]" data-i18n="promise.p2t">10 人上限深度小团</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-[var(--tr-ink-muted)]" data-i18n="promise.p2d">确保每座私宅庭院、窑场炉前与研究所空间都保留安静的观察氛围。</p>
+            </div>
+            <div class="border-t border-[var(--tr-border-strong)] pt-4">
+              <span class="font-mono-tr text-xs text-[var(--tr-ink-subtle)]">03</span>
+              <h3 class="mt-2 text-base font-bold text-[var(--tr-ink)]" data-i18n="promise.p3t">完全按需定制排期</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-[var(--tr-ink-muted)]" data-i18n="promise.p3d">支持设计事务所团建包团、个人课题驻留与跨国采样许可代办。</p>
+            </div>
+            <div class="border-t border-[var(--tr-border-strong)] pt-4">
+              <span class="font-mono-tr text-xs text-[var(--tr-ink-subtle)]">04</span>
+              <h3 class="mt-2 text-base font-bold text-[var(--tr-ink)]" data-i18n="promise.p4t">48+ 非公开现场准入</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-[var(--tr-ink-muted)]" data-i18n="promise.p4d">十二年建立的匠人信任网络，进入常规旅行社无法预约的工坊与档案库。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Field Expeditions Grid -->
+      <section id="expeditions" class="py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p class="font-mono-tr text-xs font-semibold tracking-wider text-[var(--tr-ink-subtle)]" data-i18n="exp.kicker">
+                02 · 精选田野考察路线
+              </p>
+              <h2 class="headline-balance mt-2 text-3xl font-extrabold text-[var(--tr-ink)] md:text-4xl">
+                <span data-i18n="exp.titleLead">为不同学科好奇心打磨的</span>
+                <em class="font-serif-tr italic font-semibold" data-i18n="exp.titleAccent">深度行程档案</em>
+              </h2>
+            </div>
+            <p class="font-mono-tr text-xs text-[var(--tr-ink-muted)]" id="expFilterStatus">
+              共展示 6 条路线
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3" id="expeditionGrid">
+            <!-- Populated by main.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Seasonal Top Destinations Explorer -->
+      <section id="destinations" class="border-y border-[var(--tr-border)] bg-[var(--tr-surface)] py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p class="font-mono-tr text-xs font-semibold tracking-wider text-[var(--tr-ink-subtle)]" data-i18n="dest.kicker">
+                03 · 季节窗口与坐标档案
+              </p>
+              <h2 class="headline-balance mt-2 text-3xl font-extrabold text-[var(--tr-ink)] md:text-4xl">
+                <span data-i18n="dest.titleLead">本季最佳踏勘</span>
+                <em class="font-serif-tr italic font-semibold" data-i18n="dest.titleAccent">地理切片</em>
+              </h2>
+            </div>
+            <div class="flex flex-wrap gap-2" id="destTabs" role="tablist">
+              <!-- Populated by main.js -->
+            </div>
+          </div>
+
+          <div class="mt-8 grid items-stretch gap-8 rounded-[24px] border border-[var(--tr-border)] bg-white p-6 lg:grid-cols-12 md:p-9" id="destShowcase">
+            <!-- Populated by main.js -->
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Travelio 01-04 Interactive Process Switcher -->
+      <section class="py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-5">
+              <p class="font-mono-tr text-xs font-semibold tracking-wider text-[var(--tr-ink-subtle)]" data-i18n="plan.kicker">
+                04 · 我们如何共创一次考察
+              </p>
+              <h2 class="headline-balance mt-2 text-3xl font-extrabold text-[var(--tr-ink)] md:text-4xl">
+                <span data-i18n="plan.titleLead">四步完成一次</span>
+                <em class="font-serif-tr italic font-semibold" data-i18n="plan.titleAccent">定制田野出行</em>
+              </h2>
+
+              <!-- 01 02 03 04 Interactive Numbered Switcher -->
+              <div class="mt-7 flex gap-2.5" id="planStepBtns" role="tablist">
+                <!-- Populated by main.js -->
+              </div>
+
+              <div class="mt-6 rounded-[18px] bg-[var(--tr-surface)] p-6" id="planStepContent">
+                <!-- Populated by main.js -->
+              </div>
+            </div>
+
+            <!-- Quantitative Proof Numbers matching Travelio "Our Journey in Numbers" -->
+            <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+              <div class="rounded-[20px] p-7" style="background-color: var(--tr-peach);">
+                <strong class="font-mono-tr block text-4xl font-extrabold text-[var(--tr-ink)]">1,400+</strong>
+                <span class="mt-2 block text-sm font-bold text-[var(--tr-ink)]" data-i18n="num.n1t">同行研究者与设计师</span>
+                <p class="mt-1 text-xs text-[var(--tr-ink-muted)]" data-i18n="num.n1d">来自建筑事务所、独立出版室与高校实验室</p>
+              </div>
+              <div class="rounded-[20px] p-7" style="background-color: var(--tr-sky);">
+                <strong class="font-mono-tr block text-4xl font-extrabold text-[var(--tr-ink)]">36+</strong>
+                <span class="mt-2 block text-sm font-bold text-[var(--tr-ink)]" data-i18n="num.n2t">自主测绘主题线路</span>
+                <p class="mt-1 text-xs text-[var(--tr-ink-muted)]" data-i18n="num.n2d">覆盖东亚木构、北欧地质与地中海夯土聚落</p>
+              </div>
+              <div class="rounded-[20px] p-7" style="background-color: var(--tr-butter);">
+                <strong class="font-mono-tr block text-4xl font-extrabold text-[var(--tr-ink)]">14 yr</strong>
+                <span class="mt-2 block text-sm font-bold text-[var(--tr-ink)]" data-i18n="num.n3t">在地工坊协作积累</span>
+                <p class="mt-1 text-xs text-[var(--tr-ink-muted)]" data-i18n="num.n3d">自 2012 年起维持一手匠人拜访与测绘档案</p>
+              </div>
+              <div class="rounded-[20px] p-7" style="background-color: var(--tr-blush);">
+                <strong class="font-mono-tr block text-4xl font-extrabold text-[var(--tr-ink)]">94%</strong>
+                <span class="mt-2 block text-sm font-bold text-[var(--tr-ink)]" data-i18n="num.n4t">二次再行率</span>
+                <p class="mt-1 text-xs text-[var(--tr-ink-muted)]" data-i18n="num.n4d">绝大多数成员每年随季节再次加入新坐标</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Participant Field Stories & Editorial Journal -->
+      <section id="journal" class="border-t border-[var(--tr-border)] bg-[var(--tr-surface)] py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p class="font-mono-tr text-xs font-semibold tracking-wider text-[var(--tr-ink-subtle)]" data-i18n="story.kicker">
+                05 · 同行者回响与田野手记
+              </p>
+              <h2 class="headline-balance mt-2 text-3xl font-extrabold text-[var(--tr-ink)] md:text-4xl">
+                <span data-i18n="story.titleLead">从现场带回工作室的</span>
+                <em class="font-serif-tr italic font-semibold" data-i18n="story.titleAccent">长期回声</em>
+              </h2>
+            </div>
+            <span class="font-mono-tr text-xs text-[var(--tr-ink-muted)]" data-i18n="story.rating">
+              4.9 / 5.0 · 基于 1,280+ 条同行学者手写评语
+            </span>
+          </div>
+
+          <div class="mt-10 grid gap-6 md:grid-cols-3">
+            <article class="rounded-[18px] border border-[var(--tr-border)] bg-white p-6">
+              <p class="text-sm leading-relaxed text-[var(--tr-ink)]" data-i18n="story.s1">
+                “在京都町屋梁架维修工地上，随队教授带着我们用卡尺实测百年桧木暗榫公差，回来后直接改写了我自己的展陈节点设计。”
+              </p>
+              <div class="mt-5 border-t border-[var(--tr-border)] pt-3 text-xs">
+                <strong class="block text-[var(--tr-ink)]" data-i18n="story.a1">林致远 · 上海主创建筑师</strong>
+                <span class="text-[var(--tr-ink-muted)]" data-i18n="story.r1">京都木构与町屋修缮线</span>
+              </div>
+            </article>
+            <article class="rounded-[18px] border border-[var(--tr-border)] bg-white p-6">
+              <p class="text-sm leading-relaxed text-[var(--tr-ink)]" data-i18n="story.s2">
+                “冰岛玄武岩海岸的气象窗口极短。领队算准潮汐与低云缝隙把我们带进极地混凝土观测亭，拍到了此生难忘的光影断面。”
+              </p>
+              <div class="mt-5 border-t border-[var(--tr-border)] pt-3 text-xs">
+                <strong class="block text-[var(--tr-ink)]" data-i18n="story.a2">沈墨 · 空间摄影师</strong>
+                <span class="text-[var(--tr-ink-muted)]" data-i18n="story.r2">冰岛南岸地质建筑线</span>
+              </div>
+            </article>
+            <article class="rounded-[18px] border border-[var(--tr-border)] bg-white p-6">
+              <p class="text-sm leading-relaxed text-[var(--tr-ink)]" data-i18n="story.s3">
+                “不是走马观花买瓷器，而是跟着老师傅一起上山采原矿瓷石、记录 1280 度柴窑气氛曲线，甚至拿到了烧成的釉料试片集。”
+              </p>
+              <div class="mt-5 border-t border-[var(--tr-border)] pt-3 text-xs">
+                <strong class="block text-[var(--tr-ink)]" data-i18n="story.a3">顾清晏 · 工业材质设计师</strong>
+                <span class="text-[var(--tr-ink-muted)]" data-i18n="story.r3">景德镇古龙窑釉料驻留</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Custom Inquiry Banner + Validated Form -->
+      <section id="custom-plan" class="py-16 md:py-24">
+        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
+          <div class="grid gap-10 rounded-[28px] bg-[#1a1a17] p-7 text-white lg:grid-cols-12 md:p-12">
+            <div class="flex flex-col justify-between lg:col-span-6">
+              <div>
+                <p class="font-mono-tr text-xs tracking-wider text-[var(--tr-peach)]" data-i18n="cta.kicker">
+                  2026 春夏田野档案开放预约
+                </p>
+                <h2 class="headline-balance mt-3 text-3xl font-extrabold leading-tight text-white md:text-4xl">
+                  <span data-i18n="cta.titleLead">整座地球的构造现场，正等待你的</span>
+                  <em class="font-serif-tr italic font-semibold text-[var(--tr-butter)]" data-i18n="cta.titleAccent">亲自抵达</em>
+                </h2>
+                <p class="mt-4 max-w-md text-sm leading-relaxed text-white/75" data-i18n="cta.desc">
+                  告诉我们你偏好的材质、地理坐标或团队人数，我们的研究员会在 24 小时内回传一份可落地的定制踏勘提案。
+                </p>
+              </div>
+              <div class="mt-8 flex flex-wrap gap-6 border-t border-white/15 pt-6 text-xs text-white/70">
+                <span data-i18n="cta.f1">✓ 含工坊准入与学者译介</span>
+                <span data-i18n="cta.f2">✓ 附赠随行田野测绘手册</span>
+                <span data-i18n="cta.f3">✓ 支持事务所对公票据</span>
+              </div>
+            </div>
+
+            <form id="customInquiryForm" class="space-y-4 rounded-[20px] bg-white/6 p-6 lg:col-span-6" novalidate>
+              <div class="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label for="tName" class="block text-xs font-semibold text-white/85" data-i18n="form.name">姓名或机构名称</label>
+                  <input
+                    id="tName"
+                    type="text"
+                    required
+                    placeholder="例如：林工 / 栖木建筑"
+                    class="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white outline-none placeholder:text-white/40 focus:border-[var(--tr-accent)]"
+                  />
+                </div>
+                <div>
+                  <label for="tContact" class="block text-xs font-semibold text-white/85" data-i18n="form.contact">邮箱或微信</label>
+                  <input
+                    id="tContact"
+                    type="text"
+                    required
+                    placeholder="name@studio.cn"
+                    class="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white outline-none placeholder:text-white/40 focus:border-[var(--tr-accent)]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label for="tBrief" class="block text-xs font-semibold text-white/85" data-i18n="form.brief">期望目的地、人数与关注方向</label>
+                <textarea
+                  id="tBrief"
+                  rows="3"
+                  required
+                  placeholder="例如：10 月计划 6 人去京都与奈良考察传统木构维修，关注榫卯与枯山水排水…"
+                  class="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white outline-none placeholder:text-white/40 focus:border-[var(--tr-accent)]"
+                ></textarea>
+              </div>
+
+              <button type="submit" class="tr-btn-amber w-full cursor-pointer py-3.5 text-sm" data-i18n="form.submit">
+                提交田野行程定制需求
+              </button>
+
+              <div id="inquiryFeedback" aria-live="polite" class="min-h-[1.25rem] text-xs font-medium text-white/80"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Interactive Expedition Dossier & Seat Reservation Drawer -->
+    <div
+      id="expeditionModal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Expedition Syllabus Drawer"
+      class="fixed inset-0 z-50 hidden items-center justify-end bg-black/55 backdrop-blur-xs"
+    >
+      <div class="flex h-full w-full max-w-[540px] flex-col overflow-y-auto bg-white p-6 shadow-2xl md:p-8">
+        <div class="flex items-start justify-between gap-4 border-b border-[var(--tr-border)] pb-4">
+          <div>
+            <span id="modalDiscipline" class="font-mono-tr text-xs font-semibold text-[#c45c11]"></span>
+            <h3 id="modalTitle" class="mt-1 text-2xl font-extrabold text-[var(--tr-ink)]"></h3>
+          </div>
+          <button
+            id="modalClose"
+            type="button"
+            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--tr-border-strong)] text-sm hover:bg-[var(--tr-ink)] hover:text-white"
+            aria-label="Close"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div id="modalBody" class="mt-5 flex-1 space-y-6">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <footer class="border-t border-[var(--tr-border)] bg-white py-10">
+      <div class="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-4 px-5 text-xs text-[var(--tr-ink-muted)] sm:flex-row sm:items-center md:px-10">
+        <div>
+          <strong class="font-bold text-[var(--tr-ink)]">经纬行研所 MERIDIAN FIELD</strong>
+          <span class="mx-2" aria-hidden="true">·</span>
+          <span data-i18n="footer.note">基于 Travelio 视觉体系重构的建筑与手艺田野研学平台</span>
+        </div>
+        <div class="flex items-center gap-5">
+          <a href="#disciplines" class="hover:text-[var(--tr-ink)]" data-i18n="nav.disciplines">考察学科</a>
+          <a href="#expeditions" class="hover:text-[var(--tr-ink)]" data-i18n="nav.expeditions">当季路线</a>
+          <a href="/" class="hover:text-[var(--tr-ink)]" data-i18n="nav.hub">← 返回合集</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

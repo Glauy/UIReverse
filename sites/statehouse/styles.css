@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--sh-ivory);
+    color: var(--sh-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--sh-ivory);
+    color: var(--sh-ink);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-serif-sh {
+  font-family: var(--font-serif);
+  text-wrap: balance;
+}
+
+.font-mono-sh {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Primary Crimson Seal Action */
+.sh-btn-seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--sh-crimson);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: background-color 180ms ease, transform 180ms var(--ease-seal);
+  cursor: pointer;
+}
+
+.sh-btn-seal:hover {
+  background-color: #632128;
+  transform: translateY(-1px);
+}
+
+.sh-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--sh-ink);
+  background-color: transparent;
+  color: var(--sh-ink);
+  font-weight: 600;
+  border-radius: 6px;
+  transition: background-color 180ms ease, color 180ms ease;
+  cursor: pointer;
+}
+
+.sh-btn-outline:hover {
+  background-color: var(--sh-ink);
+  color: var(--sh-ivory);
+}
+
+.sh-dossier-card {
+  border: 1px solid var(--sh-border);
+  background-color: var(--sh-white);
+  border-radius: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sh-btn-seal,
+  .sh-btn-outline {
+    transition: none !important;
+    transform: none !important;
+  }
+}

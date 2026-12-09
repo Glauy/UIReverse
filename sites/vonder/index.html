@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VESTIGE OPTICS — M-02 Spatial Field Rangefinder</title>
+    <meta
+      name="description"
+      content="VESTIGE M-02 is a titanium spatial optical rangefinder with bone-conduction field audio and a living cartography memory graph."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- Fixed 3-Zone Top Navigation -->
+    <header
+      class="sticky top-0 z-50 border-b border-[var(--color-hairline)] bg-[rgba(245,242,235,0.88)] backdrop-blur-md"
+    >
+      <div class="mx-auto flex h-16 max-w-[var(--max-w)] items-center justify-between px-5 md:px-10">
+        <!-- Zone 1: Brand + Hub Return -->
+        <div class="flex items-center gap-4">
+          <a
+            href="/"
+            class="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-ink)] focus-visible:outline-2 focus-visible:outline-offset-4"
+            data-i18n="nav.hub"
+            >← Index</a
+          >
+          <span class="h-3.5 w-px bg-[var(--color-hairline-strong)]" aria-hidden="true"></span>
+          <a
+            href="#top"
+            class="font-serif-ed text-xl tracking-[-0.02em] text-[var(--color-ink)] focus-visible:outline-2"
+          >
+            VESTIGE
+          </a>
+        </div>
+
+        <!-- Zone 2: Section Navigation -->
+        <nav class="hidden items-center gap-8 md:flex" aria-label="Primary navigation">
+          <a
+            href="#orbit"
+            class="text-[11px] font-medium uppercase tracking-[0.09em] text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-ink)]"
+            data-i18n="nav.orbit"
+            >24h Orbit</a
+          >
+          <a
+            href="#configure"
+            class="text-[11px] font-medium uppercase tracking-[0.09em] text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-ink)]"
+            data-i18n="nav.configure"
+            >Configure</a
+          >
+          <a
+            href="#memory"
+            class="text-[11px] font-medium uppercase tracking-[0.09em] text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-ink)]"
+            data-i18n="nav.memory"
+            >Memory Graph</a
+          >
+          <a
+            href="#calibration"
+            class="text-[11px] font-medium uppercase tracking-[0.09em] text-[var(--color-ink-muted)] transition-colors hover:text-[var(--color-ink)]"
+            data-i18n="nav.calibration"
+            >Prescription</a
+          >
+        </nav>
+
+        <!-- Zone 3: Language Toggle + Dispatch CTA -->
+        <div class="flex items-center gap-4">
+          <button
+            id="lang-toggle"
+            type="button"
+            class="font-mono-tech border border-[var(--color-hairline-strong)] px-2.5 py-1 text-[11px] uppercase tracking-[0.08em] text-[var(--color-ink)] transition-colors hover:bg-[var(--color-ink)] hover:text-[var(--color-bg)] focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            EN / 中文
+          </button>
+          <button
+            id="open-reserve-btn"
+            type="button"
+            class="bg-[var(--color-ink)] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[var(--color-bg)] transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2"
+            data-i18n="nav.reserve"
+          >
+            Reserve · $420
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO: Quiet Luxury Hardware Manifesto with Inline Hover-Word Previews -->
+      <section class="mx-auto max-w-[var(--max-w)] px-5 pb-16 pt-12 md:px-10 md:pb-24 md:pt-20">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+          <div class="lg:col-span-9">
+            <p
+              class="font-mono-tech mb-5 text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted)]"
+              data-i18n="hero.kicker"
+            >
+              M-02 SPATIAL MONOCULAR · BONE-CONDUCTION ACOUSTICS
+            </p>
+            <h1 class="font-serif-ed text-[var(--text-hero)] font-light leading-[1.03] tracking-[-0.025em]">
+              <span data-i18n="hero.lead1">An alpine rangefinder disguised in timeless</span>
+              <span
+                class="hover-word-trigger italic"
+                tabindex="0"
+                role="button"
+                aria-label="Inspect cylindrical optomechanical style"
+              >
+                <span data-i18n="hero.wordStyle">optomechanics</span>
+                <span class="word-underline" aria-hidden="true"></span>
+                <!-- Inline Style Silhouette Overlay -->
+                <span
+                  class="inline-word-popover w-56 border border-[var(--color-hairline-strong)] bg-[var(--color-surface-elevated)] p-3.5 text-left not-italic shadow-xl"
+                >
+                  <span class="font-mono-tech block text-[10px] uppercase tracking-[0.12em] text-[var(--color-ink-muted)]"
+                    >8×32 ED TRIPLET</span
+                  >
+                  <svg viewBox="0 0 180 64" class="my-2 w-full" fill="none" aria-hidden="true">
+                    <rect x="18" y="16" width="128" height="32" rx="4" stroke="#141311" stroke-width="1.3" />
+                    <rect x="44" y="13" width="22" height="38" rx="1.5" fill="#c98a3b" fill-opacity="0.28" stroke="#141311" />
+                    <circle cx="152" cy="32" r="14" stroke="#141311" stroke-width="1.3" />
+                    <circle cx="152" cy="32" r="7" stroke="#c98a3b" stroke-dasharray="2 2" />
+                    <path d="M8 32H18M166 32H174" stroke="#141311" stroke-opacity="0.45" />
+                  </svg>
+                  <span class="block text-[11px] leading-snug text-[var(--color-ink)]" data-i18n="hero.popStyle"
+                    >Zero-screen eyepiece overlay · 142g Pocket cylinder</span
+                  >
+                </span>
+              </span>
+              <span data-i18n="hero.lead2">and tactile</span>
+              <span
+                class="hover-word-trigger italic"
+                tabindex="0"
+                role="button"
+                aria-label="Inspect tactile hardware materials"
+              >
+                <span data-i18n="hero.wordMaterials">materials</span>
+                <span class="word-underline" aria-hidden="true"></span>
+                <!-- Inline Materials Swatches Overlay -->
+                <span
+                  class="inline-word-popover w-60 border border-[var(--color-hairline-strong)] bg-[var(--color-surface-elevated)] p-3.5 text-left not-italic shadow-xl"
+                >
+                  <span class="font-mono-tech mb-2 block text-[10px] uppercase tracking-[0.12em] text-[var(--color-ink-muted)]"
+                    >SWISS ALLOY &amp; SCHOTT GLASS</span
+                  >
+                  <span class="flex items-center gap-2.5">
+                    <span
+                      class="h-7 w-7 rounded-full border border-black/15"
+                      style="background: radial-gradient(circle at 35% 30%, #dad6cd, #7e7b74)"
+                    ></span>
+                    <span
+                      class="h-7 w-7 rounded-full border border-black/15"
+                      style="background: radial-gradient(circle at 35% 30%, #e0ba78, #8c6525)"
+                    ></span>
+                    <span
+                      class="h-7 w-7 rounded-full border border-black/15"
+                      style="background: radial-gradient(circle at 35% 30%, #373737, #121210)"
+                    ></span>
+                    <span
+                      class="h-7 w-7 rounded-full border border-black/15"
+                      style="background: radial-gradient(circle at 35% 30%, #d99f54, #63441b)"
+                    ></span>
+                  </span>
+                  <span class="mt-2 block text-[11px] leading-snug text-[var(--color-ink)]" data-i18n="hero.popMaterials"
+                    >Grade-5 Titanium · C360 Brass · Fluorite-coated lens</span
+                  >
+                </span>
+              </span>
+              <span data-i18n="hero.lead3">.</span>
+            </h1>
+          </div>
+
+          <div class="lg:col-span-3 lg:pb-2">
+            <p class="text-sm leading-relaxed text-[var(--color-ink-muted)]" data-i18n="hero.subtitle">
+              Identify peaks, bird calls, and botanical transects without raising a phone. Audio whispers through your
+              cheekbone while a quiet prism renders bearings inside glass.
+            </p>
+            <div class="mt-5 flex items-center gap-5">
+              <a
+                href="#configure"
+                class="font-mono-tech border-b border-[var(--color-ink)] pb-1 text-[11px] uppercase tracking-[0.1em] transition-opacity hover:opacity-60"
+                data-i18n="hero.cta"
+                >Configure Housing ↓</a
+              >
+              <a
+                href="./analysis-report.md"
+                target="_blank"
+                rel="noopener"
+                class="font-mono-tech text-[11px] uppercase tracking-[0.1em] text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
+                data-i18n="hero.report"
+                >UI Dissection Report ↗</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Monumental Product Stage Frame -->
+        <div class="relative mt-10 overflow-hidden bg-[var(--color-surface)] md:mt-14">
+          <img
+            src="/src/assets/images/vestige_monocular_stone_1796784103109.jpg"
+            alt="Vestige M-02 titanium optical monocular resting on raw limestone"
+            referrerpolicy="no-referrer"
+            class="aspect-[16/9] w-full object-cover object-center transition-transform duration-700 hover:scale-[1.015]"
+          />
+          <div
+            class="pointer-events-none absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-4 bg-gradient-to-t from-black/55 via-black/15 to-transparent p-6 text-[#f5f2eb]"
+          >
+            <div class="font-mono-tech text-[11px] uppercase tracking-[0.14em]">
+              <span data-i18n="hero.captionLeft">M-02 TITANIUM · FIELD BATCH 04 · 142 GRAMS</span>
+            </div>
+            <div class="font-mono-tech flex items-center gap-3 text-[11px] uppercase tracking-[0.12em]">
+              <span class="h-1.5 w-1.5 rounded-full bg-[var(--color-amber)]" aria-hidden="true"></span>
+              <span data-i18n="hero.captionRight">214° NW · BARO 788 hPa</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: Signature 24-Hour Orbital Clock & Conversational Field Diary -->
+      <section id="orbit" class="clock-stage py-20 md:py-28">
+        <img
+          src="/src/assets/images/vestige_alpine_field_1796784103464.jpg"
+          alt="Atmospheric alpine valley at dawn"
+          referrerpolicy="no-referrer"
+          class="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-25 mix-blend-luminosity"
+        />
+        <div
+          class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#121210]/90 via-[#121210]/70 to-[#121210]/95"
+          aria-hidden="true"
+        ></div>
+
+        <div class="relative z-10 mx-auto max-w-[var(--max-w)] px-5 md:px-10">
+          <div class="mb-12 flex flex-wrap items-end justify-between gap-6 border-b border-white/15 pb-8">
+            <div>
+              <p
+                class="font-mono-tech mb-2 text-[11px] uppercase tracking-[0.16em] text-[var(--color-amber)]"
+                data-i18n="orbit.kicker"
+              >
+                A DAY WITH VESTIGE · PASSIVE CARTOGRAPHY
+              </p>
+              <h2 class="font-serif-ed text-[var(--text-xl)] font-light leading-tight text-[#f5f2eb]" data-i18n="orbit.title">
+                From first mist to polaris sighting
+              </h2>
+            </div>
+            <p class="max-w-md text-sm leading-relaxed text-[#f5f2eb]/70" data-i18n="orbit.desc">
+              Rotate through five logged field timestamps or tap any hour along the orbital dial to hear how acoustic
+              whispers pair with glass line-of-sight readings.
+            </p>
+          </div>
+
+          <div class="grid items-center gap-12 lg:grid-cols-12">
+            <!-- Left: Interactive 24-Hour Orbital Ring -->
+            <div class="flex flex-col items-center lg:col-span-5">
+              <div class="clock-orbit-ring flex items-center justify-center" id="clock-orbit-ring">
+                <div class="clock-orbit-bead" id="clock-orbit-bead" aria-hidden="true"></div>
+                <div class="text-center">
+                  <div
+                    id="clock-center-time"
+                    class="font-serif-ed text-5xl font-light tracking-tight text-[#f5f2eb]"
+                  >
+                    06:15
+                  </div>
+                  <div
+                    id="clock-center-phase"
+                    class="font-mono-tech mt-2 text-[11px] uppercase tracking-[0.16em] text-[var(--color-amber)]"
+                  >
+                    ALPENGLOW PASS
+                  </div>
+                </div>
+                <!-- 12 interactive radial hour ticks injected smoothly via JS -->
+              </div>
+            </div>
+
+            <!-- Right: Conversational Bone-Conduction Query / Reply Slideshow -->
+            <div class="lg:col-span-7">
+              <div class="border border-white/15 bg-black/45 p-7 backdrop-blur-md md:p-10">
+                <div class="mb-6 flex items-center justify-between border-b border-white/10 pb-4">
+                  <span
+                    id="slide-meta"
+                    class="font-mono-tech text-[11px] uppercase tracking-[0.14em] text-[#f5f2eb]/65"
+                    >STATION 01 / 05 · 2,410M</span
+                  >
+                  <div class="flex items-center gap-2">
+                    <button
+                      id="slide-prev"
+                      type="button"
+                      aria-label="Previous field moment"
+                      class="flex h-9 w-9 items-center justify-center border border-white/25 text-sm text-[#f5f2eb] transition-colors hover:bg-[#f5f2eb] hover:text-[#121210]"
+                    >
+                      ←
+                    </button>
+                    <button
+                      id="slide-next"
+                      type="button"
+                      aria-label="Next field moment"
+                      class="flex h-9 w-9 items-center justify-center border border-white/25 text-sm text-[#f5f2eb] transition-colors hover:bg-[#f5f2eb] hover:text-[#121210]"
+                    >
+                      →
+                    </button>
+                  </div>
+                </div>
+
+                <blockquote
+                  id="slide-query"
+                  class="font-serif-ed text-2xl font-light italic leading-snug text-[#f5f2eb] md:text-3xl"
+                >
+                  "Vestige, lock onto that east couloir and log atmospheric pressure."
+                </blockquote>
+
+                <div class="mt-7 flex items-start gap-4 border-t border-white/10 pt-6">
+                  <span
+                    class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[var(--color-amber)]/60 text-[var(--color-amber)]"
+                    aria-hidden="true"
+                    >◌</span
+                  >
+                  <div>
+                    <p
+                      class="font-mono-tech mb-1.5 text-[10px] uppercase tracking-[0.14em] text-[var(--color-amber)]"
+                      data-i18n="orbit.replyLabel"
+                    >
+                      BONE-CONDUCTION WHISPER
+                    </p>
+                    <p id="slide-reply" class="text-sm leading-relaxed text-[#f5f2eb]/85 md:text-base">
+                      Bearing 094° East · Monte Cristallo ridge at 1.4 km laser range. Barometer steady at 788 hPa; frost
+                      line rising 80m per hour. Waypoint anchored to Memory Graph.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: Multi-Finish Swatch Hardware & Glass Configurator -->
+      <section id="configure" class="mx-auto max-w-[var(--max-w)] px-5 py-20 md:px-10 md:py-28">
+        <div class="mb-12 flex flex-wrap items-end justify-between gap-6 border-b border-[var(--color-hairline)] pb-6">
+          <div>
+            <p
+              class="font-mono-tech mb-2 text-[11px] uppercase tracking-[0.14em] text-[var(--color-ink-muted)]"
+              data-i18n="config.kicker"
+            >
+              CONFIGURATOR · CNC CHASSIS &amp; SCHOTT COATINGS
+            </p>
+            <h2 class="font-serif-ed text-[var(--text-xl)] font-light tracking-[-0.02em]" data-i18n="config.title">
+              Tailor alloy density &amp; optical filtration
+            </h2>
+          </div>
+          <div class="font-mono-tech text-xs text-[var(--color-ink-muted)]">
+            <span id="config-sku">SKU: VS-M02-ENG-TI-AMB</span>
+          </div>
+        </div>
+
+        <div class="grid gap-12 lg:grid-cols-12">
+          <!-- Preview Stage -->
+          <div class="lg:col-span-7">
+            <div class="relative overflow-hidden border border-[var(--color-hairline)] bg-[var(--color-surface)]">
+              <img
+                src="/src/assets/images/vestige_monocular_stone_1796784103109.jpg"
+                alt="Configured Vestige monocular finish preview"
+                referrerpolicy="no-referrer"
+                class="aspect-[4/3] w-full object-cover"
+              />
+              <!-- Optical Lens Tint Overlay reflecting live coating choice -->
+              <div
+                id="optic-tint-layer"
+                class="optic-tint-layer pointer-events-none absolute inset-0"
+                style="background: radial-gradient(circle at 67% 50%, rgba(201,138,59,0.18), transparent 46%)"
+              ></div>
+
+              <div class="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--color-hairline)] bg-[var(--color-surface-elevated)] px-6 py-4">
+                <div>
+                  <span id="preview-model-label" class="font-serif-ed text-xl">Engadin · Raw Grade-5 Titanium</span>
+                  <span id="preview-lens-label" class="font-mono-tech mt-0.5 block text-[11px] uppercase tracking-[0.1em] text-[var(--color-ink-muted)]">
+                    580nm Amber Haze Contrast Coating · ±4.0 dpt
+                  </span>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-[var(--color-validate)]">
+                  <span>●</span>
+                  <span data-i18n="config.stock">Dispatch Batch #04 Open</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls Panel -->
+          <div class="flex flex-col justify-between gap-8 lg:col-span-5">
+            <div class="space-y-8">
+              <!-- Frame / Chassis Profile -->
+              <div>
+                <p
+                  class="font-mono-tech mb-3 text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink-muted)]"
+                  data-i18n="config.chassisLabel"
+                >
+                  01 · OPTIC GEOMETRY
+                </p>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <button
+                    type="button"
+                    data-model="Engadin"
+                    data-price="420"
+                    class="model-choice border border-[var(--color-ink)] bg-[var(--color-ink)] px-3 py-3 text-left text-[#f5f2eb] transition-colors"
+                  >
+                    <span class="block text-sm font-medium">Engadin</span>
+                    <span class="font-mono-tech text-[10px] opacity-75">8×32 · $420</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-model="Zermatt"
+                    data-price="460"
+                    class="model-choice border border-[var(--color-hairline-strong)] bg-transparent px-3 py-3 text-left text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)]"
+                  >
+                    <span class="block text-sm font-medium">Zermatt</span>
+                    <span class="font-mono-tech text-[10px] opacity-75">10×42 · $460</span>
+                  </button>
+                  <button
+                    type="button"
+                    data-model="Dolomiti"
+                    data-price="380"
+                    class="model-choice border border-[var(--color-hairline-strong)] bg-transparent px-3 py-3 text-left text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)]"
+                  >
+                    <span class="block text-sm font-medium">Dolomiti</span>
+                    <span class="font-mono-tech text-[10px] opacity-75">6×24 · $380</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Concentric Housing Material Swatches (Signature from Vonder data-swatch) -->
+              <div>
+                <div class="mb-3 flex items-center justify-between">
+                  <p
+                    class="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink-muted)]"
+                    data-i18n="config.barrelLabel"
+                  >
+                    02 · BARREL FINISH
+                  </p>
+                  <span id="barrel-name" class="text-xs font-medium">Raw Titanium</span>
+                </div>
+                <div class="flex items-center gap-4">
+                  <button
+                    type="button"
+                    class="swatch-btn barrel-swatch"
+                    aria-pressed="true"
+                    aria-label="Raw Titanium"
+                    data-code="TI"
+                    data-name="Raw Titanium"
+                    style="--variant-fill: radial-gradient(73% 73% at 38% 28%, #e5e1d8 0%, #8b867d 100%)"
+                  >
+                    <span class="swatch-fill" aria-hidden="true"></span>
+                  </button>
+                  <button
+                    type="button"
+                    class="swatch-btn barrel-swatch"
+                    aria-pressed="false"
+                    aria-label="Anodized Basalt"
+                    data-code="BS"
+                    data-name="Anodized Basalt"
+                    style="--variant-fill: radial-gradient(73% 73% at 38% 28%, #3c3c3a 0%, #141412 100%)"
+                  >
+                    <span class="swatch-fill" aria-hidden="true"></span>
+                  </button>
+                  <button
+                    type="button"
+                    class="swatch-btn barrel-swatch"
+                    aria-pressed="false"
+                    aria-label="Brushed Brass"
+                    data-code="BR"
+                    data-name="Brushed Brass"
+                    style="--variant-fill: radial-gradient(73% 73% at 38% 28%, #e3c27f 0%, #9b732d 100%)"
+                  >
+                    <span class="swatch-fill" aria-hidden="true"></span>
+                  </button>
+                  <button
+                    type="button"
+                    class="swatch-btn barrel-swatch"
+                    aria-pressed="false"
+                    aria-label="Olive Mineral"
+                    data-code="OL"
+                    data-name="Olive Mineral"
+                    style="--variant-fill: radial-gradient(73% 73% at 38% 28%, #8f9681 0%, #4b5241 100%)"
+                  >
+                    <span class="swatch-fill" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Concentric Lens Coating Swatches -->
+              <div>
+                <div class="mb-3 flex items-center justify-between">
+                  <p
+                    class="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[var(--color-ink-muted)]"
+                    data-i18n="config.lensLabel"
+                  >
+                    03 · SCHOTT GLASS FILTER
+                  </p>
+                  <span id="lens-name" class="text-xs font-medium">580nm Amber Contrast</span>
+                </div>
+                <div class="flex items-center gap-4">
+                  <button
+                    type="button"
+                    class="swatch-btn lens-swatch"
+                    aria-pressed="true"
+                    aria-label="580nm Amber Contrast"
+                    data-code="AMB"
+                    data-name="580nm Amber Contrast"
+                    data-overlay="radial-gradient(circle at 67% 50%, rgba(201,138,59,0.22), transparent 46%)"
+                    style="--variant-fill: linear-gradient(180deg, #df9c46 0%, #7d4e15 100%)"
+                  >
+                    <span class="swatch-fill" aria-hidden="true"></span>
+                  </button>
+                  <button
+                    type="button"
+                    class="swatch-btn lens-swatch"
+                    aria-pressed="false"
+                    aria-label="Glacier Neutral 85%"
+                    data-code="NEU"
+                    data-name="Glacier Neutral 85%"
+                    data-overlay="radial-gradient(circle at 67% 50%, rgba(92,126,158,0.2), transparent 46%)"
+                    style="--variant-fill: linear-gradient(180deg, #91acc4 0%, #374c5e 100%)"
+                  >
+                    <span class="swatch-fill" aria-hidden="true"></span>
+                  </button>
+                  <button
+                    type="button"
+                    class="swatch-btn lens-swatch"
+                    aria-pressed="false"
+                    aria-label="Botanical Emerald Polar"
+                    data-code="EMR"
+                    data-name="Botanical Emerald Polar"
+                    data-overlay="radial-gradient(circle at 67% 50%, rgba(79,122,74,0.22), transparent 46%)"
+                    style="--variant-fill: linear-gradient(180deg, #74a26e 0%, #2a4a27 100%)"
+                  >
+                    <span class="swatch-fill" aria-hidden="true"></span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Box -->
+            <div class="border-t border-[var(--color-hairline)] pt-6">
+              <div class="mb-4 flex items-baseline justify-between">
+                <span class="text-sm text-[var(--color-ink-muted)]" data-i18n="config.totalLabel"
+                  >Allocated Direct Build</span
+                >
+                <span id="config-price" class="font-serif-ed text-3xl">$420</span>
+              </div>
+              <button
+                id="config-reserve-btn"
+                type="button"
+                class="w-full bg-[var(--color-ink)] py-4 text-xs font-medium uppercase tracking-[0.12em] text-[var(--color-bg)] transition-opacity hover:opacity-88 focus-visible:outline-2 focus-visible:outline-offset-2"
+                data-i18n="config.cta"
+              >
+                Lock Allocation · Ships Oct 2026
+              </button>
+              <p
+                id="config-feedback"
+                aria-live="polite"
+                class="font-mono-tech mt-3 min-h-4 text-center text-[11px] text-[var(--color-validate)]"
+              ></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: Living Map of Your Field Memory Graph -->
+      <section id="memory" class="border-t border-[var(--color-hairline)] bg-[var(--color-surface)] py-20 md:py-28">
+        <div class="mx-auto max-w-[var(--max-w)] px-5 md:px-10">
+          <div class="mb-14 grid gap-6 md:grid-cols-12 md:items-end">
+            <div class="md:col-span-7">
+              <p
+                class="font-mono-tech mb-2 text-[11px] uppercase tracking-[0.14em] text-[var(--color-ink-muted)]"
+                data-i18n="memory.kicker"
+              >
+                PERSONAL FIELD GRAPH · ON-DEVICE ARCHIVE
+              </p>
+              <h2 class="font-serif-ed text-[var(--text-xl)] font-light leading-tight" data-i18n="memory.title">
+                A living map of ridges, species, and quiet hours
+              </h2>
+            </div>
+            <p class="text-sm leading-relaxed text-[var(--color-ink-muted)] md:col-span-5" data-i18n="memory.desc">
+              Every whispered bookmark stays locally encrypted on M-02 flash storage, structured into calm temporal
+              digests without feed clutter.
+            </p>
+          </div>
+
+          <div class="grid gap-6 md:grid-cols-3">
+            <article class="reveal-fade border border-[var(--color-hairline)] bg-[var(--color-bg)] p-7">
+              <p class="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[var(--color-amber)]">
+                06:45 · MORNING BRIEF
+              </p>
+              <h3 class="font-serif-ed mt-3 text-2xl font-light" data-i18n="memory.c1Title"> Ridge &amp; Thermals</h3>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]" data-i18n="memory.c1Desc">
+                Cross-references offline USGS/Swisstopo DEM contours with previous dawn treks before you lace boots.
+              </p>
+            </article>
+
+            <article class="reveal-fade border border-[var(--color-hairline)] bg-[var(--color-bg)] p-7">
+              <p class="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[var(--color-amber)]">
+                17:30 · DAILY SUMMARY
+              </p>
+              <h3 class="font-serif-ed mt-3 text-2xl font-light" data-i18n="memory.c2Title">Line-of-Sight Citations</h3>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]" data-i18n="memory.c2Desc">
+                Every locked azimuth, alpine flora taxonomy note, and avian acoustic signature exported in plain Markdown.
+              </p>
+            </article>
+
+            <article class="reveal-fade border border-[var(--color-hairline)] bg-[var(--color-bg)] p-7">
+              <p class="font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[var(--color-amber)]">
+                SUNDAY · WEEKLY REFLECTION
+              </p>
+              <h3 class="font-serif-ed mt-3 text-2xl font-light" data-i18n="memory.c3Title">Longitudinal Elevation</h3>
+              <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-muted)]" data-i18n="memory.c3Desc">
+                Trace seasonal light shifts, glacier snowline drift, and recurring wildlife habitats across whole years.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: Sticky Hardware Specs & Prescription Eyepiece Calibration -->
+      <section id="calibration" class="mx-auto max-w-[var(--max-w)] px-5 py-20 md:px-10 md:py-28">
+        <div class="grid gap-12 lg:grid-cols-12">
+          <div class="lg:col-span-5 lg:sticky lg:top-24 lg:self-start">
+            <p
+              class="font-mono-tech mb-2 text-[11px] uppercase tracking-[0.14em] text-[var(--color-ink-muted)]"
+              data-i18n="rx.kicker"
+            >
+              DIOPTER &amp; PRESCRIPTION INSERT
+            </p>
+            <h2 class="font-serif-ed text-[var(--text-xl)] font-light leading-tight" data-i18n="rx.title">
+              Precision ground for uncorrected vision
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-[var(--color-ink-muted)]" data-i18n="rx.desc">
+              Built-in knurled ring compensates ±4.0 sphere directly, while an optional Zeiss-cut magnetic astigmatism cell
+              snaps cleanly over the ocular cup.
+            </p>
+          </div>
+
+          <div class="space-y-4 lg:col-span-7">
+            <div class="border border-[var(--color-hairline)] bg-[var(--color-surface-elevated)] p-6 md:p-8">
+              <div class="font-mono-tech text-[11px] text-[var(--color-ink-muted)]">STEP 01</div>
+              <h3 class="font-serif-ed mt-2 text-2xl font-light" data-i18n="rx.s1Title">
+                Submit Sphere &amp; Cylinder RX
+              </h3>
+              <p class="mt-2 text-sm text-[var(--color-ink-muted)]" data-i18n="rx.s1Desc">
+                Upload an existing optometrist slip post-checkout. Zero biometric photos or pupillary scans required.
+              </p>
+            </div>
+            <div class="border border-[var(--color-hairline)] bg-[var(--color-surface-elevated)] p-6 md:p-8">
+              <div class="font-mono-tech text-[11px] text-[var(--color-ink-muted)]">STEP 02</div>
+              <h3 class="font-serif-ed mt-2 text-2xl font-light" data-i18n="rx.s2Title">
+                Matched Aspheric Crown Glass
+              </h3>
+              <p class="mt-2 text-sm text-[var(--color-ink-muted)]" data-i18n="rx.s2Desc">
+                Edged in Jena to 0.02mm tolerances with triple anti-reflective hydro-oleophobic layers.
+              </p>
+            </div>
+            <div class="border border-[var(--color-hairline)] bg-[var(--color-surface-elevated)] p-6 md:p-8">
+              <div class="font-mono-tech text-[11px] text-[var(--color-ink-muted)]">STEP 03</div>
+              <h3 class="font-serif-ed mt-2 text-2xl font-light" data-i18n="rx.s3Title">
+                Bayonet Click-In Ocular Cell
+              </h3>
+              <p class="mt-2 text-sm text-[var(--color-ink-muted)]" data-i18n="rx.s3Desc">
+                Share the rangefinder on trail without recalibrating; pop your cell back on in two seconds.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quiet Luxury Footer -->
+    <footer class="border-t border-[var(--color-hairline)] bg-[var(--color-dark)] py-14 text-[#f5f2eb]">
+      <div class="mx-auto flex max-w-[var(--max-w)] flex-col justify-between gap-8 px-5 md:flex-row md:items-end md:px-10">
+        <div>
+          <p class="font-serif-ed text-3xl font-light">VESTIGE OPTICS</p>
+          <p class="font-mono-tech mt-2 text-[11px] uppercase tracking-[0.14em] text-[#f5f2eb]/60" data-i18n="footer.note">
+            FIELD OPTOMECHANICS · ZURICH / JENA · RECREATION STUDY OF VONDER.AI
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-6 text-xs uppercase tracking-[0.1em] text-[#f5f2eb]/75">
+          <a href="/" class="hover:text-[#f5f2eb]" data-i18n="footer.hub">Archive Hub</a>
+          <a href="./analysis-report.md" target="_blank" rel="noopener" class="hover:text-[#f5f2eb]" data-i18n="footer.report"
+            >UI Analysis Report</a
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- Reservation Confirmation Drawer / Modal -->
+    <dialog
+      id="reserve-dialog"
+      class="m-auto w-[min(92vw,460px)] border border-[var(--color-hairline-strong)] bg-[var(--color-bg)] p-7 text-[var(--color-ink)] backdrop:bg-black/60"
+    >
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="font-mono-tech text-[10px] uppercase tracking-[0.14em] text-[var(--color-ink-muted)]">
+            ALLOCATION TICKET
+          </p>
+          <h3 class="font-serif-ed mt-1 text-2xl font-light" data-i18n="modal.title">Reserve Batch #04 Build</h3>
+        </div>
+        <button id="close-reserve-btn" type="button" class="text-xl leading-none opacity-60 hover:opacity-100">
+          ×
+        </button>
+      </div>
+      <div class="my-5 border-y border-[var(--color-hairline)] py-4 text-sm">
+        <p id="modal-summary-text" class="font-medium"></p>
+        <p class="mt-1 text-xs text-[var(--color-ink-muted)]" data-i18n="modal.sub">
+          Refundable $50 craftsmanship deposit holds optical glass &amp; machined cylinder serial number.
+        </p>
+      </div>
+      <form id="reserve-form" class="space-y-4">
+        <label class="block">
+          <span class="font-mono-tech mb-1 block text-[10px] uppercase tracking-[0.1em]" data-i18n="modal.emailLabel"
+            >Field Dispatch Email</span
+          >
+          <input
+            type="email"
+            required
+            placeholder="explorer@example.org"
+            class="w-full border border-[var(--color-hairline-strong)] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[var(--color-ink)]"
+          />
+        </label>
+        <button
+          type="submit"
+          class="w-full bg-[var(--color-ink)] py-3 text-xs font-medium uppercase tracking-[0.12em] text-[var(--color-bg)] hover:opacity-88"
+          data-i18n="modal.submit"
+        >
+          Confirm Serial Reservation
+        </button>
+      </form>
+    </dialog>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--mhp-white);
+    color: var(--mhp-black);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--mhp-white);
+    color: var(--mhp-black);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-mono-tm {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature 1: Dual-Arrow Circle Pill CTA (.button_link + .circle_link from MyHealthPrac) */
+.tm-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  background-color: #010101;
+  color: var(--mhp-white);
+  border-radius: 100em;
+  padding: 5px 5px 5px 22px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.tm-pill-btn:hover {
+  background-color: #2c2b29;
+}
+
+.tm-circle-orb {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  background-color: var(--mhp-white);
+  color: #010101;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.tm-arrow {
+  position: absolute;
+  transition: transform 0.4s var(--ease-expo);
+}
+
+.tm-arrow-primary {
+  transform: translate(0, 0);
+}
+
+.tm-arrow-secondary {
+  transform: translate(-150%, 150%);
+}
+
+.tm-pill-btn:hover .tm-arrow-primary {
+  transform: translate(150%, -150%);
+}
+
+.tm-pill-btn:hover .tm-arrow-secondary {
+  transform: translate(0, 0);
+}
+
+/* Signature 2: Continuous Quantitative Metric Marquee with 5-Cube Strength Bars */
+@keyframes assayMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.assay-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: assayMarquee 36s linear infinite;
+}
+
+.assay-marquee:hover .assay-marquee-track {
+  animation-play-state: paused;
+}
+
+.cube-pip {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background-color: rgba(31, 31, 31, 0.16);
+}
+
+.cube-pip.is-lit {
+  background-color: var(--mhp-black);
+}
+
+/* Signature 3: Orbital Horizon Dial */
+.dial-ring {
+  position: relative;
+  width: min(360px, 80vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(241, 241, 241, 0.25);
+}
+
+.dial-sweep {
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border-top: 2px solid var(--mhp-beige);
+  transition: transform 0.65s var(--ease-expo);
+  pointer-events: none;
+}
+
+/* Smooth Accordion Transition */
+.faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s var(--ease-expo);
+}
+
+.faq-item[data-open="true"] .faq-body {
+  grid-template-rows: 1fr;
+}
+
+.faq-inner {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .assay-marquee-track { animation: none; }
+  .tm-arrow,
+  .dial-sweep,
+  .faq-body { transition: none !important; }
+}

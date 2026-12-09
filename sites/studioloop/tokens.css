@@ -1,0 +1,69 @@
+/* ==========================================================================
+   JIAOCHANG Fermentary — Design Tokens
+   Derived from Phase 2 decision principles (warm paper/cellar materiality,
+   precise focus-driven contrast, mechanical/stop-motion timing).
+   ========================================================================== */
+
+:root {
+  /* Color — Paper, Cellar Ink & Precision Accents */
+  --bg-paper: #f7f6f0;
+  --bg-cellar: #2c180f;
+  --bg-cellar-deep: #2b190f;
+  --bg-elevated: #efede3;
+
+  --ink-primary: #2c180f;
+  --ink-secondary: #29180e;
+  --ink-muted: rgba(43, 25, 15, 0.30);
+  --ink-muted-dark: #63544b;
+  --ink-cream: #f6f5ee;
+  --ink-cream-soft: #f2f0eb;
+  --ink-cream-dim: rgba(242, 240, 235, 0.54);
+  --ink-cream-faint: rgba(242, 240, 235, 0.24);
+
+  --accent-chili: #fe3d06;
+  --accent-bloom: #bfbef5;
+  --accent-amber: #d9822b;
+  --border-hairline-dark: rgba(245, 243, 238, 0.23);
+  --border-hairline-light: rgba(44, 24, 15, 0.16);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  --font-hand: "Caveat", "Noto Serif SC", cursive;
+
+  --text-meta: clamp(0.78rem, 0.9vw, 0.9rem);
+  --text-nav: 1rem;
+  --text-body: clamp(1rem, 1.35vw, 1.35rem);
+  --text-manifesto: clamp(1.55rem, 2.75vw, 2.5rem);
+  --text-craft-desktop: clamp(2.8rem, 4.4vw, 4rem);
+  --text-craft-mobile: 2rem;
+  --text-cta-hero: clamp(2.9rem, 7.2vw, 6.4rem);
+
+  /* Spacing & Rhythm */
+  --space-unit: 4px;
+  --gutter-mobile: 28px;
+  --gutter-desktop: 32px;
+  --section-pad-y: clamp(4rem, 9vw, 10rem);
+
+  /* Radius */
+  --radius-card: 9px;
+  --radius-pill: 9999px;
+
+  /* Shadows — Physical Tabletop & Collage Depth */
+  --shadow-artifact: -7px 27px 55px rgba(0, 0, 0, 0.72);
+  --shadow-polaroid: -26px 44px 45px 0px rgba(0, 0, 0, 0.49);
+  --shadow-badge: 0 12px 32px rgba(44, 24, 15, 0.28);
+
+  /* Motion & Interaction Grammar */
+  --ease-carousel-step: cubic-bezier(0.5, 0, 0, 1);
+  --ease-editorial-glide: cubic-bezier(0.1, 0.9, 0.2, 1);
+  --ease-modal: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --duration-carousel-step: 1050ms;
+  --duration-carousel-rest: 320ms;
+  --duration-spotlight: 500ms;
+  --duration-relay: 300ms;
+  --duration-relay-delay: 200ms;
+  --duration-stopmotion: 1000ms;
+  --duration-marquee: 46s;
+}

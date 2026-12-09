@@ -1,0 +1,26 @@
+/*
+ * Extracted Design Tokens from Visaro (https://visaro-wbs.framer.website/)
+ * Warm linen canvas, deep charcoal ink, terracotta coral focal action,
+ * sage accreditation secondary, and mixed sans + italic serif typography.
+ */
+:root {
+  --vp-canvas: #faf7f3;
+  --vp-surface: #f2eee8;
+  --vp-surface-raised: #ffffff;
+  --vp-ink: #1f2022;
+  --vp-ink-muted: rgba(31, 32, 34, 0.68);
+  --vp-ink-subtle: rgba(31, 32, 34, 0.48);
+  --vp-border: rgba(31, 32, 34, 0.11);
+  --vp-border-strong: rgba(31, 32, 34, 0.25);
+
+  --vp-accent: #e8703a;
+  --vp-accent-hover: #d15b25;
+  --vp-accent-soft: rgba(232, 112, 58, 0.10);
+  --vp-sage: #5c7a5a;
+  --vp-sage-tint: #e7ece9;
+
+  --vp-font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --vp-font-serif: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  --vp-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --vp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

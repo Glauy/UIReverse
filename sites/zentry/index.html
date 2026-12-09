@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bathys OS — Autonomous Hadal Submersible &amp; Seafloor Mesh</title>
+    <meta
+      name="description"
+      content="Real-time abyssal navigation operating system unifying autonomous submersibles, titanium acoustic probes, and trench hydrophone telemetry."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="min-h-screen antialiased">
+    <!-- Top 3-Zone Obsidian Header -->
+    <header class="sticky top-0 z-40 border-b border-[var(--zen-border-dark)] bg-[rgba(0,0,0,0.84)] backdrop-blur-md">
+      <div class="mx-auto flex h-16 max-w-[1360px] items-center justify-between gap-8 px-5 md:px-10">
+        <!-- Zone 1: Brand Wordmark -->
+        <div class="flex items-center gap-4 shrink-0">
+          <a href="/" class="font-mono-zen text-xs text-[var(--zen-muted)] hover:text-white whitespace-nowrap shrink-0" data-i18n="nav.hub"
+            >← Hub</a
+          >
+          <span class="h-4 w-px bg-[var(--zen-border-dark)]" aria-hidden="true"></span>
+          <a href="#top" class="font-display-zen text-2xl font-bold tracking-tight text-[var(--zen-ice)] whitespace-nowrap shrink-0">
+            BATHYS OS
+          </a>
+        </div>
+
+        <!-- Zone 2: Concise Navigation -->
+        <nav class="hidden items-center gap-7 text-sm font-medium text-[var(--zen-muted)] md:flex" aria-label="Primary">
+          <a href="#realm" class="hover:text-white whitespace-nowrap shrink-0" data-i18n="nav.realm">Trench Portal</a>
+          <a href="#vessel" class="hover:text-white whitespace-nowrap shrink-0" data-i18n="nav.vessel">Titanium Sphere</a>
+          <a href="#bento" class="hover:text-white whitespace-nowrap shrink-0" data-i18n="nav.bento">Fleet Matrix</a>
+          <a href="#dispatch" class="hover:text-white whitespace-nowrap shrink-0" data-i18n="nav.dispatch">Expeditions</a>
+        </nav>
+
+        <!-- Zone 3: Audio Indicator + Language Toggle + Primary Action -->
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            id="audioToggleBtn"
+            type="button"
+            class="flex h-8 items-center gap-1.5 rounded-full border border-[var(--zen-border-dark)] px-3 text-xs font-mono-zen text-[var(--zen-ice)] hover:border-white whitespace-nowrap shrink-0"
+            aria-label="Toggle abyssal sonar audio"
+          >
+            <span class="flex items-center gap-0.5" aria-hidden="true">
+              <span class="sonar-bar"></span>
+              <span class="sonar-bar" style="animation-delay:0.15s"></span>
+              <span class="sonar-bar" style="animation-delay:0.3s"></span>
+              <span class="sonar-bar" style="animation-delay:0.45s"></span>
+            </span>
+            <span data-i18n="nav.sonar">SONAR</span>
+          </button>
+          <button
+            id="langToggle"
+            type="button"
+            class="font-mono-zen rounded-full border border-[var(--zen-border-dark)] px-3 py-1.5 text-xs text-[var(--zen-ice)] hover:border-white whitespace-nowrap shrink-0"
+          >
+            中文
+          </button>
+          <a href="#bento" class="zen-cta-btn px-4 py-2 text-xs whitespace-nowrap shrink-0" data-i18n="nav.cta">
+            Fleet Mesh
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Signature Mechanic 1: Full-Bleed Portal Hero + 4-Realm Switcher -->
+      <section id="realm" class="relative overflow-hidden bg-[var(--zen-obsidian)] pt-8 pb-16 md:pt-10 md:pb-24">
+        <div class="mx-auto max-w-[1360px] px-5 md:px-10">
+          <div class="relative min-h-[540px] overflow-hidden rounded-3xl border border-[var(--zen-border-dark)] bg-[var(--zen-void)] p-6 md:min-h-[620px] md:p-12">
+            <!-- Immersive Background Image -->
+            <img
+              src="/src/assets/images/bathys_submersible_hero_1796807639591.jpg"
+              alt="Autonomous black deep-sea submersible lighting dark hydrothermal ocean vents"
+              referrerpolicy="no-referrer"
+              class="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-700"
+              id="heroBackdropImg"
+              onerror="this.style.display='none';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-black/75"></div>
+
+            <!-- Foreground Layout Split -->
+            <div class="relative z-10 flex h-full flex-col justify-between gap-10">
+              <div class="flex flex-wrap items-start justify-between gap-6">
+                <div class="max-w-2xl">
+                  <p id="realmCoords" class="font-mono-zen text-xs tracking-widest text-[var(--zen-lime)]">
+                    11°22′N 142°35′E · HADAL REALM 01
+                  </p>
+                  <h1
+                    id="realmHeadline"
+                    class="font-display-zen mt-3 text-5xl font-bold uppercase leading-[0.95] text-[var(--zen-ice)] sm:text-7xl lg:text-[5.5rem]"
+                    data-i18n="hero.title"
+                  >
+                    REDEFINE HADAL EXPLORATION
+                  </h1>
+                  <p id="realmDesc" class="mt-4 max-w-[50ch] text-base leading-relaxed text-[var(--zen-ice)]/85 md:text-lg" data-i18n="hero.subtitle">
+                    Command autonomous black-hull submersibles across uncharted hydrothermal vents, optical trench maps, and real-time titanium pressure relays.
+                  </p>
+                  <div class="mt-7 flex flex-wrap items-center gap-4">
+                    <a href="#bento" class="zen-cta-btn px-6 py-3 text-sm whitespace-nowrap shrink-0" data-i18n="hero.cta">
+                      Inspect Autonomous Mesh
+                    </a>
+                    <span id="realmDepthReadout" class="font-mono-zen text-xs text-[var(--zen-ice)]/80">
+                      DEPTH 10,928 m · 1,086 BAR
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Interactive Corner Portal Switcher (Zentry floating portal switch) -->
+                <div class="w-full max-w-[290px] rounded-2xl border border-white/20 bg-black/70 p-4 backdrop-blur-md">
+                  <div class="flex items-center justify-between border-b border-white/15 pb-2">
+                    <span class="font-mono-zen text-[11px] uppercase tracking-wider text-[var(--zen-muted)]" data-i18n="portal.title">
+                      SWITCH TRENCH PORTAL
+                    </span>
+                    <span id="portalIndexLabel" class="font-mono-zen text-[11px] font-bold text-[var(--zen-lime)]">01 / 04</span>
+                  </div>
+                  <div class="mt-3 grid grid-cols-2 gap-2">
+                    <button type="button" class="zen-portal-btn rounded-lg border border-[var(--zen-lime)] bg-white/10 px-2.5 py-2 text-left font-mono-zen text-[11px] font-bold text-[var(--zen-lime)]" data-portal="0">
+                      01 · VENT RIM
+                    </button>
+                    <button type="button" class="zen-portal-btn rounded-lg border border-white/15 bg-white/5 px-2.5 py-2 text-left font-mono-zen text-[11px] text-white/80 hover:border-white/40" data-portal="1">
+                      02 · TITANIUM CORE
+                    </button>
+                    <button type="button" class="zen-portal-btn rounded-lg border border-white/15 bg-white/5 px-2.5 py-2 text-left font-mono-zen text-[11px] text-white/80 hover:border-white/40" data-portal="2">
+                      03 · SONAR ARRAY
+                    </button>
+                    <button type="button" class="zen-portal-btn rounded-lg border border-white/15 bg-white/5 px-2.5 py-2 text-left font-mono-zen text-[11px] text-white/80 hover:border-white/40" data-portal="3">
+                      04 · HADAL MESH
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom Monospace Metric Strip -->
+              <div class="grid grid-cols-2 gap-6 border-t border-white/15 pt-5 font-mono-zen text-xs sm:grid-cols-4">
+                <div><span class="block text-[var(--zen-muted)]" data-i18n="hero.m1">ACTIVE ROV HULLS</span><strong class="mt-1 block text-xl text-white">18 UNITS</strong></div>
+                <div><span class="block text-[var(--zen-muted)]" data-i18n="hero.m2">SAPPHIRE OPTICS</span><strong class="mt-1 block text-xl text-white">4K @ 60FPS</strong></div>
+                <div><span class="block text-[var(--zen-muted)]" data-i18n="hero.m3">ACOUSTIC LINK</span><strong class="mt-1 block text-xl text-[var(--zen-lime)]">9.4 ms</strong></div>
+                <div><span class="block text-[var(--zen-muted)]" data-i18n="hero.m4">MISSION ENDURANCE</span><strong class="mt-1 block text-xl text-white">114 HRS</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Mechanic 2: Stark Ice-Lavender Sheet + Polygon Clip-Path Reveal -->
+      <section id="vessel" class="bg-[var(--zen-ice)] py-20 text-black md:py-28">
+        <div class="mx-auto max-w-[1360px] px-5 md:px-10">
+          <div class="mx-auto max-w-3xl text-center">
+            <p class="font-mono-zen text-xs font-bold uppercase tracking-widest text-[var(--zen-violet)]" data-i18n="vessel.kicker">
+              WELCOME TO BATHYS ARCHIVE
+            </p>
+            <h2
+              class="font-display-zen mt-3 text-4xl font-bold uppercase leading-[0.98] text-black sm:text-6xl"
+              data-i18n="vessel.title"
+            >
+              DISCOVER EARTH'S DEEPEST UNCHARTED LAB
+            </h2>
+            <p class="mx-auto mt-4 max-w-[56ch] text-base leading-relaxed text-neutral-700" data-i18n="vessel.subtitle">
+              Grade-5 machined titanium bathyspheres turn crushing abyssal pressure into stabilized optical observation rooms. Hover or click the clipped viewport below to expand full chassis bounds.
+            </p>
+            <button
+              id="toggleClipBtn"
+              type="button"
+              class="mt-6 rounded-full border-2 border-black bg-black px-5 py-2.5 font-mono-zen text-xs font-bold text-[var(--zen-ice)] hover:bg-[var(--zen-violet)] hover:border-[var(--zen-violet)]"
+              data-i18n="vessel.clipBtn"
+            >
+              Toggle Full Viewport Mask
+            </button>
+          </div>
+
+          <div class="mx-auto mt-12 max-w-[880px]">
+            <div id="polygonViewport" class="zen-polygon-frame aspect-[4/3] w-full overflow-hidden border-2 border-black bg-black shadow-2xl">
+              <img
+                src="/src/assets/images/bathys_titanium_sphere_1796807639498.jpg"
+                alt="Precision CNC machined titanium pressure vessel with sapphire dome"
+                referrerpolicy="no-referrer"
+                class="h-full w-full object-cover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="hidden h-full w-full items-center justify-center bg-black p-8 text-white">
+                <span class="font-display-zen text-3xl">GRADE-5 TITANIUM HULL</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Mechanic 3: 3D Mouse-Tilt Bento Cards (BentoTilt) with Cursor Spotlight -->
+      <section id="bento" class="bg-[var(--zen-obsidian)] py-20 text-[var(--zen-ice)] md:py-28">
+        <div class="mx-auto max-w-[1360px] px-5 md:px-10">
+          <div class="max-w-2xl">
+            <p class="font-mono-zen text-xs uppercase tracking-widest text-[var(--zen-violet)]" data-i18n="bento.kicker">
+              DEEP FLEET ARCHITECTURE
+            </p>
+            <h2 class="font-display-zen mt-2 text-4xl font-bold uppercase text-[var(--zen-ice)] md:text-5xl" data-i18n="bento.title">
+              FIVE AUTONOMOUS MODULES BUILT FOR 11,000 METERS
+            </h2>
+          </div>
+
+          <div class="mt-12 grid gap-5 lg:grid-cols-12">
+            <!-- Hero Wide Span Bento Tilt Card -->
+            <article class="bento-tilt col-span-12 flex min-h-[290px] flex-col justify-between p-8 md:p-10">
+              <div class="flex flex-wrap items-start justify-between gap-6">
+                <div class="max-w-lg">
+                  <span class="font-mono-zen text-xs text-[var(--zen-lime)]">01 · B-SONAR MESH</span>
+                  <h3 class="font-display-zen mt-2 text-3xl font-bold uppercase text-white" data-i18n="bento.m1Title">
+                    COHERENT SYNTHETIC APERTURE MAPPING
+                  </h3>
+                  <p class="mt-3 text-sm leading-relaxed text-[var(--zen-muted)]" data-i18n="bento.m1Desc">
+                    Swarms of three unmanned gliders stitch millimeter-scale basalt trench terrain in pitch-black silt using acoustic phase interference.
+                  </p>
+                </div>
+                <span class="font-mono-zen text-2xl font-bold text-[var(--zen-ice)]">± 1.2 cm</span>
+              </div>
+              <div class="mt-6 font-mono-zen text-xs text-[var(--zen-muted)]">
+                HYDRO-NODE CLUSTER · CONTINUOUS PASSIVE RELAY
+              </div>
+            </article>
+
+            <!-- Tall Left Bento Card -->
+            <article class="bento-tilt lg:col-span-6 flex min-h-[320px] flex-col justify-between p-8">
+              <div>
+                <span class="font-mono-zen text-xs text-[var(--zen-violet)]">02 · CRYOHULL</span>
+                <h3 class="font-display-zen mt-2 text-3xl font-bold uppercase text-white" data-i18n="bento.m2Title">
+                  ISOBARIC CORE SAMPLE VAULTS
+                </h3>
+                <p class="mt-3 text-sm leading-relaxed text-[var(--zen-muted)]" data-i18n="bento.m2Desc">
+                  Seal extremophile vent microbes at true 1,086-bar seafloor pressure from abyssal retrieval all the way to shipboard incubators.
+                </p>
+              </div>
+              <div class="font-mono-zen text-xs text-white/80">ZERO DECOMPRESSION SHOCK</div>
+            </article>
+
+            <!-- Right Stacked Pair -->
+            <div class="grid gap-5 lg:col-span-6">
+              <article class="bento-tilt flex flex-col justify-between p-7">
+                <div>
+                  <span class="font-mono-zen text-xs text-[var(--zen-lime)]">03 · FIBER TETHERLESS</span>
+                  <h3 class="font-display-zen mt-2 text-2xl font-bold uppercase text-white" data-i18n="bento.m3Title">
+                    FREE-SWIMMING OPTICAL COMMS
+                  </h3>
+                  <p class="mt-2 text-sm text-[var(--zen-muted)]" data-i18n="bento.m3Desc">
+                    Blue-green 450nm laser modems beam raw telemetry cleanly to autonomous sea-surface repeater buoys.
+                  </p>
+                </div>
+              </article>
+
+              <article class="bento-tilt flex items-center justify-between bg-[var(--zen-violet)]/25 p-7">
+                <div>
+                  <span class="font-mono-zen text-xs text-[var(--zen-ice)]">04 · COMING SOON</span>
+                  <h3 class="font-display-zen mt-1 text-2xl font-bold uppercase text-white" data-i18n="bento.m4Title">
+                    SUB-ICE EUROPA MODULE
+                  </h3>
+                </div>
+                <span class="font-mono-zen text-lg font-bold text-[var(--zen-lime)]">Q4 2027</span>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Expedition Dispatch & Final Callout -->
+      <section id="dispatch" class="border-t border-[var(--zen-border-dark)] bg-[var(--zen-void)] py-20 text-center">
+        <div class="mx-auto max-w-3xl px-5 md:px-10">
+          <p class="font-mono-zen text-xs uppercase tracking-widest text-[var(--zen-lime)]" data-i18n="cta.kicker">
+            JOIN THE TRENCH EXPEDITION
+          </p>
+          <h2 class="font-display-zen mt-3 text-4xl font-bold uppercase text-[var(--zen-ice)] sm:text-6xl" data-i18n="cta.title">
+            BUILD THE NEXT ERA OF DEEP OCEAN SCIENCE
+          </h2>
+          <p class="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-[var(--zen-muted)]" data-i18n="cta.subtitle">
+            Oceanographic institutes and subsea energy engineers can reserve shared ROV payload bays on Q3 Pacific crossings.
+          </p>
+          <div class="mt-8 flex justify-center">
+            <button id="reserveBayBtn" type="button" class="zen-cta-btn px-7 py-3.5 text-sm" data-i18n="cta.btn">
+              Request Payload Manifest
+            </button>
+          </div>
+          <p id="reserveConfirm" class="font-mono-zen mt-4 hidden text-xs text-[var(--zen-lime)]" data-i18n="cta.confirmed">
+            Payload docket logged for Cruise Leg #09 · Challenger Deep
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-[var(--zen-border-dark)] bg-black py-10">
+      <div class="mx-auto flex max-w-[1360px] flex-col justify-between gap-4 px-5 text-xs text-[var(--zen-muted)] sm:flex-row sm:items-center md:px-10">
+        <span class="font-semibold text-[var(--zen-ice)]">BATHYS OS · Hadal Submersible Robotics</span>
+        <div class="flex items-center gap-6">
+          <a href="#realm" class="hover:text-white">Trench Portal</a>
+          <a href="#bento" class="hover:text-white">Fleet Matrix</a>
+          <a href="/" class="hover:text-white">UI Reverse Hub</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
