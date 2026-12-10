@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QINGZHOU 清昼 · QZ-1 建筑零眩光漫反射节律天窗系统</title>
+    <meta
+      name="description"
+      content="建筑采光，被重新发明。QINGZHOU 清昼 QZ-1：全光谱零眩光漫反射天窗与 2000K 零蓝光纯琥珀夜间光环境系统。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@300;400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- S0: Floating Corner Header (Left Wordmark Badge + Right Frosted Moonlight Capsule) -->
+    <header class="qz-header" aria-label="Primary Navigation">
+      <a href="#top" class="qz-logo">
+        <span class="qz-logo-sun" aria-hidden="true"></span>
+        <span data-i18n="brandName">QINGZHOU 清昼</span>
+      </a>
+
+      <nav class="qz-nav-capsule">
+        <a href="#top" class="qz-nav-link" data-i18n="navHome">首页</a>
+        <a href="#magic-paper" class="qz-nav-link" data-i18n="navOptics">光学原理</a>
+        <a href="#deep-dive" class="qz-nav-link" data-i18n="navSpecs">规格与问答</a>
+        <button type="button" id="lang-toggle" class="qz-lang-btn" aria-label="Switch language">
+          EN
+        </button>
+        <button type="button" class="qz-cta-amber qz-cta-header" data-open-order data-i18n="navCta">
+          预约样机
+        </button>
+      </nav>
+
+      <button type="button" id="mobile-menu-open" class="qz-mobile-menu-btn">
+        <span data-i18n="menuLabel">目录</span>
+      </button>
+    </header>
+
+    <!-- Mobile Slide Drawer -->
+    <aside id="mobile-drawer" class="qz-mobile-drawer" aria-hidden="true">
+      <div class="qz-mobile-drawer__panel">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px">
+            <span style="font-weight: 700">QINGZHOU QZ-1</span>
+            <button
+              type="button"
+              id="mobile-menu-close"
+              style="border: 1px solid var(--qz-hairline-light); background: transparent; padding: 6px 12px; border-radius: 8px; cursor: pointer"
+            >
+              关闭
+            </button>
+          </div>
+          <nav style="display: flex; flex-direction: column; gap: 20px; font-family: var(--qz-font-serif); font-size: 2rem">
+            <a href="#why" style="text-decoration: none; color: inherit" data-i18n="railWhy">缘起</a>
+            <a href="#magic-paper" style="text-decoration: none; color: inherit" data-i18n="railPaper">漫射天光</a>
+            <a href="#night" style="text-decoration: none; color: inherit" data-i18n="railNight">暗夜琥珀</a>
+            <a href="#deep-dive" style="text-decoration: none; color: inherit" data-i18n="navSpecs">规格与问答</a>
+          </nav>
+        </div>
+        <button type="button" class="qz-cta-amber" style="height: 54px; width: 100%" data-open-order data-i18n="heroCta">
+          预约工程样机
+        </button>
+      </div>
+    </aside>
+
+    <!-- Floating Right-Edge Section Chapter Index Rail -->
+    <nav id="chapter-rail" class="qz-chapter-rail" aria-label="Chapter Index">
+      <a href="#why" class="is-active" data-i18n="railWhy">缘起</a>
+      <a href="#magic-paper" data-i18n="railPaper">漫射天光</a>
+      <a href="#night" data-i18n="railNight">暗夜琥珀</a>
+      <a href="#order" data-i18n="railOrder">预约样机</a>
+    </nav>
+
+    <!-- S1: Full-Bleed Inset Photographic Hero + Bottom-Right Amber Video Card -->
+    <div id="top" class="qz-hero-wrap">
+      <section class="qz-hero-stage" aria-label="Hero">
+        <img
+          src="/src/assets/images/qingzhou_hero_skylight_1796928785077.jpg"
+          alt="QINGZHOU 清昼建筑微棱镜天窗采光实景书房"
+          referrerpolicy="no-referrer"
+          onerror="this.style.opacity='0.2'"
+          class="qz-hero-media"
+        />
+        <div class="qz-hero-scrim" aria-hidden="true"></div>
+
+        <div class="qz-hero-grid">
+          <div class="qz-hero-copy">
+            <h1 class="qz-hero-h1" data-i18n="heroH1">建筑采光，<br />被重新发明</h1>
+            <p class="qz-hero-sub" data-i18n="heroSub">
+              认识 QZ-1 漫反射节律天窗。一套专为深度阅读与昼夜节律而设的零眩光自然采光终端。
+            </p>
+            <p class="qz-hero-stock" data-i18n="heroStock">
+              ✓ 苏州光学实验室现货 · 7 个工作日试装发运
+            </p>
+          </div>
+
+          <div class="qz-hero-rail-actions">
+            <button
+              type="button"
+              class="qz-film-thumb"
+              data-open-film
+              aria-label="观看空间光学实景纪录"
+            >
+              <span class="qz-film-thumb__inner">
+                <img
+                  src="/src/assets/images/qingzhou_film_atelier_1796928784867.jpg"
+                  alt="QZ-1 微棱镜叶片折射光束实拍"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.opacity='0.2'"
+                />
+                <span class="qz-film-thumb__overlay" aria-hidden="true"></span>
+                <span class="qz-film-play" aria-hidden="true">▶</span>
+                <span class="qz-film-caption" data-i18n="heroFilmCaption">空间实景纪录 · 01:48</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              class="qz-cta-amber qz-cta-hero"
+              data-open-order
+              data-i18n="heroCta"
+            >
+              预约工程样机
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- S2: Editorial Manifesto + Inline Glare Badge ("1" Interruption) -->
+    <section id="why" class="qz-manifesto">
+      <div class="qz-container">
+        <p class="qz-manifesto-text">
+          <span class="qz-muted-phrase" data-i18n="manifestoMuted">我们拒绝接受这样的建筑空间：</span>
+          <span data-i18n="manifestoLoud">头顶照明令双目干涩、神经紧张，甚至在静止中</span>
+          <span class="qz-glare-word">
+            <span data-i18n="manifestoWord">刺眼眩晕</span>
+            <button
+              type="button"
+              id="glare-badge"
+              class="qz-noise-badge"
+              title="点击体验关闭刺眼 6500K 眩光"
+            >
+              1 · 6500K 眩光警报
+            </button>
+          </span>
+        </p>
+
+        <p class="qz-manifesto-followup" data-i18n="manifestoFollow">
+          引入清昼 QZ-1——一种顺应人体视觉进化、全天零眩光且不破坏夜间节律的自然天窗系统。
+        </p>
+      </div>
+    </section>
+
+    <!-- S3: Optical Linear-Gradient Wipe Comparator + 3 Borderless Optical Pillars -->
+    <section id="magic-paper" class="qz-paper-section">
+      <div class="qz-container">
+        <div class="qz-section-header">
+          <h2 class="qz-section-h2" data-i18n="wipeTitle">
+            全球首套全光谱无眩光「纸面天光」采光幕墙
+          </h2>
+          <p class="qz-section-lead" data-i18n="wipeLead">
+            向左或向右拖动遮罩滑条，直观看清普通 6500K 办公 LED 顶灯眩光与 QZ-1 微棱镜漫射天光在纸面阅读时的差别。
+          </p>
+        </div>
+
+        <div id="wipe-stage" class="qz-wipe-stage" role="group" aria-label="光环境对比遮罩">
+          <div class="qz-wipe-layer">
+            <img
+              src="/src/assets/images/qingzhou_paper_reading_1796928785880.jpg"
+              alt="QZ-1 Ra 98.5 无眩光纸面阅读实景"
+              referrerpolicy="no-referrer"
+              onerror="this.style.opacity='0.2'"
+            />
+          </div>
+
+          <div class="qz-wipe-layer qz-wipe-glare">
+            <img
+              src="/src/assets/images/qingzhou_paper_reading_1796928785880.jpg"
+              alt="传统 6500K LED 刺眼眩光模拟"
+              referrerpolicy="no-referrer"
+              onerror="this.style.opacity='0.2'"
+            />
+          </div>
+
+          <div class="qz-wipe-divider" aria-hidden="true">
+            <span class="qz-wipe-handle">⇄</span>
+          </div>
+
+          <span class="qz-wipe-tag qz-wipe-tag--left" data-i18n="wipeTagLeft">
+            普通 6500K 平板灯 · 刺眼镜面反射
+          </span>
+          <span class="qz-wipe-tag qz-wipe-tag--right" data-i18n="wipeTagRight">
+            QZ-1 微棱镜天窗 · Ra 98.5 纸感漫射
+          </span>
+        </div>
+
+        <div class="qz-wipe-controls">
+          <label
+            for="wipe-range"
+            style="display: flex; align-items: center; gap: 12px; font-family: var(--qz-font-mono); font-size: 0.78rem; color: var(--qz-night-soft)"
+          >
+            <span data-i18n="wipeLabel">滑拭对比比例</span>
+            <input
+              id="wipe-range"
+              type="range"
+              min="4"
+              max="96"
+              value="56"
+              class="qz-wipe-range"
+            />
+            <span id="wipe-value-text">56%</span>
+          </label>
+        </div>
+
+        <!-- 3 Borderless Editorial Pillars -->
+        <div class="qz-pillars">
+          <article class="qz-pillar">
+            <span class="qz-pillar-index" data-i18n="pillar1Idx">01 · OPTICAL SPEED</span>
+            <h3 data-i18n="pillar1Title">瞬时无级跟随天色</h3>
+            <p data-i18n="pillar1Desc">
+              响应延迟低于 12ms，从阴雨补光到晴昼遮阳无缝平滑过渡，没有传统百叶机械咬合的生硬断层。
+            </p>
+          </article>
+
+          <article class="qz-pillar">
+            <span class="qz-pillar-index" data-i18n="pillar2Idx">02 · CALM FIELD</span>
+            <h3 data-i18n="pillar2Title">建筑墙体般的隐形秩序</h3>
+            <p data-i18n="pillar2Desc">
+              无外露炫目灯珠与格栅，仅在天棚留下一整片均匀微暖的漫反射光面，让你专注桌前的书与图稿。
+            </p>
+          </article>
+
+          <article class="qz-pillar">
+            <span class="qz-pillar-index" data-i18n="pillar3Idx">03 · EYE HEALTH</span>
+            <h3 data-i18n="pillar3Title">全天候护眼显色 Ra 98.5</h3>
+            <p data-i18n="pillar3Desc">
+              正午户外太阳光级显色指数，在建筑图纸与棉纸书籍表面几乎不产生高光点反射，久读不累。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Dusk -> Pure Amber -> Night Transition & Kelvin Simulator -->
+    <section id="night" class="qz-night-transition">
+      <div class="qz-container">
+        <div class="qz-kelvin-grid">
+          <div class="qz-kelvin-preview">
+            <img
+              id="kelvin-img"
+              src="/src/assets/images/qingzhou_night_amber_1796928785927.jpg"
+              alt="2000K 纯琥珀零蓝光夜间东亚木构茶室阅读亭"
+              referrerpolicy="no-referrer"
+              onerror="this.style.opacity='0.2'"
+            />
+            <div class="qz-kelvin-glow" aria-hidden="true"></div>
+            <span id="kelvin-badge" class="qz-kelvin-badge">2000K · 蓝光占比 0%</span>
+          </div>
+
+          <div>
+            <h2 class="qz-section-h2" style="color: var(--qz-moonlight)" data-i18n="nightTitle">
+              告别蓝光峰值，重拾篝火般的夜读
+            </h2>
+            <p
+              style="margin: 18px 0 0; color: var(--qz-moonlight-muted); line-height: 1.7; font-size: 1rem"
+              data-i18n="nightLead"
+            >
+              大多数室内照明即使开启“暖光模式”，依然在 450nm 波长泄出抑制褪黑素的蓝光。QZ-1 内置独立 2000K 纯琥珀硬件光源，夜间完全剥离蓝光。
+            </p>
+
+            <div class="qz-kelvin-slider-box">
+              <div class="qz-kelvin-slider-head">
+                <strong style="font-size: 0.92rem; color: var(--qz-moonlight)" data-i18n="kelvinHeading">
+                  实时色温节律实验滑轨
+                </strong>
+                <span style="font-family: var(--qz-font-mono); font-size: 0.72rem; color: var(--qz-amber-bright)" data-i18n="kelvinSub">
+                  拨动至 2000K，体验零蓝光纯琥珀壁炉光谱
+                </span>
+              </div>
+
+              <input
+                id="kelvin-range"
+                type="range"
+                min="2000"
+                max="5600"
+                step="100"
+                value="2000"
+                class="qz-kelvin-range"
+                aria-label="Kelvin color temperature slider"
+              />
+
+              <div class="qz-kelvin-presets">
+                <button type="button" class="qz-kelvin-preset" data-kelvin="5600">5600K 晨间天光</button>
+                <button type="button" class="qz-kelvin-preset" data-kelvin="3500">3500K 暮色研读</button>
+                <button type="button" class="qz-kelvin-preset is-active" data-kelvin="2000">2000K 纯琥珀零蓝光</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="qz-amber-metrics">
+          <div>
+            <h3 data-i18n="metric1Title">顺应生理褪黑素</h3>
+            <p data-i18n="metric1Desc">
+              夜间 2000K 波长曲线对齐日落后天然营火，不向大脑发送正午清醒误信号。
+            </p>
+          </div>
+          <div>
+            <h3 data-i18n="metric2Title">DC 恒流真零频闪</h3>
+            <p data-i18n="metric2Desc">
+              拒绝廉价 PWM 调光波形锯齿，任何亮度档位下手机慢动作拍摄均为零条纹。
+            </p>
+          </div>
+          <div>
+            <h3 data-i18n="metric3Title">纯粹 2000K 琥珀层</h3>
+            <p data-i18n="metric3Desc">
+              独立硬件琥珀晶体光带覆盖微棱镜，既保空间轮廓通透，又保护深夜视网膜。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: Dark Editorial Deep-Dive Index Portals -->
+    <section id="deep-dive" class="qz-night-stage">
+      <div class="qz-container">
+        <div class="qz-section-header">
+          <h2 class="qz-section-h2" style="color: var(--qz-moonlight)" data-i18n="diveTitle">
+            深入探索清昼系统
+          </h2>
+          <p class="qz-section-lead" style="color: var(--qz-moonlight-muted)" data-i18n="diveSub">
+            点击下方任意技术档案卡，现场展开工程参数与结构细节。
+          </p>
+        </div>
+
+        <div class="qz-portal-grid" role="tablist">
+          <button type="button" class="qz-portal-card is-active" data-portal="optics">
+            <span>01 / OPTICS</span>
+            <div>
+              <h3>光学结构</h3>
+              <p>双层微棱镜偏折腔体</p>
+            </div>
+          </button>
+          <button type="button" class="qz-portal-card" data-portal="specs">
+            <span>02 / SPECS</span>
+            <div>
+              <h3>实测光谱</h3>
+              <p>4000K-2000K 光谱报告</p>
+            </div>
+          </button>
+          <button type="button" class="qz-portal-card" data-portal="faq">
+            <span>03 / FAQ</span>
+            <div>
+              <h3>安装工程</h3>
+              <p>吊顶嵌装与旧改条件</p>
+            </div>
+          </button>
+          <button type="button" class="qz-portal-card" data-portal="support">
+            <span>04 / SUPPORT</span>
+            <div>
+              <h3>建筑师支持</h3>
+              <p>IES 配光档与实地踏勘</p>
+            </div>
+          </button>
+        </div>
+
+        <div id="portal-detail" class="qz-portal-detail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- S6: Feather-Masked Architect & Curator Marquee -->
+    <section class="qz-marquee-section" aria-label="Architect Voices">
+      <div class="qz-container" style="margin-bottom: 32px; padding: 0 20px">
+        <span style="font-family: var(--qz-font-mono); font-size: 0.74rem; color: var(--qz-amber); letter-spacing: 0.12em" data-i18n="marqueeEyebrow">
+          ARCHITECTS &amp; CURATORS · 真实空间采用者
+        </span>
+      </div>
+
+      <div class="qz-marquee-mask">
+        <div class="qz-marquee-track">
+          <article class="qz-quote-card">
+            <p>“画廊与阅读室最怕头顶灯具露出亮斑。装上清昼 QZ-1 后，整片天棚像一层安静的宣纸天井，图纸再也没有过油光反光。”</p>
+            <div class="qz-quote-meta">
+              <div><strong>沈砚之</strong><span>筑墨建筑事务所主持建筑师 · 杭州</span></div>
+              <span>OCT 2026</span>
+            </div>
+          </article>
+
+          <article class="qz-quote-card">
+            <p>“晚上八点切换 2000K 纯琥珀之后，馆内读者的轻声交流和入睡节律明显沉静下来。这是第一套真正为深夜准备的建筑天光。”</p>
+            <div class="qz-quote-meta">
+              <div><strong>林昭宜</strong><span>南山独立艺术图书馆馆长 · 南京</span></div>
+              <span>NOV 2026</span>
+            </div>
+          </article>
+
+          <article class="qz-quote-card">
+            <p>“我们用高速相机拍过它的 1% 低亮度状态，依然是实打实的 DC 直流纯平曲线，没有任何低价高频频闪带来的隐形视疲劳。”</p>
+            <div class="qz-quote-meta">
+              <div><strong>周泊远</strong><span>复旦人因视觉实验室研究员 · 上海</span></div>
+              <span>NOV 2026</span>
+            </div>
+          </article>
+
+          <article class="qz-quote-card">
+            <p>“安装厚度只有 38mm，老宅茶室连吊顶龙骨都不用大动就能嵌进去，阴雨天坐在桌前像把庭院晴天的天光直接搬进了屋檐下。”</p>
+            <div class="qz-quote-meta">
+              <div><strong>陈清和</strong><span>草堂古籍修复工作室主理人 · 苏州</span></div>
+              <span>DEC 2026</span>
+            </div>
+          </article>
+
+          <!-- Duplicate set for seamless loop -->
+          <article class="qz-quote-card" aria-hidden="true">
+            <p>“画廊与阅读室最怕头顶灯具露出亮斑。装上清昼 QZ-1 后，整片天棚像一层安静的宣纸天井，图纸再也没有过油光反光。”</p>
+            <div class="qz-quote-meta">
+              <div><strong>沈砚之</strong><span>筑墨建筑事务所主持建筑师 · 杭州</span></div>
+              <span>OCT 2026</span>
+            </div>
+          </article>
+
+          <article class="qz-quote-card" aria-hidden="true">
+            <p>“晚上八点切换 2000K 纯琥珀之后，馆内读者的轻声交流和入睡节律明显沉静下来。这是第一套真正为深夜准备的建筑天光。”</p>
+            <div class="qz-quote-meta">
+              <div><strong>林昭宜</strong><span>南山独立艺术图书馆馆长 · 南京</span></div>
+              <span>NOV 2026</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: Charter Manifesto Letter + At-a-Glance Capability Typographic Stack -->
+    <section class="qz-night-stage">
+      <div class="qz-charter-wrap">
+        <h2 data-i18n="charterTitle">公义光学宪章：为什么不做靠高流明内卷的照明公司</h2>
+        <p data-i18n="charterP1">
+          现代室内办公楼与高密度住宅之所以普遍令人疲惫，并不是因为照明瓦数不够，而是商业评价标准长期只盯着“照度是否达标、成本是否最低”，却把刺眼蓝光峰值与高频频闪留给了使用者的神经系统。
+        </p>
+        <p data-i18n="charterP2">
+          清昼从成立第一天便把自身定位为长周期空间光学研究机构（Public Optical Lab）：每一块棱镜模块都会经历 4,000 小时的桌面纸感反射标定，确保白天还原天光通透、夜晚退守纯粹琥珀。
+        </p>
+        <p class="qz-charter-sig" data-i18n="charterSig">
+          —— 顾知衡 / 清昼光学实验室首席架构师 · 苏州
+        </p>
+      </div>
+    </section>
+
+    <section class="qz-glance">
+      <span class="qz-glance-eyebrow" data-i18n="glanceEyebrow">QZ-1 AT A GLANCE · 一览核心能力</span>
+      <div id="glance-list" class="qz-glance-list"></div>
+    </section>
+
+    <!-- S8: Pre-Order Pavilion Card + Dark Pill-Input Footer -->
+    <section id="order" class="qz-preorder-wrap">
+      <div class="qz-preorder-card">
+        <img
+          src="/src/assets/images/qingzhou_night_amber_1796928785927.jpg"
+          alt="预约清昼 QZ-1 光学样机"
+          referrerpolicy="no-referrer"
+          onerror="this.style.opacity='0.2'"
+        />
+        <div class="qz-preorder-content">
+          <h2 class="qz-section-h2" style="color: #fff" data-i18n="preorderTitle">
+            将清昼 QZ-1 带入你的书房或建筑事务所
+          </h2>
+          <p style="margin: 14px 0 26px; color: rgba(250, 244, 242, 0.85)" data-i18n="preorderSub">
+            首批次工程样板与桌面体验套组开放申领 · 附 30 天无忧实测期。
+          </p>
+          <button type="button" class="qz-cta-amber" style="height: 54px; padding: 0 28px" data-open-order data-i18n="heroCta">
+            预约工程样机
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="qz-footer">
+      <div class="qz-container qz-footer-grid">
+        <div>
+          <label
+            for="newsletter-email"
+            style="display: block; font-family: var(--qz-font-mono); font-size: 0.78rem; color: var(--qz-moonlight-muted); margin-bottom: 12px"
+            data-i18n="footerLabel"
+          >
+            订阅光学白皮书与下一批建站样板开放通知
+          </label>
+          <form id="newsletter-form" class="qz-newsletter-capsule" novalidate>
+            <input
+              id="newsletter-email"
+              type="email"
+              data-i18n-placeholder="footerPlaceholder"
+              placeholder="输入常用邮箱（例如 studio@domain.cn）"
+            />
+            <button type="submit" data-i18n="footerSubmit">登记接收</button>
+          </form>
+          <p
+            id="newsletter-status"
+            aria-live="polite"
+            style="margin: 10px 0 0; font-size: 0.82rem; min-height: 1.2em"
+          ></p>
+          <p style="margin-top: 28px; font-family: var(--qz-font-mono); font-size: 0.74rem; color: var(--qz-moonlight-muted)">
+            © 2026 QINGZHOU OPTICS LAB · SUZHOU · PUBLIC BENEFIT ARCHITECTURAL OPTICS
+          </p>
+        </div>
+
+        <div class="qz-footer-links">
+          <div>
+            <h4>Navigation</h4>
+            <ul>
+              <li><a href="#top" data-i18n="navHome">首页</a></li>
+              <li><a href="#magic-paper" data-i18n="navOptics">光学原理</a></li>
+              <li><a href="#night" data-i18n="railNight">暗夜琥珀</a></li>
+              <li><a href="#deep-dive" data-i18n="navSpecs">规格与问答</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Laboratory</h4>
+            <ul>
+              <li><a href="#charterTitle" onclick="document.querySelector('.qz-charter-wrap').scrollIntoView({behavior:'smooth'});return false;">光学宪章</a></li>
+              <li><a href="#order" data-open-order>预约样机箱</a></li>
+              <li><a href="#top">苏州光学测试间</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Film Modal -->
+    <div id="film-modal" class="qz-modal" role="dialog" aria-modal="true" aria-label="Field Film">
+      <div class="qz-modal__box qz-modal__box--dark">
+        <div style="display: flex; justify-content: space-between; align-items: start; gap: 16px">
+          <h3 style="margin: 0; font-family: var(--qz-font-serif); font-size: 1.8rem; font-weight: 400" data-i18n="modalFilmTitle">
+            QZ-1 苏州庭院天光实测短片概要
+          </h3>
+          <button
+            type="button"
+            data-close-modal
+            style="border: 1px solid var(--qz-hairline-dark); background: transparent; color: #fff; padding: 6px 12px; border-radius: 8px; cursor: pointer"
+          >
+            关闭
+          </button>
+        </div>
+        <img
+          src="/src/assets/images/qingzhou_film_atelier_1796928784867.jpg"
+          alt="实测短片帧画面"
+          referrerpolicy="no-referrer"
+          style="width: 100%; border-radius: 14px; margin: 18px 0"
+        />
+        <p style="margin: 0; color: var(--qz-moonlight-muted); line-height: 1.7" data-i18n="modalFilmDesc">
+          本片记录了 QZ-1 微棱镜模组在梅雨阴天与正午烈日两种极端采光条件下的桌面临界亮度曲线：通过内部多层折射腔把点光源打散为类似宣纸顶棚的漫反射面光。
+        </p>
+      </div>
+    </div>
+
+    <!-- Reservation Kit Modal -->
+    <div id="order-modal" class="qz-modal" role="dialog" aria-modal="true" aria-label="Order Kit">
+      <div class="qz-modal__box">
+        <div style="display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 18px">
+          <h3 style="margin: 0; font-family: var(--qz-font-serif); font-size: 1.85rem; font-weight: 400" data-i18n="modalOrderTitle">
+            预约 QZ-1 光学样机与勘测套装
+          </h3>
+          <button
+            type="button"
+            data-close-modal
+            style="border: 1px solid var(--qz-hairline-light); background: transparent; padding: 6px 12px; border-radius: 8px; cursor: pointer"
+          >
+            关闭
+          </button>
+        </div>
+
+        <form id="order-form" style="display: flex; flex-direction: column; gap: 12px">
+          <button type="button" class="qz-kit-option is-selected">
+            <div>
+              <strong>便携式 300×600mm 桌面光学测光箱</strong>
+              <div style="font-size: 0.82rem; opacity: 0.72">含完整 2000K 纯琥珀灯带 + 黄铜旋钮调光器</div>
+            </div>
+            <span style="font-family: var(--qz-font-mono); font-weight: 600">¥1,800 押金试用</span>
+          </button>
+
+          <button type="button" class="qz-kit-option">
+            <div>
+              <strong>600×1200mm 标准建筑天窗模组（含吊装配件）</strong>
+              <div style="font-size: 0.82rem; opacity: 0.72">适合个人书房 / 独立设计师工作室实装</div>
+            </div>
+            <span style="font-family: var(--qz-font-mono); font-weight: 600">¥6,400 / 套</span>
+          </button>
+
+          <input
+            type="text"
+            required
+            placeholder="联系人与事务所 / 书房地址（例如：苏州姑苏区十梓街 42 号）"
+            style="margin-top: 6px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--qz-hairline-light); background: #fff"
+          />
+
+          <button type="submit" class="qz-cta-amber" style="height: 50px; margin-top: 4px" data-i18n="modalOrderConfirm">
+            提交预约申领
+          </button>
+          <p id="order-feedback" aria-live="polite" style="margin: 4px 0 0; font-size: 0.88rem; color: #2f5e41"></p>
+        </form>
+      </div>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

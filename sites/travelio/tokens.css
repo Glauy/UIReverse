@@ -1,29 +1,73 @@
-/*
- * Extracted Design Tokens from Travelio (https://travelio-wbs.framer.website/)
- * Crisp white editorial ground, soft structural slate, warm charcoal ink,
- * signature 5-pastel category spectrum, sunlit amber accent, and mixed sans + italic serif.
- */
+/* ==========================================================================
+   MERIDIAN FIELD (Travelio Divergence) — Design Tokens
+   Extracted & derived from live Travelio UX/UI DNA:
+   Crisp #ffffff canvas, soft #f7f7f7 surface, #1a1a17 charcoal ink,
+   #5e5e5e muted ink, 5 pastel swatch surfaces (#ffdfcd, #fedbe5, #fff6c7,
+   #d2e6f6, #e6f4ea), monumental mixed sans + italic serif scale (up to 150px),
+   100px/50%/30px/20px radii, and smooth 450ms kinetic cubic easing.
+   ========================================================================== */
+
 :root {
-  --tr-canvas: #ffffff;
-  --tr-surface: #f7f7f7;
-  --tr-ink: #1a1a17;
-  --tr-ink-muted: #5e5e5e;
-  --tr-ink-subtle: rgba(26, 26, 23, 0.52);
-  --tr-border: rgba(26, 26, 23, 0.10);
-  --tr-border-strong: rgba(26, 26, 23, 0.24);
+  /* Core Surfaces & Ink */
+  --bg-page: #ffffff;
+  --bg-soft: #f7f7f7;
+  --bg-elevated: #ffffff;
+  --bg-ink: #1a1a17;
+  --bg-sky-top: #dcebfb;
+  --bg-sky-mid: #eef5fc;
 
-  /* Signature Travelio Pastel Discipline Swatches */
-  --tr-peach: #ffdfcd;
-  --tr-blush: #fedbe5;
-  --tr-butter: #fff6c7;
-  --tr-sky: #d2e6f6;
-  --tr-mist: #eff3ee;
+  --fg-primary: #1a1a17;
+  --fg-muted: #5e5e5e;
+  --fg-subtle: #8c8c85;
+  --fg-inverse: #ffffff;
 
-  --tr-accent: #fa8f21;
-  --tr-accent-hover: #e0780c;
+  /* Signature Pastel Swatch Quartet + Focal Accents */
+  --pastel-peach: #ffdfcd;
+  --pastel-blush: #fedbe5;
+  --pastel-butter: #fff6c7;
+  --pastel-sky: #d2e6f6;
+  --pastel-sage: #e4f2e7;
 
-  --tr-font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
-  --tr-font-serif: "Fraunces", "Noto Serif SC", Georgia, serif;
-  --tr-font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --tr-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --accent-amber: #fa8f21;
+  --accent-magenta: #d82d7e;
+  --border-hairline: rgba(26, 26, 23, 0.12);
+  --border-medium: rgba(26, 26, 23, 0.2);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-serif: "Source Serif 4", "Noto Serif SC", Georgia, serif;
+
+  /* Type Scale (Monumental Travelio Ratios: 150px -> 13px) */
+  --text-mega: clamp(4.5rem, 11vw, 9.375rem);      /* ~150px */
+  --text-hero: clamp(3rem, 7.8vw, 7.25rem);        /* ~116px */
+  --text-display: clamp(2.35rem, 5.2vw, 4.75rem);  /* ~76px */
+  --text-section: clamp(2rem, 3.8vw, 3.375rem);    /* ~54px */
+  --text-title-lg: clamp(1.5rem, 2.3vw, 2.125rem); /* ~34px */
+  --text-title-md: clamp(1.25rem, 1.7vw, 1.5rem);  /* ~24px */
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-caption: 0.875rem;
+  --text-micro: 0.8125rem;
+
+  /* Spacing Rhythm */
+  --container-max: 1360px;
+  --page-gutter: clamp(1.25rem, 3.6vw, 3rem);
+  --section-gap: clamp(5.5rem, 10vw, 9.5rem);
+
+  /* Radii (Reference System: 100px pills, 50% medallions, 30px cards, 20px insets) */
+  --radius-pill: 100px;
+  --radius-circle: 50%;
+  --radius-card: 30px;
+  --radius-inset: 20px;
+
+  /* Soft Ambient Elevation */
+  --shadow-soft: 0 18px 46px rgba(26, 26, 23, 0.06);
+  --shadow-card: 0 24px 60px rgba(26, 26, 23, 0.08);
+
+  /* Motion & Kinetic Timing */
+  --ease-kinetic: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-roll: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-flip: 380ms;
+  --dur-roll: 620ms;
+  --dur-marquee: 38s;
 }

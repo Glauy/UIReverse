@@ -12,14 +12,18 @@ import {
   X,
 } from 'lucide-react';
 import sitesData from './data/sites.json';
-import {SiteDetailDrawer, type SiteEntry} from './components/SiteDetailDrawer';
+import designPointsData from './data/design-points.json';
+import {SiteDetailPage, type SiteEntry} from './components/SiteDetailPage';
 import {SitePreviewThumbnail} from './components/SitePreviewThumbnail';
+import {DesignPointsView} from './components/DesignPointsView';
+import {DesignPointModal, type DesignPointEntry} from './components/DesignPointModal';
 
 type CategoryId = 'all' | 'editorial' | 'spatial' | 'saas' | 'hardware';
 type ThemeId = 'atelier' | 'swiss' | 'botanical';
 type ColorMode = 'light' | 'dark';
 
 const SITES = sitesData as SiteEntry[];
+const DESIGN_POINTS = designPointsData as DesignPointEntry[];
 
 const THEMES: {id: ThemeId; zh: string; en: string}[] = [
   {id: 'atelier', zh: '手札', en: 'Atelier'},
@@ -42,17 +46,26 @@ const CATEGORY_MAP: Record<string, Exclude<CategoryId, 'all'>> = {
   brightpath: 'spatial',
   'brightpath-timbre': 'spatial',
   travelio: 'spatial',
+  goodgarms: 'spatial',
   super: 'saas',
   bannerbear: 'saas',
   clay: 'saas',
   synthesia: 'saas',
   zentry: 'saas',
+  notion: 'saas',
+  'notion-cineboard': 'saas',
+  ui8: 'saas',
+  'ui8-typepress': 'saas',
   daylight: 'hardware',
+  'daylight-qingzhou': 'hardware',
   vonder: 'hardware',
   niceunderground: 'hardware',
   myhealthprac: 'hardware',
   radiant: 'hardware',
   visaro: 'hardware',
+  northeasttomato: 'spatial',
+  ysabella: 'editorial',
+  provence: 'spatial',
 };
 
 const CATEGORIES: {id: CategoryId; zh: string; en: string}[] = [
@@ -96,10 +109,11 @@ export default function App() {
 
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryId>('all');
-  const [viewMode, setViewMode] = useState<'gallery' | 'index'>('gallery');
+  const [viewMode, setViewMode] = useState<'gallery' | 'index' | 'design-points'>('gallery');
   const [thumbMode, setThumbMode] = useState<'hero' | 'cover'>('hero');
   const [activeDetailSite, setActiveDetailSite] = useState<SiteEntry | null>(null);
   const [activePreview, setActivePreview] = useState<SiteEntry | null>(null);
+  const [activeDesignPoint, setActiveDesignPoint] = useState<DesignPointEntry | null>(null);
   const [viewportMode, setViewportMode] = useState<'desktop' | 'mobile'>('desktop');
   const [showGuide, setShowGuide] = useState(false);
 
@@ -171,21 +185,52 @@ export default function App() {
     });
   }, [query, category]);
 
+  const designPointsBySite = useMemo(() => {
+    const map = new Map<string, DesignPointEntry[]>();
+    DESIGN_POINTS.forEach((dp) => {
+      const list = map.get(dp.sourceSiteSlug) ?? [];
+      list.push(dp);
+      map.set(dp.sourceSiteSlug, list);
+    });
+    return map;
+  }, []);
+
+  const siteBySlug = useMemo(() => {
+    const map = new Map<string, SiteEntry>();
+    SITES.forEach((s) => map.set(s.slug, s));
+    return map;
+  }, []);
+
+  const openSiteDetail = (site: SiteEntry) => {
+    setActiveDetailSite(site);
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  };
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setActivePreview(null);
-        setActiveDetailSite(null);
-        setShowGuide(false);
+        if (activePreview) {
+          setActivePreview(null);
+        } else if (activeDesignPoint) {
+          setActiveDesignPoint(null);
+        } else if (showGuide) {
+          setShowGuide(false);
+        } else if (activeDetailSite) {
+          setActiveDetailSite(null);
+        }
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [activePreview, activeDesignPoint, showGuide, activeDetailSite]);
 
-  const jumpToArchive = (mode: 'gallery' | 'index') => {
+  const jumpToArchive = (mode: 'gallery' | 'index' | 'design-points') => {
+    setActiveDetailSite(null);
     setViewMode(mode);
-    document.getElementById('archive')?.scrollIntoView({behavior: 'smooth'});
+    const targetId = mode === 'design-points' ? 'design-points' : 'archive';
+    setTimeout(() => {
+      document.getElementById(targetId)?.scrollIntoView({behavior: 'smooth'});
+    }, 0);
   };
 
   return (
@@ -196,6 +241,7 @@ export default function App() {
           {/* Zone 1: Single-line Wordmark */}
           <a
             href="#top"
+            onClick={() => setActiveDetailSite(null)}
             className="text-lg font-bold tracking-tight text-[var(--ds-ink)] lowercase whitespace-nowrap shrink-0"
           >
             ui-reverse
@@ -209,16 +255,29 @@ export default function App() {
             <button
               type="button"
               onClick={() => jumpToArchive('gallery')}
-              className="cursor-pointer hover:text-[var(--ds-ink)] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+              className={`cursor-pointer hover:text-[var(--ds-ink)] hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
+                !activeDetailSite && viewMode === 'gallery' ? 'text-[var(--ds-ink)] underline' : ''
+              }`}
             >
               {isZh ? '作品画廊' : 'Gallery'}
             </button>
             <button
               type="button"
               onClick={() => jumpToArchive('index')}
-              className="cursor-pointer hover:text-[var(--ds-ink)] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+              className={`cursor-pointer hover:text-[var(--ds-ink)] hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
+                !activeDetailSite && viewMode === 'index' ? 'text-[var(--ds-ink)] underline' : ''
+              }`}
             >
               {isZh ? '索引目录' : 'Index Ledger'}
+            </button>
+            <button
+              type="button"
+              onClick={() => jumpToArchive('design-points')}
+              className={`cursor-pointer hover:text-[var(--ds-ink)] hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
+                !activeDetailSite && viewMode === 'design-points' ? 'text-[var(--ds-ink)] underline' : ''
+              }`}
+            >
+              {isZh ? '设计点' : 'Design Points'}
             </button>
             <button
               type="button"
@@ -302,6 +361,33 @@ export default function App() {
       </header>
 
       <main className="mx-auto max-w-[1380px] px-5 pb-24 pt-10 lg:px-10 lg:pt-14">
+        {activeDetailSite ? (
+          <SiteDetailPage
+            site={activeDetailSite}
+            siteIndex={siteOrderMap.get(activeDetailSite.slug) ?? 0}
+            categoryLabel={getCategoryLabel(getSiteCategory(activeDetailSite.slug), isZh)}
+            isZh={isZh}
+            siblings={siblingsMap.get(normalizeRefUrl(activeDetailSite.referenceUrl)) ?? []}
+            designPoints={designPointsBySite.get(activeDetailSite.slug) ?? []}
+            onBack={() => setActiveDetailSite(null)}
+            onOpenPreview={(site) => {
+              setViewportMode('desktop');
+              setActivePreview(site);
+            }}
+            onSelectSite={(site) => openSiteDetail(site)}
+            onFilterByReference={(refUrl) => {
+              setViewMode('gallery');
+              setCategory('all');
+              setQuery(normalizeRefUrl(refUrl));
+              setActiveDetailSite(null);
+              setTimeout(() => {
+                document.getElementById('archive')?.scrollIntoView({behavior: 'smooth'});
+              }, 0);
+            }}
+            onOpenDesignPoint={(dp) => setActiveDesignPoint(dp)}
+          />
+        ) : (
+          <>
         {/* Clean Editorial Masthead */}
         <section className="border-b border-[var(--ds-border)] pb-9">
           <p className="text-xs font-semibold tracking-wider text-[var(--ds-accent)]">
@@ -337,11 +423,34 @@ export default function App() {
                 <strong className="font-code text-lg font-semibold text-[var(--ds-ink)]">04</strong>{' '}
                 {isZh ? '大设计谱系' : 'Design Genres'}
               </span>
+              <span aria-hidden="true">·</span>
+              <button
+                type="button"
+                onClick={() => jumpToArchive('design-points')}
+                className="cursor-pointer hover:text-[var(--ds-accent)]"
+              >
+                <strong className="font-code text-lg font-semibold text-[var(--ds-ink)]">
+                  {String(DESIGN_POINTS.length).padStart(2, '0')}
+                </strong>{' '}
+                {isZh ? '个可复用设计点' : 'Design Points'}
+              </button>
             </div>
           </div>
         </section>
 
-        {/* Scalable Discovery & View Controls */}
+        {/* Conditional Design Points Dimension View vs Existing Sites Gallery/Index */}
+        {viewMode === 'design-points' ? (
+          <DesignPointsView
+            designPoints={DESIGN_POINTS}
+            isZh={isZh}
+            onSelectDesignPoint={(dp) => setActiveDesignPoint(dp)}
+            onOpenSourceSite={(slug) => {
+              const target = siteBySlug.get(slug);
+              if (target) openSiteDetail(target);
+            }}
+          />
+        ) : (
+        /* Scalable Discovery & View Controls */
         <section id="archive" className="pt-7">
           <div className="flex flex-col justify-between gap-4 border-b border-[var(--ds-border)] pb-5 lg:flex-row lg:items-center">
             {/* Clean Unboxed Typographic Category Tabs */}
@@ -474,7 +583,7 @@ export default function App() {
                     {/* First-Screen Desktop Viewport / Poster Frame */}
                     <button
                       type="button"
-                      onClick={() => setActiveDetailSite(site)}
+                      onClick={() => openSiteDetail(site)}
                       className="block w-full cursor-pointer overflow-hidden rounded-[var(--ds-radius-frame)] border border-[var(--ds-border)] bg-[var(--ds-surface)] text-left transition-colors duration-200 group-hover:border-[var(--ds-border-strong)] focus-visible:outline-2 focus-visible:outline-[var(--ds-accent)]"
                     >
                       <SitePreviewThumbnail site={site} title={title} mode={thumbMode} />
@@ -512,7 +621,7 @@ export default function App() {
                     <h2 className="mt-1.5 text-lg font-bold tracking-tight text-[var(--ds-ink)]">
                       <button
                         type="button"
-                        onClick={() => setActiveDetailSite(site)}
+                        onClick={() => openSiteDetail(site)}
                         className="cursor-pointer text-left transition-colors group-hover:text-[var(--ds-accent)] line-clamp-1"
                       >
                         {title}
@@ -526,7 +635,7 @@ export default function App() {
                     <div className="mt-3.5 flex items-center justify-between border-t border-[var(--ds-border)] pt-3 text-xs">
                       <button
                         type="button"
-                        onClick={() => setActiveDetailSite(site)}
+                        onClick={() => openSiteDetail(site)}
                         className="cursor-pointer font-medium text-[var(--ds-ink)] hover:text-[var(--ds-accent)]"
                       >
                         {isZh ? '详情与分析报告 →' : 'Details & Report →'}
@@ -574,7 +683,7 @@ export default function App() {
                         <td className="py-3.5 pr-6 font-semibold text-[var(--ds-ink)]">
                           <button
                             type="button"
-                            onClick={() => setActiveDetailSite(site)}
+                            onClick={() => openSiteDetail(site)}
                             className="cursor-pointer text-left hover:text-[var(--ds-accent)]"
                           >
                             {title}
@@ -598,7 +707,7 @@ export default function App() {
                           <div className="inline-flex items-center gap-4 text-xs">
                             <button
                               type="button"
-                              onClick={() => setActiveDetailSite(site)}
+                              onClick={() => openSiteDetail(site)}
                               className="cursor-pointer font-medium text-[var(--ds-ink)] hover:text-[var(--ds-accent)]"
                             >
                               {isZh ? '详情' : 'Details'}
@@ -632,32 +741,19 @@ export default function App() {
             </div>
           )}
         </section>
+        )}
+          </>
+        )}
       </main>
 
-      {/* Unified Detail & Metadata Dossier Drawer */}
-      <SiteDetailDrawer
-        site={activeDetailSite}
-        siteIndex={activeDetailSite ? (siteOrderMap.get(activeDetailSite.slug) ?? 0) : 0}
-        categoryLabel={
-          activeDetailSite ? getCategoryLabel(getSiteCategory(activeDetailSite.slug), isZh) : ''
-        }
+      {/* Interactive Design Point Region Modal */}
+      <DesignPointModal
+        designPoint={activeDesignPoint}
         isZh={isZh}
-        siblings={
-          activeDetailSite
-            ? (siblingsMap.get(normalizeRefUrl(activeDetailSite.referenceUrl)) ?? [])
-            : []
-        }
-        onClose={() => setActiveDetailSite(null)}
-        onOpenPreview={(site) => {
-          setViewportMode('desktop');
-          setActivePreview(site);
-        }}
-        onSelectSite={(site) => setActiveDetailSite(site)}
-        onFilterByReference={(refUrl) => {
-          setCategory('all');
-          setQuery(normalizeRefUrl(refUrl));
-          setActiveDetailSite(null);
-          document.getElementById('archive')?.scrollIntoView({behavior: 'smooth'});
+        onClose={() => setActiveDesignPoint(null)}
+        onOpenSourceSite={(slug) => {
+          const target = siteBySlug.get(slug);
+          if (target) openSiteDetail(target);
         }}
       />
 

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design Point · 线性遮罩对比滑拭台 + 无边框三栏支柱</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --swipe: 54%;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #faf4f2;
+        color: #18190f;
+        font-family: "Noto Sans SC", system-ui, sans-serif;
+      }
+      .shell {
+        width: min(1140px, 100%);
+        margin: 0 auto;
+        padding: clamp(28px, 4.5vw, 56px) clamp(20px, 4vw, 48px);
+      }
+      h2 {
+        margin: 0 0 22px;
+        font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+        font-size: clamp(1.85rem, 3.3vw, 3rem);
+        font-weight: 300;
+        line-height: 1.05;
+        letter-spacing: -0.025em;
+      }
+      .wipe-stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        max-height: 500px;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(24, 25, 15, 0.12);
+        cursor: ew-resize;
+        user-select: none;
+        background: #1a1b16;
+      }
+      .layer {
+        position: absolute;
+        inset: 0;
+      }
+      .layer img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .layer-glare {
+        z-index: 2;
+        -webkit-mask-image: linear-gradient(to right, #000 var(--swipe), transparent calc(var(--swipe) + 6%));
+        mask-image: linear-gradient(to right, #000 var(--swipe), transparent calc(var(--swipe) + 6%));
+      }
+      .layer-glare img {
+        filter: brightness(1.14) contrast(1.24) saturate(0.55) hue-rotate(178deg);
+      }
+      .layer-glare::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 38% 35%, rgba(235, 246, 255, 0.44), rgba(145, 190, 225, 0.2) 56%, transparent 78%);
+      }
+      .divider {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: var(--swipe);
+        z-index: 4;
+        width: 2px;
+        background: #fff;
+        box-shadow: 0 0 18px rgba(0, 0, 0, 0.45);
+        pointer-events: none;
+      }
+      .handle {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #e88914;
+        color: #18190f;
+        border: 2px solid #fff;
+        display: grid;
+        place-items: center;
+        font-family: "IBM Plex Mono", monospace;
+        font-weight: 700;
+      }
+      .tag {
+        position: absolute;
+        bottom: 14px;
+        z-index: 3;
+        padding: 5px 11px;
+        border-radius: 7px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.72rem;
+        font-weight: 600;
+        backdrop-filter: blur(8px);
+      }
+      .tag--l {
+        left: 14px;
+        background: rgba(20, 32, 46, 0.74);
+        color: #cfe4f5;
+      }
+      .tag--r {
+        right: 14px;
+        background: rgba(24, 25, 15, 0.74);
+        color: #ffcf87;
+      }
+      .pillars {
+        margin-top: 32px;
+        padding-top: 28px;
+        border-top: 1px solid rgba(24, 25, 15, 0.12);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+      }
+      .pillar-id {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #e88914;
+      }
+      .pillars h3 {
+        margin: 8px 0 6px;
+        font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+        font-size: 1.42rem;
+        font-weight: 400;
+      }
+      .pillars p {
+        margin: 0;
+        font-size: 0.88rem;
+        color: rgba(24, 25, 15, 0.72);
+        line-height: 1.6;
+      }
+      @media (max-width: 720px) {
+        .pillars {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <h2>线性遮罩擦拭台 · 6500K 眩光对比 Ra 98.5 纸面天光</h2>
+
+      <div id="stage" class="wipe-stage">
+        <div class="layer">
+          <img
+            src="/src/assets/images/qingzhou_paper_reading_1796928785880.jpg"
+            alt="QZ-1 漫反射无眩光阅读"
+            referrerpolicy="no-referrer"
+            onerror="this.style.opacity='0.25'"
+          />
+        </div>
+        <div class="layer layer-glare">
+          <img
+            src="/src/assets/images/qingzhou_paper_reading_1796928785880.jpg"
+            alt="传统 6500K 眩光模拟"
+            referrerpolicy="no-referrer"
+            onerror="this.style.opacity='0.25'"
+          />
+        </div>
+        <div class="divider"><span class="handle">⇄</span></div>
+        <span class="tag tag--l">普通 6500K LED · 镜面反光</span>
+        <span class="tag tag--r">QZ-1 微棱镜 · 零眩光</span>
+      </div>
+
+      <section class="pillars" aria-label="Borderless Pillars">
+        <article>
+          <span class="pillar-id">01 · 无边框排版</span>
+          <h3>零盒框呼吸留白</h3>
+          <p>严格取消三栏任何边框与圆角背景板，仅靠 1px 顶线与间距建构高定秩序。</p>
+        </article>
+        <article>
+          <span class="pillar-id">02 · 线性遮罩交互</span>
+          <h3>指针即拖即显</h3>
+          <p>以 CSS `--swipe` 变量驱动 `linear-gradient` 遮罩擦拭，无需高耗能 Canvas 重绘。</p>
+        </article>
+        <article>
+          <span class="pillar-id">03 · 全光谱显色</span>
+          <h3>纸感读物零高光</h3>
+          <p>右半侧棉纸图纸维持真实材质纹理与暖调对比，直击长时间伏案痛点。</p>
+        </article>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var stage = document.getElementById('stage');
+        var dragging = false;
+        function update(x) {
+          var rect = stage.getBoundingClientRect();
+          var pct = Math.max(4, Math.min(96, ((x - rect.left) / rect.width) * 100));
+          document.documentElement.style.setProperty('--swipe', pct.toFixed(1) + '%');
+        }
+        stage.addEventListener('pointerdown', function (e) {
+          dragging = true;
+          stage.setPointerCapture(e.pointerId);
+          update(e.clientX);
+        });
+        stage.addEventListener('pointermove', function (e) {
+          if (dragging) update(e.clientX);
+        });
+        stage.addEventListener('pointerup', function () {
+          dragging = false;
+        });
+      })();
+    </script>
+  </body>
+</html>

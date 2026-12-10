@@ -1,0 +1,56 @@
+/* ==========================================================================
+   SHIYING 拾影集 (Good Garms Divergence) — Design Tokens
+   Extracted verbatim from Good Garms CSS variable architecture:
+   --floral-white (#fefaf1), --off-white (#fefdfb), --papaya-whip (#fcefd5),
+   --wheat (#fae5b9), --seashell (#fcebe3), --indigo (#3e012f),
+   --dark-slate-grey (#00574e), --red (#c23a51), and bold editorial serif
+   paired with tracked uppercase utility CTAs.
+   ========================================================================== */
+
+:root {
+  /* Reference Brand Color Tokens */
+  --floral-white: #fefaf1;
+  --off-white: #fefdfb;
+  --papaya-whip: #fcefd5;
+  --wheat: #fae5b9;
+  --seashell: #fcebe3;
+  --indigo: #3e012f;
+  --indigo-65: rgba(62, 1, 47, 0.65);
+  --indigo-75: rgba(62, 1, 47, 0.75);
+  --dark-slate-grey: #00574e;
+  --red: #c23a51;
+  --black: #000000;
+  --black-75: rgba(0, 0, 0, 0.75);
+  --black-54: rgba(0, 0, 0, 0.54);
+  --black-10: rgba(0, 0, 0, 0.10);
+  --black-6: rgba(0, 0, 0, 0.06);
+  --white-75: rgba(255, 255, 255, 0.75);
+
+  /* Typography */
+  --font-display: "Fraunces", "Source Serif 4", "Noto Serif SC", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+
+  /* Scale */
+  --text-hero: clamp(2.85rem, 6vw, 5.4rem);
+  --text-display: clamp(2.2rem, 4.4vw, 3.8rem);
+  --text-heading-md: clamp(1.45rem, 2.3vw, 2rem);
+  --text-title: 1.25rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-micro: 0.75rem;
+
+  /* Spacing & Layout */
+  --container-max: 1320px;
+  --gutter: clamp(1.25rem, 3.5vw, 3rem);
+  --section-pad: clamp(4.25rem, 7.5vw, 6.75rem);
+
+  /* Radii (Reference System: 0.75rem cards/CTAs, 48px pills, 0.25rem tags) */
+  --radius-card: 0.75rem;
+  --radius-pill: 48px;
+  --radius-tag: 0.25rem;
+
+  /* Motion */
+  --ease-gg: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --dur-hover: 0.25s;
+  --dur-crossfade: 0.35s;
+}

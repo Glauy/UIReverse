@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XIANGTANG 象糖造物 · 独立数字文创与趣味交互设计工作室</title>
+    <meta
+      name="description"
+      content="XIANGTANG 象糖造物专注品牌 IP 贴纸、轻快设计系统与充满故事感的趣味网页互动。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+SC:wght@500;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Zero Top Navbar preserved; corner minimalist toggle -->
+    <button type="button" id="xt-lang-btn" class="xt-corner-lang">EN</button>
+
+    <!-- S1: Full-Screen Tilted Sticker-Collage Hero Stage -->
+    <section class="xt-hero" aria-label="Hero studio stage">
+      <div class="xt-collage-stage">
+        <div id="xt-portrait" class="xt-portrait-sticker" tabindex="0">
+          <div class="xt-dialogue" data-zh="欢迎来到象糖的奇思数字乐园 ✨" data-en="welcome to my playful digital world ✨">
+            欢迎来到象糖的奇思数字乐园 ✨
+          </div>
+          <img
+            src="/src/assets/images/xiangtang_playful_studio_desk_1796933057964.jpg"
+            alt="象糖造物主理人在多彩贴纸与印品工作台"
+            referrerpolicy="no-referrer"
+            onerror="this.style.opacity='0.25'"
+          />
+          <div class="xt-portrait-cap" data-zh="象糖 · 成都 / 上海" data-en="XIANGTANG STUDIO">象糖 · 成都 / 上海</div>
+        </div>
+
+        <div class="xt-title-card">
+          <h1 class="xt-h1">
+            <span data-zh="象糖造物是一间痴迷于" data-en="Xiangtang is a playful studio crafting ">象糖造物是一间痴迷于</span>
+            <span class="xt-highlight" data-zh="故事感" data-en="storytelling">故事感</span>
+            <span class="xt-inline-doodle" aria-hidden="true">
+              <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+                <path d="M17 2L20.5 13.5L32 17L20.5 20.5L17 32L13.5 20.5L2 17L13.5 13.5L17 2Z" fill="#bfff00" stroke="#231f1e" stroke-width="2" />
+              </svg>
+            </span>
+            <span data-zh="与" data-en="and ">与</span>
+            <span class="xt-highlight" data-zh="奇思交互" data-en="whimsical experiences">奇思交互</span>
+            <span data-zh="的数字设计与贴纸实验室。" data-en="for indie brands.">的数字设计与贴纸实验室。</span>
+          </h1>
+        </div>
+
+        <button type="button" id="xt-sticky-note" class="xt-sticky-note" title="Click to cycle note">
+          <span class="xt-sticky-label" data-zh="桌面便利贴（点击翻页）" data-en="Sticky Note (Click)">桌面便利贴（点击翻页）</span>
+          <span id="xt-sticky-text">正在鼓捣：成都茶饮季立体贴纸包 &amp; 会打招呼的 404 怪兽</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- S2: Continuous Hover-Pausing Cobalt Category Marquee Filter Ribbon -->
+    <div class="xt-filter-ribbon" role="region" aria-label="Category filter marquee">
+      <div id="xt-marquee-track" class="xt-marquee-track"></div>
+    </div>
+
+    <!-- S3: Dense Asymmetric Bright Bento Grid -->
+    <main id="work" class="xt-work-wrap">
+      <div class="xt-active-bar">
+        <span id="xt-filter-status"></span>
+        <button type="button" id="xt-reset-btn" class="xt-reset-btn" hidden data-zh="显示全部作品 ✕" data-en="Reset Filter ✕">显示全部作品 ✕</button>
+      </div>
+      <div id="xt-bento-grid" class="xt-bento-grid"></div>
+    </main>
+
+    <!-- S4: Minimalist Bracket Nav & Late-Night Colophon Footer -->
+    <footer class="xt-footer">
+      <nav class="xt-bracket-nav" aria-label="Footer directory">
+        <span>[</span>
+        <button type="button" class="xt-bracket-link is-active" data-drawer="work" data-zh="作品" data-en="work">作品</button>
+        <span>|</span>
+        <button type="button" class="xt-bracket-link" data-drawer="garden" data-zh="灵感苗圃" data-en="garden">灵感苗圃</button>
+        <span>|</span>
+        <button type="button" class="xt-bracket-link" data-drawer="about" data-zh="关于象糖" data-en="about">关于象糖</button>
+        <span>|</span>
+        <button type="button" class="xt-bracket-link" data-drawer="contact" data-zh="联系" data-en="contact">联系</button>
+        <span>]</span>
+      </nav>
+
+      <div id="xt-studio-drawer" class="xt-studio-drawer" hidden>
+        <h3 id="xt-drawer-title" style="margin:0 0 8px;font-family:var(--xt-font-display);"></h3>
+        <p id="xt-drawer-copy" style="margin:0;color:var(--xt-ink-soft);"></p>
+      </div>
+
+      <div class="xt-colophon">
+        <div data-zh="由无数次深夜推翻草稿、调色盘和一点点过度思考拼贴而成" data-en="designed and built with a lot of overthinking and late nights">
+          由无数次深夜推翻草稿、调色盘和一点点过度思考拼贴而成
+        </div>
+        <div>say hello! <strong>hello@xiangtang.studio</strong> · © 2026 XIANGTANG STUDIO</div>
+        <div><span class="xt-commit-tag">Are.na · Source · Last commit: 2e12796</span></div>
+      </div>
+    </footer>
+
+    <!-- Project Sticker Modal -->
+    <div id="xt-modal-backdrop" class="xt-modal-backdrop" hidden>
+      <div class="xt-modal" role="dialog" aria-modal="true" aria-labelledby="xt-modal-title">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+          <span id="xt-modal-cat" class="xt-card-meta" style="color:var(--xt-cobalt);font-weight:700;"></span>
+          <button type="button" id="xt-close-modal" class="xt-reset-btn">✕</button>
+        </div>
+        <h2 id="xt-modal-title" class="xt-card-title" style="margin-top:8px;"></h2>
+        <img id="xt-modal-img" src="" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+        <p id="xt-modal-desc" style="margin:0;color:var(--xt-ink-soft);"></p>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

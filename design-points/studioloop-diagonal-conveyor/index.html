@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · Diagonal Tactile Artifact Conveyor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f1e6;
+      --ink: #241e18;
+      --muted: #6c6155;
+      --accent: #9c4221;
+      --line: rgba(36, 30, 24, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Plus Jakarta Sans", "PingFang SC", sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Subtle bottom-right stage control */
+    .dp-float-ctrl {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 6;
+      display: inline-flex;
+      gap: 0.45rem;
+      padding: 0.3rem;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background: rgba(246, 241, 230, 0.92);
+      backdrop-filter: blur(8px);
+    }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fffaf0;
+      color: var(--ink);
+      padding: 0.28rem 0.65rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.is-active {
+      background: var(--ink);
+      color: var(--bg);
+      border-color: var(--ink);
+    }
+
+    .stage {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .center-copy {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      background: rgba(246, 241, 230, 0.86);
+      backdrop-filter: blur(8px);
+      padding: 1.5rem 2.25rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      max-width: 440px;
+      pointer-events: none;
+    }
+    .center-copy h1 {
+      margin: 0;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 500;
+      line-height: 1.1;
+    }
+    .center-copy p {
+      margin: 0.6rem 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Diagonal Belt (-18deg) */
+    .belt-wrap {
+      position: absolute;
+      inset: -35%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.2rem;
+      transform: rotate(-16deg);
+    }
+    .belt-track {
+      display: flex;
+      gap: 1.2rem;
+      width: max-content;
+      animation: slideLeft 28s linear infinite;
+    }
+    .belt-track.is-reverse {
+      animation-name: slideRight;
+      animation-duration: 32s;
+    }
+    .stage:hover .belt-track,
+    .stage.is-paused .belt-track {
+      animation-play-state: paused;
+    }
+    @keyframes slideLeft {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    @keyframes slideRight {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+    .tile {
+      width: 158px;
+      height: 196px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #fffaf0;
+      box-shadow: 0 10px 24px rgba(36, 30, 24, 0.08);
+      transition: transform 0.25s ease;
+      cursor: pointer;
+    }
+    .tile:hover {
+      transform: scale(1.06) rotate(2deg);
+    }
+    .tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .belt-track { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="belt-wrap" id="belts"></div>
+    <div class="center-copy">
+      <h1 id="captionTitle">时间与活菌的对角传送带</h1>
+      <p id="captionSub">悬停任意实物即停，点击可检视对应批次</p>
+    </div>
+    <div class="dp-float-ctrl">
+      <button class="btn is-active" id="pauseBtn" type="button">暂停 / Play</button>
+      <button class="btn" id="dirBtn" type="button">方向切换</button>
+    </div>
+  </div>
+
+  <script>
+    const ARTIFACTS = [
+      { title: '琥珀玻璃罐 · 桂花甜酒曲', src: '/src/assets/images/ferment_jar_amber_1796781204150.jpg' },
+      { title: '粗陶发酵钵 · 十二月味增', src: '/src/assets/images/ferment_crock_stoneware_1796781203721.jpg' },
+      { title: '洛神花果醋 · 双次浸渍', src: '/src/assets/images/ferment_hibiscus_shrub_1796781217685.jpg' },
+      { title: '木桶制曲室 · 杉木温控', src: '/src/assets/images/ferment_koji_cedar_1796781204776.jpg' },
+      { title: '黑蒜豆豉酱 · 90天陈酿', src: '/src/assets/images/ferment_miso_blackgarlic_1796781217111.jpg' },
+      { title: '手工生抽瓶 · 阳光晒露', src: '/src/assets/images/ferment_shoyu_bottle_1796781205289.jpg' }
+    ];
+    const belts = document.getElementById('belts');
+    const stage = document.getElementById('stage');
+    const titleEl = document.getElementById('captionTitle');
+    const subEl = document.getElementById('captionSub');
+
+    for (let r = 0; r < 3; r++) {
+      const track = document.createElement('div');
+      track.className = 'belt-track' + (r === 1 ? ' is-reverse' : '');
+      const cards = ARTIFACTS.map((a, idx) => {
+        const item = ARTIFACTS[(idx + r * 2) % ARTIFACTS.length];
+        return `<div class="tile" data-title="${item.title}"><img src="${item.src}" alt="${item.title}" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'"></div>`;
+      }).join('');
+      track.innerHTML = cards + cards + cards;
+      belts.appendChild(track);
+    }
+
+    stage.addEventListener('click', (e) => {
+      const tile = e.target.closest('.tile');
+      if (!tile) return;
+      titleEl.textContent = tile.getAttribute('data-title');
+      subEl.textContent = '已选中该陈列实物 — 可接入产品详情抽屉或批次数 据面板';
+    });
+
+    let paused = false;
+    document.getElementById('pauseBtn').addEventListener('click', (e) => {
+      paused = !paused;
+      stage.classList.toggle('is-paused', paused);
+      e.target.textContent = paused ? '已暂停 / Play' : '暂停 / Pause';
+      e.target.classList.toggle('is-active', !paused);
+    });
+    document.getElementById('dirBtn').addEventListener('click', () => {
+      document.querySelectorAll('.belt-track').forEach(t => t.classList.toggle('is-reverse'));
+    });
+  </script>
+</body>
+</html>

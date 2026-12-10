@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design Point · 圆角全出血光影首屏 + 右下琥珀金视频浮窗</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #faf4f2;
+        color: #18190f;
+        font-family: "Noto Sans SC", system-ui, sans-serif;
+      }
+      .wrap {
+        height: 100vh;
+        padding: clamp(10px, 1.5vw, 18px);
+        display: flex;
+      }
+      .stage {
+        position: relative;
+        flex: 1;
+        border-radius: 22px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: #fff;
+        background: #23201b;
+      }
+      .bg-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+      }
+      .stage.is-film-active .bg-img {
+        transform: scale(1.03);
+      }
+      .scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(24, 25, 15, 0.86) 0%, rgba(24, 25, 15, 0.25) 55%, rgba(24, 25, 15, 0.12) 100%);
+      }
+      .top-corners {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: clamp(14px, 2vw, 24px);
+      }
+      .logo-pill,
+      .nav-capsule {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 12px;
+        border-radius: 13px;
+        background: rgba(250, 244, 242, 0.86);
+        border: 1px solid rgba(24, 25, 15, 0.1);
+        backdrop-filter: blur(14px);
+        color: #18190f;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+      .sun-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: #e88914;
+        box-shadow: 0 0 10px rgba(232, 137, 20, 0.55);
+      }
+      .nav-capsule {
+        padding: 5px;
+        gap: 10px;
+      }
+      .nav-capsule span {
+        padding: 0 8px;
+        opacity: 0.72;
+        font-weight: 500;
+      }
+      .mini-cta {
+        padding: 7px 14px;
+        border-radius: 9px;
+        border: 0;
+        background: #e88914;
+        color: #18190f;
+        font-size: 0.76rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .bottom-row {
+        position: relative;
+        z-index: 3;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        padding: clamp(22px, 4vw, 44px);
+      }
+      h1 {
+        margin: 0;
+        font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+        font-size: clamp(2.4rem, 5vw, 4.5rem);
+        font-weight: 300;
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+      }
+      .sub {
+        margin: 14px 0 0;
+        max-width: 28em;
+        font-size: clamp(0.92rem, 1.25vw, 1.12rem);
+        color: rgba(250, 244, 242, 0.88);
+      }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+      .video-card {
+        position: relative;
+        width: clamp(210px, 22vw, 300px);
+        aspect-ratio: 326 / 204;
+        padding: 2px;
+        border-radius: 15px;
+        border: 0;
+        background: #e88914;
+        cursor: pointer;
+        box-shadow: 0 0 0 0 rgba(232, 137, 20, 0.5);
+        transition: box-shadow 0.3s ease-out, transform 0.25s ease;
+      }
+      .video-card:hover {
+        box-shadow: 0 0 24px rgba(232, 137, 20, 0.55);
+        transform: translateY(-2px);
+      }
+      .video-card__in {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 13px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .video-card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .play-btn {
+        position: relative;
+        z-index: 2;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(24, 25, 15, 0.72);
+        border: 1px solid #e88914;
+        color: #e88914;
+        display: grid;
+        place-items: center;
+        font-size: 0.9rem;
+      }
+      .film-label {
+        position: absolute;
+        left: 10px;
+        bottom: 8px;
+        z-index: 2;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.68rem;
+        background: rgba(24, 25, 15, 0.65);
+        padding: 2px 7px;
+        border-radius: 5px;
+        color: #fff;
+      }
+      .primary-cta {
+        width: clamp(210px, 22vw, 300px);
+        height: 50px;
+        border-radius: 11px;
+        border: 0;
+        background: #e88914;
+        color: #18190f;
+        font-weight: 700;
+        font-size: 0.88rem;
+        cursor: pointer;
+        transition: box-shadow 0.3s ease;
+      }
+      .primary-cta:hover {
+        box-shadow: 0 0 24px rgba(232, 137, 20, 0.55);
+      }
+      @media (max-width: 720px) {
+        .nav-capsule span {
+          display: none;
+        }
+        .bottom-row {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .actions,
+        .video-card,
+        .primary-cta {
+          width: 100%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <section id="hero-stage" class="stage">
+        <img
+          id="hero-img"
+          class="bg-img"
+          src="/src/assets/images/qingzhou_hero_skylight_1796928785077.jpg"
+          alt="QINGZHOU Skylight Sanctuary"
+          referrerpolicy="no-referrer"
+          onerror="this.style.opacity='0.25'"
+        />
+        <div class="scrim"></div>
+
+        <div class="top-corners">
+          <div class="logo-pill"><span class="sun-dot"></span><span>QINGZHOU 清昼</span></div>
+          <div class="nav-capsule">
+            <span>首页</span>
+            <span>光学原理</span>
+            <button type="button" class="mini-cta" id="toast-btn">预约样机</button>
+          </div>
+        </div>
+
+        <div class="bottom-row">
+          <div>
+            <h1>建筑采光，<br />被重新发明</h1>
+            <p class="sub" id="hero-status">
+              认识 QZ-1 漫反射节律天窗。留白 22px 圆角画框 + 悬浮角标导航 + 右下琥珀金实景窗。
+            </p>
+          </div>
+
+          <div class="actions">
+            <button type="button" class="video-card" id="toggle-film">
+              <span class="video-card__in">
+                <img
+                  src="/src/assets/images/qingzhou_film_atelier_1796928784867.jpg"
+                  alt="切换棱镜光束实景帧"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.opacity='0.25'"
+                />
+                <span class="play-btn" id="play-glyph">▶</span>
+                <span class="film-label" id="film-label">点击切换棱镜细节视图</span>
+              </span>
+            </button>
+            <button type="button" class="primary-cta" id="cta-btn">悬停试看琥珀光晕扩散</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        var stage = document.getElementById('hero-stage');
+        var heroImg = document.getElementById('hero-img');
+        var toggle = document.getElementById('toggle-film');
+        var label = document.getElementById('film-label');
+        var status = document.getElementById('hero-status');
+        var ctaBtn = document.getElementById('cta-btn');
+        var swapped = false;
+
+        toggle.addEventListener('click', function () {
+          swapped = !swapped;
+          stage.classList.toggle('is-film-active', swapped);
+          heroImg.src = swapped
+            ? '/src/assets/images/qingzhou_film_atelier_1796928784867.jpg'
+            : '/src/assets/images/qingzhou_hero_skylight_1796928785077.jpg';
+          label.textContent = swapped ? '点击切回完整空间透视' : '点击切换棱镜细节视图';
+        });
+
+        ctaBtn.addEventListener('click', function () {
+          status.textContent = '✓ 已触发样机试装预约信号：24px 圆角舞台框架保持绝对稳定，无卡片堆砌。';
+        });
+      })();
+    </script>
+  </body>
+</html>

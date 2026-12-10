@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · Dynamic Curled Paper-Peel Archive Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1624;
+      --paper: #f7f1e3;
+      --paper-under: #e2d3b8;
+      --ink: #17181d;
+      --muted: #5a554c;
+      --accent: #d95d39;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--paper);
+      font-family: "Plus Jakarta Sans", "PingFang SC", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2rem clamp(1rem, 4vw, 3rem);
+    }
+    .eyebrow {
+      text-align: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(247, 241, 227, 0.62);
+      margin: 0 0 2rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      max-width: 1040px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .peel-card {
+      position: relative;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 1.4rem;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      /* Corner fold clip-path animates on hover/open */
+      clip-path: polygon(0 0, calc(100% - var(--fold, 26px)) 0, 100% var(--fold, 26px), 100% 100%, 0 100%);
+      transition: clip-path 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .peel-card:hover {
+      --fold: 56px;
+      transform: translateY(-4px);
+    }
+    .peel-card.is-peeled {
+      --fold: 78px;
+    }
+    /* Realistic folded corner flap with shadow gradient */
+    .peel-flap {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: var(--fold, 26px);
+      height: var(--fold, 26px);
+      background: linear-gradient(225deg, transparent 48%, #d2c1a1 50%, #efe5cf 85%);
+      box-shadow: -3px 4px 10px rgba(15, 22, 36, 0.24);
+      pointer-events: none;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), height 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .peel-card:hover .peel-flap { width: 56px; height: 56px; }
+    .peel-card.is-peeled .peel-flap { width: 78px; height: 78px; }
+
+    .card-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      background: var(--paper-under);
+    }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .meta {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    h3 {
+      margin: 0.35rem 0 0.45rem;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+    p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .drawer-note {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed rgba(23, 24, 29, 0.2);
+      font-size: 0.76rem;
+      color: var(--ink);
+      display: none;
+    }
+    .peel-card.is-peeled .drawer-note {
+      display: block;
+    }
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .peel-card, .peel-flap { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <p class="eyebrow">纸张动态折角卡片 · 悬停掀起折角，点击展开底层采风档案</p>
+  <div class="grid">
+    <article class="peel-card" onclick="this.classList.toggle('is-peeled')">
+      <span class="peel-flap" aria-hidden="true"></span>
+      <div>
+        <div class="card-thumb">
+          <img src="/src/assets/images/kura_glacier_hero_1796782424535.jpg" alt="瓦特纳冰川拟音" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'">
+        </div>
+        <span class="meta">01 · ICELAND ARCHIVE</span>
+        <h3>冰川裂隙低频共鸣</h3>
+        <p>使用接触式压电拾音器贴合冰壁录制，保留真实物理折页翻看体验。</p>
+      </div>
+      <div class="drawer-note">采样参数：96kHz / 24-bit · 点击折角已掀起，可接入音频试听或详情抽屉</div>
+    </article>
+
+    <article class="peel-card" onclick="this.classList.toggle('is-peeled')">
+      <span class="peel-flap" aria-hidden="true"></span>
+      <div>
+        <div class="card-thumb">
+          <img src="/src/assets/images/kura_monsoon_foley_1796782427184.jpg" alt="京都季风木屋" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'">
+        </div>
+        <span class="meta">02 · KYOTO FOLEY</span>
+        <h3>梅雨木廊雨滴群声</h3>
+        <p>悬停时几何裁切 `clip-path` 与折叠高光三角同步放大，模拟纸张掀起。</p>
+      </div>
+      <div class="drawer-note">采样参数：双指向性立体声 · 已掀起纸张背面说明卡</div>
+    </article>
+
+    <article class="peel-card" onclick="this.classList.toggle('is-peeled')">
+      <span class="peel-flap" aria-hidden="true"></span>
+      <div>
+        <div class="card-thumb">
+          <img src="/src/assets/images/kura_vinyl_monograph_1796782428439.jpg" alt="黑胶典藏年鉴" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'">
+        </div>
+        <span class="meta">03 · MONOGRAPH</span>
+        <h3>手工压盘声学图谱</h3>
+        <p>零外部图形库，纯 CSS 裁切多边形与渐变压折阴影即可稳健复用。</p>
+      </div>
+      <div class="drawer-note">典藏编号：KURA-LP-09 · 支持移动端点击折角展开</div>
+    </article>
+  </div>
+</body>
+</html>

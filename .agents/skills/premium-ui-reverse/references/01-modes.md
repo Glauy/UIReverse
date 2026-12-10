@@ -4,32 +4,32 @@
 
 | Mode | Use when | Workspace | Output |
 |------|----------|-----------|--------|
-| **Quick** | One URL, one-off, chat-only, current-directory output, no library needed | None | Report + product + code inline or in current directory |
-| **Workspace** | Multiple sites/runs, model comparison, resume, template/inspiration library | `.ui-reverse/` | Site/run tree + report + product + library cards + evidence |
+| **Quick** | One URL, one-off, chat-only, current-directory or standalone site folder output | None | Report + product + code inline or in target directory |
+| **Workspace** | Multiple sites/runs, model comparison, resume, reusable template & Design Point (`设计点`) library | `.ui-reverse/` | Site/run tree + report + product + template cards + Design Point cards (`demo/index.html`) + evidence |
 
-**Default:** for a single URL in chat, use **Quick mode** unless the user asks for workspace behavior or a `.ui-reverse/` workspace already exists and they want to continue it.
+**Default:** for a single URL in chat, use **Quick mode** unless the user asks for workspace behavior, asks to extract reusable Design Point demos into the library, or a `.ui-reverse/` workspace already exists and they want to continue it.
 
 ---
 
 ## Quick mode (single run, no workspace)
 
-- One reference → one **fresh** analysis → one product.
+- One reference → one **fresh** analysis → one product carrier.
 - Read only: `03-dissection.md`, `04-recreation.md`, `05-implementation.md`.
-- Do **not** create `.ui-reverse/`, `index.json`, statuses, or library cards.
+- Do **not** create `.ui-reverse/`, `index.json`, statuses, or workspace library cards unless asked.
 - Deliver in chat:
-  - full Chinese analysis report
+  - full Chinese analysis report (including IA/Container grammar & Design Point Region specs)
   - product definition
   - `index.html`, `styles.css`, `main.js` (and optional `tokens.css`) as separate fenced code blocks with filenames
 - If file tools are available and the user wants files:
-  - default: write `analysis-report.md`, `index.html`, `styles.css`, `main.js` (optional `tokens.css`) to the current directory
-  - if the current directory is not writable or the user asks, use a subfolder
+  - default: write `analysis-report.md`, `index.html`, `styles.css`, `main.js` (optional `tokens.css`) to the current directory or specified subfolder (`sites/<slug>/`)
+  - if the host repository maintains a standalone Design Point catalog outside `.ui-reverse/` (e.g., `design-points/<point-slug>/index.html` + `src/data/design-points.json`), emit 3–5 regional Design Point demos and catalog metadata per the project schema (`06-library.md` Live Region Demo rules apply) without creating `.ui-reverse/`
   - never claim a file was written unless it was
 - If the user only wants the result, do not ask workspace questions.
-- If the user asks to keep the result for later, offer to promote it to Workspace mode.
+- If the user asks to keep the result and its Design Points for future reuse, offer to promote it to Workspace mode.
 
 ### Quick mode is still a complete run
 
-Even without persistence, the execution is one full run: product context → 8-dimension dissection → experience inventory → signature moments → product definition → tokens → build → validation. The only difference is where the output lives.
+Even without `.ui-reverse/` persistence, execution follows the full analytical chain: product context → 8-dimension dissection → IA & container grammar lock → Design Point region inventory → decision principles & preservation contract → product carrier & mapping → relational tokens → design-point-aligned build → parity validation.
 
 ---
 
@@ -37,9 +37,9 @@ Even without persistence, the execution is one full run: product context → 8-d
 
 - Use `.ui-reverse/`; one site can have many independent runs.
 - Read `02-workspace.md`, `03-dissection.md`, `04-recreation.md`, `05-implementation.md`, `06-library.md`.
-- Every run **re-analyzes** the site. Do not reuse another run's report, signature moments, product definition, or build.
+- Every run **re-analyzes** the site. Do not reuse another run's report, signature design points, product definition, or build.
 - Use `scripts/workspace.py` to create/update the site, run, status, library index, and validation.
-- Outputs live under `sites/<site>/runs/<run-id>/`.
+- Outputs live under `sites/<site>/runs/<run-id>/`, and reusable regions go to `library/design-points/<point-slug>/` with live `demo/index.html`.
 
 ---
 
@@ -47,8 +47,8 @@ Even without persistence, the execution is one full run: product context → 8-d
 
 1. Explicit user request wins.
 2. If `.ui-reverse/` exists and the user says "continue / resume / next run" → Workspace mode.
-3. If the user says "just give me the result / in chat / one-off / current directory" → Quick mode.
-4. If the user asks for multiple models, multiple runs, comparison, template library, inspiration library, or saving for later → Workspace mode.
+3. If the user says "just give me the result / in chat / one-off / current directory / standalone mode" → Quick mode.
+4. If the user asks for multiple models, multiple runs, comparison, template library, reusable Design Point library (`设计点库`), or saving for later → Workspace mode.
 5. If ambiguous, default to Quick mode for a single URL; ask one short question only if the output location matters.
 
 **Never silently switch modes.** If you create a workspace in Quick mode or deliver only inline in Workspace mode, that is a contract violation.
@@ -62,8 +62,9 @@ Even without persistence, the execution is one full run: product context → 8-d
 | Chinese analysis report | Inline | `analysis-report.md` | `runs/<run-id>/analysis/report.md` |
 | Product definition | Inline | In report | `runs/<run-id>/product/product.md` |
 | Tokens | Inline / `tokens.css` | `tokens.css` | `runs/<run-id>/product/design/` |
-| HTML / CSS / JS | Code blocks | Current directory | `runs/<run-id>/product/build/` |
-| Library card | Only if asked | Only if asked | `library/templates/<run-id>.md` |
+| HTML / CSS / JS | Code blocks | Current/target directory | `runs/<run-id>/product/build/` |
+| Template card | Only if asked | Only if asked | `library/templates/<run-id>.md` |
+| **Design Point cards (`设计点`) + Live Demo** | Only if asked | Optional / per project spec | `library/design-points/<slug>/card.md` + `demo/index.html` |
 | Evidence | Not required | Not required | `runs/<run-id>/product/evidence/` |
 | Workspace index/status | None | None | `index.json` + script |
 
@@ -75,5 +76,5 @@ If the user later wants to keep a Quick-mode result:
 
 1. Create the site and run in `.ui-reverse/`.
 2. Copy the report, product definition, tokens, build, and evidence into the run.
-3. Add a library card only if the user wants it in the library.
+3. Extract the verified regional Design Points into `library/design-points/<point-slug>/` (`card.md` + `demo/index.html`) and add the template card if desired.
 4. Do not rewrite history or pretend the run was always in the workspace.

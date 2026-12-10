@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZIYUN 字云格物 · 中文字体、品牌包装 3D 样机与书籍装帧资产市集</title>
+    <meta
+      name="description"
+      content="ZIYUN 字云格物面向品牌设计师与独立出版团队，提供可变中文字体、Blender 3D 包装样机与书籍版式工程市集。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@500;700;800&family=Noto+Serif+SC:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- S0: Sticky Obsidian Bar -->
+    <header class="zy-header">
+      <div class="zy-container zy-header-inner">
+        <a href="#top" class="zy-brand">
+          <span class="zy-brand-mark" aria-hidden="true">字</span>
+          <span>ZIYUN 字云格物</span>
+        </a>
+
+        <nav class="zy-nav" aria-label="Primary">
+          <a href="#catalog">字体与样机市集</a>
+          <a href="#pass">全站通行证</a>
+          <a href="#footer">每周免费试排</a>
+        </nav>
+
+        <div class="zy-header-actions">
+          <button type="button" id="lang-toggle" class="zy-btn zy-btn--ghost">EN</button>
+          <button type="button" id="open-bag-btn" class="zy-btn zy-btn--ghost">
+            <span>素材袋</span>
+            <span id="header-bag-count" class="zy-bag-count">1</span>
+          </button>
+          <a href="#pass" class="zy-btn zy-btn--accent">开通 All-Access</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- S1: Asymmetric Dark Hero + Staggered 2x2 Design Visual Mosaic -->
+    <section id="top" class="zy-hero">
+      <div class="zy-container zy-hero-grid">
+        <div>
+          <div class="zy-eyebrow">CURATED TYPE & PACKAGING VAULT · 5,200+ KITS</div>
+          <h1 class="zy-hero-h1">为独立品牌与出版人打造的<em>中文字体与 3D 样机库</em>。</h1>
+          <p class="zy-hero-sub">
+            严选一线华人造字室、包装视觉团队与杂志装帧工作室的原生工程：收录可商用中文可变标题字族、Blender 高精盒型样机及精装画册排版套件。
+          </p>
+          <div class="zy-hero-ctas">
+            <a href="#catalog" class="zy-btn zy-btn--accent zy-btn--lg">探索设计与样机资产</a>
+            <a href="#pass" class="zy-btn zy-btn--ghost zy-btn--lg">查看全站通行证</a>
+          </div>
+
+          <div class="zy-hero-metrics">
+            <div>
+              <span class="zy-metric-val">5,200+</span>
+              <span class="zy-metric-label">验证商用字体与 3D 包装工程</span>
+            </div>
+            <div>
+              <span class="zy-metric-val">4K PBR</span>
+              <span class="zy-metric-label">纸张凹凸与玻璃折光节点材质</span>
+            </div>
+            <div>
+              <span class="zy-metric-val">100%</span>
+              <span class="zy-metric-label">全渠道包装出版商业免二次费</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="zy-mosaic" aria-label="Featured design categories">
+          <div class="zy-mosaic-col">
+            <button type="button" class="zy-mosaic-tile" data-jump-cat="type">
+              <img
+                src="/src/assets/images/ziyun_typography_specimen_card_1796931425315.jpg"
+                alt="当代中文字体几何样张海报"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0.25'"
+              />
+              <div class="zy-mosaic-cap">
+                <span>可变标题字体族</span>
+                <span>OTF / WOFF2</span>
+              </div>
+            </button>
+
+            <button type="button" class="zy-mosaic-tile" data-jump-cat="editorial">
+              <img
+                src="/src/assets/images/ziyun_book_spread_mockup_1796931428501.jpg"
+                alt="精装艺术画册与排版网格样机"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0.25'"
+              />
+              <div class="zy-mosaic-cap">
+                <span>精装书籍装帧网格</span>
+                <span>InDesign / Figma</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="zy-mosaic-col zy-mosaic-col--offset">
+            <button type="button" class="zy-mosaic-tile" data-jump-cat="mockup">
+              <img
+                src="/src/assets/images/ziyun_packaging_mockup_3d_1796931427442.jpg"
+                alt="琥珀玻璃瓶与压纹纸盒 3D 包装样机"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0.25'"
+              />
+              <div class="zy-mosaic-cap">
+                <span>护肤品与器物 3D 样机</span>
+                <span>Blender / PSD</span>
+              </div>
+            </button>
+
+            <button type="button" class="zy-mosaic-tile" data-jump-cat="mockup">
+              <img
+                src="/src/assets/images/ziyun_beverage_can_mockup_1796931427420.jpg"
+                alt="精酿饮品铝罐与全息烫银腰封样机"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0.25'"
+              />
+              <div class="zy-mosaic-cap">
+                <span>茶饮罐装与全息礼盒</span>
+                <span>Blender / C4D</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2: Multi-Axis Filter Ribbon & Clean 4-Slot Asset Cards -->
+    <section id="catalog" class="zy-catalog">
+      <div class="zy-container">
+        <div class="zy-section-top">
+          <div>
+            <h2 class="zy-h2">精选设计师资产与包装样机工程</h2>
+            <p class="zy-sub" id="result-count">共精选 6 套商用设计资产</p>
+          </div>
+
+          <div class="zy-search-wrap">
+            <span class="zy-search-icon" aria-hidden="true">⌕</span>
+            <input type="search" id="search-input" class="zy-search-input" placeholder="搜索宋体、3D 样机、画册、Blender..." />
+          </div>
+        </div>
+
+        <div class="zy-filter-bar">
+          <div class="zy-filter-row">
+            <div class="zy-pills">
+              <button type="button" class="zy-pill is-active" data-cat="all">全部品类</button>
+              <button type="button" class="zy-pill" data-cat="type">标题可变字体</button>
+              <button type="button" class="zy-pill" data-cat="mockup">3D 包装样机</button>
+              <button type="button" class="zy-pill" data-cat="editorial">画册排版模板</button>
+              <button type="button" class="zy-pill" data-cat="motion">动态字体工程</button>
+            </div>
+
+            <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+              <button type="button" id="free-toggle" class="zy-toggle-free">仅看免费试用</button>
+              <select id="sort-select" class="zy-select" aria-label="排序">
+                <option value="popular">按收藏人气排序</option>
+                <option value="price-asc">价格由低到高</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="zy-filter-row">
+            <div class="zy-pills">
+              <button type="button" class="zy-pill zy-pill--fmt is-active" data-fmt="all">全部格式</button>
+              <button type="button" class="zy-pill zy-pill--fmt" data-fmt="OTF / Variable">OTF / Variable</button>
+              <button type="button" class="zy-pill zy-pill--fmt" data-fmt="Blender / PSD">Blender / PSD</button>
+              <button type="button" class="zy-pill zy-pill--fmt" data-fmt="InDesign / Figma">InDesign / Figma</button>
+              <button type="button" class="zy-pill zy-pill--fmt" data-fmt="After Effects">After Effects</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="asset-grid" class="zy-grid"></div>
+      </div>
+    </section>
+
+    <!-- S3: Dark Bento All-Access Membership Pass -->
+    <section id="pass" class="zy-pass-sec">
+      <div class="zy-container">
+        <div class="zy-pass-bento">
+          <div class="zy-pass-head">
+            <div>
+              <div class="zy-eyebrow" style="margin-bottom: 10px">ALL-ACCESS DESIGNER PASS</div>
+              <h2 class="zy-h2">一张字云通行证，畅用全站 5,200+ 字体与样机</h2>
+              <p class="zy-sub">覆盖每周上新可变中文字体、可商用包装 3D 工程及企业级全渠道品牌授权证书。</p>
+            </div>
+
+            <div class="zy-switch" role="group">
+              <button type="button" class="zy-sw-btn is-active" data-billing="annual">按年订阅 · 省 35%</button>
+              <button type="button" class="zy-sw-btn" data-billing="monthly">按月灵活计费</button>
+            </div>
+          </div>
+
+          <div class="zy-tier-grid">
+            <article class="zy-tier">
+              <span class="zy-tier-tag">INDIE · 独立设计师</span>
+              <div id="price-pro" class="zy-tier-price">¥690 <small>/ 年（省 35%）</small></div>
+              <ul class="zy-tier-list">
+                <li>✓ 全站字体、样机与出版网格无限下载</li>
+                <li>✓ 支持客户提案、社媒物料及独立电商商用</li>
+              </ul>
+              <a href="#footer" class="zy-btn zy-btn--ghost" style="margin-top: auto">立即开通个人席位</a>
+            </article>
+
+            <article class="zy-tier zy-tier--featured">
+              <span class="zy-tier-tag">STUDIO · 品牌设计室</span>
+              <div id="price-studio" class="zy-tier-price">¥1,780 <small>/ 年（5 席团队）</small></div>
+              <ul class="zy-tier-list">
+                <li>✓ 5 位设计师共享组件库与客户授权归档</li>
+                <li>✓ 附带快消包装印刷及产品包装线下商用证明函</li>
+              </ul>
+              <a href="#footer" class="zy-btn zy-btn--accent" style="margin-top: auto">解锁团队极速授权</a>
+            </article>
+
+            <article class="zy-tier">
+              <span class="zy-tier-tag">LIFETIME · 永久全库买断</span>
+              <div id="price-lifetime" class="zy-tier-price">¥3,480 <small>/ 全库永久买断</small></div>
+              <ul class="zy-tier-list">
+                <li>✓ 永久解锁现存与未来每周上新的全套工程包</li>
+                <li>✓ 终生免续费，支持全品类品牌资产溯源授权</li>
+              </ul>
+              <a href="#footer" class="zy-btn zy-btn--ghost" style="margin-top: auto">锁定永久全库席位</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Dark Directory Footer + Weekly Drops -->
+    <footer id="footer" class="zy-footer">
+      <div class="zy-container">
+        <div class="zy-footer-grid">
+          <div>
+            <a href="#top" class="zy-brand">
+              <span class="zy-brand-mark" aria-hidden="true">字</span>
+              <span>ZIYUN 字云格物</span>
+            </a>
+            <p class="zy-sub" style="font-size: 0.86rem; max-width: 38ch">
+              每周五推送 1 套完整可商用字体样张、精装折页或茶饮包装 3D 样机礼盒。
+            </p>
+            <form id="drop-form" class="zy-drop-form" novalidate>
+              <input id="drop-email" type="email" placeholder="输入工作邮箱订阅每周免费包" />
+              <button type="submit" class="zy-btn zy-btn--accent">免费订阅</button>
+            </form>
+            <div id="drop-msg" style="margin-top: 8px; font-size: 0.8rem; color: var(--zy-warm); min-height: 1.2em"></div>
+          </div>
+
+          <div class="zy-footer-col">
+            <h3>设计资产目录</h3>
+            <ul>
+              <li><a href="#catalog">可变中文字族</a></li>
+              <li><a href="#catalog">护肤与饮品 3D 样机</a></li>
+              <li><a href="#catalog">精装书刊出版网格</a></li>
+              <li><a href="#catalog">动态字体 Motion 工程</a></li>
+            </ul>
+          </div>
+
+          <div class="zy-footer-col">
+            <h3>授权与服务</h3>
+            <ul>
+              <li><a href="#pass">All-Access 通行证</a></li>
+              <li><a href="#pass">包装印刷商用授权</a></li>
+              <li><a href="#catalog">免费试排样本库</a></li>
+            </ul>
+          </div>
+
+          <div class="zy-footer-col">
+            <h3>创作者入驻</h3>
+            <ul>
+              <li><a href="#top">独立字体室分成计划</a></li>
+              <li><a href="#top">Blender 样机规范指南</a></li>
+              <li><a href="#footer">联系中文策展团队</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Live Specimen Inspector Modal -->
+    <div id="spec-modal" class="zy-backdrop zy-backdrop--center" role="dialog" aria-label="实时试排预览">
+      <div class="zy-spec-modal">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <strong id="spec-title" style="font-size: 1.05rem">实时排印试样台</strong>
+          <button type="button" id="close-spec-btn" class="zy-btn zy-btn--ghost" style="padding: 5px 12px">关闭</button>
+        </div>
+        <div id="spec-stage" class="zy-spec-stage">万象入墨 · 形意共生</div>
+        <div style="display: grid; grid-template-columns: 1fr 160px; gap: 12px; align-items: center">
+          <input id="spec-live-input" type="text" class="zy-search-input" style="padding-left: 14px" value="万象入墨 · 形意共生" />
+          <label style="font-size: 0.78rem; color: var(--zy-ink-muted); display: grid; gap: 4px">
+            <span>字重 (400-900)</span>
+            <input id="spec-weight" type="range" min="400" max="900" step="100" value="700" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide-over Bag Drawer -->
+    <div id="bag-drawer" class="zy-backdrop zy-backdrop--right" role="dialog" aria-label="素材袋">
+      <div class="zy-drawer">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--zy-border)">
+          <strong style="font-size: 1.05rem">已选设计素材袋</strong>
+          <button type="button" id="close-bag-btn" class="zy-btn zy-btn--ghost" style="padding: 5px 10px">关闭</button>
+        </div>
+        <div id="bag-items" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px"></div>
+        <div style="border-top: 1px solid var(--zy-border); padding-top: 16px; display: grid; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline">
+            <span style="color: var(--zy-ink-muted); font-size: 0.88rem">授权小计</span>
+            <strong id="bag-subtotal" style="font-family: var(--zy-font-mono); font-size: 1.35rem; color: #a6b9ff">¥0</strong>
+          </div>
+          <button type="button" id="checkout-btn" class="zy-btn zy-btn--accent zy-btn--lg">下载工程源文件与商用许可</button>
+          <div id="bag-status" style="font-size: 0.8rem; color: var(--zy-warm); min-height: 1.2em"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI8 Variant 02 · Bento Designer Pass Banner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #0d0e11;
+        color: #f4f5f7;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+        display: flex;
+        align-items: center;
+        padding: clamp(24px, 5vw, 48px) clamp(18px, 4vw, 44px);
+      }
+      .bento {
+        width: min(1120px, 100%);
+        margin: 0 auto;
+        padding: clamp(24px, 4vw, 42px);
+        border-radius: 26px;
+        background:
+          radial-gradient(circle at 88% 12%, rgba(94, 124, 255, 0.16) 0%, transparent 45%),
+          radial-gradient(circle at 12% 90%, rgba(255, 138, 76, 0.14) 0%, transparent 42%),
+          #15171c;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+      }
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 26px;
+      }
+      .head h2 {
+        margin: 8px 0 0;
+        font-size: clamp(1.5rem, 3vw, 2.25rem);
+        letter-spacing: -0.03em;
+      }
+      .switch {
+        display: inline-flex;
+        padding: 4px;
+        border-radius: 999px;
+        background: #0d0e11;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        gap: 4px;
+      }
+      .sw {
+        border: 0;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: transparent;
+        color: #9aa2b5;
+        font-size: 0.82rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .sw.is-active {
+        background: #5e7cff;
+        color: #ffffff;
+      }
+      .tiers {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .tier {
+        padding: 22px;
+        border-radius: 18px;
+        background: #0d0e11;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        cursor: pointer;
+      }
+      .tier.is-selected {
+        border-color: rgba(94, 124, 255, 0.65);
+        background: linear-gradient(180deg, rgba(94, 124, 255, 0.1) 0%, #0d0e11 100%);
+      }
+      .tag {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.78rem;
+        color: #8aa2ff;
+        font-weight: 700;
+      }
+      .price {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 2rem;
+        font-weight: 700;
+      }
+      .price small {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #9aa2b5;
+      }
+      ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 8px;
+        font-size: 0.84rem;
+        color: #9aa2b5;
+      }
+      @media (max-width: 820px) {
+        .tiers {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="bento">
+      <div class="head">
+        <div>
+          <span class="tag">ALL-ACCESS DESIGNER PASS</span>
+          <h2>一张字云通行证，畅用全站 5,200+ 字体与包装样机</h2>
+        </div>
+        <div class="switch">
+          <button type="button" class="sw is-active" data-m="annual">按年订阅 · 省 35%</button>
+          <button type="button" class="sw" data-m="monthly">按月灵活计费</button>
+        </div>
+      </div>
+
+      <div class="tiers">
+        <article class="tier">
+          <span class="tag">INDIE · 独立设计师</span>
+          <div class="price" id="p1">¥690 <small>/ 年</small></div>
+          <ul>
+            <li>✓ 全库可变字体与 3D 样机无限下载</li>
+            <li>✓ 独立客户提案及社媒物料商用许可</li>
+          </ul>
+        </article>
+        <article class="tier is-selected">
+          <span class="tag">STUDIO · 品牌设计室</span>
+          <div class="price" id="p2">¥1,780 <small>/ 年（5 席）</small></div>
+          <ul>
+            <li>✓ 5 席团队共享组件库与客户授权单</li>
+            <li>✓ 包含包装印刷及消费品上市商用授权</li>
+          </ul>
+        </article>
+        <article class="tier">
+          <span class="tag">LIFETIME · 永久买断</span>
+          <div class="price" id="p3">¥3,480 <small>/ 永久全库</small></div>
+          <ul>
+            <li>✓ 未来每周新字族与样机工程永久解锁</li>
+            <li>✓ 终生免续费溯源商业版权认证</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <script>
+      document.querySelectorAll('[data-m]').forEach((b) =>
+        b.addEventListener('click', () => {
+          document.querySelectorAll('[data-m]').forEach((x) => x.classList.remove('is-active'));
+          b.classList.add('is-active');
+          const a = b.dataset.m === 'annual';
+          document.getElementById('p1').innerHTML = a ? '¥690 <small>/ 年</small>' : '¥92 <small>/ 月</small>';
+          document.getElementById('p2').innerHTML = a ? '¥1,780 <small>/ 年（5 席）</small>' : '¥228 <small>/ 月（5 席）</small>';
+          document.getElementById('p3').innerHTML = a ? '¥3,480 <small>/ 永久全库</small>' : '¥3,480 <small>/ 一次性买断</small>';
+        })
+      );
+      document.querySelectorAll('.tier').forEach((t) =>
+        t.addEventListener('click', () => {
+          document.querySelectorAll('.tier').forEach((x) => x.classList.remove('is-selected'));
+          t.classList.add('is-selected');
+        })
+      );
+    </script>
+  </body>
+</html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design Point · 昼夜极性反转 + 2000K 零蓝光纯琥珀调光台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=IBM+Plex+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --amber-lvl: 1;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #18190f;
+        color: #faf4f2;
+        font-family: "Noto Sans SC", system-ui, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .shell {
+        width: min(1120px, 100%);
+        padding: clamp(28px, 4.5vw, 56px) clamp(20px, 4vw, 48px);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: clamp(24px, 4vw, 52px);
+        align-items: center;
+      }
+      .frame {
+        position: relative;
+        aspect-ratio: 16 / 10;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid rgba(250, 244, 242, 0.16);
+        background: #0d0e08;
+      }
+      .frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: filter 0.2s ease;
+      }
+      .glow {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at 55% 42%, rgba(255, 152, 20, calc(var(--amber-lvl) * 0.45)), transparent 70%);
+        mix-blend-mode: screen;
+        pointer-events: none;
+      }
+      .telemetry {
+        position: absolute;
+        left: 16px;
+        bottom: 16px;
+        padding: 6px 12px;
+        border-radius: 9px;
+        background: rgba(24, 25, 15, 0.82);
+        border: 1px solid rgba(250, 244, 242, 0.2);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.78rem;
+        color: #ffa726;
+      }
+      h2 {
+        margin: 0;
+        font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+        font-size: clamp(1.85rem, 3.2vw, 2.9rem);
+        font-weight: 300;
+        line-height: 1.05;
+      }
+      p {
+        margin: 14px 0 0;
+        color: rgba(250, 244, 242, 0.72);
+        font-size: 0.95rem;
+        line-height: 1.65;
+      }
+      .control-box {
+        margin-top: 22px;
+        padding: 18px 20px;
+        border-radius: 16px;
+        border: 1px solid rgba(250, 244, 242, 0.16);
+        background: rgba(250, 244, 242, 0.04);
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: #e88914;
+        cursor: pointer;
+      }
+      .presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .preset {
+        padding: 6px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(250, 244, 242, 0.2);
+        background: transparent;
+        color: rgba(250, 244, 242, 0.75);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.74rem;
+        cursor: pointer;
+      }
+      .preset.is-active,
+      .preset:hover {
+        border-color: #e88914;
+        background: #e88914;
+        color: #18190f;
+      }
+      .metrics {
+        margin-top: 32px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(250, 244, 242, 0.14);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+      }
+      .metrics h3 {
+        margin: 0 0 6px;
+        font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+        font-size: 1.38rem;
+        font-weight: 400;
+        color: #ffa726;
+      }
+      .metrics p {
+        margin: 0;
+        font-size: 0.86rem;
+      }
+      @media (max-width: 780px) {
+        .grid,
+        .metrics {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <div class="grid">
+        <div class="frame">
+          <img
+            id="img"
+            src="/src/assets/images/qingzhou_night_amber_1796928785927.jpg"
+            alt="2000K 纯琥珀夜读木构空间"
+            referrerpolicy="no-referrer"
+            onerror="this.style.opacity='0.25'"
+          />
+          <div class="glow"></div>
+          <span id="telemetry" class="telemetry">2000K · 蓝光占比 0%</span>
+        </div>
+
+        <div>
+          <h2>告别蓝光峰值，沉入篝火级纯琥珀夜间光幕</h2>
+          <p>整页由暖白日间自然过渡到 #18190f 深夜画布，仅保留纯正琥珀光谱与 3 组关键生理指标。</p>
+
+          <div class="control-box">
+            <input id="slider" type="range" min="2000" max="5600" step="100" value="2000" />
+            <div class="presets">
+              <button type="button" class="preset" data-k="5600">5600K 晨间天光</button>
+              <button type="button" class="preset" data-k="3500">3500K 暮色书房</button>
+              <button type="button" class="preset is-active" data-k="2000">2000K 零蓝光纯琥珀</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="metrics">
+        <div>
+          <h3>顺应生理褪黑素</h3>
+          <p>2000K 壁炉波段夜间零蓝光泄露。</p>
+        </div>
+        <div>
+          <h3>DC 恒流真零频闪</h3>
+          <p>从 100% 到 0.1% 全程纯平无 PWM 锯齿。</p>
+        </div>
+        <div>
+          <h3>极性反转仪式感</h3>
+          <p>白天亮纸与夜间琥珀共同构建完整昼夜弧线。</p>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var slider = document.getElementById('slider');
+        var telemetry = document.getElementById('telemetry');
+        var img = document.getElementById('img');
+        var btns = document.querySelectorAll('.preset');
+
+        function apply(k) {
+          var val = Math.max(2000, Math.min(5600, Number(k)));
+          var lvl = (5600 - val) / 3600;
+          var blue = Math.max(0, Math.round((1 - lvl) * 42));
+          document.documentElement.style.setProperty('--amber-lvl', lvl.toFixed(2));
+          slider.value = String(val);
+          telemetry.textContent = val + 'K · 蓝光占比 ' + blue + '%';
+          img.style.filter =
+            'sepia(' + (lvl * 0.48).toFixed(2) + ') saturate(' + (1 + lvl * 0.45).toFixed(2) + ') brightness(' + (1.06 - lvl * 0.16).toFixed(2) + ')';
+          btns.forEach(function (b) {
+            b.classList.toggle('is-active', Number(b.getAttribute('data-k')) === val);
+          });
+        }
+
+        slider.addEventListener('input', function (e) {
+          apply(e.target.value);
+        });
+        btns.forEach(function (b) {
+          b.addEventListener('click', function () {
+            apply(b.getAttribute('data-k'));
+          });
+        });
+        apply(2000);
+      })();
+    </script>
+  </body>
+</html>

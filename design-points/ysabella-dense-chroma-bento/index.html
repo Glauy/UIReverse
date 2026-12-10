@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ysabella · Dense Asymmetric Vivid-Chroma Bento Grid & Bracket Footer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=IBM+Plex+Mono:wght@600&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; padding: 36px 24px; background: #f7f6f6; color: #231f1e; font-family: 'Noto Sans SC', sans-serif; }
+      .wrap { width: min(1080px, 100%); margin: 0 auto; }
+      .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 18px; }
+      .card {
+        border-radius: 20px; border: 2px solid #231f1e; padding: 18px; color: #fff;
+        display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+        transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s ease;
+      }
+      .card.wide { grid-column: span 2; }
+      .card:hover { transform: translateY(-5px) rotate(-0.6deg); box-shadow: 7px 10px 0 rgba(35,31,30,0.2); }
+      .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 2px solid rgba(35,31,30,0.3); }
+      .card.wide img { aspect-ratio: 16 / 9; }
+      .meta { font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; opacity: 0.9; }
+      .title { margin: 4px 0 0; font-family: 'Fraunces', serif; font-size: 1.32rem; }
+      .footer { margin-top: 32px; text-align: center; }
+      .brackets {
+        display: inline-flex; gap: 14px; padding: 10px 22px; background: #fff;
+        border: 2px solid #231f1e; border-radius: 999px; font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.86rem; font-weight: 600; box-shadow: 4px 4px 0 #bfff00;
+      }
+      .brackets button { background: transparent; border: 0; cursor: pointer; font: inherit; border-radius: 6px; padding: 2px 6px; }
+      .brackets button.active { background: #bfff00; }
+      .note { margin: 16px auto 0; max-width: 600px; font-size: 0.88rem; color: #4e4947; min-height: 2em; }
+      @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } .card.wide { grid-column: span 1; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="grid">
+        <div class="card wide" style="background:#542EFF;">
+          <img src="/src/assets/images/xiangtang_brand_mascot_pack_1796933056364.jpg" alt="Acid Flow" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+          <div><div class="meta">BRANDING &amp; IP · 2026</div><h2 class="title">酸波浪 ACID FLOW · 立体贴纸与音律盲盒</h2></div>
+        </div>
+        <div class="card" style="background:#FF5101;">
+          <img src="/src/assets/images/xiangtang_mobile_ui_objects_1796933072997.jpg" alt="Bento Play" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+          <div><div class="meta">DESIGN SYSTEMS · 2026</div><h2 class="title">Bento Play · 黏土交互组件库</h2></div>
+        </div>
+        <div class="card" style="background:#086375;">
+          <img src="/src/assets/images/xiangtang_playful_studio_desk_1796933057964.jpg" alt="Print Club" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+          <div><div class="meta">ZINE &amp; PRINT · 2025</div><h2 class="title">Print Club 四色豆油印社</h2></div>
+        </div>
+        <div class="card wide" style="background:#A7C957;color:#231f1e;">
+          <div style="display:flex;justify-content:space-between;align-items:center;height:100%;">
+            <div><div class="meta">LOW-CODE EXPERIMENT</div><h2 class="title">Spring Doodle · 弹簧草稿贴画白板</h2></div>
+            <span style="font-family:'IBM Plex Mono',monospace;font-weight:700;">18KB PHYSICS →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div class="brackets">
+          <span>[</span>
+          <button type="button" class="active" data-n="正在浏览成都/上海双城工作室全部创意案例。">work</button>
+          <span>|</span>
+          <button type="button" data-n="每周五在灵感苗圃栽种 CSS 折角便利贴与手绘邮票实验。">garden</button>
+          <span>|</span>
+          <button type="button" data-n="由无数次深夜推翻草稿与一点点过度思考构建 · commit 2e12796">about</button>
+          <span>]</span>
+        </div>
+        <div class="note" id="note">正在浏览成都/上海双城工作室全部创意案例。</div>
+      </div>
+    </div>
+    <script>
+      document.querySelectorAll('.brackets button').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('.brackets button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        document.getElementById('note').textContent = b.dataset.n;
+      }));
+    </script>
+  </body>
+</html>

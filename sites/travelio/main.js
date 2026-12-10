@@ -1,874 +1,1212 @@
-const CATEGORIES = [
-  {
-    id: 'timber',
-    bg: 'var(--tr-peach)',
-    zh: { title: '木构与古建', count: '12 条路线', desc: '东亚榫卯大木作、町屋修缮与竹木构筑现场' },
-    en: { title: 'Timber & Joinery', count: '12 Routes', desc: 'East Asian mortise joinery, machiya restoration & cedar craft' },
-  },
-  {
-    id: 'kilns',
-    bg: 'var(--tr-blush)',
-    zh: { title: '窑口与手艺', count: '8 条路线', desc: '柴窑烧制、天然矿物釉料与地方织染工作坊' },
-    en: { title: 'Kilns & Craft', count: '8 Routes', desc: 'Wood-fired dragon kilns, mineral glazes & indigenous looms' },
-  },
-  {
-    id: 'geology',
-    bg: 'var(--tr-butter)',
-    zh: { title: '荒野与地质', count: '9 条路线', desc: '柱状玄武岩、地热建筑与极端地貌观察营' },
-    en: { title: 'Basalt & Geology', count: '9 Routes', desc: 'Columnar basalt coasts, geothermal architecture & glaciers' },
-  },
-  {
-    id: 'stone',
-    bg: 'var(--tr-sky)',
-    zh: { title: '石构与夯土', count: '7 条路线', desc: '高山现浇石材混凝土、高原夯土民居与光影聚落' },
-    en: { title: 'Stone & Earth', count: '7 Routes', desc: 'Alpine stone monoliths, rammed-earth kasbahs & courtyards' },
-  },
-  {
-    id: 'botany',
-    bg: 'var(--tr-mist)',
-    zh: { title: '山地生态科考', count: '6 条路线', desc: '高黎贡山立体植被带、手工造纸植物纤维采集' },
-    en: { title: 'Alpine Botany', count: '6 Routes', desc: 'Vertical mountain biomes & botanical handmade paper mills' },
-  },
-];
+/* ==========================================================================
+   MERIDIAN FIELD (Travelio Divergence) — Interactive Controller
+   Implements:
+   - Fullscreen Menu Overlay + Scroll-aware Header
+   - Hero Live Keyword Search & Quick Discipline Chips
+   - Drag-enabled Horizontal Pastel Category Slider
+   - 5-Medallion Region Station Switcher + Arrow Carousel
+   - Signature 1-0-0-0 Vertical Rolling Digit Odometer Stepper
+   - Mega Metric Counter Animation & Multi-Track Ticker
+   - Slide-over Syllabus & Seat Fee Estimator / Custom Proposal / Journal Reader
+   - Complete Bilingual Dictionary (zh-CN / en)
+   ========================================================================== */
 
-const EXPEDITIONS = [
-  {
-    id: 'kyoto-timber',
-    cat: 'timber',
-    image: '/src/assets/images/meridian_kyoto_timber_1796816354176.jpg',
-    priceNum: 18800,
-    priceZh: '¥18,800',
-    priceEn: '$2,650',
-    daysZh: '7 天 6 晚',
-    daysEn: '7 D / 6 N',
+(() => {
+  const I18N = {
     zh: {
-      badge: '木构与古建',
-      title: '京都吉野杉木构与町屋修缮田野营',
-      summary: '随京大木构研究室学者深入北区百年工坊，实测无钉榫卯节点、传统灰泥墙与雨落排水构造。',
-      syllabus: [
-        'Day 01 · 京都西阵町屋现场测绘与材料简报',
-        'Day 02 · 大木匠工坊：桧木刨削与追挂大栓榫实操',
-        'Day 03 · 桂离宫外苑及隐蔽水景铺装尺度研读',
-        'Day 04–05 · 奈良法隆寺周边古建木构应力修缮观摩',
-        'Day 06–07 · 吉野山百年人工林场与选材分等现场',
-      ],
+      'brand.name': 'MERIDIAN 经纬',
+      'nav.menu': '目录导航',
+      'nav.cta': '定制考察路线',
+      'menu.kicker': 'MERIDIAN FIELD ARCHIVE · 2014–2026',
+      'menu.close': '关闭目录',
+      'menu.l1': '田野学科谱系',
+      'menu.l2': '年度精选路线',
+      'menu.l3': '驻留坐标驿站',
+      'menu.l4': '联合策展流程',
+      'menu.l5': '田野志与随笔',
+      'menu.foot1': '京都 · 景德镇 · 维克 · 马拉喀什 四地直属驻留联络站',
+      'hero.badge': '始于 2014 · 面向设计实践者的深度田野研究机构',
+      'hero.t1': '潜入造物',
+      'hero.t2': '表象之外',
+      'hero.sub': '直达非遗木构工坊、松柴古窑烧制现场与极境地质剖面，为建筑师、材质研究员与独立工作室定制 6–10 人学术级驻留行程。',
+      'hero.searchPh': '检索考察主题、城市或材料工艺（如：京都木构、龙窑、玄武岩）...',
+      'hero.searchBtn': '检索档期',
+      'filter.all': '全部路线',
+      'cat.eyebrow': '五大研究门类 · Field Disciplines',
+      'cat.h1': '发现真正契合',
+      'cat.h2': '创作母题的路线',
+      'cat.timber.name': '木构营建',
+      'cat.timber.count': '6 期年度班 · 木工坊实操',
+      'cat.timber.desc': '京都吉野桧选材、社寺无钉榫卯测绘与茶室斗拱尺度推演。',
+      'cat.kiln.name': '窑火器物',
+      'cat.kiln.count': '4 期驻留 · 72 小时守窑',
+      'cat.kiln.desc': '景德镇山坡松柴龙窑、天然草木灰釉片烧成热力学实录。',
+      'cat.geology.name': '地貌石材',
+      'cat.geology.count': '5 期极境测绘 · 地质锤采',
+      'cat.geology.desc': '冰岛六角玄武岩节理、火山凝灰岩海岸清水混凝土构造。',
+      'cat.earth.name': '夯土绿洲',
+      'cat.earth.count': '4 期生态营造 · 气候测站',
+      'cat.earth.desc': '阿特拉斯山南麓生土垒筑热惰性测算与被动式拔风中庭。',
+      'cat.archive.name': '全科田野库',
+      'cat.archive.count': '38+ 合作独立工作室档案',
+      'cat.archive.desc': '浏览全部开放申请的跨学科田野研学项目与工作室包团方案。',
+      'cat.viewAll': '浏览全部学科档期',
+      'promise.eyebrow': '机构方法论 · Our Promise',
+      'promise.s1': '我们不只策划一次旅行，而是交付一套陪伴',
+      'promise.s2': '终身创作的物证档案',
+      'promise.c1.t': '一线匠人与建筑师带队',
+      'promise.c1.d': '拒绝观光导游，全程由在地木构栋梁、驻场窑主与结构教授同席示范讲解。',
+      'promise.c2.t': '工坊与档案馆内场权限',
+      'promise.c2.d': '进入不对公众开放的物料样库、窑炉测温室与私家老宅测绘图档柜。',
+      'promise.c3.t': '小班制课题按需裁定',
+      'promise.c3.d': '每期严格限定 6 至 10 人，亦支持建筑事务所或高校实验室独立包团定制。',
+      'promise.c4.t': '随行物证标本箱寄送',
+      'promise.c4.d': '每次田野考察结束均可携带合规标注的木样、矿土釉片或地质切片返回工作室。',
+      'tours.eyebrow': '精选田野档案 · Featured Expeditions',
+      'tours.h1': '为建造者与研究者',
+      'tours.h2': '打磨的实地课程',
+      'tours.sub': '每条路线均包含前期文献书单、手绘测绘工具包、工坊材料耗材及双语同行学伴协作。',
+      'tours.cta': '重置查看全部',
+      'tours.clear': '清除筛选',
+      'interlude.t1': '准备好开启属于团队的',
+      'interlude.t2': '下一次实地采样了吗？',
+      'interlude.cta': '提交研学需求函',
+      'regions.eyebrow': '地理坐标驿站 · Explore Coordinates',
+      'regions.h1': '本季正在驻留中的',
+      'regions.h2': '五大核心产区',
+      'steps.eyebrow': '协同作业法 · How a Study Forms',
+      'steps.h1': '从课题拟定到',
+      'steps.h2': '标本归档四步',
+      'stats.eyebrow': '同行学者与建成项目 · Alumni Network',
+      'stats.sub': '位独立建筑师、材质设计师、策展人与研究生随行完成田野测绘',
+      'stats.c1.t': '常驻合作手工工坊',
+      'stats.c1.d': '覆盖日、中、冰岛、摩洛哥与意大利白云岩区。',
+      'stats.c2.t': '连续田野档案积累',
+      'stats.c2.d': '始自 2014 年，已整理超过 1,900 份物理构造卡片。',
+      'stats.c3.t': '工作室二次返程率',
+      'stats.c3.d': '大多数设计事务所将春季或秋季驻留列为年度研发常规。',
+      'testi.eyebrow': '归来者的样本反馈 · Field Notes',
+      'testi.h1': '带着真实图纸与釉片',
+      'testi.h2': '回到工作室',
+      'testi.ratingSub': '基于 640+ 位实名学者回访',
+      'closing.t1': '整座物理工艺世界',
+      'closing.t2': '正在工坊深处等你出发',
+      'closing.cta': '开始规划本季田野考察',
+      'journal.eyebrow': '田野通信刊 · Field Journal',
+      'journal.h1': '来自现场测绘与',
+      'journal.h2': '窑口夜班的笔记',
+      'journal.cta': '阅读本期特稿',
+      'footer.subKicker': '月度田野档期通讯 · Field Letter',
+      'footer.subTitle': '每月直邮新开班次与材料测绘简报',
+      'footer.subNote': '超过 12,000 名建筑与手工实践者已订阅 · 无广告随时退订',
+      'footer.emailPh': '输入工作室或个人邮箱...',
+      'footer.subBtn': '立即订阅',
+      'footer.about': '始自 2014 年，专注于将东方大木作、陶瓷热工、极境岩石与夯土建造转化为当代设计师可触及的实地研究课堂。',
+      'footer.col1': '站内板块',
+      'footer.col2': '核心产区',
+      'footer.col3': '联络驿站',
+      'footer.addr': '上海市徐汇区延庆路田野资料室 / 京都中京区',
+      'footer.copy': '© 2026 MERIDIAN FIELD ARCHIVE · 仅作跨界体验重构研究示例',
+      'footer.report': '查看逆向设计分析报告 →',
+      'reg.r0.short': '京都 · 丹波木构',
+      'reg.r1.short': '景德镇 · 柴窑区',
+      'reg.r2.short': '冰岛南岸 · 维克',
+      'reg.r3.short': '阿特拉斯 · 夯土谷'
     },
     en: {
-      badge: 'Timber & Joinery',
-      title: 'Kyoto Hinoki Joinery & Machiya Field Study',
-      summary: 'Measure nail-free mortise joints, earthen plaster layers, and courtyard drainage alongside Kyoto timber scholars.',
-      syllabus: [
-        'Day 01 · Nishijin machiya structural survey & briefing',
-        'Day 02 · Master carpenter workshop: cypress hand-planing',
-        'Day 03 · Katsura outer pavilion stone & water proportions',
-        'Day 04–05 · Nara temple timber repair archive inspection',
-        'Day 06–07 · Yoshino old-growth cedar forestry walk',
-      ],
-    },
-  },
-  {
-    id: 'atlas-kasbah',
-    cat: 'stone',
-    image: '/src/assets/images/meridian_atlas_kasbah_1796816356580.jpg',
-    priceNum: 21400,
-    priceEn: '$2,980',
-    priceZh: '¥21,400',
-    daysZh: '6 天 5 晚',
-    daysEn: '6 D / 5 N',
-    zh: {
-      badge: '石构与夯土',
-      title: '阿特拉斯山脉夯土筑造与光影院落线',
-      summary: '跨越达德斯峡谷与高原柏柏尔聚落，记录生土夯筑配比、雪松木过梁结构与被动式通风庭院。',
-      syllabus: [
-        'Day 01 · 马拉喀什传统灰泥 Tadelakt 工坊防水实测',
-        'Day 02 · 穿越蒂什卡山口，测绘高原夯土碉楼断面',
-        'Day 03–04 · 斯库拉绿洲泥砖配比与木模板夯筑体验',
-        'Day 05–06 · 本·哈杜村光影开口规律与手工织毯染坊',
-      ],
-    },
-    en: {
-      badge: 'Stone & Earth',
-      title: 'High Atlas Rammed-Earth & Courtyard Study',
-      summary: 'Document earth-lime ratios, carved cedar lintels, and passive desert courtyard cooling across Berber kasbahs.',
-      syllabus: [
-        'Day 01 · Marrakech lime-soap Tadelakt plaster workshop',
-        'Day 02 · Tizi n’Tichka pass & fortified granary survey',
-        'Day 03–04 · Skoura oasis mud-brick timber formwork trial',
-        'Day 05–06 · Daylight aperture geometry & mineral dye looms',
-      ],
-    },
-  },
-  {
-    id: 'iceland-basalt',
-    cat: 'geology',
-    image: '/src/assets/images/meridian_iceland_basalt_1796816354999.jpg',
-    priceNum: 29600,
-    priceZh: '¥29,600',
-    priceEn: '$4,120',
-    daysZh: '8 天 7 晚',
-    daysEn: '8 D / 7 N',
-    zh: {
-      badge: '荒野与地质',
-      title: '冰岛南岸玄武岩地貌与极地混凝土站线',
-      summary: '沿火山裂谷与黑沙滩追踪柱状玄武岩节理构造，实地参访地热温室与低干预极地野奢建筑。',
-      syllabus: [
-        'Day 01 · 雷克雅未克地热市政管网与能源中心',
-        'Day 02–03 · 维克黑沙滩六边形玄武岩柱状节理实地素描',
-        'Day 04–05 · 地热温室结构抗风压与极简混凝土海岸观察站',
-        'Day 06–08 · 瓦特纳冰原边缘沉积地貌与冰舌断面踏勘',
-      ],
-    },
-    en: {
-      badge: 'Basalt & Geology',
-      title: 'South Iceland Basalt Cliffs & Geothermal Pavilions',
-      summary: 'Trace hexagonal basalt fractures along volcanic coastlines and inspect zero-carbon geothermal field architecture.',
-      syllabus: [
-        'Day 01 · Reykjavik geothermal district infrastructure tour',
-        'Day 02–03 · Vik columnar basalt geological fracture sketching',
-        'Day 04–05 · Raw coastal concrete pavilion & wind-load study',
-        'Day 06–08 · Vatnajökull glacial outwash plain field traverse',
-      ],
-    },
-  },
-  {
-    id: 'jingdezhen-kiln',
-    cat: 'kilns',
-    image: '/src/assets/images/meridian_jingdezhen_kiln_1796816354481.jpg',
-    priceNum: 9800,
-    priceZh: '¥9,800',
-    priceEn: '$1,380',
-    daysZh: '5 天 4 晚',
-    daysEn: '5 D / 4 N',
-    zh: {
-      badge: '窑口与手艺',
-      title: '景德镇古龙窑柴烧驻留与釉料矿脉寻访',
-      summary: '从瑶里高岭土原矿踩泥开始，参与完整 36 小时松柴投柴升温曲线，并带回亲手测试的青瓷釉片集。',
-      syllabus: [
-        'Day 01 · 瑶里古矿洞寻访与瓷石水碓粉碎工坊',
-        'Day 02 · 手工配制灰釉、草木灰试片矩阵制备',
-        'Day 03–04 · 镇窑满窑码匣钵与松柴通宵看火温记录',
-        'Day 05 · 开窑分拣、釉面气泡显微观察与汇报对谈',
-      ],
-    },
-    en: {
-      badge: 'Kilns & Craft',
-      title: 'Jingdezhen Wood-Fired Kiln & Mineral Glaze Lab',
-      summary: 'Forage raw kaolin veins, formulate wood-ash celadon test tiles, and log a 36-hour pine-fired kiln firing.',
-      syllabus: [
-        'Day 01 · Yaoli historical kaolin mines & water-hammer mill',
-        'Day 02 · Formulating mineral ash glaze test matrices',
-        'Day 03–04 · Saggar stacking & overnight pine-stoking curve',
-        'Day 05 · Kiln opening, glaze microscopy & critique',
-      ],
-    },
-  },
-  {
-    id: 'graubunden-stone',
-    cat: 'stone',
-    image: '',
-    svgMotif: 'swiss',
-    priceNum: 24500,
-    priceZh: '¥24,500',
-    priceEn: '$3,400',
-    daysZh: '6 天 5 晚',
-    daysEn: '6 D / 5 N',
-    zh: {
-      badge: '石构与夯土',
-      title: '格劳宾登州高山石材与极简混凝土建筑线',
-      summary: '走入瑞士瓦尔斯片麻岩浴场与山谷谷仓改建作品群，拆解本地石料砌筑、木模板肌理与极端雪荷载节点。',
-      syllabus: [
-        'Day 01 · 库尔罗马遗迹保护轻钢木构展亭测绘',
-        'Day 02–03 · 瓦尔斯 6 万片石英片麻岩叠砌温泉深度感知',
-        'Day 04–05 · 阿尔卑斯山谷石木混合谷仓再生与细部考察',
-        'Day 06 · 苏黎世 ETH 材料档案库专题阅览',
-      ],
-    },
-    en: {
-      badge: 'Stone & Earth',
-      title: 'Graubünden Alpine Quartzite & Concrete Route',
-      summary: 'Study Vals stacked gneiss stonework, timber-shuttered concrete shelters, and mountain roof snow engineering.',
-      syllabus: [
-        'Day 01 · Chur Roman archaeological timber-steel shelter',
-        'Day 02–03 · Vals stacked quartzite thermal architecture study',
-        'Day 04–05 · Alpine stone-timber granary conversions',
-        'Day 06 · Zurich material archive & structural critiques',
-      ],
-    },
-  },
-  {
-    id: 'gaoligong-botany',
-    cat: 'botany',
-    image: '',
-    svgMotif: 'botany',
-    priceNum: 11200,
-    priceZh: '¥11,200',
-    priceEn: '$1,560',
-    daysZh: '6 天 5 晚',
-    daysEn: '6 D / 5 N',
-    zh: {
-      badge: '山地生态科考',
-      title: '高黎贡山垂直植被带与古法构皮造纸坊',
-      summary: '沿横断山脉怒江峡谷徒步记录五层森林群落，并在腾冲古法抄纸作坊完成构树皮长纤维成纸实验。',
-      syllabus: [
-        'Day 01 · 腾冲火山柱状节理与山地微气候站入门',
-        'Day 02–03 · 高黎贡山百花岭苔藓杜鹃林样方记录',
-        'Day 04–05 · 界头手工抄纸坊：蒸煮、漂洗、竹帘抄纸全流程',
-        'Day 06 · 植物纤维手抄样本装订与地方风土晚餐',
-      ],
-    },
-    en: {
-      badge: 'Alpine Botany',
-      title: 'Gaoligong Biome & Handmade Mulberry Paper Lab',
-      summary: 'Traverse vertical Hengduan mountain flora zones and hand-pull long-fiber sheets at Tengchong paper mills.',
-      syllabus: [
-        'Day 01 · Tengchong volcanic columns & microclimate briefing',
-        'Day 02–03 · Gaoligong moss forest & rhododendron transects',
-        'Day 04–05 · Bark steaming, beating & bamboo-screen papermaking',
-        'Day 06 · Botanical folio binding & field notes wrap-up',
-      ],
-    },
-  },
-];
-
-const DESTINATIONS = [
-  {
-    id: 'jp',
-    tabZh: '日本 · 京都',
-    tabEn: 'Japan',
-    regionZh: '东亚 · 35.0116° N, 135.7681° E · 最佳季 4–5月 / 10–11月',
-    regionEn: 'East Asia · 35.0116° N, 135.7681° E · Best Apr–May / Oct–Nov',
-    titleZh: '京都与吉野山',
-    titleEn: 'Kyoto & Yoshino',
-    descZh: '千年木构大木作传统仍在日常街区呼吸：从町屋格栅光影到山谷深处的三百年人工杉林，是一场关于尺度、接缝与时间老化的立体教材。',
-    descEn: 'Centuries-old cypress joinery still breathes across residential lanes and deep Yoshino forests—an unmatched classroom in proportion, drainage, and material patina.',
-    image: '/src/assets/images/meridian_kyoto_timber_1796816354176.jpg',
-    filterCat: 'timber',
-  },
-  {
-    id: 'cn',
-    tabZh: '中国 · 景德镇',
-    tabEn: 'Jingdezhen',
-    regionZh: '江南 · 29.2687° N, 117.1784° E · 最佳季 3–6月 / 9–11月',
-    regionEn: 'China · 29.2687° N, 117.1784° E · Best Mar–Jun / Sep–Nov',
-    titleZh: '景德镇与瑶里矿脉',
-    titleEn: 'Jingdezhen Kilns',
-    descZh: '世界罕见的活态瓷业协作生态：水碓捣石、老窑柴火升温、年轻陶艺家与传承七代的拉坯老师傅在同一条弄堂里实验新材料语言。',
-    descEn: 'A rare living porcelain ecosystem where traditional pine kilns, mountain kaolin mills, and experimental industrial designers share the same alleyways.',
-    image: '/src/assets/images/meridian_jingdezhen_kiln_1796816354481.jpg',
-    filterCat: 'kilns',
-  },
-  {
-    id: 'is',
-    tabZh: '冰岛 · 南岸',
-    tabEn: 'Iceland',
-    regionZh: '北大西洋 · 63.4186° N, 19.0060° W · 最佳季 6–9月',
-    regionEn: 'North Atlantic · 63.4186° N, 19.0060° W · Best Jun–Sep',
-    titleZh: '维克玄武岩与冰原带',
-    titleEn: 'Vik & Vatnajökull',
-    descZh: '板块撕裂处最直观的地质切片。在极高风速与低角度冷光下，极简混凝土建筑与黑色玄武岩崖壁之间构成了最纯粹的自然建造比例。',
-    descEn: 'Raw tectonic geology meets low-angle subarctic light and wind-resilient Nordic concrete shelters along black basalt sea cliffs.',
-    image: '/src/assets/images/meridian_iceland_basalt_1796816354999.jpg',
-    filterCat: 'geology',
-  },
-  {
-    id: 'ma',
-    tabZh: '摩洛哥 · 阿特拉斯',
-    tabEn: 'Morocco',
-    regionZh: '北非 · 31.0472° N, 7.1299° W · 最佳季 3–5月 / 9–11月',
-    regionEn: 'North Africa · 31.0472° N, 7.1299° W · Best Mar–May / Sep–Nov',
-    titleZh: '高阿特拉斯夯土聚落',
-    titleEn: 'High Atlas Kasbahs',
-    descZh: '就地取材的红粘土、稻草与雪松木建起整座抗震防晒的山城。研究光束如何在厚达 60 厘米的土墙门洞间切出随太阳移动的阴影。',
-    descEn: 'Earth, straw, and cedar lintels sculpted into thermally balanced mountain fortresses where 60cm earthen walls slice harsh sun into measured shadow.',
-    image: '/src/assets/images/meridian_atlas_kasbah_1796816356580.jpg',
-    filterCat: 'stone',
-  },
-];
-
-const PLAN_STEPS = [
-  {
-    num: '01',
-    zh: {
-      title: '明确你的关注坐标与主题',
-      desc: '不必填繁琐问卷——直接告诉我们你想深入考察的建造材料、手艺门类或个人设计课题，哪怕只有一个模糊灵感。',
-    },
-    en: {
-      title: 'Share Your Curiosity & Scale',
-      desc: 'No rigid forms—simply tell us the building materials, craft lineages, or landscape questions you want to study firsthand.',
-    },
-  },
-  {
-    num: '02',
-    zh: {
-      title: '匹配在地建筑师或学术向导',
-      desc: '根据课题方向指派对应领域的实地研究员与双语译介，确保对话能深入到构造节点、工具配比与历史脉络。',
-    },
-    en: {
-      title: 'Match Local Field Scholars',
-      desc: 'We pair your group with practicing architects, geologists, or ceramicists who translate craft nuances and technical details.',
-    },
-  },
-  {
-    num: '03',
-    zh: {
-      title: '打通非公开工坊与现场准入',
-      desc: '逐一敲定私宅主人、传承人作坊时间窗与气候最佳观察季，同时控制小团人数不打扰现场劳作节奏。',
-    },
-    en: {
-      title: 'Unlock Private Studio Access',
-      desc: 'We coordinate private workshop calendars, firing schedules, and micro-climate windows without tourist crowd friction.',
-    },
-  },
-  {
-    num: '04',
-    zh: {
-      title: '携带田野档案成行并沉淀记录',
-      desc: '出发前交付随身《田野测绘册》，归来后汇总成员样本照片、釉料试片与草图，印制成册供团队长久留存。',
-    },
-    en: {
-      title: 'Field Dispatch & Bound Archive',
-      desc: 'Travel with a printed architectural fieldbook and return with compiled site drawings, material notes, and group logs.',
-    },
-  },
-];
-
-const I18N = {
-  zh: {
-    'nav.hub': '← 返回合集',
-    'nav.brand': '经纬行研所 MERIDIAN',
-    'nav.disciplines': '考察学科',
-    'nav.expeditions': '当季路线',
-    'nav.destinations': '坐标档案',
-    'nav.journal': '田野手记',
-    'nav.cta': '定制考察行程',
-    'hero.kicker': '自 2012 年起深耕建筑、工艺与自然田野现场 · 36 条非公开路线',
-    'hero.titleLead': '越过观光手册，走进',
-    'hero.titleAccent': '真实的田野现场',
-    'hero.subtitle': '由在地建筑学者、工艺传人与地质研究者带队：每团不超过 10 人，推开不对外开放的木构工坊、古龙窑口与冰川研究站。',
-    'hero.searchBtn': '检索路线',
-    'cat.kicker': '01 · 五大研究光谱',
-    'cat.titleLead': '选择最契合你视角的',
-    'cat.titleAccent': '观察尺度',
-    'cat.viewAll': '显示全部学科路线',
-    'promise.lead': '我们不贩卖打卡景点，而是组织能陪伴你多年的',
-    'promise.accent': '空间与物质记忆',
-    'promise.p1t': '在地建筑学者领队',
-    'promise.p1d': '由一线执业建筑师、高校田野研究员或非遗策展人全程伴随讲解与测绘。',
-    'promise.p2t': '10 人上限深度小团',
-    'promise.p2d': '确保每座私宅庭院、窑场炉前与研究所空间都保留安静的观察氛围。',
-    'promise.p3t': '完全按需定制排期',
-    'promise.p3d': '支持设计事务所团建包团、个人课题驻留与跨国采样许可代办。',
-    'promise.p4t': '48+ 非公开现场准入',
-    'promise.p4d': '十二年建立的匠人信任网络，进入常规旅行社无法预约的工坊与档案库。',
-    'exp.kicker': '02 · 精选田野考察路线',
-    'exp.titleLead': '为不同学科好奇心打磨的',
-    'exp.titleAccent': '深度行程档案',
-    'dest.kicker': '03 · 季节窗口与坐标档案',
-    'dest.titleLead': '本季最佳踏勘',
-    'dest.titleAccent': '地理切片',
-    'plan.kicker': '04 · 我们如何共创一次考察',
-    'plan.titleLead': '四步完成一次',
-    'plan.titleAccent': '定制田野出行',
-    'num.n1t': '同行研究者与设计师',
-    'num.n1d': '来自建筑事务所、独立出版室与高校实验室',
-    'num.n2t': '自主测绘主题线路',
-    'num.n2d': '覆盖东亚木构、北欧地质与地中海夯土聚落',
-    'num.n3t': '在地工坊协作积累',
-    'num.n3d': '自 2012 年起维持一手匠人拜访与测绘档案',
-    'num.n4t': '二次再行率',
-    'num.n4d': '绝大多数成员每年随季节再次加入新坐标',
-    'story.kicker': '05 · 同行者回响与田野手记',
-    'story.titleLead': '从现场带回工作室的',
-    'story.titleAccent': '长期回声',
-    'story.rating': '4.9 / 5.0 · 基于 1,280+ 条同行学者手写评语',
-    'story.s1': '“在京都町屋梁架维修工地上，随队教授带着我们用卡尺实测百年桧木暗榫公差，回来后直接改写了我自己的展陈节点设计。”',
-    'story.a1': '林致远 · 上海主创建筑师',
-    'story.r1': '京都木构与町屋修缮线',
-    'story.s2': '“冰岛玄武岩海岸的气象窗口极短。领队算准潮汐与低云缝隙把我们带进极地混凝土观测亭，拍到了此生难忘的光影断面。”',
-    'story.a2': '沈墨 · 空间摄影师',
-    'story.r2': '冰岛南岸地质建筑线',
-    'story.s3': '“不是走马观花买瓷器，而是跟着老师傅一起上山采原矿瓷石、记录 1280 度柴窑气氛曲线，甚至拿到了烧成的釉料试片集。”',
-    'story.a3': '顾清晏 · 工业材质设计师',
-    'story.r3': '景德镇古龙窑釉料驻留',
-    'cta.kicker': '2026 春夏田野档案开放预约',
-    'cta.titleLead': '整座地球的构造现场，正等待你的',
-    'cta.titleAccent': '亲自抵达',
-    'cta.desc': '告诉我们你偏好的材质、地理坐标或团队人数，我们的研究员会在 24 小时内回传一份可落地的定制踏勘提案。',
-    'cta.f1': '✓ 含工坊准入与学者译介',
-    'cta.f2': '✓ 附赠随行田野测绘手册',
-    'cta.f3': '✓ 支持事务所对公票据',
-    'form.name': '姓名或机构名称',
-    'form.contact': '邮箱或微信',
-    'form.brief': '期望目的地、人数与关注方向',
-    'form.submit': '提交田野行程定制需求',
-    'footer.note': '基于 Travelio 视觉体系重构的建筑与手艺田野研学平台',
-  },
-  en: {
-    'nav.hub': '← Back to Hub',
-    'nav.brand': 'MERIDIAN FIELD',
-    'nav.disciplines': 'Disciplines',
-    'nav.expeditions': 'Expeditions',
-    'nav.destinations': 'Coordinates',
-    'nav.journal': 'Field Notes',
-    'nav.cta': 'Plan a Study Trip',
-    'hero.kicker': 'Field Architecture, Craft & Geo-Ecology Since 2012 · 36 Private Routes',
-    'hero.titleLead': 'Go beyond tourism into ',
-    'hero.titleAccent': 'living craft sites',
-    'hero.subtitle': 'Scholar-led expeditions capped at 10 seats—unlocking private timber workshops, dragon kilns, and subarctic geology stations.',
-    'hero.searchBtn': 'Search Routes',
-    'cat.kicker': '01 · Five Study Lenses',
-    'cat.titleLead': 'Discover field routes that match your ',
-    'cat.titleAccent': 'curiosity',
-    'cat.viewAll': 'View All Disciplines',
-    'promise.lead': 'We don’t sell checklists—we craft field journeys that stay in your ',
-    'promise.accent': 'studio practice',
-    'promise.p1t': 'Scholar-Led Fieldwork',
-    'promise.p1d': 'Guided by practicing architects, conservationists, and geologists rather than script-reading tour leaders.',
-    'promise.p2t': '10-Scholar Group Cap',
-    'promise.p2d': 'Intimate cohorts preserve quiet observation inside private courtyards and active craft studios.',
-    'promise.p3t': 'Custom Studio Charters',
-    'promise.p3d': 'Tailored firm retreats, university fellowships, and custom material sampling logistics.',
-    'promise.p4t': '48+ Private Access Sites',
-    'promise.p4d': 'Twelve years of artisan relationships opening workshops closed to general agencies.',
-    'exp.kicker': '02 · Curated Expeditions',
-    'exp.titleLead': 'Field itineraries built for ',
-    'exp.titleAccent': 'deep observation',
-    'dest.kicker': '03 · Seasonal Coordinates',
-    'dest.titleLead': 'Top field regions ',
-    'dest.titleAccent': 'this season',
-    'plan.kicker': '04 · How We Co-Design',
-    'plan.titleLead': 'Four steps to your ',
-    'plan.titleAccent': 'custom expedition',
-    'num.n1t': 'Field Scholars',
-    'num.n1d': 'Architects, industrial designers & editors worldwide',
-    'num.n2t': 'Curated Field Routes',
-    'num.n2d': 'Spanning East Asian timber, basalt coasts & earth architecture',
-    'num.n3t': 'Years of Craft Ties',
-    'num.n3d': 'Direct studio & archive access built since 2012',
-    'num.n4t': 'Repeat Cohort Rate',
-    'num.n4d': 'Most participants return each season for a new coordinate',
-    'story.kicker': '05 · Scholar Reflections',
-    'story.titleLead': 'Notes that return to the ',
-    'story.titleAccent': 'drafting table',
-    'story.rating': '4.9 / 5.0 · Based on 1,280+ participant logs',
-    'story.s1': '“Measuring centuries-old hinoki blind-mortise tolerances inside a live Kyoto machiya renovation permanently reshaped how I detail joinery.”',
-    'story.a1': 'Lin Zhiyuan · Principal Architect, Shanghai',
-    'story.r1': 'Kyoto Timber Joinery Cohort',
-    'story.s2': '“With a tiny meteorological window on Iceland’s basalt coast, our scholar timed low tides perfectly at the raw concrete field pavilion.”',
-    'story.a2': 'Shen Mo · Architectural Photographer',
-    'story.r2': 'South Iceland Geology Route',
-    'story.s3': '“Not a gift-shop porcelain tour—we prospected raw kaolin clay, logged a 1280°C wood firing curve, and brought home tested celadon glaze tiles.”',
-    'story.a3': 'Gu Qingyan · Material Designer',
-    'story.r3': 'Jingdezhen Dragon Kiln Residency',
-    'cta.kicker': '2026 Field Calendar Now Open',
-    'cta.titleLead': 'The built and geological world is waiting to be ',
-    'cta.titleAccent': 'measured',
-    'cta.desc': 'Share your preferred material discipline, dates, or studio cohort size and receive a custom briefing within 24 hours.',
-    'cta.f1': '✓ Private studio permits & translation',
-    'cta.f2': '✓ Printed architectural fieldbook included',
-    'cta.f3': '✓ Institutional & firm invoicing',
-    'form.name': 'Name or Studio',
-    'form.contact': 'Email or WeChat',
-    'form.brief': 'Destination, Cohort Size & Focus',
-    'form.submit': 'Request Custom Study Proposal',
-    'footer.note': 'Cross-domain field architecture & craft study platform diverging from Travelio',
-  },
-};
-
-let lang = 'zh';
-let activeCat = 'all';
-let searchQuery = '';
-let activeDestId = 'jp';
-let activePlanIdx = 0;
-
-function renderFallbackSvg(motif) {
-  if (motif === 'swiss') {
-    return `
-      <svg viewBox="0 0 400 300" class="h-full w-full bg-[#e6edf5]" aria-hidden="true">
-        <rect x="40" y="70" width="320" height="170" fill="#cdd8e6" stroke="#1a1a17" stroke-width="2" />
-        <line x1="40" y1="126" x2="360" y2="126" stroke="#1a1a17" stroke-width="1.5" stroke-dasharray="6 4" />
-        <line x1="40" y1="182" x2="360" y2="182" stroke="#1a1a17" stroke-width="1.5" />
-        <rect x="155" y="130" width="90" height="110" fill="#1a1a17" />
-        <text x="52" y="54" fill="#1a1a17" font-family="monospace" font-size="13">VALS GNEISS // ELEV. +1250M</text>
-      </svg>
-    `;
-  }
-  return `
-    <svg viewBox="0 0 400 300" class="h-full w-full bg-[#e7efe6]" aria-hidden="true">
-      <path d="M20 240 Q 110 120, 200 185 T 380 110" fill="none" stroke="#1a1a17" stroke-width="2.5" />
-      <path d="M20 265 Q 130 165, 220 215 T 380 155" fill="none" stroke="#5e5e5e" stroke-width="1.5" stroke-dasharray="5 4" />
-      <circle cx="200" cy="185" r="5" fill="#fa8f21" stroke="#1a1a17" stroke-width="2" />
-      <text x="36" y="48" fill="#1a1a17" font-family="monospace" font-size="13">GAOLIGONG BIOME // 2400M</text>
-    </svg>
-  `;
-}
-
-function renderCategories() {
-  const el = document.getElementById('categoryTiles');
-  if (!el) return;
-  const isZh = lang === 'zh';
-
-  el.innerHTML = CATEGORIES.map((c) => {
-    const active = activeCat === c.id;
-    const copy = isZh ? c.zh : c.en;
-    return `
-      <button
-        type="button"
-        data-cat="${c.id}"
-        style="background-color: ${c.bg};"
-        class="tr-cat-tile flex cursor-pointer flex-col justify-between rounded-[20px] border-2 p-5 text-left ${
-          active ? 'border-[var(--tr-ink)] shadow-md' : 'border-transparent hover:border-[var(--tr-border-strong)]'
-        }"
-      >
-        <span class="font-mono-tr text-[11px] font-semibold text-[var(--tr-ink-muted)]">${copy.count}</span>
-        <div class="mt-6">
-          <h3 class="text-lg font-extrabold text-[var(--tr-ink)]">${copy.title}</h3>
-          <p class="mt-1.5 text-xs leading-relaxed text-[var(--tr-ink-muted)]">${copy.desc}</p>
-        </div>
-      </button>
-    `;
-  }).join('');
-
-  el.querySelectorAll('[data-cat]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeCat = activeCat === btn.dataset.cat ? 'all' : btn.dataset.cat;
-      renderCategories();
-      renderExpeditions();
-    });
-  });
-}
-
-function renderExpeditions() {
-  const grid = document.getElementById('expeditionGrid');
-  const statusEl = document.getElementById('expFilterStatus');
-  if (!grid) return;
-  const isZh = lang === 'zh';
-
-  const q = searchQuery.trim().toLowerCase();
-  const list = EXPEDITIONS.filter((e) => {
-    const catOk = activeCat === 'all' || e.cat === activeCat;
-    if (!catOk) return false;
-    if (!q) return true;
-    const blob = `${e.zh.title} ${e.zh.summary} ${e.zh.badge} ${e.en.title} ${e.en.summary} ${e.en.badge}`.toLowerCase();
-    return blob.includes(q);
-  });
-
-  if (statusEl) {
-    statusEl.textContent = isZh ? `当前显示 ${list.length} 条考察路线` : `Showing ${list.length} field expeditions`;
-  }
-
-  if (list.length === 0) {
-    grid.innerHTML = `
-      <div class="col-span-full rounded-[20px] border border-dashed border-[var(--tr-border-strong)] py-16 text-center text-sm text-[var(--tr-ink-muted)]">
-        ${isZh ? '未找到匹配该关键词的田野路线，请尝试清空检索或切换学科。' : 'No expeditions match your search. Reset filters to view all.'}
-      </div>
-    `;
-    return;
-  }
-
-  grid.innerHTML = list
-    .map((exp) => {
-      const c = isZh ? exp.zh : exp.en;
-      const price = isZh ? exp.priceZh : exp.priceEn;
-      const days = isZh ? exp.daysZh : exp.daysEn;
-      const mediaHtml = exp.image
-        ? `<img src="${exp.image}" alt="${c.title}" referrerpolicy="no-referrer" class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />`
-        : renderFallbackSvg(exp.svgMotif);
-
-      return `
-        <article class="group flex flex-col justify-between overflow-hidden rounded-[22px] border border-[var(--tr-border)] bg-white">
-          <div>
-            <div class="aspect-[4/3] w-full overflow-hidden bg-[var(--tr-surface)]">
-              ${mediaHtml}
-            </div>
-            <div class="p-6">
-              <div class="flex items-center justify-between text-xs font-mono-tr text-[var(--tr-ink-muted)]">
-                <span class="font-semibold text-[#c45c11]">${c.badge}</span>
-                <span>${days}</span>
-              </div>
-              <h3 class="mt-2.5 text-lg font-extrabold leading-snug text-[var(--tr-ink)]">${c.title}</h3>
-              <p class="mt-2 text-xs leading-relaxed text-[var(--tr-ink-muted)]">${c.summary}</p>
-            </div>
-          </div>
-          <div class="flex items-center justify-between border-t border-[var(--tr-border)] px-6 py-4">
-            <div>
-              <strong class="font-mono-tr text-base font-extrabold text-[var(--tr-ink)]">${price}</strong>
-              <span class="text-xs text-[var(--tr-ink-muted)]">${isZh ? ' /位' : ' /scholar'}</span>
-            </div>
-            <button
-              type="button"
-              data-open-exp="${exp.id}"
-              class="cursor-pointer text-xs font-bold text-[var(--tr-ink)] hover:text-[#c45c11]"
-            >
-              ${isZh ? '查看逐日课表与席位 →' : 'Syllabus & Seats →'}
-            </button>
-          </div>
-        </article>
-      `;
-    })
-    .join('');
-
-  grid.querySelectorAll('[data-open-exp]').forEach((btn) => {
-    btn.addEventListener('click', () => openExpeditionModal(btn.dataset.openExp));
-  });
-}
-
-function renderDestinations() {
-  const tabsEl = document.getElementById('destTabs');
-  const boxEl = document.getElementById('destShowcase');
-  if (!tabsEl || !boxEl) return;
-  const isZh = lang === 'zh';
-
-  tabsEl.innerHTML = DESTINATIONS.map((d) => {
-    const active = d.id === activeDestId;
-    return `
-      <button
-        type="button"
-        data-dest="${d.id}"
-        role="tab"
-        aria-selected="${active}"
-        class="cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
-          active
-            ? 'border-[var(--tr-ink)] bg-[var(--tr-ink)] text-white'
-            : 'border-[var(--tr-border-strong)] bg-white text-[var(--tr-ink-muted)] hover:text-[var(--tr-ink)]'
-        }"
-      >
-        ${isZh ? d.tabZh : d.tabEn}
-      </button>
-    `;
-  }).join('');
-
-  const cur = DESTINATIONS.find((d) => d.id === activeDestId) ?? DESTINATIONS[0];
-  boxEl.innerHTML = `
-    <div class="aspect-[4/3] overflow-hidden rounded-[16px] bg-[var(--tr-surface)] lg:col-span-6">
-      <img src="${cur.image}" alt="${isZh ? cur.titleZh : cur.titleEn}" referrerpolicy="no-referrer" class="h-full w-full object-cover" />
-    </div>
-    <div class="flex flex-col justify-center lg:col-span-6">
-      <p class="font-mono-tr text-xs font-semibold text-[#c45c11]">${isZh ? cur.regionZh : cur.regionEn}</p>
-      <h3 class="mt-2 text-3xl font-extrabold text-[var(--tr-ink)]">${isZh ? cur.titleZh : cur.titleEn}</h3>
-      <p class="mt-4 text-sm leading-relaxed text-[var(--tr-ink-muted)]">${isZh ? cur.descZh : cur.descEn}</p>
-      <div class="mt-7 flex flex-wrap gap-3">
-        <button type="button" data-filter-from-dest="${cur.filterCat}" class="tr-btn-dark cursor-pointer px-5 py-2.5 text-xs">
-          ${isZh ? '筛选该地对应路线 →' : 'Filter Regional Routes →'}
-        </button>
-      </div>
-    </div>
-  `;
-
-  tabsEl.querySelectorAll('[data-dest]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeDestId = btn.dataset.dest;
-      renderDestinations();
-    });
-  });
-
-  boxEl.querySelector('[data-filter-from-dest]')?.addEventListener('click', (e) => {
-    activeCat = e.currentTarget.dataset.filterFromDest;
-    renderCategories();
-    renderExpeditions();
-    document.getElementById('expeditions')?.scrollIntoView({ behavior: 'smooth' });
-  });
-}
-
-function renderPlanSteps() {
-  const btnsEl = document.getElementById('planStepBtns');
-  const boxEl = document.getElementById('planStepContent');
-  if (!btnsEl || !boxEl) return;
-  const isZh = lang === 'zh';
-
-  btnsEl.innerHTML = PLAN_STEPS.map((s, i) => {
-    const active = i === activePlanIdx;
-    return `
-      <button
-        type="button"
-        data-pstep="${i}"
-        role="tab"
-        aria-selected="${active}"
-        class="font-mono-tr cursor-pointer rounded-full border px-4 py-2 text-xs font-bold transition-colors ${
-          active
-            ? 'border-[var(--tr-ink)] bg-[var(--tr-ink)] text-white'
-            : 'border-[var(--tr-border-strong)] bg-white text-[var(--tr-ink-muted)] hover:text-[var(--tr-ink)]'
-        }"
-      >
-        ${s.num}
-      </button>
-    `;
-  }).join('');
-
-  const cur = PLAN_STEPS[activePlanIdx];
-  const copy = isZh ? cur.zh : cur.en;
-  boxEl.innerHTML = `
-    <span class="font-mono-tr text-xs font-bold text-[#c45c11]">STEP ${cur.num}</span>
-    <h3 class="mt-1.5 text-xl font-extrabold text-[var(--tr-ink)]">${copy.title}</h3>
-    <p class="mt-2.5 text-sm leading-relaxed text-[var(--tr-ink-muted)]">${copy.desc}</p>
-  `;
-
-  btnsEl.querySelectorAll('[data-pstep]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activePlanIdx = Number(btn.dataset.pstep);
-      renderPlanSteps();
-    });
-  });
-}
-
-function openExpeditionModal(expId) {
-  const modal = document.getElementById('expeditionModal');
-  const exp = EXPEDITIONS.find((e) => e.id === expId);
-  if (!modal || !exp) return;
-  const isZh = lang === 'zh';
-  const c = isZh ? exp.zh : exp.en;
-  const days = isZh ? exp.daysZh : exp.daysEn;
-
-  document.getElementById('modalDiscipline').textContent = `${c.badge} · ${days}`;
-  document.getElementById('modalTitle').textContent = c.title;
-
-  let seats = 2;
-  const bodyEl = document.getElementById('modalBody');
-  const updateBody = () => {
-    const total = exp.priceNum * seats;
-    const totalStr = isZh ? `¥${total.toLocaleString()}` : `$${Math.round(total / 7.1).toLocaleString()}`;
-
-    bodyEl.innerHTML = `
-      <p class="text-sm leading-relaxed text-[var(--tr-ink-muted)]">${c.summary}</p>
-      <div class="rounded-[16px] bg-[var(--tr-surface)] p-5">
-        <p class="font-mono-tr text-xs font-bold text-[var(--tr-ink)]">${isZh ? '逐日田野考察课表' : 'Day-by-Day Field Syllabus'}</p>
-        <ul class="mt-3 space-y-2.5 text-xs leading-relaxed text-[var(--tr-ink)]">
-          ${c.syllabus.map((item) => `<li class="border-b border-[var(--tr-border)] pb-2 last:border-b-0 last:pb-0">${item}</li>`).join('')}
-        </ul>
-      </div>
-
-      <div class="rounded-[16px] border border-[var(--tr-border-strong)] p-5">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-semibold text-[var(--tr-ink)]">${isZh ? '同行席位人数（限 10 人/团）' : 'Scholar Seats (Max 10)'}</span>
-          <div class="flex items-center gap-3">
-            <button type="button" id="seatMinus" class="h-7 w-7 cursor-pointer rounded-full border border-[var(--tr-border-strong)] text-sm font-bold hover:bg-[var(--tr-surface)]">-</button>
-            <strong class="font-mono-tr text-sm font-bold">${seats}</strong>
-            <button type="button" id="seatPlus" class="h-7 w-7 cursor-pointer rounded-full border border-[var(--tr-border-strong)] text-sm font-bold hover:bg-[var(--tr-surface)]">+</button>
-          </div>
-        </div>
-        <div class="mt-4 flex items-baseline justify-between border-t border-[var(--tr-border)] pt-3">
-          <span class="text-xs text-[var(--tr-ink-muted)]">${isZh ? '预估小团费用合计' : 'Estimated Cohort Total'}</span>
-          <strong class="font-mono-tr text-xl font-extrabold text-[#c45c11]">${totalStr}</strong>
-        </div>
-        <button type="button" id="modalReserveBtn" class="tr-btn-dark mt-4 w-full cursor-pointer py-3 text-xs">
-          ${isZh ? '带上此路线去定制预约 →' : 'Carry Route to Custom Proposal →'}
-        </button>
-      </div>
-    `;
-
-    document.getElementById('seatMinus').onclick = () => {
-      seats = Math.max(1, seats - 1);
-      updateBody();
-    };
-    document.getElementById('seatPlus').onclick = () => {
-      seats = Math.min(8, seats + 1);
-      updateBody();
-    };
-    document.getElementById('modalReserveBtn').onclick = () => {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      const briefEl = document.getElementById('tBrief');
-      if (briefEl) {
-        briefEl.value = isZh
-          ? `希望咨询路线：《${c.title}》，同行人数 ${seats} 位。`
-          : `Inquiring about "${c.title}" for ${seats} scholar seats.`;
-      }
-      document.getElementById('custom-plan')?.scrollIntoView({ behavior: 'smooth' });
-    };
+      'brand.name': 'MERIDIAN FIELD',
+      'nav.menu': 'Menu',
+      'nav.cta': 'Plan a Study',
+      'menu.kicker': 'MERIDIAN FIELD ARCHIVE · 2014–2026',
+      'menu.close': 'Close Menu',
+      'menu.l1': 'Field Disciplines',
+      'menu.l2': 'Featured Expeditions',
+      'menu.l3': 'Active Coordinates',
+      'menu.l4': 'Co-Design Process',
+      'menu.l5': 'Field Journal',
+      'menu.foot1': 'Field Stations: Kyoto · Jingdezhen · Vík · High Atlas · Dolomites',
+      'hero.badge': 'Crafted Field Expeditions Since 2014',
+      'hero.t1': 'Study',
+      'hero.t2': 'Beyond Surface',
+      'hero.sub': 'Direct bench access to historic timber joinery masters, wood-fired dragon kilns, and basalt coastal architecture in 6–10 fellow cohorts.',
+      'hero.searchPh': 'Search craft, city, or material (e.g. Kyoto timber, kiln, basalt)...',
+      'hero.searchBtn': 'Search Cohorts',
+      'filter.all': 'All Expeditions',
+      'cat.eyebrow': 'Five Disciplines · Curated Access',
+      'cat.h1': 'Discover Studies',
+      'cat.h2': 'That Fit Your Practice',
+      'cat.timber.name': 'Timber Joinery',
+      'cat.timber.count': '6 Annual Cohorts · Bench Practice',
+      'cat.timber.desc': 'Yoshino cypress selection, mortise-and-tenon temple surveying, and tea-house framing.',
+      'cat.kiln.name': 'Wood-Fired Kilns',
+      'cat.kiln.count': '4 Residencies · 72h Night Firing',
+      'cat.kiln.desc': 'Hillside dragon kiln thermodynamics and natural ash-glaze firing logs in Jingdezhen.',
+      'cat.geology.name': 'Basalt & Geology',
+      'cat.geology.count': '5 Field Surveys · Core Sampling',
+      'cat.geology.desc': 'Columnar basalt fractures, volcanic aggregate concrete, and Nordic wind bracing.',
+      'cat.earth.name': 'Rammed Earth',
+      'cat.earth.count': '4 Vernacular Labs · Thermal Logs',
+      'cat.earth.desc': 'High Atlas compacted earth thermal lag testing and passive courtyard ventilation.',
+      'cat.archive.name': 'Full Discipline Index',
+      'cat.archive.count': '38+ Partner Guild Workshops',
+      'cat.archive.desc': 'Explore every open field residency and custom studio research charter.',
+      'cat.viewAll': 'Browse All Disciplines',
+      'promise.eyebrow': 'Our Promise to Fellows',
+      'promise.s1': 'We don’t just book trips, we craft ',
+      'promise.s2': 'Material Archives for a Lifetime',
+      'promise.c1.t': 'Master Guild Hosts',
+      'promise.c1.d': 'Zero tour buses. Every session is co-taught by temple carpenters, kiln masters, and structural engineers.',
+      'promise.c2.t': 'Back-Room Archive Access',
+      'promise.c2.d': 'Step inside closed glaze libraries, private timber drawing vaults, and quarry sample rooms.',
+      'promise.c3.t': 'Calibrated 6–10 Cohorts',
+      'promise.c3.d': 'Tightly capped studio sizes with optional private charters for architectural practices and university labs.',
+      'promise.c4.t': 'Take-Home Specimen Case',
+      'promise.c4.d': 'Leave each cohort with cataloged joinery offcuts, kiln test tiles, or documented stone mineral samples.',
+      'tours.eyebrow': 'Featured Expeditions',
+      'tours.h1': 'Studies Crafted',
+      'tours.h2': 'For Makers & Architects',
+      'tours.sub': 'Each cohort includes a pre-departure reading dossier, drafting kit, workshop consumables, and bilingual field facilitation.',
+      'tours.cta': 'Show All Studies',
+      'tours.clear': 'Clear Filter',
+      'interlude.t1': 'Ready to Step Into',
+      'interlude.t2': 'Your Next Material Field?',
+      'interlude.cta': 'Draft a Study Brief',
+      'regions.eyebrow': 'Explore the World · Active Stations',
+      'regions.h1': 'Top Field Regions',
+      'regions.h2': 'In Session This Season',
+      'steps.eyebrow': 'How a Study Forms',
+      'steps.h1': 'Four Steps From Brief',
+      'steps.h2': 'To Studio Index',
+      'stats.eyebrow': 'Alumni Fellow Network',
+      'stats.sub': 'architects, material researchers, ceramicists, and fellows who completed field documentation with us',
+      'stats.c1.t': 'Active Guild Workshops',
+      'stats.c1.d': 'Operating across Japan, China, Iceland, Morocco, and Northern Italy.',
+      'stats.c2.t': 'Years of Archival Practice',
+      'stats.c2.d': 'Documenting living craft & vernacular geology since 2014.',
+      'stats.c3.t': 'Repeat Studio Return Rate',
+      'stats.c3.d': 'Most partner practices book seasonal cohorts as annual R&D retreats.',
+      'testi.eyebrow': 'What Our Fellows Say',
+      'testi.h1': 'Returning With',
+      'testi.h2': 'Drawings & Fired Proof',
+      'testi.ratingSub': 'Based on 640+ verified practitioner reviews',
+      'closing.t1': 'The Whole Living',
+      'closing.t2': 'Craft World is Waiting',
+      'closing.cta': 'Start Planning Your Cohort',
+      'journal.eyebrow': 'Field Journal · From the Bench',
+      'journal.h1': 'Notes From Measuring',
+      'journal.h2': '& Night Firings',
+      'journal.cta': 'Read Featured Essay',
+      'footer.subKicker': 'Monthly Field Letter',
+      'footer.subTitle': 'New Cohort Dates & Material Monographs',
+      'footer.subNote': 'Join 12,000+ architects & makers · Unsubscribe anytime',
+      'footer.emailPh': 'Enter studio or personal email...',
+      'footer.subBtn': 'Subscribe Now',
+      'footer.about': 'Curating living architectural joinery, dragon kiln thermodynamics, and geo-ecology field studies since 2014.',
+      'footer.col1': 'Explore',
+      'footer.col2': 'Stations',
+      'footer.col3': 'Field Desks',
+      'footer.addr': 'Yanqing Rd Archive, Shanghai & Nakagyo, Kyoto',
+      'footer.copy': '© 2026 MERIDIAN FIELD ARCHIVE · Divergent Study',
+      'footer.report': 'Read Reverse-Engineering Report →',
+      'reg.r0.short': 'Kyoto · Tamba Timber',
+      'reg.r1.short': 'Jingdezhen · Kiln',
+      'reg.r2.short': 'Iceland · Basalt Vík',
+      'reg.r3.short': 'High Atlas · Earth'
+    }
   };
 
-  updateBody();
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
-}
-
-document.getElementById('modalClose')?.addEventListener('click', () => {
-  const modal = document.getElementById('expeditionModal');
-  modal?.classList.add('hidden');
-  modal?.classList.remove('flex');
-});
-
-document.getElementById('expeditionModal')?.addEventListener('click', (e) => {
-  if (e.target === e.currentTarget) {
-    e.currentTarget.classList.add('hidden');
-    e.currentTarget.classList.remove('flex');
-  }
-});
-
-function applyLanguage() {
-  const dict = I18N[lang];
-  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const key = el.getAttribute('data-i18n');
-    if (key && dict[key]) el.textContent = dict[key];
-  });
-  const searchIn = document.getElementById('heroSearchInput');
-  if (searchIn) {
-    searchIn.placeholder =
-      lang === 'zh'
-        ? '搜索目的地、建筑或工艺关键词（如 京都 / 柴窑 / 冰岛）…'
-        : 'Search destinations, timber, kilns, or basalt routes…';
-  }
-  const toggleBtn = document.getElementById('langToggle');
-  if (toggleBtn) toggleBtn.textContent = lang === 'zh' ? 'EN' : '中文';
-
-  renderCategories();
-  renderExpeditions();
-  renderDestinations();
-  renderPlanSteps();
-}
-
-document.getElementById('langToggle')?.addEventListener('click', () => {
-  lang = lang === 'zh' ? 'en' : 'zh';
-  applyLanguage();
-});
-
-document.getElementById('resetFilterBtn')?.addEventListener('click', () => {
-  activeCat = 'all';
-  searchQuery = '';
-  const searchIn = document.getElementById('heroSearchInput');
-  if (searchIn) searchIn.value = '';
-  renderCategories();
-  renderExpeditions();
-});
-
-document.getElementById('heroSearchInput')?.addEventListener('input', (e) => {
-  searchQuery = e.target.value;
-  renderExpeditions();
-});
-
-document.getElementById('heroSearchForm')?.addEventListener('submit', (e) => {
-  e.preventDefault();
-  document.getElementById('expeditions')?.scrollIntoView({ behavior: 'smooth' });
-});
-
-const inquiryForm = document.getElementById('customInquiryForm');
-const inquiryFeedback = document.getElementById('inquiryFeedback');
-inquiryForm?.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const isZh = lang === 'zh';
-  const name = document.getElementById('tName')?.value.trim();
-  const contact = document.getElementById('tContact')?.value.trim();
-  const brief = document.getElementById('tBrief')?.value.trim();
-
-  if (!name || !contact || !brief) {
-    if (inquiryFeedback) {
-      inquiryFeedback.style.color = '#ffdfcd';
-      inquiryFeedback.textContent = isZh
-        ? '请完整填写称呼、联系方式以及期望考察方向。'
-        : 'Please fill in your name, contact, and study brief.';
+  const EXPEDITIONS = [
+    {
+      id: 'kyoto-hinoki',
+      cat: 'timber',
+      regionIdx: 0,
+      image: '/src/assets/images/meridian_kyoto_timber_1796816354176.jpg',
+      feeUSD: 3480,
+      feeCNY: 24800,
+      durationZh: '7 天 / 限 8 位学者',
+      durationEn: '7 Days / Max 8 Fellows',
+      tagZh: '木构营建 · 京都',
+      tagEn: 'Timber · Kyoto',
+      titleZh: '京都桧木与无钉榫卯社寺测绘营',
+      titleEn: 'Kyoto Hinoki Joinery & Temple Framing Survey',
+      descZh: '随宫大工栋梁实地拆解斗拱与追挂大栓接榫，完成 1:10 榫头实木手板与百年茶室平面测绘。',
+      descEn: 'Work beside miyadaiku masters dissecting kake-tsugi joints, Yoshino cypress selection, and 1:10 tea-house framing models.',
+      syllabusZh: [
+        'Day 01–02 · 吉野林区百年桧木采伐纹理与含水率分选',
+        'Day 03–04 · 墨壶放样实操与追挂大栓手凿加工课',
+        'Day 05–06 · 大德寺非公开塔头木窗棂尺度精确测绘',
+        'Day 07 · 实木榫卯样本封箱与京都建筑档案库复盘'
+      ],
+      syllabusEn: [
+        'Day 01–02 · Yoshino cypress grain grading & kiln moisture logs',
+        'Day 03–04 · Sumitsubo ink-line layout & chiseling compound joints',
+        'Day 05–06 · Private survey inside Daitoku-ji sub-temple joinery',
+        'Day 07 · Timber specimen boxing & Kyoto archival critique'
+      ]
+    },
+    {
+      id: 'jingdezhen-kiln',
+      cat: 'kiln',
+      regionIdx: 1,
+      image: '/src/assets/images/meridian_jingdezhen_kiln_1796816354481.jpg',
+      feeUSD: 2890,
+      feeCNY: 19600,
+      durationZh: '6 天 / 限 10 位学者',
+      durationEn: '6 Days / Max 10 Fellows',
+      tagZh: '窑火器物 · 景德镇',
+      tagEn: 'Kiln Lab · Jingdezhen',
+      titleZh: '景德镇山坡松柴龙窑与草木灰釉驻留',
+      titleEn: 'Jingdezhen Dragon Kiln & Ash-Glaze Thermodynamics',
+      descZh: '入驻三宝蓬山谷与葫芦窑老窑口，亲自配制稻壳灰与青白泥，轮班守候 72 小时窑火气氛与开窑实录。',
+      descEn: 'Mix pine-ash glazes and local kaolin clay before taking night stoking shifts across a 72-hour wood-fired kiln cycle.',
+      syllabusZh: [
+        'Day 01–02 · 高岭矿区淘洗胎土特性与 12 组灰釉梯度试片调配',
+        'Day 03–04 · 满窑装坯热流道布局与马尾松柴火投料节奏',
+        'Day 05 · 通宵测温曲线绘制、还原气氛变色点判断',
+        'Day 06 · 凉窑开膛、自然落灰釉面归档与建筑陶瓷墙砖评测'
+      ],
+      syllabusEn: [
+        'Day 01–02 · Kaolin washing & 12-tile ash-glaze matrix testing',
+        'Day 03–04 · Stacking chamber aerodynamics & pine-stoking rhythm',
+        'Day 05 · Overnight pyrometer curve & reduction atmosphere shift',
+        'Day 06 · Kiln unbricking & architectural ceramic tile evaluation'
+      ]
+    },
+    {
+      id: 'iceland-basalt',
+      cat: 'geology',
+      regionIdx: 2,
+      image: '/src/assets/images/meridian_iceland_basalt_1796816354999.jpg',
+      feeUSD: 4120,
+      feeCNY: 29400,
+      durationZh: '8 天 / 限 6 位学者',
+      durationEn: '8 Days / Max 6 Fellows',
+      tagZh: '地貌石材 · 冰岛',
+      tagEn: 'Geology · Iceland',
+      titleZh: '冰岛南岸六角玄武岩与耐候混凝土构造研学',
+      titleEn: 'Iceland Columnar Basalt & Volcanic Concrete Shelter',
+      descZh: '穿行维克黑沙断崖与地热谷，测绘当地建筑如何借火山碎屑骨料与重风压锚固立面抵御北大西洋强风。',
+      descEn: 'Survey basalt cliff tectonics, pozzolan volcanic aggregate mixing, and high-wind coastal concrete pavilions.',
+      syllabusZh: [
+        'Day 01–02 · 雷克雅未克建筑事务所实地座谈：冰岛地热构造法',
+        'Day 03–05 · 维克玄武岩柱状节理三维激光/手绘断面采样',
+        'Day 06–07 · 火山灰轻骨料混凝土抗冻融配合比试验',
+        'Day 08 · 海岸悬崖观测亭草图汇报与岩石标本编号封装'
+      ],
+      syllabusEn: [
+        'Day 01–02 · Reykjavik practice visit on geothermal envelope detailing',
+        'Day 03–05 · Columnar basalt fracture mapping along Vík cliffs',
+        'Day 06–07 · Volcanic scoria aggregate freeze-thaw lab mixing',
+        'Day 08 · Coastal observatory critique & mineral archive sealing'
+      ]
+    },
+    {
+      id: 'atlas-rammed-earth',
+      cat: 'earth',
+      regionIdx: 3,
+      image: '/src/assets/images/meridian_atlas_kasbah_1796816356580.jpg',
+      feeUSD: 3260,
+      feeCNY: 22900,
+      durationZh: '7 天 / 限 8 位学者',
+      durationEn: '7 Days / Max 8 Fellows',
+      tagZh: '夯土绿洲 · 摩洛哥',
+      tagEn: 'Rammed Earth · Atlas',
+      titleZh: '阿特拉斯南麓夯土堡垒与被动微气候营建',
+      titleEn: 'High Atlas Rammed Earth Kasbah & Passive Microclimate',
+      descZh: '在玫瑰谷与古老黏土堡垒群测量 600mm 土墙昼夜温差延迟，联合泥瓦匠实操模板分层夯实技术。',
+      descEn: 'Measure 10-hour thermal lag across 600mm mudbrick walls and compact stratified rammed earth lifts with local masons.',
+      syllabusZh: [
+        'Day 01–02 · 坎儿井暗渠灌溉系统与绿洲聚落空间热力学测绘',
+        'Day 03–04 · 黏土砂砾配比筛分与传统木夹板夯筑实操',
+        'Day 05–06 · 枣椰木梁柱耐拉节点与光影天井穿堂风监测',
+        'Day 07 · 夯土样块抗压检定与中东生态构造笔记汇编'
+      ],
+      syllabusEn: [
+        'Day 01–02 · Khettara oasis aqueducts & thermal mass mapping',
+        'Day 03–04 · Clay-aggregate sieving & timber formwork compaction',
+        'Day 05–06 · Date-palm lintel detailing & stack-vent monitoring',
+        'Day 07 · Specimen compression review & passive dossier binding'
+      ]
+    },
+    {
+      id: 'tamba-cedar',
+      cat: 'timber',
+      regionIdx: 0,
+      image: '/src/assets/images/meridian_kyoto_timber_1796816354176.jpg',
+      feeUSD: 3180,
+      feeCNY: 22400,
+      durationZh: '6 天 / 限 8 位学者',
+      durationEn: '6 Days / Max 8 Fellows',
+      tagZh: '木构营建 · 丹波',
+      tagEn: 'Timber · Tamba',
+      titleZh: '丹波古民居茅草顶与炭化杉木立面修缮课',
+      titleEn: 'Tamba Thatched Minka & Yakisugi Charred Facade Lab',
+      descZh: '直击传统烧杉板炭化火候控制与茅草捆扎排水倾角，重构低维护气候适应型木材表皮做法。',
+      descEn: 'Master traditional yakisugi surface charring kinetics and high-pitch reed-thatch eaves detailing.',
+      syllabusZh: [
+        'Day 01–02 · 美山町古民居大梁烟熏防水剖面实测',
+        'Day 03–04 · 三角炭化炉烧杉板火候与碳层毫米级剖切',
+        'Day 05–06 · 茅草屋檐排水坡度模型与立面样板评审'
+      ],
+      syllabusEn: [
+        'Day 01–02 · Miyama minka smoke-cured attic truss inspection',
+        'Day 03–04 · Triangular kiln yakisugi charring & char-depth profiling',
+        'Day 05–06 · Thatch eaves runoff rig & facade sample critique'
+      ]
+    },
+    {
+      id: 'dolomites-stone',
+      cat: 'geology',
+      regionIdx: 4,
+      image: '/src/assets/images/meridian_iceland_basalt_1796816354999.jpg',
+      feeUSD: 3790,
+      feeCNY: 26800,
+      durationZh: '7 天 / 限 8 位学者',
+      durationEn: '7 Days / Max 8 Fellows',
+      tagZh: '地貌石材 · 阿尔卑斯',
+      tagEn: 'Alpine Stone · Dolomites',
+      titleZh: '南蒂罗尔白云石采石场与落叶松山地构造',
+      titleEn: 'South Tyrol Dolomite Quarries & Larch Alpine Craft',
+      descZh: '探访阿尔卑斯线锯采石坑口与当代高山木石复合构造，解读冷温带石材劈裂质感与声学细部。',
+      descEn: 'Explore precision wire-cut dolomite quarries and contemporary alpine larch-and-stone envelope details.',
+      syllabusZh: [
+        'Day 01–02 · 喀斯特白云岩矿脉线锯切割现场考察',
+        'Day 03–05 · 山地木石交接泛水节点与落叶松耐候处理',
+        'Day 06–07 · 高海拔避难所构造剖析与材料样本册装帧'
+      ],
+      syllabusEn: [
+        'Day 01–02 · Alpine dolomite quarry wire-sawing observation',
+        'Day 03–05 · Flashing details between stone plinths & alpine larch',
+        'Day 06–07 · High-altitude refuge joinery & material portfolio prep'
+      ]
     }
-    return;
+  ];
+
+  const REGIONS = [
+    {
+      code: 'JP',
+      bg: '#ffdfcd',
+      coordZh: '35.01° N · 135.76° E · 东亚木构区',
+      coordEn: '35.01° N · 135.76° E · EAST ASIA',
+      shortZh: '京都 · 丹波',
+      shortEn: 'Kyoto, Japan',
+      titleZh: '京都与吉野山 · 大木作与古宅档案站',
+      titleEn: 'Kyoto & Yoshino · Cypress Joinery Station',
+      descZh: '四季分明的木作研学核心基地：春季测绘社寺斗拱与樱木细作，秋冬深入吉野杉林区直击百年材木风干库。',
+      descEn: 'Open temple framing workshops and Yoshino cedar drying yards accessible exclusively through our guild fellowship.',
+      windowZh: '最佳季候：3–5月 / 10–11月',
+      windowEn: 'Best Window: Mar–May / Oct–Nov',
+      cohortsZh: '本季剩 4 个名额',
+      cohortsEn: '4 Seats Remaining',
+      image: '/src/assets/images/meridian_kyoto_timber_1796816354176.jpg',
+      cat: 'timber'
+    },
+    {
+      code: 'CN',
+      bg: '#fedbe5',
+      coordZh: '29.29° N · 117.20° E · 赣东北窑区',
+      coordEn: '29.29° N · 117.20° E · JIANGXI',
+      shortZh: '景德镇窑区',
+      shortEn: 'Jingdezhen, China',
+      titleZh: '景德镇三宝蓬 · 松柴古窑热力学工作站',
+      titleEn: 'Jingdezhen · Wood-Fired Dragon Kiln Hub',
+      descZh: '连接十余座仍在烧炼的传统柴窑与当代建筑陶瓷实验室，可直接入炉烧制大尺度立面釉面样砖。',
+      descEn: 'Partnered with active wood-fired chambers and architectural ceramic labs for large-format facade tile testing.',
+      windowZh: '最佳季候：4–6月 / 9–11月',
+      windowEn: 'Best Window: Apr–Jun / Sep–Nov',
+      cohortsZh: '本季剩 3 个名额',
+      cohortsEn: '3 Seats Remaining',
+      image: '/src/assets/images/meridian_jingdezhen_kiln_1796816354481.jpg',
+      cat: 'kiln'
+    },
+    {
+      code: 'IS',
+      bg: '#d2e6f6',
+      coordZh: '63.41° N · 19.00° W · 北大西洋极境',
+      coordEn: '63.41° N · 19.00° W · NORTH ATLANTIC',
+      shortZh: '冰岛维克岸',
+      shortEn: 'Vík, Iceland',
+      titleZh: '冰岛南岸 · 六角玄武岩与地热筑造驿站',
+      titleEn: 'South Iceland · Basalt & Geothermal Shelter',
+      descZh: '直面大西洋风暴的极简构造课堂：聚焦火山碎屑混凝土、岩浆冷却断面与极端低维护表面耐候材料。',
+      descEn: 'Inspect volcanic pozzolan mixes, columnar basalt strata, and wind-calibrated Nordic coastal pavilions.',
+      windowZh: '最佳季候：5–9月 / 极昼窗口',
+      windowEn: 'Best Window: May–Sep Solstice',
+      cohortsZh: '本季剩 2 个名额',
+      cohortsEn: '2 Seats Remaining',
+      image: '/src/assets/images/meridian_iceland_basalt_1796816354999.jpg',
+      cat: 'geology'
+    },
+    {
+      code: 'MA',
+      bg: '#fff6c7',
+      coordZh: '31.38° N · 6.13° W · 高阿特拉斯山',
+      coordEn: '31.38° N · 6.13° W · HIGH ATLAS',
+      shortZh: '阿特拉斯谷',
+      shortEn: 'High Atlas, Morocco',
+      titleZh: '达代斯河谷 · 夯土热惰性与沙漠绿洲站',
+      titleEn: 'Dades Valley · Rammed Earth & Passive Cooling',
+      descZh: '研究零机械制冷环境下，如何借 600 毫米生土夯筑墙体与坎儿井冷源实现 12℃ 室内外温差平衡。',
+      descEn: 'Examine zero-HVAC passive residences stabilized by 600mm compacted earth walls and subterranean spring channels.',
+      windowZh: '最佳季候：3–4月 / 10–11月',
+      windowEn: 'Best Window: Mar–Apr / Oct–Nov',
+      cohortsZh: '本季开放 2 个席位',
+      cohortsEn: '2 Seats Open',
+      image: '/src/assets/images/meridian_atlas_kasbah_1796816356580.jpg',
+      cat: 'earth'
+    },
+    {
+      code: 'IT',
+      bg: '#e4f2e7',
+      coordZh: '46.54° N · 11.86° E · 南蒂罗尔山脉',
+      coordEn: '46.54° N · 11.86° E · DOLOMITES',
+      shortZh: '阿尔卑斯石区',
+      shortEn: 'Dolomites, Italy',
+      titleZh: '南蒂罗尔 · 白云岩线锯采区与落叶松工坊',
+      titleEn: 'South Tyrol · Quarry Masonry & Larch Workshop',
+      descZh: '穿梭阿尔卑斯木匠世家与山地石材加工厂，学习寒温带建筑冷热桥断开节点与精密干挂石材系统。',
+      descEn: 'Deep dive into alpine larch precision milling, quarry wire-cutting, and cold-bridge thermal isolation details.',
+      windowZh: '最佳季候：6–9月',
+      windowEn: 'Best Window: Jun–Sep',
+      cohortsZh: '开放团队预约',
+      cohortsEn: 'Open for Teams',
+      image: '/src/assets/images/meridian_iceland_basalt_1796816354999.jpg',
+      cat: 'geology'
+    }
+  ];
+
+  const STEPS = [
+    {
+      digits: ['0', '1', '0', '0'],
+      tagZh: '第 01 步 · 需求访谈',
+      tagEn: 'STEP 01 · RESEARCH BRIEF',
+      titleZh: '明确研究母题与材料清单',
+      titleEn: 'Define Your Material Thesis & Questions',
+      descZh: '不填冰冷订单，而是用 25 分钟研究对谈厘清你们团队正在攻克的构造节点、气候课题或釉料色域。',
+      descEn: 'No generic booking forms. A 25-minute studio call clarifies the structural joints, glazes, or climates your team is researching.'
+    },
+    {
+      digits: ['0', '2', '5', '0'],
+      tagZh: '第 02 步 · 导师配对',
+      tagEn: 'STEP 02 · MASTER PAIRING',
+      titleZh: '锁定工坊内场与夜间档期',
+      titleEn: 'Lock In Master Guild Access & Kiln Firing',
+      descZh: '根据目标工艺季节性（如春伐木期、秋烧柴窑），提前 60 天向合作工坊预定工位与测绘通道。',
+      descEn: 'We align travel dates with kiln firing schedules and timber mill windows 60 days ahead, locking private workbench hours.'
+    },
+    {
+      digits: ['0', '7', '5', '0'],
+      tagZh: '第 03 步 · 行前箱包',
+      tagEn: 'STEP 03 · ARCHIVAL KIT PREP',
+      titleZh: '寄出文献读本与测绘仪器袋',
+      titleEn: 'Receive Reading Dossier & Field Measuring Kit',
+      descZh: '出发前 14 天收到中英对照工艺术语手册、游标卡尺、红外测温枪与标本封样编号贴纸。',
+      descEn: 'Two weeks prior, each fellow receives a bilingual terminology fieldbook, calipers, IR thermometer, and specimen sample bags.'
+    },
+    {
+      digits: ['1', '0', '0', '0'],
+      tagZh: '第 04 步 · 物理入库',
+      tagEn: 'STEP 04 · STUDIO ARCHIVING',
+      titleZh: '带着实物样板与图纸回程落地',
+      titleEn: 'Return With Indexed Material Boards & Drawings',
+      descZh: '行后一周内完成实物样本清关直邮，所有测绘图纸与烧成温控表均汇入你们团队可复用的物理材料墙。',
+      descEn: 'Specimens ship straight to your studio shelf alongside calibrated kiln logs and 1:10 surveyed drawings ready for project specs.'
+    }
+  ];
+
+  const TESTIMONIALS = [
+    {
+      initials: '林屿',
+      nameZh: '林屿 · 建筑事务所合伙人 · 上海',
+      nameEn: 'Lin Yu · Architecture Partner · Shanghai',
+      quoteZh: '我们在京都与宫大工一起手凿追挂大栓的四天，直接推翻了后来杭州茶室方案的钢件节点，省下 30% 隐蔽工程误差。',
+      quoteEn: 'Four days chiseling kake-tsugi joints beside Kyoto temple carpenters transformed the structural detailing of our Hangzhou tea pavilion.'
+    },
+    {
+      initials: 'EW',
+      nameZh: 'Elena Weber · 陶瓷建筑立面设计师 · 柏林',
+      nameEn: 'Elena Weber · Facade Ceramicist · Berlin',
+      quoteZh: '凌晨三点守在景德镇松柴龙窑投柴口记录草木灰落灰曲线，这是任何高校实验室烧电窑都给不了的物理直觉。',
+      quoteEn: 'Watching pine ash glaze melt across brick frames at 3 AM in Jingdezhen gave us physical intuition no electric lab furnace could match.'
+    },
+    {
+      initials: '陈默',
+      nameZh: '陈默 · 室内与陈列总监 · 深圳',
+      nameEn: 'Chen Mo · Spatial Director · Shenzhen',
+      quoteZh: '随行寄回来的阿特拉斯夯土试块与冰岛火山灰混凝土样板，现在就摆在公司挑样台最显眼的位置，客户一摸就懂质感。',
+      quoteEn: 'Our Atlas rammed earth cores and Icelandic scoria blocks still sit at the center of our material library—clients immediately trust the texture.'
+    },
+    {
+      initials: 'HT',
+      nameZh: 'Hiroshi Tanaka · 材料工程师 · 东京',
+      nameEn: 'Hiroshi Tanaka · Materials Engineer · Tokyo',
+      quoteZh: '同团全部是建筑与手工背景的同行者，晚餐桌上的讨论经常比白天参观本身还激发出新的构造灵感。',
+      quoteEn: 'Traveling inside an 8-person cohort of practicing architects meant dinner debates sparked as many prototypes as the daylight studio work.'
+    },
+    {
+      initials: 'SR',
+      nameZh: 'Sofía Reyes · 可持续住宅研究学者 · 马德里',
+      nameEn: 'Sofía Reyes · Vernacular Researcher · Madrid',
+      quoteZh: '从红外测温计到泥土粒径筛分工具都备齐了，没有任何游客感，就像一场真正按科研级水准运转的流动实验站。',
+      quoteEn: 'With soil sieves and IR loggers waiting on day one, there was zero tourist friction—just a smoothly orchestrated traveling lab.'
+    },
+    {
+      initials: '陆野',
+      nameZh: '陆野 · 独立家具品牌创始人 · 杭州',
+      nameEn: 'Lu Ye · Furniture Founder · Hangzhou',
+      quoteZh: '丹波烧杉板的炭化火焰控制细节让我们回国后立马改进了屋外长椅表皮工艺，防裂耐久测试整整翻倍。',
+      quoteEn: 'Observing yakisugi flame timing in Tamba doubled the outdoor weathering lifespan of our studio’s charred cedar bench line.'
+    }
+  ];
+
+  const JOURNAL = [
+    {
+      featured: true,
+      image: '/src/assets/images/meridian_jingdezhen_kiln_1796816354481.jpg',
+      catZh: '窑火热力学 · 特稿',
+      catEn: 'Kiln Physics · Featured',
+      dateZh: '2026 年 11 月刊',
+      dateEn: 'Nov 2026',
+      readZh: '阅读 6 分钟',
+      readEn: '6 min read',
+      titleZh: '为什么现代建筑釉面砖仍然无法完全复刻马尾松柴窑的还原斑斓？',
+      titleEn: 'Why Gas Kilns Still Fail to Replicate Pine-Ash Flaming on Architectural Tile',
+      bodyZh: '在景德镇三宝蓬 1280℃ 窑膛内，天然马尾松树脂燃烧产生的钾钠蒸气会顺着火焰抽力飘落至生坯迎风面，形成每片都无法机械重复的玻化结晶厚度梯度。本刊实录了我们驻留第 4 期在三号窑位采集到的 18 组测温对比与冷却气氛剖面图。',
+      bodyEn: 'Inside a 1,280°C hillside dragon kiln, vaporized pine ash travels along convective draft eddies, depositing unrepeatable glass thickness gradients across vertical facade tiles. This field report charts 18 pyrometer nodes recorded during Cohort 04.'
+    },
+    {
+      featured: false,
+      catZh: '结构测绘 · 笔记',
+      catEn: 'Structural Survey · Essay',
+      dateZh: '2026 年 10 月刊',
+      dateEn: 'Oct 2026',
+      readZh: '阅读 4 分钟',
+      readEn: '4 min read',
+      titleZh: '京都木构：零铁钉抗震体系中那 1.5 毫米「木隙压缩量」的真实作用',
+      titleEn: 'Kyoto Joinery: The Hidden 1.5mm Seismic Compression Gap Inside Temple Brackets',
+      bodyZh: '传统大木作并非越严丝合缝越好。宫大工在加工斗拱受压面时会刻意留出微小的纤维屈服余量，让木材在百年重力与地震横波中通过缓慢形变吸收动能，而非像刚性焊接点那样发生脆断。',
+      bodyEn: 'Precision temple joinery is engineered to yield cleanly rather than snap rigidly. Miyadaiku carpenters calibrate intentional millimeter tolerances so dry cypress fibers absorb lateral shock across centuries.'
+    },
+    {
+      featured: false,
+      catZh: '极境构造 · 实录',
+      catEn: 'Extreme Climate · Note',
+      dateZh: '2026 年 9 月刊',
+      dateEn: 'Sep 2026',
+      readZh: '阅读 5 分钟',
+      readEn: '5 min read',
+      titleZh: '在冰岛维克海风中浇筑火山浮石：低水泥碱激发材料的抗盐蚀测试',
+      titleEn: 'Casting Volcanic Scoria Beside the North Atlantic: Salt-Resistant Coastal Concrete',
+      bodyZh: '当地采用磨细凝灰岩替代高达 35% 的熟料水泥，配合黑色玄武岩碎屑骨料，不仅显著降低运输碳足迹，更让海滨建筑在苔藓自然附着十年后与悬崖融为一体。',
+      bodyEn: 'Replacing up to 35% clinker with ground volcanic tuff yields coastal slabs that resist salt-spray spalling while welcoming wild arctic moss onto the exposed basalt skin.'
+    }
+  ];
+
+  let lang = 'zh';
+  let activeCategory = 'all';
+  let searchQuery = '';
+  let activeRegionIdx = 0;
+  let activeStepIdx = 0;
+
+  const qs = (sel, root = document) => root.querySelector(sel);
+  const qsa = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  function t(key) {
+    return (I18N[lang] && I18N[lang][key]) || I18N.zh[key] || key;
   }
 
-  if (inquiryFeedback) {
-    inquiryFeedback.style.color = '#d2e6f6';
-    const refId = `MF-${Math.floor(1000 + Math.random() * 9000)}`;
-    inquiryFeedback.textContent = isZh
-      ? `✓ 定制提案已登记（档号 ${refId}），学术领队将于 24 小时内通过 ${contact} 与您核对工坊排期。`
-      : `✓ Brief ${refId} received. Field scholar will reply via ${contact} within 24h.`;
+  function applyTranslations() {
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    qsa('[data-i18n]').forEach((el) => {
+      const k = el.getAttribute('data-i18n');
+      el.textContent = t(k);
+    });
+    qsa('[data-i18n-placeholder]').forEach((el) => {
+      const k = el.getAttribute('data-i18n-placeholder');
+      el.setAttribute('placeholder', t(k));
+    });
+    qs('#mfLangToggle').textContent = lang === 'zh' ? 'EN / 中文' : '中文 / EN';
+    renderExpeditions();
+    renderMedallions();
+    renderRegionCard(false);
+    renderSteps();
+    renderTickers();
+    renderJournal();
   }
-  inquiryForm.reset();
-});
 
-applyLanguage();
+  /* ========================================================================
+     01. Header Scroll + Fullscreen Menu Overlay
+     ======================================================================== */
+  const header = qs('#mfHeader');
+  const menuBtn = qs('#mfMenuBtn');
+  const menuOverlay = qs('#mfMenuOverlay');
+  const menuClose = qs('#mfMenuClose');
+
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 36);
+  }, { passive: true });
+
+  function toggleMenu(open) {
+    menuOverlay.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  menuBtn.addEventListener('click', () => toggleMenu(true));
+  menuClose.addEventListener('click', () => toggleMenu(false));
+  qsa('.mf-menu-link').forEach((link) => {
+    link.addEventListener('click', () => toggleMenu(false));
+  });
+
+  /* ========================================================================
+     02. Filtering + Hero Live Search + Pastel Category Track Drag
+     ======================================================================== */
+  const searchInput = qs('#mfSearchInput');
+  const searchForm = qs('#mfHeroSearchForm');
+  const filterBanner = qs('#mfFilterBanner');
+  const filterBannerText = qs('#mfFilterBannerText');
+  const toursGrid = qs('#mfToursGrid');
+
+  function syncCategoryChips() {
+    qsa('[data-filter-cat]').forEach((btn) => {
+      const cat = btn.getAttribute('data-filter-cat');
+      if (btn.classList.contains('mf-chip-btn')) {
+        btn.classList.toggle('is-active', cat === activeCategory);
+      }
+      if (btn.classList.contains('mf-cat-card')) {
+        btn.classList.toggle('is-selected', cat === activeCategory && cat !== 'all');
+      }
+    });
+  }
+
+  function renderExpeditions() {
+    syncCategoryChips();
+    const q = searchQuery.trim().toLowerCase();
+    const filtered = EXPEDITIONS.filter((item) => {
+      const catMatch = activeCategory === 'all' || item.cat === activeCategory;
+      if (!catMatch) return false;
+      if (!q) return true;
+      const haystack = [
+        item.titleZh, item.titleEn, item.descZh, item.descEn, item.tagZh, item.tagEn
+      ].join(' ').toLowerCase();
+      return haystack.includes(q);
+    });
+
+    if (activeCategory !== 'all' || q) {
+      filterBanner.hidden = false;
+      filterBannerText.textContent = lang === 'zh'
+        ? `当前显示 ${filtered.length} 个匹配田野班次${q ? `（关键词：“${searchQuery}”）` : ''}`
+        : `Showing ${filtered.length} matching field cohorts${q ? ` for “${searchQuery}”` : ''}`;
+    } else {
+      filterBanner.hidden = true;
+    }
+
+    if (filtered.length === 0) {
+      toursGrid.innerHTML = `
+        <div style="grid-column:1/-1;padding:3rem;text-align:center;border-radius:var(--radius-card);background:var(--bg-soft);">
+          <p style="margin:0 0 1rem;font-size:1.1rem;font-weight:600;">${lang === 'zh' ? '暂无匹配该关键词的公开班次，但支持为您专门组建课题组。' : 'No preset cohort matches that query—custom studio charters are available.'}</p>
+          <button type="button" class="mf-chip-btn is-active" onclick="window.__mfResetAll()">${lang === 'zh' ? '显示全部路线' : 'Reset Filters'}</button>
+        </div>`;
+      return;
+    }
+
+    toursGrid.innerHTML = filtered.map((item) => {
+      const priceStr = lang === 'zh' ? `¥${item.feeCNY.toLocaleString()}` : `$${item.feeUSD.toLocaleString()}`;
+      const unitStr = lang === 'zh' ? '/学者席位' : '/fellow';
+      const title = lang === 'zh' ? item.titleZh : item.titleEn;
+      const desc = lang === 'zh' ? item.descZh : item.descEn;
+      const tag = lang === 'zh' ? item.tagZh : item.tagEn;
+      const dur = lang === 'zh' ? item.durationZh : item.durationEn;
+      const btnText = lang === 'zh' ? '大纲与测算' : 'Syllabus';
+
+      return `
+        <article class="mf-tour-card">
+          <div class="mf-tour-media">
+            <img src="${item.image}" alt="${title}" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            <div class="mf-tour-blur" aria-hidden="true"></div>
+            <span class="mf-tour-tag">${tag}</span>
+          </div>
+          <div class="mf-tour-body">
+            <h3 class="mf-tour-title">${title}</h3>
+            <p class="mf-tour-desc">${desc}</p>
+            <div class="mf-tour-line"></div>
+            <div class="mf-tour-bottom">
+              <div>
+                <div class="mf-tour-price">${priceStr} <small>${unitStr}</small></div>
+                <div class="mf-tour-meta">${dur}</div>
+              </div>
+              <button class="mf-flip-btn mf-flip-btn--white" type="button" data-open-syllabus="${item.id}">
+                <span class="mf-flip-text-wrap">
+                  <span class="mf-flip-title mf-flip-title--default">${btnText}</span>
+                  <span class="mf-flip-title mf-flip-title--hover" aria-hidden="true">${btnText}</span>
+                </span>
+                <span class="mf-flip-icon-wrap" aria-hidden="true">
+                  <span class="mf-flip-icon mf-flip-icon--default">→</span>
+                  <span class="mf-flip-icon mf-flip-icon--hover">→</span>
+                </span>
+              </button>
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+
+    qsa('[data-open-syllabus]', toursGrid).forEach((btn) => {
+      btn.addEventListener('click', () => openSyllabusDrawer(btn.getAttribute('data-open-syllabus')));
+    });
+  }
+
+  window.__mfResetAll = () => {
+    activeCategory = 'all';
+    searchQuery = '';
+    searchInput.value = '';
+    renderExpeditions();
+  };
+
+  searchInput.addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    renderExpeditions();
+  });
+
+  searchForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    renderExpeditions();
+    qs('#expeditions').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  qsa('[data-filter-cat]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeCategory = btn.getAttribute('data-filter-cat');
+      renderExpeditions();
+      if (btn.classList.contains('mf-cat-card')) {
+        qs('#expeditions').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  qs('#mfResetFilterBtn').addEventListener('click', window.__mfResetAll);
+  qs('#mfClearFilterInline').addEventListener('click', window.__mfResetAll);
+
+  // Horizontal drag-to-scroll on pastel category track
+  const catTrack = qs('#mfCatTrack');
+  let isDraggingTrack = false;
+  let trackStartX = 0;
+  let trackScrollStart = 0;
+
+  catTrack.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    isDraggingTrack = true;
+    trackStartX = e.clientX;
+    trackScrollStart = catTrack.scrollLeft;
+  });
+  window.addEventListener('pointermove', (e) => {
+    if (!isDraggingTrack) return;
+    catTrack.scrollLeft = trackScrollStart - (e.clientX - trackStartX);
+  });
+  window.addEventListener('pointerup', () => { isDraggingTrack = false; });
+
+  /* ========================================================================
+     03. Interactive 5-Medallion Region Station Switcher + Carousel
+     ======================================================================== */
+  const medallionBar = qs('#mfMedallionBar');
+  const regionCard = qs('#mfRegionCard');
+
+  function renderMedallions() {
+    medallionBar.innerHTML = REGIONS.map((reg, idx) => {
+      const label = lang === 'zh' ? reg.shortZh : reg.shortEn;
+      return `
+        <button
+          class="mf-medallion-btn ${idx === activeRegionIdx ? 'is-active' : ''}"
+          type="button"
+          role="tab"
+          aria-selected="${idx === activeRegionIdx}"
+          data-region-idx="${idx}"
+        >
+          <span class="mf-medallion-badge" style="background:${reg.bg};">${reg.code}</span>
+          <span class="mf-medallion-label">${label}</span>
+        </button>`;
+    }).join('');
+
+    qsa('[data-region-idx]', medallionBar).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeRegionIdx = Number(btn.getAttribute('data-region-idx'));
+        renderMedallions();
+        renderRegionCard(true);
+      });
+    });
+  }
+
+  function renderRegionCard(animate) {
+    const reg = REGIONS[activeRegionIdx];
+    const render = () => {
+      const coord = lang === 'zh' ? reg.coordZh : reg.coordEn;
+      const title = lang === 'zh' ? reg.titleZh : reg.titleEn;
+      const desc = lang === 'zh' ? reg.descZh : reg.descEn;
+      const win = lang === 'zh' ? reg.windowZh : reg.windowEn;
+      const coh = lang === 'zh' ? reg.cohortsZh : reg.cohortsEn;
+      const cta = lang === 'zh' ? '查看对应学科路线' : 'Filter Regional Studies';
+
+      regionCard.innerHTML = `
+        <div class="mf-region-photo">
+          <img src="${reg.image}" alt="${title}" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+        </div>
+        <div>
+          <div class="mf-region-coord">${coord}</div>
+          <h3 class="mf-region-title">${title}</h3>
+          <p class="mf-region-desc">${desc}</p>
+          <div class="mf-region-meta">
+            <span>◎ ${win}</span>
+            <span>✦ ${coh}</span>
+          </div>
+          <button class="mf-flip-btn mf-flip-btn--black" type="button" id="mfRegionJumpBtn">
+            <span class="mf-flip-text-wrap">
+              <span class="mf-flip-title mf-flip-title--default">${cta}</span>
+              <span class="mf-flip-title mf-flip-title--hover" aria-hidden="true">${cta}</span>
+            </span>
+            <span class="mf-flip-icon-wrap" aria-hidden="true">
+              <span class="mf-flip-icon mf-flip-icon--default">→</span>
+              <span class="mf-flip-icon mf-flip-icon--hover">→</span>
+            </span>
+          </button>
+        </div>`;
+
+      qs('#mfRegionJumpBtn', regionCard).addEventListener('click', () => {
+        activeCategory = reg.cat;
+        renderExpeditions();
+        qs('#expeditions').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    };
+
+    if (animate) {
+      regionCard.classList.add('is-switching');
+      setTimeout(() => {
+        render();
+        regionCard.classList.remove('is-switching');
+      }, 150);
+    } else {
+      render();
+    }
+  }
+
+  qs('#mfRegionPrev').addEventListener('click', () => {
+    activeRegionIdx = (activeRegionIdx - 1 + REGIONS.length) % REGIONS.length;
+    renderMedallions();
+    renderRegionCard(true);
+  });
+
+  qs('#mfRegionNext').addEventListener('click', () => {
+    activeRegionIdx = (activeRegionIdx + 1) % REGIONS.length;
+    renderMedallions();
+    renderRegionCard(true);
+  });
+
+  qsa('[data-jump-region]').forEach((a) => {
+    a.addEventListener('click', () => {
+      activeRegionIdx = Number(a.getAttribute('data-jump-region'));
+      renderMedallions();
+      renderRegionCard(false);
+    });
+  });
+
+  /* ========================================================================
+     04. Signature Step Section with Rolling Digit Odometer (1-0-0-0 Reel)
+     ======================================================================== */
+  const stepNav = qs('#mfStepNav');
+  const stepStage = qs('#mfStepStage');
+  const stepStageBody = qs('#mfStepStageBody');
+  const odoIds = ['#mfOdoD0', '#mfOdoD1', '#mfOdoD2', '#mfOdoD3'];
+
+  function initOdometerReels() {
+    odoIds.forEach((id) => {
+      const track = qs(id);
+      track.innerHTML = Array.from({ length: 10 }, (_, d) => `<div class="mf-odo-digit">${d}</div>`).join('');
+    });
+  }
+
+  function updateOdometer(digits) {
+    digits.forEach((char, i) => {
+      const track = qs(odoIds[i]);
+      const val = Number(char) || 0;
+      track.style.transform = `translateY(-${val * 10}%)`;
+    });
+  }
+
+  function renderSteps() {
+    stepNav.innerHTML = STEPS.map((st, idx) => {
+      const num = `0${idx + 1}`;
+      const title = lang === 'zh' ? st.titleZh : st.titleEn;
+      return `
+        <button
+          class="mf-step-item ${idx === activeStepIdx ? 'is-active' : ''}"
+          type="button"
+          role="tab"
+          aria-selected="${idx === activeStepIdx}"
+          data-step-idx="${idx}"
+        >
+          <span class="mf-step-item-num">${num}</span>
+          <span class="mf-step-item-title">${title}</span>
+          <span aria-hidden="true">${idx === activeStepIdx ? '→' : '·'}</span>
+        </button>`;
+    }).join('');
+
+    const current = STEPS[activeStepIdx];
+    stepStage.setAttribute('data-step', String(activeStepIdx));
+    updateOdometer(current.digits);
+    stepStageBody.innerHTML = `
+      <span class="mf-step-stage-tag">${lang === 'zh' ? current.tagZh : current.tagEn}</span>
+      <h3 class="mf-step-stage-title">${lang === 'zh' ? current.titleZh : current.titleEn}</h3>
+      <p class="mf-step-stage-desc">${lang === 'zh' ? current.descZh : current.descEn}</p>`;
+
+    qsa('[data-step-idx]', stepNav).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeStepIdx = Number(btn.getAttribute('data-step-idx'));
+        renderSteps();
+      });
+    });
+  }
+
+  initOdometerReels();
+
+  /* ========================================================================
+     05. Multi-Track Testimonials Ticker + Field Journal
+     ======================================================================== */
+  function buildQuoteCard(item) {
+    return `
+      <article class="mf-quote-card">
+        <p class="mf-quote-text">“${lang === 'zh' ? item.quoteZh : item.quoteEn}”</p>
+        <div class="mf-quote-author">
+          <div class="mf-quote-initials">${item.initials}</div>
+          <div style="font-size:0.875rem;font-weight:600;">${lang === 'zh' ? item.nameZh : item.nameEn}</div>
+        </div>
+      </article>`;
+  }
+
+  function renderTickers() {
+    const firstHalf = TESTIMONIALS.slice(0, 3);
+    const secondHalf = TESTIMONIALS.slice(3, 6);
+    qs('#mfTickerRow1').innerHTML = [...firstHalf, ...firstHalf, ...firstHalf].map(buildQuoteCard).join('');
+    qs('#mfTickerRow2').innerHTML = [...secondHalf, ...secondHalf, ...secondHalf].map(buildQuoteCard).join('');
+  }
+
+  function renderJournal() {
+    const feat = JOURNAL[0];
+    const side = JOURNAL.slice(1);
+    const grid = qs('#mfJournalGrid');
+
+    grid.innerHTML = `
+      <article class="mf-article-lg" style="cursor:pointer;" data-open-article="0">
+        <img src="${feat.image}" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+        <div class="mf-article-lg-blur" aria-hidden="true"></div>
+        <div class="mf-article-badges">
+          <span class="mf-pill-badge mf-pill-badge--accent">${lang === 'zh' ? '本期精选' : 'Featured Post'}</span>
+          <span class="mf-pill-badge">${lang === 'zh' ? feat.catZh : feat.catEn}</span>
+        </div>
+        <div class="mf-article-lg-foot">
+          <div class="mf-article-meta">
+            <span>${lang === 'zh' ? feat.dateZh : feat.dateEn}</span>
+            <span>·</span>
+            <span>${lang === 'zh' ? feat.readZh : feat.readEn}</span>
+          </div>
+          <h3 style="margin:0.65rem 0 0;font-size:clamp(1.4rem,2.3vw,2rem);line-height:1.25;">${lang === 'zh' ? feat.titleZh : feat.titleEn}</h3>
+        </div>
+      </article>
+
+      <div class="mf-article-stack">
+        ${side.map((art, i) => `
+          <article class="mf-article-sm" style="cursor:pointer;" data-open-article="${i + 1}">
+            <div>
+              <span class="mf-pill-badge">${lang === 'zh' ? art.catZh : art.catEn}</span>
+              <h3 style="margin:0.9rem 0 0.5rem;font-size:1.3rem;line-height:1.3;">${lang === 'zh' ? art.titleZh : art.titleEn}</h3>
+              <p style="margin:0;color:var(--fg-muted);font-size:0.92rem;line-height:1.5;">${(lang === 'zh' ? art.bodyZh : art.bodyEn).slice(0, 74)}...</p>
+            </div>
+            <div class="mf-article-meta">
+              <span>${lang === 'zh' ? art.dateZh : art.dateEn}</span>
+              <span>·</span>
+              <span>${lang === 'zh' ? art.readZh : art.readEn}</span>
+            </div>
+          </article>`).join('')}
+      </div>`;
+
+    qsa('[data-open-article]').forEach((el) => {
+      el.addEventListener('click', () => openArticleDrawer(Number(el.getAttribute('data-open-article'))));
+    });
+  }
+
+  /* ========================================================================
+     06. Slide-Over Drawer (Syllabus + Seat Estimator / Custom Brief / Article)
+     ======================================================================== */
+  const drawerBackdrop = qs('#mfDrawerBackdrop');
+  const drawer = qs('#mfDrawer');
+  const drawerTitle = qs('#mfDrawerTitle');
+  const drawerBody = qs('#mfDrawerBody');
+  const drawerClose = qs('#mfDrawerClose');
+
+  function openDrawer(title, html) {
+    drawerTitle.textContent = title;
+    drawerBody.innerHTML = html;
+    drawerBackdrop.classList.add('is-open');
+    drawer.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    drawerBackdrop.classList.remove('is-open');
+    drawer.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  drawerBackdrop.addEventListener('click', closeDrawer);
+  drawerClose.addEventListener('click', closeDrawer);
+
+  function openSyllabusDrawer(id) {
+    const item = EXPEDITIONS.find((e) => e.id === id) || EXPEDITIONS[0];
+    const title = lang === 'zh' ? item.titleZh : item.titleEn;
+    const syllabus = lang === 'zh' ? item.syllabusZh : item.syllabusEn;
+    const baseFee = lang === 'zh' ? item.feeCNY : item.feeUSD;
+    const sym = lang === 'zh' ? '¥' : '$';
+
+    openDrawer(title, `
+      <img src="${item.image}" alt="${title}" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--radius-inset);margin-bottom:1.25rem;" referrerpolicy="no-referrer" />
+      <p style="margin:0 0 1.25rem;color:var(--fg-muted);">${lang === 'zh' ? item.descZh : item.descEn}</p>
+      <h4 style="margin:0 0 0.85rem;font-size:1rem;">${lang === 'zh' ? '逐日田野课表' : 'Day-by-Day Field Syllabus'}</h4>
+      ${syllabus.map((day) => `<div class="mf-syllabus-day">${day}</div>`).join('')}
+
+      <div class="mf-seat-calc">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.85rem;">
+          <strong>${lang === 'zh' ? '席位与材料箱费用即时估算' : 'Cohort Seat & Specimen Kit Calculator'}</strong>
+          <span id="mfSeatTotal" style="font-size:1.35rem;font-weight:700;">${sym}${baseFee.toLocaleString()}</span>
+        </div>
+        <label style="display:block;font-size:0.875rem;margin-bottom:0.45rem;">
+          ${lang === 'zh' ? '同行人数（2 人起享工作室学伴 92 折）' : 'Number of Fellows (8% studio pair discount for 2+)'}:
+          <strong id="mfSeatCountLabel">1</strong>
+        </label>
+        <input id="mfSeatSlider" type="range" min="1" max="8" value="1" style="width:100%;accent-color:var(--bg-ink);" />
+        <label style="display:flex;align-items:center;gap:0.55rem;margin-top:0.85rem;font-size:0.875rem;cursor:pointer;">
+          <input id="mfSpecimenBox" type="checkbox" checked />
+          <span>${lang === 'zh' ? '加订实验室物理标本直邮木箱 (+¥1,200 / $160)' : 'Include Sealed Lab Specimen Crate (+$160 / ¥1,200)'}</span>
+        </label>
+        <button id="mfProceedProposal" class="mf-flip-btn mf-flip-btn--black" style="width:100%;justify-content:space-between;margin-top:1.15rem;" type="button">
+          <span class="mf-flip-text-wrap">
+            <span class="mf-flip-title mf-flip-title--default">${lang === 'zh' ? '载入此路线预留席位' : 'Reserve Cohort Seat'}</span>
+            <span class="mf-flip-title mf-flip-title--hover" aria-hidden="true">${lang === 'zh' ? '载入此路线预留席位' : 'Reserve Cohort Seat'}</span>
+          </span>
+          <span class="mf-flip-icon-wrap"><span class="mf-flip-icon mf-flip-icon--default">→</span><span class="mf-flip-icon mf-flip-icon--hover">→</span></span>
+        </button>
+      </div>
+    `);
+
+    const slider = qs('#mfSeatSlider', drawerBody);
+    const boxCheck = qs('#mfSpecimenBox', drawerBody);
+    const totalEl = qs('#mfSeatTotal', drawerBody);
+    const countLabel = qs('#mfSeatCountLabel', drawerBody);
+
+    function recalc() {
+      const n = Number(slider.value);
+      countLabel.textContent = String(n);
+      const rate = n >= 2 ? 0.92 : 1;
+      const boxFee = boxCheck.checked ? (lang === 'zh' ? 1200 : 160) : 0;
+      const sum = Math.round(baseFee * n * rate + boxFee * n);
+      totalEl.textContent = `${sym}${sum.toLocaleString()}`;
+    }
+
+    slider.addEventListener('input', recalc);
+    boxCheck.addEventListener('change', recalc);
+    recalc();
+
+    qs('#mfProceedProposal', drawerBody).addEventListener('click', () => {
+      openProposalDrawer(title);
+    });
+  }
+
+  function openProposalDrawer(prefillRoute = '') {
+    openDrawer(lang === 'zh' ? '定制考察与席位意向函' : 'Field Study Brief & Seat Inquiry', `
+      <p style="margin:0 0 1.25rem;color:var(--fg-muted);font-size:0.95rem;">
+        ${lang === 'zh' ? '请简述您的工作室或研究方向，驻地领队将在 12 小时内寄出含工坊日历的详细研究提案。' : 'Tell us about your practice focus and preferred season. Our field director replies within 12 hours.'}
+      </p>
+      <form id="mfProposalForm" style="display:grid;gap:1rem;">
+        <div>
+          <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.35rem;">${lang === 'zh' ? '姓名 / 机构工作室*' : 'Name / Studio*'}</label>
+          <input class="mf-input-field" required placeholder="${lang === 'zh' ? '如：林屿 · 素筑建筑' : 'e.g. Studio Meridian'}" />
+        </div>
+        <div>
+          <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.35rem;">${lang === 'zh' ? '联络邮箱*' : 'Work Email*'}</label>
+          <input class="mf-input-field" type="email" required placeholder="studio@example.com" />
+        </div>
+        <div>
+          <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.35rem;">${lang === 'zh' ? '意向路线或课题方向' : 'Preferred Cohort or Discipline'}</label>
+          <input class="mf-input-field" value="${prefillRoute}" placeholder="${lang === 'zh' ? '如：京都桧木测绘营 / 团队包团' : 'e.g. Kyoto Hinoki / Private Studio Charter'}" />
+        </div>
+        <div>
+          <label style="display:block;font-size:0.85rem;font-weight:600;margin-bottom:0.35rem;">${lang === 'zh' ? '计划出行人数与季度' : 'Cohort Size & Target Season'}</label>
+          <textarea class="mf-input-field" rows="3" placeholder="${lang === 'zh' ? '如：工作室 4 位设计师，计划 10 月前往...' : 'e.g. 4 architects looking at October departures...'}"></textarea>
+        </div>
+        <button class="mf-flip-btn mf-flip-btn--black" style="justify-content:space-between;" type="submit">
+          <span class="mf-flip-text-wrap">
+            <span class="mf-flip-title mf-flip-title--default">${lang === 'zh' ? '寄出田野需求函' : 'Send Field Study Brief'}</span>
+            <span class="mf-flip-title mf-flip-title--hover" aria-hidden="true">${lang === 'zh' ? '寄出田野需求函' : 'Send Field Study Brief'}</span>
+          </span>
+          <span class="mf-flip-icon-wrap"><span class="mf-flip-icon mf-flip-icon--default">✓</span><span class="mf-flip-icon mf-flip-icon--hover">✓</span></span>
+        </button>
+      </form>
+      <div id="mfProposalDone" style="margin-top:1rem;padding:1rem;border-radius:16px;background:var(--pastel-sage);font-weight:600;" hidden></div>
+    `);
+
+    qs('#mfProposalForm', drawerBody).addEventListener('submit', (e) => {
+      e.preventDefault();
+      const done = qs('#mfProposalDone', drawerBody);
+      done.hidden = false;
+      done.textContent = lang === 'zh'
+        ? '✓ 已建档编号 MF-2026-841。完整日程与文献预览已发送至您的邮箱。'
+        : '✓ Logged as Archive Brief #MF-2026-841. Preliminary reading pack dispatched.';
+    });
+  }
+
+  function openArticleDrawer(idx) {
+    const art = JOURNAL[idx] || JOURNAL[0];
+    openDrawer(lang === 'zh' ? art.catZh : art.catEn, `
+      <div style="font-size:0.85rem;color:var(--fg-muted);margin-bottom:0.65rem;">${lang === 'zh' ? `${art.dateZh} · ${art.readZh}` : `${art.dateEn} · ${art.readEn}`}</div>
+      <h2 style="margin:0 0 1.25rem;font-size:1.65rem;line-height:1.25;">${lang === 'zh' ? art.titleZh : art.titleEn}</h2>
+      ${art.image ? `<img src="${art.image}" alt="" style="width:100%;border-radius:var(--radius-inset);margin-bottom:1.25rem;" referrerpolicy="no-referrer" />` : ''}
+      <p style="font-size:1.05rem;line-height:1.75;color:var(--fg-primary);">${lang === 'zh' ? art.bodyZh : art.bodyEn}</p>
+      <div style="margin-top:2rem;padding:1.25rem;border-radius:var(--radius-inset);background:var(--pastel-butter);">
+        <strong style="display:block;margin-bottom:0.45rem;">${lang === 'zh' ? '实地验证此课题' : 'Experience This Research In Person'}</strong>
+        <button id="mfArticleToProposal" class="mf-chip-btn is-active" type="button">${lang === 'zh' ? '预约相关田野席位 →' : 'Request Cohort Syllabus →'}</button>
+      </div>
+    `);
+
+    qs('#mfArticleToProposal', drawerBody).addEventListener('click', () => openProposalDrawer(lang === 'zh' ? art.titleZh : art.titleEn));
+  }
+
+  qsa('[data-open-proposal]').forEach((btn) => {
+    btn.addEventListener('click', () => openProposalDrawer());
+  });
+
+  qs('#mfNewsletterForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const status = qs('#mfNewsletterStatus');
+    const mail = qs('#mfNewsletterEmail').value.trim();
+    status.hidden = false;
+    status.textContent = lang === 'zh'
+      ? `✓ ${mail} 已加入本月田野通讯名录。`
+      : `✓ ${mail} has been added to our Monthly Field Letter.`;
+    e.target.reset();
+  });
+
+  qs('#mfLangToggle').addEventListener('click', () => {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    applyTranslations();
+  });
+
+  // Scroll reveal observer
+  const revealObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revealObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  qsa('.mf-reveal').forEach((el) => revealObs.observe(el));
+
+  applyTranslations();
+})();

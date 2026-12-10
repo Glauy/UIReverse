@@ -1,6 +1,6 @@
-# 05 — Implementation, Delivery & Validation
+# 05 — Implementation, Delivery & Parity Validation
 
-Read this when building and delivering. The same standards apply in both modes; only the output location changes.
+Read this when building and delivering. The same craft and parity standards apply in both modes; only the output location changes.
 
 ## Phase 5 — Implementation Requirements
 
@@ -11,45 +11,37 @@ Read this when building and delivering. The same standards apply in both modes; 
   - `styles.css` (or `styles/`)
   - `main.js` (interaction logic)
   - Optional: `tokens.css`
-- Use Tailwind CSS (CDN + custom config, or built CSS).
-- Full scrollable single page (not first-screen only).
-- No multi-page navigation or drill-down.
-- Must implement every signature moment marked **Preserve** or **Adapt**.
-- Add meaningful interactions appropriate to the product. Examples: scroll-linked feedback, modals, accordions, direct manipulation, marquees, cursor/hover physics, form feedback. Do not bolt on generic interactions (modal, FAQ, scroll progress) that the reference or the product does not need.
-- Provide touch and reduced-motion fallbacks for signature interactions.
-- Where practical, isolate signature interactions into reusable pattern modules.
+- Use Tailwind CSS (Vite/PostCSS or CDN) cleanly.
+- Full scrollable single page matching the reference's section cadence (not first-screen only).
+- **Build Design Points First when library/workspace enabled**: When producing reusable Design Points (Workspace mode or project Design Point library), construct each Design Point's standalone live region demo (`demo/index.html`) first or in lockstep, then ensure the full product page matches those exact regional implementations.
+- Must implement **every** Design Point marked **Preserve** or **Adapt**—preserving both its **spatial/container geometry** and its **interaction mechanics**.
+- Do not bolt on generic boilerplate interactions (extra modals, FAQs, scroll-progress bars, floating theme/language toolbars) that break the reference's header or section purity.
+- Provide touch and `prefers-reduced-motion` fallbacks for all interactive regions.
 - Code must be semantic, clean, and maintainable.
 
 ### Quick mode output location
 
 - **Chat:** separate fenced code blocks labelled `index.html`, `styles.css`, `main.js` (and optional `tokens.css`). Do not claim files were written.
-- **Files:** write to the current directory by default, or a user-specified output directory. Do not create `.ui-reverse/`.
+- **Files:** write to the current directory by default, or a user-specified output directory (such as `sites/<slug>/`). Do not create `.ui-reverse/` unless requested.
 
 ### Workspace mode output location
 
-- Everything goes to `sites/<site-slug>/runs/<run-id>/product/build/`.
-- Use `runs/<run-id>/product/design/` for tokens.
-- Use `runs/<run-id>/product/evidence/` for screenshots and verification.
+- Full product build: `sites/<site-slug>/runs/<run-id>/product/build/`.
+- Tokens: `runs/<run-id>/product/design/`.
+- Reusable Design Points (`设计点`): `library/design-points/<point-slug>/` (`card.md` + `demo/index.html` + local CSS/JS).
+- Verification evidence: `runs/<run-id>/product/evidence/`.
 
 ### Internationalization (mandatory)
 
-- Default delivery supports both **Chinese** and **English** copy.
-- Preferred implementation: `data-i18n` attributes + a lightweight JS language switcher, or an equivalent clean approach.
-- On load, detect browser language or provide a clear language toggle.
-- The Chinese report must describe the bilingual strategy.
-
-### Structural expectations
-
-- Clear section separation.
-- Design tokens defined early.
-- Interaction logic kept organized.
-- Basic accessibility: semantic elements, keyboard support, sufficient contrast.
+- Default delivery supports both **Chinese** and **English** copy (`data-i18n` + lightweight JS toggle, or clean equivalent).
+- Keep the language toggle visually subordinate so it **never** violates the reference's header zone count or minimalism.
+- The Chinese report must explain the bilingual strategy.
 
 ### Visual & interaction discipline
 
-- Strictly follow the decision principles and preservation contract.
-- Micro-interactions must be purposeful and calibrated to the genre; restraint is one valid choice, playful excess is another.
-- Real-content readiness: placeholder structure should be replaceable with real assets without breaking the layout.
+- Strictly follow the **Phase 1.2 IA & Container Grammar Lock** and **Phase 2.1 Preservation Contract**.
+- Micro-interactions must match the reference's calibrated amplitude and easing.
+- Real-content readiness: realistic domain copy and local imagery must not break alignment, aspect ratios, or line balance.
 
 ---
 
@@ -60,28 +52,23 @@ Read this when building and delivering. The same standards apply in both modes; 
 1. **Chinese Analysis Report**
    - Quick chat: inline or `analysis-report.md`.
    - Workspace: `sites/<site-slug>/runs/<run-id>/analysis/report.md`.
-   - Must contain: site/run identity, source URL, timestamp, product context, full 8-dimension dissection, experience inventory, principles, 3–6 signature moments + preservation contract, product definition, content role mapping, mechanism translation map, token system, bilingual strategy, validation checklist, artifact map.
+   - Must contain: site/run identity, source URL, timestamp, product context, full 8-dimension dissection, **Phase 1.2 IA/Composition/Container Grammar Lock**, **Design Points inventory**, principles, **3–6 Core Design Points + preservation contract**, product carrier definition, content role & region convergence map, relational token system, bilingual strategy, parity validation checklist, artifact map.
 
-2. **Product definition**
+2. **Product carrier definition**
    - Quick mode: in the report.
    - Workspace: `runs/<run-id>/product/product.md`.
 
 3. **Code files**
-   - `index.html`
-   - `styles.css` (or `styles/`)
-   - `main.js`
-   - optional `tokens.css`
-   - Quick mode: chat code blocks or current-directory files.
-   - Workspace: `runs/<run-id>/product/build/`.
+   - `index.html`, `styles.css`, `main.js` (and optional `tokens.css`).
 
-4. **Template / Inspiration Library Card** (optional in Quick mode, mandatory in Workspace mode for `verified`)
-   - Quick mode: only if the user asks to save to a library.
-   - Workspace: `library/templates/<run-id>.md`; see `06-library.md`.
+4. **Template Card & Reusable Design Point Cards (`设计点`)**
+   - Workspace mode: mandatory `library/templates/<run-id>.md` + 3–6 `library/design-points/<point-slug>/card.md` with real `demo/index.html` region previews.
+   - Quick / standalone mode: produce Design Point demos if the user or project workflow requests reusable region assets.
 
 5. **Verification evidence** (workspace `verified` only)
    - `runs/<run-id>/analysis/checklist.md`
    - `runs/<run-id>/product/evidence/verification.md`
-   - screenshots for desktop, mobile, and key states.
+   - screenshots for desktop, mobile, and key interactive states.
 
 ### Workspace close-out (workspace mode only)
 
@@ -91,52 +78,26 @@ python <skill-dir>/scripts/workspace.py set-run-status --root <project-root> --r
 python <skill-dir>/scripts/workspace.py validate --root <project-root>
 ```
 
-Quick mode has no index, status, library, or workspace validation.
-
 ---
 
-## Validation Checklist
+## Parity & Craft Validation Checklist
 
-Execute this checklist in both modes. In workspace mode it must also appear in the Chinese report.
+Execute this checklist in both modes. Any failed **Structural Parity** item requires fixing the build before delivery.
 
-- [ ] Information weight: only one clear primary focus per major section?
-- [ ] Spatial rhythm: does the page breathe? Does higher density immediately feel cheap?
-- [ ] Contrast: precise and appropriate to the design genre, not generic strong or weak?
-- [ ] Component states: reasonably complete for core interactive elements?
-- [ ] Motion: serves state change or deliberate delight, with amplitude calibrated to the genre?
-- [ ] Real content: layout still holds after inserting realistic content?
-- [ ] Consistency + conscious breaks: system is coherent, breaks are intentional?
-- [ ] Emotional tone: still readable after removing logo and brand color?
-- [ ] Overall impression: decision-driven quality, or generic AI/demo feel?
-- [ ] Product context: site type, audience, business goal, content model, and conversion path understood?
-- [ ] Experience inventory: distinctive interactions and effects documented, not only abstract principles?
-- [ ] Signature moments: 3–6 selected with trigger, feedback, and timing?
-- [ ] Preservation contract: every moment marked Preserve/Adapt/Replace/Drop with a reason?
-- [ ] Divergence boundary: content and brand changed, experience mechanisms preserved?
-- [ ] Design genre: the reference's own aesthetic was respected, not forced into one narrow "premium" mold?
-- [ ] Interaction fallbacks: touch and reduced-motion behavior specified?
-- [ ] Library card: complete, tagged, and reusable? (workspace / requested only)
-- [ ] No generic interaction added only to satisfy a checklist?
-- [ ] Freshness: this run used its own analysis, not a reused report? (workspace)
-- [ ] Separation: report, product, tokens, build, and evidence are in the correct run/product paths? (workspace)
-- [ ] Provenance: model, agent, variant, and prompt version recorded? (workspace)
-- [ ] Code structure: reasonably split into HTML / CSS / JS?
-- [ ] Internationalization: both Chinese and English supported?
+### A. Structural & Visual Grammar Parity (Objective Diff vs. Reference)
+- [ ] **Header, Footer & Hero Geometry Parity**: Header zone count, Hero alignment (centered vs. split), column count, media span (full-bleed vs. boxed), and footer form match Phase 1.2 `observed` spec?
+- [ ] **Color Polarity & Cadence Parity**: Light/dark canvas polarity, neutral-to-accent proportion, and numbered section cadence (`S1..Sn`) match the reference?
+- [ ] **No Unrequested Chrome**: Zero invented kicker pills above headings, zero extra corner tags/chips on clean cards, zero unsolicited navbar toolbar clutter?
+- [ ] **Container Boundary Parity**: Sections that are borderless editorial in the reference remain borderless (no accidental card borders, background boxes, or drop shadows)?
+- [ ] **Category/Filter Form Parity**: Navigation & discovery controls match the reference form (e.g., typographic word-cloud or mega-dropdown rather than generic bordered pills)?
+- [ ] **Type Scale Ratio Parity**: Display H1-to-body and H2-to-body contrast ratios preserve the reference's visual drama?
+- [ ] **Slot-Budget Parity**: Repeating cards/items hold no more data slots than the reference permits?
 
-If the "overall impression" item fails, return to the dissection and re-examine the decision logic.
-
----
-
-## Frequently Missed but Required Considerations
-
-- **Typography Scale**: extract the relational system, not isolated sizes.
-- **Spacing System**: identify the underlying rhythm and enforce it through tokens.
-- **Scroll-linked & Motion Behavior**: record trigger conditions, timing, easing, and amplitude; re-implement the interaction grammar.
-- **Component Inventory**: ensure the new product covers the equivalent component set with proper states.
-- **Content Tone & Density**: preserve approximate information density and rhetorical style while changing the subject matter.
-- **Mobile & Performance Baseline**: acceptable responsive behavior, touch fallbacks, reduced-motion support, and no heavy motion that blocks the core task.
-- **Signature Interaction Capture**: a site's soul often lives in a small interaction, not in its palette. Record it before it disappears into abstraction.
-- **Design Genre**: playful collage and restrained luxury can both be high quality. Do not apply one aesthetic as a universal standard.
-- **Reference Flaws**: preserve the intent, not the mistakes. Add reduced-motion, touch, and performance safeguards the reference may lack.
-- **Failure Signal**: a polished but soulless result usually means the "why" was skipped in favor of the "what."
-- **Value of the Report**: it is the authoritative basis for later changes. Without it, later changes become chaotic.
+### B. Experience DNA, Craft & Reusability
+- [ ] **One Primary Focus**: Each major section maintains deliberate hierarchy and breathing room?
+- [ ] **Component States & Motion**: Default/Hover/Active/Focus states complete; motion amplitude & timing calibrated to the reference genre?
+- [ ] **All Design Points Preserved**: Every Core Design Point marked Preserve/Adapt survives in both spatial geometry and interaction feel?
+- [ ] **Live Region Demo Stage Hygiene** *(workspace or host catalog)*: Every extracted Design Point (`设计点`) ships an isolated, interactive live region (`demo/index.html` or `design-points/<slug>/index.html`) with zero duplicate chrome bars, zero nested inner scrollbars on `100vh` stages, local media fallbacks, and `prefers-reduced-motion` support?
+- [ ] **Adjacent Divergence & Form–Content Fit**: Brand, copy, vertical focus, and imagery are 100% original (no reskin/translation clone), **AND** stay within an isomorphic adjacent/sub-vertical niche (no jarring over-diverged leaps into mismatched heavy industrial/hardware clichés) so every UI region feels completely native?
+- [ ] **Real Content & Responsive Fallbacks**: Realistic Chinese/English copy and mobile touch/reduced-motion fallbacks work without layout breakage?
+- [ ] **Split Code & Bilingual**: `index.html`, `styles.css`, `main.js` (+ optional `tokens.css`) split cleanly; Chinese + English supported?

@@ -1,0 +1,964 @@
+/* ==========================================================================
+   SHIYING 拾影集 (Good Garms Divergence) — Stylesheet
+   Preserves Good Garms' warm cream gallery ground (#fefaf1/#fefdfb), deep
+   plum #3e012f typography with hollow .is-outline stroke display words,
+   #00574e emerald tracked buttons, opposing vertical 3:4 portrait hero loops
+   (move-up / move-down), dual-image card crossfade on hover, category pill
+   cloud with numeric superscripts, dark plum narrative band, editorial journal,
+   transparency FAQs, and "Get the goods" cream signup strip.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--floral-white);
+  color: var(--indigo);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  background: var(--floral-white);
+  color: var(--indigo);
+  line-height: 1.58;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gg-container {
+  width: min(100% - var(--gutter) * 2, var(--container-max));
+  margin-inline: auto;
+}
+
+.gg-section {
+  padding-block: var(--section-pad);
+  position: relative;
+}
+
+.gg-with-divider {
+  border-top: 1px solid var(--black-10);
+}
+
+.gg-bg-offwhite {
+  background: var(--off-white);
+}
+
+.gg-bg-gradient-light {
+  background-image: linear-gradient(135deg, var(--floral-white), var(--seashell));
+}
+
+.gg-bg-indigo {
+  background: var(--indigo);
+  color: var(--floral-white);
+}
+
+/* Signature Typography: Bold Gooper-style Serif + Hollow Stroke (.is-outline) */
+.gg-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.is-outline {
+  color: transparent;
+  -webkit-text-stroke-width: 0.022em;
+  -webkit-text-stroke-color: var(--indigo);
+}
+
+.is-outline-inverted {
+  color: transparent;
+  -webkit-text-stroke-width: 0.025em;
+  -webkit-text-stroke-color: var(--floral-white);
+}
+
+.text-color-green {
+  color: var(--dark-slate-grey);
+}
+
+.gg-underline-word {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.14em;
+}
+
+.gg-underline-svg {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -0.14em;
+  width: 108%;
+  height: 0.34em;
+  color: var(--dark-slate-grey);
+  pointer-events: none;
+}
+
+/* Signature Tracked Buttons (.button-primary & .button-secondary) */
+.gg-btn-primary {
+  background-color: var(--dark-slate-grey);
+  color: var(--off-white);
+  text-align: center;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3.35rem;
+  padding: 0.65rem 1.75rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: transform var(--dur-hover) var(--ease-gg), opacity var(--dur-hover) var(--ease-gg);
+}
+
+.gg-btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.gg-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.gg-btn-secondary {
+  border: 1px solid var(--black-10);
+  color: var(--indigo);
+  background: transparent;
+  text-align: center;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: var(--radius-card);
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3.35rem;
+  padding: 0.65rem 1.75rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition: transform var(--dur-hover) var(--ease-gg), opacity var(--dur-hover) var(--ease-gg), background-color 0.2s ease;
+}
+
+.gg-btn-secondary:hover {
+  background: var(--papaya-whip);
+  transform: translateY(-2px);
+}
+
+.gg-btn-small {
+  min-height: 2.65rem;
+  padding: 0.45rem 1.15rem;
+  font-size: 0.8125rem;
+}
+
+/* ==========================================================================
+   01. Header + Mega-Dropdown Links + Fullscreen Mobile Overlay + Bag Drawer
+   ========================================================================== */
+.gg-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(254, 250, 241, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--black-10);
+}
+
+.gg-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 76px;
+}
+
+.gg-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.gg-logo-seal {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-card);
+  background: var(--indigo);
+  color: var(--papaya-whip);
+  display: grid;
+  place-items: center;
+  font-size: 0.9rem;
+}
+
+.gg-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.65rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.gg-nav-links a {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--indigo-75);
+  transition: color 0.2s ease;
+}
+
+.gg-nav-links a:hover {
+  color: var(--dark-slate-grey);
+}
+
+.gg-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.gg-bag-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--black-10);
+  background: var(--papaya-whip);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-gg);
+}
+
+.gg-bag-btn:hover {
+  transform: translateY(-1px);
+}
+
+.gg-hamburger {
+  display: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--black-10);
+  background: var(--off-white);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gg-mobile-menu {
+  display: none;
+  padding: 1.25rem var(--gutter) 1.75rem;
+  border-top: 1px solid var(--black-10);
+  background: var(--floral-white);
+}
+
+.gg-mobile-menu.is-open {
+  display: grid;
+  gap: 0.9rem;
+}
+
+/* ==========================================================================
+   02. Split Hero with Dual Opposing Vertical Loop Columns (move-up / move-down)
+   ========================================================================== */
+.gg-hero {
+  padding: clamp(2.5rem, 4.5vw, 4rem) 0 clamp(3rem, 5vw, 4.5rem);
+  overflow: hidden;
+}
+
+.gg-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 4.5vw, 4.25rem);
+  align-items: center;
+}
+
+.gg-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.38rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--papaya-whip);
+  border: 1px solid var(--wheat);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+.gg-hero-title {
+  margin: 0 0 1.4rem;
+  font-size: var(--text-hero);
+  line-height: 1.02;
+}
+
+.gg-hero-sub {
+  margin: 0 0 2.15rem;
+  max-width: 540px;
+  font-size: 1.0625rem;
+  color: var(--indigo-75);
+  line-height: 1.65;
+}
+
+.gg-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+/* Signature Opposing Vertical Marquee Runway (Preserve) */
+.gg-loop-stage {
+  position: relative;
+  height: clamp(440px, 60vh, 580px);
+  overflow: hidden;
+  border-radius: 1rem;
+  mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+}
+
+.gg-loop-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  height: 100%;
+}
+
+.gg-loop-col {
+  overflow: hidden;
+}
+
+.gg-loop-track {
+  display: grid;
+  gap: 1rem;
+  will-change: transform;
+}
+
+.gg-loop-track--up {
+  animation: ggMoveUp 24s linear infinite;
+}
+
+.gg-loop-track--down {
+  animation: ggMoveDown 26s linear infinite;
+}
+
+.gg-loop-stage:hover .gg-loop-track {
+  animation-play-state: paused;
+}
+
+@keyframes ggMoveUp {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-50%); }
+}
+
+@keyframes ggMoveDown {
+  0% { transform: translateY(-50%); }
+  100% { transform: translateY(0); }
+}
+
+.gg-portrait-frame {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--papaya-whip);
+  border: 1px solid var(--black-6);
+}
+
+.gg-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gg-portrait-cap {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: rgba(254, 250, 241, 0.9);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+/* ==========================================================================
+   03. "Why SHIYING?" 3-Column Editorial Value Matrix on Off-White
+   ========================================================================== */
+.gg-center-head {
+  text-align: center;
+  max-width: 780px;
+  margin-inline: auto;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+.gg-section-title {
+  margin: 0.4rem 0 0;
+  font-size: var(--text-display);
+}
+
+.gg-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.25rem;
+}
+
+.gg-benefit-item {
+  padding: 1.75rem;
+  border-radius: var(--radius-card);
+  background: var(--floral-white);
+  border: 1px solid var(--black-10);
+}
+
+.gg-benefit-symbol {
+  font-size: 1.75rem;
+  margin-bottom: 0.9rem;
+  display: inline-block;
+}
+
+.gg-benefit-title {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--dark-slate-grey);
+}
+
+.gg-benefit-desc {
+  margin: 0;
+  color: var(--indigo-75);
+  font-size: 0.95rem;
+  line-height: 1.62;
+}
+
+/* ==========================================================================
+   04. Horizontal Showcase Strip + Dual-Image Hover Crossfade (image-1 <-> image-2)
+   ========================================================================== */
+.gg-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.gg-strip-wrap {
+  position: relative;
+}
+
+.gg-scroll-fade-left,
+.gg-scroll-fade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3rem;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.gg-scroll-fade-left {
+  left: 0;
+  background: linear-gradient(to right, var(--floral-white), rgba(254, 250, 241, 0));
+}
+
+.gg-scroll-fade-right {
+  right: 0;
+  background: linear-gradient(to left, var(--floral-white), rgba(254, 250, 241, 0));
+}
+
+.gg-products-row {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding: 0.5rem 2.25rem 1.25rem;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+.gg-products-row::-webkit-scrollbar {
+  display: none;
+}
+
+.gg-product-card {
+  flex: 0 0 clamp(250px, 24vw, 296px);
+  scroll-snap-align: start;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dual-Image Hover Crossfade (Reference: products_product-card-image-1 & 2) */
+.gg-card-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background: var(--papaya-whip);
+  border: 1px solid var(--black-6);
+  margin-bottom: 0.9rem;
+}
+
+.gg-card-img-1,
+.gg-card-img-2 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity var(--dur-crossfade) ease, transform 0.55s var(--ease-gg);
+}
+
+.gg-card-img-2 {
+  opacity: 0;
+}
+
+.gg-product-card:hover .gg-card-img-2 {
+  opacity: 1;
+}
+
+.gg-product-card:hover .gg-card-img-1 {
+  transform: scale(1.03);
+}
+
+.gg-new-tag {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 3;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-tag);
+  background: var(--dark-slate-grey);
+  color: var(--off-white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gg-swap-hint {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 3;
+  padding: 0.24rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: rgba(254, 250, 241, 0.88);
+  color: var(--indigo);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.gg-card-studio {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--indigo-65);
+}
+
+.gg-card-title {
+  margin: 0.25rem 0 0.35rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.gg-card-price {
+  font-weight: 700;
+  color: var(--dark-slate-grey);
+  font-size: 0.96rem;
+}
+
+/* ==========================================================================
+   05. Signature Category Pill Cloud with Numeric Superscripts + Live Grid
+   ========================================================================== */
+.gg-pill-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  max-width: 920px;
+  margin: 0 auto 2.5rem;
+}
+
+.gg-cat-pill {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--black-10);
+  background: var(--off-white);
+  cursor: pointer;
+  font-size: 1.02rem;
+  font-weight: 600;
+  transition: all 0.22s var(--ease-gg);
+}
+
+.gg-cat-pill sup {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--dark-slate-grey);
+}
+
+.gg-cat-pill:hover {
+  background: var(--papaya-whip);
+  transform: translateY(-2px);
+}
+
+.gg-cat-pill.is-active {
+  background: var(--indigo);
+  color: var(--floral-white);
+  border-color: var(--indigo);
+}
+
+.gg-cat-pill.is-active sup {
+  color: var(--papaya-whip);
+}
+
+.gg-filtered-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.gg-filtered-grid .gg-product-card {
+  flex: initial;
+}
+
+/* ==========================================================================
+   06. Deep Plum Contrast Band (.background-color-indigo + .is-outline-inverted)
+   ========================================================================== */
+.gg-how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.gg-how-card {
+  padding: 2rem;
+  border-radius: var(--radius-card);
+  border: 1px solid rgba(254, 250, 241, 0.16);
+  background: rgba(254, 250, 241, 0.05);
+}
+
+.gg-how-num {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+/* ==========================================================================
+   07. Editorial Articles + Brand Partner Marquee + Quote Block
+   ========================================================================== */
+.gg-articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.gg-article-card {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--black-10);
+  background: var(--off-white);
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-gg), box-shadow 0.25s var(--ease-gg);
+}
+
+.gg-article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(62, 1, 47, 0.07);
+}
+
+.gg-quote-section {
+  text-align: center;
+  max-width: 820px;
+  margin-inline: auto;
+}
+
+.gg-quote-blockquote {
+  margin: 1.5rem 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.5vw, 2.05rem);
+  line-height: 1.38;
+}
+
+.gg-brands-marquee {
+  overflow: hidden;
+  padding-block: 1.75rem;
+  border-top: 1px solid var(--black-10);
+  border-bottom: 1px solid var(--black-10);
+  background: var(--off-white);
+}
+
+.gg-brands-track {
+  display: flex;
+  gap: 2.75rem;
+  width: max-content;
+  animation: ggMarqueeRun 30s linear infinite;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--indigo-65);
+}
+
+@keyframes ggMarqueeRun {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   08. Transparency FAQs + "Get the goods 👌" Newsletter + Footer
+   ========================================================================== */
+.gg-faq-list {
+  max-width: 860px;
+  margin-inline: auto;
+  border-top: 1px solid var(--black-10);
+}
+
+.gg-faq-item {
+  border-bottom: 1px solid var(--black-10);
+}
+
+.gg-faq-trigger {
+  width: 100%;
+  padding: 1.25rem 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gg-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--ease-gg);
+}
+
+.gg-faq-item.is-open .gg-faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.gg-faq-inner {
+  overflow: hidden;
+}
+
+.gg-faq-inner p {
+  margin: 0 0 1.25rem;
+  color: var(--indigo-75);
+  line-height: 1.65;
+}
+
+.gg-newsletter-box {
+  border-radius: 1rem;
+  background: var(--papaya-whip);
+  border: 1px solid var(--wheat);
+  padding: clamp(2rem, 4vw, 3.25rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.gg-newsletter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  flex: 1;
+  max-width: 470px;
+}
+
+.gg-newsletter-form input {
+  flex: 1;
+  min-width: 210px;
+  padding: 0.88rem 1.15rem;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--black-10);
+  background: var(--off-white);
+  outline: none;
+}
+
+.gg-footer {
+  padding: 4rem 0 2.5rem;
+  border-top: 1px solid var(--black-10);
+}
+
+.gg-footer-cols {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.gg-footer-bottom {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--black-10);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--indigo-65);
+}
+
+/* ==========================================================================
+   Slide-Over Drawer (Item Specifier / Bag Checkout / Article Reader)
+   ========================================================================== */
+.gg-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(62, 1, 47, 0.36);
+  backdrop-filter: blur(5px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.gg-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.gg-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(540px, 100vw);
+  z-index: 105;
+  background: var(--floral-white);
+  box-shadow: -16px 0 50px rgba(62, 1, 47, 0.16);
+  transform: translateX(100%);
+  transition: transform 0.34s var(--ease-gg);
+  display: flex;
+  flex-direction: column;
+}
+
+.gg-drawer.is-open {
+  transform: translateX(0);
+}
+
+.gg-drawer-head {
+  padding: 1.35rem 1.75rem;
+  border-bottom: 1px solid var(--black-10);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.gg-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.75rem;
+}
+
+.gg-option-chip {
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--black-10);
+  background: var(--off-white);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.gg-option-chip.is-selected {
+  background: var(--dark-slate-grey);
+  color: var(--off-white);
+  border-color: var(--dark-slate-grey);
+}
+
+/* Reveal Animation */
+.gg-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s var(--ease-gg), transform 0.55s var(--ease-gg);
+}
+
+.gg-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 1020px) {
+  .gg-hero-grid,
+  .gg-benefits-grid,
+  .gg-how-grid,
+  .gg-articles-grid,
+  .gg-footer-cols {
+    grid-template-columns: 1fr;
+  }
+  .gg-filtered-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .gg-nav-links {
+    display: none;
+  }
+  .gg-hamburger {
+    display: inline-flex;
+  }
+  .gg-filtered-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-loop-track--up,
+  .gg-loop-track--down,
+  .gg-brands-track {
+    animation: none !important;
+  }
+  .gg-reveal,
+  .gg-drawer,
+  .gg-faq-panel {
+    transition-duration: 0.01ms !important;
+  }
+}

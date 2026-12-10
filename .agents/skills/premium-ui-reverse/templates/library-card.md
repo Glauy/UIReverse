@@ -1,4 +1,4 @@
-# Template / Inspiration Library Card
+# Template Card (整站模板复盘)
 
 > Fill this card for every delivery. Keep field names stable so cards can be indexed and searched.
 > 建议用中文填写说明；字段名保持英文，方便后续做库索引。
@@ -22,7 +22,7 @@
 - Code path:
 - Evidence path:
 
-## Product Context
+## Product Carrier Context
 
 - Site type:
 - Business goal / primary conversion:
@@ -31,28 +31,28 @@
 - Conversion path:
 - Content tone & density:
 
-## Experience DNA
+## IA, Composition & Container Grammar (Preserve)
 
-### Signature moments
+- Hero geometry & alignment:
+- Global section cadence & pairing:
+- Container boundary rule (Borderless vs. Carded):
+- Relational type scale (H1 / body ratio):
+- Card slot budget & forbidden chrome:
 
-| ID | Moment | Trigger | Feedback / Behavior | Timing / Easing | Why it works | Fidelity |
-|----|--------|---------|---------------------|-----------------|--------------|----------|
-| 1  |        |         |                     |                 |              |          |
+## Core Design Points (设计点区域)
+
+| ID | Design Point | Region Role | Spatial & Visual Grammar | Trigger / Timing / Easing | Why it works | Fidelity |
+|----|--------------|-------------|--------------------------|---------------------------|--------------|----------|
+| 1  |              |             |                          |                           |              |          |
 
 Fidelity values: Preserve / Adapt / Replace / Drop.
 
-### Divergence decisions
+### Divergence Decisions
 
-- **Preserve** (experience DNA):
-- **Adapt** (product form):
-- **Replace** (content & brand):
+- **Preserve** (IA, composition, container rules, Design Points):
+- **Adapt** (carrier semantics & responsive/reduced-motion fallbacks):
+- **Replace** (vertical, brand, copy, imagery, palette/fonts):
 - **Dropped, with reason**:
-
-## Structure
-
-- Section skeleton:
-- Content roles:
-- Responsive behavior:
 
 ## Visual & Tokens
 
@@ -61,11 +61,11 @@ Fidelity values: Preserve / Adapt / Replace / Drop.
 - Spacing / radius / shadow:
 - Motion / interaction tokens:
 
-## Reusable Patterns
+## Reusable Design Points (可复用设计点索引)
 
-| Pattern | Path | Use cases | Reduced-motion fallback |
-|---------|------|-----------|--------------------------|
-|         |      |           |                          |
+| Design Point | Path (`design-points/...`) | Live Demo (`demo/index.html`) | Use cases | Reduced-motion fallback |
+|--------------|----------------------------|-------------------------------|-----------|-------------------------|
+|              |                            |                               |           |                         |
 
 ## Notes
 

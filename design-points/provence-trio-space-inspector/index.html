@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Provence Creations · Three Living Disciplines & Joinery Material Inspector</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; padding: 36px 24px; background: #fbf9f0; color: #342715; font-family: 'Inter', 'Noto Sans SC', sans-serif; }
+      .wrap { width: min(1100px, 100%); margin: 0 auto; }
+      .tabs { display: flex; gap: 26px; border-bottom: 1px solid rgba(52,39,21,0.14); margin-bottom: 28px; }
+      .tab {
+        background: transparent; border: 0; padding: 10px 2px; font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+        font-size: 1.35rem; color: #706658; cursor: pointer; position: relative;
+      }
+      .tab.active { color: #342715; }
+      .tab.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #342715; }
+      .grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+      .photo { aspect-ratio: 4 / 3; border-radius: 10px; overflow: hidden; border: 1px solid rgba(52,39,21,0.14); }
+      .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      h2 { margin: 0 0 12px; font-family: 'Cormorant Garamond', 'Noto Serif SC', serif; font-weight: 500; font-size: 1.9rem; }
+      p { margin: 0; color: #3f4040; line-height: 1.65; }
+      .swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(52,39,21,0.14); }
+      .sw {
+        display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+        border: 1px solid rgba(52,39,21,0.18); background: transparent; cursor: pointer; font-size: 0.84rem;
+      }
+      .sw.active { background: #f4f0e2; border-color: #342715; font-weight: 600; }
+      .dot { width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(52,39,21,0.25); }
+      .note { margin-top: 12px; font-size: 0.86rem; color: #706658; min-height: 2.6em; }
+      @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="tabs">
+        <button type="button" class="tab active" data-k="kitchen">定制餐厨 · Kitchens</button>
+        <button type="button" class="tab" data-k="bath">石材卫浴 · Bathrooms</button>
+        <button type="button" class="tab" data-k="interior">茶室起居 · Interiors</button>
+      </div>
+      <div class="grid">
+        <div class="photo"><img id="img" src="" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" /></div>
+        <div>
+          <h2 id="title"></h2>
+          <p id="copy"></p>
+          <div class="swatches" id="swatches"></div>
+          <div class="note" id="note"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const data = {
+        kitchen: {
+          img: '/src/assets/images/shuxi_timber_kitchen_hero_1796933073780.jpg',
+          t: '定制餐厨 · 烟火与器物的尺度',
+          c: '北美白橡木隐形竖格栅搭配亚光洞石中岛台面，隐藏式滑轨电器柜使备餐动线干净有序。',
+          s: [
+            { n: '烟熏白橡木', col: '#c49d71', d: '含水率稳定在 8.5%，保留直纹触感，暗缝控制 1.5mm。' },
+            { n: '罗马亚光洞石', col: '#dfd6c3', d: '30mm 整板水磨倒角边，防油渗纳米封孔处理。' },
+          ],
+        },
+        bath: {
+          img: '/src/assets/images/shuxi_stone_bath_sanctuary_1796933071566.jpg',
+          t: '石材卫浴 · 晨雾中的水石禅境',
+          c: '整块天然石灰岩掏空一体台盆悬浮于实木托架，隔断引入竖向格栅透光不透影。',
+          s: [
+            { n: '整石石灰岩盆', col: '#cfc4b1', d: '整料掏槽后手工精修内弧角，零拼缝渗漏隐患。' },
+            { n: '防潮缅甸柚木', col: '#b48759', d: '高油脂实木格栅配合暗藏不锈钢穿心杆防湿变形。' },
+          ],
+        },
+        interior: {
+          img: '/src/assets/images/shuxi_tea_living_atelier_1796933074245.jpg',
+          t: '茶室与起居 · 院落光线的留白',
+          c: '黑胡桃隼卯塌架配合桑皮和纸夹绢移门，将正午阳光柔和化为窗格枝影。',
+          s: [
+            { n: '黑胡桃明榫框', col: '#5b3f2b', d: '传统隼卯拆装构造，可随家居长久陪伴迁徙。' },
+            { n: '桑皮夹绢和纸', col: '#f5efe0', d: '双层防撕透光 68%，柔化庭院强光炫目感。' },
+          ],
+        },
+      };
+      let k = 'kitchen', sw = 0;
+      function render() {
+        const d = data[k];
+        document.getElementById('img').src = d.img;
+        document.getElementById('title').textContent = d.t;
+        document.getElementById('copy').textContent = d.c;
+        const box = document.getElementById('swatches');
+        box.innerHTML = d.s.map((x,i) => `<button type="button" class="sw ${i===sw?'active':''}" data-i="${i}"><span class="dot" style="background:${x.col}"></span>${x.n}</button>`).join('');
+        document.getElementById('note').textContent = d.s[sw].d;
+        box.querySelectorAll('.sw').forEach(b => b.addEventListener('click', () => { sw = Number(b.dataset.i); render(); }));
+      }
+      document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+        t.classList.add('active');
+        k = t.dataset.k; sw = 0; render();
+      }));
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multi-Axis Dark Filter Ribbon + Thumbnail-First 4:3 Asset Cards</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #0d0e11;
+        color: #f4f5f7;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+        display: flex;
+        align-items: center;
+        padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 44px);
+      }
+      .wrap {
+        width: min(1140px, 100%);
+        margin: 0 auto;
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 16px;
+        border-radius: 18px;
+        background: #15171c;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        margin-bottom: 24px;
+      }
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pill {
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.03);
+        color: #98a0b3;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pill.is-active {
+        background: #f4f5f7;
+        color: #0d0e11;
+        border-color: #f4f5f7;
+      }
+      .pill--mint.is-active {
+        background: rgba(45, 224, 159, 0.14);
+        color: #2de09f;
+        border-color: rgba(45, 224, 159, 0.45);
+      }
+      .search {
+        height: 36px;
+        padding: 0 12px;
+        border-radius: 9px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: #0d0e11;
+        color: #f4f5f7;
+        font-size: 0.82rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .card {
+        border-radius: 18px;
+        background: #15171c;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+        transition: transform 0.22s ease, border-color 0.2s ease;
+      }
+      .card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+      .media {
+        position: relative;
+      }
+      .media img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+      .play {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(13, 14, 17, 0.86);
+        color: #f4f5f7;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        cursor: pointer;
+      }
+      .play:hover {
+        background: #2de09f;
+        border-color: #2de09f;
+        color: #071912;
+      }
+      .body {
+        padding: 14px 16px;
+      }
+      .title {
+        margin: 0 0 6px;
+        font-size: 0.96rem;
+        font-weight: 700;
+      }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.78rem;
+        color: #98a0b3;
+        margin-bottom: 10px;
+      }
+      .foot {
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .price {
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 700;
+        color: #2de09f;
+      }
+      @media (max-width: 820px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="bar">
+        <div class="pills" role="group">
+          <button type="button" class="pill is-active" data-cat="all">全部类别</button>
+          <button type="button" class="pill" data-cat="foley">机械拟音</button>
+          <button type="button" class="pill" data-cat="ir">空间脉冲 IR</button>
+          <button type="button" class="pill" data-cat="synth">合成器波表</button>
+          <button type="button" class="pill pill--mint" id="free-btn">仅看免费</button>
+        </div>
+        <input type="search" id="q" class="search" placeholder="搜索作者、格式或关键词..." aria-label="Search kits" />
+      </div>
+
+      <section id="grid" class="grid"></section>
+    </main>
+
+    <script>
+      const ITEMS = [
+        {
+          cat: 'foley',
+          title: '重型机械与液压精密拟音母带',
+          author: 'Klangwerk 台北棚',
+          fmt: 'Wwise 192kHz',
+          price: 268,
+          freq: 210,
+          img: '/src/assets/images/echogrid_foley_bench_1796929643399.jpg',
+        },
+        {
+          cat: 'ir',
+          title: '几何消声室与洞窟空间脉冲 IR',
+          author: 'NORD-04 实验室',
+          fmt: 'UE5 MetaSounds',
+          price: 320,
+          freq: 360,
+          img: '/src/assets/images/echogrid_anechoic_chamber_1796929662039.jpg',
+        },
+        {
+          cat: 'synth',
+          title: '精密钛合金旋钮触感开源音库',
+          author: 'ECHOGRID 开源组',
+          fmt: 'Kontakt / WAV',
+          price: 0,
+          freq: 740,
+          img: '/src/assets/images/echogrid_spectral_hardware_1796929662249.jpg',
+        },
+      ];
+
+      let cat = 'all';
+      let freeOnly = false;
+      let query = '';
+      let audioCtx = null;
+
+      function ping(freq) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const t = audioCtx.currentTime;
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(freq, t);
+        g.gain.setValueAtTime(0.001, t);
+        g.gain.exponentialRampToValueAtTime(0.18, t + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start(t);
+        o.stop(t + 0.28);
+      }
+
+      function render() {
+        const list = ITEMS.filter((i) => {
+          if (cat !== 'all' && i.cat !== cat) return false;
+          if (freeOnly && i.price !== 0) return false;
+          if (query && !`${i.title} ${i.author} ${i.fmt}`.toLowerCase().includes(query.toLowerCase())) return false;
+          return true;
+        });
+
+        document.getElementById('grid').innerHTML = list.length
+          ? list
+              .map(
+                (i) => `
+          <article class="card">
+            <div class="media">
+              <img src="${i.img}" alt="${i.title}" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+              <button type="button" class="play" data-freq="${i.freq}">▶ 试听</button>
+            </div>
+            <div class="body">
+              <h3 class="title">${i.title}</h3>
+              <div class="meta"><span>${i.author}</span><span>${i.fmt}</span></div>
+              <div class="foot">
+                <span class="price">${i.price === 0 ? '限时免费' : '¥' + i.price}</span>
+                <span style="font-size:0.76rem;color:#98a0b3">4-Slot Clean Card</span>
+              </div>
+            </div>
+          </article>`
+              )
+              .join('')
+          : '<div style="grid-column:1/-1;text-align:center;padding:40px;color:#98a0b3">无匹配结果</div>';
+      }
+
+      document.querySelectorAll('[data-cat]').forEach((b) => {
+        b.addEventListener('click', () => {
+          cat = b.dataset.cat;
+          document.querySelectorAll('[data-cat]').forEach((x) => x.classList.remove('is-active'));
+          b.classList.add('is-active');
+          render();
+        });
+      });
+
+      document.getElementById('free-btn').addEventListener('click', (e) => {
+        freeOnly = !freeOnly;
+        e.target.classList.toggle('is-active', freeOnly);
+        render();
+      });
+
+      document.getElementById('q').addEventListener('input', (e) => {
+        query = e.target.value;
+        render();
+      });
+
+      document.getElementById('grid').addEventListener('click', (e) => {
+        const p = e.target.closest('[data-freq]');
+        if (p) ping(Number(p.dataset.freq));
+      });
+
+      render();
+    </script>
+  </body>
+</html>

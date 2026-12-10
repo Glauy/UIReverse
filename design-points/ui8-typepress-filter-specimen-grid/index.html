@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI8 Variant 02 · Multi-Axis Type & Mockup Filter + Live Specimen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@500;700;800&family=Noto+Serif+SC:wght@400;700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #0d0e11;
+        color: #f4f5f7;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+        display: flex;
+        align-items: center;
+        padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 44px);
+      }
+      .wrap {
+        width: min(1140px, 100%);
+        margin: 0 auto;
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 16px;
+        border-radius: 18px;
+        background: #15171c;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        margin-bottom: 24px;
+      }
+      .pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .pill {
+        padding: 7px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(255, 255, 255, 0.03);
+        color: #9aa2b5;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .pill.is-active {
+        background: #f4f5f7;
+        color: #0d0e11;
+        border-color: #f4f5f7;
+      }
+      .pill--free.is-active {
+        background: rgba(255, 138, 76, 0.16);
+        color: #ff8a4c;
+        border-color: rgba(255, 138, 76, 0.45);
+      }
+      .search {
+        height: 36px;
+        padding: 0 12px;
+        border-radius: 9px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: #0d0e11;
+        color: #f4f5f7;
+        font-size: 0.82rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+      .card {
+        border-radius: 18px;
+        background: #15171c;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      .media {
+        position: relative;
+      }
+      .media img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+      .inspect {
+        position: absolute;
+        right: 10px;
+        bottom: 10px;
+        padding: 6px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: rgba(13, 14, 17, 0.86);
+        color: #fff;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        cursor: pointer;
+      }
+      .inspect:hover {
+        background: #5e7cff;
+        border-color: #5e7cff;
+      }
+      .body {
+        padding: 14px 16px;
+      }
+      .title {
+        margin: 0 0 6px;
+        font-size: 0.96rem;
+        font-weight: 700;
+      }
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.78rem;
+        color: #9aa2b5;
+        margin-bottom: 10px;
+      }
+      .foot {
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: flex;
+        justify-content: space-between;
+        font-family: 'JetBrains Mono', monospace;
+        font-weight: 700;
+        color: #ff8a4c;
+      }
+      .specimen-bar {
+        margin-top: 18px;
+        padding: 16px 20px;
+        border-radius: 16px;
+        background: #15171c;
+        border: 1px solid rgba(94, 124, 255, 0.36);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      .spec-out {
+        font-family: 'Noto Serif SC', serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+      }
+      @media (max-width: 820px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="bar">
+        <div class="pills">
+          <button type="button" class="pill is-active" data-c="all">全部品类</button>
+          <button type="button" class="pill" data-c="type">可变中文字体</button>
+          <button type="button" class="pill" data-c="mockup">3D 包装样机</button>
+          <button type="button" class="pill" data-c="book">画册版式</button>
+          <button type="button" class="pill pill--free" id="free">仅看免费样本</button>
+        </div>
+        <input type="search" id="q" class="search" placeholder="搜索字体、Blender、样机..." />
+      </div>
+
+      <section id="grid" class="grid"></section>
+
+      <div class="specimen-bar">
+        <div>
+          <div style="font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; color: #8aa2ff">LIVE TYPE SPECIMEN PREVIEW</div>
+          <div id="spec-out" class="spec-out">万象入墨 · 形意共生</div>
+        </div>
+        <input type="text" id="spec-in" class="search" style="width: 240px" value="万象入墨 · 形意共生" aria-label="Try sample copy" />
+      </div>
+    </main>
+
+    <script>
+      const LIST = [
+        { c: 'type', t: '字云清刻宋 · 可变字重字族', a: '字云造字社', fmt: 'OTF / Variable', p: 380, img: '/src/assets/images/ziyun_typography_specimen_card_1796931425315.jpg', sample: '万象入墨 · 形意共生' },
+        { c: 'mockup', t: '护肤玻璃瓶与压纹盒 3D 样机', a: 'MONOFORM', fmt: 'Blender / PSD', p: 248, img: '/src/assets/images/ziyun_packaging_mockup_3d_1796931427442.jpg', sample: '纯净植物精粹 · 配方档案' },
+        { c: 'book', t: '竹韵几何无衬线（免费试用）', a: '字云造字社', fmt: 'InDesign / OTF', p: 0, img: '/src/assets/images/ziyun_book_spread_mockup_1796931428501.jpg', sample: '清晰有力 · 现代装帧网格' },
+      ];
+
+      let c = 'all';
+      let f = false;
+      let q = '';
+
+      function render() {
+        const res = LIST.filter((i) => {
+          if (c !== 'all' && i.c !== c) return false;
+          if (f && i.p !== 0) return false;
+          if (q && !`${i.t} ${i.a} ${i.fmt}`.toLowerCase().includes(q.toLowerCase())) return false;
+          return true;
+        });
+        document.getElementById('grid').innerHTML = res.length
+          ? res
+              .map(
+                (i) => `
+          <article class="card">
+            <div class="media">
+              <img src="${i.img}" alt="${i.t}" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+              <button type="button" class="inspect" data-s="${i.sample}">👁 实时试排</button>
+            </div>
+            <div class="body">
+              <h3 class="title">${i.t}</h3>
+              <div class="meta"><span>${i.a}</span><span>${i.fmt}</span></div>
+              <div class="foot"><span>${i.p === 0 ? '免费试排' : '¥' + i.p}</span><span style="font-size:0.74rem;color:#9aa2b5">4-Slot Card</span></div>
+            </div>
+          </article>`
+              )
+              .join('')
+          : '<div style="grid-column:1/-1;text-align:center;padding:36px;color:#9aa2b5">暂无匹配素材</div>';
+      }
+
+      document.querySelectorAll('[data-c]').forEach((b) =>
+        b.addEventListener('click', () => {
+          c = b.dataset.c;
+          document.querySelectorAll('[data-c]').forEach((x) => x.classList.remove('is-active'));
+          b.classList.add('is-active');
+          render();
+        })
+      );
+      document.getElementById('free').addEventListener('click', (e) => {
+        f = !f;
+        e.target.classList.toggle('is-active', f);
+        render();
+      });
+      document.getElementById('q').addEventListener('input', (e) => {
+        q = e.target.value;
+        render();
+      });
+      document.getElementById('grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-s]');
+        if (btn) {
+          document.getElementById('spec-in').value = btn.dataset.s;
+          document.getElementById('spec-out').textContent = btn.dataset.s;
+        }
+      });
+      document.getElementById('spec-in').addEventListener('input', (e) => {
+        document.getElementById('spec-out').textContent = e.target.value || '字云格物';
+      });
+      render();
+    </script>
+  </body>
+</html>

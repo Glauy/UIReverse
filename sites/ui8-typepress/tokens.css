@@ -1,0 +1,39 @@
+/* ==========================================================================
+   ZIYUN 字云格物 — Design Tokens (UI8 Obsidian Visual Asset Marketplace DNA)
+   ========================================================================== */
+
+:root {
+  --zy-bg: #0d0e11;
+  --zy-surface: #15171c;
+  --zy-surface-elevated: #1c1f27;
+  --zy-glass: rgba(13, 14, 17, 0.85);
+
+  --zy-ink: #f4f5f7;
+  --zy-ink-muted: #9aa2b5;
+  --zy-ink-faint: #677084;
+
+  --zy-border: rgba(255, 255, 255, 0.08);
+  --zy-border-strong: rgba(255, 255, 255, 0.16);
+
+  /* Editorial Design Accents (Electric Cobalt-Blue + Mandarin Amber) */
+  --zy-accent: #5e7cff;
+  --zy-accent-hover: #748eff;
+  --zy-accent-soft: rgba(94, 124, 255, 0.16);
+  --zy-warm: #ff8a4c;
+  --zy-warm-soft: rgba(255, 138, 76, 0.16);
+
+  --zy-font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, sans-serif;
+  --zy-font-serif: 'Noto Serif SC', Georgia, serif;
+  --zy-font-mono: 'JetBrains Mono', monospace;
+
+  --zy-text-h1: clamp(2.45rem, 4.6vw, 4.2rem);
+  --zy-text-h2: clamp(1.75rem, 3vw, 2.45rem);
+
+  --zy-radius-sm: 10px;
+  --zy-radius-lg: 20px;
+  --zy-radius-pill: 999px;
+  --zy-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --zy-max: 1320px;
+  --zy-gutter: clamp(18px, 3vw, 36px);
+}

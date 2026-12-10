@@ -1,0 +1,53 @@
+/* QINGZHOU QZ-1 — Circadian Optical Design Tokens
+ * Preserves Daylight Computer's dual-polarity moonlight -> campfire-amber -> night cadence
+ * while adapting hue identity to architectural skylight optics.
+ */
+
+:root {
+  /* Surface Polarity Pair (Preserve Daylight's Dawn <-> Night polarity arc) */
+  --qz-moonlight: #faf4f2;
+  --qz-moonlight-glass: rgba(250, 244, 242, 0.84);
+  --qz-moonlight-muted: rgba(250, 244, 242, 0.68);
+  --qz-night: #18190f;
+  --qz-night-elevated: #212217;
+  --qz-night-soft: rgba(24, 25, 15, 0.72);
+  --qz-night-faint: rgba(24, 25, 15, 0.45);
+  --qz-hairline-light: rgba(24, 25, 15, 0.11);
+  --qz-hairline-dark: rgba(250, 244, 242, 0.14);
+
+  /* Brand Accent Hue (Replaced for Architectural Skylight & Kiln Amber) */
+  --qz-amber: #e88914;
+  --qz-amber-bright: #ffa726;
+  --qz-amber-glow: rgba(232, 137, 20, 0.48);
+  --qz-amber-soft: rgba(232, 137, 20, 0.12);
+  --qz-glare-alert: #e54835;
+  --qz-cool-glare: #cfe0eb;
+
+  /* Typography Pairing */
+  --qz-font-serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --qz-font-sans: "Space Grotesk", "Noto Sans SC", "PingFang SC", system-ui, -apple-system, sans-serif;
+  --qz-font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* Relational Scale Ratios (H1/body >= 4.2x) */
+  --qz-text-base: 1rem;
+  --qz-text-hero: clamp(2.85rem, 5.4vw, 5.25rem);
+  --qz-text-manifesto: clamp(2.15rem, 4.4vw, 4.35rem);
+  --qz-text-section: clamp(1.9rem, 3.6vw, 3.4rem);
+  --qz-text-sub: clamp(1.06rem, 1.35vw, 1.32rem);
+
+  /* Radii & Spacing */
+  --qz-radius-stage: clamp(16px, 2vw, 24px);
+  --qz-radius-capsule: 14px;
+  --qz-radius-btn: 12px;
+  --qz-radius-pill: 999px;
+
+  /* Calibrated Motion */
+  --qz-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --qz-dur-fast: 240ms;
+  --qz-dur-med: 420ms;
+  --qz-dur-marquee: 36s;
+
+  /* Live Optical Comparator Factor */
+  --swipe-factor: 56%;
+  --kelvin-amber: 0.78;
+}

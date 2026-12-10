@@ -1,130 +1,102 @@
 ---
 name: premium-ui-reverse
-description: Reverse-engineer high-end UI/UX websites by extracting design decision logic (the why) and signature experience mechanics (the what/how), then recreate a soulful single-page product with different content. Supports Quick mode (one-off chat or current-directory output, no workspace) and Workspace mode (persistent multi-site, multi-run template/inspiration library). Use when the user provides a website URL and wants deep understanding, a soulful recreation, a reusable template, or validation of design theory instead of surface copying.
+description: Reverse-engineer high-end UI/UX websites by extracting their UX/UI information architecture, composition grammar, and reusable signature design-point regions (设计点), then build an original diverged product in an isomorphic adjacent vertical or distinct sub-domain that serves as a natural content carrier for that experience DNA. Supports Quick mode and Workspace mode.
 ---
 
 # Premium UI Reverse-Engineering & Soulful Recreation
 
-## What this is
+## Core Principle (The Painter Analogy)
 
-Understand **why** a high-end site works, extract transferable decision principles and signature experience mechanics, then build a new product with different content that preserves the experience DNA.
+> Like a painter studying a masterwork: copying brushstrokes only mimics the surface; true mastery captures the **composition, light-and-shadow proportions, spatial rhythm, and brushstroke energy**, then paints an original new subject that fits that exact visual grammar.
 
-This is not a surface clone. The page and report are outputs; the real goal is transferable design judgment and reusable library assets.
+**The diverged product is an authentic, natural content carrier for the reference site's UX/UI, Information Architecture (IA), and visual grammar.**  
+Never destroy the reference site's winning Hero geometry, borderless vs. carded discipline, typographic scale ratios, or section pairing just to look "different"—and equally, **never jump to an absurdly distant unrelated industry that breaks form–content harmony**. Divergence is mandatory (never clone or translate the original brand), yet the new product should sit within an **isomorphic adjacent domain or distinct vertical niche (1–2 degrees of separation)** where the original UX mechanics feel native rather than forced.
 
-## Two modes
+## Two Modes
 
 | Mode | Use when | Workspace | Output |
 |------|----------|-----------|--------|
-| **Quick** | One URL, one-off chat, current-directory output, no library needed | None | Report + product + code in chat or current directory |
-| **Workspace** | Multiple sites/runs, compare models, resume, template/inspiration library | `.ui-reverse/` | Site/run tree + report + product + library cards + evidence |
+| **Quick** | One URL, one-off chat or standalone directory output | None (unless project/user asks for design-point demos) | Chinese report + product + split code (plus standalone region demos if requested) |
+| **Workspace** | Multiple sites/runs, model comparison, resume, reusable template & design-point library | `.ui-reverse/` | Site/run tree + report + product + template card + **Design Point cards (`demo/index.html`)** + evidence |
 
-Default for a single URL in chat: **Quick mode**. Do not create a workspace unless the user asks for one or a workspace already exists and they want to continue it.
+Default for a single URL in chat: **Quick mode**. Do not create `.ui-reverse/` unless the user asks for a workspace or `.ui-reverse/` already exists and they want to continue it.
 
-- **Quick mode**: one reference → one fresh run → report + product + code. No `.ui-reverse/`, no index, no library cards.
-- **Workspace mode**: one site → many independent runs. Each run re-analyzes and may produce a different report and product. Template cards are keyed by run; patterns are cross-run.
+- **Quick mode**: one reference → one fresh run → report + product + code. No `.ui-reverse/`, no `index.json`.
+- **Workspace mode**: one site → many independent runs. Each run re-analyzes and may produce a different report and product. Template cards are keyed by run; **Design Point cards (设计点)** capture reusable regional UX/UI mechanics with live interactive demos (`demo/index.html`) across runs.
 
-## Hard rules
+## Hard Rules
 
-- Never start by copying colors, fonts, or spacing. Answer **why** first.
-- The new product must use different content and a different vertical. No reskins.
-- Preserve **signature experience mechanics**, not just abstract principles. Silent loss is a failure.
-- Respect the reference's genre. Playful collage and quiet luxury can both be high quality; do not force one "premium" aesthetic.
-- Every execution is a **fresh run**. In Workspace mode, never reuse another run's report, signature moments, product, or build.
-- Code must be split: `index.html` + `styles.css` + `main.js` (optional `tokens.css`). A monolithic HTML file is forbidden.
-- The analysis report is written in **Chinese**. Product copy supports **Chinese and English**.
-- Do not add generic modal / FAQ / scroll-progress patterns unless the reference or product genuinely needs them.
-- If an observation, decision, or artifact is not written to the output or workspace, it did not happen.
+- **Product = Natural Carrier (No Reskin, No Over-Divergence Distortion)**: Divergence is mandatory (brand, audience focus, copy, and media are 100% original—never a translated clone), while **preserving** the reference's IA skeleton, header/footer topology, Hero geometry, color polarity, container discipline, type scale contrast, and overall region pairing. Stay in an **isomorphic adjacent or vertical-specific domain** so the UX workflow and UI slots fit naturally without strain.
+- **Anti-Convergence & Form–Content Harmony (反趋同与近邻合理靠拢)**: Understand the reference site's industry gravity and user psychology first. Do not force lightweight SaaS or digital-asset marketplaces into unrelated heavy machinery, construction engineering, or hardware metrology. Check recent project verticals first to maintain rich diversity across creative media, culinary, fashion/lifestyle, SaaS sub-verticals, education, travel, and consumer goods.
+- **Capture Reusable Design Points (设计点区域) First**: A compelling site is powered by its overall composition plus 3–6 distinct **Design Point Regions** (complete reusable regional blocks—not vague adjectives and not generic boilerplate). Extract and verify each Design Point before/during full-page assembly so the final product naturally converges toward them.
+- **Silent Loss or Template Regression Is Failure**: Never collapse a Centered Hero into a Split Hero, never flip Light/Dark canvas polarity, never inject unrequested pill badges (`kicker pills`), and never wrap borderless editorial blocks into bordered rounded cards.
+- **Respect the Reference's Genre**: Playful collage and quiet luxury can both be high quality; calibrate contrast, density, and motion amplitude strictly to the reference's genre.
+- **Fresh Run Discipline**: In Workspace mode, never reuse another run's report, signature design points, product, or build.
+- **Split Output Files**: `index.html` + `styles.css` + `main.js` (+ optional `tokens.css`). Monolithic single-file HTML is forbidden.
+- **Bilingual & Chinese Reporting**: Analysis report is written in **Chinese**. Product copy supports **Chinese and English** cleanly (without cluttering a minimal reference header).
+- **No Unsolicited Boilerplate**: Do not add generic modal / FAQ / scroll-progress chrome unless the reference or product genuinely needs it.
+- **Write to Disk**: If an observation, decision, or artifact is not written to the output or workspace, it did not happen.
 
-## Process at a glance
+## Process at a Glance
 
 | Phase | What | Quick mode | Workspace mode |
 |-------|------|------------|----------------|
 | 0 | Product & content context | Report section | `work/01-product-context.md` |
-| 1 | 8-dimension dissection | Report section | `work/02-eight-dimensions.md` |
-| 1.5 | Signature experience inventory | Report section | `work/03-experience-inventory.md` |
-| 2 | Decision principles + 3–6 signature moments + preservation contract | Report section | `work/04-principles.md`, `work/05-signature-moments.md` |
-| 3 | New product, content role mapping, mechanism translation | Report section | `product/product.md`, `work/06-07` |
-| 4 | Design tokens | Report + optional `tokens.css` | `product/design/tokens.json`, `tokens.css` |
-| 5 | Split HTML/CSS/JS implementation | Chat or current directory | `product/build/` |
-| 6 | Chinese report + validation | Inline / `analysis-report.md` | `analysis/report.md`, `product/evidence/`, library card |
+| 1 | 8-dimension UX/UI dissection | Report section | `work/02-eight-dimensions.md` |
+| 1.2 | **IA, Hero, header/footer & container grammar lock** | Report section | `work/02b-ia-grammar.md` |
+| 1.5 | **Design Point (设计点区域) inventory** | Report section | `work/03-experience-inventory.md` |
+| 2 | Decision principles + 3–6 Design Points preservation contract | Report section | `work/04-principles.md`, `work/05-signature-moments.md` |
+| 3 | New product carrier, content role mapping, region translation | Report section | `product/product.md`, `work/06-07` |
+| 4 | Design tokens (relational scale & motion) | Report + optional `tokens.css` | `product/design/tokens.json`, `tokens.css` |
+| 5 | **Design Points live demos (workspace or host catalog) → Split full-page build** | Chat or directory | `library/design-points/*/demo/` + `product/build/` |
+| 6 | Chinese report + parity validation | Inline / `analysis-report.md` | `analysis/report.md`, `product/evidence/`, template & design-point cards |
 
-Details are in the references below. Read only what the current mode and phase need.
-
-## Read on demand
+## Read on Demand
 
 | Situation | Read |
 |-----------|------|
 | Choose mode, output location, promotion to workspace | `references/01-modes.md` |
 | Workspace mode: site/run tree, status, resume, commands | `references/02-workspace.md` |
-| Phase 0–2: context, 8 dimensions, inventory, principles, signature moments | `references/03-dissection.md` |
-| Phase 3–4: divergence, new product, content mapping, tokens | `references/04-recreation.md` |
-| Phase 5–6: implementation, i18n, delivery, validation checklist | `references/05-implementation.md` |
-| Template cards, pattern cards, library indexing, run comparison | `references/06-library.md` |
+| Phase 0–2: context, 8 dimensions, IA/container grammar, Design Points inventory | `references/03-dissection.md` |
+| Phase 3–4: divergence boundary (Preserve/Adapt/Replace), product carrier, tokens | `references/04-recreation.md` |
+| Phase 5–6: implementation, i18n, delivery, parity validation checklist | `references/05-implementation.md` |
+| Template cards, Design Point cards + live region demos, library indexing | `references/06-library.md` |
 
-If the chat has no file access, use the self-contained playbook below and ignore the reference paths. Otherwise, do not load all references at once: in Quick mode read `03`, `04`, and `05`; load `02` and `06` only for Workspace mode or library work.
+If the chat has no file access, use the condensed playbook below and ignore the reference paths. Otherwise, load `03`, `04`, and `05` in Quick mode; load `02` and `06` as well for Workspace mode or Design Point library work.
 
-## Quick mode playbook (self-contained)
-
-Use this compact sequence when the chat cannot load the reference files. It is the same run, just condensed.
+## Quick Mode Playbook (Self-Contained)
 
 1. **Context**: site type, audience, business goal, content roles, conversion path, trust devices, tone.
-2. **Dissect 8 dimensions**: information weight, spatial rhythm, contrast precision, component states, micro-interactions/time, content-interface fit, consistency/breaks, brand/emotion. Record observation + why.
-3. **Inventory signature experiences**: direct manipulation, hover/cursor, motion, decorative systems, media treatment, navigation, forms, responsive/reduced-motion. Note trigger, feedback, timing/easing.
-4. **Pick 3–6 signature moments**: original mechanism, why it works, what must be preserved, new-product translation, fallback.
-5. **Extract 5–8 decision principles** (logic, not values).
-6. **Define a new product** in a different vertical; map content roles; translate each preserved mechanism.
-7. **Tokens**: color, typography, spacing, radius, shadow, motion, interaction.
-8. **Build** split `index.html` / `styles.css` / `main.js` (+ optional `tokens.css`); implement the preserved moments; add bilingual copy and touch/reduced-motion fallbacks.
-9. **Deliver** the Chinese report + product definition + code; run the validation checklist in `references/05-implementation.md` or the condensed checklist below.
+2. **Dissect 8 dimensions + IA/Container Grammar**: information weight, spatial rhythm, contrast precision, component states, motion/time, content-interface fit, consistency/breaks, brand/emotion — PLUS lock **Section Cadence Map (`S1..Sn`), Header/Footer topology, Hero geometry, color polarity, borderless vs. carded discipline, card slot budget, and display-to-body scale ratio**.
+3. **Inventory Reusable Design Points (设计点区域)**: extract 3–6 region-level UX/UI design points and their overall pairing (trigger, geometry, visual grammar, feedback, timing/easing).
+4. **Extract 5–8 decision principles** (logic, not raw hex/px values) and bind the **Preservation Contract** for IA + every Design Point.
+5. **Define a new product carrier** in an **isomorphic adjacent vertical or specific niche** that shares the reference's UX mechanics, emotional lightness, and commercial logic (avoiding both lazy translation clones AND forced far-field jumps into unrelated industrial tropes); map content roles; translate every Design Point Region faithfully.
+6. **Tokens**: color (preserving surface polarity), relational typography scale, spacing, radius, shadow, motion, interaction.
+7. **Build**: verify/build the Design Point regions first (or into the host repo's `design-points/` catalog when present), then assemble split `index.html` / `styles.css` / `main.js` (+ optional `tokens.css`) with bilingual support and touch/reduced-motion fallbacks.
+8. **Deliver & Verify Parity**: Chinese report + product definition + code; verify **Hero & Header/Footer parity**, **color polarity**, **container borderless/card parity**, **slot-budget parity**, and **Design Point survival** before concluding.
 
-Condensed validation: one primary focus per section; rhythm breathes; contrast fits the genre; core states covered; motion purposeful; real content holds; consistency with intentional breaks; tone survives without logo/color; signature moments preserved; code split; Chinese + English supported.
-
-## Output contracts
+## Output Contracts
 
 ### Quick mode
 
 - Chat: full Chinese analysis report + product definition + separate fenced code blocks labelled `index.html`, `styles.css`, `main.js` (and optional `tokens.css`).
-- Files: default to `analysis-report.md`, `index.html`, `styles.css`, `main.js` (and optional `tokens.css`) in the current directory, or a user-specified path.
-- No `.ui-reverse/`, no `index.json`, no statuses, no library cards unless the user asks.
+- Files: default to `analysis-report.md`, `index.html`, `styles.css`, `main.js` (and optional `tokens.css`) in the current directory or user-specified path (`sites/<slug>/`). If the host repository maintains a standalone Design Point catalog (e.g. `design-points/` + `src/data/design-points.json`), also emit 3–5 live Design Point demos cleanly into that catalog without creating `.ui-reverse/`.
+- No `.ui-reverse/`, no `.ui-reverse/index.json` unless the user asks for persistent workspace tracking.
 
 ### Workspace mode
 
 - Use `python <skill-dir>/scripts/workspace.py ...`; see `references/02-workspace.md`.
-- Outputs live under `sites/<site-slug>/runs/<product-slug>/`; the run ID/directory is the product slug by default, not the timestamp-model.
-- Timestamp, model, agent, variant, prompt version, and original ID live in `run.md` and `index.json`.
-- Workspace dashboard: `.ui-reverse/index.html` lists every site, run/product, status, and artifact link; regenerate with `python <skill-dir>/scripts/workspace.py dashboard --root <project-root>`.
-- Markdown artifacts also get generated `.html` reader pages (report, checklist, product, evidence, template/pattern cards); the dashboard links the HTML reader, while `.md` remains the source of truth.
+- Outputs live under `sites/<site-slug>/runs/<product-slug>/`; run ID defaults to the product slug.
+- Workspace dashboard: `.ui-reverse/index.html` lists sites, runs/products, statuses, template cards, and **Design Points (`设计点`)** with live embedded region demos; rebuild with `python <skill-dir>/scripts/workspace.py dashboard --root <project-root>`.
 - Template cards: `library/templates/<product-slug>.md`.
-- Pattern cards: `library/patterns/<pattern-slug>/`; they may ship `demo/index.html` + local CSS/JS. The dashboard embeds each demo in a fixed live stage, and the card keeps only short implementation notes and file pointers.
+- **Design Point cards (`设计点`)**: `library/design-points/<point-slug>/` (`card.md` + `demo/index.html` + local CSS/JS). Each card captures one reusable regional design point with a live interactive region preview stage.
 - Run status: `initialized → captured → analyzed → designed → built → verified → archived`.
-
-## Minimum report contents
-
-- Reference URL, site/run identity, timestamp
-- Reference product context
-- Full 8-dimension dissection
-- Signature experience inventory
-- 5–8 decision principles
-- 3–6 signature moments + preservation contract
-- New product definition, content role mapping, mechanism translation
-- Token system
-- Bilingual strategy
-- Validation checklist
-
-## Success criteria
-
-- The new page does not look like a reskin.
-- A professional can feel the same underlying decision quality.
-- Signature experience mechanics survive in a new form.
-- Real content does not break the layout.
-- The page feels intentional rather than generated.
-- In Workspace mode, the run is resumable from disk, and the library card/pattern cards are reusable.
 
 ## Resources
 
 - `references/` — mode, workspace, dissection, recreation, implementation, library details
-- `templates/library-card.md` — template/inspiration card schema
-- `templates/pattern-card.md` — reusable UX/UI pattern card schema
+- `templates/library-card.md` — template card schema
+- `templates/design-point-card.md` (and `templates/pattern-card.md` alias) — reusable Design Point card schema
 - `templates/dashboard.css` / `dashboard.js` — workspace dashboard assets
 - `scripts/workspace.py` — workspace initializer, run creator, status, dashboard, validation, library sync
 - `docs/README.md` — human rationale, architecture, decisions, case study (not needed for execution)

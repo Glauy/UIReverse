@@ -11,7 +11,7 @@ Whenever the user provides a reference URL, asks to reverse-engineer a website, 
 1. **MUST read and follow `/.agents/skills/premium-ui-reverse/SKILL.md`** first (and load its `references/03-dissection.md`, `references/04-recreation.md`, and `references/05-implementation.md` as required).
 2. **Do NOT substitute generic `frontend-design` SaaS/B2B layout rules** over the reference site's authentic visual grammar. Specifically:
    - Never collapse a reference site's unique top bar, oversized display scale, centered atmospheric hero, scroll/parallax motion, blur/pastel layering, or interaction patterns into a uniform 3-zone header + split hero + `01/02/03` list + bottom contact form template.
-   - Follow `premium-ui-reverse`'s core rule: **Preserve Experience DNA & Signature Moments (`Preserve` / `Adapt`), Adapt Product Form, Replace Content & Vertical Completely.** Silent loss of signature mechanics is a failure.
+   - Follow `premium-ui-reverse`'s core rule (**Product = Content Carrier**): **Preserve** the reference site's UX/UI Information Architecture, Hero geometry, container boundary rules (borderless vs. carded), type scale ratios, and 3–6 Signature Design Point Regions; **Adapt** only domain semantic mappings & responsive/reduced-motion fallbacks; **Replace** industry, brand, copy, imagery, and palette completely. Silent loss or generic template collapse is a failure.
 
 ---
 
@@ -24,6 +24,7 @@ Whenever the user provides a reference URL, asks to reverse-engineer a website, 
   - `index.html`, `tokens.css`, `styles.css`, `main.js`, and `analysis-report.md` (Chinese report + checklist).
   - Vite multi-entry build (`vite.config.ts`) auto-discovers every `sites/<slug>/index.html`.
   - Multi-variant divergence rule: Same-source recreations sit as sibling directories (`<prefix>-<variant>/`) sharing identical `referenceUrl` in `src/data/sites.json` with `variantLabel` / `variantLabelEn`.
+- **Reusable Design Points (`design-points/<point-slug>/index.html` + `src/data/design-points.json`)**: For new sites, extract 3–6 reusable regional UX/UI design points as interactive standalone region demos (auto-discovered by `vite.config.ts`) and register them in `src/data/design-points.json` linked by `sourceSiteSlug`.
 - **Assets (`src/assets/images/`)**: All images must live locally under `/src/assets/images/` (no fragile external URLs) with `referrerpolicy="no-referrer"` and `onerror` fallback.
 - **Documentation (`docs/`)**: Read `/docs/README.md` for architecture decisions, multi-variant rules, SOP, site catalog, and design system specs.
 

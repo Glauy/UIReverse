@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asymmetric Dark Hero + Staggered 2x2 Visual Mosaic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0d0e11;
+        color: #f4f5f7;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+      }
+      .stage {
+        height: 100vh;
+        min-height: 600px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 75% 20%, rgba(108, 99, 255, 0.14) 0%, transparent 45%),
+          radial-gradient(circle at 18% 85%, rgba(45, 224, 159, 0.1) 0%, transparent 42%),
+          #0d0e11;
+        display: flex;
+        align-items: center;
+        padding: clamp(20px, 4vw, 48px);
+      }
+      .grid {
+        width: min(1220px, 100%);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: center;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        color: #2de09f;
+        margin-bottom: 14px;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #2de09f;
+        box-shadow: 0 0 10px #2de09f;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2.1rem, 4.1vw, 3.6rem);
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: -0.04em;
+      }
+      h1 em {
+        font-style: normal;
+        background: linear-gradient(110deg, #2de09f 15%, #99f6d7 85%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .sub {
+        margin: 16px 0 0;
+        max-width: 48ch;
+        color: #98a0b3;
+        font-size: 0.98rem;
+        line-height: 1.55;
+      }
+      .active-preview {
+        margin-top: 22px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: #15171c;
+        border: 1px solid rgba(45, 224, 159, 0.28);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .active-preview strong {
+        display: block;
+        font-size: 0.94rem;
+      }
+      .active-preview small {
+        color: #98a0b3;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+      }
+      .audition-btn {
+        border: 0;
+        border-radius: 9px;
+        padding: 9px 14px;
+        background: #2de09f;
+        color: #071912;
+        font-weight: 700;
+        font-size: 0.82rem;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .metrics {
+        margin-top: 28px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .metrics strong {
+        display: block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.25rem;
+      }
+      .metrics span {
+        font-size: 0.76rem;
+        color: #98a0b3;
+      }
+      .mosaic {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .col {
+        display: grid;
+        gap: 14px;
+      }
+      .col--offset {
+        transform: translateY(18px);
+      }
+      .tile {
+        padding: 0;
+        text-align: left;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #15171c;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        cursor: pointer;
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+      }
+      .tile:hover,
+      .tile.is-active {
+        transform: translateY(-4px);
+        border-color: rgba(45, 224, 159, 0.55);
+      }
+      .tile img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+      .cap {
+        padding: 10px 14px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+      .cap span:last-child {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        color: #2de09f;
+      }
+      @media (max-width: 860px) {
+        .stage {
+          height: auto;
+          overflow: visible;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .col--offset {
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <section class="grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span>SPATIAL AUDIO MARKETPLACE · 24BIT / 192KHZ</div>
+          <h1>为次时代游戏与影视打造的<em>物理声场资产库</em>。</h1>
+          <p class="sub">左文右错落 2×2 暗调 4:3 摄影拼贴：无需堆砌文字标签，让实体录音棚、消声室与硬件器物第一时间建立感官冲击。</p>
+
+          <div class="active-preview">
+            <div>
+              <strong id="focus-title">重型机械与精密液压拟音棚母带</strong>
+              <small id="focus-meta">UCS 标准 · 24bit 192kHz · 点击右侧拼贴卡片或直接试听</small>
+            </div>
+            <button type="button" class="audition-btn" id="play-focus">▶ 试听频段</button>
+          </div>
+
+          <div class="metrics">
+            <div><strong>4,860+</strong><span>商用工程母带</span></div>
+            <div><strong>192 kHz</strong><span>无损采样本底</span></div>
+            <div><strong>100%</strong><span>买断免版税授权</span></div>
+          </div>
+        </div>
+
+        <div class="mosaic">
+          <div class="col">
+            <button type="button" class="tile is-active" data-title="重型机械与精密液压拟音棚母带" data-meta="Klangwerk 台北拟音棚 · 24bit 192kHz" data-freq="180">
+              <img src="/src/assets/images/echogrid_foley_bench_1796929643399.jpg" alt="专业拟音工作台" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+              <div class="cap"><span>机械物理拟音</span><span>UCS 24bit</span></div>
+            </button>
+            <button type="button" class="tile" data-title="黑色阳极模块合成器 FM 脉冲波表" data-meta="MONOLITH 声波造物 · Kontakt 7" data-freq="130">
+              <img src="/src/assets/images/echogrid_modular_synth_1796929643997.jpg" alt="模块合成器跳线盘" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+              <div class="cap"><span>模块合成器波表</span><span>Kontakt</span></div>
+            </button>
+          </div>
+          <div class="col col--offset">
+            <button type="button" class="tile" data-title="几何消声室与玄武岩洞窟空间脉冲 IR" data-meta="NORD-04 声学实验室 · UE5 MetaSounds" data-freq="330">
+              <img src="/src/assets/images/echogrid_anechoic_chamber_1796929662039.jpg" alt="消声室与声场阵列" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+              <div class="cap"><span>空间混响脉冲 IR</span><span>True Stereo</span></div>
+            </button>
+            <button type="button" class="tile" data-title="精密钛合金旋钮与车载硬件阻尼音库" data-meta="ECHOGRID 实验室 · Wwise 交互包" data-freq="680">
+              <img src="/src/assets/images/echogrid_spectral_hardware_1796929662249.jpg" alt="钛合金旋钮与电子管" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+              <div class="cap"><span>交互触感引擎包</span><span>Wwise / UE5</span></div>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      let ctx = null;
+      let activeFreq = 180;
+
+      function triggerTone(freq) {
+        const AudioC = window.AudioContext || window.webkitAudioContext;
+        if (!AudioC) return;
+        if (!ctx) ctx = new AudioC();
+        if (ctx.state === 'suspended') ctx.resume();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.45, now + 0.14);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.38);
+      }
+
+      document.querySelectorAll('.tile').forEach((tile) => {
+        tile.addEventListener('click', () => {
+          document.querySelectorAll('.tile').forEach((t) => t.classList.remove('is-active'));
+          tile.classList.add('is-active');
+          document.getElementById('focus-title').textContent = tile.dataset.title;
+          document.getElementById('focus-meta').textContent = tile.dataset.meta;
+          activeFreq = Number(tile.dataset.freq || 220);
+          triggerTone(activeFreq);
+        });
+      });
+
+      document.getElementById('play-focus').addEventListener('click', () => {
+        triggerTone(activeFreq);
+      });
+    </script>
+  </body>
+</html>

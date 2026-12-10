@@ -1,26 +1,68 @@
-/*
- * Extracted Design Tokens from Visaro (https://visaro-wbs.framer.website/)
- * Warm linen canvas, deep charcoal ink, terracotta coral focal action,
- * sage accreditation secondary, and mixed sans + italic serif typography.
- */
+/* ==========================================================================
+   PULSEPATH MedReg (Visaro Divergence) — Design Tokens
+   Extracted & derived from live Visaro Framer CSS & DOM:
+   Warm linen #faf7f3 canvas, #f2eee8 / #f4f1ec inset sand, #1f2022 charcoal,
+   #e8703a terracotta focal accent, #7c9a7a sage trust green,
+   mixed Sans + Condensed/Editorial Italic Serif, mm-pulse beacon.
+   ========================================================================== */
+
 :root {
-  --vp-canvas: #faf7f3;
-  --vp-surface: #f2eee8;
-  --vp-surface-raised: #ffffff;
-  --vp-ink: #1f2022;
-  --vp-ink-muted: rgba(31, 32, 34, 0.68);
-  --vp-ink-subtle: rgba(31, 32, 34, 0.48);
-  --vp-border: rgba(31, 32, 34, 0.11);
-  --vp-border-strong: rgba(31, 32, 34, 0.25);
+  /* Core Warm Linen & Charcoal Palette */
+  --bg-page: #faf7f3;
+  --bg-surface: #f2eee8;
+  --bg-sand: #f4f1ec;
+  --bg-elevated: #ffffff;
+  --bg-charcoal: #1f2022;
 
-  --vp-accent: #e8703a;
-  --vp-accent-hover: #d15b25;
-  --vp-accent-soft: rgba(232, 112, 58, 0.10);
-  --vp-sage: #5c7a5a;
-  --vp-sage-tint: #e7ece9;
+  --fg-primary: #1f2022;
+  --fg-muted: #6e6e6e;
+  --fg-subtle: rgba(31, 32, 34, 0.56);
+  --fg-inverse: #ffffff;
+  --fg-inverse-muted: rgba(255, 255, 255, 0.72);
 
-  --vp-font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
-  --vp-font-serif: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
-  --vp-font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --vp-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Focal Brand Accents */
+  --accent-coral: #e8703a;
+  --accent-coral-soft: rgba(232, 112, 58, 0.14);
+  --accent-sage: #7c9a7a;
+  --accent-sage-soft: rgba(124, 154, 122, 0.16);
+
+  /* Hairlines */
+  --border-hairline: rgba(31, 32, 34, 0.11);
+  --border-strong: rgba(31, 32, 34, 0.22);
+  --border-inverse: rgba(255, 255, 255, 0.14);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-serif: "Libre Caslon Text", "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+
+  /* Visaro Type Scale (90px -> 12px) */
+  --text-hero: clamp(2.85rem, 6.2vw, 5.625rem);      /* 90px */
+  --text-mega: clamp(2.75rem, 4.8vw, 4.375rem);      /* 70px */
+  --text-display: clamp(2.25rem, 3.8vw, 3.375rem);   /* 54px */
+  --text-section: clamp(1.85rem, 3vw, 2.75rem);      /* 44px */
+  --text-title-lg: clamp(1.5rem, 2.2vw, 2rem);       /* 32px */
+  --text-title-md: clamp(1.2rem, 1.5vw, 1.45rem);    /* 23px */
+  --text-body-lg: 1.125rem;
+  --text-body: 1rem;
+  --text-caption: 0.875rem;
+  --text-micro: 0.75rem;
+
+  /* Radii (Reference System: 100px pills, 30px sections, 20px cards, 10px controls) */
+  --radius-pill: 100px;
+  --radius-circle: 50%;
+  --radius-lg: 30px;
+  --radius-md: 20px;
+  --radius-sm: 10px;
+
+  /* Layout Rhythm */
+  --container-max: 1320px;
+  --page-gutter: clamp(1.25rem, 3.5vw, 2.75rem);
+  --section-gap: clamp(4.5rem, 8vw, 7.5rem);
+
+  /* Elevation */
+  --shadow-soft: 0 14px 36px rgba(31, 32, 34, 0.06);
+  --shadow-card: 0 22px 52px rgba(31, 32, 34, 0.09);
+
+  /* Motion */
+  --ease-visaro: cubic-bezier(0.22, 1, 0.36, 1);
 }

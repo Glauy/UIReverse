@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · Borderless 3-Column Editorial Value Matrix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --off-white: #fefdfb;
+      --ink: #3e012f;
+      --ink-75: rgba(62, 1, 47, 0.74);
+      --accent: #00574e;
+      --hairline: rgba(62, 1, 47, 0.11);
+      --font-display: "Fraunces", "Noto Serif SC", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", "PingFang SC", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--off-white);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 3rem);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .heading-wrap {
+      text-align: center;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2rem, 4.2vw, 3.35rem);
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+    .underline-word {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 0.12em;
+    }
+    .underline-svg {
+      position: absolute;
+      left: -4%;
+      width: 108%;
+      bottom: -0.1em;
+      height: 0.34em;
+      color: var(--accent);
+      pointer-events: none;
+    }
+    .underline-path {
+      stroke-dasharray: 260;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .heading-wrap:hover .underline-path {
+      stroke-dashoffset: 260;
+      animation: redraw 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes redraw {
+      from { stroke-dashoffset: 260; }
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Borderless 3-Column Open Matrix — STRICTLY NO card borders, background boxes, or shadows */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(2rem, 4.5vw, 3.75rem);
+    }
+    .matrix-col {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      transition: opacity 0.25s ease;
+    }
+    .matrix-grid:hover .matrix-col:not(:hover) {
+      opacity: 0.55;
+    }
+    .col-mark {
+      font-size: 1.75rem;
+      line-height: 1;
+      margin-bottom: 1rem;
+      display: block;
+      color: var(--accent);
+    }
+    .col-title {
+      margin: 0 0 0.7rem;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .col-desc {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      color: var(--ink-75);
+    }
+    @media (max-width: 760px) {
+      .matrix-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .underline-path, .matrix-col { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="heading-wrap">
+      <h2 class="section-title">
+        为什么选
+        <span class="underline-word">
+          拾影集
+          <svg class="underline-svg" viewBox="0 0 220 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true">
+            <path class="underline-path" d="M4 12 C 55 4, 110 16, 214 7" />
+          </svg>
+        </span>
+        ？
+      </h2>
+    </div>
+
+    <div class="matrix-grid">
+      <article class="matrix-col">
+        <span class="col-mark" aria-hidden="true">Ⅰ</span>
+        <h3 class="col-title">无框开放排版的呼吸感</h3>
+        <p class="col-desc">三栏之间不加边框与盒子底色，仅靠文字节奏、行距与顶部 1px 细线区分层次，避免常规电商矩阵的拥挤感。</p>
+      </article>
+      <article class="matrix-col">
+        <span class="col-mark" aria-hidden="true">Ⅱ</span>
+        <h3 class="col-title">手绘 SVG 下划线记忆点</h3>
+        <p class="col-desc">全段仅对一个关键词施加手绘弧线强调（悬停重绘），把情绪聚焦在标题落点，而不靠多余小药丸抢戏。</p>
+      </article>
+      <article class="matrix-col">
+        <span class="col-mark" aria-hidden="true">Ⅲ</span>
+        <h3 class="col-title">跨行业零阻力直接迁移</h3>
+        <p class="col-desc">从环保服装、独立咖啡到胶片肖像工作室，只需替换三组宣言与主色，即可稳定复刻同等高级度。</p>
+      </article>
+    </div>
+  </div>
+</body>
+</html>

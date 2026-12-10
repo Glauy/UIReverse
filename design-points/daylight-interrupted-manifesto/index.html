@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design Point · 大字哲学宣言 + 句内红点干扰徽章交互区</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=IBM+Plex+Mono:wght@500;600&family=Noto+Serif+SC:wght@300;400&family=Noto+Sans+SC:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #faf4f2;
+        color: #18190f;
+        font-family: "Noto Sans SC", system-ui, sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .canvas {
+        width: min(1040px, 100%);
+        padding: clamp(32px, 7vw, 88px) clamp(24px, 5vw, 56px);
+      }
+      .manifesto {
+        margin: 0;
+        font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+        font-size: clamp(2.1rem, 4.6vw, 4.25rem);
+        font-weight: 300;
+        line-height: 1.15;
+        letter-spacing: -0.03em;
+      }
+      .muted {
+        color: rgba(24, 25, 15, 0.44);
+        transition: color 0.35s ease;
+      }
+      body.is-calm .muted {
+        color: #18190f;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        vertical-align: super;
+        margin-left: 6px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        border: 0;
+        background: #e54835;
+        color: #fff;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: clamp(0.75rem, 1vw, 0.88rem);
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 6px 20px rgba(229, 72, 53, 0.34);
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.25s ease;
+      }
+      .badge:hover {
+        transform: scale(1.06);
+      }
+      body.is-calm .badge {
+        background: #2f5e41;
+        box-shadow: 0 4px 14px rgba(47, 94, 65, 0.25);
+      }
+      .followup {
+        margin: clamp(28px, 4vw, 48px) 0 0;
+        max-width: 40ch;
+        font-size: clamp(1rem, 1.45vw, 1.25rem);
+        line-height: 1.65;
+        color: rgba(24, 25, 15, 0.72);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="canvas">
+      <p class="manifesto">
+        <span class="muted">我们拒绝接受这样的建筑空间：</span>
+        <span>头顶照明令双目干涩、神经紧张，甚至在静止中</span>
+        <span>
+          <span>刺眼眩晕</span>
+          <button type="button" id="badge" class="badge">1 · 6500K 眩光警报</button>
+        </span>
+      </p>
+      <p class="followup" id="followup">
+        点击句子末尾的红色「1 · 6500K 眩光警报」徽章：直接感受刺眼视觉噪声如何打断沉思流，以及开启漫射天光后全文通透归一的阅读节奏。
+      </p>
+    </main>
+
+    <script>
+      (function () {
+        var calm = false;
+        var badge = document.getElementById('badge');
+        var followup = document.getElementById('followup');
+        badge.addEventListener('click', function () {
+          calm = !calm;
+          document.body.classList.toggle('is-calm', calm);
+          badge.textContent = calm ? '0 · 漫射天光已开启' : '1 · 6500K 眩光警报';
+          followup.textContent = calm
+            ? '✓ 6500K 蓝光噪点已清零，全文对比度收敛为舒适均匀的温暖纸感。再次点击可还原警示对比。'
+            : '点击句子末尾的红色「1 · 6500K 眩光警报」徽章：直接感受刺眼视觉噪声如何打断沉思流，以及开启漫射天光后全文通透归一的阅读节奏。';
+        });
+      })();
+    </script>
+  </body>
+</html>

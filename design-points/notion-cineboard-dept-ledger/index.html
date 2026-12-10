@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Crew Department Tabs + Synchronized Production Ledger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #ffffff;
+        color: #121211;
+        font-family: 'Inter', 'Noto Sans SC', sans-serif;
+        display: flex;
+        align-items: center;
+        padding: clamp(24px, 5vw, 48px) clamp(18px, 4vw, 44px);
+      }
+      .wrap {
+        width: min(1060px, 100%);
+        margin: 0 auto;
+      }
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+      h2 {
+        margin: 0;
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+        letter-spacing: -0.03em;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tab {
+        padding: 8px 15px;
+        border-radius: 999px;
+        border: 1px solid rgba(18, 18, 17, 0.12);
+        background: #f6f5f4;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: #5c5b57;
+        cursor: pointer;
+      }
+      .tab.is-active {
+        background: #121211;
+        color: #ffffff;
+        border-color: #121211;
+      }
+      .win {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        border-radius: 16px;
+        border: 1px solid rgba(18, 18, 17, 0.12);
+        overflow: hidden;
+        box-shadow: 0 20px 44px -22px rgba(18, 18, 17, 0.14);
+      }
+      .side {
+        background: #f6f5f4;
+        border-right: 1px solid rgba(18, 18, 17, 0.08);
+        padding: 18px;
+      }
+      .side-lbl {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.72rem;
+        color: #84837d;
+        margin-bottom: 12px;
+      }
+      .side ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 8px;
+        font-size: 0.84rem;
+      }
+      .main {
+        padding: 20px 24px;
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.86rem;
+      }
+      th {
+        text-align: left;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.72rem;
+        color: #84837d;
+        padding: 8px 10px 10px;
+        border-bottom: 1px solid rgba(18, 18, 17, 0.1);
+      }
+      td {
+        padding: 12px 10px;
+        border-bottom: 1px solid rgba(18, 18, 17, 0.06);
+      }
+      .pill {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 6px;
+        font-size: 0.74rem;
+        font-weight: 600;
+      }
+      .moss {
+        background: #e7f5ee;
+        color: #16653c;
+      }
+      .amber {
+        background: #fdf3dc;
+        color: #93590d;
+      }
+      .terra {
+        background: #fcebe8;
+        color: #a63424;
+      }
+      @media (max-width: 760px) {
+        .win {
+          grid-template-columns: 1fr;
+        }
+        .side {
+          border-right: 0;
+          border-bottom: 1px solid rgba(18, 18, 17, 0.08);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="head">
+        <h2>每个片场部门都在同一本活通告表上协作</h2>
+        <div class="tabs">
+          <button type="button" class="tab is-active" data-t="dir">导演分镜组</button>
+          <button type="button" class="tab" data-t="art">美术服装组</button>
+          <button type="button" class="tab" data-t="cam">摄影灯光组</button>
+          <button type="button" class="tab" data-t="prod">制片统筹组</button>
+        </div>
+      </div>
+
+      <section class="win">
+        <aside class="side">
+          <div class="side-lbl" id="side-lbl">导演分镜组 · 16 份页面</div>
+          <ul id="pages"></ul>
+        </aside>
+        <div class="main">
+          <table>
+            <thead>
+              <tr>
+                <th>拍摄与制片事项</th>
+                <th>主创负责人</th>
+                <th>当前状态</th>
+                <th>片场备注</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const DEPS = {
+        dir: {
+          lbl: '导演分镜组 · 16 份页面',
+          pages: ['🎬 分镜镜号矩阵', '📝 导演情绪批注', '🎥 调度平面图', '✅ 每日 Pass 条目'],
+          rows: [
+            ['S07 天台午后对白长镜头走位', '林导演 / 摄影', '已过会', 'moss', 'ARRI 35mm T1.8'],
+            ['S11 夜间出租车后座摇拍调度', '副导演组', '踩点中', 'amber', '吸盘架安全测试'],
+            ['全片 42 组粗剪节奏板拼接预览', '剪辑指导', '待定剪', 'terra', '24fps 2.39:1'],
+          ],
+        },
+        art: {
+          lbl: '美术服装组 · 28 份清单',
+          pages: ['👗 主角服装色板', '🏺 连戏重点道具', '📍 陈设复原拍立得', '📦 杀青归还单'],
+          rows: [
+            ['女主亚麻套装 3 件备件做旧', '服装师小周', '已定妆', 'moss', '自然光定色通过'],
+            ['上海洋房书房茶几与手冲道具', '道具组', '备齐中', 'amber', '14 件入箱核验'],
+            ['陈设超预算部分置换审批单', '美术指导', '待批复', 'terra', '¥2,400 差额说明'],
+          ],
+        },
+        cam: {
+          lbl: '摄影灯光组 · 12 份参数单',
+          pages: ['💡 主场景柔光图', '🎞️ 现场 LUT 库', '🔋 轨道与发电配置'],
+          rows: [
+            ['4KW 镝灯穿窗模拟下午三点斜射', '灯光师陈哥', '测试过', 'moss', '5600K 加半档 CTO'],
+            ['穿梭轨道车转弯半径实测', '机械组', '调试中', 'amber', '3.2m 曲轨校准'],
+            ['无线跟焦备用电池租期延长', '摄影助理', '待确认', 'terra', '增补 2 天档期'],
+          ],
+        },
+        prod: {
+          lbl: '制片统筹组 · 通告总控台',
+          pages: ['📅 每日分时 Call Sheet', '🚗 班车与餐宿单', '📑 场地授权保险'],
+          rows: [
+            ['Day 03 全组 18 人电子通告签收', '执行制片', '100% 已读', 'moss', '明早 07:30 发车'],
+            ['外滩洋房夜间拍摄隔音审批', '外联制片', '办理中', 'amber', '社区加急核准'],
+            ['片尾独立音乐版权授权清零', '后期制片', '排期中', 'terra', '5 首独立曲目'],
+          ],
+        },
+      };
+
+      function show(k) {
+        const d = DEPS[k];
+        document.getElementById('side-lbl').textContent = d.lbl;
+        document.getElementById('pages').innerHTML = d.pages.map((p) => `<li>${p}</li>`).join('');
+        document.getElementById('rows').innerHTML = d.rows
+          .map(
+            ([a, b, c, t, e]) =>
+              `<tr><td><strong>${a}</strong></td><td style="color:#5c5b57">${b}</td><td><span class="pill ${t}">${c}</span></td><td style="font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:#5c5b57">${e}</td></tr>`
+          )
+          .join('');
+      }
+
+      document.querySelectorAll('[data-t]').forEach((b) =>
+        b.addEventListener('click', () => {
+          document.querySelectorAll('[data-t]').forEach((x) => x.classList.remove('is-active'));
+          b.classList.add('is-active');
+          show(b.dataset.t);
+        })
+      );
+      show('dir');
+    </script>
+  </body>
+</html>

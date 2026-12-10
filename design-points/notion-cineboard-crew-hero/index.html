@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notion Variant 02 · Live Film-Crew Workspace Hero Stage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Inter:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #ffffff;
+        color: #121211;
+        font-family: 'Inter', 'Noto Sans SC', sans-serif;
+      }
+      .stage {
+        height: 100vh;
+        min-height: 610px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: clamp(16px, 3vh, 30px) clamp(16px, 3vw, 40px);
+        gap: clamp(14px, 2.2vh, 24px);
+      }
+      .copy {
+        text-align: center;
+        max-width: 780px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(1.85rem, 3.8vw, 3.1rem);
+        font-weight: 700;
+        line-height: 1.04;
+        letter-spacing: -0.04em;
+      }
+      .sub {
+        margin: 10px auto 0;
+        max-width: 50ch;
+        font-size: 0.94rem;
+        color: #5c5b57;
+      }
+      .ctas {
+        margin-top: 14px;
+        display: inline-flex;
+        gap: 10px;
+      }
+      .btn {
+        border: 0;
+        border-radius: 9px;
+        padding: 9px 17px;
+        font-size: 0.84rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn--primary {
+        background: #2557d6;
+        color: #ffffff;
+      }
+      .btn--soft {
+        background: #f6f5f4;
+        border: 1px solid rgba(18, 18, 17, 0.1);
+      }
+      .frame {
+        width: min(1040px, 100%);
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        border-radius: 16px;
+        border: 1px solid rgba(18, 18, 17, 0.12);
+        box-shadow: 0 22px 54px -22px rgba(18, 18, 17, 0.16);
+        overflow: hidden;
+        background: #ffffff;
+      }
+      .side {
+        background: #f6f5f4;
+        border-right: 1px solid rgba(18, 18, 17, 0.08);
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .ws {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 0.84rem;
+        padding: 4px 6px 10px;
+      }
+      .cube {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        background: #121211;
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 0.72rem;
+      }
+      .nav-btn {
+        width: 100%;
+        text-align: left;
+        padding: 7px 10px;
+        border-radius: 7px;
+        border: 0;
+        background: transparent;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #5c5b57;
+        cursor: pointer;
+        margin-bottom: 3px;
+      }
+      .nav-btn.is-active {
+        background: #ffffff;
+        color: #121211;
+        font-weight: 600;
+        box-shadow: 0 1px 3px rgba(18, 18, 17, 0.08);
+      }
+      .topbar {
+        height: 38px;
+        padding: 0 16px;
+        border-bottom: 1px solid rgba(18, 18, 17, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.72rem;
+        color: #5c5b57;
+      }
+      .body {
+        padding: 16px 20px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 235px;
+        gap: 16px;
+        align-items: center;
+      }
+      h2 {
+        margin: 0 0 8px;
+        font-size: 1.15rem;
+        letter-spacing: -0.02em;
+      }
+      .callout {
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: #eef3fe;
+        border: 1px solid rgba(37, 87, 214, 0.16);
+        font-size: 0.8rem;
+        color: #1c3166;
+        margin-bottom: 10px;
+      }
+      .tasks {
+        display: grid;
+        gap: 6px;
+      }
+      .task {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.82rem;
+        cursor: pointer;
+      }
+      .task.done span {
+        text-decoration: line-through;
+        color: #84837d;
+      }
+      .photo {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border-radius: 10px;
+      }
+      @media (max-width: 780px) {
+        .stage {
+          height: auto;
+          overflow: visible;
+        }
+        .frame,
+        .body {
+          grid-template-columns: 1fr;
+        }
+        .side {
+          border-right: 0;
+          border-bottom: 1px solid rgba(18, 18, 17, 0.08);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <div class="copy">
+        <h1>为影视剧组与内容团队打造的统一制片大脑。</h1>
+        <p class="sub">居中大字首屏直接锚定 16px 圆角真实制片窗，分镜脚本、定妆色板与开拍查验项即时可点。</p>
+        <div class="ctas">
+          <button type="button" class="btn btn--primary" id="cycle">切换剧组页面</button>
+          <button type="button" class="btn btn--soft" id="reset">重置查验勾选</button>
+        </div>
+      </div>
+
+      <section class="frame">
+        <aside class="side">
+          <div>
+            <div class="ws"><span class="cube">帧</span><span>《仲夏短片》制片总库</span></div>
+            <button type="button" class="nav-btn is-active" data-p="shot">🎬 分镜脚本与机位表</button>
+            <button type="button" class="nav-btn" data-p="wardrobe">👗 定妆服装与色板</button>
+            <button type="button" class="nav-btn" data-p="call">📅 外景通告总台账</button>
+          </div>
+          <div style="font-size: 0.72rem; color: #84837d; padding: 6px">点击侧栏切换 · 右侧清单实时勾选</div>
+        </aside>
+
+        <div>
+          <div class="topbar">
+            <span id="crumb">《仲夏短片》制片总库 / 分镜脚本与机位表</span>
+            <span style="color: #2557d6; font-weight: 600" id="count">已完成 1/3</span>
+          </div>
+          <div class="body">
+            <div>
+              <h2 id="title">第 07 场 · 午后玻璃天台双人对白分镜镜号表</h2>
+              <div class="callout" id="callout">🎬 <strong>制片提示</strong>：已完成 ARRI 35mm 定焦测试，建议 15:30 顺光开拍。</div>
+              <div class="tasks" id="tasks"></div>
+            </div>
+            <img
+              id="img"
+              class="photo"
+              src="/src/assets/images/cineboard_film_crew_set_1796931444877.jpg"
+              alt="片场导演与摄影师监看"
+              referrerpolicy="no-referrer"
+              onerror="this.style.opacity='0.25'"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const PAGES = {
+        shot: {
+          crumb: '《仲夏短片》制片总库 / 分镜脚本与机位表',
+          title: '第 07 场 · 午后玻璃天台双人对白分镜镜号表',
+          callout: '🎬 <strong>制片提示</strong>：已完成 ARRI 35mm 定焦测试，建议 15:30 顺光开拍。',
+          img: '/src/assets/images/cineboard_film_crew_set_1796931444877.jpg',
+          tasks: [
+            { text: '确认 35mm / 50mm 定焦组与稳定器配重', done: true },
+            { text: '核对主演亚麻衬衫与咖啡杯连戏道具', done: false },
+            { text: '签发摄影组下午茶歇与发电机静音单', done: false },
+          ],
+        },
+        wardrobe: {
+          crumb: '美术与造型工位 / 定妆服装与色板',
+          title: '女主角陈夏 · 日常松弛亚麻肌理 Moodboard',
+          callout: '🎨 <strong>色彩校准</strong>：已自动关联 DaVinci 胶片模拟 LUT，暖陶土色在高光不过曝。',
+          img: '/src/assets/images/cineboard_wardrobe_moodboard_1796931426021.jpg',
+          tasks: [
+            { text: '完成 4 套亚麻样衣试妆拍立得归档', done: true },
+            { text: '确认手工粗陶杯 3 件备用替换道具', done: true },
+            { text: '同步场地日光色温 5400K 至服化组', done: false },
+          ],
+        },
+        call: {
+          crumb: '制片统筹组 / 外景通告总台账',
+          title: 'Day 03 · 上海外滩洋房实景转场与器材调度通告',
+          callout: '📅 <strong>通告预警</strong>：明日 17:45 日落余晖窗口仅 22 分钟，优先天台抢拍。',
+          img: '/src/assets/images/cineboard_film_crew_set_1796931444877.jpg',
+          tasks: [
+            { text: '向 18 位演职员一键推送 07:30 班车定位', done: true },
+            { text: '核验外景产权方夜间撤场静默许可书', done: true },
+            { text: '结清昨日录音器材增补租金与餐补', done: false },
+          ],
+        },
+      };
+
+      const order = ['shot', 'wardrobe', 'call'];
+      let cur = 'shot';
+
+      function render() {
+        const p = PAGES[cur];
+        document.getElementById('crumb').textContent = p.crumb;
+        document.getElementById('title').textContent = p.title;
+        document.getElementById('callout').innerHTML = p.callout;
+        document.getElementById('img').src = p.img;
+        const n = p.tasks.filter((t) => t.done).length;
+        document.getElementById('count').textContent = `已完成 ${n}/${p.tasks.length}`;
+        document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.p === cur));
+        document.getElementById('tasks').innerHTML = p.tasks
+          .map((t, i) => `<label class="task ${t.done ? 'done' : ''}"><input type="checkbox" data-i="${i}" ${t.done ? 'checked' : ''}/><span>${t.text}</span></label>`)
+          .join('');
+      }
+
+      document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => { cur = b.dataset.p; render(); }));
+      document.getElementById('tasks').addEventListener('change', (e) => {
+        if (e.target.matches('[data-i]')) {
+          PAGES[cur].tasks[Number(e.target.dataset.i)].done = e.target.checked;
+          render();
+        }
+      });
+      document.getElementById('cycle').addEventListener('click', () => {
+        cur = order[(order.indexOf(cur) + 1) % order.length];
+        render();
+      });
+      document.getElementById('reset').addEventListener('click', () => {
+        PAGES[cur].tasks.forEach((t, i) => (t.done = i === 0));
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>

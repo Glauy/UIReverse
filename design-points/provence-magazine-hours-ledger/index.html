@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Provence Creations · Print Magazine Request & Showroom Opening Hours Ledger</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; padding: 36px 24px; background: #fbf9f0; color: #342715; font-family: 'Inter', 'Noto Sans SC', sans-serif; }
+      .wrap { width: min(1080px, 100%); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
+      .card { background: #f3f3f8; border: 1px solid rgba(52,39,21,0.14); border-radius: 10px; padding: 26px; display: grid; gap: 12px; }
+      h2 { margin: 0 0 8px; font-family: 'Cormorant Garamond', 'Noto Serif SC', serif; font-weight: 500; font-size: 1.7rem; }
+      .seg { display: flex; gap: 8px; }
+      .seg button { flex: 1; padding: 8px; border-radius: 999px; border: 1px solid rgba(52,39,21,0.2); background: #fbf9f0; cursor: pointer; }
+      .seg button.active { background: #342715; color: #fbf9f0; border-color: #342715; }
+      input { width: 100%; padding: 10px 12px; border-radius: 4px; border: 1px solid rgba(52,39,21,0.24); font: inherit; }
+      .submit { padding: 11px 18px; border-radius: 999px; border: 0; background: #342715; color: #fbf9f0; cursor: pointer; }
+      .ledger { border-top: 1px solid rgba(52,39,21,0.16); padding-top: 18px; display: grid; gap: 10px; font-size: 0.9rem; }
+      .row { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid rgba(52,39,21,0.12); color: #3f4040; }
+      @media (max-width: 820px) { .wrap { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <form class="card" id="f">
+        <h2>展厅约访 / 纸质季刊申领</h2>
+        <div class="seg">
+          <button type="button" class="active" data-m="showroom">预约杭州展厅</button>
+          <button type="button" data-m="magazine">申领纸质季刊</button>
+        </div>
+        <input type="text" required placeholder="姓名或建筑设计委托意向" />
+        <input type="text" required placeholder="联系邮箱或微信号" />
+        <button type="submit" class="submit" id="btn">预约 1 对 1 展厅咨询</button>
+        <div id="out" style="font-size:0.84rem;color:#8b7152;"></div>
+      </form>
+
+      <div>
+        <h2>Openingstijden · 展厅每周营业账簿</h2>
+        <p style="color:#706658;font-size:0.9rem;margin:0 0 18px;">杭州市西湖区留和路 138 号东信和创园 19 幢 · 0571-8892 4030</p>
+        <div class="ledger">
+          <div class="row"><span>周日 &amp; 周一</span><span>闭馆（仅限工程实地勘测）</span></div>
+          <div class="row"><span>周二至周四</span><span>09:30 – 17:30</span></div>
+          <div class="row"><span>周五（夜间沙龙）</span><span>09:30 – 20:00</span></div>
+          <div class="row"><span>周六</span><span>10:00 – 17:00</span></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      let m = 'showroom';
+      document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('.seg button').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        m = b.dataset.m;
+        document.getElementById('btn').textContent = m === 'magazine' ? '免费寄送《疏溪居志》季刊 + 样盒' : '预约 1 对 1 展厅咨询';
+      }));
+      document.getElementById('f').addEventListener('submit', e => {
+        e.preventDefault();
+        document.getElementById('out').textContent = m === 'magazine' ? '季刊与木石样片盒将于 48 小时内寄出。' : '已预留两小时专属主案交流时段，确认函已发送。';
+      });
+    </script>
+  </body>
+</html>

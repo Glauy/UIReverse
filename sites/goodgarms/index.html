@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIYING 拾影集 — 东方独立人像写真与银盐暗房版画选品店</title>
+  <meta name="description" content="拾影集 SHIYING 严选坚持自然光与银盐胶片创作的中国独立摄影师、暗房手工印相与无酸典藏版画，拒接影楼流水线，留住真正耐看十年的东方日常影像。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       01. Editorial Navigation Bar + Collection Bag + Bilingual Switch
+       ===================================================================== -->
+  <header class="gg-header">
+    <div class="gg-container gg-nav-inner">
+      <a class="gg-logo" href="#top">
+        <span class="gg-logo-seal" aria-hidden="true">影</span>
+        <span data-i18n="brand.name">拾影集 SHIYING</span>
+      </a>
+
+      <ul class="gg-nav-links">
+        <li><a href="#why" data-i18n="nav.why">选片准则</a></li>
+        <li><a href="#new-in" data-i18n="nav.newIn">本月新档与版画</a></li>
+        <li><a href="#categories" data-i18n="nav.cats">按画幅与主题浏览</a></li>
+        <li><a href="#articles" data-i18n="nav.articles">暗房志</a></li>
+        <li><a href="#faqs" data-i18n="nav.faqs">透明准则 FAQ</a></li>
+      </ul>
+
+      <div class="gg-nav-actions">
+        <button class="gg-btn-secondary gg-btn-small" id="ggLangToggle" type="button">EN / 中文</button>
+        <button class="gg-bag-btn" id="ggBagBtn" type="button">
+          <span aria-hidden="true">🎞</span>
+          <span data-i18n="nav.bag">选片清单</span>
+          <span id="ggBagCount" style="background:var(--indigo);color:var(--floral-white);padding:0.1rem 0.48rem;border-radius:99px;font-size:0.75rem;">0</span>
+        </button>
+        <button class="gg-hamburger" id="ggHamburger" type="button" aria-expanded="false" data-i18n="nav.menu">目录</button>
+      </div>
+    </div>
+
+    <div class="gg-mobile-menu" id="ggMobileMenu">
+      <a href="#why" data-i18n="nav.why">选片准则</a>
+      <a href="#new-in" data-i18n="nav.newIn">本月新档与版画</a>
+      <a href="#categories" data-i18n="nav.cats">按画幅与主题浏览</a>
+      <a href="#articles" data-i18n="nav.articles">暗房志</a>
+      <a href="#faqs" data-i18n="nav.faqs">透明准则 FAQ</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================================
+         02. Split Hero with Opposing Vertical 3:4 Portrait Loops (move-up / move-down)
+         =================================================================== -->
+    <section class="gg-hero">
+      <div class="gg-container gg-hero-grid">
+        <div>
+          <div class="gg-hero-kicker">
+            <span aria-hidden="true">✦</span>
+            <span data-i18n="hero.kicker">严选全国 28 间独立人像暗房 · 拒绝影楼流水线</span>
+          </div>
+
+          <h1 class="gg-display gg-hero-title">
+            <span data-i18n="hero.t1">留存真实且</span>
+            <span class="is-outline" data-i18n="hero.t2">不过时的</span>
+            <span class="text-color-green" data-i18n="hero.t3">东方日常影像</span>
+          </h1>
+
+          <p class="gg-hero-sub" data-i18n="hero.sub">
+            不用在海量同质化探店账号里苦苦筛图。我们把坚持 120 中画幅胶片实拍、手工银盐暗房印相与棉浆无酸装裱的独立摄影师及典藏版画聚合在一起，明码标价、底片可读。
+          </p>
+
+          <div class="gg-hero-actions">
+            <a class="gg-btn-primary" href="#categories" data-i18n="hero.cta1">挑选档期与版画 →</a>
+            <a class="gg-btn-secondary" href="#why" data-i18n="hero.cta2">了解严选标准</a>
+          </div>
+        </div>
+
+        <!-- Opposing Dual-Column Vertical Continuous Loop (3:4 Portrait Plates) -->
+        <div class="gg-loop-stage" aria-label="Continuous portrait showcase loop">
+          <div class="gg-loop-columns">
+            <div class="gg-loop-col">
+              <div class="gg-loop-track gg-loop-track--up" id="ggLoopUp"></div>
+            </div>
+            <div class="gg-loop-col">
+              <div class="gg-loop-track gg-loop-track--down" id="ggLoopDown"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         03. "Why SHIYING?" 3-Column Editorial Value Matrix on Off-White
+         =================================================================== -->
+    <section class="gg-section gg-with-divider gg-bg-offwhite" id="why">
+      <div class="gg-container">
+        <div class="gg-center-head gg-reveal">
+          <h2 class="gg-display gg-section-title">
+            <span class="gg-underline-word" data-i18n="why.q">为什么选</span>
+            <span data-i18n="why.brand">拾影集？</span>
+            <svg class="gg-underline-svg" viewBox="0 0 220 18" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 12 C 55 4, 110 16, 214 7" />
+            </svg>
+          </h2>
+        </div>
+
+        <div class="gg-benefits-grid gg-reveal">
+          <article class="gg-benefit-item">
+            <span class="gg-benefit-symbol" aria-hidden="true">☝</span>
+            <h3 class="gg-benefit-title" data-i18n="why.c1.t">独立好摄影师都在这里</h3>
+            <p class="gg-benefit-desc" data-i18n="why.c1.d">筛选拒绝磨皮液化、坚持自然天光与胶片真实颗粒度的本土肖像工作室，让十年后翻看依然认得出当时的自己。</p>
+          </article>
+
+          <article class="gg-benefit-item">
+            <span class="gg-benefit-symbol" aria-hidden="true">✌</span>
+            <h3 class="gg-benefit-title" data-i18n="why.c2.t">每一张相纸与药水可溯源</h3>
+            <p class="gg-benefit-desc" data-i18n="why.c2.d">所有写真套系与限量挂画均标明拍摄机位（120 / 4×5）、胶卷型号与无酸纯棉相纸规格，悬停即可预检接触印相底片条。</p>
+          </article>
+
+          <article class="gg-benefit-item">
+            <span class="gg-benefit-symbol" aria-hidden="true">✿</span>
+            <h3 class="gg-benefit-title" data-i18n="why.c3.t">告别盲盒沟通与隐形加选</h3>
+            <p class="gg-benefit-desc" data-i18n="why.c3.d">我们提前审核完出片稳定性、底片全送比率及实体装裱细节，您只需挑选顺眼的质感，一口价直接锁定档期。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         04. "New In" Horizontal Showcase with Dual-Image Hover Crossfade
+         =================================================================== -->
+    <section class="gg-section gg-with-divider" id="new-in">
+      <div class="gg-container">
+        <div class="gg-strip-head gg-reveal">
+          <div>
+            <span style="font-size:0.8rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--indigo-65);" data-i18n="newin.kicker">NEW IN · 本月上新企划</span>
+            <h2 class="gg-display gg-section-title" style="margin-top:0.25rem;" data-i18n="newin.h">严选自城市胡同与江南园林</h2>
+          </div>
+          <a class="gg-btn-secondary gg-btn-small" href="#categories" data-i18n="newin.btn">浏览全部分类 ↓</a>
+        </div>
+      </div>
+
+      <div class="gg-strip-wrap">
+        <div class="gg-scroll-fade-left" aria-hidden="true"></div>
+        <div class="gg-scroll-fade-right" aria-hidden="true"></div>
+        <div class="gg-products-row" id="ggNewInRow"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         05. Signature Category Pill-Cloud with Numeric Superscripts + Live Grid
+         =================================================================== -->
+    <section class="gg-section gg-with-divider gg-bg-gradient-light" id="categories">
+      <div class="gg-container">
+        <div class="gg-center-head gg-reveal" style="margin-bottom:2rem;">
+          <h2 class="gg-display gg-section-title">
+            <span data-i18n="cats.t1">按</span>
+            <span class="is-outline" data-i18n="cats.t2">影像质感</span>
+            <span data-i18n="cats.t3">筛选全部作品</span>
+          </h2>
+          <p style="margin:0.85rem 0 0;color:var(--indigo-75);" data-i18n="cats.sub">点击任意带件数标牌的分类胶囊，即时过滤下方人像档期与可购入艺术微喷版画（悬停卡片可翻看底片与暗房细节）。</p>
+        </div>
+
+        <div class="gg-pill-cloud" id="ggCatPills" role="tablist"></div>
+        <div class="gg-filtered-grid" id="ggFilteredGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         06. Deep Mulberry Contrast Band (.background-color-indigo + .is-outline-inverted)
+         =================================================================== -->
+    <section class="gg-section gg-bg-indigo">
+      <div class="gg-container">
+        <div class="gg-center-head gg-reveal" style="margin-bottom:2rem;">
+          <span style="font-size:0.82rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--papaya-whip);" data-i18n="how.kicker">QUALITY OVER QUANTITY · HOW IT WORKS</span>
+          <h2 class="gg-display gg-section-title" style="color:var(--floral-white);margin-top:0.5rem;">
+            <span data-i18n="how.h1">宁缺毋滥 · 三步定格</span>
+            <span class="is-outline-inverted" data-i18n="how.h2">值得传承的影像</span>
+          </h2>
+        </div>
+
+        <div class="gg-how-grid gg-reveal">
+          <article class="gg-how-card">
+            <span class="gg-how-num is-outline-inverted">01</span>
+            <h3 style="margin:0 0 0.65rem;font-size:1.3rem;" data-i18n="how.s1.t">选定光影语言，不赌摄影师手感</h3>
+            <p style="margin:0;color:var(--white-75);font-size:0.95rem;" data-i18n="how.s1.d">按人像气质、建筑庭院或家庭松弛感筛选作品集，每套均标明实际使用机身与冲洗暗房，样片即成片下限。</p>
+          </article>
+
+          <article class="gg-how-card">
+            <span class="gg-how-num is-outline-inverted">02</span>
+            <h3 style="margin:0 0 0.65rem;font-size:1.3rem;" data-i18n="how.s2.t">细查银盐相纸与全底片交付标准</h3>
+            <p style="margin:0;color:var(--white-75);font-size:0.95rem;" data-i18n="how.s2.d">所有写真档期默认赠送全部已校色数字底片与接触印相索引单；版画收藏附摄影师铅笔亲签编号证书。</p>
+          </article>
+
+          <article class="gg-how-card">
+            <span class="gg-how-num is-outline-inverted">03</span>
+            <h3 style="margin:0 0 0.65rem;font-size:1.3rem;" data-i18n="how.s3.t">消费向好：5% 平台佣金反哺老暗房保育</h3>
+            <p style="margin:0;color:var(--white-75);font-size:0.95rem;" data-i18n="how.s3.d">拾影集每季从平台撮合营收中拨出 5%，定向资助独立社区黑房设备维护及老式胶片机修缮工坊。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         07. Editorial Articles + Brand Lab Marquee + Quote Block
+         =================================================================== -->
+    <section class="gg-section gg-with-divider" id="articles">
+      <div class="gg-container">
+        <div class="gg-strip-head gg-reveal">
+          <div>
+            <span style="font-size:0.8rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--indigo-65);" data-i18n="art.kicker">ARTICLES · 暗房读物</span>
+            <h2 class="gg-display gg-section-title" style="margin-top:0.25rem;" data-i18n="art.h">关于胶片、相纸与自然人像的手记</h2>
+          </div>
+        </div>
+
+        <div class="gg-articles-grid gg-reveal" id="ggArticlesGrid"></div>
+      </div>
+    </section>
+
+    <div class="gg-brands-marquee">
+      <div class="gg-brands-track" id="ggBrandsTrack"></div>
+    </div>
+
+    <section class="gg-section gg-bg-offwhite">
+      <div class="gg-container gg-quote-section gg-reveal">
+        <span style="font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--dark-slate-grey);" data-i18n="quote.kicker">真实预约者回访 · WHAT PEOPLE ARE SAYING</span>
+        <blockquote class="gg-quote-blockquote" data-i18n="quote.body">
+          “一直想拍一套不带影楼塑料感、能摆在家里书架二十年的周年纪念像，在拾影集五分钟就定好了苏州水廊的 120 胶片档期，连接触印相小样都舍不得收进盒子里。”
+        </blockquote>
+        <div style="font-weight:700;color:var(--indigo-65);" data-i18n="quote.author">— 沈知微 &amp; 周序 · 上海建筑师夫妇</div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         08. Transparency FAQs + "Get the goods 👌" Newsletter
+         =================================================================== -->
+    <section class="gg-section gg-with-divider" id="faqs">
+      <div class="gg-container">
+        <div class="gg-center-head gg-reveal">
+          <span style="font-size:0.82rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--dark-slate-grey);" data-i18n="faq.kicker">TRANSPARENCY IS VITAL</span>
+          <h2 class="gg-display gg-section-title" style="margin-top:0.35rem;" data-i18n="faq.h">预约与购买前最关心的透明问答</h2>
+        </div>
+
+        <div class="gg-faq-list gg-reveal" id="ggFaqList"></div>
+      </div>
+    </section>
+
+    <section class="gg-container gg-reveal" style="padding-bottom:4.5rem;">
+      <div class="gg-newsletter-box">
+        <div style="max-width:540px;">
+          <h2 class="gg-display" style="margin:0 0 0.55rem;font-size:clamp(1.75rem,3vw,2.5rem);" data-i18n="news.h">接收稀缺暗房档期与新锐作品 👌</h2>
+          <p style="margin:0;color:var(--indigo-75);" data-i18n="news.sub">不发广告推送，仅在换季摄影师档期开启及新棉浆版画限量上架时轻声提醒（支持随时退订）。</p>
+        </div>
+
+        <form class="gg-newsletter-form" id="ggNewsForm">
+          <input type="email" required id="ggNewsEmail" data-i18n-placeholder="news.ph" placeholder="输入常用电子邮箱..." />
+          <button class="gg-btn-primary" type="submit" data-i18n="news.btn">订阅档期通讯</button>
+        </form>
+      </div>
+      <p id="ggNewsStatus" style="margin:0.85rem 0 0;font-weight:700;color:var(--dark-slate-grey);" hidden></p>
+    </section>
+  </main>
+
+  <footer class="gg-footer">
+    <div class="gg-container">
+      <div class="gg-footer-cols">
+        <div>
+          <div class="gg-logo" style="margin-bottom:0.75rem;">
+            <span class="gg-logo-seal" aria-hidden="true">影</span>
+            <span data-i18n="brand.name">拾影集 SHIYING</span>
+          </div>
+          <p style="margin:0;color:var(--indigo-65);font-size:0.9rem;max-width:300px;" data-i18n="footer.about">
+            立足上海、北京与杭州的中文独立影像与典藏版画策展选品站。让每次按动快门都经得起时间审视。
+          </p>
+        </div>
+        <div>
+          <strong style="font-size:0.88rem;" data-i18n="footer.c1">探索板块</strong>
+          <div style="display:grid;gap:0.5rem;margin-top:0.8rem;font-size:0.9rem;color:var(--indigo-75);">
+            <a href="#why" data-i18n="nav.why">选片准则</a>
+            <a href="#new-in" data-i18n="nav.newIn">本月新档与版画</a>
+            <a href="#categories" data-i18n="nav.cats">按画幅与主题浏览</a>
+          </div>
+        </div>
+        <div>
+          <strong style="font-size:0.88rem;" data-i18n="footer.c2">工艺保证</strong>
+          <div style="display:grid;gap:0.5rem;margin-top:0.8rem;font-size:0.9rem;color:var(--indigo-75);">
+            <a href="#articles" data-i18n="nav.articles">暗房志</a>
+            <a href="#faqs" data-i18n="nav.faqs">透明准则 FAQ</a>
+            <a href="./analysis-report.md" data-i18n="footer.report">查看逆向分析报告 →</a>
+          </div>
+        </div>
+        <div>
+          <strong style="font-size:0.88rem;" data-i18n="footer.c3">策展联络</strong>
+          <div style="display:grid;gap:0.5rem;margin-top:0.8rem;font-size:0.9rem;color:var(--indigo-75);">
+            <span>curator@shiying.studio</span>
+            <span>上海市静安区富民路暗房展厅</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="gg-footer-bottom">
+        <span data-i18n="footer.copy">© 2026 SHIYING 拾影集 · 严选东方银盐人像与艺术微喷版画</span>
+        <span data-i18n="footer.origin">灵感结构逆向研究自 Good Garms · 仅展示本土东亚创作影像</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Slide-Over Drawer (Detail Specifier + Order Bag + Article Reader)
+       ===================================================================== -->
+  <div class="gg-backdrop" id="ggBackdrop"></div>
+  <aside class="gg-drawer" id="ggDrawer" role="dialog" aria-modal="true" aria-labelledby="ggDrawerTitle">
+    <div class="gg-drawer-head">
+      <h3 id="ggDrawerTitle" style="margin:0;font-family:var(--font-display);font-size:1.3rem;">Details</h3>
+      <button type="button" id="ggDrawerClose" class="gg-btn-secondary gg-btn-small" style="min-height:2.2rem;padding:0 0.8rem;">✕</button>
+    </div>
+    <div class="gg-drawer-body" id="ggDrawerBody"></div>
+  </aside>
+
+  <script src="./main.js"></script>
+</body>
+</html>

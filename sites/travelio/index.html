@@ -1,445 +1,714 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>经纬行研所 MERIDIAN FIELD — 全球建筑、非遗工艺与地质田野考察路线</title>
-    <meta
-      name="description"
-      content="专为建筑师、设计师、手艺人及自然研究者打造的沉浸式田野研学路线：深入京都木构工坊、景德镇柴窑、冰岛玄武岩峡谷与摩洛哥夯土村落。"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700;800&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./tokens.css" />
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body class="min-h-screen antialiased">
-    <!-- 3-Zone Editorial Top Bar -->
-    <header class="sticky top-0 z-40 border-b border-[var(--tr-border)] bg-white/92 backdrop-blur-md">
-      <div class="mx-auto flex h-16 max-w-[1320px] items-center justify-between gap-8 px-5 md:px-10">
-        <!-- Zone 1: Brand Wordmark -->
-        <div class="flex items-center gap-4 shrink-0">
-          <a
-            href="/"
-            class="font-mono-tr text-xs text-[var(--tr-ink-muted)] hover:text-[var(--tr-ink)] whitespace-nowrap shrink-0"
-            data-i18n="nav.hub"
-          >
-            ← 返回合集
-          </a>
-          <span class="h-4 w-px bg-[var(--tr-border)]" aria-hidden="true"></span>
-          <a
-            href="#top"
-            class="text-lg font-extrabold tracking-tight text-[var(--tr-ink)] whitespace-nowrap shrink-0"
-            data-i18n="nav.brand"
-          >
-            经纬行研所 MERIDIAN
-          </a>
-        </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MERIDIAN FIELD 经纬行研所 — 建筑木构、柴窑与地质田野考察策划</title>
+  <meta name="description" content="MERIDIAN FIELD 面向建筑师、材质设计师与生态研究者的全球木构工坊、龙窑驻留与地质田野考察定制机构。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       01. Floating Minimal Header + Overlay Drawer Trigger
+       ===================================================================== -->
+  <header class="mf-header" id="mfHeader">
+    <div class="mf-container mf-nav-inner">
+      <a href="#top" class="mf-brand">
+        <span class="mf-brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 3v18M3 12h18" />
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+          </svg>
+        </span>
+        <span data-i18n="brand.name">MERIDIAN 经纬</span>
+      </a>
 
-        <!-- Zone 2: Clean Nav Links -->
-        <nav class="hidden items-center gap-7 text-sm font-medium text-[var(--tr-ink-muted)] md:flex" aria-label="Primary">
-          <a href="#disciplines" class="hover:text-[var(--tr-ink)] whitespace-nowrap shrink-0" data-i18n="nav.disciplines">考察学科</a>
-          <a href="#expeditions" class="hover:text-[var(--tr-ink)] whitespace-nowrap shrink-0" data-i18n="nav.expeditions">当季路线</a>
-          <a href="#destinations" class="hover:text-[var(--tr-ink)] whitespace-nowrap shrink-0" data-i18n="nav.destinations">坐标档案</a>
-          <a href="#journal" class="hover:text-[var(--tr-ink)] whitespace-nowrap shrink-0" data-i18n="nav.journal">田野手记</a>
-        </nav>
-
-        <!-- Zone 3: Language Switcher + Primary Action -->
-        <div class="flex items-center gap-3 shrink-0">
-          <button
-            id="langToggle"
-            type="button"
-            class="font-mono-tr cursor-pointer rounded-full border border-[var(--tr-border)] bg-[var(--tr-surface)] px-3 py-1.5 text-xs font-medium text-[var(--tr-ink)] hover:border-[var(--tr-ink)] whitespace-nowrap shrink-0"
-          >
-            EN
-          </button>
-          <a
-            href="#custom-plan"
-            class="tr-btn-dark px-4 py-2 text-xs md:text-sm whitespace-nowrap shrink-0"
-            data-i18n="nav.cta"
-          >
-            定制考察行程
-          </a>
-        </div>
+      <div class="mf-nav-center">
+        <button class="mf-menu-trigger" id="mfMenuBtn" type="button" aria-expanded="false" aria-controls="mfMenuOverlay">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="4" y1="8" x2="20" y2="8" />
+            <line x1="4" y1="16" x2="16" y2="16" />
+          </svg>
+          <span data-i18n="nav.menu">目录导航</span>
+        </button>
       </div>
-    </header>
 
-    <main id="top">
-      <!-- Immersive Hero Stage + Live Inline Search -->
-      <section class="px-3 pt-4 md:px-6">
-        <div class="relative mx-auto max-w-[1380px] overflow-hidden rounded-[28px] bg-[#1a1a17]">
-          <img
-            src="/src/assets/images/meridian_kyoto_timber_1796816354176.jpg"
-            alt="京都清晨日光穿透格子门照亮百年桧木榫卯工坊"
-            referrerpolicy="no-referrer"
-            class="h-[540px] w-full object-cover opacity-85 md:h-[620px]"
-            onerror="this.style.display='none';"
-          />
-          <div
-            class="absolute inset-0 bg-gradient-to-t from-black/82 via-black/42 to-black/20"
-            aria-hidden="true"
-          ></div>
-
-          <div class="absolute inset-0 flex flex-col justify-end p-7 md:p-14">
-            <p class="font-mono-tr text-xs font-medium tracking-wider text-white/80" data-i18n="hero.kicker">
-              自 2012 年起深耕建筑、工艺与自然田野现场 · 36 条非公开路线
-            </p>
-            <h1 class="headline-balance mt-3 max-w-3xl text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-5xl lg:text-[4rem]">
-              <span data-i18n="hero.titleLead">越过观光手册，走进</span>
-              <em class="font-serif-tr italic font-semibold text-[var(--tr-peach)]" data-i18n="hero.titleAccent">真实的田野现场</em>
-            </h1>
-            <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 md:text-base" data-i18n="hero.subtitle">
-              由在地建筑学者、工艺传人与地质研究者带队：每团不超过 10 人，推开不对外开放的木构工坊、古龙窑口与冰川研究站。
-            </p>
-
-            <!-- Travelio Signature Inline Search Input -->
-            <form id="heroSearchForm" class="mt-7 flex max-w-xl flex-col gap-2.5 sm:flex-row">
-              <label class="relative flex flex-1 items-center">
-                <input
-                  id="heroSearchInput"
-                  type="text"
-                  placeholder="搜索目的地、建筑或工艺关键词（如 京都 / 柴窑 / 冰岛）…"
-                  class="w-full rounded-full bg-white/96 px-5 py-3.5 text-sm text-[var(--tr-ink)] outline-none placeholder:text-[var(--tr-ink-subtle)] focus:ring-2 focus:ring-[var(--tr-accent)]"
-                />
-              </label>
-              <button type="submit" class="tr-btn-amber cursor-pointer px-6 py-3.5 text-sm whitespace-nowrap shrink-0" data-i18n="hero.searchBtn">
-                检索路线
-              </button>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      <!-- Signature Travelio 5 Pastel Category Tiles -->
-      <section id="disciplines" class="py-16 md:py-22">
-        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
-          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <p class="font-mono-tr text-xs font-semibold tracking-wider text-[var(--tr-ink-subtle)]" data-i18n="cat.kicker">
-                01 · 五大研究光谱
-              </p>
-              <h2 class="headline-balance mt-2 text-3xl font-extrabold text-[var(--tr-ink)] md:text-4xl">
-                <span data-i18n="cat.titleLead">选择最契合你视角的</span>
-                <em class="font-serif-tr italic font-semibold" data-i18n="cat.titleAccent">观察尺度</em>
-              </h2>
-            </div>
-            <button
-              type="button"
-              id="resetFilterBtn"
-              class="cursor-pointer self-start text-xs font-semibold text-[var(--tr-ink-muted)] underline underline-offset-4 hover:text-[var(--tr-ink)] md:self-auto"
-              data-i18n="cat.viewAll"
-            >
-              显示全部学科路线
-            </button>
-          </div>
-
-          <!-- 5 Pastel Swatch Cards matching Travelio #ffdfcd, #fedbe5, #fff6c7, #d2e6f6, #eff3ee -->
-          <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5" id="categoryTiles" role="group" aria-label="考察学科筛选">
-            <!-- Hydrated by main.js -->
-          </div>
-        </div>
-      </section>
-
-      <!-- Our Promise to You: 4-Pillar Craft Standards -->
-      <section class="border-y border-[var(--tr-border)] bg-[var(--tr-surface)] py-14 md:py-20">
-        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
-          <h2 class="headline-balance max-w-3xl text-3xl font-extrabold leading-tight text-[var(--tr-ink)] md:text-4xl">
-            <span data-i18n="promise.lead">我们不贩卖打卡景点，而是组织能陪伴你多年的</span>
-            <em class="font-serif-tr italic font-semibold text-[#c45c11]" data-i18n="promise.accent">空间与物质记忆</em>
-          </h2>
-
-          <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="border-t border-[var(--tr-border-strong)] pt-4">
-              <span class="font-mono-tr text-xs text-[var(--tr-ink-subtle)]">01</span>
-              <h3 class="mt-2 text-base font-bold text-[var(--tr-ink)]" data-i18n="promise.p1t">在地建筑学者领队</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-[var(--tr-ink-muted)]" data-i18n="promise.p1d">由一线执业建筑师、高校田野研究员或非遗策展人全程伴随讲解与测绘。</p>
-            </div>
-            <div class="border-t border-[var(--tr-border-strong)] pt-4">
-              <span class="font-mono-tr text-xs text-[var(--tr-ink-subtle)]">02</span>
-              <h3 class="mt-2 text-base font-bold text-[var(--tr-ink)]" data-i18n="promise.p2t">10 人上限深度小团</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-[var(--tr-ink-muted)]" data-i18n="promise.p2d">确保每座私宅庭院、窑场炉前与研究所空间都保留安静的观察氛围。</p>
-            </div>
-            <div class="border-t border-[var(--tr-border-strong)] pt-4">
-              <span class="font-mono-tr text-xs text-[var(--tr-ink-subtle)]">03</span>
-              <h3 class="mt-2 text-base font-bold text-[var(--tr-ink)]" data-i18n="promise.p3t">完全按需定制排期</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-[var(--tr-ink-muted)]" data-i18n="promise.p3d">支持设计事务所团建包团、个人课题驻留与跨国采样许可代办。</p>
-            </div>
-            <div class="border-t border-[var(--tr-border-strong)] pt-4">
-              <span class="font-mono-tr text-xs text-[var(--tr-ink-subtle)]">04</span>
-              <h3 class="mt-2 text-base font-bold text-[var(--tr-ink)]" data-i18n="promise.p4t">48+ 非公开现场准入</h3>
-              <p class="mt-1.5 text-xs leading-relaxed text-[var(--tr-ink-muted)]" data-i18n="promise.p4d">十二年建立的匠人信任网络，进入常规旅行社无法预约的工坊与档案库。</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Featured Field Expeditions Grid -->
-      <section id="expeditions" class="py-16 md:py-24">
-        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
-          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <p class="font-mono-tr text-xs font-semibold tracking-wider text-[var(--tr-ink-subtle)]" data-i18n="exp.kicker">
-                02 · 精选田野考察路线
-              </p>
-              <h2 class="headline-balance mt-2 text-3xl font-extrabold text-[var(--tr-ink)] md:text-4xl">
-                <span data-i18n="exp.titleLead">为不同学科好奇心打磨的</span>
-                <em class="font-serif-tr italic font-semibold" data-i18n="exp.titleAccent">深度行程档案</em>
-              </h2>
-            </div>
-            <p class="font-mono-tr text-xs text-[var(--tr-ink-muted)]" id="expFilterStatus">
-              共展示 6 条路线
-            </p>
-          </div>
-
-          <div class="mt-10 grid gap-7 md:grid-cols-2 lg:grid-cols-3" id="expeditionGrid">
-            <!-- Populated by main.js -->
-          </div>
-        </div>
-      </section>
-
-      <!-- Seasonal Top Destinations Explorer -->
-      <section id="destinations" class="border-y border-[var(--tr-border)] bg-[var(--tr-surface)] py-16 md:py-24">
-        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
-          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <p class="font-mono-tr text-xs font-semibold tracking-wider text-[var(--tr-ink-subtle)]" data-i18n="dest.kicker">
-                03 · 季节窗口与坐标档案
-              </p>
-              <h2 class="headline-balance mt-2 text-3xl font-extrabold text-[var(--tr-ink)] md:text-4xl">
-                <span data-i18n="dest.titleLead">本季最佳踏勘</span>
-                <em class="font-serif-tr italic font-semibold" data-i18n="dest.titleAccent">地理切片</em>
-              </h2>
-            </div>
-            <div class="flex flex-wrap gap-2" id="destTabs" role="tablist">
-              <!-- Populated by main.js -->
-            </div>
-          </div>
-
-          <div class="mt-8 grid items-stretch gap-8 rounded-[24px] border border-[var(--tr-border)] bg-white p-6 lg:grid-cols-12 md:p-9" id="destShowcase">
-            <!-- Populated by main.js -->
-          </div>
-        </div>
-      </section>
-
-      <!-- Signature Travelio 01-04 Interactive Process Switcher -->
-      <section class="py-16 md:py-24">
-        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
-          <div class="grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div class="lg:col-span-5">
-              <p class="font-mono-tr text-xs font-semibold tracking-wider text-[var(--tr-ink-subtle)]" data-i18n="plan.kicker">
-                04 · 我们如何共创一次考察
-              </p>
-              <h2 class="headline-balance mt-2 text-3xl font-extrabold text-[var(--tr-ink)] md:text-4xl">
-                <span data-i18n="plan.titleLead">四步完成一次</span>
-                <em class="font-serif-tr italic font-semibold" data-i18n="plan.titleAccent">定制田野出行</em>
-              </h2>
-
-              <!-- 01 02 03 04 Interactive Numbered Switcher -->
-              <div class="mt-7 flex gap-2.5" id="planStepBtns" role="tablist">
-                <!-- Populated by main.js -->
-              </div>
-
-              <div class="mt-6 rounded-[18px] bg-[var(--tr-surface)] p-6" id="planStepContent">
-                <!-- Populated by main.js -->
-              </div>
-            </div>
-
-            <!-- Quantitative Proof Numbers matching Travelio "Our Journey in Numbers" -->
-            <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-              <div class="rounded-[20px] p-7" style="background-color: var(--tr-peach);">
-                <strong class="font-mono-tr block text-4xl font-extrabold text-[var(--tr-ink)]">1,400+</strong>
-                <span class="mt-2 block text-sm font-bold text-[var(--tr-ink)]" data-i18n="num.n1t">同行研究者与设计师</span>
-                <p class="mt-1 text-xs text-[var(--tr-ink-muted)]" data-i18n="num.n1d">来自建筑事务所、独立出版室与高校实验室</p>
-              </div>
-              <div class="rounded-[20px] p-7" style="background-color: var(--tr-sky);">
-                <strong class="font-mono-tr block text-4xl font-extrabold text-[var(--tr-ink)]">36+</strong>
-                <span class="mt-2 block text-sm font-bold text-[var(--tr-ink)]" data-i18n="num.n2t">自主测绘主题线路</span>
-                <p class="mt-1 text-xs text-[var(--tr-ink-muted)]" data-i18n="num.n2d">覆盖东亚木构、北欧地质与地中海夯土聚落</p>
-              </div>
-              <div class="rounded-[20px] p-7" style="background-color: var(--tr-butter);">
-                <strong class="font-mono-tr block text-4xl font-extrabold text-[var(--tr-ink)]">14 yr</strong>
-                <span class="mt-2 block text-sm font-bold text-[var(--tr-ink)]" data-i18n="num.n3t">在地工坊协作积累</span>
-                <p class="mt-1 text-xs text-[var(--tr-ink-muted)]" data-i18n="num.n3d">自 2012 年起维持一手匠人拜访与测绘档案</p>
-              </div>
-              <div class="rounded-[20px] p-7" style="background-color: var(--tr-blush);">
-                <strong class="font-mono-tr block text-4xl font-extrabold text-[var(--tr-ink)]">94%</strong>
-                <span class="mt-2 block text-sm font-bold text-[var(--tr-ink)]" data-i18n="num.n4t">二次再行率</span>
-                <p class="mt-1 text-xs text-[var(--tr-ink-muted)]" data-i18n="num.n4d">绝大多数成员每年随季节再次加入新坐标</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Participant Field Stories & Editorial Journal -->
-      <section id="journal" class="border-t border-[var(--tr-border)] bg-[var(--tr-surface)] py-16 md:py-24">
-        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
-          <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div>
-              <p class="font-mono-tr text-xs font-semibold tracking-wider text-[var(--tr-ink-subtle)]" data-i18n="story.kicker">
-                05 · 同行者回响与田野手记
-              </p>
-              <h2 class="headline-balance mt-2 text-3xl font-extrabold text-[var(--tr-ink)] md:text-4xl">
-                <span data-i18n="story.titleLead">从现场带回工作室的</span>
-                <em class="font-serif-tr italic font-semibold" data-i18n="story.titleAccent">长期回声</em>
-              </h2>
-            </div>
-            <span class="font-mono-tr text-xs text-[var(--tr-ink-muted)]" data-i18n="story.rating">
-              4.9 / 5.0 · 基于 1,280+ 条同行学者手写评语
-            </span>
-          </div>
-
-          <div class="mt-10 grid gap-6 md:grid-cols-3">
-            <article class="rounded-[18px] border border-[var(--tr-border)] bg-white p-6">
-              <p class="text-sm leading-relaxed text-[var(--tr-ink)]" data-i18n="story.s1">
-                “在京都町屋梁架维修工地上，随队教授带着我们用卡尺实测百年桧木暗榫公差，回来后直接改写了我自己的展陈节点设计。”
-              </p>
-              <div class="mt-5 border-t border-[var(--tr-border)] pt-3 text-xs">
-                <strong class="block text-[var(--tr-ink)]" data-i18n="story.a1">林致远 · 上海主创建筑师</strong>
-                <span class="text-[var(--tr-ink-muted)]" data-i18n="story.r1">京都木构与町屋修缮线</span>
-              </div>
-            </article>
-            <article class="rounded-[18px] border border-[var(--tr-border)] bg-white p-6">
-              <p class="text-sm leading-relaxed text-[var(--tr-ink)]" data-i18n="story.s2">
-                “冰岛玄武岩海岸的气象窗口极短。领队算准潮汐与低云缝隙把我们带进极地混凝土观测亭，拍到了此生难忘的光影断面。”
-              </p>
-              <div class="mt-5 border-t border-[var(--tr-border)] pt-3 text-xs">
-                <strong class="block text-[var(--tr-ink)]" data-i18n="story.a2">沈墨 · 空间摄影师</strong>
-                <span class="text-[var(--tr-ink-muted)]" data-i18n="story.r2">冰岛南岸地质建筑线</span>
-              </div>
-            </article>
-            <article class="rounded-[18px] border border-[var(--tr-border)] bg-white p-6">
-              <p class="text-sm leading-relaxed text-[var(--tr-ink)]" data-i18n="story.s3">
-                “不是走马观花买瓷器，而是跟着老师傅一起上山采原矿瓷石、记录 1280 度柴窑气氛曲线，甚至拿到了烧成的釉料试片集。”
-              </p>
-              <div class="mt-5 border-t border-[var(--tr-border)] pt-3 text-xs">
-                <strong class="block text-[var(--tr-ink)]" data-i18n="story.a3">顾清晏 · 工业材质设计师</strong>
-                <span class="text-[var(--tr-ink-muted)]" data-i18n="story.r3">景德镇古龙窑釉料驻留</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- Custom Inquiry Banner + Validated Form -->
-      <section id="custom-plan" class="py-16 md:py-24">
-        <div class="mx-auto max-w-[1320px] px-5 md:px-10">
-          <div class="grid gap-10 rounded-[28px] bg-[#1a1a17] p-7 text-white lg:grid-cols-12 md:p-12">
-            <div class="flex flex-col justify-between lg:col-span-6">
-              <div>
-                <p class="font-mono-tr text-xs tracking-wider text-[var(--tr-peach)]" data-i18n="cta.kicker">
-                  2026 春夏田野档案开放预约
-                </p>
-                <h2 class="headline-balance mt-3 text-3xl font-extrabold leading-tight text-white md:text-4xl">
-                  <span data-i18n="cta.titleLead">整座地球的构造现场，正等待你的</span>
-                  <em class="font-serif-tr italic font-semibold text-[var(--tr-butter)]" data-i18n="cta.titleAccent">亲自抵达</em>
-                </h2>
-                <p class="mt-4 max-w-md text-sm leading-relaxed text-white/75" data-i18n="cta.desc">
-                  告诉我们你偏好的材质、地理坐标或团队人数，我们的研究员会在 24 小时内回传一份可落地的定制踏勘提案。
-                </p>
-              </div>
-              <div class="mt-8 flex flex-wrap gap-6 border-t border-white/15 pt-6 text-xs text-white/70">
-                <span data-i18n="cta.f1">✓ 含工坊准入与学者译介</span>
-                <span data-i18n="cta.f2">✓ 附赠随行田野测绘手册</span>
-                <span data-i18n="cta.f3">✓ 支持事务所对公票据</span>
-              </div>
-            </div>
-
-            <form id="customInquiryForm" class="space-y-4 rounded-[20px] bg-white/6 p-6 lg:col-span-6" novalidate>
-              <div class="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label for="tName" class="block text-xs font-semibold text-white/85" data-i18n="form.name">姓名或机构名称</label>
-                  <input
-                    id="tName"
-                    type="text"
-                    required
-                    placeholder="例如：林工 / 栖木建筑"
-                    class="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white outline-none placeholder:text-white/40 focus:border-[var(--tr-accent)]"
-                  />
-                </div>
-                <div>
-                  <label for="tContact" class="block text-xs font-semibold text-white/85" data-i18n="form.contact">邮箱或微信</label>
-                  <input
-                    id="tContact"
-                    type="text"
-                    required
-                    placeholder="name@studio.cn"
-                    class="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white outline-none placeholder:text-white/40 focus:border-[var(--tr-accent)]"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label for="tBrief" class="block text-xs font-semibold text-white/85" data-i18n="form.brief">期望目的地、人数与关注方向</label>
-                <textarea
-                  id="tBrief"
-                  rows="3"
-                  required
-                  placeholder="例如：10 月计划 6 人去京都与奈良考察传统木构维修，关注榫卯与枯山水排水…"
-                  class="mt-1.5 w-full rounded-xl border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white outline-none placeholder:text-white/40 focus:border-[var(--tr-accent)]"
-                ></textarea>
-              </div>
-
-              <button type="submit" class="tr-btn-amber w-full cursor-pointer py-3.5 text-sm" data-i18n="form.submit">
-                提交田野行程定制需求
-              </button>
-
-              <div id="inquiryFeedback" aria-live="polite" class="min-h-[1.25rem] text-xs font-medium text-white/80"></div>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Interactive Expedition Dossier & Seat Reservation Drawer -->
-    <div
-      id="expeditionModal"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Expedition Syllabus Drawer"
-      class="fixed inset-0 z-50 hidden items-center justify-end bg-black/55 backdrop-blur-xs"
-    >
-      <div class="flex h-full w-full max-w-[540px] flex-col overflow-y-auto bg-white p-6 shadow-2xl md:p-8">
-        <div class="flex items-start justify-between gap-4 border-b border-[var(--tr-border)] pb-4">
-          <div>
-            <span id="modalDiscipline" class="font-mono-tr text-xs font-semibold text-[#c45c11]"></span>
-            <h3 id="modalTitle" class="mt-1 text-2xl font-extrabold text-[var(--tr-ink)]"></h3>
-          </div>
-          <button
-            id="modalClose"
-            type="button"
-            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--tr-border-strong)] text-sm hover:bg-[var(--tr-ink)] hover:text-white"
-            aria-label="Close"
-          >
-            ✕
-          </button>
-        </div>
-
-        <div id="modalBody" class="mt-5 flex-1 space-y-6">
-          <!-- Populated dynamically -->
-        </div>
+      <div class="mf-nav-right">
+        <button class="mf-lang-btn" id="mfLangToggle" type="button" aria-label="Switch Language">EN / 中文</button>
+        <button class="mf-flip-btn mf-flip-btn--white mf-flip-btn--header-cta" type="button" data-open-proposal>
+          <span class="mf-flip-text-wrap">
+            <span class="mf-flip-title mf-flip-title--default" data-i18n="nav.cta">定制考察路线</span>
+            <span class="mf-flip-title mf-flip-title--hover" aria-hidden="true" data-i18n="nav.cta">定制考察路线</span>
+          </span>
+          <span class="mf-flip-icon-wrap" aria-hidden="true">
+            <span class="mf-flip-icon mf-flip-icon--default">↗</span>
+            <span class="mf-flip-icon mf-flip-icon--hover">↗</span>
+          </span>
+        </button>
       </div>
     </div>
+  </header>
 
-    <footer class="border-t border-[var(--tr-border)] bg-white py-10">
-      <div class="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-4 px-5 text-xs text-[var(--tr-ink-muted)] sm:flex-row sm:items-center md:px-10">
-        <div>
-          <strong class="font-bold text-[var(--tr-ink)]">经纬行研所 MERIDIAN FIELD</strong>
-          <span class="mx-2" aria-hidden="true">·</span>
-          <span data-i18n="footer.note">基于 Travelio 视觉体系重构的建筑与手艺田野研学平台</span>
+  <!-- Fullscreen Overlay Navigation -->
+  <div class="mf-menu-overlay" id="mfMenuOverlay" role="dialog" aria-modal="true" aria-label="Site navigation">
+    <div class="mf-menu-top">
+      <span class="mf-eyebrow">
+        <span class="mf-eyebrow-dot"></span>
+        <span data-i18n="menu.kicker">MERIDIAN FIELD ARCHIVE · 2014–2026</span>
+      </span>
+      <button class="mf-menu-trigger" id="mfMenuClose" type="button">
+        <span data-i18n="menu.close">关闭目录</span>
+        <span aria-hidden="true">✕</span>
+      </button>
+    </div>
+
+    <ul class="mf-menu-links">
+      <li><a class="mf-menu-link" href="#disciplines"><span class="mf-menu-num">01</span><span data-i18n="menu.l1">田野学科谱系</span></a></li>
+      <li><a class="mf-menu-link" href="#expeditions"><span class="mf-menu-num">02</span><span data-i18n="menu.l2">年度精选路线</span></a></li>
+      <li><a class="mf-menu-link" href="#regions"><span class="mf-menu-num">03</span><span data-i18n="menu.l3">驻留坐标驿站</span></a></li>
+      <li><a class="mf-menu-link" href="#process"><span class="mf-menu-num">04</span><span data-i18n="menu.l4">联合策展流程</span></a></li>
+      <li><a class="mf-menu-link" href="#journal"><span class="mf-menu-num">05</span><span data-i18n="menu.l5">田野志与随笔</span></a></li>
+    </ul>
+
+    <div class="mf-menu-footer">
+      <span data-i18n="menu.foot1">京都 · 景德镇 · 维克 · 马拉喀什 四地直属驻留联络站</span>
+      <span>hello@meridianfield.org · +86 21 5550 8420</span>
+    </div>
+  </div>
+
+  <main id="top">
+    <!-- =====================================================================
+         02. Centered Atmospheric Sky & Cloud Hero + Live Inline Search
+         ===================================================================== -->
+    <section class="mf-hero">
+      <div class="mf-hero-bg-photo" aria-hidden="true">
+        <img
+          src="/src/assets/images/meridian_iceland_basalt_1796816354999.jpg"
+          alt=""
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none'"
+        />
+      </div>
+      <div class="mf-cloud mf-cloud--01" aria-hidden="true"></div>
+      <div class="mf-cloud mf-cloud--02" aria-hidden="true"></div>
+      <div class="mf-cloud mf-cloud--03" aria-hidden="true"></div>
+      <div class="mf-hero-bottom-fade" aria-hidden="true"></div>
+
+      <div class="mf-container mf-hero-content">
+        <div class="mf-hero-badge">
+          <span class="mf-eyebrow-dot"></span>
+          <span data-i18n="hero.badge">始于 2014 · 面向设计实践者的深度田野研究机构</span>
         </div>
-        <div class="flex items-center gap-5">
-          <a href="#disciplines" class="hover:text-[var(--tr-ink)]" data-i18n="nav.disciplines">考察学科</a>
-          <a href="#expeditions" class="hover:text-[var(--tr-ink)]" data-i18n="nav.expeditions">当季路线</a>
-          <a href="/" class="hover:text-[var(--tr-ink)]" data-i18n="nav.hub">← 返回合集</a>
+
+        <h1 class="mf-hero-title">
+          <span data-i18n="hero.t1">潜入造物</span>
+          <em class="mf-serif-italic" data-i18n="hero.t2">表象之外</em>
+        </h1>
+
+        <p class="mf-hero-sub" data-i18n="hero.sub">
+          直达非遗木构工坊、松柴古窑烧制现场与极境地质剖面，为建筑师、材质研究员与独立工作室定制 6–10 人学术级驻留行程。
+        </p>
+
+        <div class="mf-hero-search-wrap">
+          <form class="mf-hero-search" id="mfHeroSearchForm">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="16.5" y1="16.5" x2="21" y2="21" />
+            </svg>
+            <input
+              id="mfSearchInput"
+              type="search"
+              autocomplete="off"
+              data-i18n-placeholder="hero.searchPh"
+              placeholder="检索考察主题、城市或材料工艺（如：京都木构、龙窑、玄武岩）..."
+            />
+            <button class="mf-search-submit" type="submit" data-i18n="hero.searchBtn">检索档期</button>
+          </form>
+
+          <div class="mf-search-chips" aria-label="Quick topic filters">
+            <button class="mf-chip-btn is-active" type="button" data-filter-cat="all" data-i18n="filter.all">全部路线</button>
+            <button class="mf-chip-btn" type="button" data-filter-cat="timber" data-i18n="cat.timber.name">木构营建</button>
+            <button class="mf-chip-btn" type="button" data-filter-cat="kiln" data-i18n="cat.kiln.name">窑火器物</button>
+            <button class="mf-chip-btn" type="button" data-filter-cat="geology" data-i18n="cat.geology.name">地貌石材</button>
+            <button class="mf-chip-btn" type="button" data-filter-cat="earth" data-i18n="cat.earth.name">夯土绿洲</button>
+          </div>
         </div>
       </div>
-    </footer>
+    </section>
 
-    <script type="module" src="./main.js"></script>
-  </body>
+    <!-- =====================================================================
+         03. Pastel Discipline Slider (Fade Left / Fade Right + Blur Halo)
+         ===================================================================== -->
+    <section class="mf-section mf-categories" id="disciplines">
+      <div class="mf-container mf-section-heading-center mf-reveal">
+        <span class="mf-eyebrow">
+          <span class="mf-eyebrow-dot"></span>
+          <span data-i18n="cat.eyebrow">五大研究门类 · Field Disciplines</span>
+        </span>
+        <h2 class="mf-section-title">
+          <span data-i18n="cat.h1">发现真正契合</span>
+          <em class="mf-serif-italic" data-i18n="cat.h2">创作母题的路线</em>
+        </h2>
+      </div>
+
+      <div class="mf-slider-stage">
+        <div class="mf-fade-edge mf-fade-edge--left" aria-hidden="true"></div>
+        <div class="mf-fade-edge mf-fade-edge--right" aria-hidden="true"></div>
+
+        <div class="mf-cat-track" id="mfCatTrack" role="list">
+          <button class="mf-cat-card" type="button" data-swatch="peach" data-filter-cat="timber" role="listitem">
+            <div class="mf-cat-blur" aria-hidden="true"></div>
+            <div class="mf-cat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M4 20h16M7 20V8l5-4 5 4v12M10 12h4" />
+              </svg>
+            </div>
+            <div class="mf-cat-bottom">
+              <div class="mf-cat-count" data-i18n="cat.timber.count">6 期年度班 · 木工坊实操</div>
+              <h3 class="mf-cat-name" data-i18n="cat.timber.name">木构营建</h3>
+              <p class="mf-cat-desc" data-i18n="cat.timber.desc">京都吉野桧选材、社寺无钉榫卯测绘与茶室斗拱尺度推演。</p>
+            </div>
+          </button>
+
+          <button class="mf-cat-card" type="button" data-swatch="blush" data-filter-cat="kiln" role="listitem">
+            <div class="mf-cat-blur" aria-hidden="true"></div>
+            <div class="mf-cat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 3c2.5 3.5 5 6.2 5 10a5 5 0 1 1-10 0c0-3.8 2.5-6.5 5-10z" />
+              </svg>
+            </div>
+            <div class="mf-cat-bottom">
+              <div class="mf-cat-count" data-i18n="cat.kiln.count">4 期驻留 · 72 小时守窑</div>
+              <h3 class="mf-cat-name" data-i18n="cat.kiln.name">窑火器物</h3>
+              <p class="mf-cat-desc" data-i18n="cat.kiln.desc">景德镇山坡松柴龙窑、天然草木灰釉片烧成热力学实录。</p>
+            </div>
+          </button>
+
+          <button class="mf-cat-card" type="button" data-swatch="sky" data-filter-cat="geology" role="listitem">
+            <div class="mf-cat-blur" aria-hidden="true"></div>
+            <div class="mf-cat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="12 3 21 9 18 20 6 20 3 9" />
+              </svg>
+            </div>
+            <div class="mf-cat-bottom">
+              <div class="mf-cat-count" data-i18n="cat.geology.count">5 期极境测绘 · 地质锤采</div>
+              <h3 class="mf-cat-name" data-i18n="cat.geology.name">地貌石材</h3>
+              <p class="mf-cat-desc" data-i18n="cat.geology.desc">冰岛六角玄武岩节理、火山凝灰岩海岸清水混凝土构造。</p>
+            </div>
+          </button>
+
+          <button class="mf-cat-card" type="button" data-swatch="butter" data-filter-cat="earth" role="listitem">
+            <div class="mf-cat-blur" aria-hidden="true"></div>
+            <div class="mf-cat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="4" y="6" width="16" height="14" rx="2" />
+                <path d="M4 11h16M12 6v14" />
+              </svg>
+            </div>
+            <div class="mf-cat-bottom">
+              <div class="mf-cat-count" data-i18n="cat.earth.count">4 期生态营造 · 气候测站</div>
+              <h3 class="mf-cat-name" data-i18n="cat.earth.name">夯土绿洲</h3>
+              <p class="mf-cat-desc" data-i18n="cat.earth.desc">阿特拉斯山南麓生土垒筑热惰性测算与被动式拔风中庭。</p>
+            </div>
+          </button>
+
+          <button class="mf-cat-card" type="button" data-swatch="sage" data-filter-cat="all" role="listitem">
+            <div class="mf-cat-blur" aria-hidden="true"></div>
+            <div class="mf-cat-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="8" />
+                <path d="M12 8v8M8 12h8" />
+              </svg>
+            </div>
+            <div class="mf-cat-bottom">
+              <div class="mf-cat-count" data-i18n="cat.archive.count">38+ 合作独立工作室档案</div>
+              <h3 class="mf-cat-name" data-i18n="cat.archive.name">全科田野库</h3>
+              <p class="mf-cat-desc" data-i18n="cat.archive.desc">浏览全部开放申请的跨学科田野研学项目与工作室包团方案。</p>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <div class="mf-center-cta">
+        <a class="mf-flip-btn mf-flip-btn--black" href="#expeditions" data-filter-cat="all">
+          <span class="mf-flip-text-wrap">
+            <span class="mf-flip-title mf-flip-title--default" data-i18n="cat.viewAll">浏览全部学科档期</span>
+            <span class="mf-flip-title mf-flip-title--hover" aria-hidden="true" data-i18n="cat.viewAll">浏览全部学科档期</span>
+          </span>
+          <span class="mf-flip-icon-wrap" aria-hidden="true">
+            <span class="mf-flip-icon mf-flip-icon--default">↓</span>
+            <span class="mf-flip-icon mf-flip-icon--hover">↓</span>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         04. Our Promise: Central Monumental Serif + 4 Surrounding Vector Cards
+         ===================================================================== -->
+    <section class="mf-section">
+      <div class="mf-container mf-promise-wrap">
+        <div class="mf-promise-col">
+          <article class="mf-feature-card mf-reveal">
+            <svg class="mf-feature-vector" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="70" cy="70" r="55" />
+              <circle cx="70" cy="70" r="35" />
+            </svg>
+            <div class="mf-feature-icon" aria-hidden="true">◎</div>
+            <h3 class="mf-feature-title" data-i18n="promise.c1.t">一线匠人与建筑师带队</h3>
+            <p class="mf-feature-desc" data-i18n="promise.c1.d">拒绝观光导游，全程由在地木构栋梁、驻场窑主与结构教授同席示范讲解。</p>
+          </article>
+
+          <article class="mf-feature-card mf-feature-card--offset mf-reveal">
+            <svg class="mf-feature-vector" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M10 90 L90 10 M35 90 L90 35" />
+            </svg>
+            <div class="mf-feature-icon" aria-hidden="true">⊞</div>
+            <h3 class="mf-feature-title" data-i18n="promise.c2.t">工坊与档案馆内场权限</h3>
+            <p class="mf-feature-desc" data-i18n="promise.c2.d">进入不对公众开放的物料样库、窑炉测温室与私家老宅测绘图档柜。</p>
+          </article>
+        </div>
+
+        <div class="mf-promise-center mf-reveal">
+          <span class="mf-eyebrow">
+            <span class="mf-eyebrow-dot"></span>
+            <span data-i18n="promise.eyebrow">机构方法论 · Our Promise</span>
+          </span>
+          <h2 class="mf-promise-statement">
+            <span data-i18n="promise.s1">我们不只策划一次旅行，而是交付一套陪伴</span>
+            <em class="mf-serif-italic" data-i18n="promise.s2">终身创作的物证档案</em>
+          </h2>
+        </div>
+
+        <div class="mf-promise-col">
+          <article class="mf-feature-card mf-feature-card--offset-left mf-reveal">
+            <svg class="mf-feature-vector" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="25" y="25" width="70" height="70" rx="18" />
+            </svg>
+            <div class="mf-feature-icon" aria-hidden="true">◈</div>
+            <h3 class="mf-feature-title" data-i18n="promise.c3.t">小班制课题按需裁定</h3>
+            <p class="mf-feature-desc" data-i18n="promise.c3.d">每期严格限定 6 至 10 人，亦支持建筑事务所或高校实验室独立包团定制。</p>
+          </article>
+
+          <article class="mf-feature-card mf-reveal">
+            <svg class="mf-feature-vector" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M15 70 Q55 15 95 70" />
+            </svg>
+            <div class="mf-feature-icon" aria-hidden="true">✦</div>
+            <h3 class="mf-feature-title" data-i18n="promise.c4.t">随行物证标本箱寄送</h3>
+            <p class="mf-feature-desc" data-i18n="promise.c4.d">每次田野考察结束均可携带合规标注的木样、矿土釉片或地质切片返回工作室。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         05. Featured Expeditions (Tours Large Showcase Cards + Hairline Footer)
+         ===================================================================== -->
+    <section class="mf-section" id="expeditions">
+      <div class="mf-container">
+        <div class="mf-split-top mf-reveal">
+          <div class="mf-split-top-left">
+            <span class="mf-eyebrow">
+              <span class="mf-eyebrow-dot"></span>
+              <span data-i18n="tours.eyebrow">精选田野档案 · Featured Expeditions</span>
+            </span>
+            <h2 class="mf-section-title">
+              <span data-i18n="tours.h1">为建造者与研究者</span>
+              <em class="mf-serif-italic" data-i18n="tours.h2">打磨的实地课程</em>
+            </h2>
+            <p class="mf-split-sub" data-i18n="tours.sub">每条路线均包含前期文献书单、手绘测绘工具包、工坊材料耗材及双语同行学伴协作。</p>
+          </div>
+
+          <button class="mf-flip-btn mf-flip-btn--black" type="button" id="mfResetFilterBtn">
+            <span class="mf-flip-text-wrap">
+              <span class="mf-flip-title mf-flip-title--default" data-i18n="tours.cta">重置查看全部</span>
+              <span class="mf-flip-title mf-flip-title--hover" aria-hidden="true" data-i18n="tours.cta">重置查看全部</span>
+            </span>
+            <span class="mf-flip-icon-wrap" aria-hidden="true">
+              <span class="mf-flip-icon mf-flip-icon--default">↺</span>
+              <span class="mf-flip-icon mf-flip-icon--hover">↺</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="mf-filter-banner" id="mfFilterBanner" hidden>
+          <span id="mfFilterBannerText"></span>
+          <button type="button" class="mf-chip-btn" id="mfClearFilterInline" data-i18n="tours.clear">清除筛选</button>
+        </div>
+
+        <div class="mf-tours-grid" id="mfToursGrid">
+          <!-- Rendered dynamically by main.js to support search/filter & i18n -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         06. Empty Space Editorial Break (3 Orbiting Layered Photos + Centered CTA)
+         ===================================================================== -->
+    <section class="mf-interlude">
+      <div class="mf-container mf-interlude-stage mf-reveal">
+        <div class="mf-orbit-photo mf-orbit-photo--01">
+          <img
+            src="/src/assets/images/meridian_kyoto_timber_1796816354176.jpg"
+            alt="Kyoto cypress joinery workshop"
+            referrerpolicy="no-referrer"
+            onerror="this.style.opacity='0.15'"
+          />
+        </div>
+        <div class="mf-orbit-photo mf-orbit-photo--02">
+          <img
+            src="/src/assets/images/meridian_jingdezhen_kiln_1796816354481.jpg"
+            alt="Jingdezhen wood-fired dragon kiln"
+            referrerpolicy="no-referrer"
+            onerror="this.style.opacity='0.15'"
+          />
+        </div>
+        <div class="mf-orbit-photo mf-orbit-photo--03">
+          <img
+            src="/src/assets/images/meridian_iceland_basalt_1796816354999.jpg"
+            alt="Iceland coastal basalt pavilion"
+            referrerpolicy="no-referrer"
+            onerror="this.style.opacity='0.15'"
+          />
+        </div>
+
+        <div class="mf-interlude-inner">
+          <h2 class="mf-interlude-title">
+            <span data-i18n="interlude.t1">准备好开启属于团队的</span>
+            <em class="mf-serif-italic" data-i18n="interlude.t2">下一次实地采样了吗？</em>
+          </h2>
+          <button class="mf-flip-btn mf-flip-btn--black" type="button" data-open-proposal>
+            <span class="mf-flip-text-wrap">
+              <span class="mf-flip-title mf-flip-title--default" data-i18n="interlude.cta">提交研学需求函</span>
+              <span class="mf-flip-title mf-flip-title--hover" aria-hidden="true" data-i18n="interlude.cta">提交研学需求函</span>
+            </span>
+            <span class="mf-flip-icon-wrap" aria-hidden="true">
+              <span class="mf-flip-icon mf-flip-icon--default">→</span>
+              <span class="mf-flip-icon mf-flip-icon--hover">→</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         07. Interactive Region Stations (5 Circular Coordinate Medallions + Carousel)
+         ===================================================================== -->
+    <section class="mf-section mf-regions" id="regions">
+      <div class="mf-container">
+        <div class="mf-section-heading-center mf-reveal">
+          <span class="mf-eyebrow">
+            <span class="mf-eyebrow-dot"></span>
+            <span data-i18n="regions.eyebrow">地理坐标驿站 · Explore Coordinates</span>
+          </span>
+          <h2 class="mf-section-title">
+            <span data-i18n="regions.h1">本季正在驻留中的</span>
+            <em class="mf-serif-italic" data-i18n="regions.h2">五大核心产区</em>
+          </h2>
+        </div>
+
+        <div class="mf-medallion-bar" id="mfMedallionBar" role="tablist" aria-label="Field study regions">
+          <!-- Populated by main.js -->
+        </div>
+
+        <div class="mf-region-carousel">
+          <button class="mf-arrow-circle" id="mfRegionPrev" type="button" aria-label="Previous region">←</button>
+
+          <article class="mf-region-card" id="mfRegionCard">
+            <!-- Populated by main.js -->
+          </article>
+
+          <button class="mf-arrow-circle" id="mfRegionNext" type="button" aria-label="Next region">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         08. Signature Step Section (1-0-0-0 Mechanical Rolling Odometer)
+         ===================================================================== -->
+    <section class="mf-section" id="process">
+      <div class="mf-container mf-steps-grid">
+        <div class="mf-reveal">
+          <span class="mf-eyebrow">
+            <span class="mf-eyebrow-dot"></span>
+            <span data-i18n="steps.eyebrow">协同作业法 · How a Study Forms</span>
+          </span>
+          <h2 class="mf-section-title">
+            <span data-i18n="steps.h1">从课题拟定到</span>
+            <em class="mf-serif-italic" data-i18n="steps.h2">标本归档四步</em>
+          </h2>
+
+          <div class="mf-step-nav" id="mfStepNav" role="tablist">
+            <!-- Rendered by main.js -->
+          </div>
+        </div>
+
+        <div class="mf-step-stage mf-reveal" id="mfStepStage" data-step="0">
+          <svg class="mf-step-arc" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="190" cy="190" r="160" />
+            <circle cx="190" cy="190" r="115" />
+            <circle cx="190" cy="190" r="70" />
+          </svg>
+
+          <!-- Signature Rolling Odometer Digits -->
+          <div class="mf-odometer" aria-hidden="true">
+            <div class="mf-odo-reel"><div class="mf-odo-track" id="mfOdoD0"></div></div>
+            <div class="mf-odo-reel"><div class="mf-odo-track" id="mfOdoD1"></div></div>
+            <div class="mf-odo-reel"><div class="mf-odo-track" id="mfOdoD2"></div></div>
+            <div class="mf-odo-reel"><div class="mf-odo-track" id="mfOdoD3"></div></div>
+          </div>
+
+          <div class="mf-step-stage-body" id="mfStepStageBody">
+            <!-- Rendered by main.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         09. Stats Section (Overlapping Avatars + 150px Mega Metric + Tilted State Cards)
+         ===================================================================== -->
+    <section class="mf-section">
+      <div class="mf-container">
+        <div class="mf-stats-top mf-reveal">
+          <div class="mf-avatar-stack" aria-hidden="true">
+            <span class="mf-avatar-dot">林</span>
+            <span class="mf-avatar-dot">AK</span>
+            <span class="mf-avatar-dot">周</span>
+            <span class="mf-avatar-dot">ES</span>
+          </div>
+          <div class="mf-eyebrow" style="justify-content:center;" data-i18n="stats.eyebrow">同行学者与建成项目 · Alumni Network</div>
+          <div class="mf-mega-metric" data-count-target="3400">3,400+</div>
+          <p class="mf-hero-sub" style="margin-bottom:0;" data-i18n="stats.sub">位独立建筑师、材质设计师、策展人与研究生随行完成田野测绘</p>
+        </div>
+
+        <div class="mf-state-cards mf-reveal">
+          <article class="mf-state-card">
+            <div class="mf-state-val">48+</div>
+            <div class="mf-state-divider"></div>
+            <h3 class="mf-state-label" data-i18n="stats.c1.t">常驻合作手工工坊</h3>
+            <p class="mf-state-note" data-i18n="stats.c1.d">覆盖日、中、冰岛、摩洛哥与意大利白云岩区。</p>
+          </article>
+
+          <article class="mf-state-card">
+            <div class="mf-state-val">11 Yr</div>
+            <div class="mf-state-divider"></div>
+            <h3 class="mf-state-label" data-i18n="stats.c2.t">连续田野档案积累</h3>
+            <p class="mf-state-note" data-i18n="stats.c2.d">始自 2014 年，已整理超过 1,900 份物理构造卡片。</p>
+          </article>
+
+          <article class="mf-state-card">
+            <div class="mf-state-val">97%</div>
+            <div class="mf-state-divider"></div>
+            <h3 class="mf-state-label" data-i18n="stats.c3.t">工作室二次返程率</h3>
+            <p class="mf-state-note" data-i18n="stats.c3.d">大多数设计事务所将春季或秋季驻留列为年度研发常规。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         10. Testimonials Dual-Track Infinite Ticker
+         ===================================================================== -->
+    <section class="mf-section mf-testimonials">
+      <div class="mf-container">
+        <div class="mf-testi-head mf-reveal">
+          <div>
+            <span class="mf-eyebrow">
+              <span class="mf-eyebrow-dot"></span>
+              <span data-i18n="testi.eyebrow">归来者的样本反馈 · Field Notes</span>
+            </span>
+            <h2 class="mf-section-title">
+              <span data-i18n="testi.h1">带着真实图纸与釉片</span>
+              <em class="mf-serif-italic" data-i18n="testi.h2">回到工作室</em>
+            </h2>
+          </div>
+
+          <div class="mf-rating-pill">
+            <div>
+              <div class="mf-rating-score">4.9 / 5.0</div>
+              <div style="font-size:0.8125rem;color:var(--fg-muted);" data-i18n="testi.ratingSub">基于 640+ 位实名学者回访</div>
+            </div>
+            <div class="mf-stars" aria-label="4.9 out of 5 stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mf-ticker-row">
+        <div class="mf-ticker-track" id="mfTickerRow1"></div>
+      </div>
+      <div class="mf-ticker-row mf-ticker-row--reverse">
+        <div class="mf-ticker-track" id="mfTickerRow2"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         11. Giant Closing Visual ("The Whole Craft World is Waiting For You")
+         ===================================================================== -->
+    <section class="mf-closing-cta">
+      <div class="mf-container mf-reveal">
+        <div class="mf-closing-thumbs" aria-hidden="true">
+          <div class="mf-closing-thumb"><img src="/src/assets/images/meridian_kyoto_timber_1796816354176.jpg" alt="" referrerpolicy="no-referrer" /></div>
+          <div class="mf-closing-thumb"><img src="/src/assets/images/meridian_jingdezhen_kiln_1796816354481.jpg" alt="" referrerpolicy="no-referrer" /></div>
+          <div class="mf-closing-thumb"><img src="/src/assets/images/meridian_iceland_basalt_1796816354999.jpg" alt="" referrerpolicy="no-referrer" /></div>
+          <div class="mf-closing-thumb"><img src="/src/assets/images/meridian_atlas_kasbah_1796816356580.jpg" alt="" referrerpolicy="no-referrer" /></div>
+        </div>
+
+        <h2 class="mf-closing-title">
+          <span data-i18n="closing.t1">整座物理工艺世界</span><br />
+          <em class="mf-serif-italic" data-i18n="closing.t2">正在工坊深处等你出发</em>
+        </h2>
+
+        <button class="mf-flip-btn mf-flip-btn--pink" type="button" data-open-proposal>
+          <span class="mf-flip-text-wrap">
+            <span class="mf-flip-title mf-flip-title--default" data-i18n="closing.cta">开始规划本季田野考察</span>
+            <span class="mf-flip-title mf-flip-title--hover" aria-hidden="true" data-i18n="closing.cta">开始规划本季田野考察</span>
+          </span>
+          <span class="mf-flip-icon-wrap" aria-hidden="true">
+            <span class="mf-flip-icon mf-flip-icon--default">↗</span>
+            <span class="mf-flip-icon mf-flip-icon--hover">↗</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         12. Field Journal Section (Featured LG Card + Stacked Right Articles)
+         ===================================================================== -->
+    <section class="mf-section" id="journal">
+      <div class="mf-container">
+        <div class="mf-split-top mf-reveal">
+          <div>
+            <span class="mf-eyebrow">
+              <span class="mf-eyebrow-dot"></span>
+              <span data-i18n="journal.eyebrow">田野通信刊 · Field Journal</span>
+            </span>
+            <h2 class="mf-section-title">
+              <span data-i18n="journal.h1">来自现场测绘与</span>
+              <em class="mf-serif-italic" data-i18n="journal.h2">窑口夜班的笔记</em>
+            </h2>
+          </div>
+
+          <button class="mf-flip-btn mf-flip-btn--black" type="button" data-open-article="0">
+            <span class="mf-flip-text-wrap">
+              <span class="mf-flip-title mf-flip-title--default" data-i18n="journal.cta">阅读本期特稿</span>
+              <span class="mf-flip-title mf-flip-title--hover" aria-hidden="true" data-i18n="journal.cta">阅读本期特稿</span>
+            </span>
+            <span class="mf-flip-icon-wrap" aria-hidden="true">
+              <span class="mf-flip-icon mf-flip-icon--default">→</span>
+              <span class="mf-flip-icon mf-flip-icon--hover">→</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="mf-journal-grid mf-reveal" id="mfJournalGrid">
+          <!-- Populated by main.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       13. Airy Footer with Monthly Field Letter Subscribe + Dotted Links
+       ===================================================================== -->
+  <footer class="mf-footer">
+    <div class="mf-container">
+      <div class="mf-footer-sub-box">
+        <div>
+          <span class="mf-eyebrow" data-i18n="footer.subKicker">月度田野档期通讯 · Field Letter</span>
+          <h3 style="margin:0.5rem 0 0.25rem;font-size:1.5rem;font-weight:600;" data-i18n="footer.subTitle">每月直邮新开班次与材料测绘简报</h3>
+          <p style="margin:0;font-size:0.875rem;color:var(--fg-muted);" data-i18n="footer.subNote">超过 12,000 名建筑与手工实践者已订阅 · 无广告随时退订</p>
+        </div>
+
+        <form class="mf-footer-form" id="mfNewsletterForm">
+          <input
+            type="email"
+            required
+            id="mfNewsletterEmail"
+            data-i18n-placeholder="footer.emailPh"
+            placeholder="输入工作室或个人邮箱..."
+          />
+          <button class="mf-flip-btn mf-flip-btn--black" type="submit">
+            <span class="mf-flip-text-wrap">
+              <span class="mf-flip-title mf-flip-title--default" data-i18n="footer.subBtn">立即订阅</span>
+              <span class="mf-flip-title mf-flip-title--hover" aria-hidden="true" data-i18n="footer.subBtn">立即订阅</span>
+            </span>
+            <span class="mf-flip-icon-wrap" aria-hidden="true">
+              <span class="mf-flip-icon mf-flip-icon--default">→</span>
+              <span class="mf-flip-icon mf-flip-icon--hover">→</span>
+            </span>
+          </button>
+        </form>
+      </div>
+      <p id="mfNewsletterStatus" style="margin:-2.5rem 0 2.5rem;font-size:0.875rem;color:var(--accent-magenta);font-weight:600;" hidden></p>
+
+      <div class="mf-footer-cols">
+        <div>
+          <div class="mf-brand" style="margin-bottom:0.85rem;">
+            <span class="mf-brand-mark" aria-hidden="true">◎</span>
+            <span data-i18n="brand.name">MERIDIAN 经纬</span>
+          </div>
+          <p style="margin:0;color:var(--fg-muted);font-size:0.9rem;max-width:300px;" data-i18n="footer.about">
+            始自 2014 年，专注于将东方大木作、陶瓷热工、极境岩石与夯土建造转化为当代设计师可触及的实地研究课堂。
+          </p>
+        </div>
+
+        <div>
+          <strong style="font-size:0.875rem;" data-i18n="footer.col1">站内板块</strong>
+          <ul class="mf-footer-list">
+            <li><a href="#disciplines" data-i18n="menu.l1">田野学科谱系</a></li>
+            <li><a href="#expeditions" data-i18n="menu.l2">年度精选路线</a></li>
+            <li><a href="#regions" data-i18n="menu.l3">驻留坐标驿站</a></li>
+            <li><a href="#journal" data-i18n="menu.l5">田野志与随笔</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <strong style="font-size:0.875rem;" data-i18n="footer.col2">核心产区</strong>
+          <ul class="mf-footer-list">
+            <li><a href="#regions" data-jump-region="0" data-i18n="reg.r0.short">京都 · 丹波木构</a></li>
+            <li><a href="#regions" data-jump-region="1" data-i18n="reg.r1.short">景德镇 · 柴窑区</a></li>
+            <li><a href="#regions" data-jump-region="2" data-i18n="reg.r2.short">冰岛南岸 · 维克</a></li>
+            <li><a href="#regions" data-jump-region="3" data-i18n="reg.r3.short">阿特拉斯 · 夯土谷</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <strong style="font-size:0.875rem;" data-i18n="footer.col3">联络驿站</strong>
+          <ul class="mf-footer-list">
+            <li><a href="mailto:hello@meridianfield.org">hello@meridianfield.org</a></li>
+            <li><a href="#expeditions">+86 21 5550 8420</a></li>
+            <li><span style="color:var(--fg-muted);font-size:0.9rem;" data-i18n="footer.addr">上海市徐汇区延庆路田野资料室 / 京都中京区</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mf-footer-bottom">
+        <span data-i18n="footer.copy">© 2026 MERIDIAN FIELD ARCHIVE · 仅作跨界体验重构研究示例</span>
+        <span><a href="./analysis-report.md" data-i18n="footer.report">查看逆向设计分析报告 →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       Slide-Over Drawer: Expedition Syllabus + Seat Fee Estimator / Custom Brief / Journal Reader
+       ===================================================================== -->
+  <div class="mf-drawer-backdrop" id="mfDrawerBackdrop"></div>
+  <aside class="mf-drawer" id="mfDrawer" role="dialog" aria-modal="true" aria-labelledby="mfDrawerTitle">
+    <div class="mf-drawer-head">
+      <h3 id="mfDrawerTitle" style="margin:0;font-size:1.2rem;font-weight:600;">Details</h3>
+      <button class="mf-drawer-close" id="mfDrawerClose" type="button" aria-label="Close panel">✕</button>
+    </div>
+    <div class="mf-drawer-body" id="mfDrawerBody"></div>
+  </aside>
+
+  <script src="./main.js"></script>
+</body>
 </html>

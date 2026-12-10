@@ -1,0 +1,30 @@
+/* XIANGTANG 象糖造物 · Design Tokens (Derived directly from ysabella.me CSS) */
+:root {
+  --xt-paper: #f7f6f6;
+  --xt-white: #ffffff;
+  --xt-ink: #231f1e;
+  --xt-ink-soft: #4e4947;
+
+  /* Observed High-Voltage Studio Chromas */
+  --xt-cobalt: #3b61ff;
+  --xt-cobalt-light: #e0e8ff;
+  --xt-lime: #bfff00;
+  --xt-orange: #ff5101;
+  --xt-peach: #ffd7c9;
+
+  /* Dense Bento Card Palette */
+  --xt-indigo: #542eff;
+  --xt-violet: #6001d2;
+  --xt-teal: #086375;
+  --xt-moss: #a7c957;
+  --xt-amber: #ff950e;
+  --xt-magenta: #ff0077;
+
+  --xt-font-display: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+  --xt-font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+  --xt-font-mono: 'IBM Plex Mono', monospace;
+
+  --xt-radius-card: 22px;
+  --xt-ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --xt-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}

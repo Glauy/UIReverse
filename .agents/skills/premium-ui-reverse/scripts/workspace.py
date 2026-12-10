@@ -6,7 +6,7 @@ Default workspace: <project-root>/.ui-reverse/
 Model:
   site = one reference website (stable grouping)
   run  = one complete execution: fresh analysis + one diverged product
-  library = cross-run reusable templates and patterns
+  library = cross-run reusable templates and Design Points (设计点)
 
 Every run re-analyzes the reference. Different models, agents, prompts, or
 reruns are separate runs and do not share analysis reports or product builds.
@@ -17,7 +17,7 @@ Commands:
   new-run          Create one complete execution under a site.
   status           List sites and runs.
   set-run-status   Update a run status.
-  sync-library     Rebuild library/index.json from template and pattern cards.
+  sync-library     Rebuild library/index.json from template and Design Point cards.
   dashboard        Rebuild the workspace index.html overview from index data.
   validate         Check workspace structure and required artifacts.
   archive          Move a run into archive/ and mark it archived.
@@ -61,7 +61,7 @@ Keep the skill directory itself read-only during a run.
 - A **run** is one complete execution: fresh analysis + one diverged product.
 - Every run re-analyzes the site. Different models, agents, prompts, or reruns
   are separate runs; do not reuse another run's report or signature moments.
-- The **library** holds one template card per run and cross-run pattern cards.
+- The **library** holds one template card per run and cross-run Design Point cards (`设计点`).
 
 ## Structure
 
@@ -97,7 +97,7 @@ Keep the skill directory itself read-only during a run.
 ├── library/
 │   ├── index.json
 │   ├── templates/                     # one card per run
-│   └── patterns/                      # cross-run UX/UI pattern cards + demos
+│   └── design-points/                 # cross-run UX/UI Design Points (设计点) + live demos
 └── archive/                           # old runs, never silent deletes
 ```
 
@@ -124,8 +124,8 @@ Keep the skill directory itself read-only during a run.
 ## Dashboard
 
 Open `index.html` for a workspace overview: every site, run, product, report,
-preview, evidence link, template card, and pattern card. Markdown artifacts get
-generated `.html` reader pages; pattern demos (`demo/index.html`) are embedded
+preview, evidence link, template card, and Design Point card (`设计点`). Markdown artifacts get
+generated `.html` reader pages; Design Point demos (`demo/index.html`) are embedded
 in fixed live stages. The dashboard links readers and real demos; `.md` remains
 the source of truth. Rebuild it with:
 
@@ -258,6 +258,10 @@ def _library_display_title(item: dict) -> str:
     for prefix in (
         "Template / Inspiration Library Card — ",
         "Template / Inspiration Library Card - ",
+        "Template Card — ",
+        "Template Card - ",
+        "Design Point Card — ",
+        "Design Point Card - ",
         "Pattern Card — ",
         "Pattern Card - ",
     ):
@@ -274,20 +278,20 @@ def _dash_library_card(ws: Path, kind: str, item: dict) -> str:
     html_path = ws / html_rel if html_rel else None
     is_template = "TEMPLATE" in kind
     desc = (
-        "一次 run 的完整复盘：参考站、产品、signature moments、token、代码与证据路径。"
+        "一次 run 的完整复盘：参考站、产品、IA构图、设计点、token、代码与证据路径。"
         if is_template
-        else "可跨 run 复用的交互/视觉模式：触发、反馈、时序、移动端与降级。"
+        else "可跨项目复用的区域级设计点：空间构图、容器规则、触发反馈与真实区域 Demo。"
     )
 
     if html_path is not None and html_path.exists():
         html_rel_url = html_path.relative_to(ws).as_posix()
-        demo = _demo_path_for_pattern(ws, item) if "PATTERN" in kind else None
+        demo = _demo_path_for_pattern(ws, item) if not is_template else None
         demo_link = ""
         if demo is not None:
             demo_url = demo.relative_to(ws).as_posix()
             demo_link = (
                 f' · <a href="{_dash_escape(demo_url)}" target="_blank" '
-                f'rel="noreferrer noopener">真实 Demo</a>'
+                f'rel="noreferrer noopener">区域效果 Demo</a>'
             )
         return (
             f'<article class="library-card">'
@@ -529,19 +533,19 @@ def _render_doc(ws: Path, md_path: Path, kind: str) -> Path | None:
     rel_back = Path(os.path.relpath(ws / "index.html", html_path.parent)).as_posix()
     rel_raw = Path(os.path.relpath(md_path, html_path.parent)).as_posix()
 
-    if kind.startswith("PATTERN"):
+    if "DESIGN POINT" in kind or kind.startswith("PATTERN"):
         demo_path = md_path.parent / "demo" / "index.html"
         if demo_path.exists():
             demo_rel = Path(os.path.relpath(demo_path, html_path.parent)).as_posix()
-            stage = f"""<section class="pattern-stage" aria-label="真实组件 Demo">
+            stage = f"""<section class="pattern-stage" aria-label="设计点区域效果预览">
   <div class="pattern-stage__bar">
-    <p class="dash-kicker">LIVE COMPONENT / 真实效果</p>
-    <a href="{_dash_escape(demo_rel)}" target="_blank" rel="noreferrer noopener">Open standalone ↗</a>
+    <p class="dash-kicker">LIVE DESIGN POINT / 真实区域效果</p>
+    <a href="{_dash_escape(demo_rel)}" target="_blank" rel="noreferrer noopener">独立窗口打开 ↗</a>
   </div>
   <div class="pattern-stage__viewport">
     <iframe src="{_dash_escape(demo_rel)}" title="{_dash_escape(heading)} live demo" loading="lazy"></iframe>
   </div>
-  <p class="pattern-stage__note">固定舞台中的真实组件；下方是规格与实现要点，完整代码在 <code>demo/</code> 里。</p>
+  <p class="pattern-stage__note">固定舞台中的真实区域效果；下方是设计点拆解与复用要点，完整代码在 <code>demo/</code> 里。</p>
 </section>"""
             if "</h1>" in body:
                 body = body.replace("</h1>", "</h1>\n" + stage, 1)
@@ -600,10 +604,30 @@ def _render_linked_docs(ws: Path, index: dict, library: dict) -> None:
         rel = item.get("path") if isinstance(item, dict) else None
         if rel and rel.endswith(".md"):
             _render_doc(ws, ws / rel, "TEMPLATE / 模板卡")
-    for item in library.get("patterns", []):
+    design_points_items = _merged_design_points(library)
+    for item in design_points_items:
         rel = item.get("path") if isinstance(item, dict) else None
         if rel and rel.endswith(".md"):
-            _render_doc(ws, ws / rel, "PATTERN / 模式卡")
+            _render_doc(ws, ws / rel, "DESIGN POINT / 设计点")
+
+
+def _merged_design_points(library: dict) -> list[dict]:
+    items = []
+    seen = set()
+    for key in ("design_points", "patterns"):
+        raw = library.get(key, [])
+        if not isinstance(raw, list):
+            continue
+        for item in raw:
+            if not isinstance(item, dict):
+                continue
+            key_id = item.get("path") or item.get("id")
+            if key_id and key_id in seen:
+                continue
+            if key_id:
+                seen.add(key_id)
+            items.append(item)
+    return items
 
 
 def write_dashboard(ws: Path) -> Path:
@@ -616,7 +640,7 @@ def write_dashboard(ws: Path) -> Path:
     sites = index.get("sites", [])
     runs = index.get("runs", [])
     templates = library.get("templates", []) if isinstance(library.get("templates"), list) else []
-    patterns = library.get("patterns", []) if isinstance(library.get("patterns"), list) else []
+    patterns = _merged_design_points(library)
     site_by_id = {str(site.get("id")): site for site in sites if site.get("id")}
 
     # Generate HTML readers next to every linked Markdown source.
@@ -627,8 +651,8 @@ def write_dashboard(ws: Path) -> Path:
         _dash_library_card(ws, "TEMPLATE / 模板卡", item) for item in templates
     ) or '<p class="dash-empty">No template cards yet / 暂无模板卡。</p>'
     pattern_cards = "".join(
-        _dash_library_card(ws, "PATTERN / 模式卡", item) for item in patterns
-    ) or '<p class="dash-empty">No pattern cards yet / 暂无模式卡。</p>'
+        _dash_library_card(ws, "DESIGN POINT / 设计点", item) for item in patterns
+    ) or '<p class="dash-empty">No design points yet / 暂无设计点。</p>'
 
     # Site cards
     site_cards = []
@@ -839,10 +863,10 @@ def write_dashboard(ws: Path) -> Path:
             f"""<article class="live-card">
   <div class="live-card__head">
     <div>
-      <p class="eyebrow">PATTERN / 模式</p>
+      <p class="eyebrow">DESIGN POINT / 可复用设计点</p>
       <h3>{_dash_escape(title)}</h3>
     </div>
-    <a href="{_dash_escape(demo_rel)}" target="_blank" rel="noreferrer noopener">Open standalone ↗</a>
+    <a href="{_dash_escape(demo_rel)}" target="_blank" rel="noreferrer noopener">独立窗口打开 ↗</a>
   </div>
   <div class="pattern-stage__viewport">
     <iframe src="{_dash_escape(demo_rel)}" title="{_dash_escape(title)} live demo" loading="lazy"></iframe>
@@ -854,10 +878,10 @@ def write_dashboard(ws: Path) -> Path:
     if live_cards_html:
         live_section_html = f"""<section class="dash-section" id="live" aria-labelledby="live-title">
     <div class="section-head">
-      <h2 id="live-title">真实效果 / Live components</h2>
-      <p>固定舞台 · 先玩再读</p>
+      <h2 id="live-title">设计点区域效果 / Live Design Points</h2>
+      <p>固定舞台 · 先体验区域再复用</p>
     </div>
-    <p class="section-note">这些不是截图，是可操作的组件 Demo。每个舞台高度固定，方便对比；模式卡里的代码只是实现参考。</p>
+    <p class="section-note">这些不是截图，是从参考站拆出的可交互区域 Demo。每个舞台展示一处完整的好设计点，点击可独立预览并在新项目中直接复用。</p>
     <div class="live-grid">{live_cards_html}</div>
   </section>
 
@@ -919,7 +943,7 @@ def write_dashboard(ws: Path) -> Path:
     <article><span class="stat-value">{verified_count}</span><span class="stat-label">Verified / 已验证</span></article>
     <article><span class="stat-value">{len(products)}</span><span class="stat-label">Products / 产品</span></article>
     <article><span class="stat-value">{len(templates)}</span><span class="stat-label">Templates / 模板卡</span></article>
-    <article><span class="stat-value">{len(patterns)}</span><span class="stat-label">Patterns / 模式卡</span></article>
+    <article><span class="stat-value">{len(patterns)}</span><span class="stat-label">Design Points / 设计点</span></article>
   </section>
 
   <section class="dash-controls" aria-label="筛选执行">
@@ -950,12 +974,12 @@ def write_dashboard(ws: Path) -> Path:
   {live_section_html}<section class="dash-section" id="library" aria-labelledby="library-title">
     <div class="section-head">
       <h2 id="library-title">库（下一次项目复用）</h2>
-      <p>模板卡 = 一次 run 的复盘；模式卡 = 可跨 run 复用的模式。</p>
+      <p>模板卡 = 一次 run 的整站复盘；设计点 = 从参考站提炼、点开可见区域效果的可复用资产。</p>
     </div>
-    <p class="section-note">库不是本次产品的一部分，而是下次做类似产品时的参考。模板卡 = 这次分析的完整复盘（参考站、产品、关键体验、设计 token、代码和证据路径）。模式卡 = 把这次好用的交互/视觉效果拆成独立卡片，换一个产品也能复用。点标题阅读 HTML 版；原始 Markdown 保留给 agent。</p>
+    <p class="section-note">库不是本次产品的附庸，而是反逼新产品向高 Craft 靠拢并持续沉淀的资产库。模板卡 = 整站 IA、构图规则、Token 与证据复盘；设计点 = 拆解出的区域级 UX/UI 设计点与真实可交互区域 Demo。点标题阅读 HTML 版；原始 Markdown 保留给 agent。</p>
     <div class="library-grid">
       <div><h3>Templates / 模板卡</h3>{template_cards}</div>
-      <div><h3>Patterns / 模式卡</h3>{pattern_cards}</div>
+      <div><h3>Design Points / 可复用设计点</h3>{pattern_cards}</div>
     </div>
   </section>
 </main>
@@ -1007,7 +1031,7 @@ def cmd_init(args: argparse.Namespace) -> None:
         print(f"Workspace already exists: {ws}")
         return
 
-    for rel in ["sites", "library/templates", "library/patterns", "archive"]:
+    for rel in ["sites", "library/templates", "library/design-points", "archive"]:
         (ws / rel).mkdir(parents=True, exist_ok=True)
 
     config = {
@@ -1028,7 +1052,7 @@ def cmd_init(args: argparse.Namespace) -> None:
         "version": 3,
         "updated_at": now_iso(),
         "templates": [],
-        "patterns": [],
+        "design_points": [],
     }
     write_json(ws / "config.json", config)
     write_json(ws / "index.json", index)
@@ -1266,8 +1290,8 @@ def cmd_status(args: argparse.Namespace) -> None:
 
     library_index = read_json(ws / "library" / "index.json", default={}) or {}
     templates = len(library_index.get("templates", []))
-    patterns = len(library_index.get("patterns", []))
-    print(f"Library: {templates} template(s), {patterns} pattern(s)")
+    design_points = len(_merged_design_points(library_index))
+    print(f"Library: {templates} template(s), {design_points} design point(s)")
     if (ws / "index.html").exists():
         print(f"Dashboard: {ws / 'index.html'}")
 
@@ -1324,48 +1348,58 @@ def cmd_sync_library(args: argparse.Namespace) -> None:
         for item in existing.get("templates", [])
         if isinstance(item, dict) and item.get("id")
     }
-    existing_patterns = {
+    existing_design_points = {
         item.get("id"): item
-        for item in existing.get("patterns", [])
+        for item in _merged_design_points(existing)
         if isinstance(item, dict) and item.get("id")
     }
 
     templates = []
-    for path in sorted((ws / "library" / "templates").glob("*.md")):
-        if path.name.startswith("_"):
-            continue
-        old = existing_templates.get(path.stem, {})
-        templates.append(
-            {
-                **old,
-                "id": path.stem,
-                "title": old.get("title") or first_heading(path) or path.stem,
-                "path": f"library/templates/{path.name}",
-            }
-        )
+    templates_dir = ws / "library" / "templates"
+    if templates_dir.is_dir():
+        for path in sorted(templates_dir.glob("*.md")):
+            if path.name.startswith("_"):
+                continue
+            old = existing_templates.get(path.stem, {})
+            templates.append(
+                {
+                    **old,
+                    "id": path.stem,
+                    "title": old.get("title") or first_heading(path) or path.stem,
+                    "path": f"library/templates/{path.name}",
+                }
+            )
 
-    patterns = []
-    for card in sorted((ws / "library" / "patterns").glob("*/card.md")):
-        pattern_id = card.parent.name
-        old = existing_patterns.get(pattern_id, {})
-        patterns.append(
-            {
-                **old,
-                "id": pattern_id,
-                "title": old.get("title") or first_heading(card) or pattern_id,
-                "path": f"library/patterns/{pattern_id}/card.md",
-            }
-        )
+    design_points = []
+    seen_ids = set()
+    for folder_name in ("design-points", "patterns"):
+        folder = ws / "library" / folder_name
+        if not folder.is_dir():
+            continue
+        for card in sorted(folder.glob("*/card.md")):
+            point_id = card.parent.name
+            if point_id in seen_ids:
+                continue
+            seen_ids.add(point_id)
+            old = existing_design_points.get(point_id, {})
+            design_points.append(
+                {
+                    **old,
+                    "id": point_id,
+                    "title": old.get("title") or first_heading(card) or point_id,
+                    "path": f"library/{folder_name}/{point_id}/card.md",
+                }
+            )
 
     library_index = {
         "version": 3,
         "updated_at": now_iso(),
         "templates": templates,
-        "patterns": patterns,
+        "design_points": design_points,
     }
     write_json(library_index_path, library_index)
     write_dashboard(ws)
-    print(f"Synced library: {len(templates)} template(s), {len(patterns)} pattern(s)")
+    print(f"Synced library: {len(templates)} template(s), {len(design_points)} design point(s)")
 
 
 def cmd_validate(args: argparse.Namespace) -> None:
@@ -1483,7 +1517,7 @@ def cmd_validate(args: argparse.Namespace) -> None:
     library_index = read_json(ws / "library" / "index.json", default=None)
     if isinstance(library_index, dict):
         indexed_paths = set()
-        for kind in ("templates", "patterns"):
+        for kind in ("templates", "design_points", "patterns"):
             for item in library_index.get(kind, []):
                 if not isinstance(item, dict):
                     continue
@@ -1494,16 +1528,26 @@ def cmd_validate(args: argparse.Namespace) -> None:
                 indexed_paths.add(rel)
                 if not (ws / rel).exists():
                     errors.append(f"library/index.json: missing {rel}")
-        for path in sorted((ws / "library" / "templates").glob("*.md")):
-            if path.name.startswith("_"):
+        templates_dir = ws / "library" / "templates"
+        if templates_dir.is_dir():
+            for path in sorted(templates_dir.glob("*.md")):
+                if path.name.startswith("_"):
+                    continue
+                rel = f"library/templates/{path.name}"
+                if rel not in indexed_paths:
+                    warnings.append(f"library index missing template: {rel}")
+        for folder_name in ("design-points", "patterns"):
+            folder = ws / "library" / folder_name
+            if not folder.is_dir():
                 continue
-            rel = f"library/templates/{path.name}"
-            if rel not in indexed_paths:
-                warnings.append(f"library index missing template: {rel}")
-        for card in sorted((ws / "library" / "patterns").glob("*/card.md")):
-            rel = f"library/patterns/{card.parent.name}/card.md"
-            if rel not in indexed_paths:
-                warnings.append(f"library index missing pattern: {rel}")
+            for card in sorted(folder.glob("*/card.md")):
+                rel = f"library/{folder_name}/{card.parent.name}/card.md"
+                if rel not in indexed_paths:
+                    warnings.append(f"library index missing design point: {rel}")
+                if not (card.parent / "demo" / "index.html").exists():
+                    warnings.append(
+                        f"design point missing live demo: library/{folder_name}/{card.parent.name}/demo/index.html"
+                    )
     else:
         errors.append("Missing or invalid library/index.json")
 

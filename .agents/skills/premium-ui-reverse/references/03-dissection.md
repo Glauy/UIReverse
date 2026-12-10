@@ -77,27 +77,54 @@ For every dimension, record both the **observation** and the **design intent hyp
 
 ---
 
-## Phase 1.5 — Signature Experience Inventory (Mandatory)
+## Phase 1.2 — Page IA, Composition & Container Grammar (Mandatory Lock)
 
-The 8 dimensions explain the design logic, but they do not reliably capture the specific interactions and effects that give a site its character. Inventory them explicitly before extracting principles.
+Prose adjectives ("airy", "high contrast") fail to survive into code unless accompanied by a **geometric & container grammar lock**. First, inspect the actual reference DOM/CSS/assets (if a dynamic SPA shell hides styles/nodes, inspect its bundled CSS/DOM scripts or note what could not be measured as `inferred`/`unknown` — never fabricate exact px/ms measurements). Explicitly record:
 
-| ID | Pattern | Location | Trigger | Feedback / Behavior | Timing / Easing | Purpose | Implementation hint | Decision |
-|----|---------|----------|---------|---------------------|-----------------|---------|---------------------|----------|
+1. **Global Composition & Section Cadence Map (`S1..Sn` 整体构图与组合搭配)**:
+   - Number every section `S1..Sn` in exact vertical order with its **spatial topology & surface** (e.g., `S1: Centered Stacked Hero + Full-width 4-col Marquee`, `S2: Borderless 3-col Grid on Off-White`, `S3: Horizontal Bleed Strip`, `S4: Deep Accent Full-bleed Band`).
+2. **Header & Footer Topology Lock**:
+   - **Header**: zone count & structure (e.g., `single centered wordmark + subtle drawer trigger`, `3-zone wordmark / centered nav / right CTA`, or `editorial masthead`), height/border behavior, and whether sticky/transparent.
+   - **Footer**: spatial form (e.g., `minimal 1-row colophon`, `multi-col ledger + oversized display wordmark`, `interactive print-fan stage`).
+3. **Hero Geometry Lock**:
+   - Alignment (`centered` vs `left-split` vs `editorial-asymmetric`)
+   - Above-the-fold composition (headline position, column count, media width vs container width)
+   - Eyebrow/kicker pill policy: **Explicitly record whether a top pill badge exists (`none` vs `present`) — never invent one if the reference omits it.**
+4. **Color Polarity & Surface Contrast Lock**:
+   - Record canvas polarity (`Warm Light Paper` vs `Crisp Studio White` vs `Nocturnal Dark Stage`), primary ink contrast ratio, and how accent bands punctuate the scroll (the *hue* changes for the new brand; the *polarity & neutral-to-accent proportion* stays locked).
+5. **Container & Chrome Discipline (容器边界纪律)**:
+   - Which sections are **Borderless Editorial** (open typography/grids separated only by whitespace or 1px hairlines, **NO enclosing card border, background box, or shadow**) vs **Carded Surfaces**?
+   - Category/Filter presentation form: e.g., `oversized typographic word-cloud with light counts` vs `underlined tabs` vs `boxed pills`.
+6. **Element-Slot Budget per Repeating Item**:
+   - Count the exact data slots per card/item (e.g., `Portrait 3:4 image + Brand + Title + Price = max 4 slots`) and record forbidden overlays (e.g., `no extra corner chips or hover-hint pills over photos`).
+7. **Relational Type Scale**:
+   - Ratio of Hero H1 to body font size (e.g., `~4.6rem / 1rem ≈ 4.6×`), section H2 to body (`~3×`), and stroke/outline or serif/sans pairing rules.
+
+**Output:** "IA, Composition & Container Grammar Lock" section in the report (workspace: `work/02b-ia-grammar.md`).
+
+---
+
+## Phase 1.5 — Reusable Design Points Inventory (设计点区域清单 · Mandatory)
+
+A great site is defined by its **overall composition pairing** plus **extractable, reusable Design Point Regions (设计点区域)** — complete regional UX/UI solutions (geometry + visual grammar + interaction) that users remember and can reuse across products.
+
+| ID | Design Point (Region / Mechanic) | Section Role | Spatial Geometry & Container Form | Trigger / Feedback / Timing | Purpose (Why it works) | Decision |
+|----|----------------------------------|--------------|-----------------------------------|-----------------------------|------------------------|----------|
 
 `Decision` must be one of **Preserve / Adapt / Replace / Drop**, with a short reason.
 
 Cover at least:
 
+- **Hero stage & visual centerpiece**: centered/split composition, opposing marquees, depth collage, interactive stages.
 - **Direct manipulation**: drag, swipe, tilt, peel, rearrange, draw.
-- **Cursor & hover**: grab/grabbing, magnetic buttons, custom cursors, hover reveals.
-- **Motion**: entrance, scroll-linked, parallax, marquee, looping, page transitions.
-- **Decorative systems**: paper textures, stickers, tape, grain, collage, hand-drawn marks.
-- **Media treatment**: polaroid frames, masks, stacked cards, aspect ratios, image reveals.
-- **Navigation**: underline animations, sticky headers, anchors, progress indicators.
-- **Forms & feedback**: focus states, validation, success/error, loading.
-- **Responsive adaptation & reduced motion**: what changes on mobile, what falls back.
+- **Cursor & hover**: grab/grabbing, dual-image crossfade, magnetic buttons, hover reveals.
+- **Navigation & discovery**: dropdown mega-menus, typographic index/word-cloud filters, sticky/anchor rhythms.
+- **Scroll & motion choreography**: entrance reveals, scroll-linked transforms, marquee loops, footer fans.
+- **Decorative & media systems**: paper grain, hand-drawn SVG underlines, polaroid/3:4 frames, editorial dividers.
+- **Forms & feedback**: focus states, validation, inline feedback.
+- **Responsive adaptation & reduced motion**: mobile geometry shifts and reduced-motion fallbacks.
 
-**Rule:** if a user would describe it when telling a friend why the site feels good, it belongs in this inventory — even if it is not covered by the 8 dimensions.
+**Rule:** if a designer would point to a region on the screen and say *"this block's layout + interaction is brilliant and worth reusing in future products"*, it belongs here as a named **Design Point** — never reduced to an abstract adjective.
 
 **Output:** the inventory table in the report (workspace: `work/03-experience-inventory.md`).
 
@@ -110,7 +137,7 @@ Distill **5–8 high-level decision principles** from the dissection. Principles
 Examples:
 
 - "Only one primary information weight is allowed per major section."
-- "High quality prioritizes precise contrast — weak when restraint is the goal, bold when playfulness is the goal — over generic strong contrast."
+- "Openness is achieved through borderless typography and 1px section dividers rather than boxed cards."
 - "Motion exists to communicate state change or deliberate delight; duration and amplitude are calibrated to the site's genre."
 - "Layout must survive real-content stress testing."
 - "The system is highly consistent; breaks occur only at moments of intentional emphasis."
@@ -119,22 +146,22 @@ Examples:
 
 ---
 
-## Phase 2.1 — Signature Moments & Preservation Contract
+## Phase 2.1 — Core Design Points & Preservation Contract (3–6 Reusable Regions)
 
-From the inventory, select **3–6 signature moments** that define the reference's soul. These are not necessarily the biggest visual elements; they are the moments that make the experience memorable.
+From Phase 1.2 and Phase 1.5, lock **3–6 Core Design Points (设计点)** that form the reference's signature architecture and regional appeal.
 
-For each moment, record:
+For each Design Point, record:
 
-- **Original mechanism**: what the user does and what happens.
-- **Why it works**: the emotional or functional role (delight, orientation, pacing, trust, etc.).
-- **What must be preserved**: the interaction grammar, not the exact artwork.
-- **New-product translation**: how it will be re-expressed in the new content carrier.
+- **Region identity & spatial grammar**: its exact layout proportions, alignment, and borderless/carded rule (not just a small JS effect).
+- **Interaction spec**: what the user does, feedback/behavior, timing/easing, and states.
+- **Why it works**: the emotional or functional role (orientation, desire, pacing, trust, delight).
+- **What must be preserved**: both its **composition/visual grammar** AND its **interaction grammar**.
+- **New-product carrier translation**: how the new industry/content fits inside this exact region without breaking its slot budget or container discipline.
+- **Reusability & Demo spec**: how this region is isolated as a standalone, previewable Design Point module (`demo/index.html` in library/workspace workflows).
 - **Fallback**: mobile, touch, reduced-motion, and performance behavior.
 - **Fidelity status**: Preserve / Adapt / Replace / Drop, with a reason.
 
-The new product **must implement an equivalent of every moment marked Preserve or Adapt**. Changing the visual form is allowed; losing the mechanism is not.
-
-Example: draggable hero stickers (free drag, grab cursor, peel/lift, springy release) can become draggable ingredient specimen tags around a central product. The sticker artwork changes; the direct-manipulation grammar survives.
+The new product **must implement an equivalent of every Design Point marked Preserve or Adapt** — preserving both its **regional layout structure** and **interaction mechanics**. Silent loss or generic template fallback is failure.
 
 **Output:** `work/05-signature-moments.md` and the preservation contract in the report.
 
@@ -144,4 +171,4 @@ Example: draggable hero stickers (free drag, grab cursor, peel/lift, springy rel
 
 - Mark observations as `observed`, `inferred`, or `unknown` when evidence is incomplete.
 - Do not present a hypothesis as a measurement.
-- Do not copy reference flaws (missing reduced-motion, inaccessible drag, etc.); preserve the intent, improve the execution.
+- Do not copy reference flaws (missing reduced-motion, inaccessible drag, etc.); preserve the intent and geometry, improve accessibility and execution.

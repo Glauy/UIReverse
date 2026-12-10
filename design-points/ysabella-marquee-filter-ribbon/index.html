@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ysabella · Hover-Pausing Cobalt Marquee Filter Ribbon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=IBM+Plex+Mono:wght@600&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; background: #f7f6f6; color: #231f1e; font-family: 'Noto Sans SC', sans-serif; }
+      .ribbon {
+        background: #3b61ff; border-top: 2.5px solid #231f1e; border-bottom: 2.5px solid #231f1e;
+        padding: 16px 0; overflow: hidden;
+      }
+      .track { display: flex; align-items: center; width: max-content; gap: 22px; animation: slide 32s linear infinite; }
+      .ribbon:hover .track { animation-play-state: paused; }
+      @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      .pill {
+        background: transparent; border: 2px solid transparent; color: #f6f7f8; padding: 6px 14px;
+        border-radius: 999px; font-family: 'IBM Plex Mono', monospace; font-size: 0.9rem; font-weight: 600; cursor: pointer;
+      }
+      .pill.active { background: #bfff00; color: #231f1e; border-color: #231f1e; }
+      .dot { color: #bfff00; font-weight: 700; }
+      .grid { width: min(1040px, 100% - 40px); margin: 32px auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+      .item { border-radius: 20px; border: 2px solid #231f1e; padding: 18px; color: #fff; }
+      @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+      @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="ribbon" title="悬停暂停筛选带"><div class="track" id="track"></div></div>
+    <div class="grid" id="grid"></div>
+    <script>
+      const cats = [
+        { id: 'all', label: '全部作品 all craft' },
+        { id: 'branding', label: '品牌与 IP 形象' },
+        { id: 'systems', label: '设计系统 design systems' },
+        { id: 'packaging', label: '文创贴纸包装' },
+        { id: 'web', label: '趣味网页交互' },
+      ];
+      const works = [
+        { cat: 'branding', bg: '#542EFF', t: 'ACID FLOW 糖果厂立体贴纸组' },
+        { cat: 'systems', bg: '#FF5101', t: 'Bento Play 软胶物理组件库' },
+        { cat: 'packaging', bg: '#086375', t: 'Print Club 四色豆油印社周刊' },
+        { cat: 'web', bg: '#FF0077', t: 'Melon Pop 俏皮动效交互册' },
+      ];
+      let cur = 'all';
+      const track = document.getElementById('track');
+      const grid = document.getElementById('grid');
+      function render() {
+        const seq = [...cats, ...cats, ...cats];
+        track.innerHTML = seq.map((c, i) => `<button type="button" class="pill ${c.id===cur?'active':''}" data-c="${c.id}">${c.label}</button>${i<seq.length-1?'<span class="dot">·</span>':''}`).join('');
+        track.querySelectorAll('.pill').forEach(b => b.addEventListener('click', () => { cur = b.dataset.c; render(); }));
+        const list = cur === 'all' ? works : works.filter(w => w.cat === cur);
+        grid.innerHTML = list.map(w => `<div class="item" style="background:${w.bg}"><strong>${w.t}</strong></div>`).join('');
+      }
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Unboxed Teamspace Tab Switcher + Linked Live Database View</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #ffffff;
+        color: #121211;
+        font-family: 'Inter', 'Noto Sans SC', sans-serif;
+        display: flex;
+        align-items: center;
+        padding: clamp(24px, 5vw, 48px) clamp(18px, 4vw, 44px);
+      }
+      .wrap {
+        width: min(1060px, 100%);
+        margin: 0 auto;
+      }
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+      .head h2 {
+        margin: 0;
+        font-size: clamp(1.5rem, 3vw, 2.25rem);
+        letter-spacing: -0.03em;
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tab {
+        padding: 8px 15px;
+        border-radius: 999px;
+        border: 1px solid rgba(18, 18, 17, 0.12);
+        background: #f6f5f4;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: #5c5b57;
+        cursor: pointer;
+        transition: background-color 0.16s ease, color 0.16s ease;
+      }
+      .tab.is-active {
+        background: #121211;
+        color: #ffffff;
+        border-color: #121211;
+      }
+      .win {
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        border-radius: 16px;
+        border: 1px solid rgba(18, 18, 17, 0.12);
+        overflow: hidden;
+        box-shadow: 0 20px 44px -22px rgba(18, 18, 17, 0.14);
+      }
+      .side {
+        background: #f6f5f4;
+        border-right: 1px solid rgba(18, 18, 17, 0.08);
+        padding: 18px;
+      }
+      .side-title {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        color: #84837d;
+        margin-bottom: 12px;
+      }
+      .side-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 8px;
+        font-size: 0.84rem;
+        color: #363532;
+      }
+      .main {
+        padding: 20px 24px;
+        overflow-x: auto;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.86rem;
+      }
+      th {
+        text-align: left;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.72rem;
+        color: #84837d;
+        padding: 8px 10px 10px;
+        border-bottom: 1px solid rgba(18, 18, 17, 0.1);
+      }
+      td {
+        padding: 12px 10px;
+        border-bottom: 1px solid rgba(18, 18, 17, 0.06);
+      }
+      .pill {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 6px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+      .pill--moss {
+        background: #e7f5ee;
+        color: #16653c;
+      }
+      .pill--amber {
+        background: #fdf3dc;
+        color: #93590d;
+      }
+      .pill--terra {
+        background: #fcebe8;
+        color: #a63424;
+      }
+      @media (max-width: 760px) {
+        .win {
+          grid-template-columns: 1fr;
+        }
+        .side {
+          border-right: 0;
+          border-bottom: 1px solid rgba(18, 18, 17, 0.08);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="head">
+        <div>
+          <h2>每个工种都在同一本结构化工程台账上工作</h2>
+        </div>
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab is-active" data-team="timber">木塔测绘组</button>
+          <button type="button" class="tab" data-team="mural">壁画修复室</button>
+          <button type="button" class="tab" data-team="garden">古典园林组</button>
+          <button type="button" class="tab" data-team="press">测绘出版组</button>
+        </div>
+      </div>
+
+      <section class="win">
+        <aside class="side">
+          <div class="side-title" id="team-name">木塔测绘组 · 页面目录</div>
+          <ul class="side-list" id="team-pages"></ul>
+        </aside>
+
+        <div class="main">
+          <table>
+            <thead>
+              <tr>
+                <th>工程子项 / 任务名</th>
+                <th>负责人</th>
+                <th>实时状态</th>
+                <th>节点标准</th>
+              </tr>
+            </thead>
+            <tbody id="team-rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const TEAMS = {
+        timber: {
+          name: '木塔测绘组 · 14 份页面',
+          pages: ['📐 二层平座斗拱截面', '🪵 东北角柱沉降监测', '📋 传统大木作选材单', '📸 立面高程正射影像'],
+          rows: [
+            ['北面转角三跳华栱应力测校', '张工 / 大木组', '已复核', 'moss', '误差 ≤ 0.4mm'],
+            ['二层明层平座含水率季度抽检', '周匠师', '巡检中', 'amber', '11.4% 合格区间'],
+            ['民国补配椽头白蚁蛀蚀清挖', '王工 / 防腐', '待签章', 'terra', '二级保护部位'],
+          ],
+        },
+        mural: {
+          name: '壁画修复室 · 22 份光谱卷',
+          pages: ['🎨 盛唐青金石显微断面', '🧪 XRF 成分原始图谱', '💧 脱盐敷贴湿度曲线', '📖 季度档案母版库'],
+          rows: [
+            ['第 45 窟西壁起甲颜料固色回贴', '林博士', '已完成', 'moss', '明胶浓度 2.5%'],
+            ['北壁盐析结晶微区拉曼定性', '材料分析组', '化验中', 'amber', '88 点位采样'],
+            ['洞窟恒温湿控风道年度检修', '环境运维', '排期中', 'terra', 'RH 42% 恒定'],
+          ],
+        },
+        garden: {
+          name: '古典园林组 · 9 处假山档案',
+          pages: ['🪨 太湖石叠山受力模型', '🌿 古银杏根系雷达扫描', '💧 曲桥驳岸渗水修复'],
+          rows: [
+            ['主峰叠石拉结铁锔隐蔽加固', '陈匠师', '已完成', 'moss', '无外露现代构件'],
+            ['东侧水榭木桩基础浸水检测', '结构勘察', '检测中', 'amber', '声波探伤正常'],
+            ['青瓦花窗传统灰浆修补配比', '瓦作班组', '待复验', 'terra', '糯米灰浆 1:2.5'],
+          ],
+        },
+        press: {
+          name: '测绘出版组 · 双语编校库',
+          pages: ['🖨️ 1:20 线图矢量制版', '🔤 营造法式术语对照表', '📦 国家图书馆移交清单'],
+          rows: [
+            ['高分辨率点云正射图排版校对', '出版编辑室', '终审过', 'moss', '600 DPI CMYK'],
+            ['中英双语古建名词标准化索引', '学术译校', '校译中', 'amber', '已覆盖 420 词条'],
+            ['竣工全套 PDF/A 长期归档封装', '档案总监', '待签收', 'terra', 'ISO 19005 合规'],
+          ],
+        },
+      };
+
+      function renderTeam(id) {
+        const t = TEAMS[id];
+        document.getElementById('team-name').textContent = t.name;
+        document.getElementById('team-pages').innerHTML = t.pages.map((p) => `<li>${p}</li>`).join('');
+        document.getElementById('team-rows').innerHTML = t.rows
+          .map(
+            ([task, owner, status, tone, spec]) => `
+          <tr>
+            <td><strong>${task}</strong></td>
+            <td style="color:#5c5b57">${owner}</td>
+            <td><span class="pill pill--${tone}">${status}</span></td>
+            <td style="font-family:'IBM Plex Mono',monospace;font-size:0.78rem;color:#5c5b57">${spec}</td>
+          </tr>`
+          )
+          .join('');
+      }
+
+      document.querySelectorAll('[data-team]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-team]').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          renderTeam(btn.dataset.team);
+        });
+      });
+
+      renderTeam('timber');
+    </script>
+  </body>
+</html>

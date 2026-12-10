@@ -9,14 +9,23 @@ function discoverSiteInputs(): Record<string, string> {
     main: path.resolve(__dirname, 'index.html'),
   };
   const sitesDir = path.resolve(__dirname, 'sites');
-  if (!fs.existsSync(sitesDir)) {
-    return inputs;
+  if (fs.existsSync(sitesDir)) {
+    for (const entry of fs.readdirSync(sitesDir, {withFileTypes: true})) {
+      if (!entry.isDirectory()) continue;
+      const htmlPath = path.join(sitesDir, entry.name, 'index.html');
+      if (fs.existsSync(htmlPath)) {
+        inputs[`site-${entry.name}`] = htmlPath;
+      }
+    }
   }
-  for (const entry of fs.readdirSync(sitesDir, {withFileTypes: true})) {
-    if (!entry.isDirectory()) continue;
-    const htmlPath = path.join(sitesDir, entry.name, 'index.html');
-    if (fs.existsSync(htmlPath)) {
-      inputs[`site-${entry.name}`] = htmlPath;
+  const dpDir = path.resolve(__dirname, 'design-points');
+  if (fs.existsSync(dpDir)) {
+    for (const entry of fs.readdirSync(dpDir, {withFileTypes: true})) {
+      if (!entry.isDirectory()) continue;
+      const htmlPath = path.join(dpDir, entry.name, 'index.html');
+      if (fs.existsSync(htmlPath)) {
+        inputs[`dp-${entry.name}`] = htmlPath;
+      }
     }
   }
   return inputs;

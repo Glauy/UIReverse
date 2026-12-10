@@ -1,0 +1,43 @@
+/* ==========================================================================
+   CineBoard 帧迹制片台 — Design Tokens (Notion Paper & Single-Focus DNA)
+   ========================================================================== */
+
+:root {
+  --cb-bg: #ffffff;
+  --cb-paper-warm: #f6f5f4;
+  --cb-paper-soft: #f9f9f8;
+  --cb-ink: #121211;
+  --cb-ink-muted: #5c5b57;
+  --cb-ink-faint: #84837d;
+  --cb-border: rgba(18, 18, 17, 0.09);
+  --cb-border-strong: rgba(18, 18, 17, 0.16);
+
+  /* Single crisp editorial focus hue */
+  --cb-focus: #2557d6;
+  --cb-focus-hover: #1b45b3;
+  --cb-focus-soft: #eef3fe;
+
+  /* Restrained database semantic pills */
+  --cb-moss-bg: #e7f5ee;
+  --cb-moss-ink: #16653c;
+  --cb-amber-bg: #fdf3dc;
+  --cb-amber-ink: #93590d;
+  --cb-terra-bg: #fcebe8;
+  --cb-terra-ink: #a63424;
+
+  --cb-font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --cb-font-serif: 'Newsreader', 'Noto Serif SC', Georgia, serif;
+  --cb-font-mono: 'IBM Plex Mono', monospace;
+
+  --cb-text-h1: clamp(2.55rem, 5.2vw, 4.55rem);
+  --cb-text-h2: clamp(1.8rem, 3.2vw, 2.65rem);
+  --cb-radius-sm: 8px;
+  --cb-radius-md: 12px;
+  --cb-radius-lg: 16px;
+  --cb-radius-pill: 999px;
+  --cb-shadow-win: 0 24px 60px -22px rgba(18, 18, 17, 0.16), 0 4px 16px -4px rgba(18, 18, 17, 0.06);
+  --cb-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --cb-max: 1180px;
+  --cb-gutter: clamp(18px, 3.5vw, 40px);
+}

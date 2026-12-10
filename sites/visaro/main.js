@@ -1,761 +1,869 @@
-const DIAG_ITEMS = [
-  {
-    id: 'clinical',
-    pct: 34,
-    zh: {
-      label: '临床等效性比对路径误选',
-      title: '临床等效性比对路径误选 · 占比 34%',
-      body: '研发早期选用了无法追溯核心结构参数或非同一工作机制的对比器械，导致技术要求与同品种临床评价报告无法闭环。',
-      fix: '在开模前完成同品种比对矩阵与免临床目录核验，平均提前规避 14 周补正等待。',
-    },
-    en: {
-      label: 'Wrong clinical equivalence pathway',
-      title: 'Wrong Clinical Equivalence Pathway · 34%',
-      body: 'Early predicate device selection lacked traceable core parameters or identical mechanism, breaking technical file closure.',
-      fix: 'Validate predicate equivalence matrix and exemption rules before tooling freeze, saving ~14 weeks.',
-    },
-  },
-  {
-    id: 'docs',
-    pct: 28,
-    zh: {
-      label: 'EMC 电磁兼容与安规整改缺项',
-      title: 'EMC 电磁兼容与安规整改缺项 · 占比 28%',
-      body: 'YY 9706.102 与 IEC 60601 辐射抗扰度未在结构定型前摸底，送检退机重新改板造成实验室排队作废。',
-      fix: '引入摸底实验室预扫与 PCB 屏蔽隔离评审，确保正式型检一次性通过。',
-    },
-    en: {
-      label: 'Incomplete EMC & safety test files',
-      title: 'Incomplete EMC & Safety Test Files · 28%',
-      body: 'Skipping IEC 60601 / YY 9706 pre-compliance scans leads to hardware board re-spins and lost test lab slots.',
-      fix: 'Pre-scan shielding and isolation margins prior to formal laboratory submission.',
-    },
-  },
-  {
-    id: 'cyber',
-    pct: 19,
-    zh: {
-      label: '软件网络安全与 SBOM 文档缺失',
-      title: '软件网络安全与 SBOM 文档缺失 · 占比 19%',
-      body: '含算法或联网功能的器械未按新版导则提交第三方组件物料清单（SBOM）、威胁建模与渗透测试报告。',
-      fix: '内置符合 NMPA/FDA 双要求的软件生命周期（IEC 62304）与漏洞追踪模板库。',
-    },
-    en: {
-      label: 'Missing software cybersecurity & SBOM',
-      title: 'Missing Software Cybersecurity & SBOM · 19%',
-      body: 'Connected devices and AI SaMD submissions often fail due to missing threat modeling and third-party SBOM logs.',
-      fix: 'Generate dual NMPA/FDA compliant IEC 62304 lifecycle and vulnerability traceability matrices.',
-    },
-  },
-  {
-    id: 'bio',
-    pct: 14,
-    zh: {
-      label: '生物学评价与灭菌验证周期漏算',
-      title: '生物学评价与灭菌验证周期漏算 · 占比 14%',
-      body: '接触人体组织的耗材未提前并行安排 ISO 10993 浸提试验与 EO 残留老化验证，直接卡死发证进度。',
-      fix: '通过材料化学表征优先豁免部分动物试验，并与型检并行排期。',
-    },
-    en: {
-      label: 'Biocompatibility & sterilization scheduling gaps',
-      title: 'Biocompatibility & Sterilization Gaps · 14%',
-      body: 'Tissue-contact consumables underestimate ISO 10993 extractables and aging timelines, stalling final filing.',
-      fix: 'Leverage chemical characterization waivers and run sterilization validation in parallel.',
-    },
-  },
-  {
-    id: 'queue',
-    pct: 11,
-    zh: {
-      label: '检验排期与补正时限窗口错失',
-      title: '检验排期与补正时限窗口错失 · 占比 11%',
-      body: '错过一年一次的补正回复时限或未锁定省所/国检加急排期，导致项目直接按撤回重新缴费排队。',
-      fix: '专职顾问日历锁控每一个法定倒计时节点，提前 45 天准备发补模拟答辩。',
-    },
-    en: {
-      label: 'Missed lab slots & deficiency deadlines',
-      title: 'Missed Lab Slots & Deadlines · 11%',
-      body: 'Unmonitored statutory response timers or testing lab bottlenecks force full submission restarts.',
-      fix: 'Milestone countdown tracking with pre-booked accredited lab slots and mock deficiency reviews.',
-    },
-  },
-  {
-    id: 'label',
-    pct: 9,
-    zh: {
-      label: '说明书预期用途界定越界',
-      title: '说明书预期用途界定越界 · 占比 9%',
-      body: '市场宣传文案写入了超出临床验证范围的适应症宣称，引发审评中心对安全有效性的追加质询。',
-      fix: '逐句校准 IFU 说明书与产品技术要求指标，精准匹配最低风险适用人群。',
-    },
-    en: {
-      label: 'Overbroad intended use & IFU claims',
-      title: 'Overbroad Intended Use Claims · 9%',
-      body: 'Marketing-driven indications inside IFUs exceed clinical trial scope, triggering extra safety queries.',
-      fix: 'Calibrate indication wording tightly to bench and clinical endpoints prior to filing.',
-    },
-  },
-];
+/* ==========================================================================
+   PULSEPATH MedReg (Visaro Divergence) — Interactive Controller
+   Implements:
+   - Hover-pausable live docket clearance marquee
+   - Interactive 7/10 deficiency root-cause audit updating live remediation card
+   - Scope cards linking directly to pathway filter
+   - 4-Step interactive workflow highlighting signature Step-Green (#7c9a7a)
+   - Click-to-Flip Outcomes Spotlight Card (Founder Quote <-> Clearance Timeline)
+   - Filterable Regulatory Pathway Directory + One-Click Pre-fill into Intake Form
+   - Live Estimated Clearance Window calculator inside Consultation Intake
+   - Smooth 0fr -> 1fr FAQ Accordion & Complete Bilingual Switcher (zh-CN / en)
+   ========================================================================== */
 
-const STEPS = [
-  {
-    num: 'Step 01',
+(() => {
+  const I18N = {
     zh: {
-      title: '分类界定与免临床路径评估',
-      time: '30 分钟 – 3 天',
-      desc: '核对器械管理类别（II/III 类）、锁定最优比对器械或创新特别审查资格，给出清晰时间预算表。',
-      checks: ['产品工作原理与结构组成拆解', 'NMPA / FDA / MDR 三端监管分类比对', '免临床目录与同品种可行性结论'],
+      'brand.name': 'PULSEPATH 脉准',
+      'nav.n1': '发补归因诊断',
+      'nav.n2': '注册门类',
+      'nav.n3': '四步法',
+      'nav.n4': '准入路径库',
+      'nav.n5': '透明报价',
+      'nav.cta': '免费预审评估',
+      'nav.menu': '菜单',
+      'hero.badge': 'ISO 13485 体系认证 · 32 国准入通道 · 始于 2012',
+      'hero.t1': '让重磅器械',
+      'hero.t2': '更早、更稳',
+      'hero.t3': '获批上市。',
+      'hero.sub': '资深法规首席工程师与临床撰稿人全程一对一主导您的 NMPA、FDA 510(k) 与 EU MDR 注册案卷，从源头规避补正停滞与检测返工。',
+      'hero.cta1': '预约 30 分钟免费预审 →',
+      'hero.cta2': '查看四阶段交付法',
+      'hero.accLabel': '覆盖权威监管体系与测试协议',
+      'hero.floatSub': '2026 首轮审评一次放行率',
+      'hero.floatPill': 'CNAS / ISO 13485 合规中',
+      'ticker.head': '实时获批卷宗动态 · 今日更新（悬停可暂停细读）',
+      'prob.eyebrow': '临床与安规发补审计 · The Problem We Solve',
+      'prob.h1': '缺乏首席法规预审时，',
+      'prob.h2': '一次失误',
+      'prob.h3': '往往拖慢商业化 9 个月。',
+      'prob.avoidTitle': '项注册发补原本可在递交前彻底避免',
+      'prob.avoidDesc': '点击右侧任意历史发补主因，查看脉准实验室在立项预审期如何提前工程堵漏。',
+      'scope.eyebrow': '全类别器械覆盖 · What We Handle',
+      'scope.h1': '每一条',
+      'scope.h2': '临床准入赛道',
+      'scope.h3': '皆有专线工程团队。',
+      'app.eyebrow': '关于脉准 · Built on Clearances',
+      'app.h1': '立足真实',
+      'app.h2': '批件与数据，',
+      'app.h3': '而非口头承诺。',
+      'app.here': '工程样机定型，对比器械路径与临床方案尚不明朗',
+      'app.mid': '专属首席引导 →',
+      'app.there': '零发补签发注册证，顺利进入全球医院采购目录',
+      'app.s1': '成功拿证高端器械',
+      'app.s2': '连续合规实战年限',
+      'app.s3': '首轮核准放行率',
+      'app.darkTag': '今日仍有专家预审档期',
+      'app.darkTitle': '预约免费 30 分钟路径预审会',
+      'app.darkSub': '不强推全包合约，先为您坦诚拆解真实现金预算与临床免检窗口。',
+      'app.c1': '坦诚评估主等同器械（Predicate）可对比性',
+      'app.c2': '拆解安规 EMC / 生物相容性排期与官方规费',
+      'app.c3': '默认签署双向保密协议（NDA），图纸零泄露风险',
+      'app.c4': '工作日 12 小时内由分管总监亲自回复',
+      'app.darkBtn': '立即锁定预审席位 →',
+      'trust.t1.h': '控量不求多 · 精密高于吞吐',
+      'trust.t1.d': '每位首席工程师同期仅限主导 4 个三类或创新项目，绝不外包初级写手。',
+      'trust.t2.h': '全链路体系认证',
+      'trust.t2.d': '内部案卷质量严格对齐 ISO 13485:2016 与 IEC 62304 软件生命周期规范。',
+      'trust.t3.h': '单人统筹全生命周期',
+      'trust.t3.d': '没有踢皮球与呼叫中心，同一位工程师陪您走完检验、临床、答辩到拿证。',
+      'steps.eyebrow': '四步交付节奏 · How It Works',
+      'steps.h1': '像研发伴侣般',
+      'steps.h2': '沉稳可控，',
+      'steps.h3': '绝非冷冰冰的外包工单。',
+      'stories.eyebrow': '拿证团队证言 · Clinical Outcomes',
+      'stories.h1': '真实研发团队，',
+      'stories.h2': '真实临床跨越。',
+      'stories.cta': '开启您的拿证案卷 →',
+      'stories.rateKicker': '综合客户满意评分',
+      'stories.rateSub': '累计服务超过 180 家高成长医疗器械与 AI 诊断创新企业',
+      'routes.eyebrow': '全球准入路径数据库 · Regulatory Pathways',
+      'routes.h1': '检索您的目标市场与',
+      'routes.h2': '最优审评通道。',
+      'contact.eyebrow': '立即启动预审 · Free 30-Min Consultation',
+      'contact.h1': '每一张批件，',
+      'contact.h2': '都始于一次',
+      'contact.h3': '深度技术对话。',
+      'contact.hours': '周一至周五 · 09:00–18:30 (CST) · 专家直连',
+      'contact.sla': '工作日 12 小时内寄出书面路径与周期初评',
+      'contact.addrTitle': '苏州生物医药产业园 B2 / 波士顿 Kendall 实验室',
+      'contact.addrSub': '支持样机线下预检对接与线上加密审阅',
+      'contact.formTitle': '预约专属合规预审评估',
+      'form.name': '姓名 / 研发负责人*',
+      'form.namePh': '例如：张工 / 首席医学官',
+      'form.email': '企业邮箱*',
+      'form.market': '目标注册法规市场*',
+      'form.type': '器械技术分类*',
+      'form.stage': '当前研发与检验进展*',
+      'form.notes': '器械适应症与核心壁垒简述',
+      'form.notesPh': '简述适用人群、主要能量形式或拟对比的已上市同类器械...',
+      'form.submit': '提交预审并生成 NDA 回执 →',
+      'price.eyebrow': '透明阶梯服务费 · Pricing',
+      'price.h1': '结构清晰透明，',
+      'price.h2': '无隐形追加费。',
+      'price.t1.tag': '案卷自申预审版',
+      'price.t1.name': 'Essentials 差距诊断',
+      'price.t1.desc': '适合已有成熟法规专员、需独立外部专家对注册卷宗逐页“红队”审阅的团队。',
+      'price.t1.unit': '/ 单个注册案',
+      'price.t1.f1': '主等同器械对比表精校',
+      'price.t1.f2': '安规及软件文档缺陷清单',
+      'price.t1.f3': '官方发补模拟提问演练',
+      'price.cta': '选择此方案',
+      'price.t2.tag': '主推全托管 · 从样机到批件',
+      'price.t2.name': 'Full Clearance 全流程托管',
+      'price.t2.desc': '首席工程师统筹送检对接、英文/中文核心卷宗撰稿、官方系统递交及专家审评会陪答。',
+      'price.t2.unit': '/ 全周期单通道',
+      'price.t2.f1': 'EMC / 生物相容性实验室陪检统筹',
+      'price.t2.f2': '全套技术文件 / CER / IFU 原创撰写',
+      'price.t2.f3': 'NMPA eRPS / FDA eSTAR 直接递交托管',
+      'price.t2.f4': '无限次发补响应直至下发正式注册证',
+      'price.ctaFeat': '预约全托管预审 →',
+      'price.t3.tag': '多国同步扩张 · 中美欧并行',
+      'price.t3.name': 'Global Parallel 并行护航',
+      'price.t3.desc': '一套标准化动物/临床前母本数据同时支撑 FDA 510(k)、EU MDR 与 NMPA 审评，消除重复测试。',
+      'price.t3.unit': '/ 双市场统筹',
+      'price.t3.f1': '中美欧三地兼容性测试矩阵设计',
+      'price.t3.f2': 'ISO 13485 体系与海外工厂飞检辅导',
+      'price.t3.f3': '驻美 / 驻欧法规代表 (US Agent / EC Rep)',
+      'faq.eyebrow': '常见疑虑解答 · FAQs',
+      'faq.title': '工程与临床负责人的高频问题',
+      'bottom.tag': '启动您的注册路线图 · 420+ 器械已获批',
+      'bottom.t1': '让专业合规团队接管繁文缛节，',
+      'bottom.t2': '专注您的核心医工创新。',
+      'bottom.cta': '立即预约免费预审 →',
+      'footer.about': '始自 2012 年，专注于有源手术器械、微创植入耗材与 AI 医疗软件（SaMD）的全球临床与法规加速落地。',
+      'footer.c1': '站点导航',
+      'footer.c2': '主力准入通道',
+      'footer.c3': '联络中心',
+      'footer.copy': '© 2026 PULSEPATH MedReg · 仅作跨界体验重构研究示例',
+      'footer.report': '查看逆向设计分析报告 →'
     },
     en: {
-      title: 'Classification & Clinical Pathway Scoping',
-      time: '30 min – 3 days',
-      desc: 'Confirm device risk class, select optimal predicate device or breakthrough pathway, and map realistic budgets.',
-      checks: ['Mechanism & engineering breakdown', 'NMPA / FDA / MDR classification mapping', 'Clinical exemption & predicate feasibility'],
-    },
-  },
-  {
-    num: 'Step 02',
-    zh: {
-      title: '技术要求定稿与型式检验陪跑',
-      time: '4 – 8 周',
-      desc: '编写可落地的产品技术要求（PTR），组织摸底预检与实验室排期，消灭电磁兼容和软件文档退检。',
-      checks: ['产品技术要求与检验项目锁定', 'EMC / 安规预扫摸底整改支持', 'IEC 62304 软件与网络安全文档归档'],
-    },
-    en: {
-      title: 'PTR Authoring & Lab Testing Execution',
-      time: '4 – 8 weeks',
-      desc: 'Draft actionable product technical requirements, run EMC/safety pre-scans, and manage accredited lab queues.',
-      checks: ['PTR specifications & test method lock', 'EMC & safety pre-compliance tuning', 'IEC 62304 & cybersecurity dossier build'],
-    },
-  },
-  {
-    num: 'Step 03',
-    zh: {
-      title: '注册卷宗递交与体系核查答辩',
-      time: '6 – 14 周',
-      desc: '提交电子申报（eRPS / eSTAR），陪同质量管理体系现场核查，并由前审评专家撰写专业发补答辩回复。',
-      checks: ['eRPS / eSTAR 电子卷宗零差错递交', 'ISO 13485 / GMP 生产体系核查预演', '审评发补通知逐条技术答辩'],
-    },
-    en: {
-      title: 'eRPS / eSTAR Filing & QMS Audit Defense',
-      time: '6 – 14 weeks',
-      desc: 'Submit structured electronic dossiers, prepare your cleanroom for QMS inspection, and author deficiency replies.',
-      checks: ['Zero-defect eRPS / eSTAR compilation', 'ISO 13485 & GMP mock inspection', 'Point-by-point technical deficiency response'],
-    },
-  },
-  {
-    num: 'Step 04',
-    zh: {
-      title: '获证放行与多国联报扩展',
-      time: '持续伴跑',
-      desc: '拿到注册证后同步建立上市后警戒（PMS）、UDI 赋码，并基于已有技术文件快速复用至海外市场。',
-      checks: ['UDI 唯一标识合规赋码上线', '上市后定期安全性更新报告（PSUR）', '基于已有卷宗低成本扩展东南亚/欧洲市场'],
-    },
-    en: {
-      title: 'Clearance & Multi-Market Expansion',
-      time: 'Ongoing',
-      desc: 'Launch compliant UDI labeling, establish post-market surveillance, and repurpose core files for global rollout.',
-      checks: ['UDI registry & label compliance', 'PSUR & post-market vigilance setup', 'Rapid dossier reuse across APAC & EU'],
-    },
-  },
-];
+      'brand.name': 'PULSEPATH MedReg',
+      'nav.n1': 'Refusal Audit',
+      'nav.n2': 'Device Scope',
+      'nav.n3': 'How It Works',
+      'nav.n4': 'Pathways',
+      'nav.n5': 'Pricing',
+      'nav.cta': 'Free Pre-Check',
+      'nav.menu': 'Menu',
+      'hero.badge': 'ISO 13485 Certified · 32 Regulatory Jurisdictions · Est. 2012',
+      'hero.t1': 'Your device path to',
+      'hero.t2': 'clearance',
+      'hero.t3': 'made certain.',
+      'hero.sub': 'One dedicated principal regulatory engineer from your first predicate check to agency approval across NMPA, FDA 510(k), and EU MDR.',
+      'hero.cta1': 'Book 30-Min Pre-Check →',
+      'hero.cta2': 'How Our Process Works',
+      'hero.accLabel': 'Accredited Across Major Jurisdictions & Standards',
+      'hero.floatSub': '2026 First-Cycle Clearance Rate',
+      'hero.floatPill': 'ISO 13485 Audited',
+      'ticker.head': 'Live cleared dossiers · Updated today (Hover to pause)',
+      'prob.eyebrow': 'The Problem We Solve · Pre-Submission Audit',
+      'prob.h1': 'Without principal review,',
+      'prob.h2': 'one mistake',
+      'prob.h3': 'delays commercialization by 9 months.',
+      'prob.avoidTitle': 'major deficiency notices could be prevented upfront',
+      'prob.avoidDesc': 'Select any root-cause row on the right to inspect PulsePath’s pre-submission engineering fix.',
+      'scope.eyebrow': 'What We Handle · Engineering Verticals',
+      'scope.h1': 'Every',
+      'scope.h2': 'regulatory pathway,',
+      'scope.h3': 'staffed by domain specialists.',
+      'app.eyebrow': 'About PulsePath · Built on Clearances',
+      'app.h1': 'Built on',
+      'app.h2': 'clearances,',
+      'app.h3': 'not sales promises.',
+      'app.here': 'Prototype frozen, unclear predicate equivalence or bench gaps',
+      'app.mid': 'Principal guidance →',
+      'app.there': 'Cleared cleanly into hospital formularies worldwide',
+      'app.s1': 'Cleared Devices',
+      'app.s2': 'Active Years',
+      'app.s3': 'First-Cycle Rate',
+      'app.darkTag': 'Pre-Check Slots Open Today',
+      'app.darkTitle': 'Book a free 30-minute route scoping session',
+      'app.darkSub': 'Honest technical feedback before locking lab testing budgets.',
+      'app.c1': 'Honest predicate & substantial equivalence viability audit',
+      'app.c2': 'Exact EMC, biocompatibility & official agency fee timeline',
+      'app.c3': 'Mutual NDA active from minute one—zero IP exposure',
+      'app.c4': 'Written response from a principal engineer within 12 hours',
+      'app.darkBtn': 'Lock Your Pre-Check Slot →',
+      'trust.t1.h': 'Precision over volume',
+      'trust.t1.d': 'Principal leads cap active Class III programs at 4 concurrent builds.',
+      'trust.t2.h': 'ISO 13485 Governed',
+      'trust.t2.d': 'Every dossier follows IEC 62304, ISO 14971, and QSR/MDR templates.',
+      'trust.t3.h': 'One Engineer, Start to Seal',
+      'trust.t3.d': 'Zero call centers or rotating coordinators—continuous case ownership.',
+      'steps.eyebrow': 'How It Works · Four Clear Gates',
+      'steps.h1': 'Clearance support that feels',
+      'steps.h2': 'calibrated,',
+      'steps.h3': 'never chaotic.',
+      'stories.eyebrow': 'Client Outcomes · Real Hardware Shipped',
+      'stories.h1': 'Real MedTech teams,',
+      'stories.h2': 'real market access.',
+      'stories.cta': 'Start Your Dossier →',
+      'stories.rateKicker': 'Verified Sponsor Rating',
+      'stories.rateSub': 'Trusted by 180+ surgical hardware, implant, and AI SaMD innovators',
+      'routes.eyebrow': 'Global Regulatory Directory · Filter by Market',
+      'routes.h1': 'Inspect every',
+      'routes.h2': 'clearance pathway.',
+      'contact.eyebrow': 'Start With a Technical Review · 30 Min Free',
+      'contact.h1': 'Every certificate',
+      'contact.h2': 'starts with a',
+      'contact.h3': 'precise conversation.',
+      'contact.hours': 'Mon–Fri · 09:00–18:30 (CST) · Direct Principal Desk',
+      'contact.sla': 'Written pathway scoping sent within 12 business hours',
+      'contact.addrTitle': 'Suzhou BioBay Lab B2 / Boston Kendall Suite',
+      'contact.addrSub': 'Bench hardware pre-inspection & encrypted eSTAR room',
+      'contact.formTitle': 'Schedule Your Free Scoping Review',
+      'form.name': 'Full Name / R&D Lead*',
+      'form.namePh': 'e.g. Dr. Lin / VP of Regulatory',
+      'form.email': 'Work Email*',
+      'form.market': 'Target Market*',
+      'form.type': 'Device Technology*',
+      'form.stage': 'Current Lab Stage*',
+      'form.notes': 'Indications & Predicate Summary',
+      'form.notesPh': 'Brief summary of intended use, energy source, or target predicate device...',
+      'form.submit': 'Generate NDA Scoping Brief →',
+      'price.eyebrow': 'Pricing · Transparent Retainers',
+      'price.h1': 'Clear milestones, zero',
+      'price.h2': 'billing surprises.',
+      'price.t1.tag': 'Red-Team Review',
+      'price.t1.name': 'Essentials Dossier Audit',
+      'price.t1.desc': 'Ideal for internal QA teams seeking senior agency-level red-lining prior to upload.',
+      'price.t1.unit': '/ dossier',
+      'price.t1.f1': 'Predicate equivalence matrix verification',
+      'price.t1.f2': 'EMC / IEC 62304 gap & labeling inspection',
+      'price.t1.f3': 'Simulated reviewer RTA question drill',
+      'price.cta': 'Select Audit Plan',
+      'price.t2.tag': 'Most Selected · Full Ownership',
+      'price.t2.name': 'Full Clearance Turnkey',
+      'price.t2.desc': 'Principal lead coordinates certified lab testing, authors full CER/STED dossiers, submits eSTAR/eRPS, and handles all agency Q&As.',
+      'price.t2.unit': '/ single market',
+      'price.t2.f1': 'EMC & biocompatibility lab coordination',
+      'price.t2.f2': 'End-to-end technical file, CER & IFU authoring',
+      'price.t2.f3': 'Direct eSTAR / NMPA eRPS filing management',
+      'price.t2.f4': 'Unlimited RTA & deficiency responses until cleared',
+      'price.ctaFeat': 'Start Full Clearance →',
+      'price.t3.tag': 'Multi-Jurisdiction Sync',
+      'price.t3.name': 'Global Parallel Track',
+      'price.t3.desc': 'Single harmonized preclinical test protocol feeding FDA 510(k), EU MDR, and NMPA simultaneously.',
+      'price.t3.unit': '/ dual market',
+      'price.t3.f1': 'Harmonized bench protocol avoiding re-testing',
+      'price.t3.f2': 'ISO 13485 QMS & factory mock audit',
+      'price.t3.f3': 'US Agent & EU Authorized Representative setup',
+      'faq.eyebrow': 'Frequently Asked Questions',
+      'faq.title': 'Technical answers before you commit.',
+      'bottom.tag': '420+ Clearances Delivered · Next Window Open',
+      'bottom.t1': 'Focus on engineering breakthroughs,',
+      'bottom.t2': 'we’ll carry the submission.',
+      'bottom.cta': 'Book Free Pre-Check →',
+      'footer.about': 'Accelerating active surgical systems, implants, and AI SaMD clearances across NMPA, FDA, and EU MDR since 2012.',
+      'footer.c1': 'Navigation',
+      'footer.c2': 'Core Pathways',
+      'footer.c3': 'Direct Desk',
+      'footer.copy': '© 2026 PULSEPATH MedReg · Divergent UI Research Study',
+      'footer.report': 'Read Reverse-Engineering Report →'
+    }
+  };
 
-const PATHWAYS = [
-  {
-    cat: 'nmpa',
-    rate: '97%',
-    zh: {
-      badge: '中国 NMPA',
-      title: '三类有源医疗器械注册',
-      desc: '覆盖手术能量设备、内窥镜摄像系统与高频精密主机，含同品种比对与创新特别审查通道规划。',
-      time: '6 – 9 个月',
-    },
-    en: {
-      badge: 'China NMPA',
-      title: 'Class III Active Device Filing',
-      desc: 'End-to-end registration for surgical energy units and endoscopic systems, including predicate evaluation.',
-      time: '6 – 9 months',
-    },
-  },
-  {
-    cat: 'fda',
-    rate: '98%',
-    zh: {
-      badge: '美国 FDA',
-      title: 'FDA 510(k) 实质等同清关',
-      desc: '包含 Pre-Sub 官方沟通会、Predicate 比对矩阵构建与 eSTAR 电子数据包全套撰写递交。',
-      time: '4 – 6 个月',
-    },
-    en: {
-      badge: 'US FDA',
-      title: 'FDA 510(k) Clearance',
-      desc: 'Q-Sub agency meeting orchestration, predicate comparison matrix, and full eSTAR submission package.',
-      time: '4 – 6 months',
-    },
-  },
-  {
-    cat: 'samd',
-    rate: '96%',
-    zh: {
-      badge: 'AI / SaMD',
-      title: 'AI 辅助诊断软件与数字疗法',
-      desc: '针对医学影像 AI、深度学习辅诊算法的数据集偏倚评估、软件版本控制与 PCCP 变更计划。',
-      time: '5 – 7 个月',
-    },
-    en: {
-      badge: 'AI / SaMD',
-      title: 'AI Diagnostics & Digital Therapeutics',
-      desc: 'Algorithm bias evaluation, dataset governance, IEC 62304 documentation, and PCCP lifecycle planning.',
-      time: '5 – 7 months',
-    },
-  },
-  {
-    cat: 'mdr',
-    rate: '95%',
-    zh: {
-      badge: '欧盟 MDR',
-      title: 'EU MDR CE 技术文件与 CER 认证',
-      desc: '对接 BSI / TÜV 南德等公告机构，全流程编写 GSPR 核对表、CER 临床评估与 PMS 警戒系统。',
-      time: '7 – 11 个月',
-    },
-    en: {
-      badge: 'EU MDR',
-      title: 'EU MDR Technical File & CER',
-      desc: 'Notified Body coordination (BSI / TÜV), GSPR checklists, Clinical Evaluation Reports, and PMS rollout.',
-      time: '7 – 11 months',
-    },
-  },
-  {
-    cat: 'nmpa',
-    rate: '99%',
-    zh: {
-      badge: '快速准入',
-      title: 'NMPA 二类免临床通道',
-      desc: '精准比对国家免临床目录，快速锁定省级药监局优先审评窗口与检测绿色通道。',
-      time: '3 – 4.5 个月',
-    },
-    en: {
-      badge: 'Fast Track',
-      title: 'Class II Clinical-Exempt Route',
-      desc: 'Exempt catalog alignment, provincial NMPA fast-track filing, and accelerated lab test scheduling.',
-      time: '3 – 4.5 months',
-    },
-  },
-  {
-    cat: 'fda',
-    rate: '94%',
-    zh: {
-      badge: '日本 / 亚太',
-      title: 'PMDA 与新加坡 HSA 互认直通',
-      desc: '利用已获 FDA 510(k) 或 CE 批准背书，走 HSA 加速通道最快 8 周完成亚太商业化准入。',
-      time: '2 – 4 个月',
-    },
-    en: {
-      badge: 'APAC Fast-Track',
-      title: 'Japan PMDA & Singapore HSA',
-      desc: 'Leverage existing FDA or CE approvals via HSA abridged pathways for rapid APAC market entry.',
-      time: '2 – 4 months',
-    },
-  },
-];
-
-const I18N = {
-  zh: {
-    'nav.hub': '← 返回合集',
-    'nav.brand': 'PULSEPATH 脉准',
-    'nav.diagnosis': '发补诊断',
-    'nav.pathways': '注册路径',
-    'nav.process': '四步流转',
-    'nav.cases': '获批实录',
-    'nav.cta': '免费路线评估',
-    'hero.kicker': 'ISO 13485 · NMPA · FDA 510(k) · EU MDR · 覆盖 32 国临床准入',
-    'hero.titleLead': '让精密医疗创新，更快抵达',
-    'hero.titleAccent': '合法上市',
-    'hero.subtitle':
-      '从第一份分类界定问询到最终拿到注册证，一位资深前审评背景顾问全程统筹，告别外包层层转包、重复型检返工与动辄半年的发补延误。',
-    'hero.primaryCta': '预约 30 分钟路线预审',
-    'hero.secondaryCta': '查看四步取证流转',
-    'hero.proof1': ' 首次发补通过率 (2026)',
-    'hero.proof2': ' 获批三类与 FDA 证照',
-    'hero.proof3': '支持创新器械绿色通道',
-    'ticker.label': '近期真实放行卷宗 · 今日同步更新（悬停暂停细读）',
-    'ticker.c1': '微创腔镜超声刀 · NMPA 三类',
-    'ticker.t1': '11 周获批',
-    'ticker.c2': 'AI 眼底筛查软件 · FDA 510(k)',
-    'ticker.t2': '9 周获批',
-    'ticker.c3': '可降解镁合金骨钉 · EU MDR',
-    'ticker.t3': '14 周获批',
-    'ticker.c4': '便携式脑电监测仪 · 日本 PMDA',
-    'ticker.t4': '10 周获批',
-    'ticker.c5': '连续动态血糖传感器 · 新加坡 HSA',
-    'ticker.t5': '7 周获批',
-    'ticker.status': '✓ 已发证',
-    'diag.kicker': '01 · 退审与发补归因诊断',
-    'diag.titleLead': '缺少专业前置把关，走错一步就会耽误',
-    'diag.titleAccent': '数月研发周期',
-    'diag.statCaption': '首次发补或撤回的注册申请本可提前规避',
-    'diag.fixLabel': '脉准预审对策：',
-    'diag.cta': '自测我的合规风险项',
-    'bridge.kicker': '02 · 以终为始的注册陪伴',
-    'bridge.titleLead': '用真实',
-    'bridge.titleAccent': '获批结果',
-    'bridge.titleTail': '说话，而非空头承诺',
-    'bridge.here': '工程样机定型，标准与临床路线尚不清晰',
-    'bridge.mid': '脉准全程督办',
-    'bridge.there': '一次拿证放行，进院与出海销售合法合规',
-    'bridge.m1': '累计服务企业',
-    'bridge.m2': '审评实战沉淀',
-    'bridge.m3': '首次递交获批率',
-    'consult.kicker': '1 对 1 预审对话',
-    'consult.title': '预约 30 分钟合规路线诊断',
-    'consult.b1': '30 分钟深度对表，无需签署任何预付款协议',
-    'consult.b2': '直接判定产品管理类别与临床豁免可行性',
-    'consult.b3': '给出透明的检验机构排队周期与法规预算清单',
-    'consult.b4': '严格签署双向 NDA，图纸与算法架构绝对保密',
-    'consult.cta': '立即预约技术预审席位',
-    'consult.sla': '通常在 12 工作小时内由专职主审顾问联系',
-    'proc.kicker': '03 · 透明可控的四步流转',
-    'proc.titleLead': '精准而有温度的',
-    'proc.titleAccent': '全周期伴跑',
-    'path.kicker': '04 · 全球主要市场准入路径库',
-    'path.titleLead': '为你的器械找到最稳妥的',
-    'path.titleAccent': '注册通道',
-    'cases.kicker': '05 · 客户实证卷宗',
-    'cases.titleLead': '真实拿证团队的',
-    'cases.titleAccent': '时间与结果',
-    'cases.rating': '4.9 / 5.0 · 基于 310+ 家合作医疗研发机构实名反馈',
-    'calc.kicker': '06 · 在线取证周期与风险自测',
-    'calc.title': '估算你的合规时间窗与关键卡点',
-    'calc.qClass': '1. 器械或软件属性',
-    'calc.qMarket': '2. 优先申报市场',
-    'calc.qStage': '3. 当前研发阶段',
-    'calc.resLabel': '预计合规交付周期',
-    'form.title': '提交产品简况，预约前审评顾问 1 对 1 预审',
-    'form.subtitle': '我们将根据你选择的申报市场与产品分类，附带发送对应模板的《预审技术资料核查清单》。',
-    'form.name': '联系人与职务',
-    'form.email': '工作邮箱或电话',
-    'form.device': '器械预期用途与核心痛点',
-    'form.submit': '提交并锁定 30 分钟免费预审',
-    'footer.note': '基于 Visaro 视觉语法与诊断交互体系的跨领域合规服务原型',
-  },
-  en: {
-    'nav.hub': '← Back to Hub',
-    'nav.brand': 'PULSEPATH',
-    'nav.diagnosis': 'Risk Audit',
-    'nav.pathways': 'Pathways',
-    'nav.process': 'How It Works',
-    'nav.cases': 'Approvals',
-    'nav.cta': 'Free Scoping Call',
-    'hero.kicker': 'ISO 13485 · NMPA · FDA 510(k) · EU MDR · 32 Regulatory Jurisdictions',
-    'hero.titleLead': 'Your shortest path to ',
-    'hero.titleAccent': 'market clearance',
-    'hero.subtitle':
-      'One dedicated former-reviewer regulatory lead from first classification check to final certificate—eliminating agency handoffs, repeated lab testing, and avoidable 6-month deficiencies.',
-    'hero.primaryCta': 'Book 30-Min Pre-Audit',
-    'hero.secondaryCta': 'See 4-Step Process',
-    'hero.proof1': ' First-Cycle Clearance (2026)',
-    'hero.proof2': ' Approved Class III & FDA Certificates',
-    'hero.proof3': 'Breakthrough Fast-Track Ready',
-    'ticker.label': 'Live Cleared Dossiers · Updated Today (Hover to pause)',
-    'ticker.c1': 'Ultrasonic Scalpel · NMPA Class III',
-    'ticker.t1': '11 wks approved',
-    'ticker.c2': 'AI Fundus Triage SaMD · FDA 510(k)',
-    'ticker.t2': '9 wks approved',
-    'ticker.c3': 'Bioresorbable Mg Anchor · EU MDR',
-    'ticker.t3': '14 wks approved',
-    'ticker.c4': 'Portable EEG Monitor · Japan PMDA',
-    'ticker.t4': '10 wks approved',
-    'ticker.c5': 'Continuous Glucose Sensor · HSA',
-    'ticker.t5': '7 wks approved',
-    'ticker.status': '✓ Cleared',
-    'diag.kicker': '01 · Root-Cause Refusal Audit',
-    'diag.titleLead': 'Without specialist guidance, one blind spot costs ',
-    'diag.titleAccent': 'months of R&D',
-    'diag.statCaption': 'Initial regulatory rejections could be avoided upfront',
-    'diag.fixLabel': 'Pulsepath Fix: ',
-    'diag.cta': 'Run Readiness Self-Check',
-    'bridge.kicker': '02 · Built on Clearances',
-    'bridge.titleLead': 'Built on real ',
-    'bridge.titleAccent': 'approvals',
-    'bridge.titleTail': ', not promises',
-    'bridge.here': 'Prototype frozen; classification & clinical strategy uncertain',
-    'bridge.mid': 'Dedicated Lead',
-    'bridge.there': 'Cleared certificates & compliant global commercialization',
-    'bridge.m1': 'MedTech Clients',
-    'bridge.m2': 'Active Years',
-    'bridge.m3': 'First-Cycle Rate',
-    'consult.kicker': '1-on-1 Pre-Audit',
-    'consult.title': 'Book a free 30-min scoping consultation',
-    'consult.b1': '30 minutes, zero retainer commitment required',
-    'consult.b2': 'Honest classification & clinical-exemption verdict',
-    'consult.b3': 'Transparent test-lab timeline & regulatory cost estimate',
-    'consult.b4': 'Mutual NDA executed prior to reviewing engineering files',
-    'consult.cta': 'Reserve Your Scoping Call',
-    'consult.sla': 'Usually replies within 12 business hours',
-    'proc.kicker': '03 · How It Works',
-    'proc.titleLead': 'Guidance that feels ',
-    'proc.titleAccent': 'accountable',
-    'path.kicker': '04 · Global Pathways Directory',
-    'path.titleLead': 'Find the exact ',
-    'path.titleAccent': 'regulatory route',
-    'cases.kicker': '05 · Verified Outcomes',
-    'cases.titleLead': 'Real teams, ',
-    'cases.titleAccent': 'real clearances',
-    'cases.rating': '4.9 / 5.0 · Based on 310+ verified hardware & SaMD teams',
-    'calc.kicker': '06 · Clearance Timeline Estimator',
-    'calc.title': 'Estimate your delivery window & top bottleneck',
-    'calc.qClass': '1. Device / Software Profile',
-    'calc.qMarket': '2. Priority Market',
-    'calc.qStage': '3. Current Engineering Stage',
-    'calc.resLabel': 'Estimated Clearance Window',
-    'form.title': 'Submit device brief for a 1-on-1 regulatory pre-audit',
-    'form.subtitle': 'Receive a tailored pre-submission checklist matching your target market and risk class.',
-    'form.name': 'Name & Role',
-    'form.email': 'Work Email / Phone',
-    'form.device': 'Device Mechanism & Key Hurdle',
-    'form.submit': 'Lock 30-Min Free Pre-Audit',
-    'footer.note': 'Cross-domain regulatory clearance studio diverging from Visaro UX mechanics',
-  },
-};
-
-let lang = 'zh';
-let activeDiagId = DIAG_ITEMS[0].id;
-let activeStepIdx = 0;
-let activePathFilter = 'all';
-let calcState = { devClass: 'class2', market: 'nmpa', stage: 'proto' };
-
-function renderDiag() {
-  const container = document.getElementById('diagList');
-  if (!container) return;
-  const isZh = lang === 'zh';
-
-  container.innerHTML = DIAG_ITEMS.map((item) => {
-    const active = item.id === activeDiagId;
-    const label = isZh ? item.zh.label : item.en.label;
-    return `
-      <button
-        type="button"
-        data-diag="${item.id}"
-        role="option"
-        aria-selected="${active}"
-        class="w-full cursor-pointer rounded-[14px] border p-4 text-left transition-colors ${
-          active
-            ? 'border-[var(--vp-accent)] bg-[var(--vp-accent-soft)]'
-            : 'border-[var(--vp-border)] bg-[var(--vp-canvas)] hover:border-[var(--vp-border-strong)]'
-        }"
-      >
-        <div class="flex items-center justify-between gap-4 text-sm font-semibold text-[var(--vp-ink)]">
-          <span>${label}</span>
-          <span class="font-mono-vp text-sm font-bold ${active ? 'text-[var(--vp-accent)]' : 'text-[var(--vp-ink-muted)]'}">${item.pct}%</span>
-        </div>
-        <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[var(--vp-border)]">
-          <div
-            class="vp-bar-fill h-full rounded-full ${active ? 'bg-[var(--vp-accent)]' : 'bg-[var(--vp-ink)]/45'}"
-            style="width: ${Math.min(100, item.pct * 2.4)}%"
-          ></div>
-        </div>
-      </button>
-    `;
-  }).join('');
-
-  const current = DIAG_ITEMS.find((i) => i.id === activeDiagId) ?? DIAG_ITEMS[0];
-  const copy = isZh ? current.zh : current.en;
-  document.getElementById('diagSelectedTitle').textContent = copy.title;
-  document.getElementById('diagSelectedBody').textContent = copy.body;
-  document.getElementById('diagSelectedFix').textContent = copy.fix;
-
-  container.querySelectorAll('[data-diag]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeDiagId = btn.dataset.diag;
-      renderDiag();
-    });
-  });
-}
-
-function renderProcess() {
-  const tabsEl = document.getElementById('stepTabs');
-  const panelEl = document.getElementById('stepDetailPanel');
-  if (!tabsEl || !panelEl) return;
-  const isZh = lang === 'zh';
-
-  tabsEl.innerHTML = STEPS.map((step, i) => {
-    const active = i === activeStepIdx;
-    const copy = isZh ? step.zh : step.en;
-    return `
-      <button
-        type="button"
-        data-step="${i}"
-        role="tab"
-        aria-selected="${active}"
-        class="w-full cursor-pointer rounded-[16px] border p-4 text-left transition-colors ${
-          active
-            ? 'border-[var(--vp-ink)] bg-[var(--vp-ink)] text-white'
-            : 'border-[var(--vp-border)] bg-[var(--vp-canvas)] text-[var(--vp-ink)] hover:border-[var(--vp-border-strong)]'
-        }"
-      >
-        <div class="flex items-center justify-between text-xs font-mono-vp ${active ? 'text-[var(--vp-accent)]' : 'text-[var(--vp-ink-subtle)]'}">
-          <span>${step.num}</span>
-          <span>${copy.time}</span>
-        </div>
-        <div class="mt-1.5 text-sm font-bold">${copy.title}</div>
-      </button>
-    `;
-  }).join('');
-
-  const cur = STEPS[activeStepIdx];
-  const copy = isZh ? cur.zh : cur.en;
-  panelEl.innerHTML = `
-    <div class="flex items-center justify-between gap-4 border-b border-[var(--vp-border)] pb-4">
-      <span class="font-mono-vp text-xs font-semibold text-[var(--vp-accent)]">${cur.num} · ${copy.time}</span>
-      <span class="font-mono-vp text-xs text-[var(--vp-sage)]">${isZh ? '全阶段可追溯交付物' : 'Traceable Deliverables'}</span>
-    </div>
-    <h3 class="mt-5 text-2xl font-extrabold text-[var(--vp-ink)]">${copy.title}</h3>
-    <p class="mt-3 text-sm leading-relaxed text-[var(--vp-ink-muted)]">${copy.desc}</p>
-    <div class="mt-6 space-y-2.5 border-t border-[var(--vp-border)] pt-5">
-      ${copy.checks
-        .map(
-          (c, idx) => `
-          <div class="flex items-center gap-3 text-sm text-[var(--vp-ink)]">
-            <span class="font-mono-vp text-xs font-bold text-[var(--vp-sage)]">0${idx + 1}</span>
-            <span>${c}</span>
-          </div>`
-        )
-        .join('')}
-    </div>
-  `;
-
-  tabsEl.querySelectorAll('[data-step]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeStepIdx = Number(btn.dataset.step);
-      renderProcess();
-    });
-  });
-}
-
-function renderPathways() {
-  const filtersEl = document.getElementById('pathwayFilters');
-  const gridEl = document.getElementById('pathwayGrid');
-  if (!filtersEl || !gridEl) return;
-  const isZh = lang === 'zh';
-
-  const filterDefs = [
-    { id: 'all', zh: '全部通道', en: 'All' },
-    { id: 'nmpa', zh: '中国 NMPA', en: 'China NMPA' },
-    { id: 'fda', zh: 'FDA / 亚太', en: 'FDA & APAC' },
-    { id: 'samd', zh: 'AI / 数字疗法', en: 'AI & SaMD' },
-    { id: 'mdr', zh: '欧盟 MDR', en: 'EU MDR' },
+  const DOCKETS = [
+    { nameZh: 'LumenEndo 4K 荧光内窥镜 · NMPA 三类', nameEn: 'LumenEndo 4K Scope · NMPA III', timeZh: '11 周 · 零发补获批', timeEn: '11 wks · Cleared', status: 'APPROVED' },
+    { nameZh: 'CardioPulse AI 房颤软件 · FDA 510(k)', nameEn: 'CardioPulse AI SaMD · FDA 510(k)', timeZh: '98 天 · E-STAR 放行', timeEn: '98d · Cleared', status: 'CLEARED' },
+    { nameZh: 'VascuStent 可降解冠脉支架 · EU MDR', nameEn: 'VascuStent Bio-Scaffold · EU MDR', timeZh: 'NB 终审通过', timeEn: 'NB Signed Off', status: 'CERTIFIED' },
+    { nameZh: 'NeuroAblate 脉冲消融主机 · 创新通道', nameEn: 'NeuroAblate PFA Console · Priority', timeZh: '特别审评准入', timeEn: 'Priority Granted', status: 'PRIORITY' },
+    { nameZh: 'OptiRetina 眼底辅助筛查 · De Novo', nameEn: 'OptiRetina AI Triage · De Novo', timeZh: '首创无对照获批', timeEn: 'De Novo Granted', status: 'CLEARED' }
   ];
 
-  filtersEl.innerHTML = filterDefs
-    .map((f) => {
-      const active = f.id === activePathFilter;
-      return `
-        <button
-          type="button"
-          data-pfilter="${f.id}"
-          class="cursor-pointer rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
-            active
-              ? 'border-[var(--vp-ink)] bg-[var(--vp-ink)] text-white'
-              : 'border-[var(--vp-border-strong)] bg-white text-[var(--vp-ink-muted)] hover:text-[var(--vp-ink)]'
-          }"
-        >
-          ${isZh ? f.zh : f.en}
+  const CAUSES = [
+    {
+      id: 'ID 01',
+      pct: 34,
+      labelZh: '主等同器械（Predicate）选择错误或性能边界偏离',
+      labelEn: 'Wrong Predicate Device / Non-Equivalent Energy Specs',
+      fixZh: '工程预审介入：在冻结样机前建立 14 项关键电气与临床边界对比矩阵，锁定官方认可度最高且免临床概率最大的主等同对照型号。',
+      fixEn: 'Pre-Submission Fix: Run a 14-point electrical & indication matrix before freezing hardware specs, isolating the cleanest SE predicate with zero clinical hold triggers.'
+    },
+    {
+      id: 'ID 02',
+      pct: 28,
+      labelZh: 'IEC 60601 EMC / 安规或软件网络安全验证证据缺失',
+      labelEn: 'Incomplete EMC / IEC 60601 / Cybersecurity Bench Logs',
+      fixZh: '工程预审介入：在送往第三方 CNAS/NRTL 实验室前由硬件合规官执行摸底预扫，一次补齐骚扰极限、SBOM 漏洞清单与边界测试协议。',
+      fixEn: 'Pre-Submission Fix: Execute bench pre-scans prior to NRTL booking, packaging emission limits, SBOM disclosures, and worst-case mode test logs properly.'
+    },
+    {
+      id: 'ID 03',
+      pct: 19,
+      labelZh: '临床评价报告（CER）文献检索策略与可比性论证薄弱',
+      labelEn: 'Weak Clinical Evaluation Report (CER) Justification',
+      fixZh: '工程预审介入：联合临床医学博士按 MEDDEV 2.7/1 rev 4 重写双盲检索词条与等同性生物学-技术双轨论证表。',
+      fixEn: 'Pre-Submission Fix: Rebuild MEDDEV 2.7/1 rev 4 search appraisals paired with biological, technical, and clinical equivalence grids.'
+    },
+    {
+      id: 'ID 04',
+      pct: 14,
+      labelZh: '检测报告有效期与审评发补倒计时窗口错配',
+      labelEn: 'Expired Bench Reports & Missed Deficiency Timelines',
+      fixZh: '工程预审介入：采用全周期倒排甘特锁位，将动物实验、生物相容性 10993 报告出具时间与 eRPS/eSTAR 上传窗口严丝合缝咬合。',
+      fixEn: 'Pre-Submission Fix: Critical-path Gantt synchronization between ISO 10993 final reports and submission cutoffs prevents costly report re-runs.'
+    },
+    {
+      id: 'ID 05',
+      pct: 11,
+      labelZh: '软件风险分析（ISO 14971）未能闭环至代码验证用例',
+      labelEn: 'Broken Traceability Matrix in IEC 62304 / ISO 14971',
+      fixZh: '工程预审介入：直接导入您的 Git/Jira 需求库生成端到端双向追溯矩阵（RTM），确保每条高风险失效模式都有真实单元与系统测试记录。',
+      fixEn: 'Pre-Submission Fix: Compile an unbroken Bidirectional Traceability Matrix linking every software hazard directly to verified test execution logs.'
+    },
+    {
+      id: 'ID 06',
+      pct: 9,
+      labelZh: '说明书（IFU）、标签禁忌症与临床声称范围互相冲突',
+      labelEn: 'Labeling / IFU Claims Exceeding Tested Indications',
+      fixZh: '工程预审介入：逐字核对多语种外箱铭牌、UDI 编码与临床适应症边界，消除营销宣称触发审评扩大适用人群质询的风险。',
+      fixEn: 'Pre-Submission Fix: Line-by-line claim scrubbing across carton labels, UDI strings, and IFU contraindications before uploading.'
+    }
+  ];
+
+  const SCOPES = [
+    {
+      cat: 'fda',
+      img: '/src/assets/images/pulsepath_medtech_lab_1796816353739.jpg',
+      titleZh: '有源手术与光学器械',
+      titleEn: 'Active Class II/III Hardware',
+      descZh: '高能射频/激光主机、内窥镜系统、生命支持监护仪全套安规与性能递交。',
+      descEn: 'RF/laser consoles, surgical scopes, and patient monitoring bench + clinical filings.'
+    },
+    {
+      cat: 'samd',
+      img: '/src/assets/images/pulsepath_cleanroom_audit_1796816353788.jpg',
+      titleZh: 'AI 医疗软件 (SaMD)',
+      titleEn: 'AI Diagnostics & SaMD',
+      descZh: '医学影像深度学习算法、PCCP 预设变更控制计划与 IEC 62304 软件文档包。',
+      descEn: 'Deep-learning triage algorithms, FDA PCCP change protocols, and IEC 62304 documentation.'
+    },
+    {
+      cat: 'mdr',
+      img: '/src/assets/images/pulsepath_medtech_lab_1796816353739.jpg',
+      titleZh: '高端无源植入物',
+      titleEn: 'Bio-Implants & Vascular',
+      descZh: '骨科关节、神经导管及生物可吸收材料 ISO 10993 生物相容性与 MDR 临床评价。',
+      descEn: 'Orthopedic, neurovascular, and resorbable scaffolds with full ISO 10993 + CER.'
+    },
+    {
+      cat: 'nmpa',
+      img: '/src/assets/images/pulsepath_cleanroom_audit_1796816353788.jpg',
+      titleZh: '伴随诊断与 IVD',
+      titleEn: 'IVD & Companion Diagnostics',
+      descZh: '分子 POCT 微流控芯片、注册检验性能评估及多中心临床对照方案设计。',
+      descEn: 'Microfluidic POC cartridges, analytical validation studies, and multi-site clinical trials.'
+    }
+  ];
+
+  const STEPS = [
+    {
+      num: 'Step 01',
+      timeZh: '30 分钟 · 免费',
+      timeEn: '30 min · Free',
+      titleZh: '产品定界与主等同路径锁定',
+      titleEn: 'Classification & Predicate Audit',
+      descZh: '明确注册分类代码（Code）、豁免临床可能性，并对比三条可行路径的时间与现金总成本。',
+      descEn: 'Map exact product codes, clinical exemption feasibility, and fastest comparative routes.'
+    },
+    {
+      num: 'Step 02',
+      timeZh: '2–3 周 · 摸底排雷',
+      timeEn: '2–3 wks · Bench Lock',
+      titleZh: '样机合规预检与缺口清零',
+      titleEn: 'Gap Analysis & Lab Readiness',
+      descZh: '在正式花大钱送检前逐项验证安规、EMC、生物相容及软件文档，确保一次性通过型检。',
+      descEn: 'Pre-audit EMC, ISO 10993, and software traceability prior to formal laboratory testing.'
+    },
+    {
+      num: 'Step 03',
+      timeZh: '8–16 周 · 递交审评',
+      timeEn: '8–16 wks · eSTAR / eRPS',
+      titleZh: '案卷撰写、官方递交与发补陪答',
+      titleEn: 'Dossier Authoring & Agency Q&A',
+      descZh: '首席工程师亲自撰写核心技术文件并提交官方系统，全程主导 RTA 预审与发补答复。',
+      descEn: 'Direct authoring, eSTAR/eRPS submission, and full defense during regulatory review cycles.'
+    },
+    {
+      num: 'Step 04',
+      timeZh: '长期 · 体系伴行',
+      timeEn: 'Ongoing · PMS Guard',
+      titleZh: '注册证签发与上市后变更护航',
+      titleEn: 'Clearance & Post-Market Updates',
+      descZh: '协助落地生产体系核查、UDI 赋码及后续软硬件迭代的变更备案与海外拓展。',
+      descEn: 'QMS inspection support, UDI registration, and seamless follow-on generation filings.'
+    }
+  ];
+
+  const STORIES = [
+    {
+      quoteZh: '“此前我们自己申报 510(k) 因性能基准差吃过一次 RTA 退回。脉准重构对照矩阵后，98 天直接一次性放行。”',
+      quoteEn: '“After our in-house 510(k) hit an RTA hold, PulsePath re-engineered our predicate table and secured clearance in 98 days.”',
+      authorZh: '林博士 · 心血管介入 CTO · 上海',
+      authorEn: 'Dr. Lin · Vascular Robotics CTO · Shanghai'
+    },
+    {
+      quoteZh: '“AI 皮肤病辅助软件把 PCCP 预设变更计划一起打包过审，省下今后每次模型微调重新拿证的半年时间。”',
+      quoteEn: '“Packaging a Predetermined Change Control Plan with our SaMD cleared future model updates without repeat submissions.”',
+      authorZh: 'Hannah Chen · 视觉诊断 CEO · 波士顿',
+      authorEn: 'Hannah Chen · MedVision AI CEO · Boston'
+    },
+    {
+      quoteZh: '“同一批猪实验与疲惫测试数据直接兼顾了 NMPA 三类与 EU MDR，为 A 轮前省下超过 180 万元重复检验经费。”',
+      quoteEn: '“One harmonized preclinical protocol satisfied both NMPA Class III and EU MDR, saving $250k prior to our Series A.”',
+      authorZh: '周总监 · 脊柱微创研发 VP · 苏州',
+      authorEn: 'VP Zhou · Spine Implants · Suzhou'
+    }
+  ];
+
+  const PATHWAYS = [
+    {
+      cat: 'fda',
+      titleZh: 'FDA 510(k) 实质等同通道（eSTAR 电子递交）',
+      titleEn: 'FDA 510(k) Substantial Equivalence (eSTAR)',
+      descZh: '适用于能找到 1976 年后合法上市相似器械（Predicate）的有源主机及通用耗材，临床免除率最高。',
+      descEn: 'Fastest clearance track for Class II hardware matching legally marketed US predicate devices.',
+      weeksZh: '官方审评约 90 个工作日（合计 4–6 月）',
+      weeksEn: '90-day FDA clock (4–6 months total)',
+      pct: 42,
+      tiers: ['Class II', 'Predicate SE']
+    },
+    {
+      cat: 'nmpa',
+      titleZh: 'NMPA 创新医疗器械特别审查 + 三类注册',
+      titleEn: 'NMPA Priority Innovation & Class III Track',
+      descZh: '面向拥有核心中国发明专利且具有显著临床应用价值的国产/进口首创重磅设备，享专人早期介入指导。',
+      descEn: 'Dedicated CMDE early-consultation priority pathway for novel domestic or imported breakthroughs.',
+      weeksZh: '优先队列提速约 40%（合计 7–11 月）',
+      weeksEn: '~40% priority acceleration (7–11 mos)',
+      pct: 72,
+      tiers: ['Class III', 'Innovation Fast-Track']
+    },
+    {
+      cat: 'mdr',
+      titleZh: 'EU MDR 2017/745 欧盟 CE 公告机构取证',
+      titleEn: 'EU MDR 2017/745 Notified Body CE Mark',
+      descZh: '覆盖 IIa / IIb / III 类器械全套 Annex II/III 技术文档编制、PMCF 计划与资深临床评价报告（CER）。',
+      descEn: 'Complete Annex II/III technical documentation, CER authoring, and Notified Body defense.',
+      weeksZh: '公告机构排期约 8–12 个月',
+      weeksEn: '8–12 months NB cycle',
+      pct: 84,
+      tiers: ['Class IIb/III', 'EU Rep Included']
+    },
+    {
+      cat: 'samd',
+      titleZh: 'AI / 独立医疗软件 SaMD + PCCP 迭代护航',
+      titleEn: 'AI / SaMD + FDA PCCP Pre-Approved Protocol',
+      descZh: '专为临床影像辅助决策与可穿戴慢病算法定制，规范多中心回顾性/前瞻性数据集统计边界。',
+      descEn: 'Calibrated retrospective & prospective multi-center dataset architecture for clinical AI.',
+      weeksZh: '软件验证 + 审评约 5–8 个月',
+      weeksEn: '5–8 months software cycle',
+      pct: 56,
+      tiers: ['IEC 62304', 'PCCP Enabled']
+    },
+    {
+      cat: 'nmpa',
+      titleZh: '同品种临床评价免临床试验（NMPA / FDA 双用）',
+      titleEn: 'Clinical Evaluation Exemption via Equivalence',
+      descZh: '通过严密的台架物理测试与同类上市产品文献对比论证免做大规模人体试验，大幅压缩上市现金流消耗。',
+      descEn: 'Rigorous bench equivalence replacing costly human multi-center trials where permitted.',
+      weeksZh: '省去 12+ 个月临床入组周期',
+      weeksEn: 'Saves 12+ months trial window',
+      pct: 36,
+      tiers: ['Zero Trial', 'Bench Equivalence']
+    }
+  ];
+
+  const FAQS = [
+    {
+      qZh: '我们的核心原型样机还在微调，什么时候引入合规工程最划算？',
+      qEn: 'Our hardware prototype is still iterating—when should we bring in regulatory engineering?',
+      aZh: '在结构与电路板（PCBA）冻结前的“工程样机收尾前 4–6 周”介入最省钱。此时仅需调整微小的绝缘爬电距离、滤波电容或软件告警文字，即可避免日后进入检测所因安规不合格而彻底重改模具与板卡的 3–6 个月返工。',
+      aEn: 'Ideal timing is 4–6 weeks prior to PCB and enclosure design freeze. Early EMC, creepage/clearance, and alarm-state adjustments eliminate costly re-tooling delays after lab testing fails.'
+    },
+    {
+      qZh: '你们和传统只管翻译递交的代理中介有什么本质区别？',
+      qEn: 'How does PulsePath differ from standard translation-style filing agencies?',
+      aZh: '传统中介只负责收集工厂交来的现成资料按格式提交，一旦局方发补技术问题就只能停滞等待企业自答。脉准配置具备真实硬件安规、生物相容性及临床医学背景的首席工程师，直接帮您写核心论据、陪跑摸底测试并承担发补实质应答。',
+      aEn: 'Traditional brokers merely format client files. PulsePath assigns principal engineers with hardware, biocompatibility, and biostatistics fluency who author the technical narrative and defend every agency query.'
+    },
+    {
+      qZh: '能否用同一套测试数据同时申报中国 NMPA 与美国 FDA？',
+      qEn: 'Can one test campaign feed both China NMPA and US FDA submissions?',
+      aZh: '可以，但前提必须在送检前设计“双标兼容实验协议”。例如生物相容性 ISO 10993 与电磁兼容测试若只做局部标准往往不能互认；我们会帮您规划满足两国公认实验室资质与极值参数的单一母本试验包，减少 35% 以上重复烧钱。',
+      aEn: 'Yes—when protocols are harmonized beforehand across GLP lab standards and worst-case configurations, cutting redundant testing spend by over 35%.'
+    },
+    {
+      qZh: '如果项目需要保密，发给你们的电路图纸与算法文档如何保障安全？',
+      qEn: 'How do you protect proprietary schematics and AI training architectures?',
+      aZh: '我们在首次 30 分钟预审会议前即默认提供双向 NDA 保密协议。所有研发文件托管于符合 ISO 27001 的独立加密审阅室，不混用外部兼职翻译人员。',
+      aEn: 'Mutual NDAs apply from the very first scoping call. Files stay inside ISO 27001 encrypted review rooms handled strictly by full-time engineering leads.'
+    }
+  ];
+
+  let lang = 'zh';
+  let activeCauseIdx = 0;
+  let activeStepIdx = 1; // Signature Step-Green defaults to Step 02 like reference Visaro!
+  let spotlightFlipped = false;
+  let activeRouteCat = 'all';
+
+  const qs = (s, r = document) => r.querySelector(s);
+  const qsa = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.zh[k] || k;
+
+  function applyTranslations() {
+    document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+    qsa('[data-i18n]').forEach((el) => {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    qsa('[data-i18n-placeholder]').forEach((el) => {
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+    });
+    qs('#ppLangToggle').textContent = lang === 'zh' ? 'EN / 中文' : '中文 / EN';
+    renderTicker();
+    renderCauses();
+    renderScopes();
+    renderSteps();
+    renderSpotlight();
+    renderStories();
+    renderRouteTabs();
+    renderRoutes();
+    renderFaqs();
+    updateCycleEstimate();
+  }
+
+  /* ========================================================================
+     Mobile Nav Drawer
+     ======================================================================== */
+  const mobileBtn = qs('#ppMobileBtn');
+  const mobileDrawer = qs('#ppMobileDrawer');
+  mobileBtn.addEventListener('click', () => {
+    const open = !mobileDrawer.classList.contains('is-open');
+    mobileDrawer.classList.toggle('is-open', open);
+    mobileBtn.setAttribute('aria-expanded', String(open));
+  });
+  qsa('a', mobileDrawer).forEach((a) => {
+    a.addEventListener('click', () => {
+      mobileDrawer.classList.remove('is-open');
+      mobileBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ========================================================================
+     Live Dossier Marquee
+     ======================================================================== */
+  function renderTicker() {
+    const items = [...DOCKETS, ...DOCKETS, ...DOCKETS];
+    qs('#ppDocketTrack').innerHTML = items.map((d) => `
+      <div class="pp-docket-pill">
+        <div>
+          <strong style="font-size:0.9rem;">${lang === 'zh' ? d.nameZh : d.nameEn}</strong>
+          <div style="font-size:0.78rem;color:var(--fg-muted);">${lang === 'zh' ? d.timeZh : d.timeEn}</div>
+        </div>
+        <span class="pp-docket-status">${d.status}</span>
+      </div>`).join('');
+  }
+
+  /* ========================================================================
+     Interactive 7/10 Root-Cause Diagnostic Breakdown
+     ======================================================================== */
+  function renderCauses() {
+    const causeList = qs('#ppCauseList');
+    const remCard = qs('#ppRemediationCard');
+    const active = CAUSES[activeCauseIdx];
+
+    causeList.innerHTML = CAUSES.map((c, idx) => `
+      <button
+        class="pp-cause-row ${idx === activeCauseIdx ? 'is-active' : ''}"
+        type="button"
+        role="tab"
+        aria-selected="${idx === activeCauseIdx}"
+        data-cause-idx="${idx}"
+      >
+        <div class="pp-cause-bar" style="width:${c.pct * 2}%;"></div>
+        <span class="pp-cause-label">
+          <strong style="font-size:0.75rem;color:var(--fg-muted);margin-right:0.5rem;">${c.id}</strong>
+          <span style="font-weight:600;font-size:0.95rem;">${lang === 'zh' ? c.labelZh : c.labelEn}</span>
+        </span>
+        <span class="pp-cause-pct">${c.pct}%</span>
+      </button>`).join('');
+
+    remCard.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
+        <span style="font-size:0.75rem;font-weight:700;letter-spacing:0.06em;color:var(--accent-coral);">${active.id} · ${active.pct}% ROOT CAUSE</span>
+        <a href="#contact" style="font-size:0.8rem;font-weight:600;color:#a6cca3;">${lang === 'zh' ? '预约堵漏预审 →' : 'Fix Before Filing →'}</a>
+      </div>
+      <p style="margin:0;font-size:0.92rem;line-height:1.58;color:rgba(255,255,255,0.92);">${lang === 'zh' ? active.fixZh : active.fixEn}</p>`;
+
+    qsa('[data-cause-idx]', causeList).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCauseIdx = Number(btn.getAttribute('data-cause-idx'));
+        renderCauses();
+      });
+    });
+  }
+
+  /* ========================================================================
+     What We Handle (4 Editorial Scope Cards)
+     ======================================================================== */
+  function renderScopes() {
+    qs('#ppScopeGrid').innerHTML = SCOPES.map((sc) => `
+      <article class="pp-scope-card pp-reveal is-visible">
+        <div>
+          <div class="pp-scope-img">
+            <img src="${sc.img}" alt="${lang === 'zh' ? sc.titleZh : sc.titleEn}" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+          </div>
+          <div class="pp-scope-body">
+            <h3 style="margin:0 0 0.45rem;font-size:1.2rem;font-weight:600;">${lang === 'zh' ? sc.titleZh : sc.titleEn}</h3>
+            <p style="margin:0 0 1rem;color:var(--fg-muted);font-size:0.9rem;line-height:1.5;">${lang === 'zh' ? sc.descZh : sc.descEn}</p>
+          </div>
+        </div>
+        <button class="pp-btn pp-btn--soft" style="width:100%;padding:0.65rem 1rem;" type="button" data-jump-cat="${sc.cat}">
+          ${lang === 'zh' ? '检索对应路径 →' : 'Filter Pathways →'}
         </button>
-      `;
-    })
-    .join('');
+      </article>`).join('');
 
-  const list =
-    activePathFilter === 'all'
-      ? PATHWAYS
-      : PATHWAYS.filter((p) => p.cat === activePathFilter);
-
-  gridEl.innerHTML = list
-    .map((p) => {
-      const c = isZh ? p.zh : p.en;
-      return `
-        <article class="flex flex-col justify-between rounded-[20px] border border-[var(--vp-border)] bg-white p-6 transition-colors hover:border-[var(--vp-border-strong)]">
-          <div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-mono-vp font-semibold text-[var(--vp-accent)]">${c.badge}</span>
-              <span class="font-mono-vp font-semibold text-[var(--vp-sage)]">${c.time}</span>
-            </div>
-            <h3 class="mt-3 text-lg font-extrabold text-[var(--vp-ink)]">${c.title}</h3>
-            <p class="mt-2 text-xs leading-relaxed text-[var(--vp-ink-muted)]">${c.desc}</p>
-          </div>
-          <div class="mt-6 flex items-center justify-between border-t border-[var(--vp-border)] pt-4 text-xs">
-            <span class="text-[var(--vp-ink-muted)]">${isZh ? '历史首轮通过率' : 'First-Cycle'} <strong class="font-mono-vp text-[var(--vp-ink)]">${p.rate}</strong></span>
-            <button
-              type="button"
-              data-load-market="${p.cat === 'samd' ? 'fda' : p.cat}"
-              class="cursor-pointer font-semibold text-[var(--vp-accent)] hover:underline"
-            >
-              ${isZh ? '载入周期测算 →' : 'Estimate →'}
-            </button>
-          </div>
-        </article>
-      `;
-    })
-    .join('');
-
-  filtersEl.querySelectorAll('[data-pfilter]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activePathFilter = btn.dataset.pfilter;
-      renderPathways();
+    qsa('[data-jump-cat]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeRouteCat = btn.getAttribute('data-jump-cat');
+        renderRouteTabs();
+        renderRoutes();
+        qs('#routes').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     });
-  });
+  }
 
-  gridEl.querySelectorAll('[data-load-market]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const m = btn.dataset.loadMarket;
-      if (['nmpa', 'fda', 'mdr'].includes(m)) {
-        calcState.market = m;
-        renderCalc();
-      }
-      document.getElementById('assess')?.scrollIntoView({ behavior: 'smooth' });
+  /* ========================================================================
+     How It Works (Steps 01-04 + Signature Step-Green Highlight)
+     ======================================================================== */
+  function renderSteps() {
+    qs('#ppStepsGrid').innerHTML = STEPS.map((st, idx) => `
+      <button
+        class="pp-step-card ${idx === activeStepIdx ? 'is-step-green' : ''}"
+        type="button"
+        data-step-idx="${idx}"
+      >
+        <div>
+          <div style="font-size:0.78rem;font-weight:700;opacity:0.75;margin-bottom:0.55rem;">${st.num}</div>
+          <h3 style="margin:0 0 0.65rem;font-size:1.22rem;line-height:1.25;">${lang === 'zh' ? st.titleZh : st.titleEn}</h3>
+          <p style="margin:0;font-size:0.9rem;line-height:1.55;color:${idx === activeStepIdx ? 'rgba(255,255,255,0.88)' : 'var(--fg-muted)'};">${lang === 'zh' ? st.descZh : st.descEn}</p>
+        </div>
+        <span class="pp-step-badge">${lang === 'zh' ? st.timeZh : st.timeEn}</span>
+      </button>`).join('');
+
+    qsa('[data-step-idx]', qs('#ppStepsGrid')).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeStepIdx = Number(btn.getAttribute('data-step-idx'));
+        renderSteps();
+      });
     });
-  });
-}
-
-function renderCalc() {
-  const isZh = lang === 'zh';
-  const classLabels = {
-    class2: isZh ? '二类有源器械' : 'Class II Active',
-    class3: isZh ? '三类 / 植入物' : 'Class III / Implant',
-    samd: isZh ? 'AI / SaMD 软件' : 'AI / SaMD',
-  };
-  const marketLabels = {
-    nmpa: isZh ? '中国 NMPA' : 'China NMPA',
-    fda: isZh ? '美国 FDA 510(k)' : 'FDA 510(k)',
-    mdr: isZh ? '欧盟 MDR' : 'EU MDR',
-  };
-  const stageLabels = {
-    proto: isZh ? '样机已定型' : 'Prototype Frozen',
-    testing: isZh ? '送检/临床中' : 'In Lab / Trial',
-    deficiency: isZh ? '收到发补通知' : 'Deficiency Letter',
-  };
-
-  const applyGroup = (elId, currentVal, labelsMap, key) => {
-    const group = document.getElementById(elId);
-    if (!group) return;
-    group.querySelectorAll('button').forEach((btn) => {
-      const v = btn.dataset.val;
-      if (labelsMap[v]) btn.textContent = labelsMap[v];
-      const active = v === currentVal;
-      btn.className = `calc-opt cursor-pointer rounded-lg border px-3 py-2 text-xs font-semibold transition-colors ${
-        active
-          ? 'border-[var(--vp-accent)] bg-[var(--vp-accent-soft)] text-[var(--vp-accent)]'
-          : 'border-[var(--vp-border)] bg-[var(--vp-canvas)] text-[var(--vp-ink-muted)] hover:text-[var(--vp-ink)]'
-      }`;
-      btn.onclick = () => {
-        calcState[key] = v;
-        renderCalc();
-      };
-    });
-  };
-
-  applyGroup('calcClassGroup', calcState.devClass, classLabels, 'devClass');
-  applyGroup('calcMarketGroup', calcState.market, marketLabels, 'market');
-  applyGroup('calcStageGroup', calcState.stage, stageLabels, 'stage');
-
-  let baseMin = 4.5;
-  let baseMax = 6.5;
-  if (calcState.devClass === 'class3') {
-    baseMin += 3.5;
-    baseMax += 5.0;
-  } else if (calcState.devClass === 'samd') {
-    baseMin += 1.0;
-    baseMax += 1.5;
   }
 
-  if (calcState.market === 'mdr') {
-    baseMin += 2.0;
-    baseMax += 3.0;
-  } else if (calcState.market === 'fda') {
-    baseMin -= 0.5;
-    baseMax -= 0.5;
-  }
+  /* ========================================================================
+     Client Stories + Click-to-Flip Outcomes Spotlight Card
+     ======================================================================== */
+  const spotlightBox = qs('#ppFlipSpotlight');
 
-  if (calcState.stage === 'testing') {
-    baseMin = Math.max(2.5, baseMin - 2.0);
-    baseMax = Math.max(4.0, baseMax - 2.0);
-  } else if (calcState.stage === 'deficiency') {
-    baseMin = 1.5;
-    baseMax = 3.0;
-  }
-
-  const timelineEl = document.getElementById('calcTimeline');
-  const adviceEl = document.getElementById('calcAdvice');
-  if (timelineEl) {
-    timelineEl.textContent = isZh
-      ? `${baseMin.toFixed(1)} – ${baseMax.toFixed(1)} 个月`
-      : `${baseMin.toFixed(1)} – ${baseMax.toFixed(1)} Months`;
-  }
-  if (adviceEl) {
-    if (calcState.stage === 'deficiency') {
-      adviceEl.textContent = isZh
-        ? '加急提示：收到补正通知书后黄金窗口有限，建议立即提交发补条目进行 48 小时内技术闭环预审。'
-        : 'Urgent Priority: Deficiency clock is active. Book an emergency technical gap closure review within 48h.';
-    } else if (calcState.devClass === 'samd') {
-      adviceEl.textContent = isZh
-        ? '核心建议：重点补齐算法集独立验证、网络安全 SBOM 与软件更新控制文档，避免二次补充资料。'
-        : 'Priority Focus: Lock independent validation dataset logs, cybersecurity SBOM, and PCCP scope before filing.';
+  function renderSpotlight() {
+    if (!spotlightFlipped) {
+      spotlightBox.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="pp-sage-chip" style="background:rgba(124,154,122,0.22);color:#b7dfb4;">FDA 510(k) · K260412</span>
+          <span style="font-size:0.8rem;opacity:0.75;">${lang === 'zh' ? '点击翻面查看审评实录 ↻' : 'Click to flip proof log ↻'}</span>
+        </div>
+        <p style="margin:0;font-size:1.25rem;line-height:1.45;font-weight:500;">
+          ${lang === 'zh'
+            ? '“我们在动物热损伤实验模型上原本陷入死胡同，脉准首席工程师用两周重构台架等效模型，助我们一次性拿下 510(k) 并顺利完成 B 轮交割。”'
+            : '“We were stuck on thermal injury justification until PulsePath rebuilt our bench equivalence model in two weeks—clearing 510(k) on cycle one just ahead of our Series B close.”'}
+        </p>
+        <div style="font-size:0.88rem;opacity:0.8;">${lang === 'zh' ? 'Dr. Marcus Tang · 微创能量外科创始合伙人' : 'Dr. Marcus Tang · Minimally Invasive Energy Founder'}</div>`;
     } else {
-      adviceEl.textContent = isZh
-        ? '核心建议：在进入正式检验排期前，先行完成同品种临床对比矩阵与 EMC 摸底预扫，可缩减约 35% 等待时间。'
-        : 'Priority Focus: Complete predicate matrix and EMC pre-compliance scan prior to formal test lab queuing.';
+      spotlightBox.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:0.8rem;font-weight:700;color:var(--accent-coral);">${lang === 'zh' ? '审评里程碑真实审计 · K260412' : 'CLEARED AUDIT LOG · K260412'}</span>
+          <span style="font-size:0.8rem;opacity:0.75;">${lang === 'zh' ? '点击翻回评语 ↻' : 'Click to flip back ↻'}</span>
+        </div>
+        <div style="display:grid;gap:0.75rem;">
+          <div style="display:flex;justify-content:space-between;padding-bottom:0.55rem;border-bottom:1px solid rgba(255,255,255,0.12);">
+            <span>Day 01 · ${lang === 'zh' ? '锁定 2 项高兼容性主等同器械' : 'Dual Predicate SE Matrix Locked'}</span><strong>✓</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding-bottom:0.55rem;border-bottom:1px solid rgba(255,255,255,0.12);">
+            <span>Day 28 · ${lang === 'zh' ? 'IEC 60601-1-2 EMC 摸底零整改通过' : 'IEC 60601 EMC Passed First Run'}</span><strong>✓</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span>Day 98 · ${lang === 'zh' ? 'eSTAR 一次放行签发 SE 批文' : 'FDA SE Clearance Issued (Zero RTA)'}</span><strong style="color:#a6cca3;">CLEARED</strong>
+          </div>
+        </div>`;
     }
   }
-}
 
-function applyLanguage() {
-  const dict = I18N[lang];
-  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-  document.querySelectorAll('[data-i18n]').forEach((el) => {
-    const key = el.getAttribute('data-i18n');
-    if (key && dict[key]) el.textContent = dict[key];
+  spotlightBox.addEventListener('click', () => {
+    spotlightFlipped = !spotlightFlipped;
+    renderSpotlight();
   });
-  const toggleBtn = document.getElementById('langToggle');
-  if (toggleBtn) toggleBtn.textContent = lang === 'zh' ? 'EN' : '中文';
-
-  renderDiag();
-  renderProcess();
-  renderPathways();
-  renderCalc();
-}
-
-document.getElementById('langToggle')?.addEventListener('click', () => {
-  lang = lang === 'zh' ? 'en' : 'zh';
-  applyLanguage();
-});
-
-const consultForm = document.getElementById('consultForm');
-const formFeedback = document.getElementById('formFeedback');
-consultForm?.addEventListener('submit', (e) => {
-  e.preventDefault();
-  const isZh = lang === 'zh';
-  const name = document.getElementById('fName')?.value.trim();
-  const contact = document.getElementById('fEmail')?.value.trim();
-  const device = document.getElementById('fDevice')?.value.trim();
-
-  if (!name || !contact || !device) {
-    if (formFeedback) {
-      formFeedback.style.color = '#d15b25';
-      formFeedback.textContent = isZh
-        ? '请完整填写联系人、联系方式与器械简要说明。'
-        : 'Please complete your name, contact detail, and device brief.';
+  spotlightBox.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      spotlightFlipped = !spotlightFlipped;
+      renderSpotlight();
     }
-    return;
+  });
+
+  function renderStories() {
+    qs('#ppStoriesGrid').innerHTML = STORIES.map((st) => `
+      <article class="pp-story-card">
+        <p style="margin:0;font-size:0.95rem;line-height:1.6;">${lang === 'zh' ? st.quoteZh : st.quoteEn}</p>
+        <div style="padding-top:0.85rem;border-top:1px solid var(--border-hairline);font-size:0.84rem;font-weight:600;color:var(--fg-muted);">
+          ${lang === 'zh' ? st.authorZh : st.authorEn}
+        </div>
+      </article>`).join('');
   }
 
-  if (formFeedback) {
-    formFeedback.style.color = '#5c7a5a';
-    const refId = `PP-${Math.floor(1000 + Math.random() * 9000)}`;
-    formFeedback.textContent = isZh
-      ? `✓ 预审卷宗已受理（编号 ${refId}），对应市场《核查清单》与顾问时段已发送至 ${contact}。`
-      : `✓ Scoping docket ${refId} registered. Checklist and booking slot dispatched to ${contact}.`;
-  }
-  consultForm.reset();
-});
+  /* ========================================================================
+     Filterable Regulatory Pathway Directory (Visa Route Tabs)
+     ======================================================================== */
+  const ROUTE_CATS = [
+    { id: 'all', zh: '全部准入通道', en: 'All Pathways' },
+    { id: 'fda', zh: 'FDA 510(k)', en: 'FDA 510(k)' },
+    { id: 'nmpa', zh: 'NMPA 三类/免临床', en: 'NMPA Class III' },
+    { id: 'mdr', zh: '欧盟 EU MDR', en: 'EU MDR' },
+    { id: 'samd', zh: 'AI / SaMD 软件', en: 'AI / SaMD' }
+  ];
 
-applyLanguage();
+  function renderRouteTabs() {
+    qs('#ppRouteTabs').innerHTML = ROUTE_CATS.map((c) => `
+      <button
+        class="pp-tab-btn ${c.id === activeRouteCat ? 'is-active' : ''}"
+        type="button"
+        role="tab"
+        aria-selected="${c.id === activeRouteCat}"
+        data-route-cat="${c.id}"
+      >${lang === 'zh' ? c.zh : c.en}</button>`).join('');
+
+    qsa('[data-route-cat]', qs('#ppRouteTabs')).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeRouteCat = btn.getAttribute('data-route-cat');
+        renderRouteTabs();
+        renderRoutes();
+      });
+    });
+  }
+
+  function renderRoutes() {
+    const list = activeRouteCat === 'all' ? PATHWAYS : PATHWAYS.filter((p) => p.cat === activeRouteCat);
+    qs('#ppRoutesList').innerHTML = list.map((p) => `
+      <article class="pp-route-row">
+        <div>
+          <h3 style="margin:0 0 0.35rem;font-size:1.15rem;font-weight:600;">${lang === 'zh' ? p.titleZh : p.titleEn}</h3>
+          <p style="margin:0;color:var(--fg-muted);font-size:0.9rem;">${lang === 'zh' ? p.descZh : p.descEn}</p>
+          <div class="pp-route-badges">
+            ${p.tiers.map((tier) => `<span class="pp-tag-pill">${tier}</span>`).join('')}
+          </div>
+        </div>
+        <div>
+          <div style="font-size:0.84rem;font-weight:600;margin-bottom:0.45rem;">${lang === 'zh' ? p.weeksZh : p.weeksEn}</div>
+          <div class="pp-route-timeline">
+            <div class="pp-route-line"><div class="pp-route-line-fill" style="width:${p.pct}%;"></div></div>
+          </div>
+        </div>
+        <button class="pp-btn pp-btn--soft" type="button" data-select-route="${p.cat}">
+          ${lang === 'zh' ? '载入评估 →' : 'Assess →'}
+        </button>
+      </article>`).join('');
+
+    qsa('[data-select-route]', qs('#ppRoutesList')).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-select-route');
+        const marketEl = qs('#ppMarket');
+        const typeEl = qs('#ppDeviceType');
+        if (cat === 'samd') {
+          typeEl.value = 'samd';
+        } else {
+          marketEl.value = cat;
+        }
+        updateCycleEstimate();
+        qs('#contact').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  }
+
+  /* ========================================================================
+     Consultation Intake Form + Live Estimated Clearance Window
+     ======================================================================== */
+  function updateCycleEstimate() {
+    const m = qs('#ppMarket').value;
+    const d = qs('#ppDeviceType').value;
+    const estEl = qs('#ppLiveCycleEst');
+    const windows = {
+      nmpa: lang === 'zh' ? '7–11 个月' : '7–11 mos',
+      fda: lang === 'zh' ? '4.5–6.5 个月' : '4.5–6.5 mos',
+      mdr: lang === 'zh' ? '8–12 个月' : '8–12 mos',
+      dual: lang === 'zh' ? '8–10 个月（并行）' : '8–10 mos (sync)'
+    };
+    const suffix = d === 'samd' ? (lang === 'zh' ? '（含软件算法审评）' : ' (incl. SaMD)') : '';
+    estEl.textContent = lang === 'zh'
+      ? `⏱ 预计审评窗口：${windows[m]}${suffix}`
+      : `⏱ Est. Clearance Window: ${windows[m]}${suffix}`;
+  }
+
+  qs('#ppMarket').addEventListener('change', updateCycleEstimate);
+  qs('#ppDeviceType').addEventListener('change', updateCycleEstimate);
+
+  qs('#ppIntakeForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const receipt = qs('#ppFormReceipt');
+    receipt.hidden = false;
+    receipt.textContent = lang === 'zh'
+      ? '✓ 已生成加密预审档案 #PP-2026-904（附带标准 NDA）。分管首席合规工程师将在 12 小时内寄出路径对比简报。'
+      : '✓ Encrypted Scoping Docket #PP-2026-904 logged with mutual NDA. A principal engineer replies within 12 hours.';
+  });
+
+  /* ========================================================================
+     Smooth 0fr -> 1fr FAQs Accordion
+     ======================================================================== */
+  function renderFaqs() {
+    const faqList = qs('#ppFaqList');
+    faqList.innerHTML = FAQS.map((f, idx) => `
+      <div class="pp-faq-item ${idx === 0 ? 'is-open' : ''}">
+        <button class="pp-faq-trigger" type="button" aria-expanded="${idx === 0}">
+          <span>${lang === 'zh' ? f.qZh : f.qEn}</span>
+          <span aria-hidden="true">${idx === 0 ? '−' : '+'}</span>
+        </button>
+        <div class="pp-faq-panel">
+          <div class="pp-faq-inner">
+            <p>${lang === 'zh' ? f.aZh : f.aEn}</p>
+          </div>
+        </div>
+      </div>`).join('');
+
+    qsa('.pp-faq-trigger', faqList).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.pp-faq-item');
+        const isOpen = item.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+        btn.lastElementChild.textContent = isOpen ? '−' : '+';
+      });
+    });
+  }
+
+  qs('#ppLangToggle').addEventListener('click', () => {
+    lang = lang === 'zh' ? 'en' : 'zh';
+    applyTranslations();
+  });
+
+  // Scroll reveal
+  const revObs = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        revObs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  qsa('.pp-reveal').forEach((el) => revObs.observe(el));
+
+  applyTranslations();
+})();

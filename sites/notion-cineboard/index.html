@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CineBoard 帧迹制片台 · 面向影视剧组与内容团队的协同中枢</title>
+    <meta
+      name="description"
+      content="CineBoard 帧迹把分镜脚本、定妆色板、摄影参数与剧组通告汇流为一套统一可交互制片工作台。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@500;600;700&family=Newsreader:ital,wght@0,400;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- S0: Sticky Crisp White Header -->
+    <header class="cb-header">
+      <div class="cb-container cb-header-inner">
+        <a href="#top" class="cb-brand">
+          <span class="cb-brand-cube" aria-hidden="true">帧</span>
+          <span>CineBoard 帧迹</span>
+        </a>
+
+        <nav class="cb-nav" aria-label="Primary">
+          <a href="#top" data-nav="1">片场中枢</a>
+          <a href="#context" data-nav="2">跨工具串联</a>
+          <a href="#teams" data-nav="3">分部门工作区</a>
+        </nav>
+
+        <div class="cb-header-actions">
+          <button type="button" id="lang-toggle" class="cb-lang-btn">EN</button>
+          <button type="button" class="cb-btn cb-btn--ghost" data-open-demo>预约剧组演示</button>
+          <button type="button" class="cb-btn cb-btn--primary" data-open-demo>免费建立制片台</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- S1: Tight Stacked Centered Hero + Interactive Crew Workspace Window -->
+    <section id="top" class="cb-hero">
+      <div class="cb-container">
+        <div class="cb-hero-copy">
+          <h1 id="hero-h1" class="cb-hero-h1">为影视剧组与内容团队<br />打造的统一制片大脑。</h1>
+          <p id="hero-sub" class="cb-hero-sub">
+            帧迹把散落的分镜脚本、定妆色板、摄影通告与后期调色单，汇流成全组与 AI 助手都能实时调取的活工作台。
+          </p>
+          <div class="cb-hero-ctas">
+            <button type="button" class="cb-btn cb-btn--primary cb-btn--lg" data-open-demo>免费建立剧组空间</button>
+            <button type="button" class="cb-btn cb-btn--soft cb-btn--lg" data-open-demo>获取标准通告模板</button>
+          </div>
+        </div>
+
+        <div class="cb-os-frame" role="region" aria-label="Interactive Crew Workspace">
+          <aside class="cb-os-sidebar">
+            <div>
+              <div class="cb-os-ws">
+                <span class="cb-brand-cube" style="width: 22px; height: 22px; font-size: 0.72rem">帧</span>
+                <span>《仲夏短片》制片总库</span>
+              </div>
+              <span class="cb-os-nav-label">CREW WORKSPACE · 点击切换</span>
+              <button type="button" class="cb-os-page-btn is-active" data-hero-page="shotlist">🎬 分镜脚本与机位表</button>
+              <button type="button" class="cb-os-page-btn" data-hero-page="wardrobe">👗 定妆服装与道具板</button>
+              <button type="button" class="cb-os-page-btn" data-hero-page="callsheet">📅 外景通告总台账</button>
+            </div>
+            <div style="padding: 10px; border-radius: 8px; border: 1px dashed var(--cb-border-strong); font-size: 0.76rem; color: var(--cb-ink-muted)">
+              💡 可直接点击左侧切换制片档案，并在右侧勾选开拍前查验项。
+            </div>
+          </aside>
+
+          <div class="cb-os-canvas">
+            <div class="cb-os-topbar">
+              <span id="hero-crumb">《仲夏短片》制片总库 / 分镜脚本与机位表</span>
+              <span id="hero-badge" class="cb-tag cb-tag--moss">已同步 18 名剧组成员</span>
+            </div>
+            <div class="cb-os-body">
+              <div>
+                <h2 id="hero-title" class="cb-os-title">第 07 场 · 午后玻璃天台双人对白分镜镜号表</h2>
+                <div id="hero-callout" class="cb-os-callout"></div>
+                <div id="hero-tasks" class="cb-checklist"></div>
+              </div>
+              <img
+                id="hero-photo"
+                class="cb-os-photo"
+                src="/src/assets/images/cineboard_film_crew_set_1796931444877.jpg"
+                alt="剧组现场摄影监看"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0.25'"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2: Borderless 3-Col Pillars + External Crew Sync Bridge -->
+    <section id="context" class="cb-section-warm">
+      <div class="cb-container">
+        <div class="cb-section-head">
+          <h2 class="cb-h2">一套无边界的剧组信息流，告别微信群文件失联</h2>
+          <p class="cb-lead">严守无边框的纯粹排版节奏，把编剧、美术、摄影与后期常用的外部工具接进同一张上下文工作表。</p>
+        </div>
+
+        <div class="cb-pillars">
+          <div class="cb-pillar">
+            <h3>改一处剧本，全组联动更新</h3>
+            <p>不再出现美术还拿旧版道具表、灯光看旧版通告单的现场乌龙，场次编号与变更日志自动追溯。</p>
+          </div>
+          <div class="cb-pillar">
+            <h3>分镜与定妆直连同一文档</h3>
+            <p>亚麻肌理布样、实景拍立得与机位焦段并排归档，片场用 iPad 即可一指核验连戏细节。</p>
+          </div>
+          <div class="cb-pillar">
+            <h3>零学习门槛的新人速上手</h3>
+            <p>沿用顺滑的纸面笔记手感，外联制片、实习场记和特约演员 3 分钟看懂每日通告。</p>
+          </div>
+        </div>
+
+        <div class="cb-bridge">
+          <div class="cb-sources">
+            <button type="button" class="cb-src-btn is-active" data-src="script">
+              <span>📝 剧本统筹拆场引擎</span>
+              <span class="cb-src-meta">42 场已解析</span>
+            </button>
+            <button type="button" class="cb-src-btn" data-src="frameio">
+              <span>🎥 Frame.io 片场样片库</span>
+              <span class="cb-src-meta">实时时间码</span>
+            </button>
+            <button type="button" class="cb-src-btn" data-src="resolve">
+              <span>🎨 DaVinci 调色与 LUT</span>
+              <span class="cb-src-meta">Rec.709 同步</span>
+            </button>
+            <button type="button" class="cb-src-btn" data-src="schedule">
+              <span>📆 演员档期与外景日历</span>
+              <span class="cb-src-meta">零撞期校验</span>
+            </button>
+          </div>
+
+          <div class="cb-hub" aria-hidden="true">
+            <div class="cb-hub-core">帧</div>
+          </div>
+
+          <div class="cb-bridge-panel">
+            <span class="cb-tag" id="bridge-tag" style="background: var(--cb-focus-soft); color: var(--cb-focus); font-family: var(--cb-font-mono)">
+              CONNECTED · SCRIPT BREAKDOWN SYNC
+            </span>
+            <h3 id="bridge-title" style="margin: 12px 0 8px; font-size: 1.24rem">剧本改稿一句，所有场次道具单与预算表实时同步</h3>
+            <p id="bridge-desc" style="margin: 0 0 16px; color: var(--cb-ink-muted); font-size: 0.92rem">
+              编剧在主文档修订第 12 场台词并加入「雨伞」后，帧迹自动把雨具标注进美术道具表、通知服装组备好防水风衣，并重新核算次日统筹时间。
+            </p>
+            <div style="padding-top: 12px; border-top: 1px solid var(--cb-border); font-family: var(--cb-font-mono); font-size: 0.78rem; color: var(--cb-ink-faint); display: flex; justify-content: space-between">
+              <span id="bridge-metric">跨组通告校对时间缩减：68% · 零漏场风险</span>
+              <span style="color: var(--cb-focus)">Live Sync ●</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: Unboxed Teamspace Switcher + Database Table -->
+    <section id="teams" class="cb-section-white">
+      <div class="cb-container">
+        <div class="cb-teams-head">
+          <div>
+            <h2 class="cb-h2">每个工种都共用同一本活通告总台账</h2>
+            <p class="cb-lead">切换下方四个核心片场小组，查看实时同步的任务清单与语义状态。</p>
+          </div>
+
+          <div class="cb-tabs" role="tablist">
+            <button type="button" class="cb-tab is-active" data-team="directing">导演分镜组</button>
+            <button type="button" class="cb-tab" data-team="art">美术服装组</button>
+            <button type="button" class="cb-tab" data-team="camera">摄影灯光组</button>
+            <button type="button" class="cb-tab" data-team="prod">制片统筹组</button>
+          </div>
+        </div>
+
+        <div class="cb-team-win">
+          <aside class="cb-team-side">
+            <span class="cb-os-nav-label" id="team-side-name">导演分镜组 · 16 份页面</span>
+            <ul class="cb-team-pages" id="team-pages"></ul>
+          </aside>
+
+          <div class="cb-team-table-wrap">
+            <table class="cb-table">
+              <thead>
+                <tr>
+                  <th>拍摄与制片事项</th>
+                  <th>负责主创</th>
+                  <th>当前状态</th>
+                  <th>规格备注</th>
+                </tr>
+              </thead>
+              <tbody id="team-rows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: McLuhan Quote Close + Clean 4-Col White Footer -->
+    <section class="cb-close">
+      <div class="cb-container">
+        <blockquote class="cb-quote">“我们塑造了工具，随后工具重新塑造了我们讲故事的方式。”</blockquote>
+        <div style="display: inline-flex; gap: 10px; flex-wrap: wrap; justify-content: center">
+          <button type="button" class="cb-btn cb-btn--primary cb-btn--lg" data-open-demo>立即创建剧组制片台</button>
+          <button type="button" class="cb-btn cb-btn--soft cb-btn--lg" data-open-demo>下载《仲夏短片》样板间</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="cb-footer">
+      <div class="cb-container">
+        <div class="cb-footer-grid">
+          <div>
+            <a href="#top" class="cb-brand">
+              <span class="cb-brand-cube" aria-hidden="true">帧</span>
+              <span>CineBoard 帧迹制片台</span>
+            </a>
+            <p style="margin: 10px 0 0; font-size: 0.84rem; color: var(--cb-ink-muted); max-width: 30ch">
+              专为华语独立电影、TVC 商业广告及播客视频工作室打造的轻量制片上下文中枢。
+            </p>
+          </div>
+
+          <div class="cb-footer-col">
+            <h3>制片核心模块</h3>
+            <ul>
+              <li><a href="#top">分镜脚本与场次表</a></li>
+              <li><a href="#top">美术定妆 Moodboard</a></li>
+              <li><a href="#teams">每日通告单台账</a></li>
+            </ul>
+          </div>
+
+          <div class="cb-footer-col">
+            <h3>工作流串联</h3>
+            <ul>
+              <li><a href="#context">剧本拆场同步</a></li>
+              <li><a href="#context">Frame.io 样片直连</a></li>
+              <li><a href="#context">DaVinci 色彩母版</a></li>
+            </ul>
+          </div>
+
+          <div class="cb-footer-col">
+            <h3>帮助与支持</h3>
+            <ul>
+              <li><a href="#top" data-open-demo>剧组模板广场</a></li>
+              <li><a href="#top" data-open-demo>独立导演扶持计划</a></li>
+              <li><a href="#top" data-open-demo>联系产品顾问</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Demo Request Modal -->
+    <div id="demo-modal-backdrop" class="cb-modal-backdrop" role="dialog" aria-label="申请制片模板包">
+      <div class="cb-modal">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px">
+          <strong style="font-size: 1.08rem">免费获取《仲夏短片》全套制片样板间</strong>
+          <button type="button" id="close-modal-btn" class="cb-btn cb-btn--ghost" style="padding: 4px 10px">关闭</button>
+        </div>
+        <p style="margin: 0 0 14px; font-size: 0.88rem; color: var(--cb-ink-muted)">
+          包含标准分镜表格、服装色板库及 18 人组通告模板，输入邮箱即可一键克隆体验。
+        </p>
+        <form id="demo-form" novalidate>
+          <label style="font-size: 0.82rem; font-weight: 600">工作邮箱</label>
+          <input id="demo-email" type="email" class="cb-field" placeholder="director@studio.cn" />
+          <div id="demo-msg" style="margin-top: 8px; font-size: 0.82rem; color: var(--cb-focus); min-height: 1.2em"></div>
+          <button type="submit" class="cb-btn cb-btn--primary" style="width: 100%; margin-top: 10px; padding: 11px">
+            立即克隆剧组空间
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

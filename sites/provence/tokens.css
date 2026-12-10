@@ -1,0 +1,24 @@
+/* SHUXI 疏溪居所 · Design Tokens (Derived from provencecreations.nl) */
+:root {
+  --sx-ivory: #fbf9f0;
+  --sx-ivory-deep: #f4f0e2;
+  --sx-stone: #f3f3f8;
+  --sx-linen: #ece7d6;
+
+  /* Quiet Espresso Bronze & Plum Charcoal Ink */
+  --sx-espresso: #342715;
+  --sx-slate: #3f4040;
+  --sx-plum: #291333;
+  --sx-muted: #706658;
+  --sx-bronze: #8b7152;
+
+  --sx-line: rgba(52, 39, 21, 0.14);
+  --sx-line-strong: rgba(52, 39, 21, 0.28);
+
+  --sx-font-serif: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+  --sx-font-sans: 'Inter', 'Noto Sans SC', sans-serif;
+
+  --sx-radius-sm: 4px;
+  --sx-radius-md: 10px;
+  --sx-ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}

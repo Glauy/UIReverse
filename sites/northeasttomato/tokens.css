@@ -1,0 +1,43 @@
+/* YUNWEI 酝味食造 · Design Tokens (Derived from northeasttomato.com) */
+:root {
+  /* Heritage Cream & Parchment Surfaces */
+  --yw-cream: #faf6f1;
+  --yw-cream-warm: #f3eee3;
+  --yw-linen: #f0e5d7;
+  --yw-parchment: #e5d5c0;
+  --yw-oat: #eaddcc;
+
+  /* Herb Olive & Orchard Ink */
+  --yw-olive: #4c5520;
+  --yw-olive-deep: #2d472c;
+  --yw-olive-dark: #3a430c;
+  --yw-forest-ink: #172c07;
+  --yw-sage-muted: #a7ae86;
+
+  /* Sun-Ripened Tomato Accents */
+  --yw-tomato: #e34226;
+  --yw-tomato-bright: #f8583a;
+  --yw-tomato-deep: #bf1e1b;
+  --yw-blush: #f6a7a6;
+
+  /* Heritage Cocoa & Bark */
+  --yw-sepia: #64462b;
+  --yw-espresso: #47321f;
+  --yw-amber-bark: #9e714c;
+
+  /* Hairlines & Typography */
+  --yw-line: rgba(71, 50, 31, 0.16);
+  --yw-line-strong: rgba(71, 50, 31, 0.34);
+
+  --yw-font-display: 'Anton', 'Noto Sans SC', 'PingFang SC', sans-serif;
+  --yw-font-serif: 'Fraunces', 'Noto Serif SC', Georgia, serif;
+  --yw-font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+  --yw-font-mono: 'JetBrains Mono', monospace;
+
+  --yw-radius-sm: 8px;
+  --yw-radius-md: 16px;
+  --yw-radius-lg: 24px;
+  --yw-radius-pill: 999px;
+
+  --yw-ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+}

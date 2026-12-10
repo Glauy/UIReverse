@@ -1,0 +1,49 @@
+/* ==========================================================================
+   ECHOGRID 声栅实验室 — Design Tokens (Derived from UI8 Dark Marketplace DNA)
+   ========================================================================== */
+
+:root {
+  /* Core Dark Studio Polarity */
+  --eg-bg: #0d0e11;
+  --eg-surface: #15171c;
+  --eg-surface-elevated: #1c1f27;
+  --eg-surface-glass: rgba(13, 14, 17, 0.84);
+
+  /* Typography & Ink */
+  --eg-ink: #f4f5f7;
+  --eg-ink-muted: #98a0b3;
+  --eg-ink-faint: #626b7f;
+
+  /* Hairline Borders */
+  --eg-border: rgba(255, 255, 255, 0.08);
+  --eg-border-strong: rgba(255, 255, 255, 0.16);
+  --eg-border-accent: rgba(45, 224, 159, 0.42);
+
+  /* Brand Accents (Mint + Iris replacing UI8 blue/coral while preserving energy) */
+  --eg-mint: #2de09f;
+  --eg-mint-ink: #071912;
+  --eg-mint-soft: rgba(45, 224, 159, 0.14);
+  --eg-iris: #6c63ff;
+  --eg-iris-soft: rgba(108, 99, 255, 0.16);
+  --eg-amber: #f5b749;
+
+  /* Typography */
+  --eg-font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --eg-font-mono: 'JetBrains Mono', 'IBM Plex Mono', monospace;
+
+  /* Type Scale (Hero >= 4.4x Body) */
+  --eg-text-base: 0.96rem;
+  --eg-text-h1: clamp(2.5rem, 4.6vw, 4.25rem);
+  --eg-text-h2: clamp(1.75rem, 3vw, 2.5rem);
+
+  /* Radius & Motion */
+  --eg-radius-sm: 10px;
+  --eg-radius-md: 14px;
+  --eg-radius-lg: 20px;
+  --eg-radius-pill: 999px;
+  --eg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout */
+  --eg-max: 1320px;
+  --eg-gutter: clamp(18px, 3vw, 36px);
+}

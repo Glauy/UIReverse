@@ -1,0 +1,45 @@
+/* MOZHI 墨枢 — Notion-DNA Design Tokens
+ * Preserves crisp studio white + alabaster surface polarity,
+ * tight grotesque display tracking, and monochrome-plus-one-saturated-focus contrast.
+ */
+
+:root {
+  /* Light Paper & Alabaster Surfaces (Preserve Notion polarity) */
+  --mz-canvas: #ffffff;
+  --mz-surface-warm: #f6f5f4;
+  --mz-surface-subtle: #f9f9f8;
+  --mz-ink: #121211;
+  --mz-ink-muted: #5a5955;
+  --mz-ink-subtle: #8b8982;
+  --mz-border: rgba(18, 18, 17, 0.09);
+  --mz-border-strong: rgba(18, 18, 17, 0.17);
+
+  /* Brand Focus Hue (Replaced cleanly: Scholarly Cobalt replacing Notion Blue) */
+  --mz-accent: #1759e8;
+  --mz-accent-hover: #0e46c5;
+  --mz-accent-soft: rgba(23, 89, 232, 0.08);
+
+  /* Database Tag Semantics */
+  --mz-tag-amber: #fef3d1;
+  --mz-tag-amber-ink: #8f5c00;
+  --mz-tag-moss: #dcf3e8;
+  --mz-tag-moss-ink: #146342;
+  --mz-tag-terra: #fde7e4;
+  --mz-tag-terra-ink: #b13122;
+
+  /* Typography */
+  --mz-font-sans: "Inter", "Noto Sans SC", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mz-font-serif: "Newsreader", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --mz-font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+
+  /* Relational Scale (H1 / body >= 4.4x) */
+  --mz-h1: clamp(2.55rem, 5.4vw, 4.65rem);
+  --mz-h2: clamp(1.85rem, 3.2vw, 2.75rem);
+  --mz-radius-frame: 16px;
+  --mz-radius-btn: 8px;
+  --mz-radius-sm: 6px;
+
+  /* Ambient Workspace Frame Shadow */
+  --mz-shadow-os: 0 22px 60px -16px rgba(18, 18, 17, 0.14), 0 4px 14px -4px rgba(18, 18, 17, 0.06);
+  --mz-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

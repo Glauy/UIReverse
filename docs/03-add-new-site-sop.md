@@ -28,11 +28,11 @@
 ## 第三步：创建单站独立五件套
 
 在 `/sites/<slug>/` 下完整写入：
-1. `tokens.css`：提取自原站真实色板、字体与动效曲线。
-2. `styles.css`：包含 `@import "tailwindcss";` 与 `@media (prefers-reduced-motion: reduce)` 规则。
-3. `index.html`：独立页面入口（建议默认面向目标语言并保留顶栏语言切换、三段式顶栏与清晰无废话的排版结构）。
+1. `tokens.css`：提取自原站构图比例、真实色板、字体尺度与动效曲线。
+2. `styles.css`：包含 `@import "tailwindcss";` 与 `@media (prefers-reduced-motion: reduce)` 规则，严格还原原站无边框/卡片边界纪律。
+3. `index.html`：独立页面入口（忠实保留原站顶栏信息架构、Hero 构图拓扑与区域设计点组合，同时默认面向目标语言并保留轻量双语切换）。
 4. `main.js`：独立交互脚本，确保所有按钮与交互控件真实可用、表单具备 `aria-live="polite"` 校验反馈。
-5. `analysis-report.md`：中文逆向解析与跨领域产品定位报告。
+5. `analysis-report.md`：中文逆向解析报告（含 Phase 1.2 IA/构图锁定、3–6 个核心设计点区域规范与跨领域载体定位）。
 
 ---
 
@@ -64,7 +64,7 @@
 }
 ```
 
-> **注意**：如果是同源发散版本，请确保 `referenceUrl` 与原记录一致，并在旧记录与新记录上补充 `variantLabel` / `variantLabelEn`，详情抽屉即会自动展示同源版本切换栏。
+> **注意**：如果是同源发散版本，请确保 `referenceUrl` 与原记录一致，并在旧记录与新记录上补充 `variantLabel` / `variantLabelEn`，整页详情页即会自动展示同源版本切换栏。
 
 ### 2. 在 `/src/App.tsx` 中绑定所属设计谱系
 
@@ -76,7 +76,44 @@
 
 ---
 
-## 第五步：验证检查清单
+## 第五步：提炼并接入可复用设计点区域（Design Points）
+
+为新分析站点提炼 **3–5 个可复用区域级设计点**（不只是抽象形容词，而是完整的构图语法 + 交互效果）：
+
+1. 在 `/design-points/<point-slug>/index.html` 创建可独立预览的区域 Demo（由 `vite.config.ts` 自动打包，Zero 嵌套滚动条：Hero 舞台使用 `100vh` + `overflow: hidden` 且不加多余模拟顶栏，操作按钮悬浮在右下角；统一使用 `/src/assets/images/` 本地图片与 `prefers-reduced-motion` 降级）。
+2. 在 `/src/data/design-points.json` 追加结构化元数据，`sourceSiteSlug` 与 `sites.json` 的 `slug` 保持一致（系统会自动在顶部「设计点」列表与该站点的整页详情页中关联展示）：
+
+```json
+{
+  "id": "goodgarms-centered-opposing-hero",
+  "slug": "goodgarms-centered-opposing-hero",
+  "sourceSiteSlug": "goodgarms",
+  "sourceSiteName": "Good Garms",
+  "sourceProductNameZh": "拾影集 SHIYING",
+  "sourceUrl": "https://www.goodgarms.com/",
+  "regionRole": "hero",
+  "titleZh": "设计点中文标题",
+  "titleEn": "English Design Point Title",
+  "summaryZh": "中文设计点说明（包含构图逻辑与复用价值）。",
+  "summaryEn": "English summary.",
+  "grammarTagsZh": ["标签1", "标签2"],
+  "grammarTagsEn": ["Tag 1", "Tag 2"],
+  "spatialSpecZh": "空间与容器边界语法（Preserve）。",
+  "spatialSpecEn": "Spatial & container grammar.",
+  "interactionSpecZh": "触发、反馈与时序机制。",
+  "interactionSpecEn": "Trigger, feedback & timing.",
+  "antiRegressionZh": "防退化红线。",
+  "antiRegressionEn": "Anti-regression rule.",
+  "demoPath": "/design-points/goodgarms-centered-opposing-hero/index.html",
+  "analyzedAt": "2026-12-10"
+}
+```
+
+> `regionRole` 可选值：`'hero'`（Hero 舞台）、`'matrix'`（信息矩阵）、`'discovery'`（筛选与导航）、`'showcase'`（陈列与卡片）、`'narrative'`（叙事与页脚）。
+
+---
+
+## 第六步：验证检查清单
 
 在终端执行以下检查确认上线无误：
 
@@ -88,6 +125,6 @@ node --check sites/<slug>/main.js
 npm run lint
 npm run build
 
-# 3. 确认构建产物存在
-ls -d dist/sites/<slug>
+# 3. 确认整站与设计点构建产物均存在
+ls -d dist/sites/<slug> dist/design-points/<point-slug>
 ```

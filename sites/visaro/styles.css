@@ -1,100 +1,1210 @@
-@import "tailwindcss";
+/* ==========================================================================
+   PULSEPATH MedReg (Visaro Divergence) — Stylesheet
+   Preserves Visaro's warm linen/charcoal editorial contrast, mm-pulse beacon,
+   hero split + approval overlay + blurred docket marquee, interactive 7/10
+   deficiency root-cause audit, HERE->THERE split + dark consult card,
+   Step-Green active sequence, flip-card outcome spotlight, filterable pathway
+   directory, structured consultation intake, sage/charcoal pricing & smooth FAQs.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 
 html {
-  background-color: var(--vp-canvas);
-  color: var(--vp-ink);
-  font-family: var(--vp-font-sans);
   scroll-behavior: smooth;
+  background: var(--bg-page);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
 
 body {
   margin: 0;
-  background-color: var(--vp-canvas);
-  color: var(--vp-ink);
+  background: var(--bg-page);
+  color: var(--fg-primary);
+  line-height: 1.55;
+  overflow-x: hidden;
 }
 
-.font-serif-vp {
-  font-family: var(--vp-font-serif);
+img {
+  display: block;
+  max-width: 100%;
 }
 
-.font-mono-vp {
-  font-family: var(--vp-font-mono);
-  font-variant-numeric: tabular-nums;
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
 }
 
-.headline-balance {
-  text-wrap: balance;
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-.vp-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  background-color: var(--vp-accent);
-  color: #ffffff;
-  font-weight: 600;
-  transition: background-color 180ms var(--vp-ease), transform 180ms var(--vp-ease);
+.pp-container {
+  width: min(100% - var(--page-gutter) * 2, var(--container-max));
+  margin-inline: auto;
 }
 
-.vp-btn-primary:hover {
-  background-color: var(--vp-accent-hover);
-  transform: translateY(-1px);
+.pp-section {
+  padding-block: var(--section-gap);
+  position: relative;
 }
 
-.vp-btn-outline {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  border: 1px solid var(--vp-border-strong);
-  background-color: transparent;
-  color: var(--vp-ink);
-  font-weight: 600;
-  transition: background-color 180ms var(--vp-ease), border-color 180ms var(--vp-ease);
+.pp-serif-em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent-coral);
+  letter-spacing: -0.015em;
 }
 
-.vp-btn-outline:hover {
-  background-color: var(--vp-surface);
-  border-color: var(--vp-ink);
-}
-
-/* Signature Live Docket Marquee */
-@keyframes vpMarquee {
+/* Signature Live mm-pulse Beacon (Extracted Keyframe from Reference) */
+@keyframes mm-pulse {
   0% {
-    transform: translateX(0%);
+    box-shadow: 0 0 0 0 rgba(124, 154, 122, 0.55);
+    transform: scale(1);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(124, 154, 122, 0);
+    transform: scale(1.06);
   }
   100% {
-    transform: translateX(-50%);
+    box-shadow: 0 0 0 0 rgba(124, 154, 122, 0);
+    transform: scale(1);
   }
 }
 
-.vp-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: vpMarquee 34s linear infinite;
+.pp-pulse-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-circle);
+  background: var(--accent-sage);
+  animation: mm-pulse 2.2s infinite;
+  flex-shrink: 0;
 }
 
-.vp-marquee-wrap:hover .vp-marquee-track {
+.pp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: var(--text-micro);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+/* Buttons (Visaro Primary Coral / Soft Sand / Charcoal) */
+.pp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.28s var(--ease-visaro), background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.pp-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-soft);
+}
+
+.pp-btn--primary {
+  background: var(--accent-coral);
+  color: var(--fg-inverse);
+}
+
+.pp-btn--primary:hover {
+  background: #d8612c;
+}
+
+.pp-btn--soft {
+  background: var(--bg-surface);
+  color: var(--fg-primary);
+  border-color: var(--border-hairline);
+}
+
+.pp-btn--soft:hover {
+  background: #ffffff;
+  border-color: var(--border-strong);
+}
+
+.pp-btn--dark {
+  background: var(--bg-charcoal);
+  color: var(--fg-inverse);
+}
+
+/* ==========================================================================
+   01. Navigation Bar (Left Brand · Center Links · Right CTA + Mobile Menu)
+   ========================================================================== */
+.pp-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: rgba(250, 247, 243, 0.88);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.pp-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 74px;
+}
+
+.pp-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  letter-spacing: -0.02em;
+}
+
+.pp-brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-charcoal);
+  color: var(--accent-coral);
+  display: grid;
+  place-items: center;
+}
+
+.pp-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pp-nav-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--fg-muted);
+  transition: color 0.2s ease;
+}
+
+.pp-nav-links a:hover {
+  color: var(--fg-primary);
+}
+
+.pp-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pp-lang-pill {
+  padding: 0.52rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-elevated);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pp-mobile-btn {
+  display: none;
+  padding: 0.55rem 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-elevated);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.pp-mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--border-hairline);
+  padding: 1rem var(--page-gutter) 1.5rem;
+  background: var(--bg-page);
+}
+
+.pp-mobile-drawer.is-open {
+  display: grid;
+  gap: 0.85rem;
+}
+
+/* ==========================================================================
+   02. Hero Split + Accredited Row + Live Blurred Docket Ticker
+   ========================================================================== */
+.pp-hero {
+  padding: clamp(2.5rem, 5vw, 4.5rem) 0 0;
+}
+
+.pp-hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 4.5vw, 4rem);
+  align-items: center;
+}
+
+.pp-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.pp-hero-title {
+  margin: 0 0 1.25rem;
+  font-size: var(--text-hero);
+  font-weight: 600;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.pp-hero-sub {
+  margin: 0 0 2rem;
+  font-size: var(--text-body-lg);
+  color: var(--fg-muted);
+  max-width: 540px;
+  line-height: 1.6;
+}
+
+.pp-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 2.5rem;
+}
+
+.pp-accredited-wrap {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.pp-accredited-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+}
+
+.pp-accredited-logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--fg-primary);
+  opacity: 0.78;
+}
+
+.pp-hero-visual {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--bg-surface);
+  aspect-ratio: 4 / 4.35;
+  box-shadow: var(--shadow-card);
+}
+
+.pp-hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pp-hero-float-badge {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  padding: 1.15rem 1.35rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 1px solid rgba(31, 32, 34, 0.08);
+}
+
+.pp-float-stat {
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.pp-float-meta {
+  font-size: 0.82rem;
+  color: var(--fg-muted);
+  margin-top: 0.25rem;
+}
+
+.pp-sage-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-sage-soft);
+  color: #365234;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Live Approved Dossier Marquee Strip (Top/Bottom Blur Masked) */
+.pp-ticker-band {
+  margin-top: clamp(2.5rem, 4.5vw, 4rem);
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  overflow: hidden;
+  position: relative;
+}
+
+.pp-ticker-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+
+.pp-marquee-mask {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.pp-marquee-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  animation: ppMarqueeRun 36s linear infinite;
+}
+
+.pp-marquee-mask:hover .pp-marquee-track {
   animation-play-state: paused;
 }
 
-/* Diagnostic Progress Fill */
-.vp-bar-fill {
-  transition: width 360ms var(--vp-ease), background-color 200ms var(--vp-ease);
+@keyframes ppMarqueeRun {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.pp-docket-pill {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  white-space: nowrap;
+}
+
+.pp-docket-status {
+  padding: 0.28rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-sage-soft);
+  color: #2f4b2e;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   03. Problem Diagnostic: Giant 7 / 10 + Interactive 6-Row Root-Cause Audit
+   ========================================================================== */
+.pp-problem-wrap {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  padding: clamp(2rem, 4.5vw, 4rem);
+  overflow: hidden;
+}
+
+.pp-problem-glow {
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 380px;
+  height: 380px;
+  border-radius: var(--radius-circle);
+  background: radial-gradient(circle, rgba(232, 112, 58, 0.14), rgba(232, 112, 58, 0));
+  pointer-events: none;
+}
+
+.pp-section-title {
+  margin: 0.7rem 0 0;
+  font-size: var(--text-display);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.pp-audit-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  margin-top: 2.5rem;
+  align-items: start;
+}
+
+.pp-ratio-box {
+  padding: 2rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.pp-ratio-digits {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  line-height: 0.92;
+  margin-bottom: 0.75rem;
+}
+
+.pp-ratio-big {
+  font-size: clamp(4.2rem, 7vw, 6.25rem);
+  font-weight: 700;
+  color: var(--accent-coral);
+  letter-spacing: -0.04em;
+}
+
+.pp-ratio-denom {
+  font-size: clamp(1.85rem, 3vw, 2.75rem);
+  font-weight: 600;
+  color: var(--fg-muted);
+}
+
+.pp-remediation-card {
+  margin-top: 1.25rem;
+  padding: 1.35rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-charcoal);
+  color: var(--fg-inverse);
+}
+
+.pp-cause-list {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.pp-cause-row {
+  width: 100%;
+  text-align: left;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-page);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.22s ease, transform 0.22s var(--ease-visaro);
+}
+
+.pp-cause-bar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--accent-coral-soft);
+  transition: width 0.4s var(--ease-visaro);
+  pointer-events: none;
+}
+
+.pp-cause-row:hover {
+  border-color: var(--accent-coral);
+  transform: translateX(4px);
+}
+
+.pp-cause-row.is-active {
+  border-color: var(--bg-charcoal);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-soft);
+}
+
+.pp-cause-label,
+.pp-cause-pct {
+  position: relative;
+  z-index: 2;
+}
+
+.pp-cause-pct {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--accent-coral);
+}
+
+/* ==========================================================================
+   04. What We Handle (4 Editorial Category Cards)
+   ========================================================================== */
+.pp-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.pp-scope-card {
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.3s var(--ease-visaro), box-shadow 0.3s var(--ease-visaro);
+}
+
+.pp-scope-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card);
+}
+
+.pp-scope-img {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--bg-surface);
+  display: grid;
+  place-items: center;
+}
+
+.pp-scope-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pp-scope-body {
+  padding: 1.1rem 0.35rem 0.35rem;
+}
+
+/* ==========================================================================
+   05. Approval / Built on Approvals (HERE -> THERE Split + Dark Consultation Card)
+   ========================================================================== */
+.pp-approval-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.75rem;
+  margin-top: 2.5rem;
+  align-items: stretch;
+}
+
+.pp-bridge-card {
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.pp-here-there {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+.pp-bridge-node small {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--fg-muted);
+  margin-bottom: 0.35rem;
+}
+
+.pp-bridge-mid {
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-coral-soft);
+  color: var(--accent-coral);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pp-stats-trio {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pp-mini-stat {
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+.pp-mini-stat strong {
+  display: block;
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  letter-spacing: -0.03em;
+}
+
+.pp-dark-consult {
+  border-radius: var(--radius-lg);
+  background: var(--bg-charcoal);
+  color: var(--fg-inverse);
+  padding: clamp(1.75rem, 3.2vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.pp-check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.pp-check-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.pp-check-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-circle);
+  background: rgba(124, 154, 122, 0.24);
+  color: #a6cca3;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  flex-shrink: 0;
+}
+
+.pp-trust-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.pp-trust-card {
+  padding: 1.4rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+}
+
+/* ==========================================================================
+   06. How It Works (Steps 01-04 + Signature Step-Green Highlight Card)
+   ========================================================================== */
+.pp-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.pp-step-card {
+  border-radius: var(--radius-md);
+  padding: 1.65rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-visaro), background-color 0.3s ease, color 0.3s ease;
+}
+
+.pp-step-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Signature Visaro Step-Green Active State */
+.pp-step-card.is-step-green {
+  background: var(--accent-sage);
+  color: var(--fg-inverse);
+  border-color: transparent;
+  box-shadow: var(--shadow-card);
+}
+
+.pp-step-badge {
+  display: inline-flex;
+  padding: 0.32rem 0.78rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--bg-surface);
+  color: var(--fg-primary);
+  width: fit-content;
+}
+
+.pp-step-card.is-step-green .pp-step-badge {
+  background: rgba(255, 255, 255, 0.2);
+  color: var(--fg-inverse);
+}
+
+.pp-step-card.is-step-green p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* ==========================================================================
+   07. Client Stories (4.9 Rating Box + Interactive Flip Case + Card Grid)
+   ========================================================================== */
+.pp-stories-top {
+  display: grid;
+  grid-template-columns: 0.42fr 0.58fr;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.pp-rating-card {
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pp-flip-spotlight {
+  border-radius: var(--radius-lg);
+  background: var(--bg-charcoal);
+  color: var(--fg-inverse);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.35s var(--ease-visaro);
+}
+
+.pp-flip-spotlight:hover {
+  transform: translateY(-3px);
+}
+
+.pp-stories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.pp-story-card {
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+/* ==========================================================================
+   08. Filterable Regulatory Pathways Directory (Visa Route Tabs + Timeline Bars)
+   ========================================================================== */
+.pp-tabs-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 2rem 0 1.5rem;
+}
+
+.pp-tab-btn {
+  padding: 0.58rem 1.1rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-elevated);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pp-tab-btn.is-active {
+  background: var(--bg-charcoal);
+  color: var(--fg-inverse);
+  border-color: var(--bg-charcoal);
+}
+
+.pp-routes-list {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.pp-route-row {
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  padding: 1.35rem 1.5rem;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr auto;
+  gap: 1.5rem;
+  align-items: center;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pp-route-row:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-soft);
+}
+
+.pp-route-timeline {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.8125rem;
+  color: var(--fg-muted);
+}
+
+.pp-route-line {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--bg-surface);
+  overflow: hidden;
+  min-width: 80px;
+}
+
+.pp-route-line-fill {
+  height: 100%;
+  background: var(--accent-sage);
+  border-radius: 4px;
+}
+
+.pp-route-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+}
+
+.pp-tag-pill {
+  padding: 0.25rem 0.68rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   09. Consultation Intake Split Form (Left Offices + Right Multi-Field Form)
+   ========================================================================== */
+.pp-contact-split {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.pp-office-card {
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 0.9rem;
+}
+
+.pp-intake-card {
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  box-shadow: var(--shadow-soft);
+}
+
+.pp-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pp-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.pp-field--full {
+  grid-column: 1 / -1;
+}
+
+.pp-field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.pp-field input,
+.pp-field select,
+.pp-field textarea {
+  width: 100%;
+  padding: 0.78rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-page);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.pp-field input:focus,
+.pp-field select:focus,
+.pp-field textarea:focus {
+  border-color: var(--accent-coral);
+}
+
+/* ==========================================================================
+   10. Transparent Fee Matrix (3 Tiers with Featured Full Service)
+   ========================================================================== */
+.pp-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+  margin-top: 2.5rem;
+}
+
+.pp-price-card {
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.pp-price-card--featured {
+  background: var(--bg-charcoal);
+  color: var(--fg-inverse);
+  border-color: transparent;
+  box-shadow: var(--shadow-card);
+}
+
+.pp-price-card--featured p {
+  color: var(--fg-inverse-muted);
+}
+
+.pp-price-val {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.pp-price-divider {
+  height: 1px;
+  background: var(--border-hairline);
+}
+
+.pp-price-card--featured .pp-price-divider {
+  background: var(--border-inverse);
+}
+
+.pp-price-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   11. FAQs Smooth 0fr -> 1fr Accordion
+   ========================================================================== */
+.pp-faq-list {
+  margin-top: 2rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.pp-faq-item {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.pp-faq-trigger {
+  width: 100%;
+  padding: 1.25rem 0;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pp-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s var(--ease-visaro);
+}
+
+.pp-faq-item.is-open .pp-faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.pp-faq-inner {
+  overflow: hidden;
+}
+
+.pp-faq-inner p {
+  margin: 0 0 1.25rem;
+  color: var(--fg-muted);
+  line-height: 1.65;
+  max-width: 780px;
+}
+
+/* ==========================================================================
+   12. Bottom Dual-Stat CTA Banner + Clean Footer
+   ========================================================================== */
+.pp-bottom-cta {
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  padding: clamp(2rem, 4vw, 3.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+}
+
+.pp-footer {
+  padding: 4rem 0 2.5rem;
+  border-top: 1px solid var(--border-hairline);
+  margin-top: 4rem;
+}
+
+.pp-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.pp-footer-bottom {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--fg-muted);
+}
+
+/* Scroll reveal */
+.pp-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s var(--ease-visaro), transform 0.6s var(--ease-visaro);
+}
+
+.pp-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Responsive & Reduced Motion
+   ========================================================================== */
+@media (max-width: 1020px) {
+  .pp-hero-grid,
+  .pp-audit-grid,
+  .pp-approval-grid,
+  .pp-stories-top,
+  .pp-contact-split,
+  .pp-footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .pp-scope-grid,
+  .pp-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pp-pricing-grid,
+  .pp-stories-grid,
+  .pp-trust-row {
+    grid-template-columns: 1fr;
+  }
+  .pp-route-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .pp-nav-links,
+  .pp-header-cta {
+    display: none;
+  }
+  .pp-mobile-btn {
+    display: inline-flex;
+  }
+  .pp-scope-grid,
+  .pp-steps-grid,
+  .pp-stats-trio,
+  .pp-form-grid,
+  .pp-here-there {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  .pp-pulse-dot,
+  .pp-marquee-track {
+    animation: none !important;
   }
-  .vp-marquee-track {
-    animation: none;
-  }
-  .vp-btn-primary,
-  .vp-btn-outline,
-  .vp-bar-fill {
-    transition: none;
+  .pp-reveal,
+  .pp-faq-panel,
+  .pp-btn {
+    transition-duration: 0.01ms !important;
   }
 }

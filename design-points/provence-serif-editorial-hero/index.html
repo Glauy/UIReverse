@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Provence Creations · Warm Porcelain Serif Manifesto & Architectural Hero</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: #fbf9f0; color: #342715; font-family: 'Inter', 'Noto Sans SC', sans-serif; }
+      .stage {
+        height: 100vh; min-height: 580px; overflow: hidden;
+        padding: clamp(28px, 4vw, 52px) clamp(24px, 5vw, 64px);
+        display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 24px;
+        background: #fbf9f0;
+      }
+      .manifesto { max-width: 880px; margin: 0 auto; text-align: center; }
+      h1 {
+        margin: 0; font-family: 'Cormorant Garamond', 'Noto Serif SC', serif;
+        font-weight: 500; font-size: clamp(1.85rem, 3.6vw, 3.1rem); line-height: 1.22;
+        letter-spacing: -0.015em; color: #342715;
+      }
+      .frame {
+        border-radius: 10px; overflow: hidden; border: 1px solid rgba(52,39,21,0.14);
+        width: min(1140px, 100%); margin: 0 auto; height: 100%;
+      }
+      .frame img {
+        width: 100%; height: 100%; object-fit: cover; display: block;
+        transition: transform 1.2s cubic-bezier(0.22,1,0.36,1);
+      }
+      .frame:hover img { transform: scale(1.025); }
+      .meta {
+        width: min(1140px, 100%); margin: 0 auto; display: flex; justify-content: space-between;
+        font-size: 0.8rem; color: #706658;
+      }
+      @media (prefers-reduced-motion: reduce) { .frame:hover img { transform: none; } }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <div class="manifesto">
+        <h1>疏溪造作历久弥新、每一寸收口皆经得起凝视的餐厨、卫浴与起居空间。</h1>
+      </div>
+      <div class="frame">
+        <img src="/src/assets/images/shuxi_timber_kitchen_hero_1796933073780.jpg" alt="Shuxi White Oak & Travertine Kitchen" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+      </div>
+      <div class="meta">
+        <span>杭州 · 西溪栖居实景（北美白橡木栅格 / 罗马洞石台面）</span>
+        <span>SHUXI ATELIER · TIMELESS PROPORTIONS</span>
+      </div>
+    </main>
+  </body>
+</html>

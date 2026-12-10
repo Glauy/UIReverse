@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECHOGRID 声栅实验室 · 影视拟音、空间声场脉冲与合成器工程市集</title>
+    <meta
+      name="description"
+      content="ECHOGRID 声栅实验室汇聚 24bit 192kHz 影视拟音母带、消声室脉冲响应 IR 与 Wwise/Unreal 5 交互声学工程包。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- S0: Sticky Dark Studio Navigation Bar -->
+    <header class="eg-header">
+      <div class="eg-container eg-header-inner">
+        <a href="#top" class="eg-brand">
+          <span class="eg-brand-mark" aria-hidden="true">EG</span>
+          <span>ECHOGRID 声栅</span>
+        </a>
+
+        <nav class="eg-nav" aria-label="Primary">
+          <a href="#catalog">拟音母带与工程</a>
+          <a href="#pass">全站通行证</a>
+          <a href="#footer">每周免费掉落</a>
+        </nav>
+
+        <div class="eg-header-actions">
+          <button type="button" id="lang-toggle" class="eg-btn eg-btn--ghost">EN</button>
+          <button type="button" id="open-bag-btn" class="eg-btn eg-btn--ghost">
+            <span>工程包</span>
+            <span id="header-bag-count" class="eg-bag-count">1</span>
+          </button>
+          <a href="#pass" class="eg-btn eg-btn--mint">解锁 All-Access</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- S1: Asymmetric Split Hero + Staggered Dark-Studio Asset Mosaic -->
+    <section id="top" class="eg-hero">
+      <div class="eg-container eg-hero-grid">
+        <div>
+          <div class="eg-eyebrow">
+            <span class="eg-live-dot" aria-hidden="true"></span>
+            <span>CURATED SPATIAL AUDIO VAULT · 24BIT / 192KHZ</span>
+          </div>
+          <h1 class="eg-hero-h1">为次时代游戏与影视打造的<em>物理声场资产库</em>。</h1>
+          <p class="eg-hero-sub">
+            直连全球独立拟音棚与声音设计师：收录重型机械实录、消声室脉冲响应 IR、模块合成器波表，以及开箱即用的 Wwise / Unreal 5 工程母带。
+          </p>
+          <div class="eg-hero-ctas">
+            <a href="#catalog" class="eg-btn eg-btn--mint eg-btn--lg">探索声学工程资产</a>
+            <a href="#pass" class="eg-btn eg-btn--ghost eg-btn--lg">查看全站通行证</a>
+          </div>
+
+          <div class="eg-hero-metrics">
+            <div>
+              <span class="eg-metric-val">4,860+</span>
+              <span class="eg-metric-label">验证商用声场工程与 UCS 母带</span>
+            </div>
+            <div>
+              <span class="eg-metric-val">192 kHz</span>
+              <span class="eg-metric-label">未压缩多通道原始采样标准</span>
+            </div>
+            <div>
+              <span class="eg-metric-val">100%</span>
+              <span class="eg-metric-label">全平台商用买断免版税授权</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="eg-mosaic" aria-label="Featured sound pack categories">
+          <div class="eg-mosaic-col">
+            <button type="button" class="eg-mosaic-tile" data-jump-cat="foley">
+              <img
+                src="/src/assets/images/echogrid_foley_bench_1796929643399.jpg"
+                alt="暗调专业拟音工作台"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0.25'"
+              />
+              <div class="eg-mosaic-caption">
+                <span class="eg-mosaic-name">机械与物理拟音</span>
+                <span class="eg-mosaic-tag">UCS · 24bit</span>
+              </div>
+            </button>
+
+            <button type="button" class="eg-mosaic-tile" data-jump-cat="synth">
+              <img
+                src="/src/assets/images/echogrid_modular_synth_1796929643997.jpg"
+                alt="黑色阳极模块合成器跳线盘"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0.25'"
+              />
+              <div class="eg-mosaic-caption">
+                <span class="eg-mosaic-name">模块合成器与波表</span>
+                <span class="eg-mosaic-tag">Kontakt / Serum</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="eg-mosaic-col eg-mosaic-col--offset">
+            <button type="button" class="eg-mosaic-tile" data-jump-cat="ir">
+              <img
+                src="/src/assets/images/echogrid_anechoic_chamber_1796929662039.jpg"
+                alt="消声室与立体声场阵列"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0.25'"
+              />
+              <div class="eg-mosaic-caption">
+                <span class="eg-mosaic-name">空间混响脉冲 IR</span>
+                <span class="eg-mosaic-tag">True Stereo</span>
+              </div>
+            </button>
+
+            <button type="button" class="eg-mosaic-tile" data-jump-cat="engine">
+              <img
+                src="/src/assets/images/echogrid_spectral_hardware_1796929662249.jpg"
+                alt="高精度黑色钛合金旋钮与电子管硬件"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0.25'"
+              />
+              <div class="eg-mosaic-caption">
+                <span class="eg-mosaic-name">交互引擎与触感包</span>
+                <span class="eg-mosaic-tag">Wwise / UE5</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2: Multi-Axis Filter Ribbon & Thumbnail-First Asset Grid -->
+    <section id="catalog" class="eg-catalog">
+      <div class="eg-container">
+        <div class="eg-section-top">
+          <div>
+            <h2 class="eg-h2">精选声场工程与独立拟音母带</h2>
+            <p class="eg-sub" id="asset-result-count">共筛选出 6 套认证声学工程</p>
+          </div>
+
+          <div class="eg-search-wrap">
+            <span class="eg-search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              id="catalog-search"
+              class="eg-search-input"
+              placeholder="搜索拟音、Wwise、消声室、工作室..."
+              aria-label="搜索资产"
+            />
+          </div>
+        </div>
+
+        <div class="eg-filter-bar">
+          <div class="eg-filter-row">
+            <div class="eg-pill-group" role="group" aria-label="Asset category">
+              <button type="button" class="eg-pill is-active" data-filter-cat="all">全部资产</button>
+              <button type="button" class="eg-pill" data-filter-cat="foley">机械拟音</button>
+              <button type="button" class="eg-pill" data-filter-cat="ir">空间混响 IR</button>
+              <button type="button" class="eg-pill" data-filter-cat="synth">合成器波表</button>
+              <button type="button" class="eg-pill" data-filter-cat="engine">交互引擎工程</button>
+            </div>
+
+            <div class="eg-filter-controls">
+              <button type="button" id="toggle-free" class="eg-toggle-free">仅看免费母带</button>
+              <select id="sort-select" class="eg-select" aria-label="排序方式">
+                <option value="popular">按人气热度排序</option>
+                <option value="price-asc">价格由低到高</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="eg-filter-row">
+            <div class="eg-pill-group" role="group" aria-label="Engine compatibility">
+              <button type="button" class="eg-pill eg-pill--engine is-active" data-filter-engine="all">全部宿主格式</button>
+              <button type="button" class="eg-pill eg-pill--engine" data-filter-engine="Wwise">Wwise</button>
+              <button type="button" class="eg-pill eg-pill--engine" data-filter-engine="Unreal 5">Unreal 5</button>
+              <button type="button" class="eg-pill eg-pill--engine" data-filter-engine="Kontakt">Kontakt 7</button>
+              <button type="button" class="eg-pill eg-pill--engine" data-filter-engine="WAV 24bit">WAV 24bit</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="asset-grid" class="eg-grid"></div>
+      </div>
+    </section>
+
+    <!-- S3: All-Access Bento Pass Banner -->
+    <section id="pass" class="eg-pass-section">
+      <div class="eg-container">
+        <div class="eg-pass-bento">
+          <div class="eg-pass-head">
+            <div>
+              <div class="eg-eyebrow" style="margin-bottom: 10px">ALL-ACCESS AUDIO VAULT PASS</div>
+              <h2 class="eg-h2">一张声栅通行证，畅用全站 4,860+ 声学工程</h2>
+              <p class="eg-sub">涵盖每周上新无损 WAV 母带、全量空间卷积脉冲及商业游戏与影视永久授权凭证。</p>
+            </div>
+
+            <div class="eg-billing-switch" role="group" aria-label="Billing cadence">
+              <button type="button" class="eg-billing-btn is-active" data-billing="annual">按年订阅 · 省 35%</button>
+              <button type="button" class="eg-billing-btn" data-billing="monthly">按月灵活计费</button>
+            </div>
+          </div>
+
+          <div class="eg-tier-grid">
+            <article class="eg-tier-card">
+              <span class="eg-tier-name">PRO · 独立创作者</span>
+              <div id="price-pro" class="eg-tier-price">¥680 <small>/ 年（省 35%）</small></div>
+              <ul class="eg-tier-list">
+                <li>✓ 全库 4,860+ 声音工程无限下载</li>
+                <li>✓ 支持 24bit 192kHz WAV 与 UCS 元数据</li>
+                <li>✓ 个人独立游戏 / 短片永久商用授权</li>
+              </ul>
+              <a href="#footer" class="eg-btn eg-btn--ghost" style="margin-top: auto">立即开通个人版</a>
+            </article>
+
+            <article class="eg-tier-card eg-tier-card--featured">
+              <span class="eg-tier-name">STUDIO · 声音团队</span>
+              <div id="price-studio" class="eg-tier-price">¥1,680 <small>/ 年（5 席团队）</small></div>
+              <ul class="eg-tier-list">
+                <li>✓ 5 名设计师共享同步书签与企业网盘直连</li>
+                <li>✓ 包含 Wwise / UE5 MetaSounds 完整源码工程</li>
+                <li>✓ 提供完整院线、AAA 游戏商业授权证明函</li>
+              </ul>
+              <a href="#footer" class="eg-btn eg-btn--mint" style="margin-top: auto">解锁团队极速通道</a>
+            </article>
+
+            <article class="eg-tier-card">
+              <span class="eg-tier-name">LIFETIME · 永久典藏</span>
+              <div id="price-lifetime" class="eg-tier-price">¥3,280 <small>/ 永久全库解锁</small></div>
+              <ul class="eg-tier-list">
+                <li>✓ 一次性买断当前与未来全部新上架工程包</li>
+                <li>✓ 赠送实体消声室季度定制脉冲请求配额</li>
+                <li>✓ 永不续费，终生可商用追溯认证</li>
+              </ul>
+              <a href="#footer" class="eg-btn eg-btn--ghost" style="margin-top: auto">永久典藏席位</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Dark Directory Footer & Weekly Free Drops -->
+    <footer id="footer" class="eg-footer">
+      <div class="eg-container">
+        <div class="eg-footer-grid">
+          <div>
+            <a href="#top" class="eg-brand">
+              <span class="eg-brand-mark" aria-hidden="true">EG</span>
+              <span>ECHOGRID 声栅实验室</span>
+            </a>
+            <p class="eg-sub" style="max-width: 38ch; font-size: 0.86rem">
+              每周五早 10 点向订阅者直发 1 套无水印 24bit 开源拟音或消声室 IR 实验包。
+            </p>
+            <form id="drop-form" class="eg-drop-form" novalidate>
+              <input type="email" id="drop-email" placeholder="输入工作邮箱订阅每周掉落" aria-label="Email address" />
+              <button type="submit" class="eg-btn eg-btn--mint">订阅掉落</button>
+            </form>
+            <div id="drop-status" class="eg-drop-status" role="status"></div>
+          </div>
+
+          <div class="eg-footer-col">
+            <h3>声学分类</h3>
+            <ul>
+              <li><a href="#catalog">重型机械与金属拟音</a></li>
+              <li><a href="#catalog">真立体声空间脉冲 IR</a></li>
+              <li><a href="#catalog">模块合成器 FM 波表</a></li>
+              <li><a href="#catalog">UE5 / Wwise 交互工程</a></li>
+            </ul>
+          </div>
+
+          <div class="eg-footer-col">
+            <h3>商业与授权</h3>
+            <ul>
+              <li><a href="#pass">All-Access 全站通行证</a></li>
+              <li><a href="#pass">团队多席位授权</a></li>
+              <li><a href="#catalog">UCS 标准化命名索引</a></li>
+              <li><a href="#catalog">创作者入驻分润计划</a></li>
+            </ul>
+          </div>
+
+          <div class="eg-footer-col">
+            <h3>声栅工程支持</h3>
+            <ul>
+              <li><a href="#top">声场测试基准白皮书</a></li>
+              <li><a href="#catalog">无损多轨校验工具</a></li>
+              <li><a href="#footer">联系音频策展团队</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="eg-footer-bottom">
+          <span>© 2026 ECHOGRID 声栅实验室 · 100% 原创声音工程资产市集</span>
+          <span>遵循 UI8 暗夜极简秩序重建 · Zero UI Clutter</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Slide-over Bag / Kit Drawer -->
+    <div id="bag-drawer-backdrop" class="eg-drawer-backdrop" role="dialog" aria-label="工程包清单">
+      <div class="eg-drawer">
+        <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--eg-border); padding-bottom: 14px">
+          <strong style="font-size: 1.05rem">已选声学工程包</strong>
+          <button type="button" id="close-bag-btn" class="eg-btn eg-btn--ghost" style="padding: 5px 10px">关闭</button>
+        </div>
+        <div id="drawer-items" class="eg-drawer-items"></div>
+        <div style="border-top: 1px solid var(--eg-border); padding-top: 16px; display: grid; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline">
+            <span style="color: var(--eg-ink-muted); font-size: 0.88rem">授权总价</span>
+            <strong id="drawer-subtotal" style="font-family: var(--eg-font-mono); font-size: 1.35rem; color: var(--eg-mint)">¥0</strong>
+          </div>
+          <button type="button" id="checkout-bag-btn" class="eg-btn eg-btn--mint eg-btn--lg">生成商用授权下载包</button>
+          <div id="drawer-status" style="font-size: 0.8rem; color: var(--eg-mint); min-height: 1.2em"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

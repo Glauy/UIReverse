@@ -1,24 +1,31 @@
-# Pattern Card
+# Design Point Card (Alias of design-point-card.md)
 
-> One card per reusable UX/UI pattern extracted from a reference site.
-> 目标：让这个效果可以脱离原项目，被下一个项目直接理解和复用。
+> Legacy filename retained for compatibility; prefer `design-point-card.md` and terminology "Design Point / 设计点".
+> 目标：把参考站点真正好用的“区域级设计点（构图 + 视觉语法 + 交互机制）”拆成可独立预览的活体模块，脱离原项目即可被下一个产品直接理解、验证与复用。
 
 ## Identity
 
-- Pattern ID:
+- Design Point ID:
 - Name:
 - Source site:
 - Source run:
 - Source product:
-- Related signature moment:
+- Region role:
 - Tags:
-- Demo path: `demo/index.html` (real component; embedded in a fixed stage by the workspace dashboard)
+- Demo path: `demo/index.html` (real regional component; embedded in a fixed stage)
 
 ## Problem / Intent
 
-- What user problem does this pattern solve?
+- What user problem does this design region solve?
 - Why does it feel good? (delight, orientation, pacing, trust, etc.)
 - Where should it be used, and where should it not?
+
+## Spatial & Container Grammar
+
+- Alignment & column topology:
+- Container boundary rule (Borderless vs. Carded):
+- Relational type scale:
+- Element-slot budget:
 
 ## Interaction Spec
 
@@ -47,4 +54,4 @@
 
 - Suitable verticals / pages:
 - Variations:
-- Related patterns:
+- Related Design Points:

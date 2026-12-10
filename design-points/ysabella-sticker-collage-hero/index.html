@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ysabella · Zero-Navbar Tilted Sticker-Collage Hero & Folded Sticky Note</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=IBM+Plex+Mono:wght@600&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: #f7f6f6; color: #231f1e; font-family: 'Noto Sans SC', sans-serif; }
+      .stage {
+        height: 100vh; min-height: 580px; overflow: hidden; display: grid; place-items: center; padding: 24px;
+        background:
+          radial-gradient(circle at 14% 20%, rgba(255, 215, 201, 0.58), transparent 32%),
+          radial-gradient(circle at 86% 80%, rgba(224, 232, 255, 0.72), transparent 36%),
+          #f7f6f6;
+      }
+      .collage { width: min(920px, 100%); display: flex; flex-direction: column; align-items: center; }
+      .portrait {
+        position: relative; align-self: flex-start; margin-left: 20px; margin-bottom: -22px; z-index: 4;
+        width: 175px; background: #ffd7c9; padding: 9px 9px 12px; border-radius: 16px; border: 2px solid #231f1e;
+        transform: rotate(-6deg); cursor: pointer; transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      }
+      .portrait:hover { transform: rotate(-2deg) scale(1.04); }
+      .portrait img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; display: block; }
+      .bubble {
+        position: absolute; top: -18px; right: -145px; background: #fff; border: 2px solid #231f1e;
+        border-radius: 14px 14px 14px 4px; padding: 7px 12px; font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.72rem; font-weight: 600; box-shadow: 4px 4px 0 #3b61ff;
+        opacity: 0; transform: translateY(6px); transition: all 0.25s ease; white-space: nowrap;
+      }
+      .portrait:hover .bubble, .portrait.talk .bubble { opacity: 1; transform: translateY(0) rotate(3deg); }
+      .title-card {
+        width: min(820px, 100%); background: #3b61ff; color: #f6f7f8; border: 2.5px solid #231f1e;
+        border-radius: 24px; padding: clamp(26px, 4vw, 44px); transform: rotate(2deg);
+        box-shadow: 10px 12px 0 rgba(35,31,30,0.16);
+      }
+      h1 { margin: 0; font-family: 'Fraunces', serif; font-size: clamp(1.8rem, 3.8vw, 3.1rem); line-height: 1.2; }
+      .hi {
+        color: #bfff00; text-decoration: underline; text-decoration-color: #bfff00; text-underline-offset: 6px;
+        padding: 0 6px; border-radius: 8px; transition: all 0.22s ease; display: inline-block;
+      }
+      .hi:hover { background: #bfff00; color: #231f1e; text-decoration: none; transform: rotate(-1.5deg); }
+      .note {
+        position: relative; align-self: flex-end; margin-top: -18px; margin-right: 18px; z-index: 5;
+        max-width: 270px; padding: 14px 28px 16px 16px; background: #bfff00; border: 2px solid #231f1e;
+        border-radius: 6px 6px 22px 6px; transform: rotate(-8deg); font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.75rem; font-weight: 600; cursor: pointer; text-align: left;
+      }
+      .note::before {
+        content: ''; position: absolute; right: 0; bottom: 0; width: 22px; height: 22px;
+        background: linear-gradient(135deg, #98cc00 50%, #f7f6f6 50%);
+        border-top: 2px solid #231f1e; border-left: 2px solid #231f1e; border-top-left-radius: 6px;
+      }
+      @media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms !important; } }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <div class="collage">
+        <div class="portrait" id="portrait" title="Hover or click">
+          <div class="bubble">欢迎来到象糖的奇思乐园 ✨</div>
+          <img src="/src/assets/images/xiangtang_playful_studio_desk_1796933057964.jpg" alt="Studio Portrait" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+        </div>
+        <div class="title-card">
+          <h1>象糖造物是一间痴迷于 <span class="hi">故事感</span> 与 <span class="hi">奇思交互</span> 的数字与贴纸工作室。</h1>
+        </div>
+        <button type="button" class="note" id="note">正在鼓捣：成都茶饮季立体贴纸包（点击翻页）</button>
+      </div>
+    </main>
+    <script>
+      const notes = [
+        '正在鼓捣：成都茶饮季立体贴纸包（点击翻页）',
+        '桌面在读：《平面设计的快乐语法》配冰手冲',
+        '悬停左上方人物卡片可触发对话气泡✨',
+      ];
+      let i = 0;
+      document.getElementById('note').addEventListener('click', e => {
+        i = (i + 1) % notes.length;
+        e.currentTarget.textContent = notes[i];
+      });
+      document.getElementById('portrait').addEventListener('click', e => e.currentTarget.classList.toggle('talk'));
+    </script>
+  </body>
+</html>

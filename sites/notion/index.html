@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MOZHI 墨枢 · 非遗与古建修缮工程全周期协作中枢</title>
+    <meta
+      name="description"
+      content="MOZHI 墨枢把散落的古建点云测绘、大木作图纸、颜料化验与监理台账转化为团队与 AI 可直接调取的统一工程上下文。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,600;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- S0: Sticky Crisp White Header -->
+    <header class="mz-header">
+      <div class="mz-container mz-header-inner">
+        <a href="#top" class="mz-brand">
+          <span class="mz-brand-cube" aria-hidden="true">墨</span>
+          <span data-i18n="brandName">MOZHI 墨枢</span>
+        </a>
+
+        <nav class="mz-nav" aria-label="Primary">
+          <a href="#top" data-i18n="navProduct">档案中枢</a>
+          <a href="#context" data-i18n="navContext">上下文汇流</a>
+          <a href="#teams" data-i18n="navTeams">修缮团队库</a>
+        </nav>
+
+        <div class="mz-header-actions">
+          <button type="button" id="lang-toggle" class="mz-lang-btn">EN</button>
+          <button type="button" class="mz-btn mz-btn--ghost" data-open-demo data-i18n="navDemo">
+            预约文保示范
+          </button>
+          <button type="button" class="mz-btn mz-btn--primary" data-open-demo data-i18n="navCta">
+            创建修缮空间
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- S1: Tight Centered Stacked Hero + Embedded Interactive Heritage OS Frame -->
+    <section id="top" class="mz-hero">
+      <div class="mz-container">
+        <div class="mz-hero-copy">
+          <h1 class="mz-hero-h1" data-i18n="heroH1">为修缮工程与专业团队<br />打造的共享大脑。</h1>
+          <p class="mz-hero-sub" data-i18n="heroSub">
+            墨枢把散落的点云测绘、大木作图纸、颜料化验单与工地日志，转化为团队与智能助手可直接调取的统一工程上下文。
+          </p>
+          <div class="mz-hero-ctas">
+            <button type="button" class="mz-btn mz-btn--primary mz-btn--lg" data-open-demo data-i18n="heroCta1">
+              免费创建工程空间
+            </button>
+            <button type="button" class="mz-btn mz-btn--soft mz-btn--lg" data-open-demo data-i18n="heroCta2">
+              预约院所实地演示
+            </button>
+          </div>
+        </div>
+
+        <!-- Embedded Live Interactive Workspace Window -->
+        <div class="mz-os-frame" role="region" aria-label="Interactive MOZHI Workspace Preview">
+          <aside class="mz-os-sidebar">
+            <div>
+              <div class="mz-os-ws-badge">
+                <span class="mz-brand-cube" style="width: 22px; height: 22px; font-size: 0.72rem; box-shadow: none">墨</span>
+                <span>应县与敦煌修缮总库</span>
+              </div>
+
+              <div class="mz-os-nav-group">
+                <span class="mz-os-nav-label">核心现场档案 · 点击切换</span>
+                <button type="button" class="mz-os-page-btn is-active" data-hero-page="dougong">
+                  📐 二层斗拱测绘日志
+                </button>
+                <button type="button" class="mz-os-page-btn" data-hero-page="pigment">
+                  🎨 石窟矿物质颜料谱
+                </button>
+                <button type="button" class="mz-os-page-btn" data-hero-page="ledger">
+                  📋 跨工种验收总台账
+                </button>
+              </div>
+            </div>
+
+            <div style="padding: 10px; border-radius: 8px; border: 1px dashed var(--mz-border-strong); font-size: 0.76rem; color: var(--mz-ink-muted)">
+              💡 直接点击上方侧栏页面，并勾选下方现场查验清单体验。
+            </div>
+          </aside>
+
+          <div class="mz-os-canvas">
+            <div class="mz-os-topbar">
+              <span id="hero-os-crumb" style="font-family: var(--mz-font-mono); font-size: 0.74rem">
+                应县木塔北立面修缮组 / 核心档案
+              </span>
+              <span class="mz-tag mz-tag--moss">已同步 14 名匠师</span>
+            </div>
+
+            <div class="mz-os-body">
+              <h2 id="hero-os-title" class="mz-os-page-title">二层明层平座斗拱节点病害测绘录</h2>
+              <div id="hero-os-tags" class="mz-os-meta-row"></div>
+              <div id="hero-os-callout" class="mz-os-callout"></div>
+              <img
+                id="hero-os-photo"
+                src="/src/assets/images/mozhi_timber_dougong_1796929643553.jpg"
+                alt="古建斗拱实物与测绘图纸"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0.25'"
+                class="mz-os-photo"
+              />
+              <div id="hero-os-tasks" class="mz-os-checklist"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2: Borderless 3-Col Pillars + Multi-Source Context Bridge -->
+    <section id="context" class="mz-section mz-section--warm">
+      <div class="mz-container">
+        <div class="mz-section-head">
+          <h2 class="mz-section-h2" data-i18n="s2Title">全部工程语境，汇聚一处。</h2>
+          <p class="mz-section-sub" data-i18n="s2Sub">
+            再也不必在数十个网盘群聊与测绘 U 盘中翻找去年的节点剖面图。
+          </p>
+        </div>
+
+        <div class="mz-pillars">
+          <article class="mz-pillar">
+            <h3 data-i18n="p1Title">谁看都能接手的清晰谱系</h3>
+            <p data-i18n="p1Desc">
+              所有构件病害、修缮工艺方案与历次审批纪要，都在同一条结构树上瞬间检索。
+            </p>
+          </article>
+          <article class="mz-pillar">
+            <h3 data-i18n="p2Title">一次测绘，全周期沿用</h3>
+            <p data-i18n="p2Desc">
+              拒绝在图纸设计、木作加工与监理验收之间重复抄录相同台账与尺寸数据。
+            </p>
+          </article>
+          <article class="mz-pillar">
+            <h3 data-i18n="p3Title">关联病害主动浮现</h3>
+            <p data-i18n="p3Desc">
+              当屋面渗漏报告、椽条含水率警报与壁画起甲记录同时指向北殿檐口，系统自动关联提示。
+            </p>
+          </article>
+        </div>
+
+        <div class="mz-bridge-box">
+          <div class="mz-source-list">
+            <button type="button" class="mz-source-chip is-active" data-source="lidar">
+              <span>Leica 激光点云平台</span>
+              <span>已接入</span>
+            </button>
+            <button type="button" class="mz-source-chip" data-source="carpentry">
+              <span>大木作手绘草图扫描</span>
+              <span>已接入</span>
+            </button>
+            <button type="button" class="mz-source-chip" data-source="xrf">
+              <span>XRF 矿物质光谱仪</span>
+              <span>已接入</span>
+            </button>
+            <button type="button" class="mz-source-chip" data-source="compliance">
+              <span>省级文保竣工规范表</span>
+              <span>已接入</span>
+            </button>
+          </div>
+
+          <div class="mz-bridge-arrow">MOZHI MCP HUB →</div>
+
+          <div id="bridge-result" class="mz-bridge-result" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: Interactive Teamspace OS Switcher -->
+    <section id="teams" class="mz-section">
+      <div class="mz-container">
+        <div class="mz-section-head">
+          <h2 class="mz-section-h2" data-i18n="s3Title">顶尖修缮机构已经在这样协作。</h2>
+          <p class="mz-section-sub" data-i18n="s3Sub">
+            点选不同专业工坊视图，实时体验墨枢双栏工程台账与档案切换。
+          </p>
+        </div>
+
+        <div class="mz-team-tabs" role="tablist">
+          <button type="button" class="mz-team-tab is-active" data-team="timber">木塔结构监测组</button>
+          <button type="button" class="mz-team-tab" data-team="mural">敦煌壁画实验室</button>
+          <button type="button" class="mz-team-tab" data-team="garden">江南园林叠山组</button>
+          <button type="button" class="mz-team-tab" data-team="editorial">古建数字化出版</button>
+        </div>
+
+        <div class="mz-os-frame" style="margin-top: 20px; min-height: 300px">
+          <aside class="mz-os-sidebar">
+            <div>
+              <div class="mz-os-nav-label">工坊常驻频道</div>
+              <div id="team-os-sidebar" class="mz-os-nav-group"></div>
+            </div>
+          </aside>
+
+          <div class="mz-os-canvas">
+            <div class="mz-os-topbar">
+              <strong id="team-os-header" style="color: var(--mz-ink)">应县木塔结构监测组 · Timber OS</strong>
+              <span style="font-family: var(--mz-font-mono); font-size: 0.72rem">LIVE LEDGER VIEW</span>
+            </div>
+            <div style="padding: 14px 20px; overflow-x: auto">
+              <table class="mz-ledger-table">
+                <thead>
+                  <tr>
+                    <th>工程事项 / Artifact</th>
+                    <th>责任匠师 / Owner</th>
+                    <th>节点状态 / State</th>
+                    <th>最后复核 / Updated</th>
+                  </tr>
+                </thead>
+                <tbody id="team-os-table"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Clean Dual-CTA Conversion + McLuhan Editorial Quote Footer -->
+    <section class="mz-cta-banner">
+      <div class="mz-container">
+        <h2 class="mz-section-h2" data-i18n="s4Title">加入新一代建筑遗存协作方式。</h2>
+        <div class="mz-hero-ctas">
+          <button type="button" class="mz-btn mz-btn--primary mz-btn--lg" data-open-demo data-i18n="heroCta1">
+            免费创建工程空间
+          </button>
+          <button type="button" class="mz-btn mz-btn--soft mz-btn--lg" data-open-demo data-i18n="heroCta2">
+            预约院所实地演示
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mz-footer">
+      <div class="mz-container mz-footer-grid">
+        <div>
+          <a href="#top" class="mz-brand">
+            <span class="mz-brand-cube" aria-hidden="true">墨</span>
+            <span data-i18n="brandName">MOZHI 墨枢</span>
+          </a>
+          <p class="mz-footer-quote" data-i18n="quoteText">
+            “我们塑造工具，<br />而后工具亦塑造我们。”
+          </p>
+          <p class="mz-footer-author" data-i18n="quoteAuthor">—— 赫伯特·马歇尔·麦克卢汉 · 媒介理论</p>
+        </div>
+
+        <div class="mz-footer-col">
+          <h4>工程模块</h4>
+          <ul>
+            <li><a href="#top">测绘知识库</a></li>
+            <li><a href="#context">点云语义汇流</a></li>
+            <li><a href="#teams">工种协作台账</a></li>
+          </ul>
+        </div>
+        <div class="mz-footer-col">
+          <h4>专业方案</h4>
+          <ul>
+            <li><a href="#teams">省级文保研究院</a></li>
+            <li><a href="#teams">大木作匠师工坊</a></li>
+            <li><a href="#teams">博物档案出版组</a></li>
+          </ul>
+        </div>
+        <div class="mz-footer-col">
+          <h4>开放标准</h4>
+          <ul>
+            <li><a href="#context">《营造法式》术语库</a></li>
+            <li><a href="#context">XRF 颜料安全规范</a></li>
+            <li><a href="#top">离线私有化部署</a></li>
+          </ul>
+        </div>
+        <div class="mz-footer-col">
+          <h4>关于墨枢</h4>
+          <ul>
+            <li><a href="#top">工坊宪章</a></li>
+            <li><a href="#top" data-open-demo>联系工程顾问</a></li>
+            <li><a href="#top">© 2026 MOZHI LAB</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Demo Request Modal -->
+    <div id="demo-modal" class="mz-modal" role="dialog" aria-modal="true" aria-label="Request Demo">
+      <div class="mz-modal-box">
+        <div style="display: flex; justify-content: space-between; align-items: start; gap: 12px; margin-bottom: 16px">
+          <h3 style="margin: 0; font-size: 1.25rem; font-weight: 700" data-i18n="modalTitle">
+            预约墨枢（MOZHI）文保院所实地部署演示
+          </h3>
+          <button type="button" class="mz-btn mz-btn--ghost" data-close-modal>关闭</button>
+        </div>
+        <form id="demo-form" style="display: flex; flex-direction: column; gap: 12px">
+          <input
+            type="text"
+            required
+            placeholder="文保机构 / 设计院名称（例如：苏州传统建筑修缮研究所）"
+            style="padding: 10px 12px; border-radius: 8px; border: 1px solid var(--mz-border-strong)"
+          />
+          <input
+            type="email"
+            required
+            placeholder="联系邮箱（例如：archive@institute.cn）"
+            style="padding: 10px 12px; border-radius: 8px; border: 1px solid var(--mz-border-strong)"
+          />
+          <button type="submit" class="mz-btn mz-btn--primary mz-btn--lg" data-i18n="modalConfirm">
+            提交院所试用申请
+          </button>
+          <p id="demo-feedback" aria-live="polite" style="margin: 4px 0 0; font-size: 0.85rem; color: var(--mz-tag-moss-ink)"></p>
+        </form>
+      </div>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

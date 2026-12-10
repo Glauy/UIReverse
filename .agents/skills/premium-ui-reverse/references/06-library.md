@@ -1,17 +1,19 @@
-# 06 — Template / Inspiration Library
+# 06 — Template & Reusable Design Point Library
 
-Read this only when the user wants a reusable template/inspiration library, or in Workspace mode after a run is verified. Quick mode can skip it.
+Read this when extracting reusable UX/UI Design Points (`设计点`) or in Workspace mode after/during a build.
 
-## Two library layers
+## Why Two Library Layers Exist
 
-| Layer | Key | What it stores |
-|-------|-----|----------------|
-| Template library | run ID | One complete product template card per run |
-| Pattern library | pattern ID | Cross-run reusable UX/UI patterns with demos |
+| Layer | Key | What it stores | Why it matters |
+|-------|-----|----------------|----------------|
+| **Template Library (`模板卡`)** | run ID | One complete product carrier复盘 per run | Records how full-page IA, tokens, and all regions worked together as a whole |
+| **Design Point Library (`设计点`)** | point ID | Cross-run reusable **UX/UI Design Regions** with live `demo/index.html` | Captures the exact regional blocks (构图 + 样式 + 交互) that made the reference great so any future product can reuse them and converge toward high craft |
 
-Each run gets its own template card because different models/runs can produce different analyses and product forms. Patterns are shared because the same interaction can be reused across products.
+Each run gets its own Template Card because different runs/models can pick different verticals (across everyday consumer, culinary, fashion, media, travel, or creative software). **Design Point cards (`设计点`)** are shared cross-run because great regional UX/UI solutions (e.g., *Centered Display + 4-Col Opposing Marquee*, *Dual-Image Hover Crossfade*, *Borderless 3-Col Matrix*, *Typographic Category Cloud*, *Interactive Teamspace Ledger*, *Dark Multi-Axis Asset Grid*) are completely industry-agnostic assets.
 
-## Template card
+---
+
+## Template Card (`模板卡`)
 
 Path: `library/templates/<run-id>.md`
 
@@ -21,49 +23,62 @@ Use `templates/library-card.md`. It must record:
 - Source site, source URL
 - Model / agent, run ID, variant, prompt version
 - Analysis date, design genre, tags
-- Run path, product path, status
-- Code path, evidence path
+- Run path, product path, status, code path, evidence path
 - Site type, audience, business goal, core loop
-- Visual direction, section skeleton, content roles
-- Signature moments with trigger, feedback, timing/easing, fidelity
-- Reusable patterns/components
-- Token snapshot
-- Content model and conversion path
-- Preserve / Adapt / Replace decisions
-- Use cases, known gaps
+- Locked IA skeleton, Hero geometry, container boundary rule, type scale ratios
+- Core Design Points with trigger, geometry, feedback, timing/easing, fidelity
+- Reusable Design Point pointers
+- Token snapshot, conversion path, Preserve/Adapt/Replace decisions
+- Use cases & known gaps
 
-## Pattern card
+---
 
-Path: `library/patterns/<pattern-slug>/card.md`
+## Design Point Card (`设计点卡片`)
 
-Use `templates/pattern-card.md`. It must record:
+Path: `library/design-points/<point-slug>/card.md` *(legacy `library/patterns/<slug>/card.md` remains supported for backward compatibility)*
 
-- Pattern ID, name
-- Source site, source run, source product
-- Related signature moment
-- Tags, demo path
-- Problem/intent, why it works, where to use / not use
-- Trigger, feedback, timing/easing, states, constraints, input methods
-- HTML/CSS/JS and dependencies
-- Mobile/touch, reduced-motion, performance, accessibility
-- Suitable verticals, variations, related patterns
+Use `templates/design-point-card.md` (or `templates/pattern-card.md` alias). It must record:
 
-Optional demo: `library/patterns/<pattern-slug>/demo/` — strongly preferred. Ship a real `demo/index.html` + local CSS/JS; the workspace dashboard and the card reader embed it in a fixed live stage. Keep long code out of the card; leave short implementation notes and file pointers instead.
+- **Design Point ID & Name** (clear region-oriented name, e.g., `opposing-portrait-marquee`, `borderless-editorial-matrix`, `typographic-category-cloud`)
+- **Source site, source run, source product**
+- **Related signature moment / region role**
+- **Tags, Demo path (`demo/index.html`)**
+- **Problem / Intent**: what user or aesthetic problem this region solves; where to use / not use
+- **Spatial & Container Grammar**: exact column count, aspect ratio, borderless vs. carded rules, slot budget
+- **Interaction Spec**: trigger, feedback, timing/easing, states, constraints, input methods
+- **Implementation**: concise notes pointing to `demo/` HTML/CSS/JS and dependencies
+- **Adaptation**: mobile/touch, reduced-motion, performance, accessibility
+- **Use Cases**: suitable verticals, variations, related Design Points
 
-## Workspace indexing
+### Live Region Demo (`demo/index.html` — Required for Reusable Value)
 
-After writing cards:
+Every Design Point card should ship `library/design-points/<point-slug>/demo/index.html` + local CSS/JS (or in a host repository's standalone catalog directory, e.g., `design-points/<point-slug>/index.html`).
+
+- **Stage Hygiene (Critical for Iframe Embedding)**:
+  - **Zero Duplicate Chrome**: Do not put a synthetic top meta/toolbar bar inside the demo HTML (the outer viewer/modal already displays title, viewport switch, and pop-out controls). If the region needs runtime controls (e.g. Play/Pause or Speed), float a minimal capsule in the bottom-right corner (`position: fixed` or `absolute`, unobtrusive).
+  - **Zero Nested Scrollbars on Stage Roles**: `hero` and full-bleed kinetic stages (`diagonal conveyor`, `3D/canvas hero`) must fill `height: 100vh` (`min-height: 100vh`) with `overflow: hidden` so the live viewer never stacks nested vertical scrollbars. Non-stage regions (`matrix`, `discovery`, `showcase`, `narrative`) should use natural fluid vertical padding (`min-height: 100vh` flex centering or clean scrollable height) without inner fixed-height scroll traps.
+  - **Reliable Media & Reduced Motion**: Never depend on fragile external image hotlinks (use local project assets or inline SVG/Canvas with `referrerpolicy="no-referrer"` + `onerror` fallback), and always handle `@media (prefers-reduced-motion: reduce)`.
+- A Design Point without a clickable live preview is just prose; **seeing and interacting with the isolated region** is what makes it immediately reusable across projects.
+- Keep long code out of `card.md`; keep the real component in `demo/` and concise design/implementation notes in `card.md`.
+
+---
+
+## Workspace Indexing
+
+After writing Template and Design Point cards:
 
 ```bash
 python <skill-dir>/scripts/workspace.py sync-library --root <project-root>
 python <skill-dir>/scripts/workspace.py validate --root <project-root>
 ```
 
-`sync-library` scans `library/templates/*.md` and `library/patterns/*/card.md`, rebuilds `library/index.json`, and preserves existing tags.
+`sync-library` scans `library/templates/*.md` and `library/design-points/*/card.md` (plus legacy `library/patterns/*/card.md`), rebuilds `library/index.json` and `.ui-reverse/index.html`, and preserves existing tags.
 
 A card that is not indexed is not in the library. If validation warns about an unindexed card, run `sync-library`.
 
-## Comparing runs
+---
+
+## Comparing Runs
 
 The run comparison table lives at `sites/<site-slug>/runs/README.md`:
 
@@ -72,6 +87,8 @@ The run comparison table lives at `sites/<site-slug>/runs/README.md`:
 
 Use it to compare different models, prompts, and reruns without merging their analyses or products.
 
-## Quick mode
+---
 
-In Quick mode, do not create library files unless the user explicitly asks to save the result. If asked, use the same card schema and place it wherever the user wants.
+## Quick Mode & Host Catalog Bridge
+
+In Quick mode, do not create `.ui-reverse/` library files unless the user explicitly asks to save workspace assets. However, **if the host repository already maintains a standalone Design Point catalog** (e.g., `design-points/<point-slug>/index.html` + `src/data/design-points.json`), emit 3–5 regional Design Point live demos and catalog entries into that host schema so the user can inspect and reuse every region immediately.

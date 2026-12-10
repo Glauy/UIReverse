@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Borderless 3-Col Pillars + Context Connector Bridge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #f6f5f4;
+        color: #121211;
+        font-family: 'Inter', 'Noto Sans SC', sans-serif;
+        display: flex;
+        align-items: center;
+        padding: clamp(28px, 5vw, 56px) clamp(18px, 4vw, 48px);
+      }
+      .wrap {
+        width: min(1080px, 100%);
+        margin: 0 auto;
+        display: grid;
+        gap: 36px;
+      }
+      /* Strictly Borderless 3-Column Pillars */
+      .pillars {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+        padding-top: 24px;
+        border-top: 1px solid rgba(18, 18, 17, 0.14);
+      }
+      .pillar {
+        background: transparent;
+        border: 0;
+        padding: 0;
+      }
+      .pillar h3 {
+        margin: 0 0 8px;
+        font-size: 1.05rem;
+        font-weight: 700;
+      }
+      .pillar p {
+        margin: 0;
+        font-size: 0.9rem;
+        line-height: 1.55;
+        color: #5c5b57;
+      }
+      /* Context Connector Bridge */
+      .bridge {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 72px minmax(0, 1.15fr);
+        align-items: center;
+        gap: 16px;
+      }
+      .sources {
+        display: grid;
+        gap: 10px;
+      }
+      .src-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 13px 15px;
+        border-radius: 12px;
+        border: 1px solid rgba(18, 18, 17, 0.1);
+        background: #ffffff;
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: border-color 0.16s ease, box-shadow 0.16s ease;
+      }
+      .src-btn.is-active {
+        border-color: #1759e8;
+        box-shadow: 0 0 0 3px rgba(23, 89, 232, 0.14);
+      }
+      .src-badge {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.72rem;
+        color: #1759e8;
+      }
+      .hub {
+        display: grid;
+        place-items: center;
+        position: relative;
+      }
+      .hub::before {
+        content: '';
+        position: absolute;
+        left: -14px;
+        right: -14px;
+        height: 1px;
+        background: repeating-linear-gradient(90deg, #1759e8 0 5px, transparent 5px 10px);
+      }
+      .hub-core {
+        position: relative;
+        width: 50px;
+        height: 50px;
+        border-radius: 13px;
+        background: #1759e8;
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        box-shadow: 0 10px 24px rgba(23, 89, 232, 0.28);
+      }
+      .panel {
+        background: #ffffff;
+        border: 1px solid rgba(18, 18, 17, 0.1);
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 14px 36px -18px rgba(18, 18, 17, 0.12);
+      }
+      .panel-tag {
+        display: inline-block;
+        padding: 3px 9px;
+        border-radius: 999px;
+        background: #eef3fe;
+        color: #1759e8;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.74rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+      .panel h2 {
+        margin: 0 0 10px;
+        font-size: 1.24rem;
+        letter-spacing: -0.02em;
+      }
+      .panel p {
+        margin: 0 0 16px;
+        font-size: 0.92rem;
+        color: #5c5b57;
+        line-height: 1.6;
+      }
+      .panel-meta {
+        padding-top: 12px;
+        border-top: 1px solid rgba(18, 18, 17, 0.08);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.78rem;
+        color: #84837d;
+        display: flex;
+        justify-content: space-between;
+      }
+      @media (max-width: 820px) {
+        .pillars,
+        .bridge {
+          grid-template-columns: 1fr;
+        }
+        .hub {
+          height: 56px;
+        }
+        .hub::before {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="pillars">
+        <div class="pillar">
+          <h3>无损全上下文底座</h3>
+          <p>严格遵守零外框排版纪律，用发丝线与留白建立清爽软件秩序，避免无意义的圆角盒子堆叠。</p>
+        </div>
+        <div class="pillar">
+          <h3>外部仪器即插即用</h3>
+          <p>把原本孤立在扫描仪、化验室或外部云盘的测绘源文件实时拉入同一棵工程页面树。</p>
+        </div>
+        <div class="pillar">
+          <h3>高反差单焦色引导</h3>
+          <p>全区只赋予选中源节点与中心连接枢纽高饱和学术钴蓝（#1759e8），视线流向瞬间明确。</p>
+        </div>
+      </div>
+
+      <section class="bridge" aria-label="Context Connector Bridge">
+        <div class="sources">
+          <button type="button" class="src-btn is-active" data-src="lidar">
+            <span>📡 三维激光点云扫描仪</span>
+            <span class="src-badge">4.8 GB 实时同步</span>
+          </button>
+          <button type="button" class="src-btn" data-src="carpentry">
+            <span>🪵 传统大木作构件编码库</span>
+            <span class="src-badge">2,140 条记录</span>
+          </button>
+          <button type="button" class="src-btn" data-src="xrf">
+            <span>🔬 XRF 矿物颜料化验室</span>
+            <span class="src-badge">88 份光谱图</span>
+          </button>
+          <button type="button" class="src-btn" data-src="compliance">
+            <span>🏛️ 文保监理合规模板库</span>
+            <span class="src-badge">已获电子签章</span>
+          </button>
+        </div>
+
+        <div class="hub" aria-hidden="true">
+          <div class="hub-core">墨</div>
+        </div>
+
+        <div class="panel">
+          <span class="panel-tag" id="out-tag">CONNECTED · POINT CLOUD BRIDGE</span>
+          <h2 id="out-title">点云偏差坐标自动锚定至斗拱维修任务单</h2>
+          <p id="out-desc">
+            外业测绘端回传毫米级点云切片后，墨枢自动比对历年基准轴线并高亮 4 处沉降预警，同时为大木作匠师自动生成榫卯补配尺寸清单。
+          </p>
+          <div class="panel-meta">
+            <span id="out-metric">已减少重复手工录图：14.5 小时 / 周</span>
+            <span style="color: #1759e8">MCP Context Sync Active ●</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const NODES = {
+        lidar: {
+          tag: 'CONNECTED · POINT CLOUD BRIDGE',
+          title: '点云偏差坐标自动锚定至斗拱维修任务单',
+          desc: '外业测绘端回传毫米级点云切片后，墨枢自动比对历年基准轴线并高亮 4 处沉降预警，同时为大木作匠师自动生成榫卯补配尺寸清单。',
+          metric: '已减少重复手工录图：14.5 小时 / 周',
+        },
+        carpentry: {
+          tag: 'CONNECTED · HERITAGE TIMBER SPEC',
+          title: '《营造法式》分槽构件参数秒级检索入库',
+          desc: '直接在工单段落中输入「#斗拱三跳」，即可从百年构件编码库中引用标准材份尺寸、推荐红松含水率与历史上次维修年份。',
+          metric: '物料规格误配率降低：92%',
+        },
+        xrf: {
+          tag: 'CONNECTED · SPECTRAL LAB STREAM',
+          title: '颜料化学组分图谱与修复工单双向关联',
+          desc: '化验室上传拉曼与 XRF 数据包后，墨枢自动翻译矿物质名称并匹配胶结剂配方禁忌，防止现场修复工匠误用现代丙烯涂层。',
+          metric: '实验归档流转周期：由 5 天缩至 12 分钟',
+        },
+        compliance: {
+          tag: 'CONNECTED · AUDIT LEDGER',
+          title: '全流程现场影像自动汇编为文保竣工档案',
+          desc: '每次打卡勾选验收清单与现场对比照片都会沉淀至法定归档树，项目结束时一键输出双语专家评审与住建备案全卷。',
+          metric: '竣工资料合规首检通过率：100%',
+        },
+      };
+
+      document.querySelectorAll('[data-src]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = NODES[btn.dataset.src];
+          if (!d) return;
+          document.querySelectorAll('[data-src]').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          document.getElementById('out-tag').textContent = d.tag;
+          document.getElementById('out-title').textContent = d.title;
+          document.getElementById('out-desc').textContent = d.desc;
+          document.getElementById('out-metric').textContent = d.metric;
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northeast Tomato · Condensed Heritage Hero & Continuous Certification Marquee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,wght@1,600&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        margin: 0; height: 100%; background: #faf6f1; color: #172c07;
+        font-family: 'Noto Sans SC', sans-serif;
+      }
+      .stage {
+        height: 100vh; min-height: 580px; overflow: hidden;
+        display: flex; flex-direction: column; justify-content: space-between;
+        background:
+          radial-gradient(circle at 18% 15%, rgba(246, 167, 166, 0.25), transparent 36%),
+          radial-gradient(circle at 82% 24%, rgba(167, 174, 134, 0.24), transparent 40%),
+          #faf6f1;
+      }
+      .top-flip-strip {
+        padding: 16px 32px; display: flex; justify-content: center; gap: 28px;
+        border-bottom: 1px solid rgba(71, 50, 31, 0.14);
+      }
+      .flip-link {
+        display: inline-block; overflow: hidden; height: 1.35em; line-height: 1.35em;
+        font-weight: 700; font-size: 0.92rem; color: #47321f; text-decoration: none;
+      }
+      .flip-inner { display: flex; flex-direction: column; transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+      .flip-link:hover .flip-inner { transform: translateY(-50%); }
+      .flip-bot { color: #e34226; }
+      .hero-grid {
+        width: min(1160px, 100% - 48px); margin: 0 auto;
+        display: grid; grid-template-columns: 200px minmax(0, 1fr) 200px;
+        gap: 28px; align-items: center;
+      }
+      .vignette {
+        aspect-ratio: 3 / 4; border-radius: 22px; overflow: hidden;
+        border: 1px solid rgba(71, 50, 31, 0.18); box-shadow: 0 18px 36px rgba(71, 50, 31, 0.08);
+      }
+      .vignette--l { transform: rotate(-3deg); }
+      .vignette--r { transform: rotate(3deg); }
+      .vignette img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .center { text-align: center; }
+      .tags {
+        display: inline-flex; gap: 16px; margin-bottom: 14px;
+        font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; color: #4c5520;
+      }
+      h1 {
+        margin: 0; font-family: 'Anton', 'Noto Sans SC', sans-serif;
+        font-size: clamp(2.6rem, 5.4vw, 4.6rem); line-height: 0.98; color: #2d472c;
+      }
+      h1 em { font-family: 'Fraunces', serif; font-style: italic; color: #e34226; }
+      .sub { margin: 14px auto 22px; max-width: 48ch; color: #64462b; font-size: 0.96rem; }
+      .btn {
+        display: inline-block; padding: 11px 24px; border-radius: 999px; border: 0;
+        background: #e34226; color: #fffaf5; font-weight: 700; cursor: pointer;
+      }
+      .marquee {
+        background: #2d472c; color: #faf6f1; padding: 13px 0; overflow: hidden;
+      }
+      .track {
+        display: flex; width: max-content; gap: 36px;
+        animation: roll 26s linear infinite;
+      }
+      .marquee:hover .track { animation-play-state: paused; }
+      .m-item { font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; white-space: nowrap; }
+      .m-item span { color: #f6a7a6; }
+      @keyframes roll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+      @media (max-width: 820px) { .hero-grid { grid-template-columns: 1fr; } .vignette { display: none; } }
+      @media (prefers-reduced-motion: reduce) { .track { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <div class="top-flip-strip" aria-label="Dual-layer hover flip links">
+        <a href="javascript:void(0)" class="flip-link"><span class="flip-inner"><span>首页 · Home</span><span class="flip-bot">首页 · Home</span></span></a>
+        <a href="javascript:void(0)" class="flip-link"><span class="flip-inner"><span>产区工坊 · Cannery</span><span class="flip-bot">产区工坊 · Cannery</span></span></a>
+        <a href="javascript:void(0)" class="flip-link"><span class="flip-inner"><span>风味目录 · SKUs</span><span class="flip-bot">风味目录 · SKUs</span></span></a>
+        <a href="javascript:void(0)" class="flip-link"><span class="flip-inner"><span>代工问答 · FAQ</span><span class="flip-bot">代工问答 · FAQ</span></span></a>
+      </div>
+
+      <div class="hero-grid">
+        <div class="vignette vignette--l">
+          <img src="/src/assets/images/yunwei_tomato_pantry_cans_1796933056197.jpg" alt="YUNWEI Pantry Cans" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+        </div>
+        <div class="center">
+          <div class="tags"><span>● YUNNAN SUN-RIPENED</span><span>● SUZHOU CANNING</span><span>● 15+ SKUS</span></div>
+          <h1>每一罐鲜甜背后的<br /><em>番茄制造伙伴</em></h1>
+          <p class="sub">悬停上方导航感受双层垂直翻转微交互，悬停下方深橄榄资质跑马灯可随时暂停细读。</p>
+          <button type="button" class="btn" id="toggle-marquee">暂停 / 继续资质跑马灯</button>
+        </div>
+        <div class="vignette vignette--r">
+          <img src="/src/assets/images/yunwei_cannery_harvest_kitchen_1796933055692.jpg" alt="Harvest Kitchen" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+        </div>
+      </div>
+
+      <div class="marquee">
+        <div class="track" id="track">
+          <span class="m-item"><span>★</span> SUZHOU FACILITY · ISO22000 &amp; HACCP</span>
+          <span class="m-item"><span>★</span> 150,000+ CANS DAILY CAPACITY</span>
+          <span class="m-item"><span>★</span> YUNNAN HIGHLAND HEIRLOOM</span>
+          <span class="m-item"><span>★</span> ZERO PRESERVATIVES</span>
+          <span class="m-item"><span>★</span> SUZHOU FACILITY · ISO22000 &amp; HACCP</span>
+          <span class="m-item"><span>★</span> 150,000+ CANS DAILY CAPACITY</span>
+          <span class="m-item"><span>★</span> YUNNAN HIGHLAND HEIRLOOM</span>
+          <span class="m-item"><span>★</span> ZERO PRESERVATIVES</span>
+        </div>
+      </div>
+    </main>
+    <script>
+      const track = document.getElementById('track');
+      let paused = false;
+      document.getElementById('toggle-marquee').addEventListener('click', () => {
+        paused = !paused;
+        track.style.animationPlayState = paused ? 'paused' : 'running';
+      });
+    </script>
+  </body>
+</html>

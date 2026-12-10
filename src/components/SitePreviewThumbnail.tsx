@@ -1,5 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
-import type {SiteEntry} from './SiteDetailDrawer';
+import type {SiteEntry} from './SiteDetailPage';
 
 interface SitePreviewThumbnailProps {
   site: SiteEntry;

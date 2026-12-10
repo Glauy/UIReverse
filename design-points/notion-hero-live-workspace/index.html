@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tight Stacked Display + Live Embedded App Frame</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #ffffff;
+        color: #121211;
+        font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .stage {
+        height: 100vh;
+        min-height: 620px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: clamp(16px, 3vh, 32px) clamp(16px, 3vw, 40px);
+        gap: clamp(16px, 2.5vh, 26px);
+      }
+      .hero-copy {
+        text-align: center;
+        max-width: 780px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(1.9rem, 4vw, 3.2rem);
+        font-weight: 700;
+        line-height: 1.04;
+        letter-spacing: -0.04em;
+      }
+      .sub {
+        margin: 10px auto 0;
+        max-width: 50ch;
+        color: #5c5b57;
+        font-size: 0.94rem;
+        line-height: 1.5;
+      }
+      .ctas {
+        margin-top: 14px;
+        display: inline-flex;
+        gap: 10px;
+      }
+      .btn {
+        border: 0;
+        border-radius: 9px;
+        padding: 9px 18px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.15s ease, background-color 0.15s ease;
+      }
+      .btn--primary {
+        background: #1759e8;
+        color: #ffffff;
+      }
+      .btn--primary:hover {
+        background: #1248be;
+      }
+      .btn--soft {
+        background: #f6f5f4;
+        color: #121211;
+        border: 1px solid rgba(18, 18, 17, 0.08);
+      }
+      .os-frame {
+        width: min(1040px, 100%);
+        flex: 0 1 auto;
+        display: grid;
+        grid-template-columns: 230px minmax(0, 1fr);
+        border-radius: 16px;
+        border: 1px solid rgba(18, 18, 17, 0.12);
+        background: #ffffff;
+        box-shadow: 0 22px 54px -20px rgba(18, 18, 17, 0.16);
+        overflow: hidden;
+      }
+      .os-side {
+        background: #f6f5f4;
+        border-right: 1px solid rgba(18, 18, 17, 0.08);
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .ws-badge {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 4px 6px 10px;
+      }
+      .ws-cube {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        background: #121211;
+        color: #ffffff;
+        display: grid;
+        place-items: center;
+        font-size: 0.72rem;
+      }
+      .nav-label {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.68rem;
+        color: #84837d;
+        padding: 0 8px 6px;
+      }
+      .page-btn {
+        width: 100%;
+        text-align: left;
+        padding: 7px 9px;
+        border-radius: 7px;
+        border: 0;
+        background: transparent;
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: #5c5b57;
+        cursor: pointer;
+        margin-bottom: 3px;
+      }
+      .page-btn:hover {
+        background: rgba(18, 18, 17, 0.04);
+      }
+      .page-btn.is-active {
+        background: #ffffff;
+        color: #121211;
+        font-weight: 600;
+        box-shadow: 0 1px 3px rgba(18, 18, 17, 0.08);
+      }
+      .os-main {
+        display: flex;
+        flex-direction: column;
+      }
+      .os-topbar {
+        height: 38px;
+        padding: 0 16px;
+        border-bottom: 1px solid rgba(18, 18, 17, 0.08);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.72rem;
+        color: #5c5b57;
+      }
+      .os-body {
+        padding: 16px 20px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 230px;
+        gap: 16px;
+        align-items: center;
+      }
+      .os-title {
+        margin: 0 0 8px;
+        font-size: 1.15rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .callout {
+        padding: 10px 12px;
+        border-radius: 8px;
+        background: #eef3fe;
+        border: 1px solid rgba(23, 89, 232, 0.16);
+        font-size: 0.8rem;
+        color: #1d3566;
+        margin-bottom: 10px;
+      }
+      .checklist {
+        display: grid;
+        gap: 6px;
+      }
+      .task {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.82rem;
+        cursor: pointer;
+      }
+      .task.done span {
+        text-decoration: line-through;
+        color: #84837d;
+      }
+      .photo {
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        border-radius: 10px;
+        border: 1px solid rgba(18, 18, 17, 0.08);
+      }
+      @media (max-width: 780px) {
+        .stage {
+          height: auto;
+          min-height: 100vh;
+          overflow: visible;
+        }
+        .os-frame,
+        .os-body {
+          grid-template-columns: 1fr;
+        }
+        .os-side {
+          border-right: 0;
+          border-bottom: 1px solid rgba(18, 18, 17, 0.08);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <div class="hero-copy">
+        <h1>为复杂协作打造的<em>活工程上下文</em>。</h1>
+        <p class="sub">首屏紧排大字之下直接嵌入 16px 圆角可交互真实应用视窗，用户无需滚页即可点击切换现场文档与查验任务。</p>
+        <div class="ctas">
+          <button type="button" class="btn btn--primary" id="btn-cycle">切换下一个现场页面</button>
+          <button type="button" class="btn btn--soft" id="btn-reset">重置任务勾选状态</button>
+        </div>
+      </div>
+
+      <section class="os-frame" aria-label="Interactive Heritage OS Frame">
+        <aside class="os-side">
+          <div>
+            <div class="ws-badge">
+              <span class="ws-cube">墨</span>
+              <span>应县与敦煌修缮总库</span>
+            </div>
+            <div class="nav-label">WORKSPACE PAGES</div>
+            <button type="button" class="page-btn is-active" data-page="dougong">📐 二层斗拱测绘日志</button>
+            <button type="button" class="page-btn" data-page="pigment">🎨 石窟矿物颜料光谱</button>
+            <button type="button" class="page-btn" data-page="ledger">📋 跨工种竣工台账</button>
+          </div>
+          <div style="font-size: 0.72rem; color: #84837d; padding: 6px">点击侧栏切换 · 右侧清单可实时勾选</div>
+        </aside>
+
+        <div class="os-main">
+          <div class="os-topbar">
+            <span id="os-crumb">应县木塔修缮组 / 二层斗拱测绘日志</span>
+            <span style="color: #1759e8; font-weight: 600" id="os-done-count">已完成 1/3</span>
+          </div>
+          <div class="os-body">
+            <div>
+              <h2 class="os-title" id="os-title">二层明层平座斗拱节点病害测绘录</h2>
+              <div class="callout" id="os-callout">
+                ✨ <strong>MOZHI AI 摘要</strong>：华栱外拽端部存在 4.2° 压缩变形，已关联 1991 年民国补配测绘图。
+              </div>
+              <div class="checklist" id="os-tasks"></div>
+            </div>
+            <img
+              id="os-photo"
+              class="photo"
+              src="/src/assets/images/mozhi_timber_dougong_1796929643553.jpg"
+              alt="古建木构测绘实景"
+              referrerpolicy="no-referrer"
+              onerror="this.style.opacity='0.25'"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const PAGES = {
+        dougong: {
+          crumb: '应县木塔修缮组 / 二层斗拱测绘日志',
+          title: '二层明层平座斗拱节点病害测绘录',
+          callout: '✨ <strong>MOZHI AI 摘要</strong>：华栱外拽端部存在 4.2° 压缩变形，已关联 1991 年勘查图。',
+          img: '/src/assets/images/mozhi_timber_dougong_1796929643553.jpg',
+          tasks: [
+            { text: '校验北立面 14 组转角铺作三维激光点云', done: true },
+            { text: '比对华栱红松补配含水率检测报告', done: false },
+            { text: '签发传统竹钉固定荷载安全评审单', done: false },
+          ],
+        },
+        pigment: {
+          crumb: '敦煌研究院材料室 / 石窟矿物颜料光谱',
+          title: '盛唐第 45 窟主室西壁青金石显微断面分析',
+          callout: '🧪 <strong>光谱比对</strong>：表面检测到微米级草酸钙结晶层，建议切换超微水汽清洗方案。',
+          img: '/src/assets/images/mozhi_mural_conservation_1796929642845.jpg',
+          tasks: [
+            { text: '校准 XRF 荧光显微采样矩阵（点位 #08-#14）', done: true },
+            { text: '复核桃胶基底与明胶粘接剂耐湿比', done: true },
+            { text: '归档 2026 季度色彩数字化母版样本', done: false },
+          ],
+        },
+        ledger: {
+          crumb: '跨院所联合工程部 / 跨工种竣工台账',
+          title: '年度古建修缮项目全周期审批与拨付总台账',
+          callout: '📋 <strong>进度同步</strong>：本月 4 个标的工程图纸与材料进场验收单已全面电子签章。',
+          img: '/src/assets/images/mozhi_timber_dougong_1796929643553.jpg',
+          tasks: [
+            { text: '核对大木作与瓦作工段第 III 期进度结算', done: true },
+            { text: '归集 14 名非遗传承匠师操作影像日志', done: false },
+            { text: '生成住建/文保双系统合规竣工汇编卷', done: false },
+          ],
+        },
+      };
+
+      const keys = Object.keys(PAGES);
+      let activeKey = 'dougong';
+
+      function render() {
+        const p = PAGES[activeKey];
+        document.getElementById('os-crumb').textContent = p.crumb;
+        document.getElementById('os-title').textContent = p.title;
+        document.getElementById('os-callout').innerHTML = p.callout;
+        document.getElementById('os-photo').src = p.img;
+        const doneCount = p.tasks.filter((t) => t.done).length;
+        document.getElementById('os-done-count').textContent = `已完成 ${doneCount}/${p.tasks.length}`;
+
+        document.querySelectorAll('.page-btn').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.page === activeKey);
+        });
+
+        const list = document.getElementById('os-tasks');
+        list.innerHTML = p.tasks
+          .map(
+            (t, idx) => `
+          <label class="task ${t.done ? 'done' : ''}">
+            <input type="checkbox" data-idx="${idx}" ${t.done ? 'checked' : ''} />
+            <span>${t.text}</span>
+          </label>`
+          )
+          .join('');
+      }
+
+      document.querySelectorAll('.page-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeKey = btn.dataset.page;
+          render();
+        });
+      });
+
+      document.getElementById('os-tasks').addEventListener('change', (e) => {
+        if (e.target.matches('[data-idx]')) {
+          const i = Number(e.target.dataset.idx);
+          PAGES[activeKey].tasks[i].done = e.target.checked;
+          render();
+        }
+      });
+
+      document.getElementById('btn-cycle').addEventListener('click', () => {
+        const nextIdx = (keys.indexOf(activeKey) + 1) % keys.length;
+        activeKey = keys[nextIdx];
+        render();
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        PAGES[activeKey].tasks.forEach((t, idx) => {
+          t.done = idx === 0;
+        });
+        render();
+      });
+
+      render();
+    </script>
+  </body>
+</html>

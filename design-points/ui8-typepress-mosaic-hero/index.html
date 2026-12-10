@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UI8 Variant 02 · Asymmetric Dark Design Asset Mosaic Hero</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0d0e11;
+        color: #f4f5f7;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+      }
+      .stage {
+        height: 100vh;
+        min-height: 600px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 76% 18%, rgba(94, 124, 255, 0.16) 0%, transparent 45%),
+          radial-gradient(circle at 16% 86%, rgba(255, 138, 76, 0.11) 0%, transparent 40%),
+          #0d0e11;
+        display: flex;
+        align-items: center;
+        padding: clamp(20px, 4vw, 48px);
+      }
+      .grid {
+        width: min(1220px, 100%);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+        gap: clamp(24px, 4vw, 56px);
+        align-items: center;
+      }
+      .eyebrow {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        color: #ff8a4c;
+        margin-bottom: 14px;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2.1rem, 4.1vw, 3.55rem);
+        font-weight: 800;
+        line-height: 1.04;
+        letter-spacing: -0.04em;
+      }
+      h1 em {
+        font-style: normal;
+        background: linear-gradient(110deg, #8aa2ff 15%, #ff8a4c 90%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .sub {
+        margin: 16px 0 0;
+        max-width: 48ch;
+        color: #9aa2b5;
+        font-size: 0.98rem;
+      }
+      .focus-card {
+        margin-top: 22px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        background: #15171c;
+        border: 1px solid rgba(94, 124, 255, 0.38);
+      }
+      .focus-card strong {
+        display: block;
+        font-size: 0.95rem;
+      }
+      .focus-card small {
+        color: #9aa2b5;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+      }
+      .metrics {
+        margin-top: 28px;
+        padding-top: 18px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .metrics strong {
+        display: block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.25rem;
+      }
+      .metrics span {
+        font-size: 0.76rem;
+        color: #9aa2b5;
+      }
+      .mosaic {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .col {
+        display: grid;
+        gap: 14px;
+      }
+      .col--offset {
+        transform: translateY(18px);
+      }
+      .tile {
+        padding: 0;
+        text-align: left;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #15171c;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        cursor: pointer;
+        transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+      }
+      .tile:hover,
+      .tile.is-active {
+        transform: translateY(-4px);
+        border-color: rgba(94, 124, 255, 0.65);
+      }
+      .tile img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+      }
+      .cap {
+        padding: 10px 14px;
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+      .cap span:last-child {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        color: #8aa2ff;
+      }
+      @media (max-width: 860px) {
+        .stage {
+          height: auto;
+          overflow: visible;
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .col--offset {
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <section class="grid">
+        <div>
+          <div class="eyebrow">CURATED TYPE & PACKAGING VAULT · 5,200+ KITS</div>
+          <h1>为独立品牌与出版人打造的<em>中文字体与 3D 样机库</em>。</h1>
+          <p class="sub">左侧清晰价值主张，右侧错落 2×2 暗夜 4:3 设计成品拼贴，点击任意作品砖块即时预览授权规格与宿主版本。</p>
+
+          <div class="focus-card">
+            <strong id="f-title">字云清刻宋 · 可变字重中文标题字族</strong>
+            <small id="f-meta">字云造字社 Shanghai · OTF / Variable WOFF2 · 支持全渠道出版商用</small>
+          </div>
+
+          <div class="metrics">
+            <div><strong>5,200+</strong><span>商用字体与 3D 样机</span></div>
+            <div><strong>4K PBR</strong><span>纸张凹凸与折光材质</span></div>
+            <div><strong>100%</strong><span>买断免版税商用授权</span></div>
+          </div>
+        </div>
+
+        <div class="mosaic">
+          <div class="col">
+            <button type="button" class="tile is-active" data-t="字云清刻宋 · 可变字重中文标题字族" data-m="字云造字社 Shanghai · OTF / Variable WOFF2">
+              <img src="/src/assets/images/ziyun_typography_specimen_card_1796931425315.jpg" alt="中文字体几何样张" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+              <div class="cap"><span>可变标题字体族</span><span>OTF / WOFF2</span></div>
+            </button>
+            <button type="button" class="tile" data-t="建筑艺术精装画册与多栏出版网格模板" data-m="BANYE 半页出版组 · InDesign / Figma">
+              <img src="/src/assets/images/ziyun_book_spread_mockup_1796931428501.jpg" alt="精装艺术画册样机" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+              <div class="cap"><span>精装书籍装帧网格</span><span>InDesign</span></div>
+            </button>
+          </div>
+          <div class="col col--offset">
+            <button type="button" class="tile" data-t="护肤玻璃滴管瓶与压纹灰卡礼盒 3D 样机" data-m="MONOFORM 物型厂 · Blender 4.2 / PSD">
+              <img src="/src/assets/images/ziyun_packaging_mockup_3d_1796931427442.jpg" alt="护肤品 3D 包装样机" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+              <div class="cap"><span>护肤礼盒 3D 样机</span><span>Blender / PSD</span></div>
+            </button>
+            <button type="button" class="tile" data-t="新茶饮拉丝铝罐与全息烫银腰封 3D 模型" data-m="MONOFORM 物型厂 · Blender / C4D">
+              <img src="/src/assets/images/ziyun_beverage_can_mockup_1796931427420.jpg" alt="饮品铝罐与全息包装" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+              <div class="cap"><span>茶饮罐装全息礼盒</span><span>Blender / C4D</span></div>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      document.querySelectorAll('.tile').forEach((t) => {
+        t.addEventListener('click', () => {
+          document.querySelectorAll('.tile').forEach((x) => x.classList.remove('is-active'));
+          t.classList.add('is-active');
+          document.getElementById('f-title').textContent = t.dataset.t;
+          document.getElementById('f-meta').textContent = t.dataset.m;
+        });
+      });
+    </script>
+  </body>
+</html>

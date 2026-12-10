@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northeast Tomato · Smooth 0fr→1fr FAQ Accordion & Tomato-Red Inquiry Panel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:wght@600&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; background: #f0e5d7; color: #172c07; font-family: 'Noto Sans SC', sans-serif; }
+      .split { width: min(1140px, 100%); margin: 0 auto; padding: 36px 24px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 28px; align-items: start; }
+      .faq-list { display: grid; gap: 10px; }
+      .faq-item { background: #faf6f1; border: 1px solid rgba(71,50,31,0.18); border-radius: 14px; overflow: hidden; }
+      .faq-btn {
+        width: 100%; padding: 16px 18px; border: 0; background: transparent; display: flex; justify-content: space-between;
+        align-items: center; text-align: left; font-weight: 700; cursor: pointer; color: #2d472c;
+      }
+      .faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.28s ease; }
+      .faq-item.open .faq-panel { grid-template-rows: 1fr; }
+      .faq-inner { overflow: hidden; }
+      .faq-inner p { margin: 0; padding: 0 18px 16px; color: #64462b; font-size: 0.9rem; }
+      .cta-box {
+        background: #e34226; color: #fffaf5; border-radius: 22px; padding: 28px; display: grid; gap: 14px;
+      }
+      .cta-box h2 { margin: 0; font-family: 'Anton', 'Noto Sans SC', sans-serif; font-size: 2.3rem; line-height: 1; }
+      .cta-box input, .cta-box select {
+        width: 100%; padding: 10px 12px; border-radius: 8px; border: 0; font: inherit;
+      }
+      .cta-submit {
+        padding: 11px 18px; border-radius: 999px; border: 0; background: #2d472c; color: #faf6f1;
+        font-weight: 700; cursor: pointer;
+      }
+      @media (max-width: 820px) { .split { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="split">
+      <div>
+        <h1 style="margin:0 0 16px;font-family:'Fraunces',serif;color:#2d472c;">代工工艺问答 · FAQ</h1>
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-btn"><span>贴牌起订量与打样周期？</span><span>+</span></button>
+            <div class="faq-panel"><div class="faq-inner"><p>既有基底风味调整仅需 500 箱起订，7 个工作日寄出盲测样罐。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn"><span>如何保证零防腐剂常温储运？</span><span>+</span></button>
+            <div class="faq-panel"><div class="faq-inner"><p>天然高酸 pH 控制搭配管式瞬时杀菌与真空双卷边封口，常温可存 24 个月。</p></div></div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-btn"><span>单日柔性罐装产能上限？</span><span>+</span></button>
+            <div class="faq-panel"><div class="faq-inner"><p>苏州产线全规格日均稳定输出超过 150,000 罐。</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <form class="cta-box" id="form">
+        <h2>Let's talk tomato.</h2>
+        <p style="margin:0;opacity:0.9;font-size:0.9rem;">无机器人自动回复，工作日本店配方工程师直接对接。</p>
+        <input type="text" required placeholder="称呼 / 餐厅或品牌名" />
+        <input type="email" required placeholder="工作邮箱" />
+        <button type="submit" class="cta-submit">发送联名 / 试样请求</button>
+        <div id="msg" style="font-size:0.84rem;font-weight:700;"></div>
+      </form>
+    </div>
+    <script>
+      document.querySelectorAll('.faq-btn').forEach(btn => btn.addEventListener('click', () => {
+        const p = btn.parentElement;
+        const was = p.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(x => x.classList.remove('open'));
+        if (!was) p.classList.add('open');
+      }));
+      document.getElementById('form').addEventListener('submit', e => {
+        e.preventDefault();
+        document.getElementById('msg').textContent = '已登记试样请求，苏州灌装线配方经理将于今日联系您。';
+      });
+    </script>
+  </body>
+</html>
