@@ -1,0 +1,39 @@
+/* 衡度顾问 · Design Tokens (Longeva Variant 02)
+ * Palette: Pale Mineral Stone (#F4F2ED) × Warm Clay Sand (#E9E4D8) × Graphite Pine (#212926) × Ochre Bronze (#9B7E4E)
+ * Calibrated for quiet-luxury editorial clarity & non-italic Chinese serif restraint.
+ */
+
+:root {
+  --hd-bg: #f4f2ed;
+  --hd-bg-sand: #e9e4d8;
+  --hd-surface: #ffffff;
+
+  --hd-ink: #212926;
+  --hd-ink-muted: rgba(33, 41, 38, 0.68);
+  --hd-ink-soft: rgba(33, 41, 38, 0.48);
+  --hd-accent: #9b7e4e;
+  --hd-accent-deep: #7f653b;
+
+  --hd-line: rgba(33, 41, 38, 0.11);
+  --hd-line-strong: rgba(33, 41, 38, 0.22);
+
+  --hd-dark: #212926;
+  --hd-dark-surface: rgba(244, 242, 237, 0.05);
+  --hd-dark-surface-strong: rgba(244, 242, 237, 0.1);
+  --hd-dark-line: rgba(244, 242, 237, 0.15);
+  --hd-dark-ink: #f4f2ed;
+  --hd-dark-muted: rgba(244, 242, 237, 0.72);
+
+  --hd-font-serif: 'Noto Serif SC', 'Instrument Serif', Georgia, serif;
+  --hd-font-sans: 'DM Sans', 'Noto Sans SC', -apple-system, sans-serif;
+  --hd-font-mono: 'JetBrains Mono', monospace;
+
+  --hd-container: 1240px;
+  --hd-gutter: clamp(1.15rem, 3vw, 1.875rem);
+  --hd-radius-sm: 10px;
+  --hd-radius-lg: 18px;
+  --hd-radius-xl: 20px;
+  --hd-radius-pill: 999px;
+
+  --hd-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

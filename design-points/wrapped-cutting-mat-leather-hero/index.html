@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YUEJI 阅迹护照 · Cutting Mat Desk &amp; Stitched Cobalt Leather Passport Hero</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700&family=Oswald:wght@600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        height: 100%;
+        background: #316e49;
+        font-family: 'Space Mono', 'Noto Sans SC', monospace;
+      }
+      .stage {
+        position: relative;
+        height: 100vh;
+        min-height: 580px;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 45%, rgba(78, 148, 102, 0.36), rgba(29, 74, 46, 0.88)), #316e49;
+        display: grid;
+        place-items: center;
+      }
+      .grid {
+        position: absolute;
+        inset: 26px 42px;
+        border: 1.5px solid rgba(255, 255, 255, 0.42);
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+        background-size: 40px 40px;
+        pointer-events: none;
+      }
+      .leaves {
+        position: absolute;
+        inset: -10%;
+        pointer-events: none;
+        z-index: 10;
+        background:
+          radial-gradient(ellipse 26% 18% at 15% 24%, rgba(8, 28, 16, 0.35), transparent 72%),
+          radial-gradient(ellipse 28% 22% at 84% 22%, rgba(8, 28, 16, 0.36), transparent 72%),
+          radial-gradient(ellipse 24% 20% at 76% 78%, rgba(8, 28, 16, 0.34), transparent 70%);
+        filter: blur(18px);
+      }
+      .wrap { position: relative; width: min(336px, 78vw); aspect-ratio: 3 / 4.2; z-index: 4; }
+      .postcard {
+        position: absolute;
+        top: -30px;
+        left: 44px;
+        width: 118px;
+        height: 78px;
+        border-radius: 6px;
+        border: 3px solid #f7f4ec;
+        background: linear-gradient(155deg, #986153, #6f494a);
+        color: #fdf6ec;
+        padding: 7px;
+        font-size: 0.68rem;
+        transform: rotate(-6deg);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+      }
+      .sticker {
+        position: absolute;
+        right: -16px;
+        top: 42%;
+        width: 44px;
+        padding: 7px 4px;
+        border-radius: 10px;
+        background: #f47463;
+        border: 3px solid #fffdf8;
+        color: #fff;
+        font-size: 9px;
+        font-weight: 700;
+        text-align: center;
+        transform: rotate(9deg);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.24);
+      }
+      .cover {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        border-radius: 8px 20px 20px 8px;
+        background: linear-gradient(145deg, #3b5ba8 0%, #304f97 56%, #213a78 100%);
+        box-shadow: inset 16px 0 22px rgba(10, 22, 54, 0.36), 0 26px 50px rgba(7, 25, 14, 0.56);
+        padding: 24px 24px 22px 34px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        color: #e4ebff;
+      }
+      .cover::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 18px;
+        width: 3px;
+        background: rgba(11, 23, 56, 0.56);
+      }
+      .cover::after {
+        content: '';
+        position: absolute;
+        inset: 10px 10px 10px 24px;
+        border-radius: 4px 13px 13px 4px;
+        border: 1.5px dashed rgba(196, 214, 255, 0.45);
+        pointer-events: none;
+      }
+      .top { display: flex; justify-content: space-between; font-size: 0.65rem; opacity: 0.84; }
+      h1 {
+        margin: 8px 0 0;
+        text-align: center;
+        font-family: 'Oswald', 'Noto Sans SC', sans-serif;
+        font-size: 2.35rem;
+        line-height: 0.94;
+      }
+      .dots {
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 5px;
+        width: 160px;
+      }
+      .d { width: 10px; height: 10px; border-radius: 50%; }
+      .d.on { background: radial-gradient(circle at 35% 35%, #eef3ff, #9db1e6); }
+      .foot { text-align: center; font-size: 0.65rem; opacity: 0.78; letter-spacing: 0.08em; }
+    </style>
+  </head>
+  <body>
+    <main class="stage">
+      <div class="grid"></div>
+      <div class="leaves"></div>
+      <div class="wrap">
+        <div class="postcard">Greetings from<br /><strong>杭州 · 天目里</strong></div>
+        <div class="sticker">48D<br />READ</div>
+        <div class="cover">
+          <div>
+            <div class="top"><span>YUEJI PRESS</span><span>2026</span></div>
+            <h1>YUEJI<br />PASSPORT</h1>
+          </div>
+          <div id="dots" class="dots"></div>
+          <div class="foot">阅迹文化年度集章护照 · ARCHIVE</div>
+        </div>
+      </div>
+    </main>
+    <script>
+      const pat = [
+        '0111111110',
+        '1111111111',
+        '1111111000',
+        '1111000000',
+        '0000001111',
+        '0001111111',
+        '1111111111',
+        '0111111110',
+      ];
+      const box = document.getElementById('dots');
+      pat.forEach(r => {
+        for (const c of r) {
+          const s = document.createElement('span');
+          s.className = 'd' + (c === '1' ? ' on' : '');
+          box.appendChild(s);
+        }
+      });
+    </script>
+  </body>
+</html>

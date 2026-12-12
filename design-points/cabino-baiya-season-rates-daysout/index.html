@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>设计点演示 · 四季直订算价器 + 垂直时间轴</title>
+    <link rel="stylesheet" href="/sites/cabino-baiya/styles.css" />
+    <style>
+      body { padding: 28px 0; background: var(--by-bg); }
+    </style>
+  </head>
+  <body>
+    <section class="by-section" style="padding: 18px 0 42px; border-top: 0;">
+      <div class="by-container">
+        <div class="by-sec-head" style="margin-bottom: 24px;">
+          <h2 class="by-h2" style="font-size: 2rem;">四季明码崖位价 &amp; 直订算价器</h2>
+          <p class="by-sec-sub">点选季节与晚数实时重算，连住 3 晚自动享九折减免。</p>
+        </div>
+
+        <div class="by-rates-layout">
+          <div class="by-seasons-grid">
+            <button type="button" class="by-season-card is-selected" data-rate="1680">
+              <div class="by-season-tag">12月 — 2月 · 冬海听风季</div>
+              <div class="by-season-name">雪后天鹅湖与热泡静休</div>
+              <div class="by-season-price">¥1,680 <small>/ 晚起</small></div>
+            </button>
+            <button type="button" class="by-season-card" data-rate="1880">
+              <div class="by-season-tag">3月 — 5月 · 春雾野草季</div>
+              <div class="by-season-name">沿海草甸返青与海雾</div>
+              <div class="by-season-price">¥1,880 <small>/ 晚起</small></div>
+            </button>
+            <button type="button" class="by-season-card" data-rate="2380">
+              <div class="by-season-tag">6月 — 8月 · 夏汐避暑季</div>
+              <div class="by-season-name">北纬 37 度 24℃ 海风</div>
+              <div class="by-season-price">¥2,380 <small>/ 晚起</small></div>
+            </button>
+            <button type="button" class="by-season-card" data-rate="1980">
+              <div class="by-season-tag">9月 — 11月 · 秋鲜晴海季</div>
+              <div class="by-season-name">澄澈秋海与生蚝丰季</div>
+              <div class="by-season-price">¥1,980 <small>/ 晚起</small></div>
+            </button>
+          </div>
+          <aside class="by-estimator-card">
+            <h3>直订房费测算器</h3>
+            <div class="by-est-row">
+              <label>选择车厢</label>
+              <div class="by-est-seg">
+                <button type="button" class="by-seg-btn is-active" data-add="0">北崖一号 (2人)</button>
+                <button type="button" class="by-seg-btn" data-add="400">南湾二号 (4人)</button>
+              </div>
+            </div>
+            <div class="by-est-row">
+              <label>入住晚数：<strong id="n-val">2</strong> 晚（满 3 晚享 9 折）</label>
+              <input id="n-in" class="by-nights-range" type="range" min="2" max="7" value="2" />
+            </div>
+            <div class="by-est-summary">
+              <span>预估直订总价</span>
+              <span id="tot" class="by-est-total">¥3,360</span>
+            </div>
+          </aside>
+        </div>
+
+        <div class="by-timeline" style="margin-top: 38px;">
+          <div class="by-timeline-item">
+            <span class="by-time-pill">步行 4 分钟 · 私人小径</span>
+            <h4>退潮礁石滩与无人卵石湾</h4>
+            <p>草坡之下弧形海湾，上午退潮时可沿着黑礁拾贝漫步。</p>
+          </div>
+          <div class="by-timeline-item">
+            <span class="by-time-pill">车程 18 分钟 · 渔港早市</span>
+            <h4>老渔船码头现挑海胆与乳山生蚝</h4>
+            <p>晨买海鲜拎回南湾露台小锅清蒸刚好当作早午餐。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+      var base = 1680, add = 0, nights = 2;
+      function update() {
+        var total = Math.round((base + add) * nights * (nights >= 3 ? 0.9 : 1));
+        document.getElementById('n-val').textContent = nights;
+        document.getElementById('tot').textContent = '¥' + total.toLocaleString('en-US');
+      }
+      document.querySelectorAll('.by-season-card').forEach(function (c) {
+        c.addEventListener('click', function () {
+          document.querySelectorAll('.by-season-card').forEach(function (x) { x.classList.remove('is-selected'); });
+          c.classList.add('is-selected');
+          base = parseInt(c.getAttribute('data-rate'), 10);
+          update();
+        });
+      });
+      document.querySelectorAll('.by-seg-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('.by-seg-btn').forEach(function (x) { x.classList.remove('is-active'); });
+          b.classList.add('is-active');
+          add = parseInt(b.getAttribute('data-add'), 10);
+          update();
+        });
+      });
+      document.getElementById('n-in').addEventListener('input', function (e) {
+        nights = parseInt(e.target.value, 10);
+        update();
+      });
+    </script>
+  </body>
+</html>

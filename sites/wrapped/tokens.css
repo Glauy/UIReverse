@@ -1,0 +1,34 @@
+/* YUEJI 阅迹护照 · Design Tokens (Derived directly from AI Studio Builder Passport Wrapped UI) */
+:root {
+  /* Forest Cutting Mat Desk */
+  --yj-mat: #316e49;
+  --yj-mat-dark: #235336;
+  --yj-mat-grid: rgba(255, 255, 255, 0.12);
+  --yj-mat-ruler: rgba(255, 255, 255, 0.45);
+
+  /* Stitched Cobalt Leather Booklet */
+  --yj-leather: #304f97;
+  --yj-leather-deep: #213a78;
+  --yj-leather-stitch: rgba(196, 214, 255, 0.46);
+  --yj-foil: #e4ebff;
+
+  /* Archival Passport Paper & Ink */
+  --yj-paper: #f3efe6;
+  --yj-paper-edge: #e5dfd2;
+  --yj-mrz: #ded9cc;
+  --yj-ink: #1e2028;
+  --yj-ink-muted: #65676e;
+
+  /* Stamp Accents */
+  --yj-cobalt: #3c5dff;
+  --yj-cobalt-soft: rgba(60, 93, 255, 0.14);
+  --yj-coral: #f47463;
+  --yj-sun: #f6be2c;
+
+  --yj-font-display: 'Oswald', 'Noto Sans SC', sans-serif;
+  --yj-font-serif: 'Newsreader', 'Noto Serif SC', Georgia, serif;
+  --yj-font-sans: 'Inter', 'Noto Sans SC', sans-serif;
+  --yj-font-mono: 'Space Mono', 'JetBrains Mono', monospace;
+
+  --yj-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

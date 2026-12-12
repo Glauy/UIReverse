@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BUDAO 步态工坊 · 4-Bar Horizontal Telemetry Report + Overlapping Avatars + Quiz Banner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root { --bg:#f3f5f8; --band:#e6ebf2; --surface:#fff; --navy:#0f1b2d; --accent:#e65127; --muted:#4a5a70; --line:rgba(15,27,45,0.12); }
+      * { box-sizing: border-box; }
+      body { margin:0; background:var(--bg); color:var(--navy); font-family:'DM Sans','Noto Sans SC',sans-serif; padding:32px 20px; }
+      .wrap { width:min(1040px,100%); margin:0 auto; }
+      .grid { display:grid; grid-template-columns:0.9fr 1.1fr; gap:36px; align-items:start; }
+      .kicker { font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:#c43f1a; letter-spacing:0.1em; }
+      h2 { margin:8px 0 12px; font-family:'Space Grotesk','Noto Sans SC',sans-serif; font-size:2rem; line-height:1.12; }
+      .list { display:grid; gap:10px; margin:18px 0; font-size:0.9rem; font-weight:600; }
+      .item { display:flex; align-items:center; gap:10px; }
+      .dot { width:8px; height:8px; background:var(--accent); border-radius:2px; }
+      .avatars { display:flex; align-items:center; gap:12px; margin-top:20px; }
+      .stack { display:flex; }
+      .chip { width:34px; height:34px; border-radius:999px; background:var(--navy); color:#fff; border:2px solid var(--bg); display:grid; place-items:center; font-size:0.72rem; font-weight:700; margin-left:-8px; }
+      .chip:first-child { margin-left:0; background:var(--accent); }
+      .panel { background:var(--surface); border:1px solid var(--line); border-radius:22px; padding:24px; box-shadow:0 16px 36px rgba(15,27,45,0.06); }
+      .p-head { display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid var(--line); padding-bottom:14px; }
+      .tab { padding:5px 12px; border-radius:999px; border:1px solid var(--line); background:transparent; font-size:0.75rem; font-weight:600; cursor:pointer; }
+      .tab.is-active { background:var(--navy); color:#fff; border-color:var(--navy); }
+      .bars { display:grid; gap:14px; margin:18px 0; }
+      .bar-row { display:grid; gap:6px; }
+      .bar-meta { display:flex; justify-content:space-between; font-size:0.86rem; font-weight:700; }
+      .track { height:7px; background:var(--band); border-radius:999px; overflow:hidden; }
+      .fill { height:100%; background:var(--accent); border-radius:999px; transition:width 0.5s cubic-bezier(0.22,1,0.36,1); }
+      .fill.navy { background:var(--navy); }
+      .delta { background:var(--navy); color:#fff; border-radius:14px; padding:14px 18px; display:flex; justify-content:space-between; align-items:center; }
+      .quiz { margin-top:26px; background:var(--band); border:1px solid var(--line); border-radius:20px; padding:22px 26px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+      .cta { padding:9px 18px; border-radius:999px; background:var(--accent); color:#fff; border:0; font-weight:600; cursor:pointer; }
+      @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <div class="kicker">04 · THE SCIENCE · 300HZ TELEMETRY</div>
+          <h2>让每一公里消耗可见、可算、可修正</h2>
+          <p style="margin:0;color:var(--muted);font-size:0.92rem;">右栏同步展示四项核心跑步经济性水平进度条，支持切换跑者样本档案实时观察数值跃升。</p>
+          <div class="list">
+            <div class="item"><span class="dot"></span>毫秒级双足触地与腾空时间差分析</div>
+            <div class="item"><span class="dot"></span>骨盆单侧摆动与膝外侧峰值力矩追踪</div>
+            <div class="item"><span class="dot"></span>碳板跑鞋在后半程的抗疲劳衰减对照</div>
+            <div class="item"><span class="dot"></span>呼吸气体与血乳酸阈值配速定标</div>
+          </div>
+          <div class="avatars">
+            <div class="stack"><span class="chip">林</span><span class="chip">陈</span><span class="chip">周</span><span class="chip">沈</span></div>
+            <span style="font-size:0.84rem;font-weight:600;color:var(--muted);">1,200+ 全马跑者建立档案</span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="p-head">
+            <strong id="r-name" style="font-family:'Space Grotesk',sans-serif;font-size:1rem;">Runner #BD-0419 · 破 3:30</strong>
+            <div style="display:flex;gap:6px;">
+              <button class="tab is-active" data-p="a">全马破 3:30</button>
+              <button class="tab" data-p="b">髂胫束复健</button>
+            </div>
+          </div>
+          <div class="bars">
+            <div class="bar-row"><div class="bar-meta"><span>触地时间 GCT</span><span id="v0">218 ms</span></div><div class="track"><div class="fill" id="f0" style="width:86%;"></div></div></div>
+            <div class="bar-row"><div class="bar-meta"><span>巡航步频 Cadence</span><span id="v1">178 spm</span></div><div class="track"><div class="fill navy" id="f1" style="width:90%;"></div></div></div>
+            <div class="bar-row"><div class="bar-meta"><span>左右足对称 Balance</span><span id="v2">49.8 / 50.2%</span></div><div class="track"><div class="fill" id="f2" style="width:95%;"></div></div></div>
+            <div class="bar-row"><div class="bar-meta"><span>最大摄氧 VO₂ Max</span><span id="v3">56.4 ml/kg</span></div><div class="track"><div class="fill navy" id="f3" style="width:79%;"></div></div></div>
+          </div>
+          <div class="delta">
+            <div><div style="font-size:0.72rem;opacity:0.72;">90 天经济性提升</div><strong id="delta" style="color:#ff9a7b;font-size:1.25rem;">+18.4%</strong></div>
+            <div style="text-align:right;"><div style="font-size:0.72rem;opacity:0.72;">稳态心率配速</div><strong id="pace" style="font-size:1.35rem;">4′28″ / km</strong></div>
+          </div>
+        </div>
+      </div>
+      <div class="quiz">
+        <div><strong>不确定自己属于哪种步态代偿？</strong><div style="font-size:0.84rem;color:var(--muted);">2 分钟勾选配速与不适部位，即刻生成测力台检测与课表建议。</div></div>
+        <button class="cta" id="quiz-btn">点击预览匹配建议 →</button>
+      </div>
+    </div>
+    <script>
+      const DATA = {
+        a: { n: 'Runner #BD-0419 · 破 3:30', d: '+18.4%', p: "4′28″ / km", b: [['218 ms','86%'],['178 spm','90%'],['49.8 / 50.2%','95%'],['56.4 ml/kg','79%']] },
+        b: { n: 'Runner #BD-0892 · 髂胫束复健', d: '-68% 膝力矩', p: "5′06″ / km", b: [['234 ms','78%'],['174 spm','84%'],['49.4 / 50.6%','91%'],['49.2 ml/kg','68%']] }
+      };
+      document.querySelectorAll('.tab').forEach((t) => {
+        t.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach((x) => x.classList.remove('is-active'));
+          t.classList.add('is-active');
+          const s = DATA[t.dataset.p];
+          document.getElementById('r-name').textContent = s.n;
+          document.getElementById('delta').textContent = s.d;
+          document.getElementById('pace').textContent = s.p;
+          s.b.forEach((row, idx) => {
+            document.getElementById('v'+idx).textContent = row[0];
+            document.getElementById('f'+idx).style.width = row[1];
+          });
+        });
+      });
+      document.getElementById('quiz-btn').addEventListener('click', (e) => {
+        e.target.textContent = '✓ 已推荐：90 天无伤步态重塑 + 双测力台基线测';
+      });
+    </script>
+  </body>
+</html>

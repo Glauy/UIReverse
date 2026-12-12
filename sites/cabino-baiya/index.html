@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>白崖双驻 · 威海海岬双座复古银壳房车宿营</title>
+    <meta
+      name="description"
+      content="停驻在威海成山外侧私家海岬上的两座拉丝银壳复古房车——北崖一号（2人）与南湾二号（4人），配弧形观海窗、实木甲板雪松露天泡池与四季明码直订房价。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="by-header">
+      <div class="by-container by-header-inner">
+        <a href="#top" class="by-brand">
+          <span class="by-brand-mark">崖</span>
+          <span>白崖双驻</span>
+        </a>
+
+        <nav class="by-nav" aria-label="Primary Navigation">
+          <a href="#units" data-zh="两座房车" data-en="The Caravans">两座房车</a>
+          <a href="#gallery" data-zh="海岬画片" data-en="Gallery">海岬画片</a>
+          <a href="#amenities" data-zh="车厢设施" data-en="Amenities">车厢设施</a>
+          <a href="#rates" data-zh="四季房态" data-en="Rates">四季房态</a>
+          <a href="#area" data-zh="环海漫游" data-en="Days Out">环海漫游</a>
+          <a href="#faq" data-zh="入住须知" data-en="FAQs">入住须知</a>
+        </nav>
+
+        <div class="by-header-right">
+          <a href="tel:06318860420" class="by-phone-link">0631-886-0420</a>
+          <button type="button" id="by-lang-btn" class="by-btn" style="padding: 7px 14px;">EN</button>
+          <button type="button" class="by-btn by-btn--slate" data-open-booking="north" data-zh="预约崖位" data-en="Book Stay">预约崖位</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- S1: Sticky-Left + Staggered Twin Photo Pillars Hero -->
+    <section id="top" class="by-hero">
+      <div class="by-container">
+        <div class="by-hero-split">
+          <div class="by-hero-sticky">
+            <div class="by-kicker">
+              <span class="by-kicker-dot" aria-hidden="true"></span>
+              <span data-zh="威海成山北坡 · 独享二十亩海岸草甸" data-en="WEIHAI HEADLAND · PRIVATE COASTAL MEADOW">威海成山北坡 · 独享二十亩海岸草甸</span>
+            </div>
+
+            <h1 class="by-h1" data-zh="把车停在海崖边，<br />静静住上几日。" data-en="Park by the headland,<br /><em>stay awhile.</em>">
+              把车停在海崖边，<br />静静住上几日。
+            </h1>
+
+            <p
+              class="by-hero-sub"
+              data-zh="二十亩草甸上只长期停放两座翻新拉丝银壳房车。弧形船艏玻璃窗正对海雾与晨光，露台旁是四季温热的雪松木露天泡池。"
+              data-en="Only two restored brushed-aluminum streamliners occupy twenty acres of grass cliff—paired with wraparound sea windows and heated cedar deck tubs."
+            >
+              二十亩草甸上只长期停放两座翻新拉丝银壳房车。弧形船艏玻璃窗正对海雾与晨光，露台旁是四季温热的雪松木露天泡池。
+            </p>
+
+            <div class="by-hero-actions">
+              <button type="button" class="by-btn by-btn--slate" data-open-booking="north" data-zh="查看两车档期" data-en="Book your caravan">查看两车档期</button>
+              <a href="#units" class="by-btn" data-zh="了解两座银壳房车" data-en="Explore the units">了解两座银壳房车</a>
+            </div>
+          </div>
+
+          <div class="by-hero-pillars">
+            <div class="by-pillar-col">
+              <div class="by-pillar-card by-pillar-card--tall">
+                <img
+                  src="/src/assets/images/baiya_cliff_airstream_hero_1797028648318.jpg"
+                  alt="晨雾海崖草甸上的拉丝银壳房车外景"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.opacity='0.25'"
+                />
+              </div>
+              <div class="by-pillar-card by-pillar-card--sq">
+                <img
+                  src="/src/assets/images/baiya_caravan_interior_1797028648405.jpg"
+                  alt="弧形观海玻璃窗与浅橡木定制卧铺车厢内部"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.opacity='0.25'"
+                />
+              </div>
+            </div>
+
+            <div class="by-pillar-col by-pillar-col--offset">
+              <div class="by-pillar-card by-pillar-card--sq">
+                <img
+                  src="/src/assets/images/baiya_coastal_dusk_wide_1797028648795.jpg"
+                  alt="蓝调时刻相隔远距的两座海崖银壳房车"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.opacity='0.25'"
+                />
+              </div>
+              <div class="by-pillar-card by-pillar-card--tall">
+                <img
+                  src="/src/assets/images/baiya_cedar_soak_deck_1797028648646.jpg"
+                  alt="夕阳海湾前的露台雪松热泡池与银壳车厢"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.opacity='0.25'"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="by-rhythm-strip">
+          <div class="by-rhythm-item">
+            <span class="by-rhythm-num">01</span>
+            <span data-zh="两车相隔百米缓坡，彼此完全看不见窗口。" data-en="Over 100m apart across ridge contours for complete privacy.">两车相隔百米缓坡，彼此完全看不见窗口。</span>
+          </div>
+          <div class="by-rhythm-item">
+            <span class="by-rhythm-num">02</span>
+            <span data-zh="冬季配备双层保温车壁与全铺地板供暖。" data-en="Triple-insulated aluminum shell with full-length underfloor heat.">冬季配备双层保温车壁与全铺地板供暖。</span>
+          </div>
+          <div class="by-rhythm-item">
+            <span class="by-rhythm-num">03</span>
+            <span data-zh="步下草坡三分钟即到无人礁石海湾。" data-en="Three-minute grass footpath down to a quiet pebble cove.">步下草坡三分钟即到无人礁石海湾。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2: Word-by-Word Scroll Scrub Statement -->
+    <section class="by-about-band">
+      <div class="by-container">
+        <div class="by-about-label" data-zh="HOST NOTE · 海崖主理人手记" data-en="FROM THE HEADLAND CARETAKER">HOST NOTE · 海崖主理人手记</div>
+        <p id="by-scrub-quote" class="by-scrub-quote">
+          <span class="by-scrub-word" data-zh="我们找了整整两年胶东海岸线，" data-en="We searched the Shandong coastline for two years">我们找了整整两年胶东海岸线，</span>
+          <span class="by-scrub-word" data-zh="才定下这处背风朝东北的荒草海岬。" data-en="for a sheltered coastal grass ridge facing open sea.">才定下这处背风朝东北的荒草海岬。</span>
+          <span class="by-scrub-word" data-zh="没有打混凝土破坏礁石表层，" data-en="Without pouring heavy concrete over native rock,">没有打混凝土破坏礁石表层，</span>
+          <span class="by-scrub-word" data-zh="只牵来两台手工重构内壁的 1974 年铝壳拖挂车，" data-en="we parked two hand-restored 1974 aluminum streamliners,">只牵来两台手工重构内壁的 1974 年铝壳拖挂车，</span>
+          <span class="by-scrub-word" data-zh="装上看得见海浪拍礁的弧形大窗与热泡桶。" data-en="fitted panoramic bow glass and cedar soaking decks,">装上看得见海浪拍礁的弧形大窗与热泡桶。</span>
+          <span class="by-scrub-word" data-zh="早晨听海鸥过崖，入夜只剩潮水声。" data-en="Gulls at daybreak, open tide after dark.">早晨听海鸥过崖，入夜只剩潮水声。</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- S3: Dual Caravan Units -->
+    <section id="units" class="by-section">
+      <div class="by-container">
+        <div class="by-sec-head">
+          <div>
+            <h2 class="by-h2" data-zh="两台银壳车厢，两种海岬朝向" data-en="Two silver caravans, two tidal views">两台银壳车厢，两种海岬朝向</h2>
+          </div>
+          <p class="by-sec-sub" data-zh="车体由老船木作团队重构家具，均配独立露台、雪松木泡池与私人入海小径。" data-en="Individually rebuilt in pale oak with private soaking decks and direct shore trails.">
+            车体由老船木作团队重构家具，均配独立露台、雪松木泡池与私人入海小径。
+          </p>
+        </div>
+
+        <div class="by-units-stack">
+          <article class="by-unit-card">
+            <div class="by-unit-media">
+              <img
+                src="/src/assets/images/baiya_cliff_airstream_hero_1797028648318.jpg"
+                alt="北崖一号双人观潮车外观"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0.25'"
+              />
+              <div class="by-angle-pills">
+                <button type="button" class="by-angle-btn is-active" data-img="/src/assets/images/baiya_cliff_airstream_hero_1797028648318.jpg" data-zh="外景草坡" data-en="Cliffside">外景草坡</button>
+                <button type="button" class="by-angle-btn" data-img="/src/assets/images/baiya_caravan_interior_1797028648405.jpg" data-zh="弧窗卧室" data-en="Bow Window">弧窗卧室</button>
+                <button type="button" class="by-angle-btn" data-img="/src/assets/images/baiya_cedar_soak_deck_1797028648646.jpg" data-zh="露台泡池" data-en="Cedar Tub">露台泡池</button>
+              </div>
+            </div>
+            <div class="by-unit-body">
+              <div>
+                <span class="by-unit-badge" data-zh="北崖一号 · 2 人双宿席" data-en="UNIT 01 · FOR TWO">北崖一号 · 2 人双宿席</span>
+                <h3 class="by-unit-title" data-zh="北崖观潮短车身（6.8米）" data-en="North Ridge Horizon 22ft">北崖观潮短车身（6.8米）</h3>
+                <p class="by-unit-desc" data-zh="停在海崖最高处平坡，180 度弧形车尾玻璃直接框住日出与海平线。配大床、卡式手冲咖啡角与面向海湾的雪松泡桶。" data-en="Sited at the highest ridge curve with 180-degree bow glass framing dawn tides, queen oak bed, and cliffside cedar soak.">
+                  停在海崖最高处平坡，180 度弧形车尾玻璃直接框住日出与海平线。配大床、卡式手冲咖啡角与面向海湾的雪松泡桶。
+                </p>
+
+                <div class="by-unit-specs">
+                  <div class="by-spec-item"><span data-zh="可住人数" data-en="CAPACITY">可住人数</span>2 位成人</div>
+                  <div class="by-spec-item"><span data-zh="卫浴与泡浴" data-en="BATH">卫浴与泡浴</span>干湿分离淋浴 + 室外泡桶</div>
+                  <div class="by-spec-item"><span data-zh="供暖方式" data-en="HEATING">供暖方式</span>电地暖 + 真火铸铁壁炉</div>
+                  <div class="by-spec-item"><span data-zh="厨具配置" data-en="PANTRY">厨具配置</span>双孔气灶 · 小冰箱 · 手冲壶</div>
+                </div>
+              </div>
+
+              <div class="by-unit-foot">
+                <div class="by-price-tag">
+                  <strong>¥1,680</strong> <small data-zh="起 / 晚（两晚起订）" data-en="from / night (2-night min)">起 / 晚（两晚起订）</small>
+                </div>
+                <button type="button" class="by-btn by-btn--slate" data-open-booking="north" data-zh="查询北崖档期" data-en="Check Unit 01">查询北崖档期</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="by-unit-card">
+            <div class="by-unit-media">
+              <img
+                src="/src/assets/images/baiya_cedar_soak_deck_1797028648646.jpg"
+                alt="南湾二号长车身双卧露台"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0.25'"
+              />
+              <div class="by-angle-pills">
+                <button type="button" class="by-angle-btn is-active" data-img="/src/assets/images/baiya_cedar_soak_deck_1797028648646.jpg" data-zh="露台夜景" data-en="Dusk Deck">露台夜景</button>
+                <button type="button" class="by-angle-btn" data-img="/src/assets/images/baiya_coastal_dusk_wide_1797028648795.jpg" data-zh="双车海湾" data-en="Cove View">双车海湾</button>
+                <button type="button" class="by-angle-btn" data-img="/src/assets/images/baiya_caravan_interior_1797028648405.jpg" data-zh="实木内舱" data-en="Cabin Interior">实木内舱</button>
+              </div>
+            </div>
+            <div class="by-unit-body">
+              <div>
+                <span class="by-unit-badge" data-zh="南湾二号 · 4 人家庭/挚友" data-en="UNIT 02 · UP TO FOUR">南湾二号 · 4 人家庭/挚友</span>
+                <h3 class="by-unit-title" data-zh="南湾避风长车身（9.2米）" data-en="South Cove Longhull 30ft">南湾避风长车身（9.2米）</h3>
+                <p class="by-unit-desc" data-zh="藏进西南向避风草坳，更适合两对好友或亲子家庭。前端主卧配全景大窗，中段卡座可展开为宽绰双人客床，露台带防风长桌。" data-en="Tucked into a wind-sheltered coastal fold for up to four guests: front panoramic stateroom, convertible mid-cabin lounge, and sheltered dining deck.">
+                  藏进西南向避风草坳，更适合两对好友或亲子家庭。前端主卧配全景大窗，中段卡座可展开为宽绰双人客床，露台带防风长桌。
+                </p>
+
+                <div class="by-unit-specs">
+                  <div class="by-spec-item"><span data-zh="可住人数" data-en="CAPACITY">可住人数</span>至多 4 人（1 主卧 + 客厅折叠）</div>
+                  <div class="by-spec-item"><span data-zh="海风防护" data-en="SHELTER">海风防护</span>凹谷背风露台 + 防风长餐桌</div>
+                  <div class="by-spec-item"><span data-zh="影音与黑胶" data-en="SOUND">影音与黑胶</span>蓝牙音箱 · 沿海自然读本</div>
+                  <div class="by-spec-item"><span data-zh="宠物政策" data-en="PETS">宠物政策</span>允许携带一只温顺犬只入住</div>
+                </div>
+              </div>
+
+              <div class="by-unit-foot">
+                <div class="by-price-tag">
+                  <strong>¥2,080</strong> <small data-zh="起 / 晚（两晚起订）" data-en="from / night (2-night min)">起 / 晚（两晚起订）</small>
+                </div>
+                <button type="button" class="by-btn by-btn--slate" data-open-booking="south" data-zh="查询南湾档期" data-en="Check Unit 02">查询南湾档期</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4 + S5: Dark Sea-Slate Gallery + 3 Frosted Glass Amenity Cards -->
+    <section id="gallery" class="by-dark-band">
+      <div class="by-container">
+        <div class="by-dark-head">
+          <div>
+            <h2 class="by-h2" data-zh="潮汐之间，<br />银壳与海雾" data-en="Brushed aluminum<br /><em>and salt mist.</em>">
+              潮汐之间，<br />银壳与海雾
+            </h2>
+          </div>
+          <p data-zh="实拍不同天色下的海崖营地与车厢内部细节，不施滤镜，所见即实地真实质感。" data-en="Unretouched daylight and dusk views from the headland ridge.">
+            实拍不同天色下的海崖营地与车厢内部细节，不施滤镜，所见即实地真实质感。
+          </p>
+        </div>
+
+        <div class="by-gallery-stage">
+          <img
+            id="by-gallery-main"
+            src="/src/assets/images/baiya_coastal_dusk_wide_1797028648795.jpg"
+            alt="两座房车相隔百米点亮暖光的海岸黄昏俯瞰"
+            referrerpolicy="no-referrer"
+            onerror="this.style.opacity='0.25'"
+          />
+        </div>
+
+        <div class="by-gallery-caption-row">
+          <span id="by-gallery-caption" data-zh="蓝调时刻两车隔坡对望，各自独占朝东海平面" data-en="Blue hour across the headland—two units facing separate tides">蓝调时刻两车隔坡对望，各自独占朝东海平面</span>
+          <span style="font-family: var(--by-font-mono); font-size: 0.78rem; opacity: 0.75;">CHENGSHAN RIDGE · SHANDONG</span>
+        </div>
+
+        <div class="by-gallery-thumbs" id="amenities">
+          <button
+            type="button"
+            class="by-thumb-btn is-active"
+            data-src="/src/assets/images/baiya_coastal_dusk_wide_1797028648795.jpg"
+            data-cap-zh="蓝调时刻两车隔坡对望，各自独占朝东海平面"
+            data-cap-en="Blue hour across the headland—two units facing separate tides"
+          >
+            <img src="/src/assets/images/baiya_coastal_dusk_wide_1797028648795.jpg" alt="黄昏双车海崖远景" referrerpolicy="no-referrer" />
+          </button>
+          <button
+            type="button"
+            class="by-thumb-btn"
+            data-src="/src/assets/images/baiya_caravan_interior_1797028648405.jpg"
+            data-cap-zh="180 度弧形全景窗内，清晨在卧榻直望海浪"
+            data-cap-en="Panoramic wraparound glass framing morning waves from bed"
+          >
+            <img src="/src/assets/images/baiya_caravan_interior_1797028648405.jpg" alt="车厢全景海景大窗" referrerpolicy="no-referrer" />
+          </button>
+          <button
+            type="button"
+            class="by-thumb-btn"
+            data-src="/src/assets/images/baiya_cedar_soak_deck_1797028648646.jpg"
+            data-cap-zh="40℃ 恒温雪松木露天泡池，落日余晖伴海风出浴"
+            data-cap-en="40°C cedar outdoor soak deck overlooking dusk waters"
+          >
+            <img src="/src/assets/images/baiya_cedar_soak_deck_1797028648646.jpg" alt="海风雪松泡池" referrerpolicy="no-referrer" />
+          </button>
+          <button
+            type="button"
+            class="by-thumb-btn"
+            data-src="/src/assets/images/baiya_cliff_airstream_hero_1797028648318.jpg"
+            data-cap-zh="晨雾未散前的拉丝铝壳车身与荒草小径"
+            data-cap-en="Morning cliff fog around the brushed aluminum caravan"
+          >
+            <img src="/src/assets/images/baiya_cliff_airstream_hero_1797028648318.jpg" alt="晨雾海崖车身" referrerpolicy="no-referrer" />
+          </button>
+        </div>
+
+        <div class="by-amenities-grid">
+          <div class="by-glass-card">
+            <div class="by-glass-num">01 / CABIN CRAFT</div>
+            <h3 data-zh="车厢木作与温控" data-en="Cabin Interiors">车厢木作与温控</h3>
+            <ul class="by-glass-list">
+              <li data-zh="全车原木白橡木重造壁柜与弧形床框" data-en="Custom pale oak joinery &amp; arched ceiling cabinetry">全车原木白橡木重造壁柜与弧形床框</li>
+              <li data-zh="四季地暖叠加铸铁热风机，冬日赤脚不凉" data-en="Full-length underfloor heat &amp; compact thermal stove">四季地暖叠加铸铁热风机，冬日赤脚不凉</li>
+              <li data-zh="水洗纯棉亚麻四件套与加厚鹅绒被" data-en="Stonewashed organic linen &amp; high-loft down duvets">水洗纯棉亚麻四件套与加厚鹅绒被</li>
+              <li data-zh="防眩光黄铜阅读壁灯与双侧遮光卷帘" data-en="Dimmed brass reading lamps &amp; blackout thermal blinds">防眩光黄铜阅读壁灯与双侧遮光卷帘</li>
+            </ul>
+          </div>
+
+          <div class="by-glass-card">
+            <div class="by-glass-num">02 / OCEAN DECK</div>
+            <h3 data-zh="海风露台与热泡" data-en="Cedar Soak Deck">海风露台与热泡</h3>
+            <ul class="by-glass-list">
+              <li data-zh="一客一换泉水直充雪松桶，恒温 39–41℃" data-en="Fresh mineral-filled cedar soaking tub kept at 40°C">一客一换泉水直充雪松桶，恒温 39–41℃</li>
+              <li data-zh="天然海藻浴盐与厚织纯棉海滨浴袍" data-en="Kelp bath minerals &amp; heavy woven deck robes">天然海藻浴盐与厚织纯棉海滨浴袍</li>
+              <li data-zh="防风碳纤维户外折椅与黄铜防风马灯" data-en="Wind-weighted deck loungers &amp; storm lanterns">防风碳纤维户外折椅与黄铜防风马灯</li>
+              <li data-zh="露台外侧预留海水冲洗龙头，方便礁石归来冲脚" data-en="Outdoor warm rinse tap for sandy feet after low tide">露台外侧预留海水冲洗龙头，方便礁石归来冲脚</li>
+            </ul>
+          </div>
+
+          <div class="by-glass-card">
+            <div class="by-glass-num">03 / LOCAL PANTRY</div>
+            <h3 data-zh="餐桌风物与接驳" data-en="Kitchen &amp; Arrival">餐桌风物与接驳</h3>
+            <ul class="by-glass-list">
+              <li data-zh="入住赠胶东现烤海苔司康与手冲浅烘拼配豆" data-en="Local sea-salt scones &amp; fresh light-roast coffee beans">入住赠胶东现烤海苔司康与手冲浅烘拼配豆</li>
+              <li data-zh="备齐铁锅、双孔气灶与海鲜清蒸不锈钢深锅" data-en="Dual-burner stove, cast-iron pan &amp; steamer pot">备齐铁锅、双孔气灶与海鲜清蒸不锈钢深锅</li>
+              <li data-zh="营地停机位免费充电桩（快慢充各 1 支）" data-en="Dedicated cliffside EV charging post beside parking bay">营地停机位免费充电桩（快慢充各 1 支）</li>
+              <li data-zh="距威海站或荣成站均 45 分钟车程，可预约接站" data-en="45 mins from Rongcheng high-speed station; pickup available">距威海站或荣成站均 45 分钟车程，可预约接站</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: 4-Season Direct Pricing & Live Estimator + Channel Strip -->
+    <section id="rates" class="by-section">
+      <div class="by-container">
+        <div class="by-sec-head">
+          <div>
+            <h2 class="by-h2" data-zh="四季明码船崖价，<br />官网直订零中间加价" data-en="Transparent seasonal rates,<br />zero booking fees.">
+              四季明码崖位价，<br />直订零平台佣金
+            </h2>
+          </div>
+          <p class="by-sec-sub" data-zh="点击不同季节档期测算总价，连住 3 晚起自动享九折长住减免，含整套卫浴用品、热泡蓄水与欢迎早餐礼篮。" data-en="Tap any season below to calculate total stay with automatic 10% discount on 3+ nights.">
+            点击不同季节档期测算总价，连住 3 晚起自动享九折长住减免，含欢迎早点与热泡蓄水费。
+          </p>
+        </div>
+
+        <div class="by-rates-layout">
+          <div class="by-seasons-grid">
+            <button type="button" class="by-season-card is-selected" data-rate="1680">
+              <div class="by-season-tag" data-zh="12月 — 2月 · 冬海听风季" data-en="DEC – FEB · WINTER STORM">12月 — 2月 · 冬海听风季</div>
+              <div class="by-season-name" data-zh="雪后天鹅湖与热泡静休" data-en="Whooper Swans &amp; Steam Soaks">雪后天鹅湖与热泡静休</div>
+              <div class="by-season-price">¥1,680 <small data-zh="/ 晚起" data-en="/ night">/ 晚起</small></div>
+            </button>
+
+            <button type="button" class="by-season-card" data-rate="1880">
+              <div class="by-season-tag" data-zh="3月 — 5月 · 春雾野草季" data-en="MAR – MAY · SPRING MIST">3月 — 5月 · 春雾野草季</div>
+              <div class="by-season-name" data-zh="沿海草甸返青与清晨海雾" data-en="Green Headland &amp; Quiet Fog">沿海草甸返青与清晨海雾</div>
+              <div class="by-season-price">¥1,880 <small data-zh="/ 晚起" data-en="/ night">/ 晚起</small></div>
+            </button>
+
+            <button type="button" class="by-season-card" data-rate="2380">
+              <div class="by-season-tag" data-zh="6月 — 8月 · 夏汐避暑季" data-en="JUN – AUG · HIGH SUMMER">6月 — 8月 · 夏汐避暑季</div>
+              <div class="by-season-name" data-zh="北纬 37 度 24℃ 海风夏夜" data-en="24°C Sea Breeze &amp; Cove Swimming">北纬 37 度 24℃ 海风夏夜</div>
+              <div class="by-season-price">¥2,380 <small data-zh="/ 晚起" data-en="/ night">/ 晚起</small></div>
+            </button>
+
+            <button type="button" class="by-season-card" data-rate="1980">
+              <div class="by-season-tag" data-zh="9月 — 11月 · 秋鲜晴海季" data-en="SEP – NOV · CLEAR AUTUMN">9月 — 11月 · 秋鲜晴海季</div>
+              <div class="by-season-name" data-zh="澄澈秋海与开海生蚝丰季" data-en="Crisp Horizon &amp; Oyster Harvest">澄澈秋海与开海生蚝丰季</div>
+              <div class="by-season-price">¥1,980 <small data-zh="/ 晚起" data-en="/ night">/ 晚起</small></div>
+            </button>
+          </div>
+
+          <aside class="by-estimator-card">
+            <h3 data-zh="直订房费测算器" data-en="Stay Rate Estimator">直订房费测算器</h3>
+            <div class="by-est-row">
+              <label data-zh="选择车厢" data-en="SELECT CARAVAN">选择车厢</label>
+              <div class="by-est-seg">
+                <button type="button" class="by-seg-btn is-active" data-add="0" data-zh="北崖一号 (2人)" data-en="Unit 01 (2px)">北崖一号 (2人)</button>
+                <button type="button" class="by-seg-btn" data-add="400" data-zh="南湾二号 (4人)" data-en="Unit 02 (4px)">南湾二号 (4人)</button>
+              </div>
+            </div>
+
+            <div class="by-est-row">
+              <label>
+                <span data-zh="入住晚数：" data-en="NIGHTS: ">入住晚数：</span>
+                <strong id="by-nights-val">2</strong>
+                <span data-zh=" 晚（满 3 晚立享 9 折）" data-en=" nights (10% off 3+)"> 晚（满 3 晚立享 9 折）</span>
+              </label>
+              <input id="by-nights-input" class="by-nights-range" type="range" min="2" max="7" value="2" />
+            </div>
+
+            <div class="by-est-summary">
+              <span data-zh="预估直订总价" data-en="Estimated Direct Total">预估直订总价</span>
+              <span id="by-est-total" class="by-est-total">¥3,360</span>
+            </div>
+
+            <button type="button" class="by-btn by-btn--slate" style="width: 100%;" data-open-booking="north" data-zh="锁定此周期直订档期" data-en="Hold These Dates">锁定此周期直订档期</button>
+          </aside>
+        </div>
+
+        <div class="by-channel-strip">
+          <span data-zh="如需使用会员积分或企业发票，也可通过合作精品宿集渠道核验房态：" data-en="Direct rates always match or beat curated partner channels:">
+            如需企业对公发票或连住咨询，官方直订立减 12% 服务费；同步上架合作渠道：
+          </span>
+          <div class="by-channel-badges">
+            <span class="by-channel-pill" data-zh="官方微信直约（立免服务费）" data-en="Direct Host (No Fee)">官方微信直约（立免服务费）</span>
+            <span class="by-channel-pill" data-zh="小红书宿集" data-en="Xiaohongshu Select">小红书宿集</span>
+            <span class="by-channel-pill" data-zh="既下山行旅" data-en="Atlas Retreats">行旅选品</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: Vertical Timeline Days Out -->
+    <section id="area" class="by-section">
+      <div class="by-container by-area-grid">
+        <div>
+          <h2 class="by-h2" data-zh="不赶景点，<br />沿环海路慢逛一圈" data-en="Half-day drives<br />along the headland.">
+            不赶景点，<br />沿环海路慢逛一圈
+          </h2>
+          <p style="margin-top: 16px; color: var(--by-muted);" data-zh="离开车厢十五到二十五分钟车程内，有当地渔民早市、礁石灯塔步道与胶东小海鲜炭烤老摊。" data-en="Within 10 to 25 minutes of our cliff meadow lie morning fish piers, stone lighthouses, and seasonal coastal cafés.">
+            离开车厢十到二十五分钟车程内，有当地渔民早市、礁石灯塔步道与冬季大天鹅栖息浅湾。
+          </p>
+        </div>
+
+        <div class="by-timeline">
+          <div class="by-timeline-item">
+            <span class="by-time-pill" data-zh="步行 4 分钟 · 私人海湾小径" data-en="4 MIN WALK · PRIVATE TRAIL">步行 4 分钟 · 私人海湾小径</span>
+            <h4 data-zh="退潮礁石滩与无人卵石湾" data-en="Low-Tide Reef &amp; Pebble Bay">退潮礁石滩与无人卵石湾</h4>
+            <p data-zh="营地草坡下的弧形海湾仅有住客可沿台阶抵达，上午退潮时能沿着黑礁寻小蟹与贝壳。" data-en="Direct footpath beneath the headland leads down to calm clear tide pools at morning ebb.">营地草坡下的弧形海湾仅有住客可沿台阶抵达，上午退潮时能沿着黑礁寻小蟹与贝壳。</p>
+          </div>
+
+          <div class="by-timeline-item">
+            <span class="by-time-pill" data-zh="车程 12 分钟 · 东端灯塔" data-en="12 MIN DRIVE · EAST LIGHTHOUSE">车程 12 分钟 · 东端灯塔</span>
+            <h4 data-zh="摩天岭悬崖步道与老海防哨所" data-en="Granite Ridge Trail &amp; Lighthouse">摩天岭悬崖步道与老海防哨所</h4>
+            <p data-zh="沿花岗岩山脊木栈道缓行 2 公里，绕过网红排队观景台，从老灯塔北侧直视两海分界浪线。" data-en="Walk the quiet northern granite footpath past the old stone beacon overlooking converging swells.">沿花岗岩山脊木栈道缓行 2 公里，绕过旅游团区域，从老灯塔北侧安静俯瞰双海波线。</p>
+          </div>
+
+          <div class="by-timeline-item">
+            <span class="by-time-pill" data-zh="车程 18 分钟 · 烟墩角鱼市" data-en="18 MIN DRIVE · MORNING PIER">车程 18 分钟 · 渔港早市</span>
+            <h4 data-zh="老渔船码头现挑海胆、生蚝与海菜包子" data-en="Harbor Urchin, Oysters &amp; Seaweed Buns">老渔船码头现挑海胆、生蚝与海菜包子</h4>
+            <p data-zh="清晨六点半渔船靠岸，用几十元买两袋刚上岸的乳山海蛎子和海螺带回车厢，露台铁锅清蒸刚好当午餐。" data-en="Pick up morning-landed oysters and local steamed sea-lettuce buns at 7am for lunch on your trailer deck.">清晨七点渔船靠岸，买两袋当天上岸的乳山生蚝与扇贝带回车厢，露台小炉清蒸刚好作早午餐。</p>
+          </div>
+
+          <div class="by-timeline-item">
+            <span class="by-time-pill" data-zh="车程 24 分钟 · 海草房村落" data-en="24 MIN DRIVE · THATCH VILLAGE">车程 24 分钟 · 海草房村落</span>
+            <h4 data-zh="百年海草石屋与手烘咖啡小馆" data-en="Sea-Grass Cottages &amp; Cliff Roastery">百年海草石屋与手烘咖啡小馆</h4>
+            <p data-zh="冬季百余只西伯利亚大天鹅在此浅湾过冬，村口老石头房里有一间只营业五小时的手冲咖啡铺。" data-en="Walk past thick stone walls topped with dried sea-grass thatch and stop for afternoon pour-over coffee.">冬季百余只大天鹅在此浅湾越冬，老石墙胡同里藏着一间由返乡夫妇主理的手冲咖啡屋。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8: Guest Love Amber Band -->
+    <section class="by-amber-band">
+      <div class="by-container">
+        <div class="by-amber-top">
+          <div>
+            <div class="by-rating-big">4.96 ★</div>
+            <div style="font-weight: 600; margin-top: 8px;" data-zh="来自 142 组真实住客离店评价（零平台刷单）" data-en="4.96 average from 142 verified past stays">来自 142 组真实住客离店评价（零平台刷单）</div>
+          </div>
+          <button type="button" class="by-btn by-btn--slate" data-open-booking="north" data-zh="预订你的海崖周末" data-en="Plan Your Stay">预订你的海崖周末</button>
+        </div>
+
+        <div class="by-reviews-grid">
+          <article class="by-review-card">
+            <p data-zh="“本以为房车空间会局促，实际推开门看到弧形大窗外的整片大海瞬间安静下来。夜里泡着 40℃ 雪松热水看满天清冷星星，这是城里酒店给不了的松弛。”" data-en="“Expected a tight trailer, instead walked in to panoramic sea glass and dead quiet. Soaking in cedar steam under winter stars beat every boutique resort we stayed at.”">
+              “本以为房车空间会局促，实际推开门看到弧形大窗外的整片大海瞬间安静下来。夜里泡着 40℃ 雪松热水看满天星光，这是城里酒店给不了的松弛。”
+            </p>
+            <div class="by-review-meta" data-zh="周女士 &amp; 陈先生 · 入住北崖一号 3 晚" data-en="Ms. Zhou &amp; Mr. Chen · North Ridge Unit">周女士 &amp; 陈先生 · 入住北崖一号 3 晚</div>
+          </article>
+
+          <article class="by-review-card">
+            <p data-zh="“去早市花六十块买了一兜鲜生蚝和海葵，拎回南湾二号直接架气灶清蒸。两个孩子在二十亩草甸上跑了一整天没碰平板。”" data-en="“Bought fresh oysters at the pier for peanuts, steamed them on our deck stove, and the kids spent the whole afternoon exploring tide pools without touching an iPad.”">
+              “去早市花六十块买了一兜鲜生蚝，拎回南湾二号露台直接清蒸。两个孩子在海边草甸与礁石滩玩了一整天没碰过屏幕。”
+            </p>
+            <div class="by-review-meta" data-zh="林先生一家 · 入住南湾二号 2 晚" data-en="Lin Family · South Cove Unit">林先生一家 · 入住南湾二号 2 晚</div>
+          </article>
+
+          <article class="by-review-card">
+            <p data-zh="“十二月起风时车里地暖踩上去暖烘烘的，早晨拉起卷帘看大雪扫过黑色礁石和白色浪花，写了整整三天积压的小说大纲。”" data-en="“Came alone in December gale season—the oak floor stayed warm while snow blew over black rocks outside. Finished an entire book outline in three uninterrupted days.”">
+              “十二月起风时车里地暖踩上去暖烘烘的，早晨拉起卷帘看冬海白浪打礁，安静完成了积压半年的写作初稿。”
+            </p>
+            <div class="by-review-meta" data-zh="程编辑 · 冬季单人长住 4 晚" data-en="Editor Cheng · Solo Winter Retreat">程编辑 · 冬季单人长住 4 晚</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S9: Hairline FAQ Accordion -->
+    <section id="faq" class="by-section">
+      <div class="by-container by-faq-grid">
+        <div>
+          <h2 class="by-h2" data-zh="登崖前后<br />常问几件事" data-en="Practical answers<br />before arrival.">登崖前后<br />常问几件事</h2>
+          <p style="margin-top: 14px; color: var(--by-muted);" data-zh="房车并非随时拖拽的移动车辆，而是接入完整市政饮水、独立化粪净水与高压地暖的固定旅居空间。" data-en="Both silver trailers are permanently plumbed with fresh water, heating, and coastal power.">
+            两座房车均为永久固定锚点接入稳定水电、独立净水与地暖，无需任何露营经验。
+          </p>
+        </div>
+
+        <div class="by-faq-list">
+          <div class="by-faq-item is-open">
+            <button type="button" class="by-faq-btn">
+              <span data-zh="海边起风或冬天气温降到零度以下，车厢内暖和吗？" data-en="Does the aluminum caravan stay warm in coastal winter winds?">海边起风或冬天气温降到零度以下，车厢内暖和吗？</span>
+              <span>+</span>
+            </button>
+            <div class="by-faq-panel" data-zh="两车在翻新阶段已重新拆除铝内壁，填充 60mm 双密度阻燃隔热岩棉，并全铺水电热地暖与铸铁壁炉。冬季实测室外大风 -3℃ 时室内稳定维持 22–24℃。" data-en="Both units were stripped and re-insulated with 60mm mineral wool alongside full-floor radiant heat and stoves—staying comfortably at 23°C even in freezing coastal gales.">
+              两车在翻新阶段已重做 60mm 隔热内胆，并全铺地板采暖与壁炉。冬季海风 -3℃ 时室内稳定保持在 22–24℃，洗澡水压与水温均和城市住宅无异。
+            </div>
+          </div>
+
+          <div class="by-faq-item">
+            <button type="button" class="by-faq-btn">
+              <span data-zh="自驾导航方便找到吗？停车位离车厢多远？" data-en="Can regular sedans drive to the site and park nearby?">自驾导航方便找到吗？停车位离车厢多远？</span>
+              <span>+</span>
+            </button>
+            <div class="by-faq-panel" data-zh="全段均为柏油环海路接碎石平路，普通家用轿车与新能源电车均可轻松开抵营地碎石泊车 bay（配免费充电桩），下车步行约 35 米缓坡即达各自车门。" data-en="Smooth paved coastal road leads directly to a private gravel bay with EV charging, followed by a gentle 35-meter boardwalk to your trailer door.">
+              全程柏油环海路接平缓碎石道，普通轿车即可直抵营地专属泊车位（配新能源充电桩），下车沿木栈步行 35 米即入各自车厢。
+            </div>
+          </div>
+
+          <div class="by-faq-item">
+            <button type="button" class="by-faq-btn">
+              <span data-zh="户外雪松泡池是每位客人单独换水吗？" data-en="Is the cedar soaking tub drained and refilled between stays?">户外雪松泡池是每位客人单独换水吗？</span>
+              <span>+</span>
+            </button>
+            <div class="by-faq-panel" data-zh="是的。每次退房后全池放空，采用食用级柠檬酸清洗雪松木桶内壁，并在下位住客抵达前 3 小时重新注入净水并加热至 40℃。" data-en="Always. After every checkout we drain, scrub the western red cedar staves, and refill fresh heated water 3 hours prior to arrival.">
+              是的。每组客人退房即全池排空清洗雪松桶壁，并于您到店前 3 小时重新注入净化淡水并恒温至 40℃。
+            </div>
+          </div>
+
+          <div class="by-faq-item">
+            <button type="button" class="by-faq-btn">
+              <span data-zh="南湾二号可以带宠物狗吗？有什么要求？" data-en="What are the pet guidelines for Unit 02?">南湾二号可以带宠物狗吗？有什么要求？</span>
+              <span>+</span>
+            </button>
+            <div class="by-faq-panel" data-zh="南湾二号欢迎至多一只已接种疫苗的中小型犬只陪同入住（免收清洁费）。草甸与海湾均无围栏，若遇散步牧民或野生水鸟请主动牵绳看护。" data-en="Unit 02 welcomes one vaccinated dog free of charge; we provide muddy-paw towels and ask guests to keep pets leashed around coastal nesting birds.">
+              南湾二号欢迎带一只中小型犬只入住，营地备有专属狗垫与洗爪毛巾。草坡边缘靠近海崖自然地貌，出行时需请您主动系好牵引绳。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S10 + Footer -->
+    <section class="by-cta-banner">
+      <img
+        src="/src/assets/images/baiya_coastal_dusk_wide_1797028648795.jpg"
+        alt="白崖双驻傍晚海岸全景"
+        referrerpolicy="no-referrer"
+        onerror="this.style.opacity='0.25'"
+      />
+      <div class="by-container by-cta-inner">
+        <h2 class="by-h2" data-zh="挑一季海风，<br />留出两三日无事可做。" data-en="Pick a quiet tide,<br />leave two days unscheduled.">
+          挑一季海风，<br />留出两三日无事可做。
+        </h2>
+        <p data-zh="每月仅接待约十五组住客，春秋周五周六档期通常提前两周订满。" data-en="We host roughly fifteen stays per month; weekend dates typically fill two weeks ahead.">
+          每月仅接待约十五组住客，建议提前核对两车近期空档，直订无任何中间手续费。
+        </p>
+        <button type="button" class="by-btn" style="background: #ffffff; color: #0f1d28; border-color: #ffffff;" data-open-booking="north" data-zh="立即核对档期" data-en="Reserve Directly">立即核对档期</button>
+      </div>
+    </section>
+
+    <footer class="by-footer">
+      <div class="by-container">
+        <div class="by-footer-top">
+          <div>
+            <strong style="color: #ffffff; font-size: 1.05rem;">白崖双驻 · 威海海岬房车宿营</strong>
+            <p style="margin: 10px 0 0; max-width: 360px; font-size: 0.88rem;" data-zh="山东威海市荣成成山外侧私家海岬 1 号（需预约确权后下发具体航拍路标及充电桩指引）。" data-en="No. 1 North Headland Meadow, Rongcheng, Weihai (private access pin shared upon booking).">
+              山东威海市荣成成山外侧私家海岬 1 号（预约确认后发送路书坐标与快充点定位）。
+            </p>
+          </div>
+          <div style="display: grid; gap: 8px; font-size: 0.88rem;">
+            <strong style="color: #ffffff;" data-zh="页面导览" data-en="Explore">页面导览</strong>
+            <a href="#units" data-zh="两座银壳房车" data-en="The Caravans">两座银壳房车</a>
+            <a href="#rates" data-zh="四季房态测算" data-en="Seasonal Rates">四季房态测算</a>
+            <a href="#area" data-zh="周边海岸路线" data-en="Days Out">周边海岸路线</a>
+            <a href="#faq" data-zh="入住须知" data-en="FAQs">入住须知</a>
+          </div>
+          <div style="display: grid; gap: 8px; font-size: 0.88rem;">
+            <strong style="color: #ffffff;" data-zh="联系主理人" data-en="Contact">联系主理人</strong>
+            <span>stay@baiyaheadland.cn</span>
+            <span>0631-886-0420 (09:00–20:00)</span>
+            <span data-zh="威海站 / 荣成站接驳：45 分钟车程" data-en="45m from Rongcheng Station">威海站 / 荣成站接驳：45 分钟车程</span>
+          </div>
+        </div>
+
+        <div class="by-footer-wordmark">
+          <span>BAIYA</span>
+          <small data-zh="© 2026 白崖双驻 · 独立海岬旅居" data-en="© 2026 Baiya Coastal Sanctuary">© 2026 白崖双驻 · 独立海岬旅居</small>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Direct Booking Modal -->
+    <div id="by-modal-backdrop" class="by-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="by-modal-title">
+      <div class="by-modal">
+        <div class="by-modal-head">
+          <h3 id="by-modal-title" style="margin: 0; color: var(--by-sea-slate);" data-zh="预约海崖房车直订档期" data-en="Direct Caravan Reservation">预约海崖房车直订档期</h3>
+          <button type="button" id="by-modal-close" class="by-btn" style="padding: 6px 12px;">✕</button>
+        </div>
+        <form id="by-booking-form" class="by-field-grid">
+          <div>
+            <label style="display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px;" data-zh="意向车厢" data-en="Caravan">意向车厢</label>
+            <select id="by-unit-select" class="by-input">
+              <option value="north">北崖一号 · 双人观潮车 (¥1,680起)</option>
+              <option value="south">南湾二号 · 四人长车身 (¥2,080起)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px;" data-zh="意向入住月份 / 日期" data-en="Preferred Dates">意向入住月份 / 日期</label>
+            <input type="text" class="by-input" placeholder="例如：下周五至周日（2晚）" required />
+          </div>
+          <div>
+            <label style="display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px;" data-zh="手机或微信号" data-en="Phone or WeChat">手机或微信号</label>
+            <input id="by-contact-input" type="text" class="by-input" placeholder="用于发送潮汐表与路书" required />
+          </div>
+          <button type="submit" class="by-btn by-btn--slate" data-zh="提交档期核对" data-en="Request Availability">提交档期核对</button>
+          <div id="by-booking-msg" style="font-size: 0.84rem; color: var(--by-sea-slate); min-height: 20px;"></div>
+        </form>
+      </div>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

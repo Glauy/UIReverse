@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YUEJI 阅迹护照 · Open Bound Passport Spread &amp; 12-Month Ink Stamps</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400&family=Noto+Sans+SC:wght@500;700&family=Noto+Serif+SC:wght@400&family=Oswald:wght@700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 36px 24px;
+        background: #2f6c47;
+        font-family: 'Inter', 'Noto Sans SC', sans-serif;
+        color: #1e2028;
+      }
+      .booklet {
+        position: relative;
+        width: min(900px, 100%);
+        margin: 0 auto;
+        background: #213a78;
+        border-radius: 22px;
+        padding: 10px;
+        box-shadow: 0 26px 54px rgba(8, 28, 16, 0.45);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2px;
+      }
+      .booklet::after {
+        content: '';
+        position: absolute;
+        top: 22px;
+        bottom: 22px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        background-image: repeating-linear-gradient(to bottom, #253d7a 0 14px, transparent 14px 48px);
+      }
+      .page {
+        background: #f3efe6;
+        padding: 26px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 18px;
+      }
+      .left { border-radius: 14px 4px 4px 14px; }
+      .right { border-radius: 4px 14px 14px 4px; }
+      .badge { display: inline-flex; gap: 8px; align-items: center; font-family: 'Space Mono', monospace; font-size: 0.7rem; color: #65676e; }
+      .pill { background: #2b2926; color: #f3efe6; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
+      .prof { display: grid; grid-template-columns: 142px 1fr; gap: 18px; align-items: start; }
+      .avatar {
+        width: 136px;
+        height: 168px;
+        background: #fff;
+        border: 1px solid rgba(60, 93, 255, 0.28);
+        box-shadow: 6px 6px 0 #f47463;
+        display: grid;
+        place-items: center;
+      }
+      .stat { padding-bottom: 12px; border-bottom: 1px solid rgba(30, 32, 40, 0.12); margin-bottom: 12px; }
+      .slbl { font-family: 'Space Mono', monospace; font-size: 0.64rem; color: #65676e; margin-bottom: 4px; }
+      .snum { font-size: 1.85rem; font-weight: 700; line-height: 1; }
+      .mrz {
+        background: #ded9cc;
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-family: 'Space Mono', monospace;
+        font-size: 0.66rem;
+        line-height: 1.65;
+        letter-spacing: 0.08em;
+        color: #4f4c45;
+      }
+      h2 { margin: 0 0 6px; font-family: 'Oswald', 'Noto Sans SC', sans-serif; font-size: 2.1rem; line-height: 1.05; }
+      .serif { margin: 0 0 14px; font-family: 'Newsreader', 'Noto Serif SC', serif; font-size: 0.92rem; color: #3f3d39; }
+      .stamps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px 10px; }
+      .st {
+        position: relative;
+        width: 64px;
+        height: 64px;
+        margin: 0 auto;
+        border-radius: 50%;
+        border: 1.5px dashed rgba(30, 32, 40, 0.22);
+        background: transparent;
+        color: rgba(30, 32, 40, 0.42);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .st strong { font-family: 'Oswald', 'Noto Sans SC', sans-serif; font-size: 0.88rem; line-height: 1; }
+      .st span { font-family: 'Space Mono', monospace; font-size: 0.55rem; margin-top: 2px; }
+      .st.on { border: 2px solid #3c5dff; color: #3c5dff; transform: rotate(-4deg); background: rgba(60, 93, 255, 0.04); }
+      .st.peak { border: 2px solid #3c5dff; background: #3c5dff; color: #fff; transform: rotate(3deg); }
+      .loop { position: absolute; inset: -8px; pointer-events: none; }
+      .note { font-family: 'Space Mono', monospace; font-size: 0.7rem; color: #3c5dff; min-height: 1.4em; }
+      @media (max-width: 780px) { .booklet { grid-template-columns: 1fr; } .booklet::after { display: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="booklet">
+      <div class="page left">
+        <div>
+          <div class="badge"><span class="pill">№ 01</span><span>YOUR YEAR · 年度档案</span></div>
+          <div class="prof" style="margin-top:16px;">
+            <div class="avatar">
+              <svg viewBox="0 0 120 150" width="110" height="140">
+                <circle cx="60" cy="54" r="22" fill="#3c5dff"/>
+                <path d="M20,144 C20,104 38,88 60,88 C82,88 100,104 100,144 Z" fill="#3c5dff"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat"><div class="slbl">DAYS IN BOOK</div><div class="snum" style="color:#3c5dff;">48</div></div>
+              <div><div class="slbl">SPACES VISITED</div><div class="snum">21</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="mrz">
+          <div>P&lt;YUEJI&lt;&lt;LINYE&lt;&lt;SHANGHAI&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+          <div>YJ2026&lt;&lt;48D&lt;&lt;21SP&lt;&lt;PEAK&lt;DEC&lt;&lt;&lt;26</div>
+        </div>
+      </div>
+
+      <div class="page right">
+        <div>
+          <h2>你的年度，盖章归档</h2>
+          <p class="serif">点按任意圆形月份邮戳，实时浏览当月在书店与胶片影厅留下的记录。</p>
+          <div id="stamps" class="stamps"></div>
+        </div>
+        <div id="note" class="note">红笔圈选峰值月：12月 · 天目里冬至艺术书展</div>
+      </div>
+    </div>
+    <script>
+      const M = [
+        ['1月','未启',0,'一月尚未启动集章'],['2月','未启',0,'二月春节休整'],['3月','2天',1,'三月：杭州晓风书屋初体验'],['4月','未启',0,'四月春雨休整'],
+        ['5月','未启',0,'五月停笔休整'],['6月','未启',0,'六月梅雨静养'],['7月','3天',1,'七月：上海电影博物馆夏日展映'],['8月','未启',0,'八月伏天避暑'],
+        ['9月','未启',0,'九月整理藏书'],['10月','18天',1,'十月：苏州旧书市集深度周游'],['11月','15天',1,'十一月：夜读与黑胶聚会'],['12月','10天',2,'红笔圈选峰值月：12月 · 天目里冬至艺术书展'],
+      ];
+      const box = document.getElementById('stamps');
+      const note = document.getElementById('note');
+      M.forEach(([m, sub, t, msg]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'st' + (t === 1 ? ' on' : t === 2 ? ' peak' : '');
+        b.innerHTML = `<strong>${m}</strong><span>${sub}</span>`;
+        if (t === 2) {
+          b.innerHTML += '<svg class="loop" viewBox="0 0 86 86"><path d="M12,42 C10,16 32,7 55,10 C75,13 80,35 76,55 C72,74 44,82 22,74 C7,68 4,46 13,26" fill="none" stroke="#f46b5b" stroke-width="2.6" stroke-linecap="round"/></svg>';
+        }
+        b.onclick = () => { note.textContent = msg; };
+        box.appendChild(b);
+      });
+    </script>
+  </body>
+</html>

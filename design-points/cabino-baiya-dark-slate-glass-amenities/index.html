@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>设计点演示 · 深海石青通栏画廊 + 磨砂设施卡</title>
+    <link rel="stylesheet" href="/sites/cabino-baiya/styles.css" />
+    <style>
+      body { margin: 0; background: var(--by-sea-slate); }
+    </style>
+  </head>
+  <body>
+    <section class="by-dark-band" style="padding: 44px 0 54px;">
+      <div class="by-container">
+        <div class="by-dark-head">
+          <div>
+            <h2 class="by-h2">潮汐之间，银壳与海雾</h2>
+          </div>
+          <p>整屏切入深海石青对比舞台，下方三栏采用透明磨砂玻璃卡承托车厢设施细则。</p>
+        </div>
+
+        <div class="by-gallery-stage">
+          <img id="by-gallery-main" src="/src/assets/images/baiya_coastal_dusk_wide_1797028648795.jpg" alt="海岬暮色双车" referrerpolicy="no-referrer" />
+        </div>
+        <div class="by-gallery-caption-row">
+          <span id="by-gallery-caption">蓝调时刻两车隔坡对望，各自独占朝东海平面</span>
+          <span style="font-family: var(--by-font-mono); font-size: 0.78rem; opacity: 0.75;">CLICK THUMBNAILS BELOW</span>
+        </div>
+        <div class="by-gallery-thumbs" style="margin-bottom: 36px;">
+          <button type="button" class="by-thumb-btn is-active" data-src="/src/assets/images/baiya_coastal_dusk_wide_1797028648795.jpg" data-cap="蓝调时刻两车隔坡对望，各自独占朝东海平面">
+            <img src="/src/assets/images/baiya_coastal_dusk_wide_1797028648795.jpg" alt="双车暮色" />
+          </button>
+          <button type="button" class="by-thumb-btn" data-src="/src/assets/images/baiya_caravan_interior_1797028648405.jpg" data-cap="180 度弧形全景窗内，清晨在卧榻直望海浪">
+            <img src="/src/assets/images/baiya_caravan_interior_1797028648405.jpg" alt="弧窗卧榻" />
+          </button>
+          <button type="button" class="by-thumb-btn" data-src="/src/assets/images/baiya_cedar_soak_deck_1797028648646.jpg" data-cap="40℃ 恒温雪松木露天泡池，伴海风晚霞出浴">
+            <img src="/src/assets/images/baiya_cedar_soak_deck_1797028648646.jpg" alt="雪松泡池" />
+          </button>
+          <button type="button" class="by-thumb-btn" data-src="/src/assets/images/baiya_cliff_airstream_hero_1797028648318.jpg" data-cap="晨雾未散前的拉丝铝壳车身与荒草小径">
+            <img src="/src/assets/images/baiya_cliff_airstream_hero_1797028648318.jpg" alt="晨雾车身" />
+          </button>
+        </div>
+
+        <div class="by-amenities-grid">
+          <div class="by-glass-card">
+            <div class="by-glass-num">01 / CABIN CRAFT</div>
+            <h3>车厢木作与温控</h3>
+            <ul class="by-glass-list">
+              <li>全车白橡木手工弧形壁柜与卧榻</li>
+              <li>水电地板采暖叠加铸铁热风机</li>
+              <li>水洗亚麻床品与防眩光黄铜灯具</li>
+            </ul>
+          </div>
+          <div class="by-glass-card">
+            <div class="by-glass-num">02 / OCEAN DECK</div>
+            <h3>海风露台与热泡</h3>
+            <ul class="by-glass-list">
+              <li>一客一换 40℃ 恒温雪松露天泡桶</li>
+              <li>天然海藻浴盐与厚织海滨浴袍</li>
+              <li>私家海岸冲淋水龙头与防风折椅</li>
+            </ul>
+          </div>
+          <div class="by-glass-card">
+            <div class="by-glass-num">03 / LOCAL PANTRY</div>
+            <h3>餐桌风物与接驳</h3>
+            <ul class="by-glass-list">
+              <li>胶东现烤海苔司康与手冲浅烘拼配豆</li>
+              <li>铁锅气灶配海鲜清蒸不锈钢深锅</li>
+              <li>营地停车位直供新能源快慢充电桩</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+      var main = document.getElementById('by-gallery-main');
+      var cap = document.getElementById('by-gallery-caption');
+      document.querySelectorAll('.by-thumb-btn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          main.src = b.getAttribute('data-src');
+          cap.textContent = b.getAttribute('data-cap');
+          document.querySelectorAll('.by-thumb-btn').forEach(function (t) { t.classList.remove('is-active'); });
+          b.classList.add('is-active');
+        });
+      });
+    </script>
+  </body>
+</html>

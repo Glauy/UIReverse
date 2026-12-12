@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JINGBO 静泊双舟 · Transparent 4-Season Rate Ledger + Choose Where to Book + Vertical Days Out Timeline</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root { --bg:#eef2f4; --ivory:#f8fafb; --pine:#16324f; --amber:#e6a825; --muted:#4b5d6d; --line:rgba(16,33,48,0.12); }
+      * { box-sizing:border-box; }
+      body { margin:0; background:var(--bg); color:#102130; font-family:'Plus Jakarta Sans','Noto Sans SC',sans-serif; padding:32px 20px; }
+      .wrap { width:min(1060px,100%); margin:0 auto; display:grid; gap:28px; }
+      .box { background:var(--ivory); border:1px solid var(--line); border-radius:20px; padding:26px; }
+      table { width:100%; border-collapse:collapse; }
+      th,td { padding:11px 10px; border-bottom:1px solid var(--line); font-size:0.88rem; text-align:left; }
+      .est { margin-top:18px; padding:16px; background:#e2e8ec; border-radius:14px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
+      .channels { margin-top:16px; background:var(--pine); color:#fff; border-radius:14px; padding:16px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+      .pill { padding:7px 14px; border-radius:999px; font-size:0.8rem; font-weight:600; background:rgba(255,255,255,0.12); color:#fff; border:0; }
+      .pill.gold { background:var(--amber); color:#0e2236; }
+      .timeline { border-left:2px solid var(--pine); padding-left:22px; display:grid; gap:16px; }
+      .item { position:relative; background:var(--ivory); border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
+      .item::before { content:''; position:absolute; left:-30px; top:20px; width:14px; height:14px; border-radius:999px; background:var(--amber); border:3px solid var(--pine); }
+      .time { font-family:'JetBrains Mono',monospace; font-size:0.72rem; color:var(--pine); font-weight:700; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="box">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--pine);">RATES · DIRECT BOOKING &amp; CHANNELS</div>
+        <h2 style="margin:6px 0 16px;font-size:1.55rem;">四季明码船宿价目表 + 即时算价 + 多渠道直订条</h2>
+        <table>
+          <thead><tr><th>水乡季节</th><th>听苇大舟 (4人)</th><th>宿澜小舟 (2人)</th><th>最少连泊</th></tr></thead>
+          <tbody>
+            <tr><td><strong>冬日苇雪季</strong></td><td>¥1,580 / 晚</td><td>¥1,280 / 晚</td><td>2 晚</td></tr>
+            <tr><td><strong>春秋菜花菱角季</strong></td><td>¥1,880 / 晚</td><td>¥1,480 / 晚</td><td>2 晚</td></tr>
+            <tr><td><strong>法定小长假</strong></td><td>¥2,480 / 晚</td><td>¥1,880 / 晚</td><td>3 晚</td></tr>
+          </tbody>
+        </table>
+        <div class="est">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <select id="cab" style="padding:7px 10px;border-radius:8px;border:1px solid var(--line);"><option value="alder">听苇大舟</option><option value="loft">宿澜小舟</option></select>
+            <select id="sea" style="padding:7px 10px;border-radius:8px;border:1px solid var(--line);"><option value="spring">春秋</option><option value="winter">冬日</option><option value="holiday">小长假</option></select>
+            <input id="nts" type="number" min="2" max="10" value="2" style="width:60px;padding:7px;border-radius:8px;border:1px solid var(--line);" />
+          </div>
+          <strong id="tot" style="font-size:1.45rem;color:var(--pine);">¥3,960（免佣总价）</strong>
+        </div>
+        <div class="channels">
+          <span style="font-weight:700;">选择你的泊位预订渠道</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <span class="pill gold">官网直订免佣</span>
+            <span class="pill">小红书 · 静泊双舟</span>
+            <span class="pill">携程高端民宿</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--pine);margin-bottom:12px;">DAYS OUT VERTICAL TIMELINE</div>
+        <div class="timeline">
+          <div class="item"><span class="time">10 MIN · 手划木艇</span><h3 style="margin:6px 0 4px;font-size:1.08rem;">苇荡白鹭湾环线漫划</h3><p style="margin:0;color:var(--muted);font-size:0.86rem;">顺支流轻划穿入芦苇巷，黄昏常见白鹭贴水掠过。</p></div>
+          <div class="item"><span class="time">15 MIN · 单车骑行</span><h3 style="margin:6px 0 4px;font-size:1.08rem;">同里清晨早茶摊与水市</h3><p style="margin:0;color:var(--muted);font-size:0.86rem;">清晨七点骑老凤凰单车去喝熏豆茶、买带水红菱角。</p></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const R = { winter:{alder:1580,loft:1280,m:2}, spring:{alder:1880,loft:1480,m:2}, holiday:{alder:2480,loft:1880,m:3} };
+      const calc = () => {
+        const c = document.getElementById('cab').value;
+        const s = document.getElementById('sea').value;
+        const n = document.getElementById('nts');
+        const r = R[s];
+        const nights = Math.max(r.m, Number(n.value || r.m));
+        n.min = r.m; n.value = nights;
+        document.getElementById('tot').textContent = `¥${(r[c]*nights+200).toLocaleString()}（含清洁 ¥200）`;
+      };
+      ['cab','sea','nts'].forEach((id) => document.getElementById(id).addEventListener('change', calc));
+    </script>
+  </body>
+</html>

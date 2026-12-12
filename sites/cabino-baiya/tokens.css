@@ -1,0 +1,25 @@
+:root {
+  /* Coastal Chalk & Sea-Slate Palette — Cabino Variant 02 (Baiya Caravan Retreat) */
+  --by-bg: #f4f5f3;
+  --by-surface: #ffffff;
+  --by-sand: #eaeae4;
+  --by-sea-slate: #172a38;
+  --by-sea-slate-deep: #0f1d28;
+  --by-ink: #1b2228;
+  --by-muted: #5a6570;
+  --by-amber: #c68b3c;
+  --by-amber-band: #dfa846;
+  --by-line: rgba(23, 42, 56, 0.12);
+  --by-line-strong: rgba(23, 42, 56, 0.24);
+
+  --by-font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --by-font-display: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+  --by-font-serif: 'Instrument Serif', 'Noto Serif SC', Georgia, serif;
+  --by-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --by-radius-xl: 20px;
+  --by-radius-lg: 14px;
+  --by-radius-md: 10px;
+  --by-radius-pill: 999px;
+  --by-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

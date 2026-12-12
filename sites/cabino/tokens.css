@@ -1,0 +1,29 @@
+/* JINGBO 静泊双舟 · Design Tokens
+ * Diverged from Cabino (Mist Slate #EEF2F4 × Maritime Indigo #16324F × Brass Lantern Ochre #E6A825)
+ * Preserves Cabino's sticky-left split hero proportions, dark mid-page gallery/amenity band, and transparent direct-rate architecture.
+ */
+
+:root {
+  --xs-bg: #eef2f4;
+  --xs-sand: #e2e8ec;
+  --xs-ivory: #f8fafb;
+  --xs-ink: #102130;
+  --xs-muted: #4b5d6d;
+  --xs-pine: #16324f;
+  --xs-pine-dark: #0e2236;
+  --xs-amber: #e6a825;
+  --xs-line: rgba(16, 33, 48, 0.12);
+  --xs-line-strong: rgba(16, 33, 48, 0.24);
+
+  --xs-font-display: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+  --xs-font-serif: 'Instrument Serif', 'Noto Serif SC', serif;
+  --xs-font-sans: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+  --xs-font-mono: 'JetBrains Mono', monospace;
+
+  --xs-radius-sm: 10px;
+  --xs-radius-md: 16px;
+  --xs-radius-lg: 22px;
+  --xs-radius-pill: 999px;
+
+  --xs-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

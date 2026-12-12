@@ -1,0 +1,29 @@
+:root {
+  /* Leafline Recalibrated Tokens: Warm Botanical Linen x Deep Moss Pine x Acid Lime-Citron */
+  --xt-bg: #f4efe2;
+  --xt-surface: #fbf8f0;
+  --xt-card: #ffffff;
+  --xt-deep: #18341c;
+  --xt-deep-2: #102413;
+  --xt-ink: #1b2a17;
+  --xt-muted: #556452;
+
+  /* Leafline 4 Signature Service Card Pastels & Accent */
+  --xt-putty: #ece5d1;
+  --xt-blush: #f2c7b4;
+  --xt-lavender: #e6d9f2;
+  --xt-lime: #d8ee66;
+
+  --xt-line: rgba(27, 42, 23, 0.12);
+  --xt-line-light: rgba(244, 239, 226, 0.28);
+
+  --xt-font-sans: 'Bricolage Grotesque', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --xt-font-serif: 'Instrument Serif', 'Noto Serif SC', Georgia, serif;
+  --xt-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --xt-radius-hero: 44px;
+  --xt-radius-card: 30px;
+  --xt-radius-md: 18px;
+  --xt-radius-pill: 999px;
+  --xt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

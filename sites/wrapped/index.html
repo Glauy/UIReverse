@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YUEJI 阅迹护照 · 2026 年度阅读、影展与独立空间集章护照</title>
+    <meta
+      name="description"
+      content="以切割垫绿、树影阳光与压纹钴蓝皮革护照为载体的中文年度文化探索护照：支持 12 月份实体盖章回顾、机读区编码生成与即时签发个人阅迹档案。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&family=Oswald:wght@600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="yj-desk">
+      <!-- Perimeter Cutting Mat Grid & Millimeter Rulers -->
+      <div class="yj-ruler-top" aria-hidden="true">
+        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+      </div>
+      <div class="yj-cutting-grid" aria-hidden="true"></div>
+      <div class="yj-ruler-bottom" aria-hidden="true">
+        <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+      </div>
+
+      <!-- Dappled Sunlight Leaf Shadows -->
+      <div class="yj-leaf-shadows" aria-hidden="true"></div>
+
+      <!-- Top-Left Back Button -->
+      <button type="button" id="yj-back-cover" class="yj-back-btn" aria-label="回到封面">←</button>
+
+      <!-- Floating Top-Center Pill Bar -->
+      <div class="yj-floating-pill">
+        <span aria-hidden="true">🌐</span>
+        <span id="yj-pill-label">正在查看「林野 · LINYE」的 2026 阅迹护照</span>
+        <button type="button" id="yj-view-yours" class="yj-pill-action" data-zh="签发我的" data-en="Create yours">签发我的</button>
+        <button type="button" id="yj-lang-btn" class="yj-lang-chip">EN</button>
+      </div>
+
+      <!-- Side Page Flipper Buttons -->
+      <button type="button" id="yj-prev" class="yj-page-arrow yj-page-arrow--prev" aria-label="上一页">‹</button>
+      <button type="button" id="yj-next" class="yj-page-arrow yj-page-arrow--next" aria-label="下一页">›</button>
+
+      <!-- Main Horizontal Booklet Stage -->
+      <main class="yj-stage">
+        <!-- SPREAD 0: Closed Cobalt Pebbled Leather Passport Cover -->
+        <section class="yj-spread is-active" aria-label="护照封面">
+          <div class="yj-cover-wrap">
+            <div class="yj-tucked-postcard">
+              <div style="font-style:italic;opacity:0.9;">Greetings from</div>
+              <div style="font-family:var(--yj-font-mono);font-weight:700;margin-top:2px;">杭州 · 天目里书展</div>
+            </div>
+            <div class="yj-peeking-sticker">48D<br />READ</div>
+
+            <div id="yj-cover-card" class="yj-leather-cover" role="button" tabindex="0" aria-label="翻开阅迹护照">
+              <div>
+                <div class="yj-cover-head">
+                  <span>YUEJI PRESS</span>
+                  <span>2026</span>
+                </div>
+                <h1 class="yj-cover-title">YUEJI<br />PASSPORT</h1>
+              </div>
+
+              <div id="yj-dot-emblem" class="yj-dot-emblem" aria-hidden="true"></div>
+
+              <div class="yj-cover-hint" data-zh="轻触翻开 · 2026 阅迹年度护照 →" data-en="CLICK TO OPEN PASSPORT →">
+                轻触翻开 · 2026 阅迹年度护照 →
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SPREAD 1: № 01 YOUR YEAR, STAMPED (Bound Two-Page Spread) -->
+        <section class="yj-spread" aria-label="第一跨页：年度档案与十二月印章">
+          <div class="yj-booklet">
+            <!-- Left Page -->
+            <div class="yj-page yj-page--left">
+              <div>
+                <div class="yj-page-badge">
+                  <span class="yj-num-pill">№ 01</span>
+                  <span data-zh="YOUR YEAR · 年度档案" data-en="YOUR YEAR">YOUR YEAR · 年度档案</span>
+                </div>
+
+                <div class="yj-profile-grid">
+                  <!-- Pixel Dither Cobalt Silhouette Frame with Coral Offset Shadow -->
+                  <div class="yj-dither-frame" aria-label="像素抖动人像证照">
+                    <span class="yj-crop-tl"></span><span class="yj-crop-tr"></span>
+                    <span class="yj-crop-bl"></span><span class="yj-crop-br"></span>
+                    <svg viewBox="0 0 120 150" width="124" height="156" role="img" aria-label="Reader dither portrait">
+                      <defs>
+                        <pattern id="ditherDot" width="4" height="4" patternUnits="userSpaceOnUse">
+                          <rect width="2.2" height="2.2" fill="#3c5dff" opacity="0.28"/>
+                        </pattern>
+                        <pattern id="ditherDense" width="3" height="3" patternUnits="userSpaceOnUse">
+                          <rect width="2.1" height="2.1" fill="#3c5dff"/>
+                        </pattern>
+                      </defs>
+                      <rect width="120" height="150" fill="url(#ditherDot)"/>
+                      <!-- Head & Shoulders Silhouette in Cobalt Dither -->
+                      <circle cx="60" cy="54" r="24" fill="url(#ditherDense)"/>
+                      <circle cx="60" cy="54" r="20" fill="#3c5dff" opacity="0.9"/>
+                      <path d="M18,146 C18,104 38,88 60,88 C82,88 102,104 102,146 Z" fill="url(#ditherDense)"/>
+                      <path d="M24,146 C24,108 42,93 60,93 C78,93 96,108 96,146 Z" fill="#3c5dff" opacity="0.92"/>
+                      <!-- Little star pin sparkle -->
+                      <path d="M84,116 L86,121 L91,123 L86,125 L84,130 L82,125 L77,123 L82,121 Z" fill="#ffffff"/>
+                    </svg>
+                  </div>
+
+                  <!-- Stacked Metrics -->
+                  <div class="yj-stat-stack">
+                    <div class="yj-stat-block">
+                      <div class="yj-stat-label" data-zh="全年阅读天数 / DAYS IN BOOK" data-en="DAYS IN BOOK">全年阅读天数 / DAYS IN BOOK</div>
+                      <div id="yj-days-val" class="yj-stat-num yj-stat-num--cobalt">48</div>
+                    </div>
+                    <div class="yj-stat-block" style="border-bottom:0;">
+                      <div class="yj-stat-label" data-zh="造访独立空间 / SPACES" data-en="SPACES VISITED">造访独立空间 / SPACES</div>
+                      <div id="yj-spaces-val" class="yj-stat-num">21</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ICAO Style Machine Readable Zone -->
+              <div class="yj-mrz" aria-label="护照机读编码区">
+                <div id="yj-mrz-1">P&lt;YUEJI&lt;&lt;LINYE&lt;&lt;SHANGHAI&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</div>
+                <div id="yj-mrz-2">YJ2026&lt;&lt;48D&lt;&lt;21SP&lt;&lt;PEAK&lt;DEC&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;26</div>
+              </div>
+            </div>
+
+            <!-- Right Page -->
+            <div class="yj-page yj-page--right">
+              <div class="yj-perforation" aria-hidden="true">YUEJI26</div>
+              <div>
+                <h2 class="yj-spread-h2" data-zh="你的年度，盖章归档" data-en="YOUR YEAR, STAMPED">你的年度，盖章归档</h2>
+                <p id="yj-year-summary" class="yj-spread-serif">
+                  你从三月启程记录，全年共有 48 天沉浸在深度阅读与 21 处独立空间里。12月是你集章最频繁的峰值月。
+                </p>
+              </div>
+
+              <div id="yj-stamps-grid" class="yj-stamps-grid" aria-label="十二个月护照印章"></div>
+
+              <div id="yj-stamp-note" class="yj-stamp-note" data-zh="轻点任意月份圆章，查看当月驻足印记 →" data-en="Click any circular stamp to inspect that month →">
+                轻点任意月份圆章，查看当月驻足印记 →
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SPREAD 2: № 02 SPACES & SOUVENIR POSTCARD -->
+        <section class="yj-spread" aria-label="第二跨页：独立空间印记与城市明信片">
+          <div class="yj-booklet">
+            <div class="yj-page yj-page--left">
+              <div>
+                <div class="yj-page-badge">
+                  <span class="yj-num-pill">№ 02</span>
+                  <span data-zh="FIELD STAMPS · 城市驻足" data-en="FIELD STAMPS">FIELD STAMPS · 城市驻足</span>
+                </div>
+                <h2 class="yj-spread-h2" style="margin-top:16px;" data-zh="最常驻足的三类独立空间" data-en="THREE SPACES YOU KEPT RETURNING TO">最常驻足的三类独立空间</h2>
+                <div class="yj-milestones">
+                  <div class="yj-milestone-card">
+                    <div>
+                      <strong style="display:block;font-size:0.95rem;" data-zh="独立选品书店与旧书市集" data-en="Indie Bookshops & Zine Fairs">独立选品书店与旧书市集</strong>
+                      <span style="font-size:0.8rem;color:var(--yj-ink-muted);" data-zh="上海愚园路 · 杭州晓风书屋 · 苏州草鞋山书市" data-en="Shanghai · Hangzhou · Suzhou">上海愚园路 · 杭州晓风书屋 · 苏州草鞋山书市</span>
+                    </div>
+                    <span class="yj-seal-pill">11 SPOTS</span>
+                  </div>
+                  <div class="yj-milestone-card">
+                    <div>
+                      <strong style="display:block;font-size:0.95rem;" data-zh="胶片影展与城市资料馆放映" data-en="35mm Cinema & Film Archives">胶片影展与城市资料馆放映</strong>
+                      <span style="font-size:0.8rem;color:var(--yj-ink-muted);" data-zh="上海电影博物馆 · 杭州西溪露天放映场" data-en="Archive screenings & late-night reels">上海电影博物馆 · 杭州西溪露天放映场</span>
+                    </div>
+                    <span class="yj-seal-pill">6 REELS</span>
+                  </div>
+                  <div class="yj-milestone-card">
+                    <div>
+                      <strong style="display:block;font-size:0.95rem;" data-zh="社区手冲咖啡与黑胶角" data-en="Neighborhood Roasteries">社区手冲咖啡与黑胶角</strong>
+                      <span style="font-size:0.8rem;color:var(--yj-ink-muted);" data-zh="常坐窗边三号木桌读完两部译林小册" data-en="Window seats for slow weekend reading">常坐窗边三号木桌读完两部译林小册</span>
+                    </div>
+                    <span class="yj-seal-pill">4 CAFÉS</span>
+                  </div>
+                </div>
+              </div>
+              <div class="yj-mrz">
+                <div>VISA&lt;CULTURE&lt;&lt;BOOKSHOP&lt;CINEMA&lt;COFFEE&lt;&lt;</div>
+                <div>STAMPED&lt;&lt;VERIFIED&lt;&lt;YANGTZE&lt;DELTA&lt;2026&lt;&lt;</div>
+              </div>
+            </div>
+
+            <div class="yj-page yj-page--right">
+              <div class="yj-perforation" aria-hidden="true">MEMORIES</div>
+              <div>
+                <h2 class="yj-spread-h2" data-zh="三张夹在护照里的纸条" data-en="NOTES TUCKED IN YOUR PAGES">三张夹在护照里的纸条</h2>
+                <p class="yj-spread-serif" data-zh="比起冷冰冰的打卡排行榜，留在纸页间的气味、夜场片尾字幕与手写书签才真正构成了这一年。" data-en="Less a leaderboard, more a stack of ticket stubs, rain-damp book fairs, and quiet evenings.">
+                  比起冷冰冰的打卡排行榜，留在纸页间的气味、夜场片尾字幕与手写书签才真正构成了这一年。
+                </p>
+                <div class="yj-milestones">
+                  <div class="yj-milestone-card">
+                    <div>
+                      <strong style="display:block;font-size:0.9rem;">10 月 14 日 · 苏州平江路旧书店</strong>
+                      <span style="font-size:0.8rem;color:var(--yj-ink-muted);">雨后淘到 1998 年初版平装《树上的男爵》，店主手写了藏书印章。</span>
+                    </div>
+                  </div>
+                  <div class="yj-milestone-card">
+                    <div>
+                      <strong style="display:block;font-size:0.9rem;">11 月 22 日 · 巨鹿路小影厅</strong>
+                      <span style="font-size:0.8rem;color:var(--yj-ink-muted);">看完《东京物语》4K 修复夜场，散场后沿梧桐路步行回家三公里。</span>
+                    </div>
+                  </div>
+                  <div class="yj-milestone-card" style="border-color:var(--yj-coral);background:rgba(244,116,99,0.08);">
+                    <div>
+                      <strong style="display:block;font-size:0.9rem;color:#b83828;">12 月 21 日 · 天目里冬至艺术书展（峰值夜）</strong>
+                      <span style="font-size:0.8rem;color:var(--yj-ink-muted);">收集满 6 家独立出版社烫金印章，红笔圈定为年度最爱一站。</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style="font-family:var(--yj-font-mono);font-size:0.72rem;color:var(--yj-ink-muted);" data-zh="翻向下一页 → 自定义签发属于你的 2026 阅迹护照" data-en="Flip next → Customize & issue your own 2026 passport">
+                翻向下一页 → 自定义签发属于你的 2026 阅迹护照
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SPREAD 3: № 03 ISSUE YOUR OWN CUSTOM PASSPORT -->
+        <section class="yj-spread" aria-label="第三跨页：签发你的个人护照">
+          <div class="yj-booklet">
+            <div class="yj-page yj-page--left">
+              <div>
+                <div class="yj-page-badge">
+                  <span class="yj-num-pill">№ 03</span>
+                  <span data-zh="ISSUE PASSPORT · 自助签发" data-en="ISSUE PASSPORT">ISSUE PASSPORT · 自助签发</span>
+                </div>
+                <h2 class="yj-spread-h2" style="margin-top:18px;" data-zh="印制属于你的 2026 阅迹护照" data-en="STAMP YOUR OWN 2026 PASSPORT">印制属于你的 2026 阅迹护照</h2>
+                <p class="yj-spread-serif" data-zh="填好你的读者代号、常驻城市、阅读天数与今年最沉浸的月份。点击签发后，护照机读码（MRZ）与十二月红笔圆章将即时重新盖印。" data-en="Enter your reader handle, city, reading count, and busiest month to live-stamp Spread 01 and regenerate the ICAO code.">
+                  填好你的读者代号、常驻城市、阅读天数与今年最沉浸的月份。点击签发后，护照机读码（MRZ）与十二月红笔圆章将即时重新盖印。
+                </p>
+              </div>
+              <div class="yj-mrz">
+                <div>ISSUING AUTHORITY: YUEJI CULTURAL ARCHIVE</div>
+                <div>LIVE STAMPING ENGINE · READY</div>
+              </div>
+            </div>
+
+            <div class="yj-page yj-page--right">
+              <div class="yj-perforation" aria-hidden="true">STAMPING</div>
+              <form id="yj-issue-form" class="yj-form-grid">
+                <label style="font-size:0.8rem;font-weight:600;">
+                  读者代号 / Reader Name (拼音或英文缩写将写入 MRZ)
+                  <input id="yj-in-name" class="yj-input" type="text" value="林野 · LINYE" required />
+                </label>
+                <label style="font-size:0.8rem;font-weight:600;">
+                  常驻城市 / City
+                  <input id="yj-in-city" class="yj-input" type="text" value="HANGZHOU" required />
+                </label>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                  <label style="font-size:0.8rem;font-weight:600;">
+                    阅读天数
+                    <input id="yj-in-days" class="yj-input" type="number" min="1" max="365" value="48" />
+                  </label>
+                  <label style="font-size:0.8rem;font-weight:600;">
+                    造访空间数
+                    <input id="yj-in-spaces" class="yj-input" type="number" min="1" max="180" value="21" />
+                  </label>
+                </div>
+                <label style="font-size:0.8rem;font-weight:600;">
+                  红笔圈定年度峰值月 / Peak Month
+                  <select id="yj-in-peak" class="yj-input">
+                    <option value="9">10 月 · OCT</option>
+                    <option value="10">11 月 · NOV</option>
+                    <option value="11" selected>12 月 · DEC</option>
+                    <option value="2">3 月 · MAR</option>
+                    <option value="6">7 月 · JUL</option>
+                  </select>
+                </label>
+                <button type="submit" class="yj-submit-btn" data-zh="即时盖章并跳转浏览我的护照 →" data-en="Stamp & Open Spread 01 →">即时盖章并跳转浏览我的护照 →</button>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Status Dots & Colophon -->
+      <div class="yj-colophon">YUEJI CULTURAL ARCHIVE · CUTTING MAT 2026</div>
+      <div class="yj-spread-dots" aria-label="护照页面进度">
+        <button type="button" class="yj-dot-btn is-active" aria-label="封面"></button>
+        <button type="button" class="yj-dot-btn" aria-label="第 1 跨页"></button>
+        <button type="button" class="yj-dot-btn" aria-label="第 2 跨页"></button>
+        <button type="button" class="yj-dot-btn" aria-label="第 3 跨页"></button>
+      </div>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

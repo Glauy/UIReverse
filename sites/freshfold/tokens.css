@@ -1,0 +1,28 @@
+:root {
+  --rj-bg: #f6f8f1;
+  --rj-surface: #ffffff;
+  --rj-ink: #24202c;
+  --rj-dark: #1a160a;
+  --rj-muted: #5a5763;
+  --rj-line: rgba(36, 32, 44, 0.11);
+
+  --rj-cobalt: #264283;
+  --rj-periwinkle: #6d88c8;
+  --rj-ice: #d5ddf6;
+  --rj-ice-tint: rgba(213, 221, 246, 0.32);
+  --rj-yellow: #fdf58c;
+  --rj-lilac: #9d7acf;
+  --rj-lilac-tint: #f1ecfa;
+  --rj-coral: #e8442e;
+  --rj-cream: #f5f2e9;
+
+  --rj-radius-hero: 30px;
+  --rj-radius-card: 26px;
+  --rj-radius-sm: 14px;
+  --rj-radius-pill: 999px;
+
+  --rj-font-sans: 'Hanken Grotesk', 'PingFang SC', 'Noto Sans SC', -apple-system, sans-serif;
+  --rj-font-serif: 'Instrument Serif', 'Noto Serif SC', Georgia, serif;
+  --rj-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --rj-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leafline · 四色粉彩与香橼青柠服务卡矩阵</title>
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; font-family: 'Bricolage Grotesque', 'Noto Sans SC', sans-serif; background: #f4efe2; color: #1b2a17; padding: 24px; }
+      .grid { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .card { border-radius: 30px; padding: 26px; min-height: 270px; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; transition: transform 0.22s ease; }
+      .card:hover { transform: translateY(-4px); }
+      .c1 { background: #ece5d1; } .c2 { background: #f2c7b4; } .c3 { background: #e6d9f2; } .c4 { background: #d8ee66; }
+      .ico { width: 40px; height: 40px; border-radius: 12px; background: rgba(27,42,23,0.08); display: grid; place-items: center; font-weight: 700; }
+      h3 { margin: 12px 0 8px; font-size: 1.18rem; color: #18341c; }
+      p { margin: 0; font-size: 0.88rem; color: rgba(27,42,23,0.82); line-height: 1.55; }
+      .foot { padding-top: 12px; border-top: 1px solid rgba(27,42,23,0.14); display: flex; justify-content: space-between; font-family: monospace; font-size: 0.82rem; font-weight: 700; color: #18341c; }
+      @media (max-width: 900px) { .grid { grid-template-columns: 1fr 1fr; } }
+      @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="grid">
+      <article class="card c1">
+        <div><div class="ico">≈</div><h3>私宅微景观缸定制</h3><p>依木色挑定沉木青龙石骨架，配静音过滤与全光谱定时水草灯，带水调试到位。</p></div>
+        <div class="foot"><span>全套造景</span><span>¥1,280 起</span></div>
+      </article>
+      <article class="card c2">
+        <div><div class="ico">↻</div><h3>办公室双周维保</h3><p>每双周上门吸底换水 1/3、刮除玻璃绿藻、精剪水草并补全液肥与饵料。</p></div>
+        <div class="foot"><span>托管维保</span><span>¥399 / 月起</span></div>
+      </article>
+      <article class="card c3">
+        <div><div class="ico">◈</div><h3>商业大堂溪流墙</h3><p>2m 以上嵌入式底滤原生溪流壁缸与自动上下水，适配写字楼大堂及茶空间。</p></div>
+        <div class="foot"><span>工程定制</span><span>按案核价</span></div>
+      </article>
+      <article class="card c4">
+        <div><div class="ico">✦</div><h3>爆藻老缸翻景急救</h3><p>家里旧鱼缸水发绿总死鱼？清理旧滤材并重构硝化系统，替老缸换景救活。</p></div>
+        <div class="foot"><span>上门救缸</span><span>¥580 起</span></div>
+      </article>
+    </div>
+  </body>
+</html>

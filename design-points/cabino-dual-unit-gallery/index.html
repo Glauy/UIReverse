@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JINGBO 静泊双舟 · Full-Bleed Dark Indigo Gallery + 3 Frosted Glass Amenity Cards</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root { --indigo:#16324f; --amber:#e6a825; }
+      * { box-sizing:border-box; }
+      body { margin:0; background:var(--indigo); color:#fff; font-family:'Plus Jakarta Sans','Noto Sans SC',sans-serif; padding:36px 20px; }
+      .wrap { width:min(1080px,100%); margin:0 auto; }
+      .top { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; flex-wrap:wrap; }
+      .tabs { display:flex; gap:8px; flex-wrap:wrap; }
+      .tab { padding:7px 14px; border-radius:999px; border:1px solid rgba(255,255,255,0.25); background:transparent; color:#fff; font-size:0.8rem; font-weight:600; cursor:pointer; }
+      .tab.active { background:var(--amber); border-color:var(--amber); color:#0e2236; }
+      .stage { display:grid; grid-template-columns:1.3fr 0.7fr; gap:24px; align-items:center; margin-top:22px; }
+      .frame { border-radius:18px; overflow:hidden; border:1px solid rgba(255,255,255,0.16); }
+      .frame img { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; }
+      .glass-band { margin-top:40px; padding-top:34px; border-top:1px solid rgba(255,255,255,0.16); }
+      .glass-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px; }
+      .glass { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.16); border-radius:16px; padding:20px; }
+      .glass h3 { margin:0 0 10px; font-size:1.05rem; }
+      .glass ul { list-style:none; padding:0; margin:0; display:grid; gap:8px; font-size:0.84rem; color:rgba(255,255,255,0.84); }
+      .chk { color:var(--amber); margin-right:6px; font-weight:700; }
+      @media (max-width:780px) { .stage,.glass-grid { grid-template-columns:1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="top">
+        <div>
+          <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--amber);">DARK INDIGO STAGE · PRINT 1 / 3</div>
+          <h2 style="margin:6px 0 0;font-size:1.75rem;">整屏深蓝海色画廊 + 透明磨砂玻璃设施卡</h2>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-i="0">01 暮色水湾</button>
+          <button class="tab" data-i="1">02 铜框圆窗</button>
+          <button class="tab" data-i="2">03 船尾桧木池</button>
+        </div>
+      </div>
+      <div class="stage">
+        <div class="frame"><img id="g-img" src="/src/assets/images/jingbo_canal_boathouse_hero_1797024076865.jpg" alt="船居实景" referrerpolicy="no-referrer" /></div>
+        <div>
+          <div id="g-cnt" style="font-family:'JetBrains Mono',monospace;font-size:0.78rem;color:var(--amber);margin-bottom:8px;">船居画片 1 / 3</div>
+          <h3 id="g-tit" style="margin:0 0 10px;font-size:1.3rem;">暮色水湾：静泊芦苇荡边的青衫柚木客舟</h3>
+          <p id="g-dsc" style="margin:0;font-size:0.88rem;color:rgba(255,255,255,0.78);">还原 Cabino 中段整屏深底转换与同屏内嵌透明磨砂玻璃清单卡片语法。</p>
+        </div>
+      </div>
+      <div class="glass-band">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--amber);">WHAT'S ABOARD · FROSTED CARDS ON DARK</div>
+        <div class="glass-grid">
+          <div class="glass"><h3>舱内地暖与船厨</h3><ul><li><span class="chk">✓</span>岸电水循环全舱地暖</li><li><span class="chk">✓</span>铜框双圆舷窗与 5G 专线</li></ul></div>
+          <div class="glass"><h3>船尾泡池与岸上码头</h3><ul><li><span class="chk">✓</span>船尾露天日本桧木热泡桶</li><li><span class="chk">✓</span>岸边专属车位与手划木艇</li></ul></div>
+          <div class="glass"><h3>泊船规律与安全</h3><ul><li><span class="chk">✓</span>芦苇静水浅湾锚泊不晕船</li><li><span class="chk">✓</span>听苇大舟欢迎中小型爱犬</li></ul></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const G = [
+        { img:'/src/assets/images/jingbo_canal_boathouse_hero_1797024076865.jpg', t:'暮色水湾：静泊芦苇荡边的青衫柚木客舟', d:'两艘手造木舟各停靠在相距百余米的私家木栈码头。' },
+        { img:'/src/assets/images/jingbo_cabin_berth_interior_1797024075994.jpg', t:'铜框圆窗：水波反光跃入舱室的水线卧榻', d:'紧邻水面的双圆舷窗睡榻与恒温地暖。' },
+        { img:'/src/assets/images/jingbo_stern_deck_soak_1797024076694.jpg', t:'船尾桧木池：推门三步直面苇岸入汤', d:'船尾甲板露天日本桧木热水桶，一客一换净水。' }
+      ];
+      document.querySelectorAll('.tab').forEach((b) => {
+        b.addEventListener('click', () => {
+          const idx = Number(b.dataset.i);
+          document.querySelectorAll('.tab').forEach((x) => x.classList.remove('active'));
+          b.classList.add('active');
+          document.getElementById('g-img').src = G[idx].img;
+          document.getElementById('g-cnt').textContent = `船居画片 ${idx+1} / 3`;
+          document.getElementById('g-tit').textContent = G[idx].t;
+          document.getElementById('g-dsc').textContent = G[idx].d;
+        });
+      });
+    </script>
+  </body>
+</html>

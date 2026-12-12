@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>衡度顾问 · 深岩松墨粘性步骤堆叠卡 + 图内悬浮脱敏盘点清单</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #212926;
+        color: #f4f2ed;
+        font-family: 'DM Sans', 'Noto Sans SC', sans-serif;
+        padding: clamp(1.5rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
+      }
+      .wrap { max-width: 960px; margin: 0 auto; }
+      .head { text-align: center; margin-bottom: 28px; }
+      .pre {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.14em;
+        color: rgba(244, 242, 237, 0.72);
+      }
+      .dot { width: 4px; height: 4px; border-radius: 999px; background: #d6b884; }
+      h1 {
+        margin: 8px 0 0; font-family: 'Noto Serif SC', serif; font-weight: 400;
+        font-size: clamp(1.9rem, 3.8vw, 2.8rem); line-height: 1.15;
+      }
+      .accent { color: #d6b884; }
+      .stack { display: flex; flex-direction: column; gap: 22px; }
+      .step-card {
+        position: sticky; top: 24px;
+        background: #212926;
+        border: 1px solid rgba(244, 242, 237, 0.16);
+        border-radius: 20px; padding: 6px;
+        display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 16px;
+        box-shadow: 0 -16px 36px rgba(14, 18, 16, 0.48);
+      }
+      .step-card:nth-child(2) { top: 44px; z-index: 2; }
+      .step-left { padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+      .step-kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.12em; color: #d6b884; }
+      h2 { margin: 8px 0 10px; font-family: 'Noto Serif SC', serif; font-weight: 400; font-size: 1.7rem; line-height: 1.2; }
+      p { margin: 0; font-size: 0.9rem; color: rgba(244, 242, 237, 0.76); }
+      .step-visual {
+        position: relative; border-radius: 15px; overflow: hidden; min-height: 280px;
+        display: flex; align-items: flex-end; padding: 16px;
+      }
+      .step-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .step-visual::after {
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(19, 24, 22, 0.12), rgba(19, 24, 22, 0.65));
+      }
+      .info-box {
+        position: relative; z-index: 2; width: 100%;
+        background: rgba(255, 255, 255, 0.96); color: #212926;
+        border-radius: 14px; padding: 14px 16px;
+      }
+      .row {
+        width: 100%; border: 1px solid rgba(33, 41, 38, 0.14);
+        background: #f4f2ed; border-radius: 10px; padding: 8px 12px;
+        display: flex; justify-content: space-between; align-items: center;
+        font-size: 0.82rem; font-weight: 500; cursor: pointer; margin-top: 7px;
+      }
+      .row.is-active { border-color: #9b7e4e; background: #f6f0e4; }
+      .note { margin-top: 8px; font-size: 0.78rem; color: rgba(33, 41, 38, 0.72); }
+      @media (max-width: 780px) { .step-card { grid-template-columns: 1fr; position: static; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="head">
+        <div class="pre"><span class="dot"></span><span>LONGEVA S5 · STICKY STACKING + FLOATING AUDIT BOX</span></div>
+        <h1>深岩松墨粘性堆叠卡 × <span class="accent">浮层盘点微件</span></h1>
+      </div>
+
+      <div class="stack">
+        <article class="step-card">
+          <div class="step-left">
+            <div>
+              <div class="step-kicker">STEP 01 · WEEK 1</div>
+              <h2>脱敏账目汇总与目标对齐</h2>
+              <p>图面左下嵌浮亮白卡片（`.step-info-box`），把保密填报步骤转化为可直观点击的核验清单。</p>
+            </div>
+            <div style="font-size: 0.78rem; color: rgba(244,242,237,0.68);">· 全脱敏填报 · 不碰账户密码</div>
+          </div>
+          <div class="step-visual">
+            <img src="/src/assets/images/hengdu_study_table_1797026818255.jpg" alt="账目清单" referrerpolicy="no-referrer" />
+            <div class="info-box">
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: rgba(33,41,38,0.65);">INBOUND #01 · 点击查阅基线盘点项</div>
+              <button type="button" class="row is-active" data-note="区分高息负债与低息公积金贷，计算提前还贷边际回报差。"><span>① 现金流与负债余期表</span><span>LIQUIDITY</span></button>
+              <button type="button" class="row" data-note="逐条核对重疾险/医疗险保额重叠及分红险实际 IRR 收益。"><span>② 全家保单 PDF 查重</span><span>COVERAGE</span></button>
+              <div class="note" id="intake-note">区分高息负债与低息公积金贷，计算提前还贷边际回报差。</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="step-card">
+          <div class="step-left">
+            <div>
+              <div class="step-kicker">STEP 02 · WEEK 3–12</div>
+              <h2>温和置换冗余产品，重建结构</h2>
+              <p>向下滚动粘性覆盖上一张卡片，同步呈现四象限目标权重。</p>
+            </div>
+            <div style="font-size: 0.78rem; color: rgba(244,242,237,0.68);">· 资金全程留在本名下账户</div>
+          </div>
+          <div class="step-visual">
+            <img src="/src/assets/images/hengdu_atelier_hero_1797026816972.jpg" alt="会谈规划" referrerpolicy="no-referrer" />
+            <div class="info-box">
+              <div style="font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: rgba(33,41,38,0.65);">TARGET WEIGHTS</div>
+              <div class="row"><span>应急流动性现金池（货币/国债逆回购）</span><span>12 MO</span></div>
+              <div class="row"><span>低费率宽基与跨区域配置层</span><span>55%</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+    <script>
+      document.querySelectorAll('.info-box button.row').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btn.parentElement.querySelectorAll('button.row').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          document.getElementById('intake-note').textContent = btn.dataset.note;
+        });
+      });
+    </script>
+  </body>
+</html>

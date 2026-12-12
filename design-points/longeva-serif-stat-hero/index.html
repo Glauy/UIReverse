@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BUDAO 步态工坊 · Announcement + Glass Header + Vertical-Divided 4-Col Stat Hero</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@500;700&family=Noto+Serif+SC:wght@500&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f3f5f8;
+        --ink: #0f1b2d;
+        --muted: #4a5a70;
+        --accent: #e65127;
+        --line: rgba(15, 27, 45, 0.14);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'DM Sans', 'Noto Sans SC', sans-serif; }
+      .announce { background: var(--ink); color: #fff; font-size: 0.76rem; padding: 8px 16px; text-align: center; }
+      .announce strong { color: #ff9a7b; }
+      .header { position: sticky; top: 0; background: rgba(243,245,248,0.84); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+      .header-in { width: min(1120px, calc(100% - 36px)); margin: 0 auto; min-height: 58px; display: flex; align-items: center; justify-content: space-between; font-size: 0.86rem; font-weight: 600; }
+      .stage { width: min(1120px, calc(100% - 36px)); margin: 34px auto 44px; text-align: center; }
+      .kicker { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--muted); margin-bottom: 12px; }
+      h1 { margin: 0 auto; max-width: 780px; font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif; font-weight: 700; font-size: clamp(2rem, 4.2vw, 3.25rem); line-height: 1.08; }
+      h1 em { font-family: 'Instrument Serif', 'Noto Serif SC', serif; font-style: italic; font-weight: 500; color: var(--accent); }
+      .sub { margin: 14px auto 20px; max-width: 580px; color: var(--muted); font-size: 0.94rem; }
+      .ctas { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+      .btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px 9px 18px; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.84rem; font-weight: 600; border: 0; }
+      .btn-circle { width: 22px; height: 22px; border-radius: 999px; background: rgba(255,255,255,0.2); display: grid; place-items: center; }
+      .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 9px 18px; }
+      .photo { margin-top: 26px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); }
+      .photo img { width: 100%; height: 290px; object-fit: cover; display: block; }
+      .stats { display: grid; grid-template-columns: 1fr 1px 1fr 1px 1fr 1px 1fr; align-items: center; margin-top: 28px; gap: 16px; text-align: left; }
+      .divider { width: 1px; height: 48px; background: var(--line); }
+      .num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 2.15rem; line-height: 1; }
+      .num span { color: var(--accent); font-size: 0.72em; }
+      .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
+      @media (max-width: 780px) { .stats { grid-template-columns: 1fr 1fr; } .divider { display: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="announce">2026 秋季全马备赛季开放预约 <strong>·</strong> 上海徐汇滨江 &amp; 杭州奥体测力实验室直约</div>
+    <header class="header">
+      <div class="header-in">
+        <span>BUDAO · 步态工坊</span>
+        <span style="color:var(--muted);font-weight:500;">测力学理念 · 90天项目 · 四步堆栈 · 遥测样本</span>
+      </div>
+    </header>
+    <main class="stage">
+      <div class="kicker">★★★★★ 5.0 口碑 · 1,200+ 全马跑者完成无伤跑姿重塑</div>
+      <h1>跑伤不是宿命。<br />用数据校准 <em>无伤步态</em>。</h1>
+      <p class="sub">每秒 300 帧红外三维步态捕捉、双测力台冲击分析与 90 天专属训练处方。</p>
+      <div class="ctas">
+        <button class="btn">预约 90 分钟跑姿初测 <span class="btn-circle">→</span></button>
+        <button class="btn btn-ghost">查看四步重构路径</button>
+      </div>
+      <div class="photo">
+        <img src="/src/assets/images/budao_gait_lab_hero_1797024076219.jpg" alt="步态工坊测力台实验室" referrerpolicy="no-referrer" />
+      </div>
+      <div class="stats">
+        <div><div class="num">1,200<span>+</span></div><div class="lbl">在册重塑跑姿长跑会员</div></div>
+        <div class="divider"></div>
+        <div><div class="num">94<span>%</span></div><div class="lbl">90 天内跑步膝痛实质缓解</div></div>
+        <div class="divider"></div>
+        <div><div class="num">300<span>Hz</span></div><div class="lbl">下肢关键节点高频采样</div></div>
+        <div class="divider"></div>
+        <div><div class="num">18<span>%</span></div><div class="lbl">平均跑步经济性省功跃升</div></div>
+      </div>
+    </main>
+  </body>
+</html>

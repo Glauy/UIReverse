@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JINGBO 静泊双舟 · Sticky-Left + Twin Staggered Photo Pillars Hero + Word Scrub Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root { --bg:#eef2f4; --sand:#e2e8ec; --pine:#16324f; --amber:#e6a825; --muted:#4b5d6d; --line:rgba(16,33,48,0.12); }
+      * { box-sizing:border-box; }
+      body { margin:0; background:var(--bg); color:var(--pine); font-family:'Plus Jakarta Sans','Noto Sans SC',sans-serif; padding:28px 20px; }
+      .wrap { width:min(1120px,100%); margin:0 auto; }
+      .split { display:grid; grid-template-columns:0.9fr 1.1fr; gap:34px; align-items:start; }
+      .sticky { position:sticky; top:28px; min-height:420px; display:flex; flex-direction:column; justify-content:flex-end; }
+      .kicker { display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:0.72rem; margin-bottom:10px; }
+      .dot { width:8px; height:8px; border-radius:999px; background:var(--amber); }
+      h1 { margin:0; font-size:clamp(1.85rem,3.6vw,2.85rem); line-height:1.1; }
+      h1 em { font-family:'Instrument Serif',serif; font-style:italic; font-weight:500; }
+      .sub { margin:12px 0 18px; color:var(--muted); font-size:0.92rem; }
+      .ctas { display:flex; gap:10px; }
+      .btn { padding:9px 18px; border-radius:999px; font-size:0.84rem; font-weight:600; border:1px solid rgba(16,33,48,0.22); background:transparent; color:var(--pine); }
+      .btn-pine { background:var(--pine); border-color:var(--pine); color:#fff; }
+      .pillars { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+      .col-offset { margin-top:34px; display:grid; gap:16px; }
+      .card { border-radius:18px; overflow:hidden; border:1px solid var(--line); }
+      .card img { width:100%; object-fit:cover; display:block; }
+      .story { margin-top:40px; padding:32px; background:var(--sand); border-radius:20px; text-align:center; }
+      .scrub { margin:8px 0 0; font-size:1.45rem; font-weight:700; line-height:1.4; }
+      .w { opacity:0.24; transition:opacity 0.25s ease; }
+      .w.lit { opacity:1; }
+      @media (max-width:780px) { .split { grid-template-columns:1fr; } .sticky { position:static; min-height:0; } .col-offset { margin-top:0; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="split">
+        <div class="sticky">
+          <div class="kicker"><span class="dot"></span>苏州吴江 · 太湖古运河支流芦苇水湾</div>
+          <h1>寻一处平静水湾，<em>泊舟住几日。</em></h1>
+          <p class="sub">左侧文字区随页面滚动保持粘性定位，右侧双列竖向交错水湾实拍柱体同步滚动经过，保留 Cabino 最核心的首屏空间呼吸感。</p>
+          <div class="ctas">
+            <button class="btn btn-pine">预订你的船泊</button>
+            <button class="btn">查看两艘客舟</button>
+          </div>
+        </div>
+        <div class="pillars">
+          <div style="display:grid;gap:16px;">
+            <div class="card"><img src="/src/assets/images/jingbo_reed_prow_portrait_1797025157998.jpg" style="aspect-ratio:3/4;" alt="晨雾船艏" referrerpolicy="no-referrer" /></div>
+          </div>
+          <div class="col-offset">
+            <div class="card"><img src="/src/assets/images/jingbo_canal_boathouse_hero_1797024076865.jpg" style="aspect-ratio:4/3;" alt="暮色运河泊舟" referrerpolicy="no-referrer" /></div>
+            <div class="card"><img src="/src/assets/images/jingbo_stern_deck_soak_1797024076694.jpg" style="aspect-ratio:4/3;" alt="船尾桧木池" referrerpolicy="no-referrer" /></div>
+          </div>
+        </div>
+      </div>
+      <div class="story" id="story">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted);">SCROLL WORD-BY-WORD REVEAL</div>
+        <p class="scrub">
+          <span class="w lit">我们花了整整两个夏天，</span>
+          <span class="w lit">请来震泽老木船厂师傅手工打造双舟；</span>
+          <span class="w">最初你为船尾桧木泡汤而来，</span>
+          <span class="w">最后舍不得离开的，却是入夜后水湾里的宁静。</span>
+        </p>
+      </div>
+    </div>
+    <script>
+      const words = Array.from(document.querySelectorAll('.w'));
+      const update = () => {
+        const rect = document.getElementById('story').getBoundingClientRect();
+        const prog = Math.min(1, Math.max(0.35, (window.innerHeight * 0.9 - rect.top) / 280));
+        const count = Math.ceil(prog * words.length);
+        words.forEach((w, i) => w.classList.toggle('lit', i < count));
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    </script>
+  </body>
+</html>

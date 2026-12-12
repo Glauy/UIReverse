@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YUEJI 阅迹护照 · Interactive Custom Stamp Issuer &amp; Live ICAO MRZ Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Oswald:wght@700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 36px 24px;
+        background: #2f6c47;
+        font-family: 'Inter', 'Noto Sans SC', sans-serif;
+        color: #1e2028;
+      }
+      .wrap {
+        width: min(880px, 100%);
+        margin: 0 auto;
+        background: #f3efe6;
+        border: 10px solid #213a78;
+        border-radius: 22px;
+        padding: 28px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        box-shadow: 0 24px 52px rgba(8, 28, 16, 0.45);
+      }
+      h2 { margin: 0 0 12px; font-family: 'Oswald', 'Noto Sans SC', sans-serif; font-size: 1.9rem; }
+      .form { display: grid; gap: 10px; }
+      label { font-size: 0.78rem; font-weight: 700; display: grid; gap: 4px; }
+      input, select {
+        padding: 9px 11px;
+        border-radius: 8px;
+        border: 1px solid rgba(30, 32, 40, 0.22);
+        background: #fff;
+        font-family: inherit;
+        font-size: 0.86rem;
+      }
+      .preview {
+        background: #eae4d6;
+        border-radius: 14px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .seal {
+        position: relative;
+        width: 86px;
+        height: 86px;
+        border-radius: 50%;
+        background: #3c5dff;
+        color: #fff;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        font-family: 'Oswald', sans-serif;
+        margin: 8px auto;
+      }
+      .seal::after {
+        content: '';
+        position: absolute;
+        inset: -9px;
+        border-radius: 50%;
+        border: 2.5px solid #f46b5b;
+        transform: rotate(-8deg);
+      }
+      .mrz {
+        background: #d8d2c3;
+        border-radius: 6px;
+        padding: 12px;
+        font-family: 'Space Mono', monospace;
+        font-size: 0.68rem;
+        line-height: 1.7;
+        letter-spacing: 0.08em;
+        color: #3f3d37;
+      }
+      @media (max-width: 720px) { .wrap { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div>
+        <h2>自助印制你的 2026 阅迹护照</h2>
+        <div class="form">
+          <label>读者代号 (拼音/英文将写入护照机读区) <input id="nm" value="LINYE" /></label>
+          <label>常驻城市 <input id="ct" value="HANGZHOU" /></label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <label>年度阅读天数 <input id="dy" type="number" value="48" /></label>
+            <label>造访独立空间 <input id="sp" type="number" value="21" /></label>
+          </div>
+          <label>红笔峰值月份
+            <select id="pk">
+              <option value="OCT">10 月 · OCT</option>
+              <option value="NOV">11 月 · NOV</option>
+              <option value="DEC" selected>12 月 · DEC</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="preview">
+        <div style="font-family:'Space Mono',monospace;font-size:0.7rem;color:#65676e;">LIVE PASSPORT STAMP PREVIEW</div>
+        <div class="seal">
+          <div>
+            <div id="s-mo" style="font-size:1.3rem;line-height:1;">DEC</div>
+            <div id="s-dy" style="font-family:'Space Mono',monospace;font-size:0.65rem;">48 DAYS</div>
+          </div>
+        </div>
+        <div class="mrz">
+          <div id="m1"></div>
+          <div id="m2"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      function sync() {
+        const n = (document.getElementById('nm').value || 'READER').replace(/[^\w]/g, '').toUpperCase().slice(0, 10);
+        const c = (document.getElementById('ct').value || 'CHINA').replace(/[^\w]/g, '').toUpperCase().slice(0, 10);
+        const d = document.getElementById('dy').value || '48';
+        const s = document.getElementById('sp').value || '21';
+        const p = document.getElementById('pk').value || 'DEC';
+        document.getElementById('s-mo').textContent = p;
+        document.getElementById('s-dy').textContent = `${d} DAYS`;
+        document.getElementById('m1').textContent = `P<YUEJI<<${n}<<${c}<<<<<<<<<<<<`.slice(0, 38);
+        document.getElementById('m2').textContent = `YJ2026<<${d}D<<${s}SP<<PEAK<${p}<<<<<26`.slice(0, 38);
+      }
+      ['nm', 'ct', 'dy', 'sp', 'pk'].forEach(id => {
+        document.getElementById(id).addEventListener('input', sync);
+        document.getElementById(id).addEventListener('change', sync);
+      });
+      sync();
+    </script>
+  </body>
+</html>

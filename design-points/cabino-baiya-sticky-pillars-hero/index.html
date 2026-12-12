@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>设计点演示 · 左粘性文柱 + 右双列交错图柱首屏</title>
+    <link rel="stylesheet" href="/sites/cabino-baiya/styles.css" />
+    <style>
+      body { padding: 32px 0; background: var(--by-bg); }
+    </style>
+  </head>
+  <body>
+    <section class="by-hero" style="padding-top: 8px; padding-bottom: 16px;">
+      <div class="by-container">
+        <div class="by-hero-split">
+          <div class="by-hero-sticky" style="min-height: 460px;">
+            <div class="by-kicker">
+              <span class="by-kicker-dot" aria-hidden="true"></span>
+              <span>DESIGN POINT 01 · STICKY PILLARS HERO</span>
+            </div>
+            <h1 class="by-h1" style="font-size: clamp(2rem, 3.6vw, 3rem);">把车停在海崖边，<br />静静住上几日。</h1>
+            <p class="by-hero-sub">二十亩草甸仅停放两座翻新拉丝银壳房车，弧形观海窗正对海雾晨光，步出车门便是温热雪松露台泡池。</p>
+            <div class="by-hero-actions">
+              <button type="button" class="by-btn by-btn--slate" id="demo-toggle-view">切换展示车厢内景</button>
+              <span class="by-btn" id="demo-view-note" style="cursor: default;">当前：海崖外景视窗</span>
+            </div>
+          </div>
+          <div class="by-hero-pillars">
+            <div class="by-pillar-col">
+              <div class="by-pillar-card by-pillar-card--tall">
+                <img id="p1" src="/src/assets/images/baiya_cliff_airstream_hero_1797028648318.jpg" alt="海崖银壳房车" referrerpolicy="no-referrer" />
+              </div>
+              <div class="by-pillar-card by-pillar-card--sq">
+                <img src="/src/assets/images/baiya_caravan_interior_1797028648405.jpg" alt="弧形玻璃海景舱" referrerpolicy="no-referrer" />
+              </div>
+            </div>
+            <div class="by-pillar-col by-pillar-col--offset">
+              <div class="by-pillar-card by-pillar-card--sq">
+                <img src="/src/assets/images/baiya_coastal_dusk_wide_1797028648795.jpg" alt="暮色海岸双车" referrerpolicy="no-referrer" />
+              </div>
+              <div class="by-pillar-card by-pillar-card--tall">
+                <img src="/src/assets/images/baiya_cedar_soak_deck_1797028648646.jpg" alt="雪松露天热泡桶" referrerpolicy="no-referrer" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="by-rhythm-strip">
+          <div class="by-rhythm-item"><span class="by-rhythm-num">01</span><span>两车相隔百米缓坡，互相完全遮蔽视线。</span></div>
+          <div class="by-rhythm-item"><span class="by-rhythm-num">02</span><span>双层 60mm 保温车壁配全铺电地暖。</span></div>
+          <div class="by-rhythm-item"><span class="by-rhythm-num">03</span><span>三分钟草坡步道直抵无人卵石浅湾。</span></div>
+        </div>
+      </div>
+    </section>
+    <script>
+      var inside = false;
+      var btn = document.getElementById('demo-toggle-view');
+      var img = document.getElementById('p1');
+      var note = document.getElementById('demo-view-note');
+      btn.addEventListener('click', function () {
+        inside = !inside;
+        img.src = inside ? '/src/assets/images/baiya_caravan_interior_1797028648405.jpg' : '/src/assets/images/baiya_cliff_airstream_hero_1797028648318.jpg';
+        btn.textContent = inside ? '还原海崖外景首图' : '切换展示车厢内景';
+        note.textContent = inside ? '当前：180° 弧形海窗舱内' : '当前：海崖外景视窗';
+      });
+    </script>
+  </body>
+</html>

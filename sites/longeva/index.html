@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>步刻跑步实验室 · 马拉松跑者三维步态评估与无伤训练</title>
+    <meta
+      name="description"
+      content="步刻跑步实验室以每秒 300 帧红外三维步态捕捉、测力台压力分析与 90 天一对一跑姿重塑，帮助跑者减少膝踝劳损并稳步提升成绩。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@500;700&family=Noto+Serif+SC:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Top Announcement Strip + Frosted Glass Header (Longeva Design Point) -->
+    <div class="nh-announcement" data-zh="2026 秋季全马备赛季开放预约 · 上海徐汇滨江 &amp; 杭州奥体测力实验室直约" data-en="2026 Marathon Prep Labs Open · Shanghai Xuhui &amp; Hangzhou Binjiang">
+      2026 秋季全马备赛季开放预约 <strong>·</strong> 上海徐汇滨江 &amp; 杭州奥体测力实验室直约
+    </div>
+
+    <header class="nh-header">
+      <div class="nh-container nh-header-inner">
+        <a href="#top" class="nh-brand">
+          <span class="nh-brand-dot" aria-hidden="true"></span>
+          <span>步刻跑步实验室</span>
+        </a>
+
+        <nav class="nh-nav" aria-label="Primary Navigation">
+          <a href="#philosophy" data-zh="测力学理念" data-en="Philosophy">测力学理念</a>
+          <a href="#programs" data-zh="90天项目" data-en="Programs">90天项目</a>
+          <a href="#process" data-zh="四步堆栈" data-en="How It Works">四步堆栈</a>
+          <a href="#report" data-zh="遥测样本" data-en="Science">遥测样本</a>
+          <a href="#membership" data-zh="备赛年卡" data-en="Membership">备赛年卡</a>
+        </nav>
+
+        <div class="nh-actions">
+          <button type="button" id="nh-lang-btn" class="nh-btn" style="padding:7px 14px;">EN</button>
+          <a href="#consult" class="nh-btn nh-btn--primary">
+            <span data-zh="预约初测" data-en="Begin Assessment">预约初测</span>
+            <span class="nh-btn-circle" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- S1: Centered Editorial Hero + Wide Panoramic Frame + 4-Col Vertical-Divided Stats -->
+    <section id="top" class="nh-hero">
+      <div class="nh-container">
+        <div class="nh-hero-top">
+          <div class="nh-trust-line">
+            <span class="nh-trust-stars">★★★★★</span>
+            <span data-zh="5.0 口碑 · 1,200+ 全马跑者完成无伤跑姿重塑" data-en="5.0 from 1,200+ marathoners · Trusted by running coaches">5.0 口碑 · 1,200+ 全马跑者完成无伤跑姿重塑</span>
+          </div>
+
+          <h1 class="nh-hero-h1" data-zh="把配速与里程，<br />交还给<em>无伤步态</em>。" data-en="Run further,<br />beyond <em>chronic injury</em>.">
+            把配速与里程，<br />交还给 <em>无伤步态</em>。
+          </h1>
+
+          <p
+            class="nh-hero-sub"
+            data-zh="以三维动捕与测力台实测足底着地力线，为全马与越野跑者定制 90 天跑姿重塑课表。"
+            data-en="Force-plate and 300Hz kinematic testing translating foot-strike mechanics into a 90-day injury-free plan."
+          >
+            以三维动捕与测力台实测足底着地力线，为全马与越野跑者定制 90 天跑姿重塑课表。
+          </p>
+
+          <div class="nh-hero-ctas">
+            <a href="#consult" class="nh-btn nh-btn--accent">
+              <span data-zh="预约 90 分钟跑姿初测" data-en="Begin your journey">预约 90 分钟跑姿初测</span>
+              <span class="nh-btn-circle" aria-hidden="true">→</span>
+            </a>
+            <a href="#process" class="nh-btn nh-btn--outline-circle">
+              <span data-zh="查看四步路径" data-en="How it works">查看四步路径</span>
+              <span class="nh-btn-circle" aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="nh-container-wide">
+        <div class="nh-hero-frame">
+          <img
+            src="/src/assets/images/budao_gait_lab_hero_1797024076219.jpg"
+            alt="步态工坊上海徐汇跑步生物力学测力台实验室与激光三维抓拍"
+            referrerpolicy="no-referrer"
+            onerror="this.style.opacity='0.25'"
+          />
+        </div>
+      </div>
+
+      <div class="nh-container">
+        <div class="nh-stats-ledger">
+          <div class="nh-stat-item">
+            <div class="nh-stat-num">1,200<span>+</span></div>
+            <div class="nh-stat-label" data-zh="在册重塑跑姿长跑会员" data-en="Active marathon runners">在册重塑跑姿长跑会员</div>
+          </div>
+          <div class="nh-stat-divider" aria-hidden="true"></div>
+          <div class="nh-stat-item">
+            <div class="nh-stat-num">94<span>%</span></div>
+            <div class="nh-stat-label" data-zh="90 天内跑步膝痛实质缓解" data-en="Improved biomechanics in 90 days">90 天内跑步膝痛实质缓解</div>
+          </div>
+          <div class="nh-stat-divider" aria-hidden="true"></div>
+          <div class="nh-stat-item">
+            <div class="nh-stat-num">300<span>Hz</span></div>
+            <div class="nh-stat-label" data-zh="下肢关键节点高频同步采集" data-en="Infrared kinematic frame rate">下肢关键节点高频同步采集</div>
+          </div>
+          <div class="nh-stat-divider" aria-hidden="true"></div>
+          <div class="nh-stat-item">
+            <div class="nh-stat-num">18<span>%</span></div>
+            <div class="nh-stat-label" data-zh="会员平均跑步经济性省功跃升" data-en="Average running economy gain">会员平均跑步经济性省功跃升</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2: Steel Ice Narrative Band (.about-section) -->
+    <section id="philosophy" class="nh-section nh-section--band">
+      <div class="nh-container">
+        <div class="nh-about-statement">
+          <div class="nh-kicker" data-zh="01 · 测力学理念" data-en="01 · OUR PHILOSOPHY">01 · 测力学理念</div>
+          <h2 class="nh-h2" data-zh="耐力运动的未来不是靠硬扛疼痛，而是力线与弹性回馈。" data-en="The future of running is prevention, not forced rest.">
+            耐力运动的未来不是 <em>硬扛疼痛</em>，<br />而是力线与弹性回馈。
+          </h2>
+        </div>
+
+        <div class="nh-philo-grid">
+          <div class="nh-portrait-card">
+            <img
+              src="/src/assets/images/budao_coach_portrait_1797024075630.jpg"
+              alt="韩致远教练 · 步态工坊首席运动生物力学专家"
+              referrerpolicy="no-referrer"
+              onerror="this.style.opacity='0.25'"
+            />
+            <div class="nh-portrait-caption">
+              <strong style="display:block;" data-zh="韩致远 · 创始人 / 首席生物力学顾问" data-en="Zhiyuan Han · Founder &amp; Lead Coach">韩致远 · 创始人 / 首席生物力学顾问</strong>
+              <span style="opacity:0.78;" data-zh="运动生物力学硕士 · 前省田径中长跑队物理治疗师" data-en="MSc Sports Biomechanics · Former Track PT Lead">运动生物力学硕士 · 前省田径中长跑队物理治疗师</span>
+            </div>
+          </div>
+
+          <div>
+            <p
+              class="nh-quote"
+              data-zh="“带过八年省队体能康复，我见过太多极自律的全马跑者在堆到月跑量 300 公里后突然膝盖崩溃。吃止痛药或彻底停跑三个月只是掩盖症状——只有修正触地刹那的骨盆下沉与过度跨步刹车力，你才能把每一步压力转化为向前弹性回弹。”"
+              data-en="“After eight years working with track athletes, I kept watching dedicated marathoners break down at 300 km/month. Forced rest only masks symptoms; correcting ground-reaction braking lets you run pain-free for decades.”"
+            >
+              “带过八年省队体能康复，我见过太多极自律的全马跑者在堆到月跑量 300 公里后突然膝盖崩溃。吃止痛药或彻底停跑三个月只是掩盖症状——只有修正触地刹那的骨盆下沉与过度跨步刹车力，你才能把每一步压力转化为向前弹性回弹。”
+            </p>
+            <p style="margin:0;color:var(--nh-ink-muted);font-size:0.94rem;" data-zh="这不是玄学推拿店，也不是千篇一律的网课配速表，而是基于测力台真凭实据的跑姿工程。" data-en="This isn't guesswork stretching—it's running engineering backed by telemetry.">
+              这不是玄学推拿店，也不是千篇一律的网课配速表，而是基于测力台真凭实据的跑姿工程。
+            </p>
+          </div>
+        </div>
+
+        <div class="nh-cred-row">
+          <div class="nh-cred-item">
+            <strong data-zh="双测力台同步采样" data-en="Dual Force-Plate Mapping">双测力台同步采样</strong>
+            <span data-zh="精测每一步足底垂直冲量与水平刹车分力" data-en="Measures braking vs propulsive ground forces">精测每一步足底垂直冲量与水平刹车分力</span>
+          </div>
+          <div class="nh-cred-item">
+            <strong data-zh="90 分钟逐帧拆解" data-en="90-Min Kinematic Audit">90 分钟逐帧拆解</strong>
+            <span data-zh="彻底替代健身房 10 分钟口头泛泛指导" data-en="Replaces superficial 10-minute gym checks">彻底替代健身房 10 分钟口头泛泛指导</span>
+          </div>
+          <div class="nh-cred-item">
+            <strong data-zh="碳板鞋刚度适配" data-en="Carbon Shoe Stiffness Lab">碳板鞋刚度适配</strong>
+            <span data-zh="实测不同中底发泡对你跟腱与足底筋膜负载" data-en="Validates foam response against your arch">实测不同中底发泡对你跟腱与足底筋膜负载</span>
+          </div>
+          <div class="nh-cred-item">
+            <strong data-zh="第 90 天复测验收" data-en="Day-90 Economy Retest">第 90 天复测验收</strong>
+            <span data-zh="同一配速同一测力台对比经济性与心率降幅" data-en="Same speed, same sensors—measurable delta">同一配速同一测力台对比经济性与心率降幅</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: 3 Visual Program Cards (.program-card with Top Clipped Photo & Overlay Tag) -->
+    <section id="programs" class="nh-section">
+      <div class="nh-container">
+        <div class="nh-programs-head">
+          <div>
+            <div class="nh-kicker" data-zh="02 · 完整备赛周期" data-en="02 · PROGRAMS">02 · 完整备赛周期</div>
+            <h2 class="nh-h2" data-zh="通向无伤 PB 的三条路径" data-en="A complete path to stronger mileage.">通向无伤 PB 的三条路径</h2>
+          </div>
+          <a href="#consult" class="nh-btn nh-btn--outline-circle">
+            <span data-zh="预约评估匹配项目" data-en="Explore all programs">预约评估匹配项目</span>
+            <span class="nh-btn-circle" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="nh-programs-grid">
+          <article class="nh-program-card">
+            <div class="nh-program-top">
+              <img
+                src="/src/assets/images/budao_track_intervals_1797025156723.jpg"
+                alt="蓝色田径跑道清晨间歇跑姿捕捉训练"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0.25'"
+              />
+              <span class="nh-program-pill" data-zh="90 天周期" data-en="90 DAYS">90 天周期</span>
+            </div>
+            <div class="nh-program-body">
+              <div>
+                <h3 class="nh-program-title" data-zh="无伤全马 90 天步态重塑" data-en="The BUDAO 90-Day Reset">无伤全马 90 天步态重塑</h3>
+                <p style="margin:0;color:var(--nh-ink-muted);font-size:0.92rem;" data-zh="包含三维红外力学基线建模、碳板鞋动态适配、每日 12 分钟唤醒课表与第 90 天经济性复测。" data-en="Full kinematic baseline, shoe matching, daily 12-min drills, and day-90 retest.">
+                  包含三维红外力学基线建模、碳板鞋动态适配、每日 12 分钟唤醒课表与第 90 天经济性复测。
+                </p>
+              </div>
+              <div class="nh-program-foot">
+                <div class="nh-price-line">¥4,800 <span data-zh="/ 全期">/ 全期</span></div>
+                <a href="#spotlight" class="nh-btn" style="padding:7px 14px;" data-zh="查看详单 →" data-en="Learn more →">查看详单 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="nh-program-card">
+            <div class="nh-program-top">
+              <img
+                src="/src/assets/images/budao_gait_lab_hero_1797024076219.jpg"
+                alt="步态工坊测力跑台复健测试与力线校准"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0.25'"
+              />
+              <span class="nh-program-pill" data-zh="痛症复原" data-en="RECOVERY">痛症复原</span>
+            </div>
+            <div class="nh-program-body">
+              <div>
+                <h3 class="nh-program-title" data-zh="髂胫束与足底筋膜复健" data-en="IT-Band &amp; Plantar Restore">髂胫束与足底筋膜复健</h3>
+                <p style="margin:0;color:var(--nh-ink-muted);font-size:0.92rem;" data-zh="专治跑超 8 公里膝外侧发紧、跟腱僵硬与足内翻塌陷，用渐进离心负荷告别反复停跑。" data-en="Clears stubborn knee drop, plantar pain, and calf tightness through progressive loading.">
+                  专治跑超 8 公里膝外侧发紧、跟腱僵硬与足内翻塌陷，用渐进离心负荷告别反复停跑。
+                </p>
+              </div>
+              <div class="nh-program-foot">
+                <div class="nh-price-line">¥4,200 <span data-zh="/ 季">/ 季</span></div>
+                <a href="#consult" class="nh-btn" style="padding:7px 14px;" data-zh="查看详单 →" data-en="Learn more →">查看详单 →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="nh-program-card">
+            <div class="nh-program-top">
+              <img
+                src="/src/assets/images/budao_shoe_forceplate_1797025157987.jpg"
+                alt="碳板马拉松跑鞋测力台冲击与刚度实测"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0.25'"
+              />
+              <span class="nh-program-pill" data-zh="鞋款与阈值" data-en="SHOE LAB">鞋款与阈值</span>
+            </div>
+            <div class="nh-program-body">
+              <div>
+                <h3 class="nh-program-title" data-zh="碳板鞋适配与乳酸阈精调" data-en="Carbon Fit &amp; Lactate Prep">碳板鞋适配与乳酸阈精调</h3>
+                <p style="margin:0;color:var(--nh-ink-muted);font-size:0.92rem;" data-zh="横向对比你自备的 3 双主力赛鞋在 5 级配速下的地面冲击波形与心率耗氧表现。" data-en="Contrasts ground impulse and oxygen cost across your carbon racers and daily trainers.">
+                  横向对比你自备的 3 双主力赛鞋在 5 级配速下的地面冲击波形与心率耗氧表现。
+                </p>
+              </div>
+              <div class="nh-program-foot">
+                <div class="nh-price-line">¥5,600 <span data-zh="/ 季">/ 季</span></div>
+                <a href="#consult" class="nh-btn" style="padding:7px 14px;" data-zh="查看详单 →" data-en="Learn more →">查看详单 →</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Spotlight Protocol Split Band (.bg-gray-1) -->
+    <section id="spotlight" class="nh-section nh-section--band">
+      <div class="nh-container nh-spotlight-grid">
+        <div>
+          <div class="nh-kicker" data-zh="旗舰方案 · SPOTLIGHT" data-en="SPOTLIGHT PROTOCOL">旗舰方案 · SPOTLIGHT</div>
+          <h2 class="nh-h2" data-zh="BUDAO 90 天无伤重构全案" data-en="The BUDAO 90-Day Reset.">BUDAO 90 天无伤重构全案</h2>
+          <p style="color:var(--nh-ink-muted);margin:16px 0 0;" data-zh="一份覆盖下肢 26 个骨骼标定点的测力台全检、逐帧定制动作课表与双周教练线上回访，直到你的实测数值真正跨进绿色安全区。" data-en="Our flagship marathon reset pairing lab capture, weekly coach check-ins, and day-90 proof.">
+            一份覆盖下肢 26 个骨骼标定点的测力台全检、逐帧定制动作课表与双周教练线上回访，直到你的实测数值真正跨进绿色安全区。
+          </p>
+
+          <div class="nh-include-grid">
+            <div class="nh-include-item" data-zh="300Hz 三维光学步态建模" data-en="300Hz 3D gait capture">300Hz 三维光学步态建模</div>
+            <div class="nh-include-item" data-zh="双足测力台落地冲击波形" data-en="Dual force-plate telemetry">双足测力台落地冲击波形</div>
+            <div class="nh-include-item" data-zh="分级血乳酸与摄氧阈值测定" data-en="Lactate &amp; VO₂ profile">分级血乳酸与摄氧阈值测定</div>
+            <div class="nh-include-item" data-zh="碳板鞋与足弓刚度匹配" data-en="Shoe stiffness matching">碳板鞋与足弓刚度匹配</div>
+            <div class="nh-include-item" data-zh="每日 12 分钟跑前弹性唤醒" data-en="12-min pre-run recoil drills">每日 12 分钟跑前弹性唤醒</div>
+            <div class="nh-include-item" data-zh="双周跑姿视频划线精修" data-en="Biweekly video audits">双周跑姿视频划线精修</div>
+            <div class="nh-include-item" data-zh="赛前 14 天配速与碳水补给" data-en="Race-day pacing protocol">赛前 14 天配速与碳水补给</div>
+            <div class="nh-include-item" data-zh="第 90 天同台经济性复测" data-en="Day-90 retest verification">第 90 天同台经济性复测</div>
+          </div>
+
+          <a href="#consult" class="nh-btn nh-btn--primary">
+            <span data-zh="申请 90 天无伤重构席位" data-en="Apply for the reset">申请 90 天无伤重构席位</span>
+            <span class="nh-btn-circle" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="nh-spotlight-media">
+          <img
+            src="/src/assets/images/budao_shoe_forceplate_1797025157987.jpg"
+            alt="实验室双测力台碳板鞋压力分布实测系统"
+            referrerpolicy="no-referrer"
+            onerror="this.style.opacity='0.25'"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: SIGNATURE DESIGN POINT #1 — Dark Full-Bleed Sticky Stacking 4-Step Deck -->
+    <section id="process" class="nh-step-section">
+      <div class="nh-container">
+        <div class="nh-step-head">
+          <div class="nh-kicker" data-zh="03 · 堆叠式四步调校流程" data-en="03 · HOW IT WORKS">03 · 堆叠式四步调校流程</div>
+          <h2 class="nh-h2" data-zh="测定、修正、练就、刷新 PB" data-en="Your path, in four steps.">测定、修正、练就、刷新 PB</h2>
+          <p style="color:rgba(255,255,255,0.7);margin:14px 0 0;" data-zh="向下滚动查看每一步在实验室内的真实交付组件——四张卡片按阶段逐级叠放。" data-en="Scroll smoothly as each phase stacks cleanly over the next with its dedicated lab widget.">
+            向下滚动查看每一步在实验室内的真实交付组件——四张卡片按阶段逐级叠放。
+          </p>
+        </div>
+
+        <div class="nh-step-list">
+          <!-- Sticky Step 01 -->
+          <article class="nh-step-card">
+            <div class="nh-step-inner">
+              <div class="nh-step-copy">
+                <div>
+                  <span class="nh-step-num-pill">STEP 01 · BASELINE CAPTURE</span>
+                  <h3 class="nh-step-title" style="margin-top:14px;" data-zh="90 分钟实验室三维力线建模" data-en="Baseline gait &amp; force capture">90 分钟实验室三维力线建模</h3>
+                  <p class="nh-step-desc" style="margin-top:12px;" data-zh="下肢贴附 26 个红外反光标点，在自带日常训练鞋与比赛鞋间交叉测试不同配速的触地刹车峰与髋膝力矩。" data-en="Two speeds, two shoes, 26 optical markers, and dual force-plate impulse capture in one session.">
+                    下肢贴附 26 个红外反光标点，在自带日常训练鞋与比赛鞋间交叉测试不同配速的触地刹车峰与髋膝力矩。
+                  </p>
+                </div>
+                <div class="nh-step-meta">
+                  <span>90 MIN · IN-LAB</span>
+                  <span>26 MARKERS · 300HZ</span>
+                </div>
+              </div>
+
+              <div class="nh-step-visual">
+                <div style="font-family:var(--nh-font-mono);font-size:0.7rem;color:rgba(255,255,255,0.58);margin-bottom:4px;">STEP 01 · ASSESSMENT WIDGET</div>
+                <button type="button" class="nh-widget-row is-interactive is-active" data-step-info="300Hz 同步 8 台红外高速摄像机捕捉足踝内翻角与膝关节屈曲峰值">
+                  <span>三维光学动捕采样</span><strong>300 Hz 红外同步</strong>
+                </button>
+                <button type="button" class="nh-widget-row is-interactive" data-step-info="测力台分开测算左/右脚着地垂直冲击力与前脚掌制动力损耗">
+                  <span>双测力台左右足分力</span><strong>±0.5% 力值精度</strong>
+                </button>
+                <button type="button" class="nh-widget-row is-interactive" data-step-info="分级配速采血测乳酸拐点，精确划分 Z2 有氧打底与 Z4 马拉松配速心率带">
+                  <span>血乳酸与最大摄氧阈</span><strong>5 级配速精准定标</strong>
+                </button>
+                <p id="nh-step01-note" style="margin:6px 0 0;font-size:0.78rem;color:#ff9a7b;">300Hz 同步 8 台红外高速摄像机捕捉足踝内翻角与膝关节屈曲峰值</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sticky Step 02 -->
+          <article class="nh-step-card">
+            <div class="nh-step-inner">
+              <div class="nh-step-copy">
+                <div>
+                  <span class="nh-step-num-pill">STEP 02 · PROTOCOL DESIGN</span>
+                  <h3 class="nh-step-title" style="margin-top:14px;" data-zh="当天交付个人步态修正处方" data-en="Custom retraining protocol">当天交付个人步态修正处方</h3>
+                  <p class="nh-step-desc" style="margin-top:12px;" data-zh="不堆砌复杂动作。把问题拆解为跑前 12 分钟单腿稳髋唤醒、节拍器 +5% 步频微调，以及精准的周跑量递增曲线。" data-en="No vague stretches—a 12-minute pre-run drill sequence paired with audio cadence cues and mileage guardrails.">
+                    不堆砌复杂动作。把问题拆解为跑前 12 分钟单腿稳髋唤醒、节拍器 +5% 步频微调，以及精准的周跑量递增曲线。
+                  </p>
+                </div>
+                <div class="nh-step-meta">
+                  <span>DAY 01 DELIVERY</span>
+                  <span>12 MIN DAILY DRILLS</span>
+                </div>
+              </div>
+
+              <div class="nh-step-visual">
+                <div style="font-family:var(--nh-font-mono);font-size:0.7rem;color:rgba(255,255,255,0.58);margin-bottom:4px;">STEP 02 · PROTOCOL PREVIEW</div>
+                <div class="nh-widget-row"><span>A · 臀中肌抗下沉离心激活</span><strong>3 组 × 每侧 12 次</strong></div>
+                <div class="nh-widget-row"><span>B · 节拍器步频阶梯微调</span><strong>168 → 178 spm</strong></div>
+                <div class="nh-widget-row"><span>C · 足底内在肌弹性落地跳</span><strong>每周 3 次 · 6 分钟</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sticky Step 03 -->
+          <article class="nh-step-card">
+            <div class="nh-step-inner">
+              <div class="nh-step-copy">
+                <div>
+                  <span class="nh-step-num-pill">STEP 03 · TRACKING &amp; REVIEW</span>
+                  <h3 class="nh-step-title" style="margin-top:14px;" data-zh="每 14 天实景跑姿视频划线精修" data-en="Biweekly video &amp; load sync">每 14 天实景跑姿视频划线精修</h3>
+                  <p class="nh-step-desc" style="margin-top:12px;" data-zh="在室外公路或田径场用手机慢动作侧拍 20 秒回传，由你的主理教练逐帧标注小腿触地倾角变化并动态微调碳板周跑比例。" data-en="Upload 20-second track clips every two weeks for frame-by-frame angle feedback and fatigue load adjustment.">
+                    在室外公路或田径场用手机慢动作侧拍 20 秒回传，由你的主理教练逐帧标注小腿触地倾角变化并动态微调碳板周跑比例。
+                  </p>
+                </div>
+                <div class="nh-step-meta">
+                  <span>EVERY 14 DAYS</span>
+                  <span>COACH FRAME AUDIT</span>
+                </div>
+              </div>
+
+              <div class="nh-step-visual">
+                <div style="font-family:var(--nh-font-mono);font-size:0.7rem;color:rgba(255,255,255,0.58);margin-bottom:4px;">STEP 03 · PROGRESS LOG</div>
+                <div class="nh-widget-row"><span>第 02 周 · 跨步过中线纠正</span><strong>胫骨倾角 -3.2°</strong></div>
+                <div class="nh-widget-row"><span>第 06 周 · 后半程掉频控制</span><strong>触地时间 -14 ms</strong></div>
+                <div class="nh-widget-row"><span>第 09 周 · 赛鞋节奏磨合</span><strong>阈值心率 -6 bpm</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Sticky Step 04 -->
+          <article class="nh-step-card">
+            <div class="nh-step-inner">
+              <div class="nh-step-copy">
+                <div>
+                  <span class="nh-step-num-pill">STEP 04 · DAY 90 RETEST</span>
+                  <h3 class="nh-step-title" style="margin-top:14px;" data-zh="第 90 天同台同鞋经济性复测" data-en="90-day comparative retest">第 90 天同台同鞋经济性复测</h3>
+                  <p class="nh-step-desc" style="margin-top:12px;" data-zh="站回同一台测力台，穿着同一双基准跑鞋以相同配速跑 10 分钟，用实测摄氧耗能与对称度数据验证无伤蜕变。" data-en="Step back onto the exact same belt, in the exact same shoe, at the exact same pace—and read your objective delta.">
+                    站回同一台测力台，穿着同一双基准跑鞋以相同配速跑 10 分钟，用实测摄氧耗能与对称度数据验证无伤蜕变。
+                  </p>
+                </div>
+                <div class="nh-step-meta">
+                  <span>DAY 90 VERIFICATION</span>
+                  <span>RACE LOCK-IN</span>
+                </div>
+              </div>
+
+              <div class="nh-step-visual">
+                <div style="font-family:var(--nh-font-mono);font-size:0.7rem;color:rgba(255,255,255,0.58);margin-bottom:4px;">STEP 04 · BEFORE vs AFTER</div>
+                <div class="nh-widget-row"><span>落地垂直加载率</span><strong>-21.4% 膝冲击降幅</strong></div>
+                <div class="nh-widget-row"><span>同配速摄氧耗能</span><strong>+18.4% 经济性提升</strong></div>
+                <div class="nh-widget-row"><span>90 天后全马目标</span><strong>无伤稳步冲击 PB</strong></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: SIGNATURE DESIGN POINT #2 — 300Hz Science Report Card with 4 Simultaneous Progress Bars + Avatar Stack + Quiz Banner -->
+    <section id="report" class="nh-section">
+      <div class="nh-container">
+        <div class="nh-lab-grid">
+          <div>
+            <div class="nh-kicker" data-zh="04 · 300Hz 实测生物力学报告" data-en="04 · THE SCIENCE">04 · 300Hz 实测生物力学报告</div>
+            <h2 class="nh-h2" data-zh="让每一公里消耗可见、可算、可修正。" data-en="Built on 300Hz force &amp; metabolic telemetry.">让每一公里消耗可见、可算、可修正。</h2>
+            <p style="color:var(--nh-ink-muted);margin:16px 0 0;" data-zh="每次评估都把肉眼看不见的地面反向刹车与关节偏转，转译成教练与跑者一目了然的四维进度量表。" data-en="Every assessment translates invisible ground-reaction losses into clear longitudinal targets.">
+              每次评估都把肉眼看不见的地面反向刹车与关节偏转，转译成教练与跑者一目了然的四维进度量表。
+            </p>
+
+            <div class="nh-science-list">
+              <div class="nh-science-item"><span class="nh-science-dot"></span><span data-zh="毫秒级双足触地与腾空时间差分析" data-en="Millisecond ground contact &amp; flight ratio">毫秒级双足触地与腾空时间差分析</span></div>
+              <div class="nh-science-item"><span class="nh-science-dot"></span><span data-zh="骨盆单侧摆动与膝关节内扣扭矩角追踪" data-en="Pelvic drop &amp; knee valgus torque tracking">骨盆单侧摆动与膝关节内扣扭矩角追踪</span></div>
+              <div class="nh-science-item"><span class="nh-science-dot"></span><span data-zh="不同碳板跑鞋在疲劳后半程的抗衰减对照" data-en="Shoe foam fatigue response contrast">不同碳板跑鞋在疲劳后半程的抗衰减对照</span></div>
+              <div class="nh-science-item"><span class="nh-science-dot"></span><span data-zh="实时呼吸气体与血乳酸阈值配速定标" data-en="Live respiratory VO₂ &amp; lactate pacing zones">实时呼吸气体与血乳酸阈值配速定标</span></div>
+            </div>
+
+            <a href="#consult" class="nh-btn nh-btn--primary">
+              <span data-zh="获取你的个人基线报告" data-en="Get your baseline report">获取你的个人基线报告</span>
+              <span class="nh-btn-circle" aria-hidden="true">→</span>
+            </a>
+
+            <div class="nh-avatar-stack">
+              <div class="nh-avatars" aria-hidden="true">
+                <span class="nh-avatar-chip">林</span>
+                <span class="nh-avatar-chip">陈</span>
+                <span class="nh-avatar-chip">周</span>
+                <span class="nh-avatar-chip">沈</span>
+              </div>
+              <span style="font-size:0.86rem;font-weight:600;color:var(--nh-ink-muted);" data-zh="1,200+ 名全马及越野跑者已建立步态档案" data-en="1,200+ runners tracked in our lab archive">1,200+ 名全马及越野跑者已建立步态档案</span>
+            </div>
+          </div>
+
+          <div class="nh-report-panel">
+            <div class="nh-report-head">
+              <div>
+                <div style="font-family:var(--nh-font-mono);font-size:0.72rem;color:var(--nh-accent-deep);">SAMPLE REPORT · Q3 2026</div>
+                <strong style="font-family:var(--nh-font-display);font-size:1.15rem;" id="nh-rep-runner">Runner #BD-0419 · 90 天复测档案</strong>
+              </div>
+              <div class="nh-profile-switch">
+                <button type="button" class="nh-profile-btn is-active" data-profile="sub330" data-zh="全马破 3:30" data-en="Sub-3:30">全马破 3:30</button>
+                <button type="button" class="nh-profile-btn" data-profile="itb" data-zh="髂胫束复健" data-en="ITB Restore">髂胫束复健</button>
+              </div>
+            </div>
+
+            <div class="nh-bars-list">
+              <div class="nh-bar-row">
+                <div class="nh-bar-meta">
+                  <div><span class="nh-bar-title">触地时间 GCT</span><span class="nh-bar-sub">越短越具弹性</span></div>
+                  <div class="nh-bar-val" id="nh-bar-v0">218 ms</div>
+                </div>
+                <div class="nh-bar-track"><div class="nh-bar-fill" id="nh-bar-f0" style="width:86%;"></div></div>
+              </div>
+
+              <div class="nh-bar-row">
+                <div class="nh-bar-meta">
+                  <div><span class="nh-bar-title">巡航步频 Cadence</span><span class="nh-bar-sub">降低垂直振幅损耗</span></div>
+                  <div class="nh-bar-val" id="nh-bar-v1">178 spm</div>
+                </div>
+                <div class="nh-bar-track"><div class="nh-bar-fill nh-bar-fill--navy" id="nh-bar-f1" style="width:90%;"></div></div>
+              </div>
+
+              <div class="nh-bar-row">
+                <div class="nh-bar-meta">
+                  <div><span class="nh-bar-title">左右足平衡 L/R Balance</span><span class="nh-bar-sub">双侧支撑对称度</span></div>
+                  <div class="nh-bar-val" id="nh-bar-v2">49.8 / 50.2%</div>
+                </div>
+                <div class="nh-bar-track"><div class="nh-bar-fill" id="nh-bar-f2" style="width:95%;"></div></div>
+              </div>
+
+              <div class="nh-bar-row">
+                <div class="nh-bar-meta">
+                  <div><span class="nh-bar-title">最大摄氧量 VO₂ Max</span><span class="nh-bar-sub">心肺耐力基准</span></div>
+                  <div class="nh-bar-val" id="nh-bar-v3">56.4 ml/kg</div>
+                </div>
+                <div class="nh-bar-track"><div class="nh-bar-fill nh-bar-fill--navy" id="nh-bar-f3" style="width:79%;"></div></div>
+              </div>
+            </div>
+
+            <div class="nh-bio-age-box">
+              <div>
+                <div style="font-size:0.74rem;opacity:0.72;" data-zh="90 天综合实测跃升" data-en="90-Day Lab Result">90 天综合实测跃升</div>
+                <div id="nh-rep-delta" style="font-family:var(--nh-font-display);font-weight:700;font-size:1.35rem;color:#ff9a7b;">+18.4% 跑步经济性</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:0.74rem;opacity:0.72;" data-zh="同心率稳态配速" data-en="Steady Heart-Rate Pace">同心率稳态配速</div>
+                <div id="nh-rep-pace" style="font-family:var(--nh-font-display);font-weight:700;font-size:1.55rem;">4′28″ / km</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Two-Minute Quiz Banner (Longeva .grid-quiz-banner) -->
+        <div class="nh-quiz-banner">
+          <div>
+            <div class="nh-kicker" style="margin-bottom:4px;" data-zh="TWO-MINUTE QUIZ" data-en="TWO-MINUTE QUIZ">TWO-MINUTE QUIZ</div>
+            <h3 style="margin:0 0 4px;font-family:var(--nh-font-display);font-size:1.45rem;" data-zh="不确定自己属于哪种步态代偿或该做哪类评估？" data-en="Not sure where to start with your gait or shoe setup?">不确定自己属于哪种步态代偿或该做哪类评估？</h3>
+            <p style="margin:0;color:var(--nh-ink-muted);font-size:0.92rem;" data-zh="花 2 分钟勾选你当前的痛点与目标配速，即时生成匹配的测力台检测与课表建议。" data-en="Answer three quick questions about your mileage and soreness to unlock your tailored track.">
+              花 2 分钟勾选你当前的痛点与目标配速，即时生成匹配的测力台检测与课表建议。
+            </p>
+          </div>
+          <button type="button" id="nh-open-quiz" class="nh-btn nh-btn--accent">
+            <span data-zh="开始 2 分钟跑姿匹配" data-en="Take the quiz">开始 2 分钟跑姿匹配</span>
+            <span class="nh-btn-circle" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: SIGNATURE DESIGN POINT #3 — Dark Runner Stories Slider + 3 Cards + Masked Marquee -->
+    <section class="nh-story-band">
+      <div class="nh-container">
+        <div class="nh-kicker" style="color:#ff9a7b;" data-zh="05 · 跑者实测反馈" data-en="05 · MEMBER STORIES">05 · 跑者实测反馈</div>
+        <h2 class="nh-h2" style="color:#ffffff;" data-zh="真实的双脚，真实刷新的 PB" data-en="Real runners. Real results.">真实的双脚，真实刷新的 PB</h2>
+
+        <!-- Featured Slider -->
+        <div class="nh-slider-card">
+          <div class="nh-slider-photo">
+            <img
+              id="nh-slide-img"
+              src="/src/assets/images/budao_track_intervals_1797025156723.jpg"
+              alt="会员备赛训练实景"
+              referrerpolicy="no-referrer"
+              onerror="this.style.opacity='0.25'"
+            />
+          </div>
+          <div class="nh-slider-body">
+            <div>
+              <div id="nh-slide-tag" style="font-family:var(--nh-font-mono);font-size:0.74rem;color:var(--nh-accent-deep);margin-bottom:10px;">MARATHON RESET · 90 DAYS</div>
+              <p id="nh-slide-quote" style="margin:0;font-size:1.15rem;line-height:1.62;font-weight:500;">
+                “之前跑过 25 公里左右膝外侧就必痛，换了两双昂贵厚底鞋都没用。在测力台看清左骨盆每步下沉 4 度并连续做了六周臀中肌激活后，今年上马不仅全程无痛完赛，还把全马从 342 刷新到了 318。”
+              </p>
+            </div>
+            <div class="nh-slider-controls">
+              <div>
+                <strong id="nh-slide-name" style="display:block;font-size:0.98rem;">周启明 · 34 岁金融分析师</strong>
+                <span id="nh-slide-meta" style="font-size:0.82rem;color:var(--nh-ink-muted);">上海徐汇实验室 · 全马 PB 3:18</span>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <button type="button" id="nh-slide-prev" class="nh-btn" style="padding:7px 14px;">←</button>
+                <button type="button" id="nh-slide-next" class="nh-btn" style="padding:7px 14px;">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Compact Cards -->
+        <div class="nh-review-cards">
+          <article class="nh-review-card">
+            <p style="margin:0;font-size:0.92rem;color:rgba(255,255,255,0.88);" data-zh="“原以为是体能不够后程掉速，实测才发现我步频只有 162 且垂直振幅过大。微调步频与足底弹性后，半马轻松快了 7 分钟。”" data-en="“Thought my pace faded from cardio; the force plate showed over-striding at 162 spm. Dropped 7 mins off my half.”">
+              “原以为是体能不够后程掉速，实测才发现我步频只有 162 且垂直振幅过大。微调步频与足底弹性后，半马轻松快了 7 分钟。”
+            </p>
+            <div style="border-top:1px solid var(--nh-dark-line);padding-top:14px;font-size:0.8rem;color:rgba(255,255,255,0.68);">
+              <strong style="color:#ffffff;">陈晓琳</strong> · 杭州滨江跑者 · 半马 1:34
+            </div>
+          </article>
+          <article class="nh-review-card">
+            <p style="margin:0;font-size:0.92rem;color:rgba(255,255,255,0.88);" data-zh="“带痛不停跑是最吸引我的理念——教练没让我干躺三个月，而是用离心抗阻保住有氧底子，赶在崇礼 100 公里前彻底康复。”" data-en="“Active tendon loading kept my aerobic base alive instead of forcing 3 months off. Finished my 100k trail completely pain-free.”">
+              “带痛不停跑是最吸引我的理念——教练没让我干躺三个月，而是用离心抗阻保住有氧底子，赶在崇礼 100 公里前彻底康复。”
+            </p>
+            <div style="border-top:1px solid var(--nh-dark-line);padding-top:14px;font-size:0.8rem;color:rgba(255,255,255,0.68);">
+              <strong style="color:#ffffff;">沈凯文</strong> · 建筑设计师 · 100K 越野完赛
+            </div>
+          </article>
+          <article class="nh-review-card">
+            <p style="margin:0;font-size:0.92rem;color:rgba(255,255,255,0.88);" data-zh="“把三双热门碳板鞋轮流拿上跑台一测高下，瞬间看出哪一双在我左脚后跟产生了多余剪切力，省去盲买踩雷的试错成本。”" data-en="“Testing three race shoes on the force plate exposed exact shear spikes immediately. Worth it on shoe choices alone.”">
+              “把三双热门碳板鞋轮流拿上跑台一测高下，瞬间看出哪一双在我左脚后跟产生了多余剪切力，省去盲买踩雷的试错成本。”
+            </p>
+            <div style="border-top:1px solid var(--nh-dark-line);padding-top:14px;font-size:0.8rem;color:rgba(255,255,255,0.68);">
+              <strong style="color:#ffffff;">顾宇轩</strong> · 软件工程师 · 上马 BQ 达标
+            </div>
+          </article>
+        </div>
+
+        <!-- Masked Horizontal Marquee -->
+        <div class="nh-marquee-wrap" aria-hidden="true">
+          <div class="nh-marquee-track">
+            <span class="nh-marquee-item">1,200+ 无伤完赛跑者档案</span>
+            <span class="nh-marquee-item">300Hz 红外光学动捕采样</span>
+            <span class="nh-marquee-item">上马 / 北马 / 厦马 BQ 达标会员 140+</span>
+            <span class="nh-marquee-item">94% 跑者 90 天内膝踝劳损缓解</span>
+            <span class="nh-marquee-item">平均跑步经济性省功跃升 18.4%</span>
+            <span class="nh-marquee-item">1,200+ 无伤完赛跑者档案</span>
+            <span class="nh-marquee-item">300Hz 红外光学动捕采样</span>
+            <span class="nh-marquee-item">上马 / 北马 / 厦马 BQ 达标会员 140+</span>
+            <span class="nh-marquee-item">94% 跑者 90 天内膝踝劳损缓解</span>
+            <span class="nh-marquee-item">平均跑步经济性省功跃升 18.4%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8: Comparison Matrix + 3 Membership Tiers -->
+    <section id="membership" class="nh-section">
+      <div class="nh-container">
+        <div class="nh-kicker" data-zh="06 · 训练标准对照" data-en="06 · THE DIFFERENCE">06 · 训练标准对照</div>
+        <h2 class="nh-h2" data-zh="步态工坊实验室 vs 传统健身房与盲跑团" data-en="BUDAO Lab vs traditional plans.">步态工坊实验室 vs 传统健身房与盲跑团</h2>
+
+        <table class="nh-compare-table">
+          <thead>
+            <tr>
+              <th data-zh="对比维度" data-en="What you get">对比维度</th>
+              <th data-zh="商业健身房 / 打卡跑团" data-en="Generic Gym / Club">商业健身房 / 打卡跑团</th>
+              <th class="nh-compare-highlight" data-zh="BUDAO 步态工坊实验室" data-en="BUDAO Gait Lab">BUDAO 步态工坊实验室</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-zh="步态诊断手段" data-en="Diagnostics">步态诊断手段</td>
+              <td data-zh="肉眼目测或凭经验拍脑袋猜" data-en="Visual guesswork">肉眼目测或凭经验拍脑袋猜</td>
+              <td class="nh-compare-highlight" data-zh="300Hz 红外动捕 + 双测力台波形" data-en="300Hz Optical + Dual Force Plates">300Hz 红外动捕 + 双测力台波形</td>
+            </tr>
+            <tr>
+              <td data-zh="痛症应对方式" data-en="Injury Handling">痛症应对方式</td>
+              <td data-zh="“痛了就彻底停跑休养三个月”" data-en="Forced rest for 3 months">“痛了就彻底停跑休养三个月”</td>
+              <td class="nh-compare-highlight" data-zh="带护渐进离心负荷不停跑重塑" data-en="Active progressive tendon loading">带护渐进离心负荷不停跑重塑</td>
+            </tr>
+            <tr>
+              <td data-zh="选鞋与配速定标" data-en="Shoes &amp; Pacing">选鞋与配速定标</td>
+              <td data-zh="盲目跟风贵价碳板硬拉配速" data-en="Trend-driven shoes &amp; pacing">盲目跟风贵价碳板硬拉配速</td>
+              <td class="nh-compare-highlight" data-zh="血乳酸阈 + 足弓刚度客观匹配" data-en="Lactate &amp; stiffness matched">血乳酸阈 + 足弓刚度客观匹配</td>
+            </tr>
+            <tr>
+              <td data-zh="90 天验收依据" data-en="90-Day Retest">90 天验收依据</td>
+              <td data-zh="全靠比赛日撞运气" data-en="Guesswork on race day">全靠比赛日撞运气</td>
+              <td class="nh-compare-highlight" data-zh="同鞋同速复测跑步经济性量化增长" data-en="Same-belt economy delta report">同鞋同速复测跑步经济性量化增长</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:68px;">
+          <div class="nh-kicker" data-zh="07 · 年度备赛席位" data-en="07 · MEMBERSHIP">07 · 年度备赛席位</div>
+          <h2 class="nh-h2" data-zh="三种长期入组方式" data-en="Three ways to begin.">三种长期入组方式</h2>
+        </div>
+
+        <div class="nh-tier-grid">
+          <article class="nh-tier">
+            <div>
+              <div class="nh-kicker" style="margin-bottom:6px;">BASELINE PASS</div>
+              <h3 style="margin:0 0 8px;font-family:var(--nh-font-display);font-size:1.55rem;" data-zh="年度基线检测卡" data-en="Baseline Scan Pass">年度基线检测卡</h3>
+              <p style="margin:0 0 18px;color:var(--nh-ink-muted);font-size:0.9rem;" data-zh="适合跑姿尚可、希望定期体检校准与客观选鞋的健康长跑者。" data-en="Annual kinematic audits and shoe matching for healthy consistency.">
+                适合跑姿尚可、希望定期体检校准与客观选鞋的健康长跑者。
+              </p>
+              <div class="nh-price-line" style="font-size:2rem;margin-bottom:16px;">¥5,800 <span>/ 年</span></div>
+              <ul class="nh-tier-list" style="color:var(--nh-ink-muted);">
+                <li>✓ 全年 2 次完整三维跑姿建模</li>
+                <li>✓ 个人碳板/缓震跑鞋刚度对照测</li>
+                <li>✓ 季度线上慢动作视频复核</li>
+              </ul>
+            </div>
+            <a href="#consult" class="nh-btn" data-zh="预约基线席位" data-en="Join Baseline">预约基线席位</a>
+          </article>
+
+          <article class="nh-tier nh-tier--featured">
+            <div>
+              <div class="nh-kicker" style="margin-bottom:6px;color:#ff9a7b;">MOST POPULAR · PB TRACK</div>
+              <h3 style="margin:0 0 8px;font-family:var(--nh-font-display);font-size:1.55rem;color:#ffffff;" data-zh="赛季备赛优选年卡" data-en="PB Season Track">赛季备赛优选年卡</h3>
+              <p style="margin:0 0 18px;color:rgba(255,255,255,0.78);font-size:0.9rem;" data-zh="完整覆盖春秋两大马季备赛，从力线重塑到比赛日配速策略闭环陪伴。" data-en="Full Spring &amp; Autumn marathon cycle with quarterly scans and coach sync.">
+                完整覆盖春秋两大马季备赛，从力线重塑到比赛日配速策略闭环陪伴。
+              </p>
+              <div class="nh-price-line" style="font-size:2rem;color:#ffffff;margin-bottom:16px;">¥12,800 <span style="color:rgba(255,255,255,0.68);">/ 年</span></div>
+              <ul class="nh-tier-list" style="color:rgba(255,255,255,0.88);">
+                <li>✓ 每季度双测力台与血乳酸阈值复测</li>
+                <li>✓ 全年 6 次实验室一对一纠偏实操</li>
+                <li>✓ 双周佳明/高驰跑表数据 &amp; 视频精调</li>
+              </ul>
+            </div>
+            <a href="#consult" class="nh-btn nh-btn--accent">
+              <span data-zh="锁定备赛年卡" data-en="Start PB Track">锁定备赛年卡</span>
+              <span class="nh-btn-circle" aria-hidden="true">→</span>
+            </a>
+          </article>
+
+          <article class="nh-tier">
+            <div>
+              <div class="nh-kicker" style="margin-bottom:6px;">ELITE PRO</div>
+              <h3 style="margin:0 0 8px;font-family:var(--nh-font-display);font-size:1.55rem;" data-zh="精英督训全周期" data-en="Elite Full Concierge">精英督训全周期</h3>
+              <p style="margin:0 0 18px;color:var(--nh-ink-muted);font-size:0.9rem;" data-zh="面向 BQ、破三或百公里越野选手，提供不限次测力台与赛后 48 小时恢复干预。" data-en="For sub-3:00 &amp; 100k trail competitors demanding unlimited lab access.">
+                面向 BQ、破三或百公里越野选手，提供不限次测力台与赛后 48 小时恢复干预。
+              </p>
+              <div class="nh-price-line" style="font-size:2rem;margin-bottom:16px;">¥28,000 <span>/ 年</span></div>
+              <ul class="nh-tier-list" style="color:var(--nh-ink-muted);">
+                <li>✓ 全年不限次测力台与摄氧测试</li>
+                <li>✓ 赛后 48 小时筋膜放松与离心恢复</li>
+                <li>✓ 坡道与强度课表实地跟训伴跑</li>
+              </ul>
+            </div>
+            <a href="#consult" class="nh-btn" data-zh="申请精英名额" data-en="Apply for Elite">申请精英名额</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S9: Field Notes Blog + FAQ + Form -->
+    <section class="nh-section nh-section--band">
+      <div class="nh-container">
+        <div class="nh-kicker" data-zh="08 · 实验室手记" data-en="08 · NOTES FROM THE LAB">08 · 实验室手记</div>
+        <h2 class="nh-h2" data-zh="跑姿与测力台一线的客观笔记" data-en="Notes from the force plate.">跑姿与测力台一线的客观笔记</h2>
+
+        <div class="nh-blog-grid">
+          <article class="nh-blog-card">
+            <img src="/src/assets/images/budao_track_intervals_1797025156723.jpg" alt="步频与触地时间关系图" referrerpolicy="no-referrer" />
+            <div class="nh-blog-body">
+              <div class="nh-kicker" style="margin-bottom:6px;">5 MIN READ · BIOMECHANICS</div>
+              <h3 style="margin:0;font-family:var(--nh-font-display);font-size:1.18rem;" data-zh="为什么“盲目拉高步频到 180”反而让部分跑者足底疼痛？" data-en="Why forcing 180 spm hurts certain marathoners">为什么“盲目拉高步频到 180”反而让部分跑者足底疼痛？</h3>
+            </div>
+          </article>
+
+          <article class="nh-blog-card">
+            <img src="/src/assets/images/budao_shoe_forceplate_1797025157987.jpg" alt="厚底碳板鞋刚度测试" referrerpolicy="no-referrer" />
+            <div class="nh-blog-body">
+              <div class="nh-kicker" style="margin-bottom:6px;">6 MIN READ · FOOTWEAR</div>
+              <h3 style="margin:0;font-family:var(--nh-font-display);font-size:1.18rem;" data-zh="不同配速跑者穿极硬碳板鞋时的踝关节刚度代价实测" data-en="Carbon plate stiffness vs ankle torque across paces">不同配速跑者穿极硬碳板鞋时的踝关节刚度代价实测</h3>
+            </div>
+          </article>
+
+          <article class="nh-blog-card">
+            <img src="/src/assets/images/budao_gait_lab_hero_1797024076219.jpg" alt="测力台实验室测试现场" referrerpolicy="no-referrer" />
+            <div class="nh-blog-body">
+              <div class="nh-kicker" style="margin-bottom:6px;">4 MIN READ · RECOVERY</div>
+              <h3 style="margin:0;font-family:var(--nh-font-display);font-size:1.18rem;" data-zh="如何利用跑前 12 分钟单腿稳髋唤醒取代无止境的静态拉伸" data-en="Replacing endless stretching with 12-min hip activation">如何利用跑前 12 分钟单腿稳髋唤醒取代无止境的静态拉伸</h3>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="consult" class="nh-section">
+      <div class="nh-container nh-lab-grid" style="align-items:start;">
+        <div>
+          <div class="nh-kicker" data-zh="09 · 常见问题" data-en="09 · FAQ">09 · 常见问题</div>
+          <h2 class="nh-h2" data-zh="上跑台前大家常问的事" data-en="Things runners ask us.">上跑台前大家常问的事</h2>
+
+          <div class="nh-faq-list">
+            <article class="nh-faq-item is-open">
+              <button type="button" class="nh-faq-btn"><span data-zh="来做初测需要自带平时穿的跑鞋吗？" data-en="Should I bring my own shoes?">来做初测需要自带平时穿的跑鞋吗？</span><span>+</span></button>
+              <div class="nh-faq-panel"><div class="nh-faq-inner"><p data-zh="建议带 1–2 双最常穿的主力跑鞋（及磨损最多的旧鞋），我们会用测力台对比穿鞋与赤足时的足底载荷分布。" data-en="Bring 1–2 daily trainers or race shoes so we can contrast shoe wear vs bare force plates.">建议带 1–2 双最常穿的主力跑鞋（及磨损最多的旧鞋），我们会用测力台对比穿鞋与赤足时的足底载荷分布。</p></div></div>
+            </article>
+            <article class="nh-faq-item">
+              <button type="button" class="nh-faq-btn"><span data-zh="全马 430 水平的休闲跑者适合做三维步态测力吗？" data-en="Is this lab suitable for 4:30 marathoners?">全马 430 水平的休闲跑者适合做三维步态测力吗？</span><span>+</span></button>
+              <div class="nh-faq-panel"><div class="nh-faq-inner"><p data-zh="80% 会员是周跑量 25–45 公里的都市休闲跑者。越早在膝踝出现明显代偿磨损前校准力线，性价比越高。" data-en="80% of members run 25–45 km weekly—fixing mechanics early saves years of soreness.">80% 会员是周跑量 25–45 公里的都市休闲跑者。越早在膝踝出现明显代偿磨损前校准力线，性价比越高。</p></div></div>
+            </article>
+            <article class="nh-faq-item">
+              <button type="button" class="nh-faq-btn"><span data-zh="检测当天就能拿到可执行的训练动作表吗？" data-en="Do I receive my plan the same day?">检测当天就能拿到可执行的训练动作表吗？</span><span>+</span></button>
+              <div class="nh-faq-panel"><div class="nh-faq-inner"><p data-zh="是的。90 分钟评测结束后教练团队会当场解读测力台波形，并在 24 小时内推送 12 周跑姿与力量视频课表。" data-en="Yes—we review live waveforms on the spot and issue your 12-week drill plan within 24 hours.">是的。90 分钟评测结束后教练团队会当场解读测力台波形，并在 24 小时内推送 12 周跑姿与力量视频课表。</p></div></div>
+            </article>
+          </div>
+        </div>
+
+        <form id="nh-consult-form" style="background:var(--nh-surface);border:1px solid var(--nh-line-strong);border-radius:var(--nh-radius-xl);padding:32px;display:grid;gap:14px;">
+          <div class="nh-kicker" style="margin-bottom:0;">BOOK EVALUATION · 90 MIN</div>
+          <h3 style="margin:0;font-family:var(--nh-font-display);font-size:1.75rem;" data-zh="预约徐汇 / 滨江跑台初测" data-en="Reserve your 90-min lab session.">预约徐汇 / 滨江跑台初测</h3>
+          <p style="margin:0;color:var(--nh-ink-muted);font-size:0.9rem;" data-zh="留下目前常用配速与关注部位，24 小时内协调实验台预约时段。" data-en="Leave your pace and injury notes to lock your treadmill capture slot.">
+            留下目前常用配速与关注部位，24 小时内协调实验台预约时段。
+          </p>
+          <input type="text" required placeholder="姓名与目前常用配速（如：林凯 · 半马 515 配速）" style="padding:12px 14px;border-radius:10px;border:1px solid var(--nh-line-strong);" />
+          <input type="text" required placeholder="联系手机或微信号" style="padding:12px 14px;border-radius:10px;border:1px solid var(--nh-line-strong);" />
+          <button type="submit" class="nh-btn nh-btn--accent" style="justify-content:center;">
+            <span data-zh="确认提交测力预约" data-en="Reserve Gait Scan">确认提交测力预约</span>
+            <span class="nh-btn-circle" aria-hidden="true">→</span>
+          </button>
+          <p id="nh-consult-status" style="margin:0;font-size:0.84rem;color:var(--nh-accent-deep);" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Full-Bleed Photo Background CTA Section (Longeva .cta-section) -->
+    <section class="nh-cta-banner">
+      <img src="/src/assets/images/budao_track_intervals_1797025156723.jpg" alt="清晨跑道" referrerpolicy="no-referrer" />
+      <div class="nh-cta-overlay" aria-hidden="true"></div>
+      <div class="nh-cta-inner">
+        <div class="nh-kicker" style="color:#ff9a7b;">YOUR NEXT 1,000 KM STARTS HERE</div>
+        <h2 class="nh-h2" style="color:#ffffff;font-size:clamp(2.1rem, 4.2vw, 3.4rem);" data-zh="你的下一个无伤十年，从这一步起。" data-en="Your next decade of running starts here.">你的下一个无伤十年，从这一步起。</h2>
+        <p style="color:rgba(255,255,255,0.8);margin:14px auto 26px;max-width:540px;" data-zh="带上正在服役的两双主力跑鞋，让 300Hz 红外光学与双测力台把你的步态讲清楚。" data-en="Bring two pairs of daily shoes and let 300Hz telemetry show where real speed is hiding.">
+          带上正在服役的两双主力跑鞋，让 300Hz 红外光学与双测力台把你的步态讲清楚。
+        </p>
+        <a href="#consult" class="nh-btn nh-btn--accent">
+          <span data-zh="立即预约 90 分钟评估" data-en="Book Lab Session">立即预约 90 分钟评估</span>
+          <span class="nh-btn-circle" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <footer class="nh-footer">
+      <div class="nh-container">
+        <div class="nh-footer-grid">
+          <div>
+            <div style="font-family:var(--nh-font-display);font-weight:700;font-size:1.6rem;margin-bottom:10px;">BUDAO · 步态工坊</div>
+            <p class="nh-footer-muted" data-zh="上海市徐汇区龙腾大道跑道旁实验室 · 杭州市滨江区闻涛路跑步中心" data-en="Xuhui Riverside Track Lab, Shanghai · Binjiang Running Center, Hangzhou">上海市徐汇区龙腾大道跑道旁实验室 · 杭州市滨江区闻涛路跑步中心</p>
+          </div>
+          <div>
+            <strong style="display:block;margin-bottom:10px;" data-zh="预约通道" data-en="Contact">预约通道</strong>
+            <div class="nh-footer-muted">lab@budaogait.cn<br />400-610-3280</div>
+          </div>
+          <div>
+            <strong style="display:block;margin-bottom:10px;" data-zh="训练路径" data-en="Programs">训练路径</strong>
+            <div class="nh-footer-muted">无伤全马 90 天<br />髂胫束复原<br />碳板鞋刚度适配</div>
+          </div>
+          <div>
+            <strong style="display:block;margin-bottom:10px;" data-zh="标准体系" data-en="Lab Standard">标准体系</strong>
+            <div class="nh-footer-muted">© 2026 BUDAO GAIT LAB<br />运动生物力学临床测力联盟</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Quiz Modal -->
+    <div id="nh-quiz-modal" class="nh-modal-backdrop" hidden>
+      <div class="nh-modal" role="dialog" aria-modal="true">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-family:var(--nh-font-display);font-size:1.35rem;" data-zh="2 分钟跑姿隐患速测匹配" data-en="2-Min Stride Match Quiz">2 分钟跑姿隐患速测匹配</strong>
+          <button type="button" id="nh-close-quiz" class="nh-btn" style="padding:4px 12px;">✕</button>
+        </div>
+        <div style="display:grid;gap:10px;">
+          <button type="button" class="nh-quiz-opt" data-rec-zh="推荐「无伤全马 90 天步态重塑」：重点消除跨步刹车峰，释放 +18% 跑步经济性。" data-rec-en="Recommended: 90-Day Marathon Reset to cut braking impulses and unlock +18% economy.">一跑过 20 公里就后半程掉速严重、双腿灌铅</button>
+          <button type="button" class="nh-quiz-opt" data-rec-zh="推荐「髂胫束与足底筋膜复健」：针对臀中肌无力与足内翻，带护不停跑逐步脱敏。" data-rec-en="Recommended: IT-Band &amp; Plantar Restore focusing on hip stability and tendon loading.">每次跑超 8 公里膝盖外侧（髂胫束）或足跟开始发紧隐痛</button>
+          <button type="button" class="nh-quiz-opt" data-rec-zh="推荐「PB Track 赛季备赛年卡」：全周期血乳酸阈值定标与双测力台碳板鞋选型。" data-rec-en="Recommended: PB Season Track for lactate pacing calibration and race shoe matching.">目标安全冲击全马破 3:30 / BQ，寻求高效配速与碳板鞋适配</button>
+        </div>
+        <p id="nh-quiz-result" style="margin:0;font-size:0.86rem;color:var(--nh-accent-deep);min-height:2em;"></p>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

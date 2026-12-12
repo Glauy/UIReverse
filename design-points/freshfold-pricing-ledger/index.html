@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>票据条码双卡与编号账簿 · 绒洁社设计点</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; min-height: 100vh; background: #f6f8f1; color: #24202c; font-family: 'Hanken Grotesk', 'Noto Sans SC', sans-serif; padding: 20px; display: flex; align-items: center; justify-content: center; }
+      .wrap { width: min(1060px, 100%); display: grid; gap: 20px; }
+      .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .card { border-radius: 26px; padding: 26px; background: rgba(213, 221, 246, 0.34); border: 1px solid rgba(38, 66, 131, 0.08); display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+      .card.yellow { background: #fdf58c; border-color: rgba(36, 32, 44, 0.06); }
+      .div-ticket { display: flex; align-items: center; margin: 2px -6px; }
+      .dot { width: 12px; height: 12px; border-radius: 50%; background: #f6f8f1; flex-shrink: 0; }
+      .dash { flex: 1; border-top: 1.5px dashed rgba(36, 32, 44, 0.25); }
+      .foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+      .btn { border-radius: 999px; border: 1px solid rgba(36,32,44,0.18); padding: 9px 18px; font-weight: 600; font-size: 0.84rem; background: #ffffff; cursor: pointer; }
+      .btn.violet { background: #9d7acf; border-color: #9d7acf; color: #ffffff; }
+      .ledger { background: #ffffff; border-radius: 24px; padding: 24px 28px; border: 1px solid rgba(36, 32, 44, 0.1); }
+      .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+      .tab { border: 1px solid rgba(36, 32, 44, 0.16); background: transparent; border-radius: 999px; padding: 6px 14px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+      .tab.is-active { background: #264283; border-color: #264283; color: #ffffff; }
+      .grid { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+      .row { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 0; border-top: 1px solid rgba(36, 32, 44, 0.1); font-size: 0.9rem; }
+      .idx { font-family: 'JetBrains Mono', monospace; color: #264283; font-size: 0.74rem; margin-right: 8px; }
+      .price { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #264283; }
+      @media (max-width: 780px) { .plans, .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="plans">
+        <div class="card">
+          <div>
+            <div style="font-family: monospace; font-size: 0.72rem; color: #264283;">PAY AS YOU GO</div>
+            <div style="font-size: 1.9rem; font-weight: 700; margin: 6px 0;">¥38 <small style="font-size: 0.85rem;">/ 件起</small></div>
+            <div style="font-size: 0.84rem; color: #5a5763;">满 ¥98 免运费 · 48 小时除毛除螨送回</div>
+          </div>
+          <div class="div-ticket"><span class="dot"></span><span class="dash"></span><span class="dot"></span></div>
+          <div class="foot">
+            <svg width="130" height="30" viewBox="0 0 220 44" fill="none" stroke="#24202C"><path stroke-width="3" d="M4 2v40M16 2v40M30 2v40M56 2v40M74 2v40M102 2v40M126 2v40M152 2v40M184 2v40M210 2v40"/><path stroke-width="1.4" d="M10 2v40M22 2v40M38 2v40M44 2v40M64 2v40M84 2v40M92 2v40M112 2v40M138 2v40M162 2v40M172 2v40M194 2v40M202 2v40"/></svg>
+            <button class="btn" type="button">预约单次取袋</button>
+          </div>
+        </div>
+        <div class="card yellow">
+          <div>
+            <div style="font-family: monospace; font-size: 0.72rem; color: #264283;">MONTHLY PASS</div>
+            <div style="font-size: 1.9rem; font-weight: 700; margin: 6px 0;">¥189 <small style="font-size: 0.85rem;">/ 月</small></div>
+            <div style="font-size: 0.84rem; opacity: 0.82;">含 4 件大件额度 · 余量滚动 · 8 折加单</div>
+          </div>
+          <div class="div-ticket"><span class="dot"></span><span class="dash"></span><span class="dot"></span></div>
+          <div class="foot">
+            <svg width="130" height="30" viewBox="0 0 220 44" fill="none" stroke="#24202C"><path stroke-width="3" d="M4 2v40M16 2v40M30 2v40M56 2v40M74 2v40M102 2v40M126 2v40M152 2v40M184 2v40M210 2v40"/><path stroke-width="1.4" d="M10 2v40M22 2v40M38 2v40M44 2v40M64 2v40M84 2v40M92 2v40M112 2v40M138 2v40M162 2v40M172 2v40M194 2v40M202 2v40"/></svg>
+            <button class="btn violet" type="button">开通月度通卡</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ledger">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <strong style="font-size: 1.05rem;">01–06 编号透明价目账簿</strong>
+          <div class="tabs">
+            <button class="tab is-active" data-c="all">全部</button>
+            <button class="tab" data-c="pet">养宠窝垫</button>
+            <button class="tab" data-c="home">童车与睡袋</button>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="row" data-c="pet"><span><span class="idx">01</span>猫狗软窝（60cm内）</span><span class="price">¥48</span></div>
+          <div class="row" data-c="home"><span><span class="idx">02</span>婴儿推车全套布兜</span><span class="price">¥88</span></div>
+          <div class="row" data-c="pet"><span><span class="idx">03</span>猫爬架羊羔绒套</span><span class="price">¥38</span></div>
+          <div class="row" data-c="home"><span><span class="idx">04</span>儿童安全座椅布套</span><span class="price">¥108</span></div>
+          <div class="row" data-c="pet"><span><span class="idx">05</span>汽车后排宠物防脏垫</span><span class="price">¥65</span></div>
+          <div class="row" data-c="home"><span><span class="idx">06</span>露营重型羽绒睡袋</span><span class="price">¥95</span></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      document.querySelectorAll('.tab').forEach(function (t) {
+        t.addEventListener('click', function () {
+          document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('is-active'); });
+          t.classList.add('is-active');
+          var cat = t.getAttribute('data-c');
+          document.querySelectorAll('.row').forEach(function (r) {
+            r.style.display = cat === 'all' || r.getAttribute('data-c') === cat ? 'flex' : 'none';
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

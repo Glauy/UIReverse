@@ -79,7 +79,7 @@ For every dimension, record both the **observation** and the **design intent hyp
 
 ## Phase 1.2 — Page IA, Composition & Container Grammar (Mandatory Lock)
 
-Prose adjectives ("airy", "high contrast") fail to survive into code unless accompanied by a **geometric & container grammar lock**. First, inspect the actual reference DOM/CSS/assets (if a dynamic SPA shell hides styles/nodes, inspect its bundled CSS/DOM scripts or note what could not be measured as `inferred`/`unknown` — never fabricate exact px/ms measurements). Explicitly record:
+Prose adjectives ("airy", "high contrast") fail to survive into code unless accompanied by a **geometric & container grammar lock**. Whenever the reference URL is reachable, **fetch and inspect the actual reference HTML/DOM & CSS rules** (section sequence, Hero layout vs split/centered/sticky, dark contrast bands, sticky-stacking cards, progress bars, sliders, marquees, card border/radius rules) rather than guessing layout structure from screenshots or domain names; if a dynamic SPA shell hides styles/nodes, inspect its bundled CSS/DOM scripts or note what could not be measured as `inferred`/`unknown` — never fabricate exact px/ms measurements. Explicitly record:
 
 1. **Global Composition & Section Cadence Map (`S1..Sn` 整体构图与组合搭配)**:
    - Number every section `S1..Sn` in exact vertical order with its **spatial topology & surface** (e.g., `S1: Centered Stacked Hero + Full-width 4-col Marquee`, `S2: Borderless 3-col Grid on Off-White`, `S3: Horizontal Bleed Strip`, `S4: Deep Accent Full-bleed Band`).
@@ -87,7 +87,9 @@ Prose adjectives ("airy", "high contrast") fail to survive into code unless acco
    - **Header**: zone count & structure (e.g., `single centered wordmark + subtle drawer trigger`, `3-zone wordmark / centered nav / right CTA`, or `editorial masthead`), height/border behavior, and whether sticky/transparent.
    - **Footer**: spatial form (e.g., `minimal 1-row colophon`, `multi-col ledger + oversized display wordmark`, `interactive print-fan stage`).
 3. **Hero Geometry Lock**:
-   - Alignment (`centered` vs `left-split` vs `editorial-asymmetric`)
+   - Alignment (`centered` vs `left-split` vs `editorial-asymmetric` vs `centered-headline + 3-col bottom stage`)
+   - **Hero Surface & Media Mode (`observed` from live DOM/CSS)**: explicitly distinguish whether the Hero sits inside a **solid colored rounded container with framed center media**, a **bright daylight full-width photo without dark scrim**, a **nocturnal photo stage**, or a **clean text header above media**. Never replace a solid colored hero container or bright daylight hero with a generic dark-overlay full-bleed photo box.
+   - **Signature Hero Overlays**: record exact decorative/conversion anchors (`top-center status pill`, `dashed circular guarantee seal`, `giant edge-to-edge bottom display wordmark`, `scalloped corner sticker`, `3-avatar review card`, etc.) and their exact corners.
    - Above-the-fold composition (headline position, column count, media width vs container width)
    - Eyebrow/kicker pill policy: **Explicitly record whether a top pill badge exists (`none` vs `present`) — never invent one if the reference omits it.**
 4. **Color Polarity & Surface Contrast Lock**:

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>衡度顾问 · 60 因子四条动态进度条样本卡 + 客户头像栈 + 快筛条</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: #f4f2ed;
+        color: #212926;
+        font-family: 'DM Sans', 'Noto Sans SC', sans-serif;
+        display: flex; align-items: center; justify-content: center;
+        padding: clamp(1.25rem, 3vw, 2.25rem);
+      }
+      .stage { width: 100%; max-width: 1080px; }
+      .grid { display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 28px; align-items: center; }
+      .pre {
+        display: inline-flex; align-items: center; gap: 8px;
+        font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; letter-spacing: 0.14em; color: rgba(33,41,38,0.68);
+      }
+      .dot { width: 4px; height: 4px; border-radius: 999px; background: #9b7e4e; }
+      h1 {
+        margin: 10px 0 14px; font-family: 'Noto Serif SC', serif; font-weight: 400;
+        font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.12;
+      }
+      .accent { color: #7f653b; }
+      .avatars {
+        display: flex; align-items: center; gap: 14px;
+        margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(33,41,38,0.12);
+      }
+      .stack { display: flex; }
+      .av {
+        width: 34px; height: 34px; border-radius: 999px; border: 2px solid #f4f2ed;
+        background: #212926; color: #fff; font-size: 0.72rem; font-weight: 500;
+        display: flex; align-items: center; justify-content: center; margin-left: -9px;
+      }
+      .av:first-child { margin-left: 0; background: #9b7e4e; }
+      .card { background: #fff; border: 1px solid rgba(33,41,38,0.12); border-radius: 20px; padding: 24px; }
+      .card-head {
+        display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+        padding-bottom: 14px; border-bottom: 1px solid rgba(33,41,38,0.1);
+      }
+      .tabs { display: inline-flex; background: #e9e4d8; padding: 4px; border-radius: 999px; gap: 4px; }
+      .tab {
+        border: 0; background: transparent; border-radius: 999px; padding: 5px 12px;
+        font-size: 0.78rem; font-weight: 500; cursor: pointer;
+      }
+      .tab.is-active { background: #212926; color: #f4f2ed; }
+      .bars { display: grid; gap: 14px; margin: 18px 0; }
+      .bar-meta { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 5px; }
+      .bar-meta span { font-family: 'JetBrains Mono', monospace; color: #7f653b; font-size: 0.76rem; }
+      .track { height: 6px; border-radius: 999px; background: #e9e4d8; overflow: hidden; }
+      .fill { height: 100%; border-radius: 999px; background: #9b7e4e; transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1); }
+      .fill.dark { background: #212926; }
+      .summary {
+        background: #212926; color: #f4f2ed; border-radius: 14px; padding: 14px 16px;
+        display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      }
+      .quiz {
+        margin-top: 20px; background: #e9e4d8; border: 1px solid rgba(33,41,38,0.12); border-radius: 20px;
+        padding: 18px 22px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      }
+      .chip {
+        border: 1px solid rgba(33,41,38,0.22); background: #fff; border-radius: 999px;
+        padding: 6px 13px; font-size: 0.8rem; font-weight: 500; cursor: pointer;
+      }
+      .chip.is-active { background: #212926; color: #f4f2ed; border-color: #212926; }
+      @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+      @media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="grid">
+        <div>
+          <div class="pre"><span class="dot"></span><span>05 · 4-BAR BALANCE AUDIT REPORT</span></div>
+          <h1>以 60 项账目事实为基石，<br />而非 <span class="accent">拍脑袋推荐</span>。</h1>
+          <p style="margin: 0; font-size: 0.9rem; color: rgba(33,41,38,0.68);">切换右上方脱敏家庭档案，同步观察四条横向健康度进度条动态变化与内联快筛。</p>
+          <div class="avatars">
+            <div class="stack"><span class="av">林</span><span class="av">顾</span><span class="av">沈</span></div>
+            <span style="font-size: 0.84rem;"><strong>940+</strong> 家庭已完成净值体检归档</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <strong id="r-title" style="font-size: 0.95rem; font-weight: 500;">林先生夫妇 · 34 岁上海（高管期权 / 保单查重）</strong>
+            <div class="tabs">
+              <button type="button" class="tab is-active" data-p="tech">34岁高管</button>
+              <button type="button" class="tab" data-p="doctor">42岁医生</button>
+            </div>
+          </div>
+          <div class="bars">
+            <div>
+              <div class="bar-meta"><strong>应急现金流安全垫</strong><span id="v1">90 / 100 · 11.5 MO</span></div>
+              <div class="track"><div class="fill" id="f1" style="width: 90%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-meta"><strong>保单纯保障杠杆率</strong><span id="v2">94 / 100 · NO OVERLAP</span></div>
+              <div class="track"><div class="fill dark" id="f2" style="width: 94%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-meta"><strong>隐性费率与税优节流</strong><span id="v3">86 / 100 · -1.6% YR</span></div>
+              <div class="track"><div class="fill" id="f3" style="width: 86%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-meta"><strong>单一资产风险分散</strong><span id="v4">89 / 100 · BALANCED</span></div>
+              <div class="track"><div class="fill dark" id="f4" style="width: 89%;"></div></div>
+            </div>
+          </div>
+          <div class="summary">
+            <span id="r-delta" style="font-size: 0.84rem;">每年减少冗余保费与申赎损耗约 ¥46,000</span>
+            <strong id="r-score" style="font-family: 'Noto Serif SC', serif; font-weight: 400; font-size: 1.4rem; color: #d6b884;">+34 PTS</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="quiz">
+        <div>
+          <strong style="display: block; font-size: 0.94rem; font-weight: 500;">两分钟快速匹配</strong>
+          <span id="q-out" style="font-size: 0.82rem; color: rgba(33,41,38,0.68);">匹配：【全家保单查重体检】—— 重点排查冗杂分红险与保额重叠</span>
+        </div>
+        <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+          <button type="button" class="chip is-active" data-rec="匹配：【全家保单查重体检】—— 重点排查冗杂分红险与保额重叠">保单太杂</button>
+          <button type="button" class="chip" data-rec="匹配：【90 天现金流与房贷重估】—— 对比存量房贷利率与闲置现金垫">纠结提前还贷</button>
+          <button type="button" class="chip" data-rec="匹配：【高管股权与跨币种配置】—— 搭建低费率跨周期宽基+固收篮子">股权集中</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      const PROFILES = {
+        tech: {
+          title: '林先生夫妇 · 34 岁上海（高管期权 / 保单查重）',
+          delta: '每年减少冗余保费与申赎损耗约 ¥46,000',
+          score: '+34 PTS',
+          bars: [['90%', '90 / 100 · 11.5 MO'], ['94%', '94 / 100 · NO OVERLAP'], ['86%', '86 / 100 · -1.6% YR'], ['89%', '89 / 100 · BALANCED']]
+        },
+        doctor: {
+          title: '顾医生家庭 · 42 岁杭州（置换二套首付 / 养老）',
+          delta: '保留 10 个月安全垫的同时压低月供收入比至 24%',
+          score: '+39 PTS',
+          bars: [['92%', '92 / 100 · 10.2 MO'], ['88%', '88 / 100 · COVERED'], ['93%', '93 / 100 · TAX-OPT'], ['91%', '91 / 100 · LOW-DRIFT']]
+        }
+      };
+      document.querySelectorAll('.tab').forEach((t) => {
+        t.addEventListener('click', () => {
+          document.querySelectorAll('.tab').forEach((x) => x.classList.remove('is-active'));
+          t.classList.add('is-active');
+          const d = PROFILES[t.dataset.p];
+          document.getElementById('r-title').textContent = d.title;
+          document.getElementById('r-delta').textContent = d.delta;
+          document.getElementById('r-score').textContent = d.score;
+          d.bars.forEach(([w, v], i) => {
+            document.getElementById('f' + (i + 1)).style.width = w;
+            document.getElementById('v' + (i + 1)).textContent = v;
+          });
+        });
+      });
+      document.querySelectorAll('.chip').forEach((c) => {
+        c.addEventListener('click', () => {
+          document.querySelectorAll('.chip').forEach((x) => x.classList.remove('is-active'));
+          c.classList.add('is-active');
+          document.getElementById('q-out').textContent = c.dataset.rec;
+        });
+      });
+    </script>
+  </body>
+</html>

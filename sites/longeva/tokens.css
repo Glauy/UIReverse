@@ -1,0 +1,37 @@
+/* BUDAO 步态工坊 · Design Tokens
+ * Diverged from Longeva (Cool Track Alabaster, Maritime Track Navy, Signal Vermilion)
+ * Preserves Longeva's exact surface contrast hierarchy & relational scale while avoiding cloned warm-cream palettes.
+ */
+
+:root {
+  /* Palette (Light Editorial Polarity — Cool Track Alabaster × Navy × Vermilion) */
+  --nh-bg: #f3f5f8;
+  --nh-bg-warm: #e6ebf2;
+  --nh-surface: #ffffff;
+  --nh-oat: #e6ebf2;
+  --nh-ink: #0f1b2d;
+  --nh-ink-muted: #4a5a70;
+  --nh-ink-soft: #6e7f96;
+  --nh-accent: #e65127;
+  --nh-accent-deep: #c43f1a;
+  --nh-line: rgba(15, 27, 45, 0.11);
+  --nh-line-strong: rgba(15, 27, 45, 0.22);
+  --nh-dark-card: #0f1b2d;
+  --nh-dark-surface: rgba(255, 255, 255, 0.05);
+  --nh-dark-line: rgba(255, 255, 255, 0.14);
+
+  /* Typography */
+  --nh-font-display: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+  --nh-font-serif: 'Instrument Serif', 'Noto Serif SC', serif;
+  --nh-font-sans: 'DM Sans', 'Noto Sans SC', sans-serif;
+  --nh-font-mono: 'JetBrains Mono', monospace;
+
+  /* Spacing & Radii */
+  --nh-radius-sm: 10px;
+  --nh-radius-md: 16px;
+  --nh-radius-xl: 24px;
+  --nh-radius-pill: 999px;
+
+  /* Motion */
+  --nh-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

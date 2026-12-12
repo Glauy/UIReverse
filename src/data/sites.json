@@ -1044,8 +1044,8 @@
     "referenceUrl": "https://provencecreations.nl/",
     "referenceGenre": "Warm Porcelain Architectural Craft & Living Spaces",
     "analyzedAt": "2026-12-10",
-    "productName": "SHUXI Atelier",
-    "productNameZh": "SHUXI 疏溪居所 · 东方温润实木餐厨、石材卫浴与茶室空间设计所",
+    "productName": "Shuxi Millwork",
+    "productNameZh": "疏溪造作 · 细木作与天然石材整装工作室",
     "vertical": "Bespoke Timber Kitchens, Monolithic Stone Baths & Tea Living",
     "verticalZh": "扎根杭州的历久弥新住宅整装设计所：专注北美白橡木定制餐厨、整石雕刻卫浴与和纸光影起居茶室空间",
     "summary": "深度提取并近邻重构 Provence Creations 宁静奢侈空间语法：严格沿用 #FBF9F0 温润象牙瓷白底色、#342715 深咖青铜墨色与优雅高对比过渡衬线体，涵盖居中哲学宣言搭配全宽自然光橡木中岛首屏、三维度「定制餐厨 / 石材卫浴 / 茶室起居」实时切换与木石收口材质色片检视器、无边框私宅实景案例三联展陈、纸质灵感季刊邮寄/杭州展厅预约切换卡，以及精准承袭荷兰原站格式的每周开放时间账簿页脚。",
@@ -1067,6 +1067,255 @@
       "3-discipline spatial explorer with live timber & stone joinery swatches",
       "Print inspiration magazine request & private Hangzhou showroom booking switcher",
       "4-column atelier footer with structured weekly opening-hours ledger"
+    ]
+  },
+  {
+    "slug": "longeva",
+    "referenceName": "Longeva",
+    "referenceUrl": "https://longeva-wbs.webflow.io/",
+    "referenceGenre": "Editorial Kinetic Lab & Telemetry System",
+    "analyzedAt": "2026-12-11",
+    "variantLabel": "发散 01 · 步刻跑步实验室",
+    "variantLabelEn": "Variant 01 · StepLab",
+    "productName": "StepLab Running Biomechanics",
+    "productNameZh": "步刻跑步实验室 · 马拉松跑者三维步态评估与无伤训练",
+    "vertical": "Running Biomechanics & Endurance Performance Lab",
+    "verticalZh": "面向中文业余全马与越野跑者的三维跑步生物力学实验室：结合 300Hz 红外光学动捕、双测力台采样与 90 天步态重塑课表",
+    "summary": "直连剖析 Longeva 实机 DOM/CSS 骨架并结合 Zone-2 跨行业迁移：完整保留原站「顶部通告条 + 毛玻璃悬浮顶栏 + 圆形箭头胶囊钮」「居中声明 + 宽幅主图 + 垂直 1px 竖线分割四栏指标」「顶切摄影 `.program-card` + Spotlight 2×4 清单」「深底粘性堆叠 4 步卡（Step 01 交互微件）」「四条并行水平进度条样本报告 + 重叠头像栈」「深底故事滑块 + 3 卡 + 遮罩无限跑马灯」「全屏背景图 CTA 横幅」全套 UX/UI 设计点；同时将载体转向马拉松跑者生物力学实验室 BUDAO 步态工坊，采用冷冽跑道雪白 #F3F5F8 × 追踪藏青 #0F1B2D × 信号朱红 #E65127 与 Space Grotesk 重标题避免同色趋同。",
+    "summaryEn": "Preserves Longeva's exact DOM/CSS design points—38px announcement bar + frosted header, vertical-divider 4-col telemetry ledger, photo-led .program-card grid, Spotlight 2x4 breakdown, dark #0F1B2D sticky-stacking 4-step deck, 4 simultaneous animated report progress bars + overlapping avatars + quiz banner, dark testimonial slider + gradient-masked marquee, and full-bleed photo CTA—within a cool track alabaster (#F3F5F8) & navy (#0F1B2D) marathon biomechanics lab (BUDAO).",
+    "coverImage": "/src/assets/images/budao_gait_lab_hero_1797024076219.jpg",
+    "previewPath": "/sites/longeva/index.html",
+    "reportPath": "/sites/longeva/analysis-report.md",
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
+    "signatureMoments": [
+      "38px 深色通告条 + 毛玻璃悬浮顶栏 + 1fr 1px 1fr 垂直竖线分割四栏实测指标（1,200+ / 94% / 300Hz / 18%）",
+      "带顶切摄影与角标的三条 90 天项目卡（.program-card）+ 2×4 清单 Spotlight 方案带",
+      "全宽深藏青 #0F1B2D「粘性堆叠 4 步卡片（position: sticky）」及 Step 01 交互采检微件",
+      "Q3 跑者遥测卡同步重绘四条水平动态进度条（GCT / 步频 / 对称度 / VO₂ Max）+ 重叠头像栈",
+      "深底 3 故事滑块 + 遮罩跑马灯 + 对比矩阵 + 2 栏笔记与全屏背景摄影渐变 CTA 横幅"
+    ],
+    "signatureMomentsEn": [
+      "38px announcement ribbon + frosted header + vertical 1px divided 4-col telemetry ledger",
+      "Photo-led .program-card grid + 8-item Spotlight reset breakdown",
+      "Full-bleed dark #0F1B2D sticky-stacking 4-step deck with live Step 01 lab capture toggles",
+      "4 simultaneous animated progress bars (.report-progressbar) + overlapping runner avatars + quiz banner",
+      "Dark testimonial slider + masked marquee + matrix + full-bleed track photo CTA banner"
+    ]
+  },
+  {
+    "slug": "cabino",
+    "referenceName": "Cabino",
+    "referenceUrl": "https://cabino-wbs.framer.website/",
+    "referenceGenre": "Small-Scale Dual-Unit Boutique Waterfront Retreat",
+    "analyzedAt": "2026-12-11",
+    "variantLabel": "发散 01 · 静泊双舟",
+    "variantLabelEn": "Variant 01 · Jingbo",
+    "productName": "Jingbo Canal Boats",
+    "productNameZh": "静泊双舟 · 苏州太湖古运河手造木舟泊宿",
+    "vertical": "Boutique Canal Boathouse & Hinoki Stern-Deck Retreat",
+    "verticalZh": "停泊在苏州太湖古运河芦苇支流的两艘手造青衫柚木客舟（听苇大舟 4 人 / 宿澜小舟 2 人），配铜框圆舷窗、全船地暖、船尾桧木热泡桶与四季明码船价",
+    "summary": "直连提取 Cabino（Framer 线上版本）全部真实空间与交互语法：1)「左粘性文字柱（sticky bottom-aligned）+ 右双列交错竖向图柱」非对称分栏首屏；2) 随滚动逐短语点亮透明度的船主长句（Word Opacity Scrub）；3) 听苇大舟 4 人 / 宿澜小舟 2 人整船堆叠展示卡配多视角内嵌切换；4) 整屏切入 #16324F 深海运河蓝的中段画廊与同屏 3 张半透明磨砂玻璃设施卡（rgba(255,255,255,0.08)）；5) 四季透明算价器、多渠道直订条、Days Out 垂直时间轴与亮琥珀 4.97 高分带。载体则转向苏州吴江古运河双舟泊宿，彻底远离“森林木屋”。",
+    "summaryEn": "Preserves Cabino's real Framer layout grammar: asymmetric 2-col sticky-left + twin staggered photo pillars hero, scroll-triggered phrase opacity reveal, stacked 2-vessel comparison cards with angle pills, full-bleed dark maritime indigo (#16324F) gallery paired beneath 3 frosted glass amenity cards, transparent 4-season direct estimator + booking-channel strip, vertical Days Out timeline, and amber #E6A825 4.97 rating band—reimagined as a Suzhou canal boathouse sanctuary.",
+    "coverImage": "/src/assets/images/jingbo_reed_prow_portrait_1797025157998.jpg",
+    "previewPath": "/sites/cabino/index.html",
+    "reportPath": "/sites/cabino/analysis-report.md",
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
+    "signatureMoments": [
+      "非对称双栏「左粘性文本 + 右双列交错图柱」首屏（晨雾船艏 × 运河泊舟 × 船尾泡池）",
+      "随视口滚动逐短语渐亮透明度的船主长句（Word Opacity Scrub）",
+      "听苇大舟（4人）与宿澜小舟（2人）双席堆叠大卡片及内嵌视角切换钮",
+      "整屏 #16324F 深运河蓝画廊 + 同屏 3 张半透明磨砂玻璃清单卡（rgba(255,255,255,0.08)）",
+      "四季透明船价算价器 + 多渠道直订条 + 垂直时间轴 Days Out（10/15/20/25 分钟水路）"
+    ],
+    "signatureMomentsEn": [
+      "Asymmetric sticky-left text + twin staggered vertical photo pillars hero",
+      "Scroll-linked word/phrase opacity reveal host story",
+      "Dual-vessel stacked cards with inline photo angle pills",
+      "Full-bleed dark #16324F gallery stage + 3 translucent frosted-glass amenity cards",
+      "4-season direct rate calculator + booking channel bar + vertical Days Out timeline"
+    ]
+  },
+  {
+    "slug": "wrapped",
+    "referenceName": "AI Studio Builder Passport",
+    "referenceUrl": "https://aistudio.google.com/wrapped/5441cc80-0786-418f-89fe-8c3f473bf84c",
+    "referenceGenre": "Tactile Leather Passport Annual Year-in-Review on Cutting Mat",
+    "analyzedAt": "2026-12-11",
+    "productName": "YUEJI Passport",
+    "productNameZh": "YUEJI 阅迹护照 · 2026 年度阅读、胶片影展与独立空间集章护照",
+    "vertical": "Annual Reading, Cinema & Indie Space Cultural Passport",
+    "verticalZh": "面向中文文化漫游者与阅读爱好者的沉浸式实体感数字护照：集齐全年书店、胶片影展与手冲咖啡造访印记，一键定制个人机读码与红笔峰值月圆章",
+    "summary": "依据真实截图深度逆向还原 Google AI Studio Builder Passport 的高辨识度实体桌面交互语法，近邻重构为中文文化漫游产品「YUEJI 阅迹护照」：采用带毫米刻度标尺的深森绿切割垫桌面与随风微曳树叶日光投影、顶部悬浮分享胶囊（支持点击切换「签发我的」）、压纹钴蓝马鞍缝线皮革护照封面（含金属点阵徽标与露角明信片贴纸）、双页对开米白档案纸跨页（电光蓝像素抖动头像+珊瑚投影+ICAO 机读编码+12 个月圆形盖章日历及峰值红笔圈标）。",
+    "summaryEn": "Reconstructs Google AI Studio's Builder Passport cutting-mat & leather-passport visual grammar from live screenshots into YUEJI Passport—a tactile Chinese annual reading & indie space passport: featuring a millimeter-ruled forest cutting mat with dappled leaf sunlight shadows, stitched cobalt-leather cover with tucked postcard/stickers, floating view switcher pill, and bound archival two-page spreads pairing dithered halftone portraits + ICAO MRZ with an interactive 12-month circular ink stamp calendar.",
+    "coverImage": "/src/assets/images/yueji_passport_cover.svg",
+    "previewPath": "/sites/wrapped/index.html",
+    "reportPath": "/sites/wrapped/analysis-report.md",
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
+    "signatureMoments": [
+      "深森绿毫米刻度切割垫桌面 + 柔和树叶日光斑驳阴影层 + 顶部极简悬浮共享胶囊条",
+      "压纹钴蓝马鞍缝线皮革封面 + 点阵几何徽标 + 背面探出头来的城市明信片与模切贴纸",
+      "对开米白档案纸跨页：№ 01 像素抖动电光蓝人像证照（配角落裁切线与珊瑚红错位硬投影）+ ICAO 机读代码槽",
+      "3×4 十二个月圆形墨水印章矩阵（可点击浏览月度印记，峰值月配红笔手绘圆圈高亮）",
+      "护照内原生自助签发页：实时填写读友代号/城市/阅读天数并即时重新盖印机读编码"
+    ],
+    "signatureMomentsEn": [
+      "Millimeter-ruled forest cutting mat desk with drifting dappled leaf sunlight & floating top pill",
+      "Stitched cobalt-indigo pebbled leather cover with halftone emblem & tucked souvenir tabs",
+      "Bound archival spread pairing pixel-dithered portrait + coral drop block with live ICAO MRZ strip",
+      "Interactive 12-month circular ink stamp grid with hand-drawn coral marker loop around peak month",
+      "In-booklet custom passport issuer recalculating MRZ metadata & peak stamp live"
+    ]
+  },
+  {
+    "slug": "longeva-hengdu",
+    "referenceName": "Longeva",
+    "referenceUrl": "https://longeva-wbs.webflow.io/",
+    "referenceGenre": "Editorial Diagnostic & Precision Subscription Lab",
+    "analyzedAt": "2026-12-11",
+    "variantLabel": "发散 02 · 衡度顾问",
+    "variantLabelEn": "Variant 02 · Hengdu Advisory",
+    "productName": "Hengdu Advisory",
+    "productNameZh": "衡度顾问 · 独立个人资产体检与家庭财务规划所",
+    "vertical": "Fee-Only Independent Personal Balance-Sheet Audit & Family CFP Planning",
+    "verticalZh": "只向客户收取咨询费、不代销任何理财或保单的独立财务规划所：针对高净值职场人与创业家庭开展 60 项资产体检、保单查重与 90 天现金流配置陪跑",
+    "summary": "作为 Longeva 实机 DOM/CSS 架构的二号发散，严格对齐原站面向 30–50 岁高净值人群「长期私人基线评估 + 一对一专家陪跑」的真实商业信任心智，采用矿物白 #F4F2ED × 暖砂灰 #E9E4D8 × 深松墨绿 #212926 × 哑金铜 #9B7E4E 克制视觉体系与无倾斜中文衬线排版，完整保真 Longeva 全部 12 个区块及原站设计点：包含 38px 开放档期带 + 毛玻璃三段导航 + 两行克制大字宣言与 1px 竖线四栏账簿；贴边合伙人肖像拼卡与 4 栏去框圆标原则；2×4 八项资产体检清单；深松墨绿通栏粘性堆叠 4 步卡（Step 01 内嵌交互检核盒子）；4 条并行动态进度条样本报告与两分钟自测推荐带；深色 2:1 案例滑块与两侧渐隐长者感言跑马灯。",
+    "summaryEn": "Longeva Variant 02 aligned accurately to Longeva's high-trust private advisory buyer audience: fee-only family balance-sheet diagnostics and 90-day CFP planning (Hengdu Advisory) rendered in mineral stone #F4F2ED, warm sand #E9E4D8, deep pine #212926, and matte bronze #9B7E4E with unslanted serif typography and all 12 native Longeva regions preserved.",
+    "coverImage": "/src/assets/images/hengdu_atelier_hero_1797026816972.jpg",
+    "previewPath": "/sites/longeva-hengdu/index.html",
+    "reportPath": "/sites/longeva-hengdu/analysis-report.md",
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
+    "signatureMoments": [
+      "38px 预约档期通告 + 毛玻璃三区导航 + 两行衬线首屏（零斜体中文、无悬空孤字）与 1px 竖线四栏数据账簿",
+      "S2 贴边合伙人肖像拼卡（.hd-about-card）衔接 4 柱去边框圆标承诺带（.hd-values-grid）",
+      "深松墨绿 #212926 通栏粘性 4 步堆叠卡，右图左下嵌浮可交互亮色清单盒（.hd-step-info-box）",
+      "S6 四条并行动态进度条样本报告（可切换两类典型家庭样本）+ 重叠头像栈 + 2 分钟配置诊断横幅",
+      "深色 2:1 客户证言滑块 + 94% 哑金铜背书卡 + 两侧渐隐无限滚动跑马灯"
+    ],
+    "signatureMomentsEn": [
+      "38px announcement bar + frosted 3-zone header + balanced 2-line serif hero + 1px hairline 4-col metrics",
+      "S2 flush-edge partner portrait card paired above 4 borderless circular-icon proof pillars",
+      "Full-bleed #212926 sticky-stacking 4-step deck embedding interactive light .step-info-box checklists",
+      "4 simultaneous animated family ratio bars + overlapping client avatars + inline 2-min diagnostic banner",
+      "Dark 2:1 case study slider + 94% matte-bronze highlight tile + gradient-masked testimonial marquee"
+    ]
+  },
+  {
+    "slug": "cabino-baiya",
+    "referenceName": "Cabino",
+    "referenceUrl": "https://cabino-wbs.framer.website/",
+    "referenceGenre": "Small-Scale Dual-Unit Boutique Waterfront Retreat",
+    "analyzedAt": "2026-12-11",
+    "variantLabel": "发散 02 · 白崖双驻",
+    "variantLabelEn": "Variant 02 · Baiya Caravan",
+    "productName": "Baiya Cliff Caravans",
+    "productNameZh": "白崖双驻 · 威海海岬双座复古银壳房车宿营",
+    "vertical": "Coastal Headland Vintage Aluminum Caravan Sanctuary",
+    "verticalZh": "停驻在威海成山外侧二十亩海岸草甸的两座手造翻新 1974 年拉丝银壳房车（北崖一号 2 人 / 南湾二号 4 人），配 180° 弧形海景窗、全车地暖与雪松木露天热泡桶",
+    "summary": "作为 Cabino 实机语法的二号发散，严守海岸草甸与机械银壳审美（彻底告别山野木屋模板），选用海岬粉笔白 #F4F5F3 × 深海石青灰 #172A38 × 海带琥珀 #C68B3C；完整保留 S1 左粘性文柱+右双列交错竖图柱、S2 随滚动逐词点亮手记、S3 双席单元角标多视角切换、S4+S5 深海石青画廊+三张磨砂半透明车厢配置卡、S6 四季算价器+多渠道直订条、S7 4–24分钟环海日游垂直时间轴及 S8 琥珀 4.96 高分带。",
+    "summaryEn": "Cabino Variant 02 translated to a private Weihai coastal headland hosting two restored aluminum streamliners (Baiya Cliff Caravans), rendered in #F4F5F3 chalk stone, #172A38 deep sea-slate, and #C68B3C amber with all Cabino regions preserved.",
+    "coverImage": "/src/assets/images/baiya_cliff_airstream_hero_1797028648318.jpg",
+    "previewPath": "/sites/cabino-baiya/index.html",
+    "reportPath": "/sites/cabino-baiya/analysis-report.md",
+    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "signatureMoments": [
+      "左粘性文本 + 右双列交错图柱首屏（北崖银壳 × 弧形海窗 × 雪松泡池 × 暮色双车）",
+      "随滚动画布逐词渐亮透明度的主理人海岸手记（Word Opacity Scrub）",
+      "北崖一号（2人）与南湾二号（4人）堆叠对比卡 + 图角视角切换",
+      "整屏切入 #172A38 深海石青画廊 + 三张 rgba(255,255,255,0.08) 磨砂车厢设施卡",
+      "四季崖位直订算价器（连住3晚9折）+ 4–24分钟环海垂直时间轴 + 4.96 琥珀带"
+    ],
+    "signatureMomentsEn": [
+      "Sticky-left narrative paired with staggered vertical caravan photography pillars",
+      "Scroll-linked word opacity reveal coastal caretaker manifesto",
+      "Dual-caravan comparison stack with inline image angle pills",
+      "Full-bleed #172A38 dark gallery stage above 3 translucent frosted-glass amenity cards",
+      "Seasonal direct stay estimator + vertical coastal Days Out timeline + 4.96 amber strip"
+    ]
+  },
+  {
+    "slug": "leafline",
+    "referenceName": "Leafline Studio",
+    "referenceUrl": "https://leafline-studio-wbs.framer.website/",
+    "referenceGenre": "Tactile Subscription Environmental Styling & Care Service",
+    "analyzedAt": "2026-12-11",
+    "productName": "Xitai Aquascapes",
+    "productNameZh": "溪苔水景 · 商业与私宅原生水草生态缸定制与按月托管",
+    "vertical": "Custom Freshwater Aquascapes, Greenhouse Pre-Cycling & Bi-Weekly Maintenance",
+    "verticalZh": "面向办公前台、茶室与都市私宅的原生水草生态缸定制与周期养护托管：免费上门测光承重、温室预养稳定入户、双周换水除藻修枝与鱼草损耗免费补足",
+    "summary": "彻底修正并对齐 Leafline Studio（Framer 线上实机形态与同构业务逻辑）：避开静态画框的逻辑违和感与此前跨站趋同套壳，将“测光定品 + 定期专业养护 + 97% 活体稳定率 + 损耗包换”真实迁移为「溪苔水景 · 原生水草生态缸定制与按月托管」。视觉上严格还原暖麻米 #F4EFE2 包夹固体深松绿 #18341C 的 44px 圆角容器、16% 水波生态线描底纹、顶部居中状态胶囊配居中大字标题、底部三栏（左文案双按钮 / 中央带青柠细框生态缸特写叠左上虚线圆形「状态不佳免费补足」印章 / 右近期交付方图），与毗邻站点形成极高视觉区分度。",
+    "summaryEn": "Rebuilt for strict visual differentiation and Zone-2 product coherence: translates Leafline Studio's living-asset styling & recurring care model into Xitai Aquascapes (custom freshwater planted tanks & bi-weekly algae/water maintenance). Faithfully restores the warm linen (#F4EFE2) framing a solid #18341C deep forest-pine 44px container, subtle vector contour background, centered top headline, center-framed portrait photo overlapped by a dashed circular replacement seal, continuous ✺ marquee, 4 pastel+lime service cards, dark split band, 3 care tiers, 6-district patrol schedule, and 30px chip survey card.",
+    "coverImage": "/src/assets/images/xitai_aquascape_hero_vertical_1797029928701.jpg",
+    "previewPath": "/sites/leafline/index.html",
+    "reportPath": "/sites/leafline/analysis-report.md",
+    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "signatureMoments": [
+      "暖麻米外框包夹 44px 固体深松绿首屏（顶部居中胶囊与两行大字 + 中心框图叠虚线圆形「免费补足」印章）",
+      "连续横向服务跑马灯（水草造景 ✺ 双周换水 ✺ 损耗包补）+ 持证水景师实景修剪图",
+      "四色并排圆角服务卡片矩阵（暖泥灰 / 粉陶 / 薰衣草紫 / 香橼青柠）",
+      "50/50 44px 圆角深松绿承诺带嵌入跑马灯 + 7 天开缸四步时间轴",
+      "初境/盈川/澜庭三档按月维保方案 + 沪杭苏六区水车巡检表 + 空间芯片测光卡"
+    ],
+    "signatureMomentsEn": [
+      "Solid #18341C 44px deep forest hero with centered headline, center photo & dashed circular guarantee seal",
+      "Continuous ✺ service ticker + trained aquascaper pruning portrait with ADA badge",
+      "4-color tactile service grid (putty, blush, lavender & acid lime-citron)",
+      "44px rounded 50/50 deep contrast split band with integrated dark ticker strip",
+      "3-tier aquascape care plans + 6-district weekly route table + 30px chip quote card"
+    ]
+  },
+  {
+    "slug": "freshfold",
+    "referenceName": "Freshfold",
+    "referenceUrl": "https://freshfold-wbs.framer.website/",
+    "referenceGenre": "Modern Neighborhood Pickup Care & Itemized Ledger Service",
+    "analyzedAt": "2026-12-11",
+    "productName": "Rongjie Textile Care",
+    "productNameZh": "绒洁社 · 宠物窝垫、童车安全座椅与大件织物上门精洗",
+    "vertical": "On-Demand Doorstep Pet Bedding, Stroller Fabric & Bulky Household Textile Wash",
+    "verticalZh": "面向养宠与亲子家庭的上门特种织物洗护工坊（零普通衣物与酒店床品重合）：物理分区母婴线与养宠线独立清洗，气旋剥离浮毛并 65℃ 除螨无香送回，配 10 项按件明码账簿",
+    "summary": "100% 对齐 Freshfold（https://freshfold-wbs.framer.website/）实机 DOM 与全套设计点，将养宠及亲子家庭「宠物窝垫、婴儿推车与安全座椅上门精洗」作为天然同构载体：保留 #F6F8F1 浅薄荷灰白画布 × 钴蓝 #264283 × 奶油黄 #FDF58C × 软紫 #9D7ACF，高保真复刻 30px 日光大片首屏底缘满幅泡沫云浪 SVG、右上三头像 4.9/5 黄卡 + 16 瓣花边 6h 贴纸、全站胶囊豁口导眉、6 张带实景顶图与旋转花瓣箭头钮的服务卡片、渐隐遮罩无限跑马灯保障条、物理双仓图左文右分栏、冰蓝+奶油黄配票据点线与条形码双方案卡、01–10 编号明码账簿、钴蓝扇贝浪带下接 1:2 奶油黄+可点开双仓工序实录的非对称 Bento，及旋转花瓣 FAQ 与柠檬黄大图页脚。",
+    "summaryEn": "Full UX/UI parity rebuild of Freshfold translated into Rongjie Care (segregated doorstep wash for pet beds, cat trees, baby strollers, child car seats & down sleeping bags). Preserves the #F6F8F1 sage-tinted light canvas, 30px daylight hero finished with rising soap-foam clouds, 3-avatar butter yellow card & 16-petal scalloped 6h sticker, pill-notch eyebrows, 6 top-photo service cards with rotating lilac flower buttons, masked infinite guarantee marquee, photo-left dual-bay split, perforated barcode pricing cards (#D5DDF6 tint & #FDF58C) + 01-10 ledger, cobalt wave band into a 1:2 interactive Bento reel, 2-col areas split, and rotating FAQ flowers.",
+    "coverImage": "/src/assets/images/rongjie_sunlit_textiles_hero_wide_1797029929979.jpg",
+    "previewPath": "/sites/freshfold/index.html",
+    "reportPath": "/sites/freshfold/analysis-report.md",
+    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "signatureMoments": [
+      "日光大圆角首屏 + 右上三头像黄卡/16 瓣 6h 花边徽章 + 底缘满幅肥皂泡沫云浪 SVG",
+      "6 张带 4:3 实景顶图的服务卡片，右下角配悬停旋转的丁香紫 16 瓣花边箭头钮",
+      "01–04 步骤卡下方衔接左右渐隐遮罩（mask-image）的 28s 无限滚动保障跑马灯",
+      "冰蓝/奶油黄双方案卡内嵌圆点-虚线票据撕口线与条形码 SVG，下接 01–10 编号账簿",
+      "钴蓝扇贝浪带衔接 1:2 非对称 Bento（奶油黄 98.6% 主卡 + 可点开双仓工序的紫色播放卡）及花瓣旋转 FAQ"
+    ],
+    "signatureMomentsEn": [
+      "30px sunlit photo hero with rising #F6F8F1 soap-cloud SVG edge, 3-avatar butter card & scalloped 6h sticker",
+      "6 photo-topped bulky-textile service cards finished with rotating lilac 16-petal flower arrow buttons",
+      "4 pickup step cards above a fade-masked continuous horizontal guarantee marquee ticker",
+      "Perforated dot-line-dot & SVG-barcode pricing cards (#D5DDF6 & #FDF58C) above a filterable 01-10 numbered ledger",
+      "Cobalt scalloped wave band into 1:2 asymmetric interactive Bento reel, 2-col areas split & rotating FAQ petals"
     ]
   }
 ]

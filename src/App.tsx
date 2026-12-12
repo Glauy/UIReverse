@@ -1,4 +1,4 @@
-import {useEffect, useMemo, useState} from 'react';
+import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {
   ArrowUpRight,
   ExternalLink,
@@ -66,6 +66,13 @@ const CATEGORY_MAP: Record<string, Exclude<CategoryId, 'all'>> = {
   northeasttomato: 'spatial',
   ysabella: 'editorial',
   provence: 'spatial',
+  longeva: 'hardware',
+  'longeva-hengdu': 'hardware',
+  cabino: 'spatial',
+  'cabino-baiya': 'spatial',
+  leafline: 'spatial',
+  freshfold: 'spatial',
+  wrapped: 'editorial',
 };
 
 const CATEGORIES: {id: CategoryId; zh: string; en: string}[] = [
@@ -111,11 +118,22 @@ export default function App() {
   const [category, setCategory] = useState<CategoryId>('all');
   const [viewMode, setViewMode] = useState<'gallery' | 'index' | 'design-points'>('gallery');
   const [thumbMode, setThumbMode] = useState<'hero' | 'cover'>('hero');
-  const [activeDetailSite, setActiveDetailSite] = useState<SiteEntry | null>(null);
+  const [activeDetailSite, setActiveDetailSite] = useState<SiteEntry | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const match = window.location.hash.match(/^#site-(.+)$/);
+    if (!match) return null;
+    const slug = decodeURIComponent(match[1]);
+    return SITES.find((s) => s.slug === slug) ?? null;
+  });
   const [activePreview, setActivePreview] = useState<SiteEntry | null>(null);
   const [activeDesignPoint, setActiveDesignPoint] = useState<DesignPointEntry | null>(null);
   const [viewportMode, setViewportMode] = useState<'desktop' | 'mobile'>('desktop');
   const [showGuide, setShowGuide] = useState(false);
+  const [highlightedSlug, setHighlightedSlug] = useState<string | null>(null);
+
+  const savedScrollYRef = useRef<number | null>(null);
+  const returnAnchorSlugRef = useRef<string | null>(null);
+  const pendingRestoreRef = useRef<{scrollY: number | null; slug: string | null} | null>(null);
 
   const isZh = lang === 'zh';
 
@@ -202,9 +220,91 @@ export default function App() {
   }, []);
 
   const openSiteDetail = (site: SiteEntry) => {
+    if (!activeDetailSite) {
+      savedScrollYRef.current = window.scrollY;
+    }
+    returnAnchorSlugRef.current = site.slug;
+    setActiveDesignPoint(null);
+    setHighlightedSlug(null);
     setActiveDetailSite(site);
-    window.scrollTo({top: 0, behavior: 'smooth'});
+
+    const targetHash = `#site-${encodeURIComponent(site.slug)}`;
+    if (window.location.hash !== targetHash) {
+      window.history.pushState({detailSlug: site.slug}, '', targetHash);
+    }
   };
+
+  const closeSiteDetail = (restoreScroll = true, fromPopState = false) => {
+    const slug = activeDetailSite?.slug ?? returnAnchorSlugRef.current;
+    if (restoreScroll) {
+      pendingRestoreRef.current = {
+        scrollY: savedScrollYRef.current,
+        slug,
+      };
+    } else {
+      pendingRestoreRef.current = null;
+    }
+    savedScrollYRef.current = null;
+    setActiveDetailSite(null);
+
+    if (!fromPopState && window.location.hash.startsWith('#site-')) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  };
+
+  // Restore scroll position & card anchor highlight before paint once list re-mounts
+  useLayoutEffect(() => {
+    if (activeDetailSite !== null) {
+      window.scrollTo({top: 0, behavior: 'instant'});
+      return;
+    }
+    if (!pendingRestoreRef.current) return;
+    const {scrollY, slug} = pendingRestoreRef.current;
+    pendingRestoreRef.current = null;
+
+    const anchorEl = slug ? document.getElementById(`site-item-${slug}`) : null;
+    if (scrollY !== null) {
+      window.scrollTo({top: scrollY, behavior: 'instant'});
+      if (anchorEl) {
+        const rect = anchorEl.getBoundingClientRect();
+        const offScreen = rect.bottom < 64 || rect.top > window.innerHeight;
+        if (offScreen) {
+          anchorEl.scrollIntoView({block: 'center', behavior: 'instant'});
+        }
+      }
+    } else if (anchorEl) {
+      anchorEl.scrollIntoView({block: 'center', behavior: 'instant'});
+    }
+
+    if (!slug || !anchorEl) return;
+    setHighlightedSlug(slug);
+    const timer = window.setTimeout(() => setHighlightedSlug(null), 1600);
+    return () => window.clearTimeout(timer);
+  }, [activeDetailSite]);
+
+  // Sync browser native Back / Forward buttons cleanly with detail page & anchor restoration
+  useEffect(() => {
+    const onPopState = () => {
+      const match = window.location.hash.match(/^#site-(.+)$/);
+      if (match) {
+        const slug = decodeURIComponent(match[1]);
+        const found = siteBySlug.get(slug);
+        if (found) {
+          if (!activeDetailSite) {
+            savedScrollYRef.current = window.scrollY;
+          }
+          returnAnchorSlugRef.current = found.slug;
+          setActiveDetailSite(found);
+          return;
+        }
+      }
+      if (activeDetailSite) {
+        closeSiteDetail(true, true);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [activeDetailSite, siteBySlug]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -216,7 +316,7 @@ export default function App() {
         } else if (showGuide) {
           setShowGuide(false);
         } else if (activeDetailSite) {
-          setActiveDetailSite(null);
+          closeSiteDetail(true);
         }
       }
     };
@@ -225,7 +325,7 @@ export default function App() {
   }, [activePreview, activeDesignPoint, showGuide, activeDetailSite]);
 
   const jumpToArchive = (mode: 'gallery' | 'index' | 'design-points') => {
-    setActiveDetailSite(null);
+    closeSiteDetail(false);
     setViewMode(mode);
     const targetId = mode === 'design-points' ? 'design-points' : 'archive';
     setTimeout(() => {
@@ -241,7 +341,11 @@ export default function App() {
           {/* Zone 1: Single-line Wordmark */}
           <a
             href="#top"
-            onClick={() => setActiveDetailSite(null)}
+            onClick={(e) => {
+              e.preventDefault();
+              closeSiteDetail(false);
+              window.scrollTo({top: 0, behavior: 'smooth'});
+            }}
             className="text-lg font-bold tracking-tight text-[var(--ds-ink)] lowercase whitespace-nowrap shrink-0"
           >
             ui-reverse
@@ -369,7 +473,7 @@ export default function App() {
             isZh={isZh}
             siblings={siblingsMap.get(normalizeRefUrl(activeDetailSite.referenceUrl)) ?? []}
             designPoints={designPointsBySite.get(activeDetailSite.slug) ?? []}
-            onBack={() => setActiveDetailSite(null)}
+            onBack={() => closeSiteDetail(true)}
             onOpenPreview={(site) => {
               setViewportMode('desktop');
               setActivePreview(site);
@@ -379,7 +483,7 @@ export default function App() {
               setViewMode('gallery');
               setCategory('all');
               setQuery(normalizeRefUrl(refUrl));
-              setActiveDetailSite(null);
+              closeSiteDetail(false);
               setTimeout(() => {
                 document.getElementById('archive')?.scrollIntoView({behavior: 'smooth'});
               }, 0);
@@ -579,7 +683,15 @@ export default function App() {
                 const vertical = isZh ? site.verticalZh : site.vertical;
 
                 return (
-                  <article key={site.slug} className="group flex flex-col">
+                  <article
+                    key={site.slug}
+                    id={`site-item-${site.slug}`}
+                    className={`group flex scroll-mt-24 flex-col rounded-[var(--ds-radius-frame)] transition-shadow duration-500 ${
+                      highlightedSlug === site.slug
+                        ? 'ring-2 ring-[var(--ds-accent)] ring-offset-8 ring-offset-[var(--ds-canvas)]'
+                        : ''
+                    }`}
+                  >
                     {/* First-Screen Desktop Viewport / Poster Frame */}
                     <button
                       type="button"
@@ -676,7 +788,13 @@ export default function App() {
                     const cat = getCategoryLabel(getSiteCategory(site.slug), isZh);
 
                     return (
-                      <tr key={site.slug} className="transition-colors hover:bg-[var(--ds-surface)]">
+                      <tr
+                        key={site.slug}
+                        id={`site-item-${site.slug}`}
+                        className={`scroll-mt-24 transition-colors hover:bg-[var(--ds-surface)] ${
+                          highlightedSlug === site.slug ? 'bg-[var(--ds-surface)]' : ''
+                        }`}
+                      >
                         <td className="py-3.5 pr-4 font-code text-xs text-[var(--ds-accent)] tabular-nums">
                           {String(idx + 1).padStart(2, '0')}
                         </td>

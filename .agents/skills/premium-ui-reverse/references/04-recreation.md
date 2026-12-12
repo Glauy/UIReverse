@@ -40,23 +40,29 @@ Every high-performing site's layout, slot count, filter axes, and tone grew orga
 
 | Divergence Zone | Definition | Verdict |
 |---|---|---|
-| **Zone 1 · Direct Clone / Reskin** | Same broad & exact product (`Notion → 中文团队笔记`, `UI8 → 中文 Figma UI 套件市场`). | **FORBIDDEN** (no product originality) |
-| **Zone 2 · Isomorphic Adjacent / Specific Sub-Vertical (1–2 degrees away)** | Shares the **same UX workflow gravity, audience sophistication, and buyer/user loop**, while carving out a fresh, concrete vertical niche, medium, or brand positioning (`Notion → 播客/影视分镜制作协同中枢 / 高校科研与阅读第二大脑 / 消费品牌门店企划工作台`, `UI8 → 中文字体排版与品牌包装 3D 样机市集 / 摄影胶片 LUT 与灯光工程库 / 独立游戏立绘与动效片头资产店`, `Daylight → 护眼墨水屏桌面阅读伴侣 / 低蓝光桌面读写灯`, `Good Garms → 东亚本土银盐人像写真与暗房版画选品店`). | **OPTIMAL TARGET** (zero friction, authentic utility) |
-| **Zone 3 · Over-Diverged Leap** | Jumping across unrelated chasms that clash with the layout's lightweight or digital nature (`Notion → 古建木构测绘`, `UI8 → 重型液压机械拟音`, `Daylight → 建筑天窗工程`). Forces stiff terminology into sleek UI frames and fuels an LLM bias toward hardware/architecture/labs. | **AVOID** (breaks form–content fit) |
+| **Zone 1 · Direct Clone / Same-Industry Translation** | Same exact product & industry merely rebranded into Chinese (`Notion → 中文团队笔记`, `UI8 → 中文 Figma 市场`, `Longeva 长寿诊所 → 中文抗衰长寿诊所`, `Cabino 山居木屋 → 莫干山木屋民宿`, `Provence 厨卫定制 → 中文餐厨卫浴工作室`). | **FORBIDDEN** (still feels identical to source!) |
+| **Zone 2 · Isomorphic Adjacent Shift (1–2 degrees cross-industry)** | **Leaves the literal source industry completely**, while transferring the **exact UX loop, emotional rhythm, and visual slots** into a distinct neighboring vertical (`Notion → 影视剧组制片工作台`, `UI8 → 中文字体与包装 3D 样机市集`, `Longeva 诊断+90天干预+样本指标 → 跑者步态运动实验室 / 古典乐器恒温声学养护年保 / 伴侣宠精准鲜食实验室`, `Cabino 双栋包院+四季房价+周边探索 → 江南古运河双船泊宿 / 葡萄园复古露营双位 / 景德镇陶艺驻留双院`, `Provence 空间造作 → 独立书房声学壁柜与光影阅读空间`). | **OPTIMAL TARGET** (fresh domain + zero structural friction) |
+| **Zone 3 · Over-Diverged Leap** | Jumping across unrelated chasms that clash with the layout's lightweight or digital nature (`Notion → 古建木构测绘`, `UI8 → 重型液压机械拟音`). Forces stiff terminology into sleek UI frames and fuels an LLM bias toward hardware/architecture/labs. | **AVOID** (breaks form–content fit) |
 
 ### Anti-Convergence & Industry Audit Check
 
-1. **Audit Existing Catalog First**: If the host repository or workspace already has previous runs (`src/data/sites.json`, `sites/`, `.ui-reverse/`), check recent verticals first so consecutive outputs do **not** cluster in already crowded spaces (especially *architecture/timber restoration, precision metrology, industrial power grids, titanium hardware, or wet labs*).
-2. **Match Reference Temperament & Workflow Topology**:
+1. **Zero Zone-1 Same-Industry Check (硬性换行业自检)**: Before locking a product idea, state `Source Industry` vs `Target Industry`. If both belong to the same category (`Longevity Clinic == Clinic`, `Vacation Cabin == Mountain Homestay`, `Kitchen Carpentry == Kitchen Carpentry`), **REJECT immediately** and shift 1.5 degrees sideways.
+2. **Audit Existing Catalog First**: If the host repository or workspace already has previous runs (`src/data/sites.json`, `sites/`, `.ui-reverse/`), check recent verticals first so consecutive outputs do **not** cluster in already crowded spaces (neither architectural/timber/homestay tropes nor precision/medical clinic tropes).
+3. **Match Reference Temperament & Workflow Topology**:
    - **Workspace / Knowledge / Productivity SaaS** → diverge into an authentic **content/knowledge/team workflow niche** (film & podcast crew pre-production, academic paper & thesis library, indie publishing & comic serialization desk, brand launch & retail pop-up planner, culinary R&D & menu costing workspace).
    - **Digital Design & Creative Marketplace** → stay inside **vibrant digital-creative trades** (CJK display typefaces & packaging mockups, cinema photography LUTs & lighting rigs, 3D apparel patterns & cloth shaders, broadcast motion graphics & podcast packs, digital brush & game UI kits).
-   - **Curated E-Commerce / Lifestyle Brand** → rotate within **relatable high-frequency consumer & cultural goods** (Tea/Pantry/Bakery, Skincare/Fragrance, Apparel/Footwear/Jewelry, Pet Living/Home, Film/Books/Music, Running/Tennis/Cycling, Family/Education, Travel/Events).
-   - **Consumer Hardware / Calm Tech** → keep hardware carriers scaled to **personal, human-scale everyday devices** unless the reference explicitly is industrial infrastructure.
-3. **Zero Forced Gravity Check**: Ask *"Would a designer or product manager immediately feel this product belongs organically inside the reference site's IA and UI slots?"* If it feels bolted on or overly heavy, pick a closer Zone-2 adjacent niche.
+   - **Diagnostic Coaching / Subscription Retainer** → shift away from human clinics into **sport biomechanics, musical instrument luthier care, specialty coffee/tea roasting calibration, pet nutrition programs, or acoustic/lighting studio tuning**.
+   - **Boutique Stay / Experiential Retreat (2-unit / seasonal)** → shift away from generic mountain cabins into **converted canal boathouses, vineyard airstream retreats, potter-in-residence kilns, stargazing desert domes, or sailing charter vessels**.
+   - **Curated E-Commerce / Lifestyle Brand** → rotate across **Tea/Pantry/Bakery, Skincare/Fragrance, Apparel/Footwear/Jewelry, Pet Living, Film/Books/Music, Running/Cycling, Craft Instruments**.
+4. **Domain Mechanics & Metric Stress-Test (物理逻辑与指标自检 — 严禁形神错位)**: List the reference's 3–5 concrete operational mechanics/metrics (e.g., *97% living survival rate + light measurement + pet-safety*, or *48h weekly doorstep laundry bag + per-item transparent ledger*) and verify each one maps **literally and credibly** onto the Zone-2 product:
+   - Never map biological life, humidity/sunlight vitals, or living survival guarantees onto inanimate objects (such as framed prints, furniture, or hardware).
+   - Never map high-frequency weekly household pickup/bag subscriptions onto low-frequency one-off repairs unless the service genuinely solves an ongoing bulky-household chore.
+5. **Batch Cross-Site Differentiation Check (多站点同批防撞脸)**: Whenever dissecting 2+ reference URLs in one turn or adding consecutive cards to a gallery, explicitly verify side-by-side contrast across **Hero Surface Mode**, **Header Topology**, **Primary Hue + Surface Tint**, **Photography Lighting**, and **Target Industry** so adjacent cards cannot resemble templates of one another.
+6. **Zero Forced Gravity Check**: Ask *"Would a designer immediately see BOTH a genuinely new domain AND a natural home for every UI metric, cadence, and visual slot?"*
 
 ### Carrier Definition & Mapping
 
-1. Select a Zone-2 **isomorphic adjacent vertical or sharp sub-domain** that fits the reference's IA rhythm, emotional lightness, and catalog diversity.
+1. Select a Zone-2 **isomorphic adjacent vertical or sharp sub-domain** that passes the Zero Zone-1 Check and fits catalog diversity.
 2. Define:
    - Product name
    - One-sentence positioning
@@ -87,12 +93,20 @@ For every Design Point Region marked **Preserve** or **Adapt**, define:
 
 ---
 
-## Phase 4 — Design Token Foundation (Required)
+## Phase 4 — Design Token Foundation & Anti-Cloned-Canvas Rule (Required)
 
 Before writing UI code, establish a minimal, coherent token set grounded in the **relational proportions** observed in Phase 1.2:
 
-- **Color**: canvas/background, elevated surface, foreground ink, muted text, accent, accent-soft, 1px hairline border
-- **Typography**: brand-new font family pairing aligned to the genre, **relational size scale** (preserving H1-to-body and H2-to-body contrast ratios), weights, line heights, letter-spacing
+- **Color (Polarity Lock + Brand Hue/Tint Rotation)**: Preserve the reference's overall canvas **polarity** (Light Editorial vs. Nocturnal Dark Stage) and contrast calibration, **but actively replace exact brand hues and surface tints**. Never repeat pale cream-beige (`#fbf9f0` / `#f4f0e8` / `#fbf6e9`) verbatim across back-to-back light-polarity builds—rotate naturally across **chalk white, cool alabaster (`#F3F5F8`), mist slate (`#EEF2F4`), crisp stone, or warm clay** paired with fresh ink/accent tones (`e.g. midnight track navy + vermilion`, `canal indigo + ochre`, `espresso plum + olive`) so adjacent gallery cards look unmistakably distinct.
+- **Audience & Trust Temperament Alignment (先懂原站受众与商业定位再发散)**: Before finalizing any Zone-2 vertical, identify the reference site's **exact buyer persona, price tier, and trust mood** (e.g., calm 1-on-1 diagnostic retainer for discerning urban professionals vs. playful community). Never push a serene quiet-luxury UI into contrived lab gimmicks or jarring startup buzzwords—keep the diverged brand genuinely believable for the exact audience mindset.
+- **Anti-Cliché Subject & Photography Guardrail (严禁默认套进“暖木禅意会所风”)**: Never default unrelated verticals (e.g., fitness/sport labs, waterfront retreats, SaaS, medical tech) into warm beige wood-paneled tea rooms or soft Songti poetry photography. Art-direct each site's visuals, material textures, and CJK typographic voice to belong authentically to its own industry.
+- **Anti-Chinese-AI-Typography & Copy Rules (彻底杜绝“一眼 AI 模板味”四宗罪)**:
+  1. **Zero CJK Faux-Italic (`<em>` 不得斜体倾斜汉字)**: Never apply `font-style: italic` to Chinese characters (`无伤步态` / `每一餐鲜食` look machine-tilted and cheap). In Chinese headings, achieve emphasis strictly via upright weight (`400` regular refined Songti/sans) and restrained muted accent color (`font-style: normal`).
+  2. **2-Line Hero Headline & Zero Lone Orphan Character**: Match the reference H1 visual compactness (`8–16 Chinese chars`, balanced intentionally across `1–2` crisp lines—never wrap onto 3 lines with a lone dangling character like `"食。"` or `"间。"`).
+  3. **Authentic Human Copy & Real Brand Naming**: Ban `[PINYIN ALLCAPS] · [XX工坊/食研所]` template naming, ban `[A]不是宿命。用[B]校准[C]。` antithesis formulas, and ban `"专为拒绝……的……打造："` AI sales pitches. Write plain, grounded, restrained founder/advisor prose matching the reference word count.
+  4. **Native Reference Button Precision**: Match the reference button's sleek silhouette and subtle hairline arrow (`10px`) instead of adding bloated filled circular ball badges inside buttons.
+- **Above-the-Fold Fingerprint Balance**: Avoid excessive top padding (`15rem+`) that pushes the hero's signature data ledger or cards below `800px`; ensure each site's structural signature (stat strips, badges, asymmetric framing) is clearly visible in the initial viewport frame.
+- **Typography (Relational Scale + CJK Font Voice Diversity)**: Never default every light-editorial build to `Noto Serif SC` weight 600 bold everywhere. Match font character and **light refined weight (`400`)** where the reference uses quiet luxury (`Instrument Serif` / `Cormorant Garamond` regular 400) while keeping the H1-to-body ratio locked.
 - **Spacing**: base unit and vertical section rhythm matching the reference's breathing room
 - **Radius**: maximum 2–3 levels (keep `0` or crisp hairline where the reference is editorial/borderless)
 - **Shadow**: 0–2 levels (do not add shadows if the reference relies on flat surface contrast)

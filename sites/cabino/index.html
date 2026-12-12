@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>静泊双舟 · 苏州太湖古运河手造木舟泊宿</title>
+    <meta
+      name="description"
+      content="停泊在苏州太湖古运河芦苇支流的两艘手造青衫柚木客舟——听苇大舟（4人）与宿澜小舟（2人），配铜框圆舷窗、全船地暖、船尾露天桧木热泡桶与四季透明直订房价。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Minimal Mist Slate Maritime Header -->
+    <header class="xs-header">
+      <div class="xs-container xs-header-inner">
+        <a href="#top" class="xs-brand">
+          <span class="xs-brand-mark">泊</span>
+          <span>静泊双舟</span>
+        </a>
+
+        <nav class="xs-nav" aria-label="Primary Navigation">
+          <a href="#cabins" data-zh="双船泊位" data-en="The Boats">双船泊位</a>
+          <a href="#gallery" data-zh="船居画片" data-en="The Gallery">船居画片</a>
+          <a href="#amenities" data-zh="舱内风物" data-en="Amenities">舱内风物</a>
+          <a href="#rates" data-zh="四季船价" data-en="Rates">四季船价</a>
+          <a href="#area" data-zh="水路游径" data-en="Days Out">水路游径</a>
+          <a href="#faq" data-zh="登船须知" data-en="FAQs">登船须知</a>
+        </nav>
+
+        <div class="xs-header-right">
+          <a href="tel:051263000188" class="xs-phone-link">0512-6300-0188</a>
+          <button type="button" id="xs-lang-btn" class="xs-btn" style="padding:7px 14px;">EN</button>
+          <button type="button" class="xs-btn xs-btn--pine" data-open-booking="alder" data-zh="预订泊位" data-en="Book a Boat">预订泊位</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- S1: SIGNATURE DESIGN POINT #1 — 2-Col Sticky-Left + Twin Staggered Photo Columns Hero -->
+    <section id="top" class="xs-hero">
+      <div class="xs-container">
+        <div class="xs-hero-split">
+          <!-- Sticky Left Column (Cabino .framer-l2wmg6) -->
+          <div class="xs-hero-sticky">
+            <div class="xs-kicker">
+              <span class="xs-kicker-dot" aria-hidden="true"></span>
+              <span data-zh="苏州吴江 · 太湖古运河支流芦苇水湾" data-en="WUJIANG · TAIHU REED CANAL WATERWAY">苏州吴江 · 太湖古运河支流芦苇水湾</span>
+            </div>
+
+            <h1 class="xs-h1" data-zh="寻一处平静水湾，<br />泊舟住几日。" data-en="Moor somewhere quiet<br /><em>for a while.</em>">
+              寻一处平静水湾，<br />泊舟住几日。
+            </h1>
+
+            <p
+              class="xs-hero-sub"
+              data-zh="独享八百米芦苇水湾私家木栈码头，舱内铺设地暖与茶席，推开船尾舱门三步即是热气升腾的桧木甲板泡桶——四周只有苇风与流水。"
+              data-en="A quiet reed-lined bend on an ancient Suzhou canal: round brass portholes, heated teak deck, and a steaming hinoki stern tub."
+            >
+              独享八百米芦苇水湾私家木栈码头，舱内铺设地暖与茶席，推开船尾舱门三步即是热气升腾的桧木甲板泡桶——四周只有苇风与流水。
+            </p>
+
+            <div class="xs-hero-actions">
+              <button type="button" class="xs-btn xs-btn--pine" data-open-booking="alder" data-zh="预订你的船泊" data-en="Book your stay">预订你的船泊</button>
+              <a href="#cabins" class="xs-btn" data-zh="查看两艘手造客舟" data-en="See the boats">查看两艘手造客舟</a>
+            </div>
+          </div>
+
+          <!-- Right Staggered Twin Photo Pillars (Cabino .framer-7dm201) -->
+          <div class="xs-hero-pillars">
+            <div class="xs-pillar-col">
+              <div class="xs-pillar-card xs-pillar-card--tall">
+                <img
+                  src="/src/assets/images/jingbo_reed_prow_portrait_1797025157998.jpg"
+                  alt="晨雾芦苇荡畔停泊的静泊青衫柚木船艏与黄铜风灯"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.opacity='0.25'"
+                />
+              </div>
+              <div class="xs-pillar-card xs-pillar-card--sq">
+                <img
+                  src="/src/assets/images/jingbo_cabin_berth_interior_1797024075994.jpg"
+                  alt="船舱内贴近水面的铜框圆舷窗与原木卧榻"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.opacity='0.25'"
+                />
+              </div>
+            </div>
+
+            <div class="xs-pillar-col xs-pillar-col--offset">
+              <div class="xs-pillar-card xs-pillar-card--sq">
+                <img
+                  src="/src/assets/images/jingbo_canal_boathouse_hero_1797024076865.jpg"
+                  alt="蓝调时刻运河水面温暖船灯倒影"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.opacity='0.25'"
+                />
+              </div>
+              <div class="xs-pillar-card xs-pillar-card--tall">
+                <img
+                  src="/src/assets/images/jingbo_stern_deck_soak_1797024076694.jpg"
+                  alt="船尾甲板露天桧木热泡桶面向芦苇晨雾河面"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.opacity='0.25'"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="xs-rhythm-strip">
+          <div class="xs-rhythm-item">
+            <span class="xs-rhythm-num">01</span>
+            <span data-zh="整条支流苇湾各自独占，船窗望出去不见邻舟。" data-en="Your own quiet canal bend, no other boats in sight.">整条支流苇湾各自独占，船窗望出去不见邻舟。</span>
+          </div>
+          <div class="xs-rhythm-item">
+            <span class="xs-rhythm-num">02</span>
+            <span data-zh="入暮四点码头管理员顺木栈点亮两盏黄铜风灯。" data-en="Brass hull lanterns lit gently before blue hour.">入暮四点码头管理员顺木栈点亮两盏黄铜风灯。</span>
+          </div>
+          <div class="xs-rhythm-item">
+            <span class="xs-rhythm-num">03</span>
+            <span data-zh="船尾甲板桧木热水桶，几步推门即刻面向河面入汤。" data-en="Hinoki soaking barrel on the stern, steps from your bunk.">船尾甲板桧木热水桶，几步推门即刻面向河面入汤。</span>
+          </div>
+          <div class="xs-rhythm-item">
+            <span class="xs-rhythm-num">04</span>
+            <span data-zh="摇曳水波里自然睡熟，清晨被圆舷窗透入的天光唤醒。" data-en="Sleep to ripples and wake with water reflections.">摇曳水波里自然睡熟，清晨被圆舷窗透入的天光唤醒。</span>
+          </div>
+          <div class="xs-rhythm-item">
+            <span class="xs-rhythm-num">05</span>
+            <span data-zh="跨出跳板踏上岸边木栈，脚下即是桑基鱼塘水路散步道。" data-en="Stepping planks lead straight onto riverside reed trails.">跨出跳板踏上岸边木栈，脚下即是桑基鱼塘水路散步道。</span>
+          </div>
+          <div class="xs-rhythm-item">
+            <span class="xs-rhythm-num">06</span>
+            <span data-zh="晨雾未散时，坐在甲板藤椅手冲一壶热茶看乌篷船。" data-en="Morning tea on deck as wooden skiffs drift past.">晨雾未散时，坐在甲板藤椅手冲一壶热茶看乌篷船。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2: SIGNATURE DESIGN POINT #2 — Scroll Word-by-Word Opacity Reveal Story (Cabino Host Story) -->
+    <section id="hosts" class="xs-story-band">
+      <div class="xs-container xs-story-wrap">
+        <div class="xs-kicker" style="justify-content:center;" data-zh="老周 &amp; 阿禾 · 守岸船主" data-en="LAOZHOU &amp; AHE · YOUR DOCK HOSTS">老周 &amp; 阿禾 · 守岸船主</div>
+        <h2 class="xs-scrub-headline" id="xs-scrub-story">
+          <span class="xs-scrub-word is-lit" data-zh="我们花了" data-en="We ">我们花了</span>
+          <span class="xs-scrub-word is-lit" data-zh="整整两个夏天，" data-en="built both ">整整两个夏天，</span>
+          <span class="xs-scrub-word" data-zh="请来震泽老木船厂的师傅" data-en="wooden vessels ">请来震泽老木船厂的师傅</span>
+          <span class="xs-scrub-word" data-zh="手工打造出这两艘静泊客舟。" data-en="by hand over two summers. ">手工打造出这两艘静泊客舟。</span>
+          <span class="xs-scrub-word" data-zh="大家最初多为船尾桧木热泡而来，" data-en="Come for the stern tub, ">大家最初多为船尾桧木热泡而来，</span>
+          <span class="xs-scrub-word" data-zh="最后真正舍不得离开的，" data-en="stay for how quiet ">最后真正舍不得离开的，</span>
+          <span class="xs-scrub-word" data-zh="却是入夜后水湾里" data-en="it gets along the water ">却是入夜后水湾里</span>
+          <span class="xs-scrub-word" data-zh="连水声都变得轻柔的宁静。" data-en="after dark.">连水声都变得轻柔的宁静。</span>
+        </h2>
+        <a href="#cabins" class="xs-btn" data-zh="了解两艘客舟参数 ↓" data-en="Explore the vessels ↓">了解两艘客舟参数 ↓</a>
+      </div>
+    </section>
+
+    <!-- S3: The Boats Stacked Editorial Comparison Rows -->
+    <section id="cabins" class="xs-section">
+      <div class="xs-container">
+        <div class="xs-sec-head">
+          <div>
+            <div class="xs-kicker" data-zh="两艘停泊手造客舟 · 整船包泊" data-en="THE BOATS · PRIVATE MOORING">两艘停泊手造客舟 · 整船包泊</div>
+            <h2 class="xs-h2" data-zh="挑一艘贴合此行水色的停泊木舟" data-en="Two private vessels, complete solitude.">挑一艘贴合此行水色的停泊木舟</h2>
+          </div>
+          <p class="xs-sec-note" data-zh="整条支流河湾仅停泊这两艘船，各配专属栈桥、独立岸边车位与 100% 私密船尾甲板。" data-en="Each boat owns its private reed bend, shore parking bay, and stern deck—zero shared rooms.">
+            整条支流河湾仅停泊这两艘船，各配专属栈桥、独立岸边车位与 100% 私密船尾甲板。
+          </p>
+        </div>
+
+        <div class="xs-boat-stack">
+          <!-- Vessel 1: 听苇大舟 -->
+          <article class="xs-boat-row">
+            <div class="xs-boat-media">
+              <span class="xs-sleeps-tag" data-zh="可住 4 人 · 家庭 / 好友整船" data-en="Sleeps 4 · Whole Boat">可住 4 人 · 家庭 / 好友整船</span>
+              <img
+                id="xs-img-alder"
+                src="/src/assets/images/jingbo_stern_deck_soak_1797024076694.jpg"
+                alt="听苇大舟船尾桧木泡桶与苇岸水色"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0.25'"
+              />
+              <div class="xs-boat-angle-bar">
+                <button type="button" class="xs-angle-pill is-active" data-vessel="alder" data-src="/src/assets/images/jingbo_stern_deck_soak_1797024076694.jpg" data-zh="船尾桧木池" data-en="Stern Tub">船尾桧木池</button>
+                <button type="button" class="xs-angle-pill" data-vessel="alder" data-src="/src/assets/images/jingbo_canal_boathouse_hero_1797024076865.jpg" data-zh="暮色全船外观" data-en="Exterior">暮色全船外观</button>
+              </div>
+            </div>
+
+            <div class="xs-boat-info">
+              <div>
+                <h3 class="xs-boat-title" data-zh="听苇大舟 · The Reed Barge" data-en="The Reed Barge · 听苇大舟">听苇大舟 · The Reed Barge</h3>
+                <p style="margin:0 0 18px;color:var(--xs-muted);font-size:0.94rem;" data-zh="16 米宽体平底木质客舟，适合家庭四口或挚友同行。拥有前后两间船舱、船木长餐茶桌及船尾露天桧木热泡池。" data-en="16m wide-beam wooden barge with fore &amp; aft cabins, walnut dining table, and private stern hinoki tub.">
+                  16 米宽体平底木质客舟，适合家庭四口或挚友同行。拥有前后两间船舱、船木长餐茶桌及船尾露天桧木热泡池。
+                </p>
+
+                <ul class="xs-spec-list">
+                  <li><span class="xs-spec-key" data-zh="船舱铺位" data-en="Berths">船舱铺位</span><span class="xs-spec-val" data-zh="2 舱（1.8m 主舱 + 双单人上下铺）" data-en="2 cabins (1 queen + twin bunks)">2 舱（1.8m 主舱 + 双单人上下铺）</span></li>
+                  <li><span class="xs-spec-key" data-zh="卫浴与甲板" data-en="Head &amp; Deck">卫浴与甲板</span><span class="xs-spec-val" data-zh="恒温船用淋浴 + 船尾露天桧木热泡桶" data-en="Rain shower + stern hinoki tub">恒温船用淋浴 + 船尾露天桧木热泡桶</span></li>
+                  <li><span class="xs-spec-key" data-zh="船体尺度" data-en="Hull Size">船体尺度</span><span class="xs-spec-val" data-zh="52㎡ 内舱 + 18㎡ 船尾露天甲板" data-en="52 sqm cabin + 18 sqm stern">52㎡ 内舱 + 18㎡ 船尾露天甲板</span></li>
+                  <li><span class="xs-spec-key" data-zh="携犬同行" data-en="Dogs Aboard">携犬同行</span><span class="xs-spec-val" data-zh="欢迎中小型爱犬同行（配甲板护栏）" data-en="Dogs welcome on fenced deck">欢迎中小型爱犬同行（配甲板护栏）</span></li>
+                </ul>
+              </div>
+
+              <div class="xs-cabin-foot">
+                <div class="xs-price-tag">¥1,580 <span>/ 晚起</span></div>
+                <button type="button" class="xs-btn xs-btn--pine" data-open-booking="alder" data-zh="预订听苇大舟" data-en="Book Reed Barge">预订听苇大舟</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Vessel 2: 宿澜小舟 -->
+          <article class="xs-boat-row">
+            <div class="xs-boat-media">
+              <span class="xs-sleeps-tag" data-zh="可住 2 人 · 双人 / 独处水宿艇" data-en="Sleeps 2 · Couples &amp; Solo">可住 2 人 · 双人 / 独处水宿艇</span>
+              <img
+                id="xs-img-loft"
+                src="/src/assets/images/jingbo_cabin_berth_interior_1797024075994.jpg"
+                alt="宿澜小舟铜框双圆舷窗睡榻与河面反光"
+                referrerpolicy="no-referrer"
+                onerror="this.style.opacity='0.25'"
+              />
+              <div class="xs-boat-angle-bar">
+                <button type="button" class="xs-angle-pill is-active" data-vessel="loft" data-src="/src/assets/images/jingbo_cabin_berth_interior_1797024075994.jpg" data-zh="铜框圆舷窗" data-en="Porthole">铜框圆舷窗</button>
+                <button type="button" class="xs-angle-pill" data-vessel="loft" data-src="/src/assets/images/jingbo_reed_prow_portrait_1797025157998.jpg" data-zh="船艏芦苇" data-en="Bow Mooring">船艏芦苇</button>
+              </div>
+            </div>
+
+            <div class="xs-boat-info">
+              <div>
+                <h3 class="xs-boat-title" data-zh="宿澜小舟 · The Ripple Cruiser" data-en="The Ripple Cruiser · 宿澜小舟">宿澜小舟 · The Ripple Cruiser</h3>
+                <p style="margin:0 0 18px;color:var(--xs-muted);font-size:0.94rem;" data-zh="专为两个人或创作者打造的 11 米精巧柚木艇。紧邻水线的铜框双圆舷窗旁铺设亚麻睡榻，推门即可划船进苇巷。" data-en="11m handcrafted cruiser for two with twin brass portholes inches above the reed waterline.">
+                  专为两个人或创作者打造的 11 米精巧柚木艇。紧邻水线的铜框双圆舷窗旁铺设亚麻睡榻，推门即可划船进苇巷。
+                </p>
+
+                <ul class="xs-spec-list">
+                  <li><span class="xs-spec-key" data-zh="船舱铺位" data-en="Berths">船舱铺位</span><span class="xs-spec-val" data-zh="1 通透船主舱（1.8m 水线景观大床）" data-en="1 master berth · queen waterline bed">1 通透船主舱（1.8m 水线景观大床）</span></li>
+                  <li><span class="xs-spec-key" data-zh="卫浴与景观" data-en="Bath &amp; View">卫浴与景观</span><span class="xs-spec-val" data-zh="观苇深泡船浴缸 + 岸边独立茶亭" data-en="Reed-view soaking tub + pier bench">观苇深泡船浴缸 + 岸边独立茶亭</span></li>
+                  <li><span class="xs-spec-key" data-zh="船体尺度" data-en="Hull Size">船体尺度</span><span class="xs-spec-val" data-zh="34㎡ 内舱 + 12㎡ 船首露天水台" data-en="34 sqm cabin + 12 sqm bow terrace">34㎡ 内舱 + 12㎡ 船首露天水台</span></li>
+                  <li><span class="xs-spec-key" data-zh="随船赠礼" data-en="Rowboat">随船赠礼</span><span class="xs-spec-val" data-zh="配备双桨手划木艇一艘漫划支流" data-en="Wooden tender rowboat at the stern">配备双桨手划木艇一艘漫划支流</span></li>
+                </ul>
+              </div>
+
+              <div class="xs-cabin-foot">
+                <div class="xs-price-tag">¥1,280 <span>/ 晚起</span></div>
+                <button type="button" class="xs-btn xs-btn--pine" data-open-booking="loft" data-zh="预订宿澜小舟" data-en="Book Ripple Cruiser">预订宿澜小舟</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: SIGNATURE DESIGN POINT #3 — Full-Bleed Dark Maritime Indigo Band (Gallery + 3 Frosted Glass Amenity Cards) -->
+    <section id="gallery" class="xs-indigo-band">
+      <div class="xs-container">
+        <div class="xs-sec-head">
+          <div>
+            <div class="xs-kicker" data-zh="THE GALLERY · 船居实景画片" data-en="THE GALLERY · INSIDE AND AROUND">THE GALLERY · 船居实景画片</div>
+            <h2 class="xs-h2" data-zh="岸上与水上，每一个晨昏都值得留影" data-en="Waterline mornings and brass-lit evenings.">岸上与水上，每一个晨昏都值得留影</h2>
+          </div>
+
+          <div class="xs-gallery-tabs">
+            <button type="button" class="xs-gal-btn is-active" data-gal-idx="0" data-zh="01 暮色水湾" data-en="01 Canal Dusk">01 暮色水湾</button>
+            <button type="button" class="xs-gal-btn" data-gal-idx="1" data-zh="02 晨雾船艏" data-en="02 Mist Prow">02 晨雾船艏</button>
+            <button type="button" class="xs-gal-btn" data-gal-idx="2" data-zh="03 铜框圆窗" data-en="03 Portholes">03 铜框圆窗</button>
+            <button type="button" class="xs-gal-btn" data-gal-idx="3" data-zh="04 船尾桧木池" data-en="04 Hinoki Tub">04 船尾桧木池</button>
+          </div>
+        </div>
+
+        <div class="xs-gallery-stage">
+          <div class="xs-gallery-frame">
+            <img
+              id="xs-gal-img"
+              src="/src/assets/images/jingbo_canal_boathouse_hero_1797024076865.jpg"
+              alt="船居实景画片"
+              referrerpolicy="no-referrer"
+              onerror="this.style.opacity='0.25'"
+            />
+          </div>
+
+          <div>
+            <div id="xs-gal-counter" style="font-family:var(--xs-font-mono);font-size:0.78rem;color:var(--xs-amber);margin-bottom:10px;">船居画片 1 / 4</div>
+            <h3 id="xs-gal-title" style="margin:0 0 12px;font-family:var(--xs-font-display);font-size:1.6rem;">暮色水湾：静泊芦苇荡边的青衫柚木客舟</h3>
+            <p id="xs-gal-desc" style="margin:0 0 22px;color:rgba(255,255,255,0.78);font-size:0.94rem;">
+              两艘手造木舟各停靠在相距百余米、互不遮挡的芦苇湾私家木栈码头，留足独享水面视野与独立岸上车位。
+            </p>
+            <div style="display:flex;gap:10px;">
+              <button type="button" id="xs-gal-prev" class="xs-gal-btn" data-zh="← 上一张" data-en="← Prev">← 上一张</button>
+              <button type="button" id="xs-gal-next" class="xs-gal-btn" data-zh="下一张 →" data-en="Next →">下一张 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Frosted Translucent Cards inside SAME Dark Indigo Section (Cabino rgba(255,255,255,0.1)) -->
+        <div id="amenities" class="xs-glass-amenities">
+          <div class="xs-kicker" data-zh="WHAT'S ABOARD · 舱内风物与泊宿规范" data-en="WHAT'S ABOARD THE BOATS">WHAT'S ABOARD · 舱内风物与泊宿规范</div>
+          <h2 class="xs-h2" data-zh="全船水暖、手划木艇与生活细件，登船前皆备齐" data-en="Marine craft comfort, ashore and afloat.">全船水暖、手划木艇与生活细件，登船前皆备齐</h2>
+
+          <div class="xs-glass-grid">
+            <article class="xs-glass-card">
+              <h3 data-zh="舱内地暖与船厨" data-en="Inside &amp; Galley">舱内地暖与船厨</h3>
+              <ul>
+                <li><span class="xs-check">✓</span><span data-zh="岸电恒温全舱水循环地暖 + 静音空调" data-en="Shore-power hydronic heated teak floors">岸电恒温全舱水循环地暖 + 静音空调</span></li>
+                <li><span class="xs-check">✓</span><span data-zh="铜框密封圆舷窗 + 防蚊纱窗与 5G 专线" data-en="Brass portholes with screens &amp; 5G Wi-Fi">铜框密封圆舷窗 + 防蚊纱窗与 5G 专线</span></li>
+                <li><span class="xs-check">✓</span><span data-zh="双口船用电磁灶、冰箱及洞庭碧螺春茶具" data-en="Induction galley, fridge &amp; Biluochun tea set">双口船用电磁灶、冰箱及洞庭碧螺春茶具</span></li>
+                <li><span class="xs-check">✓</span><span data-zh="无氯长绒棉船寝床品与厚亚麻甲板浴袍" data-en="Washed organic cotton bedding &amp; deck robes">无氯长绒棉船寝床品与厚亚麻甲板浴袍</span></li>
+              </ul>
+            </article>
+
+            <article class="xs-glass-card">
+              <h3 data-zh="船尾泡池与岸上码头" data-en="Stern Deck &amp; Shore">船尾泡池与岸上码头</h3>
+              <ul>
+                <li><span class="xs-check">✓</span><span data-zh="船尾露天日本桧木热泡桶（一客一换水）" data-en="Private stern-deck hinoki soaking barrel">船尾露天日本桧木热泡桶（一客一换水）</span></li>
+                <li><span class="xs-check">✓</span><span data-zh="岸边专属砾石车位 + 慢充桩（步行 30 米）" data-en="Private shore bay + EV charger 30m away">岸边专属砾石车位 + 慢充桩（步行 30 米）</span></li>
+                <li><span class="xs-check">✓</span><span data-zh="随船配手划木桨小艇与儿童救生背心" data-en="Wooden tender rowboat &amp; safety vests">随船配手划木艇与儿童救生背心</span></li>
+                <li><span class="xs-check">✓</span><span data-zh="可预订清晨手剥鸡头米或太湖鱼鲜船锅" data-en="Optional canal breakfast &amp; hotpot delivery">可预订清晨手剥鸡头米或太湖鱼鲜船锅</span></li>
+              </ul>
+            </article>
+
+            <article class="xs-glass-card">
+              <h3 data-zh="泊船规律与安全" data-en="Good to Know">泊船规律与安全</h3>
+              <ul>
+                <li><span class="xs-check">✓</span><span data-zh="支流静水浅湾锚泊，无风浪晃动不晕船" data-en="Sheltered calm reed bend—zero seasickness">支流静水浅湾锚泊，无风浪晃动不晕船</span></li>
+                <li><span class="xs-check">✓</span><span data-zh="登船 15:00 后 / 离船 11:30 前（扫码自助登船）" data-en="Boarding 3 PM · Departure 11:30 AM">登船 15:00 后 / 离船 11:30 前（扫码自助登船）</span></li>
+                <li><span class="xs-check">✓</span><span data-zh="「听苇大舟」欢迎中小型爱犬一同登船" data-en="Dogs welcome aboard The Reed Barge">「听苇大舟」欢迎中小型爱犬一同登船</span></li>
+                <li><span class="xs-check">✓</span><span data-zh="晚 22:00 – 晨 08:00 为水湾静泊安静时段" data-en="Quiet water hours: 10 PM – 8 AM">晚 22:00 – 晨 08:00 为水湾静泊安静时段</span></li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: Transparent 4-Season Rates + Live Calculator + Choose Where to Book -->
+    <section id="rates" class="xs-section">
+      <div class="xs-container">
+        <div class="xs-rates-box">
+          <div class="xs-sec-head" style="margin-bottom:20px;">
+            <div>
+              <div class="xs-kicker" data-zh="RATES · 四季明码船宿价目" data-en="TRANSPARENT SEASONAL RATES">RATES · 四季明码船宿价目</div>
+              <h2 class="xs-h2" data-zh="整船按晚明码计价，出发前确认最终总价" data-en="Whole vessel per night. Final total shown cleanly.">整船按晚明码计价，出发前确认最终总价</h2>
+            </div>
+          </div>
+
+          <div class="xs-rates-table-wrap">
+            <table class="xs-rates-table">
+              <thead>
+                <tr>
+                  <th data-zh="水乡季节" data-en="Season">水乡季节</th>
+                  <th data-zh="覆盖月份" data-en="Months">覆盖月份</th>
+                  <th data-zh="听苇大舟 (4人)" data-en="Reed Barge (4p)">听苇大舟 (4人)</th>
+                  <th data-zh="宿澜小舟 (2人)" data-en="Ripple Cruiser (2p)">宿澜小舟 (2人)</th>
+                  <th data-zh="最少连泊" data-en="Min Stay">最少连泊</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong data-zh="冬日苇雪季" data-en="Winter Reeds">冬日苇雪季</strong></td>
+                  <td data-zh="12 月 – 次年 2 月" data-en="Dec – Feb">12 月 – 次年 2 月</td>
+                  <td><strong>¥1,580</strong> / 晚</td>
+                  <td><strong>¥1,280</strong> / 晚</td>
+                  <td data-zh="2 晚" data-en="2 nights">2 晚</td>
+                </tr>
+                <tr>
+                  <td><strong data-zh="春秋菜花菱角季" data-en="Spring &amp; Autumn">春秋菜花菱角季</strong></td>
+                  <td data-zh="3–5 月、9–11 月" data-en="Mar–May, Sep–Nov">3–5 月、9–11 月</td>
+                  <td><strong>¥1,880</strong> / 晚</td>
+                  <td><strong>¥1,480</strong> / 晚</td>
+                  <td data-zh="2 晚" data-en="2 nights">2 晚</td>
+                </tr>
+                <tr>
+                  <td><strong data-zh="盛夏荷风夜划季" data-en="Summer Lotus">盛夏荷风夜划季</strong></td>
+                  <td data-zh="6 月 – 8 月" data-en="Jun – Aug">6 月 – 8 月</td>
+                  <td><strong>¥1,680</strong> / 晚</td>
+                  <td><strong>¥1,380</strong> / 晚</td>
+                  <td data-zh="2 晚" data-en="2 nights">2 晚</td>
+                </tr>
+                <tr>
+                  <td><strong data-zh="春节与法定小长假" data-en="Holidays">春节与法定小长假</strong></td>
+                  <td data-zh="清明 / 五一 / 国庆 / 春节" data-en="Public Holidays">清明 / 五一 / 国庆 / 春节</td>
+                  <td><strong>¥2,480</strong> / 晚</td>
+                  <td><strong>¥1,880</strong> / 晚</td>
+                  <td data-zh="3 晚" data-en="3 nights">3 晚</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:14px 24px;margin-top:14px;font-size:0.84rem;color:var(--xs-muted);">
+            <span data-zh="• 每次航宿一次性船舱布草清洁整理费 ¥200" data-en="• ¥200 one-time cabin cleaning">• 每次航宿一次性船舱布草清洁整理费 ¥200</span>
+            <span data-zh="• 携犬同行甲板消杀 ¥160/晚（仅限听苇大舟）" data-en="• ¥160/night dog sanitization">• 携犬同行甲板消杀 ¥160/晚（仅限听苇大舟）</span>
+            <span data-zh="• 登船前 14 天取消全额原路退还" data-en="• Free cancellation up to 14 days prior">• 登船前 14 天取消全额原路退还</span>
+          </div>
+
+          <div class="xs-estimator">
+            <div class="xs-est-controls">
+              <select id="xs-est-cabin" class="xs-est-select" aria-label="选择客舟">
+                <option value="alder">听苇大舟（可住 4 人）</option>
+                <option value="loft">宿澜小舟（可住 2 人）</option>
+              </select>
+              <select id="xs-est-season" class="xs-est-select" aria-label="选择季节">
+                <option value="spring">春秋菜花菱角季</option>
+                <option value="winter">冬日苇雪季</option>
+                <option value="summer">盛夏荷风季</option>
+                <option value="holiday">法定小长假</option>
+              </select>
+              <label style="font-size:0.86rem;display:inline-flex;align-items:center;gap:6px;">
+                <span data-zh="晚数" data-en="Nights">晚数</span>
+                <input id="xs-est-nights" class="xs-est-input" type="number" min="2" max="14" value="2" style="width:68px;" />
+              </label>
+              <label style="font-size:0.86rem;display:inline-flex;align-items:center;gap:6px;">
+                <input id="xs-est-dog" type="checkbox" />
+                <span data-zh="携爱犬登船" data-en="Bring dog">携爱犬登船</span>
+              </label>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+              <div>
+                <div id="xs-est-total" class="xs-est-result">¥3,960</div>
+                <span id="xs-est-breakdown" style="font-size:0.8rem;color:var(--xs-muted);">¥1,880 × 2 晚 + ¥200 离船清洁</span>
+              </div>
+              <button type="button" class="xs-btn xs-btn--pine" data-open-booking="alder" data-zh="立即锁位直订" data-en="Reserve Berth">立即锁位直订</button>
+            </div>
+          </div>
+
+          <!-- Cabino "Choose where to book" Multi-Channel Strip -->
+          <div class="xs-channels-bar">
+            <strong style="font-family:var(--xs-font-display);font-size:1.05rem;" data-zh="选择你的泊位预订方式" data-en="Choose where to book">选择你的泊位预订方式</strong>
+            <div class="xs-channel-links">
+              <button type="button" class="xs-channel-pill xs-channel-pill--gold" data-open-booking="alder" data-zh="官网直订（免平台佣金）" data-en="Book Direct">官网直订（免平台佣金）</button>
+              <button type="button" class="xs-channel-pill" data-open-booking="alder">小红书 · 静泊双舟</button>
+              <button type="button" class="xs-channel-pill" data-open-booking="loft">携程高端民宿</button>
+              <a href="tel:051263000188" class="xs-channel-pill">致电 0512-6300-0188</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: SIGNATURE DESIGN POINT #4 — Days Out Vertical Timeline + Getting Here Distance Ledger -->
+    <section id="area" class="xs-section" style="padding-top:16px;">
+      <div class="xs-container">
+        <div class="xs-sec-head">
+          <div>
+            <div class="xs-kicker" data-zh="DAYS OUT · 船边水路游径" data-en="DAYS OUT FROM THE PIER">DAYS OUT · 船边水路游径</div>
+            <h2 class="xs-h2" data-zh="纸质水乡路书与划桨指南，已放好在舱桌" data-en="Waterway logbook and local markets from your gangplank.">纸质水乡路书与划桨指南，已放好在舱桌</h2>
+          </div>
+        </div>
+
+        <div class="xs-area-grid">
+          <div class="xs-timeline">
+            <article class="xs-timeline-item">
+              <span class="xs-day-time">10 MIN · 随船木艇漫划</span>
+              <h3 style="margin:0 0 6px;font-family:var(--xs-font-display);font-size:1.2rem;" data-zh="苇荡白鹭湾手划环线" data-en="Reed Heron Cove Rowboat Loop">苇荡白鹭湾手划环线</h3>
+              <p style="margin:0;color:var(--xs-muted);font-size:0.9rem;" data-zh="解开随船小木艇，顺支流向北轻划穿过两米高的芦苇巷，傍晚常有成群白鹭贴水掠过。" data-en="Paddle the wooden tender north through calm reed alleys where egrets roost before dusk.">解开随船小木艇，顺支流向北轻划穿过两米高的芦苇巷，傍晚常有成群白鹭贴水掠过。</p>
+            </article>
+
+            <article class="xs-timeline-item">
+              <span class="xs-day-time">15 MIN · 岸上老单车</span>
+              <h3 style="margin:0 0 6px;font-family:var(--xs-font-display);font-size:1.2rem;" data-zh="同里晨间早茶摊与水市" data-en="Morning Canal Market &amp; Tea Stall">同里晨间早茶摊与水市</h3>
+              <p style="margin:0;color:var(--xs-muted);font-size:0.9rem;" data-zh="清晨七点骑上码头的单车沿桑基河堤去镇口喝碗熏豆茶，顺便买刚剥好的带水红菱角。" data-en="Cycle along mulberry dikes at 7 AM for smoked-soybean tea and fresh water caltrops.">清晨七点骑上码头的单车沿桑基河堤去镇口喝碗熏豆茶，顺便买刚剥好的带水红菱角。</p>
+            </article>
+
+            <article class="xs-timeline-item">
+              <span class="xs-day-time">20 MIN · 临湖驾车</span>
+              <h3 style="margin:0 0 6px;font-family:var(--xs-font-display);font-size:1.2rem;" data-zh="太湖东山环湖落日堤道" data-en="East Taihu Citrus Causeway">太湖东山环湖落日堤道</h3>
+              <p style="margin:0;color:var(--xs-muted);font-size:0.9rem;" data-zh="沿橘林石堤直开进太湖最静的南岸弯角，十月可以现摘满框脆甜洞庭红橘带回船上。" data-en="Cruise the lakeside citrus road above Lake Taihu, best in crisp autumn harvest dusk.">沿橘林石堤直开进太湖最静的南岸弯角，十月可以现摘满框脆甜洞庭红橘带回船上。</p>
+            </article>
+
+            <article class="xs-timeline-item">
+              <span class="xs-day-time">25 MIN · 水乡古桥漫步</span>
+              <h3 style="margin:0 0 6px;font-family:var(--xs-font-display);font-size:1.2rem;" data-zh="震泽桑蚕古桥与老木船作坊" data-en="Zhenze Silk Bridges &amp; Boatyard">震泽桑蚕古桥与老木船作坊</h3>
+              <p style="margin:0;color:var(--xs-muted);font-size:0.9rem;" data-zh="绕过嘈杂商业街直抵禹迹桥头，探访当年给我们两条舟修整柚木龙骨的老木工坊。" data-en="Skip tourist streets and visit the riverside shipwrights who refitted our teak hulls.">绕过嘈杂商业街直抵禹迹桥头，探访当年给我们两条舟修整柚木龙骨的老木工坊。</p>
+            </article>
+          </div>
+
+          <aside class="xs-getting-box">
+            <div class="xs-kicker" data-zh="GETTING HERE · 抵泊路线" data-en="GETTING HERE">GETTING HERE · 抵泊路线</div>
+            <h3 style="margin:0 0 12px;font-family:var(--xs-font-display);font-size:1.45rem;" data-zh="苏州吴江七都苇湾 18 号木栈码头" data-en="No. 18 Reed Pier, Wujiang, Suzhou">苏州吴江七都苇湾 18 号木栈码头</h3>
+            <p style="margin:0 0 20px;color:var(--xs-muted);font-size:0.88rem;" data-zh="最后三百米为平坦青石碎石堤路，轿车、电车均可直抵船边私家车位并连接慢充。" data-en="The final 300 m gravel dike is smooth for all sedans; EV shore charger right beside your slip.">
+              最后三百米为平坦青石碎石堤路，轿车、电车均可直抵船边私家车位并连接慢充。
+            </p>
+            <div class="xs-dist-row"><span>震泽古镇早市</span><strong>6 分钟</strong></div>
+            <div class="xs-dist-row"><span>同里湿地栈道</span><strong>15 分钟</strong></div>
+            <div class="xs-dist-row"><span>沪苏湖高铁苏州南站</span><strong>35 分钟</strong></div>
+            <div class="xs-dist-row" style="border-bottom:0;"><span>上海虹桥枢纽自驾</span><strong>1 小时 15 分</strong></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: Amber Rating Score Highlight + 3 Guest Reviews + FAQs -->
+    <section class="xs-section" style="padding-top:10px;">
+      <div class="xs-container">
+        <div class="xs-review-score-banner">
+          <div>
+            <div style="font-family:var(--xs-font-mono);font-size:0.74rem;letter-spacing:0.08em;">GUEST REVIEWS · SUPERHOST SINCE 2022</div>
+            <div class="xs-score-num">4.97 <span style="font-size:0.42em;font-weight:500;">/ 5.0 · 来自 186 组真实泊宿船客评分</span></div>
+          </div>
+          <a href="#cabins" class="xs-btn xs-btn--pine" data-zh="查看两艘停泊客舟" data-en="Explore the boats">查看两艘停泊客舟</a>
+        </div>
+
+        <div class="xs-reviews-grid">
+          <article class="xs-review-card">
+            <p style="margin:0;color:var(--xs-ink);font-size:0.94rem;" data-zh="“每晚在船尾桧木泡池里看芦苇晃动、几乎没离开过水湾半步。这是近几年过得最松弛的四天。”" data-en="“We soaked in the stern hinoki tub every night watching the reeds sway. Quietest four days in years.”">
+              “每晚在船尾桧木泡池里看芦苇晃动、几乎没离开过水湾半步。这是近几年过得最松弛的四天。”
+            </p>
+            <div style="font-size:0.82rem;color:var(--xs-muted);border-top:1px solid var(--xs-line);padding-top:12px;">
+              <strong style="color:var(--xs-pine);">林小姐</strong> · 上海 · 听苇大舟
+            </div>
+          </article>
+
+          <article class="xs-review-card">
+            <p style="margin:0;color:var(--xs-ink);font-size:0.94rem;" data-zh="“船舱地暖足得赤脚走也没事，老周清早悄悄在跳板旁放了温热酒酿饼，家里的柯基在甲板上玩得舍不得走。”" data-en="“Heated floors felt great barefoot, fresh breakfast awaited on the gangplank, and our corgi adored the stern deck.”">
+              “船舱地暖足得赤脚走也没事，老周清早悄悄在跳板旁放了温热酒酿饼，家里的柯基在甲板上玩得舍不得走。”
+            </p>
+            <div style="font-size:0.82rem;color:var(--xs-muted);border-top:1px solid var(--xs-line);padding-top:12px;">
+              <strong style="color:var(--xs-pine);">周先生一家</strong> · 杭州 · 听苇大舟
+            </div>
+          </article>
+
+          <article class="xs-review-card">
+            <p style="margin:0;color:var(--xs-ink);font-size:0.94rem;" data-zh="“光是为了清晨躺在铜框圆舷窗边上看天光和水波晃进舱顶就值回票价，回来直接续订了春天档期。”" data-en="“Waking beneath the brass waterline portholes alone is unforgettable. Already booked again for spring.”">
+              “光是为了清晨躺在铜框圆舷窗边上看天光和水波晃进舱顶就值回票价，回来直接续订了春天档期。”
+            </p>
+            <div style="font-size:0.82rem;color:var(--xs-muted);border-top:1px solid var(--xs-line);padding-top:12px;">
+              <strong style="color:var(--xs-pine);">苏苏 &amp; 阿澈</strong> · 南京 · 宿澜小舟
+            </div>
+          </article>
+        </div>
+
+        <div id="faq" style="margin-top:68px;max-width:860px;">
+          <div class="xs-kicker" data-zh="BEFORE YOU BOARD · 登船常见问答" data-en="FAQS · BEFORE YOU BOOK">BEFORE YOU BOARD · 登船常见问答</div>
+          <h2 class="xs-h2" data-zh="出发前还有疑问？这里通常已为你写清" data-en="Still unsure? Everything we answer most often.">出发前还有疑问？这里通常已为你写清</h2>
+
+          <div class="xs-faq-list">
+            <article class="xs-faq-item is-open">
+              <button type="button" class="xs-faq-btn"><span data-zh="睡在船上会晃或者晕船吗？" data-en="Do the boats rock or cause seasickness?">睡在船上会晃或者晕船吗？</span><span>+</span></button>
+              <div class="xs-faq-panel"><div class="xs-faq-inner"><p data-zh="两艘木舟均锚泊在三面芦苇围合的死水浅湾内并多点钢缆硬固定于木桩，风波几乎为零，完全没有游船晃动，平时易晕车晕船客人均可安心安睡。" data-en="Both boats sit in a calm dead-end reed cove moored tightly to fixed pilings—virtually zero wave sway.">两艘木舟均锚泊在三面芦苇围合的死水浅湾内并多点钢缆硬固定于木桩，风波几乎为零，完全没有游船晃动，平时易晕车晕船客人均可安心安睡。</p></div></div>
+            </article>
+            <article class="xs-faq-item">
+              <button type="button" class="xs-faq-btn"><span data-zh="船尾桧木热泡桶包含在船宿费用里吗？" data-en="Is the stern hinoki hot-soak tub included?">船尾桧木热泡桶包含在船宿费用里吗？</span><span>+</span></button>
+              <div class="xs-faq-panel"><div class="xs-faq-inner"><p data-zh="完全免费包含。每批客人登船前均由守岸管家彻底刷洗并注入 41°C 循环净水，入夜泡汤不限次也不另收费。" data-en="Yes—completely included, scrubbed fresh and heated before every guest arrival.">完全免费包含。每批客人登船前均由守岸管家彻底刷洗并注入 41°C 循环净水，入夜泡汤不限次也不另收费。</p></div></div>
+            </article>
+            <article class="xs-faq-item">
+              <button type="button" class="xs-faq-btn"><span data-zh="退改与登船时间怎么安排？" data-en="Check-in time and cancellation terms?">退改与登船时间怎么安排？</span><span>+</span></button>
+              <div class="xs-faq-panel"><div class="xs-faq-inner"><p data-zh="15:00 后扫码自助通过岸边跳板登船，11:30 前离船；登船前 14 天取消全额无损退款。" data-en="Self check-in from 3:00 PM, check-out by 11:30 AM; free cancellation up to 14 days prior.">15:00 后扫码自助通过岸边跳板登船，11:30 前离船；登船前 14 天取消全额无损退款。</p></div></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="xs-footer">
+      <div class="xs-container">
+        <div class="xs-footer-grid">
+          <div>
+            <div style="font-family:var(--xs-font-display);font-weight:700;font-size:1.5rem;margin-bottom:10px;">JINGBO · 静泊双舟</div>
+            <p class="xs-footer-muted" data-zh="苏州吴江七都古运河苇湾 18 号码头 · 仅此两艘手造静态泊宿木舟" data-en="Wujiang Taihu Reed Waterway · Two Handcrafted Moored Vessels">苏州吴江七都古运河苇湾 18 号码头 · 仅此两艘手造静态泊宿木舟</p>
+          </div>
+          <div>
+            <strong style="display:block;margin-bottom:10px;" data-zh="守岸联系" data-en="Dock Contact">守岸联系</strong>
+            <div class="xs-footer-muted">0512-6300-0188<br />dock@jingboboats.cn</div>
+          </div>
+          <div>
+            <strong style="display:block;margin-bottom:10px;" data-zh="船型" data-en="Vessels">船型</strong>
+            <div class="xs-footer-muted">听苇大舟（4 人）<br />宿澜小舟（2 人）</div>
+          </div>
+          <div>
+            <strong style="display:block;margin-bottom:10px;" data-zh="泊宿备案" data-en="Permit">泊宿备案</strong>
+            <div class="xs-footer-muted">© 2026 JINGBO CANAL BOATS<br />苏吴特种水上泊宿备案</div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div id="xs-booking-modal" class="xs-modal-backdrop" hidden>
+      <div class="xs-modal" role="dialog" aria-modal="true">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="font-family:var(--xs-font-display);font-size:1.3rem;" data-zh="官网直订码头档期（免佣金）" data-en="Direct Mooring Inquiry">官网直订码头档期（免佣金）</strong>
+          <button type="button" id="xs-close-modal" class="xs-btn" style="padding:4px 12px;">✕</button>
+        </div>
+        <form id="xs-booking-form" style="display:grid;gap:12px;">
+          <select id="xs-modal-cabin" class="xs-est-select">
+            <option value="alder">听苇大舟 · The Reed Barge (4p)</option>
+            <option value="loft">宿澜小舟 · The Ripple Cruiser (2p)</option>
+          </select>
+          <input type="text" required placeholder="计划登船日期与人数（如：10.18-10.20 两晚 · 3人）" style="padding:11px 13px;border-radius:8px;border:1px solid var(--xs-line-strong);" />
+          <input type="text" required placeholder="联系手机或微信号" style="padding:11px 13px;border-radius:8px;border:1px solid var(--xs-line-strong);" />
+          <button type="submit" class="xs-btn xs-btn--pine" data-zh="提交并等待老周确认泊位" data-en="Request Mooring Hold">提交并等待老周确认泊位</button>
+          <p id="xs-modal-status" style="margin:0;font-size:0.84rem;color:var(--xs-pine);" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
