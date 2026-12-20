@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CELESTIA XL · 星绘模型引擎与二次元视觉配方库</title>
+  <meta name="description" content="面向漫画主笔、独立游戏美术与轻小说插画师的二次元绘图模型引擎、权重谱系与可复刻提示词蓝图平台。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S0: Non-blocking Cosmic Promo Strip (replaces reference's blocking modal) -->
+  <div class="promo-strip">
+    <a href="#studio">
+      <svg class="spark-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+      </svg>
+      <span data-i18n="promo">全新发布：在星绘引擎中训练你的专属画风 LoRA 与 v3.6 权重配方 →</span>
+    </a>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark" aria-label="CELESTIA XL">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M14.5 3.5A8.5 8.5 0 1 0 20.5 17A7 7 0 1 1 14.5 3.5Z" fill="#f8fafc" />
+          <path d="M18 3L19.1 6.4L22.5 7.5L19.1 8.6L18 12L16.9 8.6L13.5 7.5L16.9 6.4L18 3Z" fill="#60a5fa" />
+        </svg>
+        <span>CELESTIA XL</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#showcase" data-i18n="nav_showcase">配方展厅</a></li>
+        <li><a href="#studio" data-i18n="nav_studio">交互工作台</a></li>
+        <li><a href="#taxonomy" data-i18n="nav_taxonomy">模型谱系</a></li>
+        <li><a href="#gallery" data-i18n="nav_gallery">星群画廊</a></li>
+        <li><a href="#timeline" data-i18n="nav_timeline">演化轨迹</a></li>
+        <li><a href="#pricing" data-i18n="nav_pricing">算力方案</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="lang-toggle lang-toggle-desktop" id="langToggle" aria-label="Switch language">EN / 中文</button>
+        <a href="#pricing" class="btn-lime" data-i18n="nav_cta">立即试用</a>
+        <button type="button" class="nav-menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile menu">
+    <a href="#showcase" data-i18n="nav_showcase">配方展厅</a>
+    <a href="#studio" data-i18n="nav_studio">交互工作台</a>
+    <a href="#taxonomy" data-i18n="nav_taxonomy">模型谱系</a>
+    <a href="#gallery" data-i18n="nav_gallery">星群画廊</a>
+    <a href="#timeline" data-i18n="nav_timeline">演化轨迹</a>
+    <a href="#pricing" data-i18n="nav_pricing">算力方案</a>
+    <button type="button" class="lang-toggle" id="langToggleMobile">EN / 中文</button>
+  </nav>
+
+  <main id="top">
+    <!-- S1: Full-Bleed Multi-Panel Artwork Mosaic Hero (zero watermark local assets) -->
+    <section class="hero-section">
+      <div class="hero-frame">
+        <div class="hero-mosaic" aria-hidden="true">
+          <div class="mosaic-tile span-v">
+            <img src="/src/assets/images/celestia_art_12.jpg" alt="青色竹林水珠" referrerpolicy="no-referrer" onerror="this.style.opacity='0.15'" />
+          </div>
+          <div class="mosaic-tile">
+            <img src="/src/assets/images/celestia_art_07.jpg" alt="蓝影少女" referrerpolicy="no-referrer" onerror="this.style.opacity='0.15'" />
+          </div>
+          <div class="mosaic-tile">
+            <img src="/src/assets/images/celestia_art_09.jpg" alt="靛蓝教室角色" referrerpolicy="no-referrer" onerror="this.style.opacity='0.15'" />
+          </div>
+          <div class="mosaic-tile">
+            <img src="/src/assets/images/celestia_art_03.jpg" alt="红青速度线漫绘" referrerpolicy="no-referrer" onerror="this.style.opacity='0.15'" />
+          </div>
+          <div class="mosaic-tile hide-sm">
+            <img src="/src/assets/images/celestia_art_14.jpg" alt="晴空屋顶少年" referrerpolicy="no-referrer" onerror="this.style.opacity='0.15'" />
+          </div>
+          <div class="mosaic-tile hide-sm">
+            <img src="/src/assets/images/celestia_art_16.jpg" alt="雨夜银发少女" referrerpolicy="no-referrer" onerror="this.style.opacity='0.15'" />
+          </div>
+          <div class="mosaic-tile hide-sm">
+            <img src="/src/assets/images/celestia_art_08.jpg" alt="月夜原野" referrerpolicy="no-referrer" onerror="this.style.opacity='0.15'" />
+          </div>
+        </div>
+
+        <div class="hero-scrim"></div>
+
+        <svg class="hero-spark s1 spark-svg lg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z" />
+        </svg>
+        <svg class="hero-spark s2 spark-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" />
+        </svg>
+        <svg class="hero-spark s3 spark-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" />
+        </svg>
+
+        <div class="hero-overlay">
+          <div class="hero-content">
+            <p class="hero-eyebrow" data-i18n="hero_eyebrow">OPEN ILLUSTRATION ENGINE · 权重与配方中枢</p>
+            <h1 class="hero-title">CELESTIA V3.6</h1>
+            <p class="hero-sub" data-i18n="hero_sub">面向漫画主笔、独立游戏美术与视觉档案创作者的高保真二次元生成基座。原生支持自然语言与词条双语法、同词风格横评与一键参数复刻。</p>
+            <div class="hero-ctas">
+              <a href="#studio" class="btn-glow">
+                <svg class="spark-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
+                </svg>
+                <span data-i18n="hero_cta_primary">进入交互工作台</span>
+              </a>
+              <a href="#showcase" class="btn-ghost" data-i18n="hero_cta_secondary">浏览配方展厅</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-meta-strip">
+        <div class="hero-stat">
+          <strong>3.6 vPred</strong>
+          <span data-i18n="stat_1">最新旗舰权重</span>
+        </div>
+        <div class="hero-stat">
+          <strong>4 Major</strong>
+          <span data-i18n="stat_2">风格分支系列</span>
+        </div>
+        <div class="hero-stat">
+          <strong>2048px+</strong>
+          <span data-i18n="stat_3">原生高分直出</span>
+        </div>
+        <div class="hero-stat">
+          <strong>100%</strong>
+          <span data-i18n="stat_4">配方透明可复现</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2: Sweeping Cobalt Arc + Interactive Showcase & Prompt Blueprint Inspector -->
+    <section class="showcase-section" id="showcase">
+      <img class="showcase-bg" src="/src/assets/images/celestia_bg_meta.jpg" alt="" aria-hidden="true" referrerpolicy="no-referrer" onerror="this.style.opacity='0'" />
+      <div class="showcase-bg-vignette"></div>
+
+      <div class="container showcase-inner">
+        <div class="showcase-head reveal">
+          <p class="section-kicker" data-i18n="sc_kicker">BLUEPRINT INSPECTOR</p>
+          <h2 class="display-title sky-title" style="font-size: clamp(28px, 3.8vw, 44px); margin-top: 12px;" data-i18n="sc_title">配方展厅与实时参数透视</h2>
+          <p data-i18n="sc_sub">左右切换社区精选样张，逐字检视正向提示词、负向词与采样器蓝图，一键复制完整参数。</p>
+        </div>
+
+        <div class="inspector-stage reveal">
+          <button type="button" class="carousel-btn prev" id="scPrev" aria-label="Previous blueprint">‹</button>
+          <button type="button" class="carousel-btn next" id="scNext" aria-label="Next blueprint">›</button>
+
+          <div class="showcase-visual-col">
+            <div class="showcase-label-bar">
+              <span class="model-ver" id="scModel">CELESTIA v3.5</span>
+              <span class="tier-badge" id="scTier">EXPRESSIVE+</span>
+            </div>
+            <div class="showcase-frame">
+              <img id="scImage" src="/src/assets/images/celestia_art_09.jpg" alt="模型生成样张" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            </div>
+            <div class="showcase-creator">
+              <span><span data-i18n="sc_by">作者配方：</span><strong id="scAuthor">@kuroha_lab</strong></span>
+              <div class="slide-dots" id="scDots" role="tablist" aria-label="Blueprint slides"></div>
+            </div>
+          </div>
+
+          <div class="prompt-stack">
+            <div class="glass-box">
+              <div class="glass-box-label">
+                <span>prompt</span>
+                <span id="scTagCount">18 tokens</span>
+              </div>
+              <p class="glass-box-body" id="scPrompt"></p>
+            </div>
+            <div class="glass-box">
+              <div class="glass-box-label">
+                <span>negative prompt</span>
+                <span>safety filter</span>
+              </div>
+              <p class="glass-box-body" id="scNegative"></p>
+            </div>
+            <div class="glass-box">
+              <div class="glass-box-label">
+                <span>parameters</span>
+                <span id="scResLabel">1025 × 1400</span>
+              </div>
+              <p class="glass-box-body" id="scParams"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase-copy-row">
+          <button type="button" class="btn-glow" id="copyRecipeBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span data-i18n="sc_copy">复制完整配方参数</span>
+          </button>
+          <button type="button" class="btn-ghost" id="openRecipeModal" data-i18n="sc_zoom">放大检视原图</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: Sparkle Divider Invitation Header -->
+    <section class="invite-section reveal">
+      <div class="container">
+        <h2 class="display-title sky-title invite-title" data-i18n="inv_title">让你的下一组设定登上星群展厅</h2>
+        <div class="spark-divider" aria-hidden="true">
+          <span class="spark-row">
+            <svg class="spark-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" /></svg>
+            <svg class="spark-svg lg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z" /></svg>
+            <svg class="spark-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" /></svg>
+          </span>
+        </div>
+        <p class="invite-copy" data-i18n="inv_copy">提交带有完整 Prompt 与 Seed 的原生输出，经校验后可进入星绘公共配方索引，帮助上万名创作者快速对齐画风、打光与构图基准。</p>
+        <button type="button" class="btn-glow" id="submitToastBtn" data-i18n="inv_cta">提交作品配方</button>
+      </div>
+    </section>
+
+    <!-- S4: Interactive Live Studio Walkthrough (Replaces sluggish stalled GIFs) -->
+    <section class="studio-section" id="studio">
+      <div class="container">
+        <!-- Module A: Live Prompt Enhancer & Mood Stylizer -->
+        <div class="studio-module reveal">
+          <div class="studio-module-head">
+            <p class="section-kicker" data-i18n="st1_kicker">PROMPT ENHANCERS &amp; STYLIZE</p>
+          </div>
+          <div class="studio-grid">
+            <div class="studio-ui">
+              <div class="ui-chrome">
+                <span class="ui-dots"><i></i><i></i><i></i></span>
+                <span>celestia-studio / prompt-enhancer</span>
+                <span id="enhancerStatus">READY</span>
+              </div>
+              <textarea class="studio-prompt-input" id="enhancerInput" readonly aria-label="Live prompt preview"></textarea>
+              <div class="booster-row" id="boosterChips">
+                <button type="button" class="booster-chip active" data-boost="mood" data-i18n="boost_mood">电影逆光氛围</button>
+                <button type="button" class="booster-chip" data-boost="ink" data-i18n="boost_ink">精细钢笔线稿</button>
+                <button type="button" class="booster-chip" data-boost="cine" data-i18n="boost_cine">冷青电影调色</button>
+                <button type="button" class="booster-chip" data-boost="film" data-i18n="boost_film">柔焦星芒辉光</button>
+              </div>
+              <div class="preview-split">
+                <div class="live-canvas-box">
+                  <img id="enhancerPreview" src="/src/assets/images/celestia_art_17.jpg" alt="实时风格预览" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+                  <span class="live-badge" id="enhancerFilterLabel">BASE + MOOD</span>
+                </div>
+                <div class="token-meter">
+                  <div>
+                    <div style="color: var(--ice-sky); font-weight: 600;" data-i18n="st_score">画面张力评分</div>
+                    <div style="font-family: var(--font-display); font-size: 26px; font-weight: 700; margin-top: 4px;" id="enhancerScore">84</div>
+                    <div class="meter-bar"><div class="meter-fill" id="enhancerFill" style="width: 84%;"></div></div>
+                  </div>
+                  <div style="color: var(--ink-dim); font-family: var(--font-mono); font-size: 11px;">
+                    <span data-i18n="st_mode">权重路径</span><br />
+                    <strong style="color: var(--ink);">v3.6-vpred / cfg 5.8</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="studio-copy">
+              <h3 class="display-title" data-i18n="st1_title">词条增强器与实时调色滤镜</h3>
+              <p data-i18n="st1_desc">告别静态录屏演示。直接点击左侧增强芯片，实时观察自然语言词条叠加后的画面对比度、线条锐度与光晕变化。</p>
+              <ul class="studio-list">
+                <li data-i18n="st1_li1">自动补全 Danbooru 词条与自然语言场景语法</li>
+                <li data-i18n="st1_li2">低饱和钢笔线稿与电影冷青色彩一键叠加</li>
+                <li data-i18n="st1_li3">锁定主角色结构，避免词条堆叠引起构图崩坏</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Module B: Flexible Aspect Ratio & Preset Manager -->
+        <div class="studio-module reveal">
+          <div class="studio-module-head">
+            <p class="section-kicker" data-i18n="st2_kicker">ASPECT RATIO &amp; PRESETS</p>
+          </div>
+          <div class="studio-grid reverse">
+            <div class="studio-ui">
+              <div class="ui-chrome">
+                <span class="ui-dots"><i></i><i></i><i></i></span>
+                <span>celestia-studio / frame-presets</span>
+                <span id="arReadout">1024 × 1360</span>
+              </div>
+              <div class="ar-stage">
+                <div class="ar-frame" id="arFrame" style="width: 170px; height: 224px;">
+                  <img id="arImage" src="/src/assets/images/celestia_art_14.jpg" alt="画幅动态预览" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+                </div>
+              </div>
+              <div class="ar-controls">
+                <div class="slider-group">
+                  <label><span>Width</span><span id="arWVal">1024px</span></label>
+                  <input type="range" id="arWSlider" min="768" max="1536" step="64" value="1024" />
+                </div>
+                <div class="slider-group">
+                  <label><span>Height</span><span id="arHVal">1360px</span></label>
+                  <input type="range" id="arHSlider" min="768" max="1536" step="64" value="1344" />
+                </div>
+              </div>
+              <div class="preset-row" id="presetCards">
+                <button type="button" class="preset-card active" data-w="1024" data-h="1344" data-img="/src/assets/images/celestia_art_14.jpg">
+                  <strong data-i18n="pr_1">角色立绘</strong>
+                  <span>3:4 · 1024×1344</span>
+                </button>
+                <button type="button" class="preset-card" data-w="1472" data-h="896" data-img="/src/assets/images/celestia_art_07.jpg">
+                  <strong data-i18n="pr_2">电影横屏</strong>
+                  <span>16:10 · 1472×896</span>
+                </button>
+                <button type="button" class="preset-card" data-w="1152" data-h="1152" data-img="/src/assets/images/celestia_art_11.jpg">
+                  <strong data-i18n="pr_3">头像封面</strong>
+                  <span>1:1 · 1152×1152</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="studio-copy">
+              <h3 class="display-title" data-i18n="st2_title">灵活画幅缩放与预设存取</h3>
+              <p data-i18n="st2_desc">拖动宽高滑块或点击下方常用预设，画布框立即按真实像素比动态重排，将采样步数、分辨率与种子打包为可复用的创作模板。</p>
+              <ul class="studio-list">
+                <li data-i18n="st2_li1">从 3:4 竖版立绘到 16:10 分镜宽幕均不拉扯畸变</li>
+                <li data-i18n="st2_li2">团队共享预设卡片，保证章节插图统一光影</li>
+                <li data-i18n="st2_li3">原生支持 64px 对齐采样，直出印刷级细腻锐度</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: Model Taxonomy, 4 Interactive Pillars & Side-by-Side Comparison -->
+    <section class="taxonomy-section" id="taxonomy">
+      <div class="container">
+        <div class="series-grid reveal">
+          <div class="series-col">
+            <div class="series-stars">
+              <svg class="spark-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" /></svg>
+            </div>
+            <div class="series-rule"></div>
+            <h4>V1 SERIES (LEGACY)</h4>
+            <p data-i18n="ser_1">轻量词条基座，适合快速草图探索与经典赛璐璐平涂</p>
+          </div>
+          <div class="series-col">
+            <div class="series-stars">
+              <svg class="spark-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" /></svg>
+              <svg class="spark-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" /></svg>
+            </div>
+            <div class="series-rule"></div>
+            <h4>V2 SERIES (BALANCED)</h4>
+            <p data-i18n="ser_2">强化人体透视与角色一致性，兼顾生成速度与细节</p>
+          </div>
+          <div class="series-col">
+            <div class="series-stars">
+              <svg class="spark-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" /></svg>
+              <svg class="spark-svg lg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z" /></svg>
+              <svg class="spark-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" /></svg>
+            </div>
+            <div class="series-rule"></div>
+            <h4>V3 SERIES (HIGH-FIDELITY)</h4>
+            <p data-i18n="ser_3">旗舰 vPred 光影架构，支持自然语言长句与大师级材质</p>
+          </div>
+        </div>
+
+        <!-- 4 Interactive Capability Pillars -->
+        <div class="pillars-grid reveal" id="pillarTabs">
+          <button type="button" class="pillar-card active" data-pillar="creative">
+            <div>
+              <h3>CREATIVE</h3>
+              <p data-i18n="pil_creative">鼓励构图想象力与柔和手绘笔触，适合童话、梦幻及概念氛围探索。</p>
+            </div>
+            <span class="pillar-meta">LIGHT · ARTISTIC</span>
+          </button>
+          <button type="button" class="pillar-card" data-pillar="refined">
+            <div>
+              <h3>REFINED</h3>
+              <p data-i18n="pil_refined">极高词条服从度与复杂道具结构表现，精确呈现服装纹样与光影边界。</p>
+            </div>
+            <span class="pillar-meta">PRECISE · STRUCTURAL</span>
+          </button>
+          <button type="button" class="pillar-card" data-pillar="expressive">
+            <div>
+              <h3>EXPRESSIVE</h3>
+              <p data-i18n="pil_expressive">强化戏剧性轮廓光与情绪张力，直出具有漫画分镜感的黄金高光。</p>
+            </div>
+            <span class="pillar-meta">CONTRAST · DRAMATIC</span>
+          </button>
+          <button type="button" class="pillar-card" data-pillar="plus">
+            <div>
+              <h3>+(PLUS)</h3>
+              <p data-i18n="pil_plus">在原系列上追加多阶段微调与质感增强，赋予发丝、布料与瞳孔更深层次。</p>
+            </div>
+            <span class="pillar-meta">ENHANCED · DEPTH</span>
+          </button>
+        </div>
+
+        <!-- Same-Prompt A/B Visual Comparison (Reusing official model-info PNGs) -->
+        <div class="compare-ab reveal">
+          <div class="compare-card" data-lightbox-img="/src/assets/images/celestia_model_exp_plus_35.jpg" data-lightbox-title="CELESTIA v3.5 EXPRESSIVE+" data-lightbox-prompt="a cat tangled in a roll of caution tape inside a laboratory, dramatic cyan glass reflection, detailed fur, anime illustration">
+            <img src="/src/assets/images/celestia_model_exp_plus_35.jpg" alt="EXPRESSIVE+ 3.5 实验室猫咪对比" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            <span class="compare-tag">v3.5 · EXPRESSIVE+</span>
+          </div>
+          <div class="compare-card" data-lightbox-img="/src/assets/images/celestia_model_refined_35.jpg" data-lightbox-title="CELESTIA v3.5 REFINED" data-lightbox-prompt="a cat tangled in a roll of caution tape inside a laboratory, dramatic cyan glass reflection, detailed fur, anime illustration">
+            <img src="/src/assets/images/celestia_model_refined_35.jpg" alt="REFINED 3.5 实验室猫咪对比" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            <span class="compare-tag">v3.5 · REFINED</span>
+          </div>
+        </div>
+
+        <p class="compare-prompt">"A CAT TANGLED IN A ROLL OF CAUTION TAPE INSIDE A LABORATORY" <span data-i18n="cmp_note">同一提示词、同一种子下，点击上方风格卡高亮筛选下方四列输出</span></p>
+
+        <!-- 4-Up Style Variant Comparison Strip -->
+        <div class="quad-strip reveal" id="quadStrip">
+          <article class="quad-item highlighted" data-variant="creative plus" data-lightbox-img="/src/assets/images/celestia_model_creative_plus.jpg" data-lightbox-title="CELESTIA v3.0 CREATIVE+" data-lightbox-prompt="1girl, soft floppy bunny ears, light brown hair, white sundress, sun-drenched overgrown garden, dappled morning light">
+            <div class="quad-head"><span>v3.0</span><span class="tier-badge creative">CREATIVE+</span></div>
+            <img src="/src/assets/images/celestia_model_creative_plus.jpg" alt="CREATIVE+ 兔耳少女对照" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+          </article>
+          <article class="quad-item" data-variant="creative" data-lightbox-img="/src/assets/images/celestia_model_creative.jpg" data-lightbox-title="CELESTIA v3.0 CREATIVE" data-lightbox-prompt="1girl, soft floppy bunny ears, light brown hair, white sundress, sun-drenched overgrown garden, dappled morning light">
+            <div class="quad-head"><span>v3.0</span><span class="tier-badge creative" style="opacity:0.85;">CREATIVE</span></div>
+            <img src="/src/assets/images/celestia_model_creative.jpg" alt="CREATIVE 兔耳少女对照" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+          </article>
+          <article class="quad-item" data-variant="expressive plus" data-lightbox-img="/src/assets/images/celestia_model_exp_plus.jpg" data-lightbox-title="CELESTIA v3.0 EXPRESSIVE+" data-lightbox-prompt="1girl, soft floppy bunny ears, light brown hair, white sundress, sun-drenched overgrown garden, dappled morning light">
+            <div class="quad-head"><span>v3.0</span><span class="tier-badge">EXPRESSIVE+</span></div>
+            <img src="/src/assets/images/celestia_model_exp_plus.jpg" alt="EXPRESSIVE+ 兔耳少女对照" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+          </article>
+          <article class="quad-item" data-variant="expressive" data-lightbox-img="/src/assets/images/celestia_model_exp.jpg" data-lightbox-title="CELESTIA v3.0 EXPRESSIVE" data-lightbox-prompt="1girl, soft floppy bunny ears, light brown hair, white sundress, sun-drenched overgrown garden, dappled morning light">
+            <div class="quad-head"><span>v3.0</span><span class="tier-badge" style="opacity:0.82;">EXPRESSIVE</span></div>
+            <img src="/src/assets/images/celestia_model_exp.jpg" alt="EXPRESSIVE 兔耳少女对照" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: Asymmetric Free-Form Constellation Gallery (Clean local artwork wall) -->
+    <section class="gallery-section" id="gallery">
+      <div class="container">
+        <div class="gallery-head reveal">
+          <div class="spark-divider" aria-hidden="true" style="margin-bottom: 24px;">
+            <span class="spark-row">
+              <svg class="spark-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" /></svg>
+              <svg class="spark-svg lg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z" /></svg>
+              <svg class="spark-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" /></svg>
+            </span>
+          </div>
+          <h2 class="display-title sky-title" style="font-size: clamp(26px, 3.4vw, 40px);" data-i18n="gal_title">星群作品档案墙</h2>
+          <p data-i18n="gal_sub">精选 8 幅不同长宽比与笔触风格的原生直出作品，点击任意画面即可查看放大原图与配方说明。</p>
+        </div>
+
+        <div class="constellation-wall reveal">
+          <figure class="art-tile t1" data-lightbox-img="/src/assets/images/celestia_art_12.jpg" data-lightbox-title="翠雨晶球 · 竹林折光" data-lightbox-prompt="giant translucent water bubble suspended in cyan bamboo forest, falling raindrops, lotus leaves, emerald rim lighting, high detail">
+            <img src="/src/assets/images/celestia_art_12.jpg" alt="翠雨晶球" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            <figcaption class="art-caption">翠雨晶球 · 竹林折光</figcaption>
+          </figure>
+          <figure class="art-tile t2" data-lightbox-img="/src/assets/images/celestia_art_06.jpg" data-lightbox-title="花海蝶舞 · 幻想设定" data-lightbox-prompt="centaur girl in crimson ruffled dress, white hair, yellow butterflies, sunlit meadow flowers, vibrant anime painting">
+            <img src="/src/assets/images/celestia_art_06.jpg" alt="花海蝶舞" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            <figcaption class="art-caption">花海蝶舞 · 幻想设定</figcaption>
+          </figure>
+          <figure class="art-tile t3" data-lightbox-img="/src/assets/images/celestia_art_02.jpg" data-lightbox-title="暮光阶梯 · 伸手少年" data-lightbox-prompt="1boy, white hoodie, outstretched hand, warm golden sunset staircase, cinematic perspective, crisp cel shading">
+            <img src="/src/assets/images/celestia_art_02.jpg" alt="暮光阶梯" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            <figcaption class="art-caption">暮光阶梯 · 伸手少年</figcaption>
+          </figure>
+          <figure class="art-tile t4" data-lightbox-img="/src/assets/images/celestia_art_10.jpg" data-lightbox-title="池上晚莲 · 静谧水墨" data-lightbox-prompt="white lotus blossoms floating on dark emerald dusk pond, misty air, subtle ripples, painterly botanical illustration">
+            <img src="/src/assets/images/celestia_art_10.jpg" alt="池上晚莲" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            <figcaption class="art-caption">池上晚莲 · 静谧水墨</figcaption>
+          </figure>
+          <figure class="art-tile t5" data-lightbox-img="/src/assets/images/celestia_art_05.jpg" data-lightbox-title="霓虹夜啡 · 街头色调" data-lightbox-prompt="1boy drinking iced coffee inside neon blue cafe at night, crimson hoodie, crisp high-contrast rim light, modern anime">
+            <img src="/src/assets/images/celestia_art_05.jpg" alt="霓虹夜啡" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            <figcaption class="art-caption">霓虹夜啡 · 街头色调</figcaption>
+          </figure>
+          <figure class="art-tile t6" data-lightbox-img="/src/assets/images/celestia_art_04.jpg" data-lightbox-title="绯影孤行 · 暗黑漫绘" data-lightbox-prompt="monochrome dark gothic boy profile, subtle crimson accents, rough ink brush texture, dramatic shadows">
+            <img src="/src/assets/images/celestia_art_04.jpg" alt="绯影孤行" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            <figcaption class="art-caption">绯影孤行 · 暗黑漫绘</figcaption>
+          </figure>
+          <figure class="art-tile t7" data-lightbox-img="/src/assets/images/celestia_art_08.jpg" data-lightbox-title="银月星野 · 无人原野" data-lightbox-prompt="giant luminous full moon rising over misty nocturnal wildflower meadow, glowing stardust sky, atmospheric anime landscape">
+            <img src="/src/assets/images/celestia_art_08.jpg" alt="银月星野" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            <figcaption class="art-caption">银月星野 · 无人原野</figcaption>
+          </figure>
+          <figure class="art-tile t8" data-lightbox-img="/src/assets/images/celestia_art_16.jpg" data-lightbox-title="雨幕黑蔷 · 单色肖像" data-lightbox-prompt="silver-haired gothic maiden wearing black rose crown, falling rain, monochrome ink wash portrait, refined eyes">
+            <img src="/src/assets/images/celestia_art_16.jpg" alt="雨幕黑蔷" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            <figcaption class="art-caption">雨幕黑蔷 · 单色肖像</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: Poetic Orbital Manifesto -->
+    <section class="manifesto-section reveal">
+      <img class="manifesto-bg" src="/src/assets/images/celestia_bg_middle.jpg" alt="" aria-hidden="true" referrerpolicy="no-referrer" onerror="this.style.opacity='0'" />
+      <div class="container manifesto-inner">
+        <div class="spark-divider" aria-hidden="true">
+          <span class="spark-row">
+            <svg class="spark-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" /></svg>
+            <svg class="spark-svg lg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z" /></svg>
+            <svg class="spark-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" /></svg>
+          </span>
+        </div>
+        <p class="manifesto-quote" data-i18n="man_quote">每一代权重都是一颗恒星。<br />真正的进步不是堆砌算力，而是让每一笔线条都更接近创作者脑海中的那束光。</p>
+        <div class="spark-divider" aria-hidden="true">
+          <span class="spark-row">
+            <svg class="spark-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" /></svg>
+            <svg class="spark-svg lg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L14.3 9.7L23 12L14.3 14.3L12 23L9.7 14.3L1 12L9.7 9.7L12 1Z" /></svg>
+            <svg class="spark-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14 10L22 12L14 14L12 22L10 14L2 12L10 10L12 2Z" /></svg>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8: Vertical Constellation Release Timeline -->
+    <section class="timeline-section" id="timeline">
+      <div class="container">
+        <div class="timeline-head reveal">
+          <p class="section-kicker" style="margin-bottom: 12px;">RELEASE CHRONICLE</p>
+          <h2 class="display-title sky-title" data-i18n="tl_title">星轨演化历程</h2>
+        </div>
+
+        <div class="timeline-spine">
+          <article class="tl-item left reveal">
+            <div class="tl-body">
+              <div class="tl-date">2025 · FEB</div>
+              <h3>XL Version 1.1</h3>
+              <p data-i18n="tl_1">确立原生二次元标签解析规范与基础高分辨率构图稳定性。</p>
+            </div>
+            <div class="tl-node">
+              <span class="star-flare amber" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="32" height="32" fill="currentColor"><path d="M16 1L18.8 13.2L31 16L18.8 18.8L16 31L13.2 18.8L1 16L13.2 13.2L16 1Z" /></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="tl-item right reveal">
+            <div class="tl-node">
+              <span class="star-flare amber" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="36" height="36" fill="currentColor"><path d="M16 0L19 13L32 16L19 19L16 32L13 19L0 16L13 13L16 0Z" /></svg>
+              </span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-date">2025 · MAR</div>
+              <h3>XL Version 2.0 eps</h3>
+              <p data-i18n="tl_2">引入双语词条增强训练与动态姿态库，复杂手部与双人互动显著改善。</p>
+            </div>
+          </article>
+
+          <article class="tl-item left reveal">
+            <div class="tl-body">
+              <div class="tl-date">2025 · APR</div>
+              <h3>XL Version 3.0</h3>
+              <p data-i18n="tl_3">拆分 Creative / Refined / Expressive 三大分支，推出透明可比对配方系统。</p>
+            </div>
+            <div class="tl-node">
+              <span class="star-flare orange" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="40" height="40" fill="currentColor"><path d="M16 0L19.4 12.6L32 16L19.4 19.4L16 32L12.6 19.4L0 16L12.6 12.6L16 0Z" /></svg>
+              </span>
+            </div>
+          </article>
+
+          <article class="tl-item right reveal">
+            <div class="tl-node">
+              <span class="star-flare coral" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="42" height="42" fill="currentColor"><path d="M16 0L19.6 12.4L32 16L19.6 19.6L16 32L12.4 19.6L0 16L12.4 12.4L16 0Z" /></svg>
+              </span>
+            </div>
+            <div class="tl-body">
+              <div class="tl-date">2026 · Q1</div>
+              <h3>XL Version 3.5 vPred</h3>
+              <p data-i18n="tl_4">迁移至 v-prediction 光影动态范围架构，暗部通透度与电影逆光跃升。</p>
+            </div>
+          </article>
+
+          <article class="tl-item left reveal">
+            <div class="tl-body">
+              <div class="tl-date">2026 · NOW</div>
+              <h3>XL Version 3.6 + LoRA</h3>
+              <p data-i18n="tl_5">开放专属画风微调与在线参数沙盒，持续点亮下一颗创作坐标。</p>
+            </div>
+            <div class="tl-node">
+              <span class="star-flare blue" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="38" height="38" fill="currentColor"><path d="M16 0L19.2 12.8L32 16L19.2 19.2L16 32L12.8 19.2L0 16L12.8 12.8L16 0Z" /></svg>
+              </span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S9: Closing Starlight Gateway + Credit Plans -->
+    <section class="closing-section" id="pricing">
+      <img class="closing-bg" src="/src/assets/images/celestia_bg_closing.jpg" alt="" aria-hidden="true" referrerpolicy="no-referrer" onerror="this.style.opacity='0'" />
+      <div class="container closing-inner reveal">
+        <p class="section-kicker" style="margin-bottom: 14px;">COMPUTE &amp; CREDITS</p>
+        <h2 class="display-title sky-title" data-i18n="cl_title">即刻启程，点亮下一幅作品</h2>
+        <p class="closing-sub" data-i18n="cl_sub">零部署门槛直达全系列模型与在线 LoRA 微调。按算力包灵活使用，未用额度长期有效。</p>
+
+        <div class="plans-grid">
+          <div class="plan-card">
+            <div>
+              <h3 style="font-family: var(--font-display); font-size: 18px;">Explorer</h3>
+              <div class="plan-price">¥0 <span>/ 月</span></div>
+              <p data-i18n="pl_1">每日 40 次基础推理体验，支持浏览并一键复制社区全部公开配方蓝图。</p>
+            </div>
+            <button type="button" class="btn-ghost" data-plan="Explorer" data-i18n="pl_btn1">免费创建工作区</button>
+          </div>
+          <div class="plan-card featured">
+            <div>
+              <h3 style="font-family: var(--font-display); font-size: 18px; color: var(--ice-sky);">Creator Pro</h3>
+              <div class="plan-price">¥68 <span>/ 月</span></div>
+              <p data-i18n="pl_2">畅享 XL v3.6 vPred 高速队列、2048px 原生直出及 3 个专属风格 LoRA 槽位。</p>
+            </div>
+            <button type="button" class="btn-glow" data-plan="Creator Pro" data-i18n="pl_btn2">开启创作者版</button>
+          </div>
+          <div class="plan-card">
+            <div>
+              <h3 style="font-family: var(--font-display); font-size: 18px;">Team API</h3>
+              <div class="plan-price">¥280 <span>/ 月</span></div>
+              <p data-i18n="pl_3">专属推理节点、团队共享预设模板库与商用授权导出协议，适配漫画与游戏研发管线。</p>
+            </div>
+            <button type="button" class="btn-ghost" data-plan="Team API" data-i18n="pl_btn3">预约接口接入</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mirage Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#top" class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M14.5 3.5A8.5 8.5 0 1 0 20.5 17A7 7 0 1 1 14.5 3.5Z" fill="#f8fafc" />
+              <path d="M18 3L19.1 6.4L22.5 7.5L19.1 8.6L18 12L16.9 8.6L13.5 7.5L16.9 6.4L18 3Z" fill="#60a5fa" />
+            </svg>
+            <span>CELESTIA XL</span>
+          </a>
+          <p data-i18n="ft_desc">面向视觉叙事创作者的开放式二次元绘图基座、风格对比与配方蓝图档案中枢。</p>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="ft_c1">核心模块</h5>
+          <ul>
+            <li><a href="#showcase" data-i18n="nav_showcase">配方展厅</a></li>
+            <li><a href="#studio" data-i18n="nav_studio">交互工作台</a></li>
+            <li><a href="#taxonomy" data-i18n="nav_taxonomy">模型谱系</a></li>
+            <li><a href="#gallery" data-i18n="nav_gallery">星群画廊</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="ft_c2">模型版本</h5>
+          <ul>
+            <li><a href="#taxonomy">XL v3.6 vPred</a></li>
+            <li><a href="#taxonomy">XL v3.5 Expressive+</a></li>
+            <li><a href="#taxonomy">XL v3.5 Refined</a></li>
+            <li><a href="#timeline">Release Chronicle</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5 data-i18n="ft_c3">规范与许可</h5>
+          <ul>
+            <li><a href="#pricing" data-i18n="nav_pricing">算力方案</a></li>
+            <li><a href="#top">Open Weights FAQ</a></li>
+            <li><a href="#top">Commercial License</a></li>
+            <li><a href="#top">Safety Guidelines</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 CELESTIA XL · 星绘模型引擎</span>
+        <span data-i18n="ft_note">参考源逆向重构演示 · 全量图片素材已本地化归档</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Artwork preview">
+    <div class="lightbox-card">
+      <div class="lightbox-img">
+        <img id="lbImage" src="/src/assets/images/celestia_art_09.jpg" alt="" referrerpolicy="no-referrer" />
+      </div>
+      <div class="lightbox-info">
+        <div>
+          <button type="button" class="lightbox-close" id="lbClose">✕</button>
+          <h3 class="display-title" id="lbTitle" style="font-size: 22px; margin: 14px 0 10px;"></h3>
+          <div class="glass-box" style="margin-top: 12px;">
+            <div class="glass-box-label"><span>prompt recipe</span></div>
+            <p class="glass-box-body" id="lbPrompt"></p>
+          </div>
+        </div>
+        <button type="button" class="btn-glow" id="lbCopyBtn" style="width: 100%;" data-i18n="sc_copy">复制完整配方参数</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

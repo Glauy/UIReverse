@@ -2311,6 +2311,39 @@
       "Interactive 3D specular molten-obsidian liquid sculpture Canvas synced with a 3-dot manifesto card switcher",
       "Staggered tall/wide asymmetric zine masonry modal reader & live slide-out Bag checkout drawer"
     ]
+  },
+  {
+    "slug": "illustrious-celestia",
+    "referenceName": "Illustrious XL",
+    "referenceUrl": "https://www.illustrious-xl.ai/",
+    "referenceGenre": "Cosmic Void AI Illustration Engine & Prompt Blueprint Hub",
+    "analyzedAt": "2026-12-20",
+    "variantLabel": "发散 01 · CELESTIA 星绘",
+    "variantLabelEn": "Variant 01 · CELESTIA XL",
+    "productName": "CELESTIA XL Engine",
+    "productNameZh": "CELESTIA XL 星绘 · 二次元绘图模型引擎、权重谱系与配方蓝图库",
+    "vertical": "Anime Illustration Model Engine, LoRA Style Registry & Interactive Prompt Studio",
+    "verticalZh": "面向漫画主笔、独立游戏美术与轻小说插画师的开源级视觉基座、同词风格横评与可实时交互参数工作台",
+    "summary": "深度审查 illustrious-xl.ai 并全量清洗归档 23 张无水印永久高清画作与背景至本地 `/src/assets/images/`：剔除原站首屏阻塞式广告弹窗、修复破图展厅与卡顿黑框 GIF，将静态录屏升级为可真实交互的词条增强芯片与动态画幅滑块预设台，并以可点击筛选的四色渐变模型柱联动官方同词四格对比与暖金珊瑚星轨演化时间轴。",
+    "summaryEn": "Deeply audited illustrious-xl.ai and archived 23 clean watermark-free artwork & backdrop assets locally under /src/assets/images/. Removes the reference's blocking promo modal, fixes the broken S2 preview image, upgrades stalled feature GIFs into live DOM tag-booster & aspect-ratio preset studios, and links interactive gradient capability pillars to official side-by-side comparisons and a glowing constellation timeline.",
+    "coverImage": "/src/assets/images/celestia_art_09.jpg",
+    "previewPath": "/sites/illustrious-celestia/index.html",
+    "reportPath": "/sites/illustrious-celestia/analysis-report.md",
+    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "signatureMoments": [
+      "去弹窗纯黑星幕 × 7 格无水印本地高分插画拼版首屏与星芒呼吸动效",
+      "扫掠钴蓝弧光背景 × 修复破图的 5 组配方轮播与三层玻璃参数一键复制台",
+      "取代卡顿 GIF 的真实 DOM 交互工作台：词条增强滤镜联动与滑块动态缩放画幅预设",
+      "4 张可点击高亮筛选的渐变风格能力柱联动官方 A/B 猫咪与四列兔耳同词对照",
+      "12 列非对称星群作品墙灯箱与暖琥珀→珊瑚红星芒垂直演化时间轴"
+    ],
+    "signatureMomentsEn": [
+      "Modal-free cosmic void with 7-panel watermark-free local artwork mosaic hero and twinkling SVG stars",
+      "Sweeping cobalt ribbon backdrop with fixed 5-slide blueprint carousel & 3-layer sapphire prompt copier",
+      "Live interactive DOM studio replacing stalled GIFs: tag-booster filter glow & dynamic aspect-ratio slider",
+      "Clickable 4-pillar gradient taxonomy filtering official same-prompt A/B & quad variant comparisons",
+      "12-column asymmetric constellation gallery lightbox & amber-to-coral glowing star-flare timeline"
+    ]
   }
 ]
 

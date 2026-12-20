@@ -100,6 +100,7 @@ const CATEGORY_MAP: Record<string, Exclude<CategoryId, 'all'>> = {
   'markfolio-keygrid': 'saas',
   'oven-chuyin': 'editorial',
   'moremud-mudline': 'editorial',
+  'illustrious-celestia': 'saas',
 };
 
 const CATEGORIES: {id: CategoryId; zh: string; en: string}[] = [

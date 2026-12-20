@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>钴蓝弧光配方展厅 × 三层玻璃参数透视卡</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #000; color: #f8fafc; font-family: 'Noto Sans SC', sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 36px 20px; position: relative; overflow-x: clip; }
+    .bg { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.72; pointer-events: none; }
+    .vignette { position: fixed; inset: 0; background: radial-gradient(circle at center, transparent 15%, rgba(0,0,0,0.88) 95%); pointer-events: none; }
+    .wrap { position: relative; z-index: 2; width: min(1040px, 100%); }
+    .head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 12px; flex-wrap: wrap; }
+    .head h1 { font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif; font-size: clamp(20px, 2.8vw, 28px); color: #c0dbff; }
+    .stage { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 36px; align-items: center; }
+    .frame { aspect-ratio: 4 / 4.4; max-height: 440px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(148,184,255,0.32); background: #060b16; box-shadow: 0 24px 64px rgba(0,0,0,0.72); }
+    .frame img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; transition: opacity 0.25s ease; }
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+    .box { padding: 16px 20px; border-radius: 12px; border: 1px solid rgba(148,184,255,0.28); background: rgba(11,22,48,0.76); backdrop-filter: blur(14px); }
+    .label { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #93c5fd; margin-bottom: 6px; letter-spacing: 0.08em; }
+    .mono { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.6; color: #e2eeff; }
+    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+    .pill { padding: 9px 20px; border-radius: 999px; border: 1px solid rgba(192,219,255,0.5); background: rgba(59,130,246,0.22); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s ease; }
+    .pill:hover, .pill.primary { background: linear-gradient(135deg, #3b82f6, #60a5fa); border-color: #fff; box-shadow: 0 0 24px rgba(59,130,246,0.45); }
+    @media (max-width: 720px) { .stage { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <img class="bg" src="/src/assets/images/celestia_bg_meta.jpg" alt="" referrerpolicy="no-referrer" />
+  <div class="vignette"></div>
+  <main class="wrap">
+    <div class="head">
+      <h1 id="title">CELESTIA v3.5 · EXPRESSIVE+</h1>
+      <div style="display:flex;gap:8px;">
+        <button class="pill" id="prev">‹ 上一组</button>
+        <button class="pill" id="next">下一组 ›</button>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="frame"><img id="img" src="/src/assets/images/celestia_art_09.jpg" alt="样张" referrerpolicy="no-referrer" /></div>
+      <div class="stack">
+        <div class="box"><div class="label">prompt</div><p class="mono" id="prompt"></p></div>
+        <div class="box"><div class="label">negative prompt</div><p class="mono" id="neg"></p></div>
+        <div class="box"><div class="label">parameters</div><p class="mono" id="params"></p></div>
+        <div class="controls">
+          <button class="pill primary" id="copy">复制完整配方参数</button>
+          <span id="msg" style="font-size:12px;color:#93c5fd;"></span>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const slides = [
+      { title: 'CELESTIA v3.5 · EXPRESSIVE+', img: '/src/assets/images/celestia_art_09.jpg', prompt: '1girl, indigo twilight classroom, chin resting on wooden desk, oversized white cardigan, violet hair rimlight', neg: 'worst quality, lowres, bad anatomy, extra fingers, blurry, watermark', params: '1025*1400 | steps:28 | seed:2462957 | CFG:5.8 | euler_a' },
+      { title: 'CELESTIA v3.6 · REFINED', img: '/src/assets/images/celestia_art_14.jpg', prompt: '1boy sitting on ceramic roof tiles, white wind turbines against cumulus sky, crisp ink linework', neg: 'worst quality, crooked geometry, muddy colors, text overlay', params: '1152*1152 | steps:30 | seed:9104421 | CFG:6.0 | dpmpp_2m_sde' },
+      { title: 'CELESTIA v3.5 · CREATIVE+', img: '/src/assets/images/celestia_art_05.jpg', prompt: '1boy drinking iced coffee in midnight blue cafe, vivid crimson hoodie, stark cyan-red bounce light', neg: 'flat shading, distorted cup, bad hands, washed out contrast', params: '1088*1344 | steps:26 | seed:3381702 | CFG:5.5 | euler_a' }
+    ];
+    let i = 0;
+    const render = () => {
+      const s = slides[i];
+      document.getElementById('title').textContent = s.title;
+      document.getElementById('img').src = s.img;
+      document.getElementById('prompt').textContent = s.prompt;
+      document.getElementById('neg').textContent = s.neg;
+      document.getElementById('params').textContent = s.params;
+    };
+    document.getElementById('prev').onclick = () => { i = (i - 1 + slides.length) % slides.length; render(); };
+    document.getElementById('next').onclick = () => { i = (i + 1) % slides.length; render(); };
+    document.getElementById('copy').onclick = () => {
+      const s = slides[i];
+      navigator.clipboard?.writeText(`Prompt: ${s.prompt}\nNegative: ${s.neg}\nParams: ${s.params}`).catch(()=>{});
+      document.getElementById('msg').textContent = '已复制配方';
+      setTimeout(() => (document.getElementById('msg').textContent = ''), 1800);
+    };
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>垂直星轨演化轴 × 暖琥珀星芒渐变节点</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Noto+Sans+SC:wght@400;600;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #000; color: #f8fafc; font-family: 'Noto Sans SC', sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 20px; }
+    .spine { position: relative; width: min(760px, 100%); padding-block: 12px; }
+    .spine::before { content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; transform: translateX(-50%); background: linear-gradient(180deg, transparent, #fbbf24 18%, #f97316 55%, #f43f5e 84%, transparent); }
+    .row { display: grid; grid-template-columns: 1fr 64px 1fr; align-items: center; margin-bottom: 44px; }
+    .row:last-child { margin-bottom: 0; }
+    .node { grid-column: 2; display: flex; justify-content: center; position: relative; z-index: 2; }
+    .body h3 { font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin-bottom: 4px; }
+    .body .d { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #7e90b0; margin-bottom: 4px; }
+    .body p { font-size: 13.5px; color: #9eb0cf; }
+    .l .body { grid-column: 1; text-align: right; padding-right: 16px; }
+    .r .body { grid-column: 3; text-align: left; padding-left: 16px; }
+    @media (max-width: 620px) {
+      .spine::before { left: 22px; }
+      .row { grid-template-columns: 44px 1fr; }
+      .node { grid-column: 1; }
+      .l .body, .r .body { grid-column: 2; text-align: left; padding-left: 14px; padding-right: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="spine">
+    <div class="row l">
+      <div class="body"><div class="d">2025 · FEB</div><h3>XL 1.1</h3><p>原生二次元标签解析规范落地</p></div>
+      <div class="node"><svg width="32" height="32" viewBox="0 0 32 32" fill="#fbbf24" style="filter:drop-shadow(0 0 16px rgba(251,191,36,0.9))"><path d="M16 1L18.8 13.2L31 16L18.8 18.8L16 31L13.2 18.8L1 16L13.2 13.2L16 1Z"/></svg></div>
+    </div>
+    <div class="row r">
+      <div class="node"><svg width="36" height="36" viewBox="0 0 32 32" fill="#f97316" style="filter:drop-shadow(0 0 20px rgba(249,115,22,0.9))"><path d="M16 0L19 13L32 16L19 19L16 32L13 19L0 16L13 13L16 0Z"/></svg></div>
+      <div class="body"><div class="d">2025 · APR</div><h3>XL 3.0</h3><p>拆分三大风格分支与透明对比配方</p></div>
+    </div>
+    <div class="row l">
+      <div class="body"><div class="d">2026 · Q1</div><h3>XL 3.5 vPred</h3><p>迁入高动态光影架构</p></div>
+      <div class="node"><svg width="40" height="40" viewBox="0 0 32 32" fill="#f43f5e" style="filter:drop-shadow(0 0 22px rgba(244,63,94,0.92))"><path d="M16 0L19.6 12.4L32 16L19.6 19.6L16 32L12.4 19.6L0 16L12.4 12.4L16 0Z"/></svg></div>
+    </div>
+    <div class="row r">
+      <div class="node"><svg width="38" height="38" viewBox="0 0 32 32" fill="#60a5fa" style="filter:drop-shadow(0 0 22px rgba(96,165,250,0.92))"><path d="M16 0L19.2 12.8L32 16L19.2 19.2L16 32L12.8 19.2L0 16L12.8 12.8L16 0Z"/></svg></div>
+      <div class="body"><div class="d">2026 · NOW</div><h3>XL 3.6 + LoRA</h3><p>开放专属画风微调与在线参数沙盒</p></div>
+    </div>
+  </main>
+</body>
+</html>
