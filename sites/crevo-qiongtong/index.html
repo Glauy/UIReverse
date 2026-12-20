@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>穹瞳空间光学 QIONGTONG — 高原天文圆顶伺服、深冷科学探测相机与自适应光学镀膜实验室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700;900&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S1: Full-Bleed Basalt Observatory Hero + Spread Coordinate Header -->
+  <section class="qt-hero" id="top">
+    <div class="qt-hero-bg" aria-hidden="true">
+      <img src="/src/assets/images/qiongtong_hero_observatory_1797263445452.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+      <div class="qt-hero-scrim"></div>
+    </div>
+
+    <header class="qt-header">
+      <div class="qt-shell qt-header-grid">
+        <a href="#top" class="qt-emblem">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" stroke="#f4f6fb" stroke-width="1.6" />
+            <polygon points="12,5 18,12 12,19 6,12" stroke="#4f7cff" stroke-width="1.5" />
+            <circle cx="12" cy="12" r="2.2" fill="#4f7cff" />
+          </svg>
+          <span data-i18n="brand">QIONGTONG®</span>
+        </a>
+
+        <div class="qt-coord">
+          38.74N — 93.89E
+          <strong data-i18n="coord_loc">青海冷湖赛什腾山 4200m 观测基地 · Lenghu</strong>
+        </div>
+
+        <div class="qt-channels">
+          <span data-i18n="comm_lbl">遥感波段频道</span>
+          <strong>UV / VIS / NIR / AO</strong>
+        </div>
+
+        <div class="qt-header-ctrl">
+          <button id="langToggle" class="qt-lang-btn" type="button">EN</button>
+          <button id="openMenuBtn" class="qt-menu-btn" type="button">
+            <span class="qt-menu-dots">:::</span>
+            <span data-i18n="menu_btn">MENU</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="qt-shell qt-hero-mid">
+      <div class="qt-hero-copy">
+        <h1 class="qt-hero-h1" data-i18n="hero_h1">
+          在四千米高原稀薄夜空下<br />捕捉零抖动远方星象
+        </h1>
+        <div class="qt-hero-tags">
+          直接驱动天文圆顶 / 深冷背照式 CMOS / 拼接变形镜 / 超低膨胀薄膜镀膜
+        </div>
+        <a href="#footer" class="qt-rect-btn">
+          <span class="qt-rect-btn-txt" data-i18n="hero_cta">预约台站光学评估</span>
+          <span class="qt-rect-btn-arrow">→</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="qt-shell qt-hero-bottom">
+      <h2 class="qt-wordmark">
+        QIONG<span class="accent">[T]</span>ONG<sup>®</sup>
+      </h2>
+
+      <div class="qt-partners">
+        <div style="font-size:13px;color:var(--qt-ink-mid);" data-i18n="pt_sub">西部时域巡天阵与深空激光测距网长期协作实验室</div>
+        <div class="qt-partner-marquee">
+          <div class="qt-partner-track">
+            <span>LENGHU-ARRAY</span>
+            <span>LIJIANG-2.4M</span>
+            <span>KASHGAR-AO</span>
+            <span>TIANTONG-OPT</span>
+            <span>NAOC-SYNC</span>
+            <span>LENGHU-ARRAY</span>
+            <span>LIJIANG-2.4M</span>
+            <span>KASHGAR-AO</span>
+            <span>TIANTONG-OPT</span>
+            <span>NAOC-SYNC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S2: // ABOUT US // + Left Dome Thumb + 16-26 Watermark + Two-Tone Manifesto + 2x3 Cobalt CAD Grid -->
+  <section class="qt-sec qt-reveal" id="about">
+    <div class="qt-shell qt-about-grid">
+      <div class="qt-about-left">
+        <div class="qt-kicker">// ABOUT US //</div>
+        <div class="qt-thumb-card">
+          <img src="/src/assets/images/qiongtong_adaptive_mirror_1797263445720.jpg" alt="六边形主动变形镜洁净室装配" referrerpolicy="no-referrer" />
+          <div class="qt-thumb-cap">AO-HEX-09 · Cleanroom Calibration</div>
+        </div>
+      </div>
+
+      <div style="position:relative;">
+        <div class="qt-watermark-num" aria-hidden="true">16-26</div>
+
+        <p class="qt-manifesto" id="manifestoText">
+          <span data-i18n="ab_1">自 2016 年起，穹瞳空间光学专注极寒低压环境下的大口径望远镜驱动、低温探测器封装与波前畸变实时补偿。</span>
+          <span class="dim" data-i18n="ab_2">让零下三十度高原风沙夜中的每一个角秒，都沉稳如实验室光学平台。</span>
+        </p>
+
+        <div class="qt-wire-grid">
+          <div class="qt-wire-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg>
+            <h4 data-i18n="wg_1_t">无刷直驱跟踪轴系</h4>
+            <p data-i18n="wg_1_d">双编码器闭环控制实现每小时小于 0.08 角秒导星稳度。</p>
+          </div>
+          <div class="qt-wire-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"/></svg>
+            <h4 data-i18n="wg_2_t">六边形共相子镜阵列</h4>
+            <p data-i18n="wg_2_d">2kHz 压电促动器阵秒级抹平大气湍流引起的星斑颤动。</p>
+          </div>
+          <div class="qt-wire-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><circle cx="12" cy="12" r="4"/></svg>
+            <h4 data-i18n="wg_3_t">深冷科学级 CMOS 封装</h4>
+            <p data-i18n="wg_3_d">三级半导体制冷压至 -95°C，暗电流低至 0.0004 e-/p/s。</p>
+          </div>
+          <div class="qt-wire-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/></svg>
+            <h4 data-i18n="wg_4_t">哈特曼波前传感</h4>
+            <p data-i18n="wg_4_d">近红外通道实时解算视宁度波动与主镜面型热漂移。</p>
+          </div>
+          <div class="qt-wire-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="6" width="8" height="12"/><rect x="13" y="6" width="8" height="12"/></svg>
+            <h4 data-i18n="wg_5_t">双面磁控增透镀膜</h4>
+            <p data-i18n="wg_5_d">350–1100nm 全波段透过率超过 99.2% 的坚固蓝宝石窗口。</p>
+          </div>
+          <div class="qt-wire-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <h4 data-i18n="wg_6_t">无人台站自动开合圆顶</h4>
+            <p data-i18n="wg_6_d">联动云量雷达与露点计，突发暴雪前 18 秒完成全密封闭舱。</p>
+          </div>
+        </div>
+
+        <button type="button" id="litManifestoBtn" class="qt-rect-btn">
+          <span class="qt-rect-btn-txt" data-i18n="ab_cta">点亮光学宣言全文</span>
+          <span class="qt-rect-btn-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3: // CAPABILITIES // Hairline Accordion [01]..[05] -->
+  <section class="qt-sec qt-reveal" id="services" style="padding-top:20px;">
+    <div class="qt-shell">
+      <div class="qt-kicker">// CAPABILITIES //</div>
+
+      <div class="qt-services-list">
+        <article class="qt-srv-row is-open">
+          <div class="qt-srv-top">
+            <span class="qt-srv-idx">[01]</span>
+            <h3 class="qt-srv-title" data-i18n="srv_1_t">大口径经纬仪直驱伺服系统</h3>
+            <div class="qt-srv-tags">/ 力矩直驱电机 / 28位绝对光栅 / 抗8级阵风闭环</div>
+          </div>
+          <div class="qt-srv-drawer">
+            <p data-i18n="srv_1_d">面向 1.2m 至 4m 米级巡天望远镜打造无背隙力矩直驱台架，即使面对高原瞬间九级横风仍可将盲跟精度锁死在 0.15 角秒之内。</p>
+            <div style="font-family:var(--qt-font-mono);font-size:13px;" data-i18n="srv_1_s">跟踪均方根 &lt; 0.08" · 响应带宽 180Hz · -40°C 全温区稳定</div>
+          </div>
+        </article>
+
+        <article class="qt-srv-row">
+          <div class="qt-srv-top">
+            <span class="qt-srv-idx">[02]</span>
+            <h3 class="qt-srv-title" data-i18n="srv_2_t">深冷背照式天文科学相机</h3>
+            <div class="qt-srv-tags">/ sCMOS 95mm 对角阵 / 真空密封窗口 / 1.1e- 读出噪声</div>
+          </div>
+          <div class="qt-srv-drawer">
+            <p data-i18n="srv_2_d">全铜鳍片辐射导冷与离子泵长期保压腔体，保障长达三年的无霜观测运行，直接适配 FITS 与 RTS2 无人值守巡天管线。</p>
+            <div style="font-family:var(--qt-font-mono);font-size:13px;" data-i18n="srv_2_s">峰值量子效率 96% · 16-bit 线性读出 · 10GbE 光纤传输</div>
+          </div>
+        </article>
+
+        <article class="qt-srv-row">
+          <div class="qt-srv-top">
+            <span class="qt-srv-idx">[03]</span>
+            <h3 class="qt-srv-title" data-i18n="srv_3_t">主动微变形镜与波前补偿</h3>
+            <div class="qt-srv-tags">/ 97 单元压电陶瓷 / 碳化硅微镜面 / 实测视宁度提升 2.6×</div>
+          </div>
+          <div class="qt-srv-drawer">
+            <p data-i18n="srv_3_d">利用自然引导星或钠信标波前信息，每秒两千次微米级修正镜面轮廓，使高原中型望远镜分辨率逼近衍射极限。</p>
+            <div style="font-family:var(--qt-font-mono);font-size:13px;" data-i18n="srv_3_s">闭合带宽 2.0kHz · 冲程 ±6μm · 低迟滞 FPGA 矩阵</div>
+          </div>
+        </article>
+
+        <article class="qt-srv-row">
+          <div class="qt-srv-top">
+            <span class="qt-srv-idx">[04]</span>
+            <h3 class="qt-srv-title" data-i18n="srv_4_t">宽带超低损离子束增透镀膜</h3>
+            <div class="qt-srv-tags">/ 蓝宝石改正镜 / 零应力膜堆 / 耐沙尘低温热震</div>
+          </div>
+          <div class="qt-srv-drawer">
+            <p data-i18n="srv_4_d">针对大视场折反改正镜与滤光轮研发多层离子束辅助镀膜工艺，大幅压低亮恒星晕光鬼影并延长野外镀膜重镀周期。</p>
+            <div style="font-family:var(--qt-font-mono);font-size:13px;" data-i18n="srv_4_s">平均反射 &lt; 0.35% · 膜面粗糙度 &lt; 0.4nm Ra</div>
+          </div>
+        </article>
+
+        <article class="qt-srv-row">
+          <div class="qt-srv-top">
+            <span class="qt-srv-idx">[05]</span>
+            <h3 class="qt-srv-title" data-i18n="srv_5_t">极寒全自动碳纤维天文圆顶</h3>
+            <div class="qt-srv-tags">/ 双缝随动百叶 / 气象联动急闭 / 零结冰滑轨加热</div>
+          </div>
+          <div class="qt-srv-drawer">
+            <p data-i18n="srv_5_d">模块化预制碳纤维双壳隔热穹顶，配合卫星云图与台站全天相机，全天候全自动响应沙尘、结霜与超阈风速风险。</p>
+            <div style="font-family:var(--qt-font-mono);font-size:13px;" data-i18n="srv_5_s">直径 3.2m–8.5m 定制 · UPS 断电独立闭合保障</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4: SELECTED —— WORK + 10+ Years + Staggered Case Study Feed -->
+  <section class="qt-sec qt-reveal" id="work">
+    <div class="qt-shell">
+      <div class="qt-monument-head">
+        <div class="qt-monument-title">
+          <div data-i18n="wk_h_1">SELECTED</div>
+          <div class="qt-title-row">
+            <span class="qt-cobalt-bar" aria-hidden="true"></span>
+            <span data-i18n="wk_h_2">WORK</span>
+          </div>
+        </div>
+
+        <div class="qt-tenure-mark">
+          <strong>10+ years</strong>
+          <span data-i18n="wk_years">高海拔极端天文装备实测历程</span>
+        </div>
+      </div>
+
+      <div class="qt-works-stagger">
+        <article class="qt-case-card" data-case="0">
+          <div class="qt-case-media">
+            <img src="/src/assets/images/qiongtong_hero_observatory_1797263445452.jpg" alt="冷湖 4200 米双筒广域巡天阵穹顶基地" referrerpolicy="no-referrer" />
+          </div>
+          <div class="qt-case-meta">
+            <div>
+              <strong style="font-size:20px;display:block;" data-i18n="cs_0_t">冷湖赛什腾 1.6m 广域超新星巡天圆顶阵</strong>
+              <span style="font-family:var(--qt-font-mono);font-size:12.5px;color:var(--qt-ink-mid);">Direct-Drive Mount / Automated Carbon Dome / Zero-Vibrations</span>
+            </div>
+            <span style="font-family:var(--qt-font-mono);color:var(--qt-cobalt-bright);">// 2026</span>
+          </div>
+        </article>
+
+        <article class="qt-case-card is-right" data-case="1">
+          <div class="qt-case-media">
+            <img src="/src/assets/images/qiongtong_optics_lens_1797263444928.jpg" alt="420mm 蓝宝石大视场改正镜离子束镀膜成品" referrerpolicy="no-referrer" />
+          </div>
+          <div class="qt-case-meta">
+            <div>
+              <strong style="font-size:20px;display:block;" data-i18n="cs_1_t">丽江高美古 420mm 蓝宝石平场改正镜组件</strong>
+              <span style="font-family:var(--qt-font-mono);font-size:12.5px;color:var(--qt-ink-mid);">Ion-Beam Coating / UV-NIR 99.4% Transmission</span>
+            </div>
+            <span style="font-family:var(--qt-font-mono);color:var(--qt-cobalt-bright);">// 2025</span>
+          </div>
+        </article>
+
+        <article class="qt-case-card" data-case="2">
+          <div class="qt-case-media">
+            <img src="/src/assets/images/qiongtong_ccd_sensor_1797263445693.jpg" alt="QT-95M 深冷科学级 CMOS 探测器模组" referrerpolicy="no-referrer" />
+          </div>
+          <div class="qt-case-meta">
+            <div>
+              <strong style="font-size:20px;display:block;" data-i18n="cs_2_t">QT-95M -95°C 深冷大画幅系外行星搜寻相机</strong>
+              <span style="font-family:var(--qt-font-mono);font-size:12.5px;color:var(--qt-ink-mid);">Cryo-Vacuum sCMOS / 0.0004 e-/p/s Dark Current</span>
+            </div>
+            <span style="font-family:var(--qt-font-mono);color:var(--qt-cobalt-bright);">// 2025</span>
+          </div>
+        </article>
+
+        <article class="qt-case-card is-right" data-case="3">
+          <div class="qt-case-media">
+            <img src="/src/assets/images/qiongtong_adaptive_mirror_1797263445720.jpg" alt="HexAO-97 碳化硅拼接自适应变形副镜" referrerpolicy="no-referrer" />
+          </div>
+          <div class="qt-case-meta">
+            <div>
+              <strong style="font-size:20px;display:block;" data-i18n="cs_3_t">喀什帕米尔激光测距站 97 单元共相自适应副镜</strong>
+              <span style="font-family:var(--qt-font-mono);font-size:12.5px;color:var(--qt-ink-mid);">2kHz Piezo Matrix / Strehl Ratio 0.84</span>
+            </div>
+            <span style="font-family:var(--qt-font-mono);color:var(--qt-cobalt-bright);">// 2024</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: CLIENT'S —— WORD Stacked Chat-Bubble Endorsements -->
+  <section class="qt-sec qt-reveal">
+    <div class="qt-shell">
+      <div class="qt-monument-title">
+        <div data-i18n="cw_1">CLIENT'S</div>
+        <div class="qt-title-row">
+          <span class="qt-cobalt-bar" aria-hidden="true"></span>
+          <span data-i18n="cw_2">WORD</span>
+        </div>
+      </div>
+
+      <div class="qt-chat-grid">
+        <div class="qt-chat-col">
+          <div class="qt-bubble" data-i18n="cb_1a">冬季冷湖山顶夜间能降到零下二十八度，过去涡轮蜗杆背隙随气温剧变漂移根本拍不成延时光谱。</div>
+          <div class="qt-bubble" data-i18n="cb_1b">换装穹瞳力矩直驱台架后，连续三十分钟单曝光半高全宽仍稳定保持 0.65"，一整个观测季无人值守零丢星。</div>
+          <div class="qt-react-chip" data-i18n="cr_1">✓ 盲跟漂移 &lt; 0.08"/h</div>
+          <div class="qt-author-row">
+            <img src="/src/assets/images/qiongtong_engineer_a_1797263447269.jpg" alt="周教授" referrerpolicy="no-referrer" />
+            <div><strong style="display:block;font-size:14px;">周景行</strong><span style="font-size:12px;color:var(--qt-ink-mid);" data-i18n="ca_1">青藏时域巡天组首席研究员</span></div>
+          </div>
+        </div>
+
+        <div class="qt-chat-col">
+          <div class="qt-bubble" data-i18n="cb_2a">高海拔紫外波段鬼影以往极易淹没早型白矮星暗弱吸光特征，更换常规进口窗口也无济于事。</div>
+          <div class="qt-bubble" data-i18n="cb_2b">QT-Coat 蓝宝石改正镜装机首光当晚，380nm 信噪比直接跃升 34%，彻底省掉后端苛刻的平场降噪折损。</div>
+          <div class="qt-react-chip" data-i18n="cr_2">↗ 紫外波段信噪 +34%</div>
+          <div class="qt-author-row">
+            <img src="/src/assets/images/qiongtong_engineer_b_1797263446918.jpg" alt="林博士" referrerpolicy="no-referrer" />
+            <div><strong style="display:block;font-size:14px;">林疏影</strong><span style="font-size:12px;color:var(--qt-ink-mid);" data-i18n="ca_2">云南深空光谱仪器课题组长</span></div>
+          </div>
+        </div>
+
+        <div class="qt-chat-col">
+          <div class="qt-bubble" data-i18n="cb_3a">最怕半夜高原急风突然吹来薄云夹冻雨，传统液压穹顶电机常常来不及彻底咬合锁死。</div>
+          <div class="qt-bubble" data-i18n="cb_3b">他们的碳纤维双缝罩 16 秒就能完成闭合且具备独立电容应急兜底，三年驻站从未有过一次进霜事故。</div>
+          <div class="qt-react-chip" data-i18n="cr_3">⚡ 16秒防冻闭舱响应</div>
+          <div class="qt-author-row">
+            <img src="/src/assets/images/xuanqiong_lead_engineer_1797176032936.jpg" alt="苏台长" referrerpolicy="no-referrer" />
+            <div><strong style="display:block;font-size:14px;">苏怀远</strong><span style="font-size:12px;color:var(--qt-ink-mid);" data-i18n="ca_3">帕米尔激光测距台运行主管</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6: Centered Atmospheric Dome Callout Interlude -->
+  <section class="qt-callout-band qt-reveal">
+    <img src="/src/assets/images/qiongtong_optics_lens_1797263444928.jpg" alt="" referrerpolicy="no-referrer" aria-hidden="true" />
+    <div class="qt-callout-inner">
+      <h3 style="margin:0 0 24px;font-size:clamp(1.6rem,3.2vw,2.45rem);line-height:1.3;" data-i18n="s6_h3">穹窿深处，角秒级的远方星光不容一丝微颤。</h3>
+      <a href="#footer" class="qt-rect-btn">
+        <span class="qt-rect-btn-txt" data-i18n="s6_cta">连线冷湖值守实验室</span>
+        <span class="qt-rect-btn-arrow">→</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- S7 & S8: Ghost OUR EXPERTS + Staggered Portraits + 6X/3X/4X Hairline Achievements -->
+  <section class="qt-sec qt-reveal">
+    <div class="qt-shell">
+      <div class="qt-kicker">// OUR EXPERTS //</div>
+      <div class="qt-ghost-word" aria-hidden="true">OUR EXPERTS</div>
+
+      <div class="qt-experts-grid">
+        <article class="qt-expert-card">
+          <img src="/src/assets/images/qiongtong_engineer_a_1797263447269.jpg" alt="沈霁川 首席光学物理总师" referrerpolicy="no-referrer" />
+          <div style="margin-top:16px;">
+            <strong style="display:block;font-size:17px;">沈霁川 · 首席光学物理总师</strong>
+            <span style="font-size:13px;color:var(--qt-ink-mid);" data-i18n="ex_1_r">大口径拼接自适应镜与低温离子束镀膜首席专家</span>
+          </div>
+        </article>
+
+        <article class="qt-expert-card is-staggered">
+          <img src="/src/assets/images/qiongtong_engineer_b_1797263446918.jpg" alt="顾知微 精密伺服与低温电子总监" referrerpolicy="no-referrer" />
+          <div style="margin-top:16px;">
+            <strong style="display:block;font-size:17px;">顾知微 · 精密伺服与低温电子总监</strong>
+            <span style="font-size:13px;color:var(--qt-ink-mid);" data-i18n="ex_2_r">28位绝对编码器直驱控制与 -95°C CMOS 总设计师</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="qt-honors-wrap">
+        <div class="qt-kicker">// ACHIEVEMENTS //</div>
+        <div class="qt-honors-table">
+          <div class="qt-honor-row">
+            <span class="qt-honor-mult">6X</span>
+            <div>
+              <strong style="display:block;font-size:16px;" data-i18n="hn_1">中国天文学会仪器与技术突出创新奖连续入选体系</strong>
+              <span style="font-size:13px;color:var(--qt-ink-mid);" data-i18n="hn_1_s">覆盖高原极寒直驱经纬仪与自适应副镜子课题</span>
+            </div>
+            <span style="font-family:var(--qt-font-mono);color:var(--qt-ink-dim);">// 2020–2026</span>
+          </div>
+
+          <div class="qt-honor-row">
+            <span class="qt-honor-mult">3X</span>
+            <div>
+              <strong style="display:block;font-size:16px;" data-i18n="hn_2">SPIE Astronomical Telescopes + Instrumentation 年度最佳工程展板</strong>
+              <span style="font-size:13px;color:var(--qt-ink-mid);" data-i18n="hn_2_s">深冷真空 sCMOS 暗电流标定与零霜密封窗口结构</span>
+            </div>
+            <span style="font-family:var(--qt-font-mono);color:var(--qt-ink-dim);">// SPIE</span>
+          </div>
+
+          <div class="qt-honor-row">
+            <span class="qt-honor-mult">4X</span>
+            <div>
+              <strong style="display:block;font-size:16px;" data-i18n="hn_3">西部四千四百米以上天文站累计实现连续四冬无机械故障夜测</strong>
+              <span style="font-size:13px;color:var(--qt-ink-mid);" data-i18n="hn_3_s">冷湖、丽江、喀什与慕士塔格跨台阵长期稳定验收</span>
+            </div>
+            <span style="font-family:var(--qt-font-mono);color:var(--qt-ink-dim);">// 99.6% UPTIME</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9: LET'S WORK T(↗)GETHER Mountain Observatory Footer -->
+  <footer class="qt-footer" id="footer">
+    <div class="qt-footer-bg" aria-hidden="true">
+      <img src="/src/assets/images/qiongtong_hero_observatory_1797263445452.jpg" alt="" referrerpolicy="no-referrer" />
+    </div>
+
+    <div class="qt-shell">
+      <div class="qt-together-top">
+        <a href="#footer" id="togetherCta" class="qt-together-h2">
+          LET'S WORK<br />
+          T<span class="qt-orb-o">↗</span>GETHER
+        </a>
+
+        <div>
+          <div class="qt-kicker" style="margin-bottom:12px;">// OBSERVATORY DEPLOYMENT //</div>
+          <button type="button" id="openDispatchModal" class="qt-rect-btn">
+            <span class="qt-rect-btn-txt" data-i18n="ft_cta">预约高原台站实地联调</span>
+            <span class="qt-rect-btn-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="qt-footer-cols">
+        <div>
+          <div class="qt-emblem">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" stroke="#f4f6fb" stroke-width="1.6" />
+              <circle cx="12" cy="12" r="2.2" fill="#4f7cff" />
+            </svg>
+            <span data-i18n="brand">QIONGTONG®</span>
+          </div>
+          <div style="margin-top:16px;font-size:14px;color:var(--qt-ink-mid);" data-i18n="ft_sub">订阅冷湖观测季视宁度年报与科学相机固件迭代通讯</div>
+          <form class="qt-dispatch-form" id="dispatchForm">
+            <input type="email" required placeholder="输入台站或课题组邮箱" data-i18n-ph="ft_ph" />
+            <button type="submit" aria-label="发送">→</button>
+          </form>
+          <div id="dispatchFeedback" style="margin-top:8px;font-family:var(--qt-font-mono);font-size:12px;color:var(--qt-cobalt-bright);"></div>
+        </div>
+
+        <div>
+          <div class="qt-kicker" style="margin-bottom:14px;">// INDEX LINKS //</div>
+          <div style="display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--qt-ink-mid);">
+            <a href="#top" data-i18n="ln_1">HOME · 观测台首页</a>
+            <a href="#about" data-i18n="ln_2">ABOUT · 光学矩阵</a>
+            <a href="#services" data-i18n="ln_3">CAPABILITIES · 能力账本</a>
+            <a href="#work" data-i18n="ln_4">WORK (04) · 台阵案卷</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="qt-kicker" style="margin-bottom:14px;">// STATION DESK //</div>
+          <div style="font-family:var(--qt-font-mono);font-size:12.5px;color:var(--qt-ink-mid);line-height:1.85;">
+            38.74N — 93.89E<br />
+            lab@qiongtong-optics.cn<br />
+            青海冷湖赛什腾山科学园 B2<br />
+            南京玄武精密光学总装中心
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Case Dossier & Full Index Modal -->
+  <div class="qt-modal" id="qtModal" role="dialog" aria-modal="true" aria-labelledby="qtModalTitle">
+    <div class="qt-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="qt-kicker" id="qtModalKicker">// OBSERVATORY DOSSIER //</span>
+        <button type="button" id="closeQtModal" class="qt-menu-btn">[×]</button>
+      </div>
+      <h3 id="qtModalTitle" style="margin:18px 0 12px;font-size:24px;"></h3>
+      <div id="qtModalBody" style="color:var(--qt-ink-mid);line-height:1.78;"></div>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

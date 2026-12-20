@@ -14,29 +14,29 @@
 ## Quick mode (single run, no workspace)
 
 - One reference → one **fresh** analysis → one product carrier.
-- Read only: `03-dissection.md`, `04-recreation.md`, `05-implementation.md`.
+- Read: `03-dissection.md`, `03a-design-point-audit-lens.md`, `04-recreation.md`, `05-implementation.md`.
 - Do **not** create `.ui-reverse/`, `index.json`, statuses, or workspace library cards unless asked.
 - Deliver in chat:
-  - full Chinese analysis report (including IA/Container grammar & Design Point Region specs)
+  - full Chinese analysis report (including IA/Layout rationale, `Adopt/Adapt/Reject` matrix, and 10-Dim review)
   - product definition
   - `index.html`, `styles.css`, `main.js` (and optional `tokens.css`) as separate fenced code blocks with filenames
 - If file tools are available and the user wants files:
   - default: write `analysis-report.md`, `index.html`, `styles.css`, `main.js` (optional `tokens.css`) to the current directory or specified subfolder (`sites/<slug>/`)
-  - if the host repository maintains a standalone Design Point catalog outside `.ui-reverse/` (e.g., `design-points/<point-slug>/index.html` + `src/data/design-points.json`), emit 3–5 regional Design Point demos and catalog metadata per the project schema (`06-library.md` Live Region Demo rules apply) without creating `.ui-reverse/`
+  - if the host repository maintains a standalone Design Point catalog outside `.ui-reverse/` (e.g., `design-points/<point-slug>/index.html` + `src/data/design-points.json`), emit **3–6+ high-reuse regional Design Point demos** (spanning top, mid, and lower sections) and catalog metadata per the project schema (`06-library.md` Live Region Demo rules apply) without creating `.ui-reverse/`
   - never claim a file was written unless it was
 - If the user only wants the result, do not ask workspace questions.
 - If the user asks to keep the result and its Design Points for future reuse, offer to promote it to Workspace mode.
 
 ### Quick mode is still a complete run
 
-Even without `.ui-reverse/` persistence, execution follows the full analytical chain: product context → 8-dimension dissection → IA & container grammar lock → Design Point region inventory → decision principles & preservation contract → product carrier & mapping → relational tokens → design-point-aligned build → parity validation.
+Even without `.ui-reverse/` persistence, execution chains all composable stages cleanly: **Stage 0** zero-nudge intake → **Stage 1** full-scroll desktop + mobile reverse engineering & flaw filter → **Stage 2** product-first & Chinese-native IA → **Stage 3** selective `Adopt / Adapt / Reject` translation → **Stage 4** relational tokens & split build → **Stage 5** live browser inspection & 10-dimension design review.
 
 ---
 
 ## Workspace mode (persistent, multi-run)
 
 - Use `.ui-reverse/`; one site can have many independent runs.
-- Read `02-workspace.md`, `03-dissection.md`, `04-recreation.md`, `05-implementation.md`, `06-library.md`.
+- Read `02-workspace.md`, `03-dissection.md`, `03a-design-point-audit-lens.md`, `04-recreation.md`, `05-implementation.md`, `06-library.md`.
 - Every run **re-analyzes** the site. Do not reuse another run's report, signature design points, product definition, or build.
 - Use `scripts/workspace.py` to create/update the site, run, status, library index, and validation.
 - Outputs live under `sites/<site>/runs/<run-id>/`, and reusable regions go to `library/design-points/<point-slug>/` with live `demo/index.html`.

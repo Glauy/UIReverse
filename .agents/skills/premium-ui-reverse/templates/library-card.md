@@ -39,11 +39,11 @@
 - Relational type scale (H1 / body ratio):
 - Card slot budget & forbidden chrome:
 
-## Core Design Points (设计点区域)
+## Full-Scroll Design Points (`S1..Sn` 设计点区域全量记录)
 
-| ID | Design Point | Region Role | Spatial & Visual Grammar | Trigger / Timing / Easing | Why it works | Fidelity |
-|----|--------------|-------------|--------------------------|---------------------------|--------------|----------|
-| 1  |              |             |                          |                           |              |          |
+| ID | Section (`Sx`) | Design Point | Region Role | Spatial & Visual Grammar | Trigger / Timing / Easing | Why it works | Fidelity |
+|---|---|---|---|---|---|---|---|
+| 1 | `S1` | | | | | | |
 
 Fidelity values: Preserve / Adapt / Replace / Drop.
 

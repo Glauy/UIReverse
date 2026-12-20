@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · Fixed Left Barcode Rail + 0px Motion Portrait w/ Pinned Black Marquee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@500&family=Noto+Sans+SC:wght@500;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #ffffff;
+      color: #050505;
+      font-family: "Space Grotesk", "Noto Sans SC", sans-serif;
+    }
+    .rail {
+      position: fixed;
+      top: 28px;
+      left: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .mono { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 1.35rem; }
+    .bar { width: 32px; height: 2.5px; background: #050505; }
+    .nav { display: flex; flex-direction: column; gap: 6px; font-size: 1.2rem; font-weight: 700; }
+    .date { font-family: "JetBrains Mono", monospace; font-size: 0.68rem; }
+    .stage {
+      padding: 52px 48px 52px 220px;
+      display: grid;
+      grid-template-columns: minmax(260px, 380px) 1fr;
+      gap: 56px;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .portrait { border-radius: 0; overflow: hidden; background: #f5f5f5; }
+    .portrait img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+    .ticker {
+      height: 36px;
+      background: #000;
+      color: #fff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .track {
+      display: flex;
+      gap: 24px;
+      white-space: nowrap;
+      animation: roll 16s linear infinite;
+      font-size: 0.86rem;
+    }
+    .ticker:hover .track { animation-play-state: paused; }
+    .serif { font-family: "Instrument Serif", serif; font-style: italic; font-size: 1rem; }
+    @keyframes roll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .note h1 { font-size: clamp(1.65rem, 2.8vw, 2.4rem); line-height: 1.15; margin-bottom: 16px; }
+    .note p { color: #4a4a4e; line-height: 1.7; max-width: 440px; }
+    @media (max-width: 800px) {
+      .rail { position: static; padding: 24px; border-bottom: 1px solid #e4e4e7; }
+      .stage { padding: 28px 24px; grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="rail">
+    <div class="mono"><span>C</span><span class="bar"></span><span>M</span></div>
+    <div class="nav"><span>关于 ABOUT</span><span>作品 WORK</span><span>荣誉 AWARDS</span><span>联络 CONTACT</span></div>
+    <div>
+      <svg width="108" height="26" viewBox="0 0 108 26" fill="#050505"><rect x="0" width="3" height="26"/><rect x="6" width="2" height="26"/><rect x="11" width="5" height="26"/><rect x="19" width="2" height="26"/><rect x="24" width="4" height="26"/><rect x="32" width="1.5" height="26"/><rect x="37" width="4" height="26"/><rect x="44" width="2" height="26"/><rect x="50" width="5" height="26"/><rect x="58" width="2" height="26"/><rect x="64" width="3" height="26"/><rect x="70" width="5" height="26"/><rect x="78" width="2" height="26"/><rect x="84" width="4" height="26"/><rect x="92" width="1.5" height="26"/><rect x="97" width="5" height="26"/><rect x="105" width="3" height="26"/></svg>
+      <div class="date">1996-08-24</div>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div>
+      <div class="portrait"><img src="/src/assets/images/chenmo_motion_portrait_1797174492547.jpg" alt="" referrerpolicy="no-referrer" /></div>
+      <div class="ticker">
+        <div class="track">
+          <span>Independent</span><span class="serif">Art Director</span><span>Typography</span><span class="serif">Creative Dev</span>
+          <span>Independent</span><span class="serif">Art Director</span><span>Typography</span><span class="serif">Creative Dev</span>
+        </div>
+      </div>
+    </div>
+    <div class="note">
+      <h1>左侧固定条码轨 × 直角动感肖像咬合底边跑马灯</h1>
+      <p>左侧以专属安全沟槽隔离固定条码导航柱，右侧直角肖像底边直接焊牢黑色滚动职衔条，以粗无衬线配斜体英文衬线构筑瑞士平面海报辨识度。</p>
+    </div>
+  </main>
+</body>
+</html>

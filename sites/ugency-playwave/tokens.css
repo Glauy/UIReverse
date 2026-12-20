@@ -1,0 +1,24 @@
+:root {
+  /* Ugency -> PLAYWAVE 玩浪发行 Visual Tokens */
+  --pw-bg: #F5F5F5;
+  --pw-white: #FFFFFF;
+  --pw-obsidian: #141416;
+  --pw-obsidian-soft: #1E1E22;
+  --pw-ink: #111113;
+  --pw-muted: #5C5C64;
+  --pw-ink-inv: #FFFFFF;
+  --pw-muted-inv: rgba(255, 255, 255, 0.68);
+
+  --pw-violet: #8763FF;
+  --pw-azure: #529DFF;
+  --pw-marigold: #F9BA3E;
+  --pw-mint: #11CA7B;
+  --pw-tangerine: #FB6228;
+  --pw-save-green: #16A34A;
+  --pw-pink: #F4A7D6;
+
+  --pw-font-display: "PingFang SC", "Noto Sans SC", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --pw-radius-md: 20px;
+  --pw-radius-lg: 32px;
+  --pw-container: 1340px;
+}

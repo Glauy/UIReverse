@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计点 · 4 栏扇贝花边餐牌票签卡 + 虚线方框倾斜价格角标</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #1847c6; font-family: "Noto Sans SC", sans-serif; padding: 36px 24px; }
+    .grid { max-width: 1020px; margin: 22px auto 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card {
+      position: relative; border-radius: 16px 16px 0 0; padding: 18px 14px 26px; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-6px); }
+    .card::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -9px; height: 10px;
+      background: radial-gradient(circle at 9px 0, var(--bg) 8px, transparent 9px) repeat-x; background-size: 18px 10px;
+    }
+    .c1 { --bg: #f6efe2; background: var(--bg); color: #12151a; }
+    .c2 { --bg: #146c43; background: var(--bg); color: #fff; }
+    .c3 { --bg: #69493f; background: var(--bg); color: #fff; }
+    .c4 { --bg: #f2aa36; background: var(--bg); color: #12151a; }
+    .ttl { text-align: center; font-size: 1.35rem; font-weight: 900; -webkit-text-stroke: 1.5px #12151a; paint-order: stroke fill; margin: 0 0 12px; }
+    .box { position: relative; border: 1.5px dashed currentColor; border-radius: 10px; padding: 5px; margin-bottom: 14px; }
+    .box img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; display: block; }
+    .tag {
+      position: absolute; right: -6px; bottom: -10px; padding: 4px 12px; border: 1.5px solid #12151a;
+      background: #d9f144; color: #12151a; font-weight: 900; transform: rotate(-9deg); border-radius: 4px;
+    }
+    .desc { border-top: 1px solid currentColor; padding-top: 10px; font-size: 0.78rem; text-align: center; opacity: 0.9; }
+    @media (max-width: 820px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div id="bar" style="text-align:center;color:#d9f144;font-weight:800;">点选任意扇贝票签餐卡查看每日现萃配方详情</div>
+  <div class="grid">
+    <div class="card c1" data-info="西柚乌龙：18h炭焙乌龙底 + 手捣红西柚果肉 + 碎冰">
+      <div><h3 class="ttl" style="color:#f2aa36;">西柚乌龙</h3><div class="box"><img src="/src/assets/images/juqi_citrus_oolong_1797420875636.jpg" referrerpolicy="no-referrer" /><span class="tag">¥28</span></div></div>
+      <div class="desc">炭焙乌龙现萃鲜切西柚</div>
+    </div>
+    <div class="card c2" data-info="青柠芭乐：红心芭乐泥冲入白毫茉莉气泡水">
+      <div><h3 class="ttl" style="color:#ff9c92;">青柠芭乐</h3><div class="box"><img src="/src/assets/images/juqi_guava_fizz_1797420892767.jpg" referrerpolicy="no-referrer" /><span class="tag" style="background:#ff5d38;color:#fff;">¥32</span></div></div>
+      <div class="desc">手捣芭乐泥撞青柠冷萃</div>
+    </div>
+    <div class="card c3" data-info="海盐厚乳：低温冷萃乌龙配海盐奶盖及炙糖脆脆">
+      <div><h3 class="ttl" style="color:#ffcaa6;">海盐厚乳</h3><div class="box"><img src="/src/assets/images/juqi_sea_salt_latte_1797420896678.jpg" referrerpolicy="no-referrer" /><span class="tag" style="background:#f6efe2;">¥26</span></div></div>
+      <div class="desc">海盐芝士厚乳与焦糖碎</div>
+    </div>
+    <div class="card c4" data-info="焦糖华夫：发酵黄油现场现压六角脆皮气泡华夫">
+      <div><h3 class="ttl" style="color:#fff;">焦糖华夫</h3><div class="box"><img src="/src/assets/images/juqi_waffle_cone_1797420894319.jpg" referrerpolicy="no-referrer" /><span class="tag" style="background:#fff;">¥22</span></div></div>
+      <div class="desc">现烤黄油气泡脆华夫</div>
+    </div>
+  </div>
+  <script>
+    document.querySelectorAll(".card").forEach((c) => {
+      c.addEventListener("click", () => { document.getElementById("bar").textContent = "✓ " + c.dataset.info; });
+    });
+  </script>
+</body>
+</html>

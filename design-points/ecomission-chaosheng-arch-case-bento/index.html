@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计点 · 交替半圆弧切角摄影 × 生光薄荷数据 Bento 组阵</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --mint: #36e6b0; --ink: #0e171a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #fff; color: var(--ink); font-family: "Noto Sans SC", sans-serif; padding: 64px 0; }
+    .shell { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+    .stack { display: grid; gap: 24px; }
+    .row-a { display: grid; grid-template-columns: 1.38fr 1fr; gap: 22px; }
+    .row-b { display: grid; grid-template-columns: 1fr 1.38fr; gap: 22px; }
+    .arch-l { height: 370px; overflow: hidden; border-top-left-radius: 210px; border-bottom-left-radius: 210px; }
+    .arch-r { height: 370px; overflow: hidden; border-top-right-radius: 210px; border-bottom-right-radius: 210px; }
+    img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .card { background: var(--mint); padding: 32px; height: 370px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card h3 { margin: 0 0 14px; font-size: 20px; }
+    .pill { align-self: flex-start; background: #fff; border: none; border-radius: 999px; padding: 10px 20px; font-weight: 600; cursor: pointer; }
+    .stat strong { display: block; font-size: 40px; line-height: 1; }
+    .out { margin-top: 22px; padding: 16px 20px; background: #f4f7f8; border-left: 4px solid var(--ink); font-size: 14.5px; }
+    @media (max-width: 820px) { .row-a, .row-b { grid-template-columns: 1fr; } .arch-l, .arch-r, .card { height: 290px; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <h2 style="margin:0 0 28px;font-size:32px;">近海实质行动半圆弧切角案卷</h2>
+    <div class="stack">
+      <div class="row-a">
+        <div class="arch-l"><img src="/src/assets/images/chaosheng_macro_seawater_1797263464856.jpg" alt="滩涂红树根系保护" referrerpolicy="no-referrer" /></div>
+        <div class="card">
+          <div>
+            <h3>北部湾防风红树带：十年滩涂植被复育</h3>
+            <button class="pill" data-msg="北部湾实测报告：泥滩沉积有机碳埋藏速率较裸滩提升 3.4 倍，冬季涉禽种群达 42 种。">查看实测报告</button>
+          </div>
+          <div class="stat"><strong>150万+ 吨</strong><span>预期全周期固定碳汇当量</span></div>
+        </div>
+      </div>
+
+      <div class="row-b">
+        <div class="card">
+          <div>
+            <h3>浙江台州外港：废旧渔网高纯度再生工场</h3>
+            <button class="pill" data-msg="台州港站简报：超声脱盐与近红外分选让海废尼龙恢复 94% 原生抗拉模量。">查看实测报告</button>
+          </div>
+          <div class="stat"><strong>200+ 吨</strong><span>单站年均回收再纺工程母粒</span></div>
+        </div>
+        <div class="arch-r"><img src="/src/assets/images/chaosheng_ghostnet_sort_1797263463034.jpg" alt="渔港分拣回收蓝色废网" referrerpolicy="no-referrer" /></div>
+      </div>
+    </div>
+    <div class="out" id="noteOut">点击任意薄荷绿卡片内按钮，检视对应湾区现场验收简报。</div>
+  </div>
+  <script>
+    document.querySelectorAll(".pill").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.getElementById("noteOut").textContent = b.dataset.msg;
+      });
+    });
+  </script>
+</body>
+</html>

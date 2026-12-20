@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>映幕纪 YINGMU · 放射胶囊弧阵与浅纸白拱穹顶首屏</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+SC:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px;
+      background: #f6f4ef;
+      color: #1e2a26;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .hero {
+      max-width: 1240px;
+      margin: 0 auto;
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      min-height: 680px;
+      background: #171f1c;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 74px 32px 0;
+      isolation: isolate;
+    }
+    .bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+    .bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 60% 25%;
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(to bottom, rgba(18, 25, 22, 0.56) 0%, rgba(18, 25, 22, 0.22) 55%, rgba(18, 25, 22, 0.36) 100%);
+    }
+    .copy {
+      text-align: center;
+      color: #fff;
+      max-width: 720px;
+    }
+    h1 {
+      margin: 0;
+      font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+      font-size: clamp(2.8rem, 5.2vw, 4.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+    p {
+      margin: 18px auto 0;
+      font-size: 14.5px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 480px;
+    }
+    .stage {
+      position: relative;
+      width: min(860px, 100%);
+      height: 365px;
+    }
+    .disc {
+      position: absolute;
+      left: 50%;
+      bottom: -392px;
+      width: 760px;
+      height: 760px;
+      margin-left: -380px;
+      transform-origin: center center;
+      animation: orbit 76s linear infinite;
+      pointer-events: none;
+    }
+    .stage:hover .disc {
+      animation-play-state: paused;
+    }
+    @keyframes orbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .cap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 46px;
+      height: 154px;
+      margin: -77px 0 0 -23px;
+      padding: 5px 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(6px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transform: rotate(var(--deg)) translateY(-286px);
+      pointer-events: auto;
+      cursor: pointer;
+      color: #fff;
+      transition: background 0.2s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cap:hover, .cap.on {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.8);
+      transform: rotate(var(--deg)) translateY(-294px);
+    }
+    .cap img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid rgba(255, 255, 255, 0.72);
+    }
+    .cap span {
+      writing-mode: vertical-rl;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .dome {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      width: 196px;
+      height: 98px;
+      background: #f6f4ef;
+      border-radius: 98px 98px 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 18px;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #1e2a26;
+      z-index: 3;
+    }
+    .bar {
+      max-width: 1120px;
+      margin: 14px auto 0;
+      text-align: center;
+      font-size: 13px;
+      color: #5b6863;
+    }
+    @media (max-width: 680px) {
+      .stage { transform: scale(0.72); transform-origin: center bottom; height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="bg"><img src="/src/assets/images/yingmu_hero_wide_1797257417400.jpg" alt="" referrerpolicy="no-referrer" /></div>
+    <div class="scrim"></div>
+    <div class="copy">
+      <h1>用一格银盐<br />定格真实锋芒</h1>
+      <p>18 枚胶囊随底部圆环持续 360° 缓缓旋转（悬停暂停），点击切换对应焦段与天窗拍摄参数。</p>
+    </div>
+    <div class="stage">
+      <div class="disc" id="disc"></div>
+      <div class="dome">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#3d5a4c" stroke-width="1.5"/><circle cx="12" cy="12" r="3" fill="#b07d4f"/></svg>
+        <span>探索拍摄门类</span>
+      </div>
+    </div>
+  </section>
+  <div class="bar" id="readout">Hasselblad 503CW · 80mm f/2.8 自然光中画幅人像</div>
+  <script>
+    const items = [
+      { img: "/src/assets/images/yingmu_after_grade_1797257398205.jpg", t: "中画幅肖像", n: "Hasselblad 503CW · 80mm f/2.8 自然光中画幅人像" },
+      { img: "/src/assets/images/yingmu_editorial_profile_1797257417987.jpg", t: "自然素颜感", n: "北向天窗漫射散光 · 零塑感磨皮素颜写意" },
+      { img: "/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg", t: "主理人专访", n: "50mm 环境叙事镜 · 建筑师与主理人档案照" },
+      { img: "/src/assets/images/shiying_tea_couple_portrait_1796924344102.jpg", t: "两代双人像", n: "两代家族茶席合拍 · 哈内姆勒纯棉艺术微喷" },
+      { img: "/src/assets/images/yingmu_director_camera_1797257399881.jpg", t: "暗房银盐印", n: "暗房黑白银盐手工药水显影 + 硫酸钡相纸" },
+      { img: "/src/assets/images/yingmu_studio_session_1797257398526.jpg", t: "外景天窗光", n: "全天窗日光双层独立洋房影室（按组包场）" },
+      { img: "/src/assets/images/shiying_darkroom_prints_1796924342540.jpg", t: "原底色阶卡", n: "36 格原底接触印相（Contact Sheet）透明挑选" },
+      { img: "/src/assets/images/shiying_analog_camera_1796924345116.jpg", t: "全底片归档", n: "全量未选定底片加密保管 5 年 · 零强制加片推销" },
+    ];
+    const disc = document.getElementById("disc");
+    const out = document.getElementById("readout");
+    for (let i = 0; i < 18; i++) {
+      const it = items[i % items.length];
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "cap" + (i === 0 ? " on" : "");
+      b.style.setProperty("--deg", `${i * 20}deg`);
+      b.innerHTML = `<img src="${it.img}" alt="" referrerpolicy="no-referrer" /><span>${it.t}</span>`;
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".cap").forEach((x) => x.classList.remove("on"));
+        b.classList.add("on");
+        out.textContent = it.n;
+      });
+      disc.appendChild(b);
+    }
+  </script>
+</body>
+</html>

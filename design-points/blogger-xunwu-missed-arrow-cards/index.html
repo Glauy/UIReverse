@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · Two-Col Dark Scrim Cards w/ White Arrow Pins</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;600&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #ffffff;
+      color: #18181a;
+      font-family: "Noto Sans SC", sans-serif;
+      padding: 56px 28px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .head h2 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 2.1rem;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .card {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 22px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .card:hover img { transform: scale(1.05); }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      padding: 24px;
+      background: linear-gradient(to bottom, rgba(16,16,20,0.1) 0%, rgba(16,16,20,0.88) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pill {
+      align-self: flex-start;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.92);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .foot {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      color: #fff;
+    }
+    .foot h3 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.45rem;
+      line-height: 1.32;
+      margin-top: 4px;
+    }
+    .arrow {
+      flex-shrink: 0;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #18181a;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      transition: transform 0.25s ease;
+    }
+    .card:hover .arrow { transform: translateX(4px); }
+    .note {
+      margin-top: 22px;
+      font-size: 0.9rem;
+      color: #4e4e56;
+      text-align: center;
+    }
+    @media (max-width: 720px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <h2>遗珠重读 · 双栏白圆箭头直达卡</h2>
+      <span style="font-size:0.86rem;color:#7b7b85;">点击任意专题卡片查看结构响应</span>
+    </div>
+    <div class="cards">
+      <article class="card" onclick="selectItem('纸媒并未退场，它只是回到了更安静的桌面上')">
+        <img src="/src/assets/images/xunwu_architecture_hall_1797174472959.jpg" alt="" referrerpolicy="no-referrer" />
+        <div class="scrim">
+          <span class="pill">空间与书</span>
+          <div class="foot">
+            <div>
+              <small style="opacity:0.76">2026年8月 · 深度特辑</small>
+              <h3>纸媒并未退场，它只是回到了更安静的桌面上</h3>
+            </div>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </article>
+      <article class="card" onclick="selectItem('慢过高铁的时代：沿茶山石梯徒步七日的记事本')">
+        <img src="/src/assets/images/xunwu_fieldwork_tea_1797174472901.jpg" alt="" referrerpolicy="no-referrer" />
+        <div class="scrim">
+          <span class="pill">山野纪行</span>
+          <div class="foot">
+            <div>
+              <small style="opacity:0.76">2026年8月 · 田野记录</small>
+              <h3>慢过高铁的时代：沿茶山石梯徒步七日的记事本</h3>
+            </div>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div id="status" class="note">右下方独立白圆按钮（→）承担明确跳转暗示，保证大图阅读视觉干净集中。</div>
+  </div>
+  <script>
+    function selectItem(title) {
+      document.getElementById("status").textContent = "已定位至特辑：《" + title + "》";
+    }
+  </script>
+</body>
+</html>

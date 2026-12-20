@@ -1,0 +1,1052 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QINGMO 清墨 · 徽州竹海夯土双院茶宿</title>
+    <meta
+      name="description"
+      content="隐于安徽黟县宏村南麓竹海的两座独立徽派夯土茶院——听松大院（4人）与观云小筑（2人），配古法松烟焙茶室、山泉石槽私汤与四季明码直订价目。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-lang="zh">
+    <!-- S0: Minimal Single-Row Header (Wordmark + Sublabel / 5 Links / Phone + CTA) -->
+    <header class="qm-header">
+      <div class="qm-container qm-header-inner">
+        <a href="#top" class="qm-brand">
+          <span class="qm-brand-wordmark">QINGMO</span>
+          <span class="qm-brand-sub" data-zh="徽州竹海<br />夯土双院" data-en="Huizhou Tea<br />Sanctuaries">
+            徽州竹海<br />夯土双院
+          </span>
+        </a>
+
+        <nav class="qm-nav" aria-label="主导航">
+          <a href="#suites" data-zh="两席茶院" data-en="The Suites">两席茶院</a>
+          <a href="#amenities" data-zh="院内风物" data-en="Amenities">院内风物</a>
+          <a href="#rates" data-zh="四季价目" data-en="Rates">四季价目</a>
+          <a href="#daysout" data-zh="徽州游径" data-en="Days Out">徽州游径</a>
+          <a href="#faq" data-zh="常见问答" data-en="FAQs">常见问答</a>
+        </nav>
+
+        <div class="qm-header-actions">
+          <a href="tel:05595588920" class="qm-phone-text">0559-5588-920</a>
+          <button type="button" id="qm-lang-btn" class="qm-lang-btn" aria-label="切换语言">EN</button>
+          <button type="button" class="qm-btn qm-btn--pine" data-open-booking="听松大院" data-zh="预订院落" data-en="Book your stay">
+            预订院落
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- S1: Sticky Left Narrative + Right 2-Col Staggered 6-Card Polaroid Stack -->
+    <section id="top" class="qm-hero">
+      <div class="qm-container qm-hero-grid">
+        <div class="qm-hero-sticky">
+          <p class="qm-location-line" data-zh="黟县 · 宏村南麓 · 安徽" data-en="Hongcun - Bamboo Valley - Anhui">
+            黟县 · 宏村南麓 · 安徽
+          </p>
+          <h1 class="qm-h1" data-zh="粉墙黛瓦下，<br />静住几日。" data-en="Stay somewhere<br />quiet for a while.">
+            粉墙黛瓦下，<br />静住几日。
+          </h1>
+          <p
+            class="qm-hero-sub"
+            data-zh="独享整片竹谷的百年夯土茶院，室内松烟炭火炉、山泉石槽汤池与推窗即入的竹海野径。"
+            data-en="A private bamboo valley above Hongcun, a charcoal tea hearth, a spring stone soak, and forest on every side."
+          >
+            独享整片竹谷的百年夯土茶院，室内松烟炭火炉、山泉石槽汤池与推窗即入的竹海野径。
+          </p>
+          <div class="qm-hero-ctas">
+            <button type="button" class="qm-btn qm-btn--pine" data-open-booking="听松大院" data-zh="预订你的院落" data-en="Book your stay">
+              预订你的院落
+            </button>
+            <a href="#suites" class="qm-btn qm-btn--outline" data-zh="查看两席茶院" data-en="See the suites">
+              查看两席茶院
+            </a>
+          </div>
+        </div>
+
+        <div class="qm-polaroid-pillars">
+          <!-- Column 1 (offset slightly down like Cabino) -->
+          <div class="qm-pillar-col qm-pillar-col--left">
+            <figure class="qm-polaroid" style="transform: rotate(-1.6deg);">
+              <div class="qm-polaroid-media qm-polaroid-media--tall">
+                <img
+                  src="/src/assets/images/shuxi_tea_living_atelier_1796933074245.jpg"
+                  alt="竹谷深处的夯土茶院外景"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.opacity='0.25'"
+                />
+              </div>
+              <figcaption class="qm-polaroid-caption" data-zh="竹谷私院，不见邻舍。" data-en="Your own valley, no neighbors in sight.">
+                竹谷私院，不见邻舍。
+              </figcaption>
+            </figure>
+
+            <figure class="qm-polaroid" style="transform: rotate(1.4deg);">
+              <div class="qm-polaroid-media qm-polaroid-media--wide">
+                <img
+                  src="/src/assets/images/ferment_kiln_lantern_1796781262843.jpg"
+                  alt="午后四点点亮的炭火焙茶炉"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.opacity='0.25'"
+                />
+              </div>
+              <figcaption class="qm-polaroid-caption" data-zh="午后四点，炉火初温。" data-en="Charcoal hearth lit by four.">
+                午后四点，炉火初温。
+              </figcaption>
+            </figure>
+
+            <figure class="qm-polaroid" style="transform: rotate(-2deg);">
+              <div class="qm-polaroid-media qm-polaroid-media--tall">
+                <img
+                  src="/src/assets/images/shuxi_stone_bath_sanctuary_1796933071566.jpg"
+                  alt="庭院山泉石槽汤池与松林"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.opacity='0.25'"
+                />
+              </div>
+              <figcaption class="qm-polaroid-caption" data-zh="山泉石槽，松烟入汤。" data-en="A stone spring soak, steps away.">
+                山泉石槽，松烟入汤。
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Column 2 -->
+          <div class="qm-pillar-col">
+            <figure class="qm-polaroid" style="transform: rotate(2deg);">
+              <div class="qm-polaroid-media qm-polaroid-media--tall">
+                <img
+                  src="/src/assets/images/qingzhou_hero_skylight_1796928785077.jpg"
+                  alt="晨光斜照的木构全景天窗睡榻"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.opacity='0.25'"
+                />
+              </div>
+              <figcaption class="qm-polaroid-caption" data-zh="晨光透窗，自然醒来。" data-en="Sleep in until the light wakes you.">
+                晨光透窗，自然醒来。
+              </figcaption>
+            </figure>
+
+            <figure class="qm-polaroid" style="transform: rotate(-1.5deg);">
+              <div class="qm-polaroid-media qm-polaroid-media--tall">
+                <img
+                  src="/src/assets/images/meridian_kyoto_timber_1796816354176.jpg"
+                  alt="后门百步直通幽静竹海古道"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.opacity='0.25'"
+                />
+              </div>
+              <figcaption class="qm-polaroid-caption" data-zh="推门百步，即入野径。" data-en="Trails start at the back door.">
+                推门百步，即入野径。
+              </figcaption>
+            </figure>
+
+            <figure class="qm-polaroid" style="transform: rotate(1.6deg);">
+              <div class="qm-polaroid-media qm-polaroid-media--wide">
+                <img
+                  src="/src/assets/images/linqi_study_teahouse_1796808171800.jpg"
+                  alt="晨雾未散时在茶亭檐下手冲早茶"
+                  referrerpolicy="no-referrer"
+                  onerror="this.style.opacity='0.25'"
+                />
+              </div>
+              <figcaption class="qm-polaroid-caption" data-zh="晨雾未散，檐下煮茶。" data-en="Tea on the veranda at sunrise.">
+                晨雾未散，檐下煮茶。
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2: Overlapping Tilted Host Portraits + Word-by-Word Scroll Scrub WITH Inline Cutout Photos -->
+    <section id="story" class="qm-story-sec">
+      <div class="qm-container">
+        <div class="qm-host-portraits" aria-hidden="true">
+          <img
+            class="qm-host-thumb qm-host-thumb--a"
+            src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg"
+            alt="主理人阿陈"
+            referrerpolicy="no-referrer"
+          />
+          <img
+            class="qm-host-thumb qm-host-thumb--b"
+            src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg"
+            alt="主理人燕子"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+        <p class="qm-host-label" data-zh="<strong>阿陈 &amp; 燕子</strong> — 守院主理人" data-en="<strong>Achen &amp; Yanzi</strong> — Your hosts">
+          <strong>阿陈 &amp; 燕子</strong> — 守院主理人
+        </p>
+
+        <h2 class="qm-scrub-sentence" id="qm-scrub-sentence">
+          <span class="qm-scrub-word is-lit" data-zh="我们花了整整两个夏天" data-en="We restored both courtyards ">我们花了整整两个夏天</span>
+          <img
+            class="qm-inline-cutout"
+            src="/src/assets/images/xiangshan_alder_cabin_hero_1797022804255.jpg"
+            alt="院落缩影"
+            referrerpolicy="no-referrer"
+          />
+          <span class="qm-scrub-word" data-zh="手工修缮这两座夯土茶院。" data-en="by hand over two summers. ">手工修缮这两座夯土茶院。</span>
+          <span class="qm-scrub-word" data-zh="许多人最初为山泉石槽与古法焙茶而来，" data-en="Come for the spring soak, stay for ">许多人最初为山泉石槽与古法焙茶而来，</span>
+          <img
+            class="qm-inline-cutout qm-inline-cutout--tall"
+            src="/src/assets/images/ferment_koji_cedar_1796781204776.jpg"
+            alt="竹林与茶罐缩影"
+            referrerpolicy="no-referrer"
+          />
+          <span class="qm-scrub-word" data-zh="最终却留恋于入夜后整片竹谷的寂静。" data-en="how quiet it gets after dark.">最终却留恋于入夜后整片竹谷的寂静。</span>
+        </h2>
+
+        <button type="button" id="qm-open-story-btn" class="qm-btn qm-btn--outline" data-zh="阅读造园手记" data-en="Read our story">
+          阅读造园手记
+        </button>
+      </div>
+    </section>
+
+    <!-- S3: Full-Bleed Edge-to-Edge 50/50 Checkerboard Split Panels -->
+    <section id="suites" class="qm-suites-sec">
+      <div class="qm-container">
+        <div class="qm-section-center-head">
+          <h2 class="qm-h2-display" data-zh="两席茶院" data-en="The suites">两席茶院</h2>
+          <p class="qm-sub-muted" data-zh="每座院落皆独立成户，各自拥有山泉院门、专属茶室与泊车位。" data-en="Each courtyard is fully private, with its own tea deck, parking spot, and entrance.">
+            每座院落皆独立成户，各自拥有山泉院门、专属茶室与泊车位。
+          </p>
+        </div>
+
+        <div class="qm-checkerboard">
+          <!-- Row 1: Photo Left + Solid Deep Pine Panel Right -->
+          <article class="qm-split-row">
+            <div class="qm-split-media">
+              <img
+                id="qm-suite-img-1"
+                src="/src/assets/images/xiangshan_alder_cabin_hero_1797022804255.jpg"
+                alt="听松大院实景"
+                referrerpolicy="no-referrer"
+              />
+              <div class="qm-carousel-dots" role="tablist" aria-label="听松大院视角切换">
+                <button type="button" class="qm-dot-btn is-active" data-suite="1" data-idx="0" aria-label="视角 1"></button>
+                <button type="button" class="qm-dot-btn" data-suite="1" data-idx="1" aria-label="视角 2"></button>
+                <button type="button" class="qm-dot-btn" data-suite="1" data-idx="2" aria-label="视角 3"></button>
+              </div>
+            </div>
+
+            <div class="qm-split-panel qm-split-panel--pine">
+              <div>
+                <span class="qm-sleeps-pill" data-zh="可住 4 人" data-en="Sleeps 4">可住 4 人</span>
+                <h3 class="qm-suite-title" data-zh="听松大院" data-en="Tingsong Courtyard">听松大院</h3>
+                <p class="qm-suite-desc" data-zh="整栋家族茶院。双间独立卧房、整板老榆木茶桌与竹影掩映的露天山泉石槽汤池。" data-en="The family courtyard. Two bedrooms, a long tea table, and a stone spring soak on the veranda.">
+                  整栋家族茶院。双间独立卧房、整板老榆木茶桌与竹影掩映的露天山泉石槽汤池。
+                </p>
+
+                <ul class="qm-spec-table">
+                  <li><span data-zh="卧房" data-en="Bedrooms">卧房</span><span class="qm-spec-val" data-zh="2 间 · 1 张大床 + 2 张单人榻" data-en="2 · 1 king, 2 twins">2 间 · 1 张大床 + 2 张单人榻</span></li>
+                  <li><span data-zh="卫浴" data-en="Bathrooms">卫浴</span><span class="qm-spec-val" data-zh="双洗漱区配雨林花洒与户外汤池" data-en="Rain shower + outdoor stone tub">双洗漱区配雨林花洒与户外汤池</span></li>
+                  <li><span data-zh="尺度" data-en="Size">尺度</span><span class="qm-spec-val" data-zh="180 ㎡ 室内 + 95 ㎡ 竹影院落" data-en="180 sqm interior + 95 sqm yard">180 ㎡ 室内 + 95 ㎡ 竹影院落</span></li>
+                </ul>
+              </div>
+
+              <div class="qm-split-foot">
+                <div>
+                  <span class="qm-price-meta" data-zh="起价 " data-en="From ">起价 </span>
+                  <span class="qm-price-num">¥2,680</span>
+                  <span class="qm-price-meta" data-zh=" / 晚" data-en=" / night"> / 晚</span>
+                </div>
+                <div class="qm-split-actions">
+                  <button type="button" class="qm-underline-link" data-open-booking="听松大院" data-zh="查看详情" data-en="View details">查看详情</button>
+                  <button type="button" class="qm-btn qm-btn--amber" data-open-booking="听松大院" data-zh="预订听松大院" data-en="Book Tingsong">
+                    预订听松大院
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Row 2: Reversed Checkerboard — Cream Panel Left + Photo Right -->
+          <article class="qm-split-row qm-split-row--reverse">
+            <div class="qm-split-panel qm-split-panel--cream">
+              <div>
+                <span class="qm-sleeps-pill" data-zh="可住 2 人" data-en="Sleeps 2">可住 2 人</span>
+                <h3 class="qm-suite-title" data-zh="观云小筑" data-en="Guanyun Loft">观云小筑</h3>
+                <p class="qm-suite-desc" data-zh="为二人或独处准备的悬挑茶阁。全景天窗卧榻、古法炭火茶炉与直面竹海的嵌岩深泡池。" data-en="For two. A sleeping loft under a skylight, charcoal tea hearth, and valley-view tub.">
+                  为二人或独处准备的悬挑茶阁。全景天窗卧榻、古法炭火茶炉与直面竹海的嵌岩深泡池。
+                </p>
+
+                <ul class="qm-spec-table">
+                  <li><span data-zh="卧房" data-en="Bedrooms">卧房</span><span class="qm-spec-val" data-zh="1 间挑高茶阁 · 1.8m 全景大床" data-en="1 loft · queen bed">1 间挑高茶阁 · 1.8m 全景大床</span></li>
+                  <li><span data-zh="卫浴" data-en="Bathrooms">卫浴</span><span class="qm-spec-val" data-zh="独立竹景落地窗浴缸 + 干湿分离" data-en="1 with freestanding bamboo-view tub">独立竹景落地窗浴缸 + 干湿分离</span></li>
+                  <li><span data-zh="尺度" data-en="Size">尺度</span><span class="qm-spec-val" data-zh="110 ㎡ 室内 + 50 ㎡ 悬挑茶台" data-en="110 sqm interior + 50 sqm deck">110 ㎡ 室内 + 50 ㎡ 悬挑茶台</span></li>
+                </ul>
+              </div>
+
+              <div class="qm-split-foot">
+                <div>
+                  <span class="qm-price-meta" data-zh="起价 " data-en="From ">起价 </span>
+                  <span class="qm-price-num">¥1,880</span>
+                  <span class="qm-price-meta" data-zh=" / 晚" data-en=" / night"> / 晚</span>
+                </div>
+                <div class="qm-split-actions">
+                  <button type="button" class="qm-underline-link" data-open-booking="观云小筑" data-zh="查看详情" data-en="View details">查看详情</button>
+                  <button type="button" class="qm-btn qm-btn--pine" data-open-booking="观云小筑" data-zh="预订观云小筑" data-en="Book Guanyun">
+                    预订观云小筑
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="qm-split-media">
+              <img
+                id="qm-suite-img-2"
+                src="/src/assets/images/xiangshan_loft_interior_1797022817360.jpg"
+                alt="观云小筑茶阁内景"
+                referrerpolicy="no-referrer"
+              />
+              <div class="qm-carousel-dots" role="tablist" aria-label="观云小筑视角切换">
+                <button type="button" class="qm-dot-btn is-active" data-suite="2" data-idx="0" aria-label="视角 1"></button>
+                <button type="button" class="qm-dot-btn" data-suite="2" data-idx="1" aria-label="视角 2"></button>
+                <button type="button" class="qm-dot-btn" data-suite="2" data-idx="2" aria-label="视角 3"></button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: SIGNATURE DESIGN POINT — Horizontal Curved Clothesline Carousel with Wooden Clothespins -->
+    <section id="gallery" class="qm-gallery-sec">
+      <div class="qm-container">
+        <p class="qm-eyebrow-center" data-zh="茶院画片 · 左右拖动或点击浏览" data-en="The Gallery · Drag or slide along the line">
+          茶院画片 · 左右拖动或点击浏览
+        </p>
+        <h2 class="qm-h2-display" style="text-align:center;" data-zh="院内与山间" data-en="Inside and around">院内与山间</h2>
+      </div>
+
+      <div
+        id="qm-clothesline-stage"
+        class="qm-clothesline-stage"
+        data-drag="0"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="院内与山间晒衣绳画片轮播"
+        tabindex="0"
+      >
+        <svg id="qm-rope-svg" class="qm-rope-svg" aria-hidden="true">
+          <path id="qm-rope-path" d="M 0,46 Q 720,176 1440,46" fill="none" stroke="#c6b9a2" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+
+        <button type="button" id="qm-line-prev" class="qm-line-nav qm-line-nav--prev" aria-label="上一张画片">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6" /></svg>
+        </button>
+
+        <button type="button" id="qm-line-next" class="qm-line-nav qm-line-nav--next" aria-label="下一张画片">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6" /></svg>
+        </button>
+
+        <div id="qm-clothesline-track" class="qm-clothesline-track">
+          <figure class="qm-hung-card" data-line-index="0" data-on="1">
+            <span class="qm-clothespin" aria-hidden="true"></span>
+            <div class="qm-hung-print">
+              <div class="qm-hung-shot">
+                <img src="/src/assets/images/qingzhou_hero_skylight_1796928785077.jpg" alt="山谷晨光" draggable="false" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="qm-hung-caption" data-zh="山谷晨光。" data-en="Morning light.">山谷晨光。</figcaption>
+            </div>
+          </figure>
+
+          <figure class="qm-hung-card" data-line-index="1" data-on="0">
+            <span class="qm-clothespin" aria-hidden="true"></span>
+            <div class="qm-hung-print">
+              <div class="qm-hung-shot">
+                <img src="/src/assets/images/ferment_kiln_lantern_1796781262843.jpg" alt="入夜焙茶" draggable="false" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="qm-hung-caption" data-zh="入夜焙茶。" data-en="Roasting by night.">入夜焙茶。</figcaption>
+            </div>
+          </figure>
+
+          <figure class="qm-hung-card" data-line-index="2" data-on="0">
+            <span class="qm-clothespin" aria-hidden="true"></span>
+            <div class="qm-hung-print">
+              <div class="qm-hung-shot">
+                <img src="/src/assets/images/shuxi_stone_bath_sanctuary_1796933071566.jpg" alt="山泉热气，然后微雨" draggable="false" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="qm-hung-caption" data-zh="山泉热气，然后微雨。" data-en="Steam, then mist.">山泉热气，然后微雨。</figcaption>
+            </div>
+          </figure>
+
+          <figure class="qm-hung-card" data-line-index="3" data-on="0">
+            <span class="qm-clothespin" aria-hidden="true"></span>
+            <div class="qm-hung-print">
+              <div class="qm-hung-shot">
+                <img src="/src/assets/images/meridian_kyoto_timber_1796816354176.jpg" alt="推门即是野径" draggable="false" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="qm-hung-caption" data-zh="推门即是野径。" data-en="Trails at the door.">推门即是野径。</figcaption>
+            </div>
+          </figure>
+
+          <figure class="qm-hung-card" data-line-index="4" data-on="0">
+            <span class="qm-clothespin" aria-hidden="true"></span>
+            <div class="qm-hung-print">
+              <div class="qm-hung-shot">
+                <img src="/src/assets/images/calce_dining_fresco_1796785750894.jpg" alt="院内一隅" draggable="false" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="qm-hung-caption" data-zh="院内一隅。" data-en="Inside and around.">院内一隅。</figcaption>
+            </div>
+          </figure>
+
+          <figure class="qm-hung-card" data-line-index="5" data-on="0">
+            <span class="qm-clothespin" aria-hidden="true"></span>
+            <div class="qm-hung-print">
+              <div class="qm-hung-shot">
+                <img src="/src/assets/images/linqi_study_teahouse_1796808171800.jpg" alt="檐下煎茶" draggable="false" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="qm-hung-caption" data-zh="檐下煎茶。" data-en="Morning tea brew.">檐下煎茶。</figcaption>
+            </div>
+          </figure>
+
+          <figure class="qm-hung-card" data-line-index="6" data-on="0">
+            <span class="qm-clothespin" aria-hidden="true"></span>
+            <div class="qm-hung-print">
+              <div class="qm-hung-shot">
+                <img src="/src/assets/images/shuxi_tea_living_atelier_1796933074245.jpg" alt="竹林私院" draggable="false" referrerpolicy="no-referrer" />
+              </div>
+              <figcaption class="qm-hung-caption" data-zh="竹林私院。" data-en="Bamboo valley living.">竹林私院。</figcaption>
+            </div>
+          </figure>
+        </div>
+      </div>
+
+      <div class="qm-gallery-cta-wrap">
+        <button type="button" class="qm-btn qm-btn--pine" data-open-lightbox data-zh="查看全部画片" data-en="View all photos">
+          查看全部画片
+        </button>
+      </div>
+    </section>
+
+    <!-- S5: Full-Bleed Ambient Photo + Two Frosted Glass Overlay Lists -->
+    <section id="amenities" class="qm-amenities-stage">
+      <img
+        class="qm-amenities-bg"
+        src="/src/assets/images/xiangshan_cedar_onsen_deck_1797022819818.jpg"
+        alt="竹林山泉石槽汤池与庭院实景"
+        referrerpolicy="no-referrer"
+      />
+      <div class="qm-amenities-scrim" aria-hidden="true"></div>
+
+      <div class="qm-amenities-top">
+        <h2 data-zh="院内风物" data-en="What's at the sanctuary">院内风物</h2>
+        <span class="qm-amenities-tag" data-zh="古法松烟焙茶 · 山泉石槽私汤" data-en="Pine-smoke hearth · Spring stone soak">
+          古法松烟焙茶 · 山泉石槽私汤
+        </span>
+      </div>
+
+      <div class="qm-glass-grid">
+        <div class="qm-glass-box">
+          <h3 data-zh="院内居停" data-en="Inside">院内居停</h3>
+          <ul class="qm-glass-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 2v20M5 9l7-7 7 7" /></svg>
+              <span data-zh="古法松烟炭炉（备齐果木炭）" data-en="Charcoal tea hearth, wood included">古法松烟炭炉（备齐果木炭）</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="4" y="6" width="16" height="12" rx="1" /><path d="M4 12h16" /></svg>
+              <span data-zh="长绒有机棉床品与亚麻浴袍" data-en="Organic cotton linen and deck robes">长绒有机棉床品与亚麻浴袍</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 12.55a11 11 0 0 1 14.08 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01" /></svg>
+              <span data-zh="千兆全屋无线网与静音书桌" data-en="Fast Wi-Fi and quiet writing desk">千兆全屋无线网与静音书桌</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" /></svg>
+              <span data-zh="宜兴紫砂全套茶具与明前毛峰" data-en="Full Yixing teaware &amp; spring Maofeng">宜兴紫砂全套茶具与明前毛峰</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0Z" /></svg>
+              <span data-zh="全屋水暖地暖与除湿新风" data-en="Heated stone floors &amp; fresh air">全屋水暖地暖与除湿新风</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="2.5" /></svg>
+              <span data-zh="黑胶唱片机与在地徽学藏书" data-en="Record player and curated library">黑胶唱片机与在地徽学藏书</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="qm-glass-box">
+          <h3 data-zh="庭院山野" data-en="Outside">庭院山野</h3>
+          <ul class="qm-glass-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M3 12c2-4 5-6 9-6s7 2 9 6c-2 4-5 6-9 6s-7-2-9-6Z" /></svg>
+              <span data-zh="露台山泉石槽恒温私汤" data-en="Private spring stone soaking tub">露台山泉石槽恒温私汤</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><rect x="3" y="10" width="18" height="8" rx="2" /><circle cx="7.5" cy="18" r="1.5" /><circle cx="16.5" cy="18" r="1.5" /></svg>
+              <span data-zh="院门专属停车位直通小径" data-en="Free parking right at the gate">院门专属停车位直通小径</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 22c4-3 6-7 6-11a6 6 0 1 0-12 0c0 4 2 8 6 11Z" /></svg>
+              <span data-zh="独立松烟焙茶窑与竹林围炉" data-en="Pine-smoke tea kiln &amp; courtyard hearth">独立松烟焙茶窑与竹林围炉</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8Z" /></svg>
+              <span data-zh="7kW 新能源汽车专属慢充桩" data-en="Private EV charger on site">7kW 新能源汽车专属慢充桩</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 10h16M6 10v8M18 10v8M8 6h8" /></svg>
+              <span data-zh="竹海下整木户外早膳餐桌" data-en="Outdoor timber dining table">竹海下整木户外早膳餐桌</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: Borderless Editorial 4-Column Hairline Rates Ledger -->
+    <section id="rates" class="qm-rates-sec">
+      <div class="qm-container">
+        <div class="qm-rates-head">
+          <h2 data-zh="四季价目" data-en="Rates">四季价目</h2>
+          <p class="qm-rates-note" data-zh="整院按晚包栋计价，无隐形加价。最终总价将在确认日期后为您清晰列出。" data-en="Per night, for the whole sanctuary. Your final price is confirmed cleanly before you pay.">
+            整院按晚包栋计价，无隐形加价。最终总价将在确认日期后为您清晰列出。
+          </p>
+        </div>
+
+        <table class="qm-rates-table">
+          <thead>
+            <tr>
+              <th data-zh="时节" data-en="Season">时节</th>
+              <th data-zh="听松大院 (4人)" data-en="Tingsong (4p)">听松大院 (4人)</th>
+              <th data-zh="观云小筑 (2人)" data-en="Guanyun (2p)">观云小筑 (2人)</th>
+              <th data-zh="最少连住" data-en="Min - Stay">最少连住</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <span class="qm-season-name" data-zh="冬日围炉雪茶季" data-en="Winter Hearth">冬日围炉雪茶季</span>
+                <span class="qm-season-months" data-zh="12 月至次年 2 月" data-en="December to February">12 月至次年 2 月</span>
+              </td>
+              <td><span class="qm-rate-val">¥2,680</span></td>
+              <td><span class="qm-rate-val">¥1,880</span></td>
+              <td data-zh="2 晚" data-en="2 nights">2 晚</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="qm-season-name" data-zh="春秋采茶桂花季" data-en="Spring &amp; Autumn">春秋采茶桂花季</span>
+                <span class="qm-season-months" data-zh="3–5 月、9–11 月" data-en="March to May, September to November">3–5 月、9–11 月</span>
+              </td>
+              <td><span class="qm-rate-val">¥2,980</span></td>
+              <td><span class="qm-rate-val">¥2,180</span></td>
+              <td data-zh="2 晚" data-en="2 nights">2 晚</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="qm-season-name" data-zh="盛夏竹谷避暑季" data-en="Summer Bamboo">盛夏竹谷避暑季</span>
+                <span class="qm-season-months" data-zh="6 月至 8 月" data-en="June to August">6 月至 8 月</span>
+              </td>
+              <td><span class="qm-rate-val">¥3,180</span></td>
+              <td><span class="qm-rate-val">¥2,380</span></td>
+              <td data-zh="3 晚" data-en="3 nights">3 晚</td>
+            </tr>
+            <tr>
+              <td>
+                <span class="qm-season-name" data-zh="春节与法定小长假" data-en="Holidays">春节与法定小长假</span>
+                <span class="qm-season-months" data-zh="春节 / 清明 / 五一 / 国庆" data-en="Spring Festival, May Day &amp; National Day">春节 / 清明 / 五一 / 国庆</span>
+              </td>
+              <td><span class="qm-rate-val">¥3,680</span></td>
+              <td><span class="qm-rate-val">¥2,680</span></td>
+              <td data-zh="3 晚" data-en="3 nights">3 晚</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="qm-rates-footnotes">
+          <div style="display:flex;flex-wrap:wrap;gap:12px 28px;">
+            <span data-zh="离店布草清洁费 ¥180/次" data-en="Cleaning ¥180 per stay">离店布草清洁费 ¥180/次</span>
+            <span data-zh="含每日双人/四人徽式晨膳" data-en="Daily organic breakfast included">含每日双人/四人徽式晨膳</span>
+            <span data-zh="大师松烟焙茶体验（可加选）" data-en="Optional pine-smoke tea roasting">大师松烟焙茶体验（可加选）</span>
+            <span data-zh="入住前 14 天免费取消改期" data-en="Free cancellation 14 days prior">入住前 14 天免费取消改期</span>
+          </div>
+          <button type="button" id="qm-toggle-calc" class="qm-calc-drawer-toggle" data-zh="试算行程总价 ↓" data-en="Estimate stay total ↓">
+            试算行程总价 ↓
+          </button>
+        </div>
+
+        <div id="qm-calc-box" class="qm-calc-inline" hidden>
+          <div class="qm-calc-inputs">
+            <select id="qm-calc-suite" class="qm-select" aria-label="选择院落">
+              <option value="tingsong">听松大院 (4人)</option>
+              <option value="guanyun">观云小筑 (2人)</option>
+            </select>
+            <select id="qm-calc-season" class="qm-select" aria-label="选择季节">
+              <option value="winter">冬日围炉季 (12–2月)</option>
+              <option value="spring">春秋采茶季 (3–5/9–11月)</option>
+              <option value="summer">盛夏避暑季 (6–8月)</option>
+              <option value="holiday">法定假日</option>
+            </select>
+            <label style="font-size:0.84rem;display:inline-flex;align-items:center;gap:6px;">
+              <span data-zh="晚数" data-en="Nights">晚数</span>
+              <input id="qm-calc-nights" type="number" min="2" max="14" value="2" class="qm-input" style="width:68px;" />
+            </label>
+            <label style="font-size:0.84rem;display:inline-flex;align-items:center;gap:6px;">
+              <input id="qm-calc-roast" type="checkbox" />
+              <span data-zh="加选松烟焙茶课 (+¥380)" data-en="Add tea roasting (+¥380)">加选松烟焙茶课 (+¥380)</span>
+            </label>
+          </div>
+          <div style="display:flex;align-items:center;gap:18px;">
+            <div>
+              <strong id="qm-calc-total" style="font-family:var(--qm-font-display);font-size:1.85rem;color:var(--qm-pine);">¥5,540</strong>
+              <span id="qm-calc-detail" style="display:block;font-size:0.78rem;color:var(--qm-muted);">¥2,680 × 2 晚 + ¥180 清洁费</span>
+            </div>
+            <button type="button" class="qm-btn qm-btn--pine" data-open-booking="听松大院" data-zh="锁位直订" data-en="Reserve">
+              锁位直订
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: SIGNATURE DESIGN POINT — Isometric Pavilion Anchor + S-Curve Dotted SVG Trail + Time Circles + Alternating Polaroids -->
+    <section id="daysout" class="qm-trail-sec">
+      <div class="qm-container">
+        <div class="qm-section-center-head">
+          <h2 class="qm-h2-display" data-zh="徽州漫游径" data-en="Days out from the courtyard">徽州漫游径</h2>
+          <p class="qm-sub-muted" data-zh="手绘竹海路书与茶农私藏野径，已备好在茶案之上。" data-en="Trail maps and our favorite spots are in the house guide at the courtyard.">
+            手绘竹海路书与茶农私藏野径，已备好在茶案之上。
+          </p>
+        </div>
+
+        <div class="qm-trail-canvas">
+          <!-- Isometric Architectural Tea Pavilion Cutout Anchor -->
+          <div class="qm-pavilion-anchor" aria-hidden="true">
+            <svg viewBox="0 0 120 88" fill="none">
+              <path d="M60 10 L110 38 L94 42 L60 22 L26 42 L10 38 Z" fill="#173828" />
+              <path d="M28 42 L28 74 L92 74 L92 42" stroke="#173828" stroke-width="2" fill="#f7f3ea" />
+              <path d="M52 48 L52 74 M68 48 L68 74 M52 48 L68 48" stroke="#c6b9a2" stroke-width="1.8" />
+              <rect x="34" y="48" width="12" height="14" stroke="#c6b9a2" stroke-width="1.5" />
+              <rect x="74" y="48" width="12" height="14" stroke="#c6b9a2" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <!-- Winding Dotted S-Curve SVG Path -->
+          <svg class="qm-scurve-svg" viewBox="0 0 240 1000" preserveAspectRatio="none" aria-hidden="true">
+            <path
+              d="M 120,0 C 170,150 70,300 120,460 C 175,620 65,780 120,980"
+              fill="none"
+              stroke="#173828"
+              stroke-width="2.2"
+              stroke-dasharray="5 8"
+              stroke-linecap="round"
+            />
+          </svg>
+
+          <div class="qm-trail-steps">
+            <div class="qm-trail-row">
+              <article class="qm-trail-card qm-trail-card--left">
+                <img src="/src/assets/images/jingbo_reed_prow_portrait_1797025157998.jpg" alt="月沼上游竹筏漂流" referrerpolicy="no-referrer" />
+                <h3 data-zh="奇墅湖手划竹筏" data-en="Qishu Lake Bamboo Rafting">奇墅湖手划竹筏</h3>
+                <p data-zh="清晨六点半避开游人，滑入红杉倒影与白鹭栖息的静水浅湾。" data-en="Drift quietly among dawn redwood reflections before day-trippers arrive.">
+                  清晨六点半避开游人，滑入红杉倒影与白鹭栖息的静水浅湾。
+                </p>
+              </article>
+              <div class="qm-time-badge">10<br /><span data-zh="分钟" data-en="min">分钟</span></div>
+            </div>
+
+            <div class="qm-trail-row">
+              <div class="qm-time-badge">20<br /><span data-zh="分钟" data-en="min">分钟</span></div>
+              <article class="qm-trail-card qm-trail-card--right">
+                <img src="/src/assets/images/meridian_kyoto_timber_1796816354176.jpg" alt="木坑竹海脊线徒步" referrerpolicy="no-referrer" />
+                <h3 data-zh="穿行木坑万亩竹海" data-en="Mukeng Bamboo Ridge Trail">穿行木坑万亩竹海</h3>
+                <p data-zh="从山腰古石阶穿入深谷竹林，路遇当地老茶农新采的野茶棚。" data-en="Climb old stone steps through towering bamboo groves to quiet tea shacks.">
+                  从山腰古石阶穿入深谷竹林，路遇当地老茶农新采的野茶棚。
+                </p>
+              </article>
+            </div>
+
+            <div class="qm-trail-row">
+              <article class="qm-trail-card qm-trail-card--left">
+                <img src="/src/assets/images/terrametrics_vineyard_hills_1796806404587.jpg" alt="皖南川藏盘山茶岭景观" referrerpolicy="no-referrer" />
+                <h3 data-zh="慢驶皖南竹岭画廊" data-en="Drive the Bamboo Ridge Road">慢驶皖南竹岭画廊</h3>
+                <p data-zh="沿山脊弯道缓缓行车，十月秋色漫山红枫时节最为惊艳。" data-en="Scenic ridge overlooks and quiet pull-offs, best in crisp October.">
+                  沿山脊弯道缓缓行车，十月秋色漫山红枫时节最为惊艳。
+                </p>
+              </article>
+              <div class="qm-time-badge">35<br /><span data-zh="分钟" data-en="min">分钟</span></div>
+            </div>
+
+            <div class="qm-trail-row">
+              <div class="qm-time-badge">45<br /><span data-zh="分钟" data-en="min">分钟</span></div>
+              <article class="qm-trail-card qm-trail-card--right">
+                <img src="/src/assets/images/shuxi_tea_living_atelier_1796933074245.jpg" alt="塔川古村乌桕秋林" referrerpolicy="no-referrer" />
+                <h3 data-zh="徒步塔川与卢村古桥" data-en="Hike to Tachuan Ancient Woods">徒步塔川与卢村古桥</h3>
+                <p data-zh="一条 4 公里环山古道直抵马头墙老屋与溪流木桥之间。" data-en="A gentle 4 km loop winding past whitewashed walls and creekside bridges.">
+                  一条 4 公里环山古道直抵马头墙老屋与溪流木桥之间。
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8: Getting Here Asymmetric 50/50 Photo + Solid Deep Pine Panel -->
+    <section id="location" class="qm-getting-sec">
+      <div class="qm-getting-photo">
+        <img
+          src="/src/assets/images/vestige_alpine_field_1796784103464.jpg"
+          alt="黄山南麓山谷云雾航拍景观"
+          referrerpolicy="no-referrer"
+        />
+      </div>
+
+      <div class="qm-getting-panel">
+        <div>
+          <h2 data-zh="如何抵达" data-en="Getting here">如何抵达</h2>
+          <p
+            class="qm-getting-addr"
+            data-zh="安徽省黄山市黟县宏村南麓竹海 18 号。最后 300 米为平坦青石碎石林道，全系轿车与电车皆可轻松驶入。"
+            data-en="No. 18 South Bamboo Sea Rd, Hongcun, Yixian. The final 300 m are a smooth gravel lane, fine for any car."
+          >
+            安徽省黄山市黟县宏村南麓竹海 18 号。最后 300 米为平坦青石碎石林道，全系轿车与电车皆可轻松驶入。
+          </p>
+
+          <ul class="qm-dist-list">
+            <li><span data-zh="宏村南门古桥" data-en="Hongcun Old Town">宏村南门古桥</span><span data-zh="6 分钟车程" data-en="6 min drive">6 分钟车程</span></li>
+            <li><span data-zh="塔川红叶摄影点" data-en="Tachuan Forest Park">塔川红叶摄影点</span><span data-zh="15 分钟" data-en="15 min">15 分钟</span></li>
+            <li><span data-zh="西递明清古牌坊" data-en="Xidi Ancient Village">西递明清古牌坊</span><span data-zh="20 分钟" data-en="20 min">20 分钟</span></li>
+            <li><span data-zh="黄山北高铁枢纽" data-en="Huangshan North HSR">黄山北高铁枢纽</span><span data-zh="45 分钟" data-en="45 min">45 分钟</span></li>
+            <li><span data-zh="黄山屯溪国际机场" data-en="Tunxi Airport (TXN)">黄山屯溪国际机场</span><span data-zh="1 小时" data-en="1 hr">1 小时</span></li>
+          </ul>
+
+          <p class="qm-fly-note" data-zh="乘高铁或航班抵达？我们可代为预约专车接送站服务。" data-en="Arriving by train or air? Private transfers can be arranged.">
+            乘高铁或航班抵达？我们可代为预约专车接送站服务。
+          </p>
+        </div>
+
+        <div>
+          <button type="button" class="qm-btn qm-btn--amber" data-open-booking="听松大院" data-zh="获取路线与预约接站" data-en="Open route &amp; pickup">
+            获取路线与预约接站
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- S9: Sticky Tilted Rating Card Left + 3 Speech-Bubble Quote Cards Right -->
+    <section id="reviews" class="qm-reviews-sec">
+      <div class="qm-container qm-reviews-grid">
+        <aside class="qm-rating-sticky">
+          <div class="qm-rating-polaroid">
+            <div class="qm-rating-kicker" data-zh="访客综合评分" data-en="Guest review">访客综合评分</div>
+            <div class="qm-rating-score">4.96</div>
+            <div class="qm-stars" aria-label="五星好评">★★★★★</div>
+          </div>
+          <p
+            class="qm-rating-meta"
+            data-zh="基于 212 组直订与精选民宿平台真实入住评分。连续四年获评年度超赞守院人。"
+            data-en="Average from 212 stays across direct bookings and partner platforms. Superhost since 2021."
+          >
+            基于 212 组直订与精选民宿平台真实入住评分。连续四年获评年度超赞守院人。
+          </p>
+          <a href="#suites" class="qm-underline-link" data-zh="浏览两席茶院" data-en="Explore our suites">浏览两席茶院</a>
+        </aside>
+
+        <div class="qm-bubbles-stack">
+          <article class="qm-bubble-item">
+            <div class="qm-bubble-box qm-bubble-box--amber">
+              <p style="margin:0;" data-zh="“每晚都在竹林里的山泉石槽汤池泡到浑身微暖，四天几乎没有踏出过院门半步。这是近几年过得最安静的假期。”" data-en="“We soaked in the spring stone tub every night and barely left the valley. The quietest four days we've had in years.”">
+                “每晚都在竹林里的山泉石槽汤池泡到浑身微暖，四天几乎没有踏出过院门半步。这是近几年过得最安静的假期。”
+              </p>
+            </div>
+            <div class="qm-bubble-author">
+              <img src="/src/assets/images/budao_coach_portrait_1797024075630.jpg" alt="访客沈书" referrerpolicy="no-referrer" />
+              <div>
+                <strong data-zh="沈书 · 上海" data-en="Shen Shu, Shanghai">沈书 · 上海</strong>
+                <span data-zh="听松大院 · 2026年1月" data-en="Tingsong Courtyard, January 2026">听松大院 · 2026年1月</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="qm-bubble-item">
+            <div class="qm-bubble-box">
+              <p style="margin:0;" data-zh="“屋里极干净又温暖，燕子第一天清晨还悄悄在檐下留了刚出锅的黄山烧饼和自焙毛峰。连家里的柴犬都赖在草坪上不想走。”" data-en="“Spotless, warm, and Yanzi left fresh baked pastries for the first morning. Our dog loved the yard too.”">
+                “屋里极干净又温暖，燕子第一天清晨还悄悄在檐下留了刚出锅的黄山烧饼和自焙毛峰。连家里的柴犬都赖在草坪上不想走。”
+              </p>
+            </div>
+            <div class="qm-bubble-author">
+              <img src="/src/assets/images/kura_portrait_recordist_1796782427234.jpg" alt="访客陆鸣" referrerpolicy="no-referrer" />
+              <div>
+                <strong data-zh="陆鸣 · 杭州" data-en="Lu Ming, Hangzhou">陆鸣 · 杭州</strong>
+                <span data-zh="听松大院 · 2025年11月" data-en="Tingsong Courtyard">听松大院 · 2025年11月</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="qm-bubble-item">
+            <div class="qm-bubble-box">
+              <p style="margin:0;" data-zh="“光是清晨躺在观云小筑全景天窗下看竹海云雾缓缓升起就已经值回全部路途，离开前我们就又订好了清明档期。”" data-en="“The bath with the bamboo valley view is worth the trip alone. Already booked again for spring.”">
+                “光是清晨躺在观云小筑全景天窗下看竹海云雾缓缓升起就已经值回全部路途，离开前我们就又订好了清明档期。”
+              </p>
+            </div>
+            <div class="qm-bubble-author">
+              <img src="/src/assets/images/hengdu_partner_portrait_1797026817497.jpg" alt="访客知夏与阿朗" referrerpolicy="no-referrer" />
+              <div>
+                <strong data-zh="知夏 &amp; 阿朗 · 南京" data-en="Zhixia &amp; Alang, Nanjing">知夏 &amp; 阿朗 · 南京</strong>
+                <span data-zh="观云小筑 · 2025年10月" data-en="Guanyun Loft">观云小筑 · 2025年10月</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S10: Before You Book / Narrow Centered Hairline Accordion -->
+    <section id="faq" class="qm-faq-sec">
+      <div class="qm-container">
+        <div class="qm-section-center-head" style="margin-bottom:12px;">
+          <h2 class="qm-h2-display" data-zh="预订之前" data-en="Before you book">预订之前</h2>
+          <p class="qm-sub-muted" data-zh="仍有行前疑问？守院人通常在一小时内亲切答复。" data-en="Still unsure about something? We usually answer within the hour.">
+            仍有行前疑问？守院人通常在一小时内亲切答复。
+          </p>
+          <div class="qm-faq-contact">
+            <a href="tel:05595588920" class="qm-faq-phone">0559-5588-920</a>
+            <a href="mailto:hello@qingmostay.cn" class="qm-faq-email">hello@qingmostay.cn</a>
+          </div>
+        </div>
+
+        <div class="qm-faq-list">
+          <article class="qm-faq-item is-open">
+            <button type="button" class="qm-faq-trigger">
+              <span data-zh="入住与退房时间怎么安排？" data-en="When are check-in and check-out?">入住与退房时间怎么安排？</span>
+              <span class="qm-faq-icon">−</span>
+            </button>
+            <div class="qm-faq-panel">
+              <div class="qm-faq-panel-inner">
+                <p data-zh="入住时间为下午 15:00 后，退房时间为上午 11:30 前。支持提前发送密码门锁，抵达即刻自助进院，也可预约管家迎候。" data-en="Check-in from 3 pm, check-out by 11:30 am. Self-check-in keypad codes are sent the evening prior.">
+                  入住时间为下午 15:00 后，退房时间为上午 11:30 前。支持提前发送密码门锁，抵达即刻自助进院，也可预约管家迎候。
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="qm-faq-item">
+            <button type="button" class="qm-faq-trigger">
+              <span data-zh="可以携带家里的毛孩子一同入住吗？" data-en="Can we bring our dog?">可以携带家里的毛孩子一同入住吗？</span>
+              <span class="qm-faq-icon">+</span>
+            </button>
+            <div class="qm-faq-panel">
+              <div class="qm-faq-panel-inner">
+                <p data-zh="「听松大院」带有完整围合竹篱庭院，非常欢迎中小型温顺爱犬同行，院内免费提供食碗与垫毯。" data-en="Tingsong Courtyard features an enclosed private bamboo yard and welcomes friendly dogs.">
+                  「听松大院」带有完整围合竹篱庭院，非常欢迎中小型温顺爱犬同行，院内免费提供食碗与垫毯。
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="qm-faq-item">
+            <button type="button" class="qm-faq-trigger">
+              <span data-zh="不开车的话交通方便吗？" data-en="Do we need a car?">不开车的话交通方便吗？</span>
+              <span class="qm-faq-icon">+</span>
+            </button>
+            <div class="qm-faq-panel">
+              <div class="qm-faq-panel-inner">
+                <p data-zh="若乘高铁至黄山北站或黟县东站，我们可提前为您调度固定本地专车接送，并在离店日送返车站。" data-en="Not necessarily—we can arrange private local transfers from Huangshan North or Yixian East station.">
+                  若乘高铁至黄山北站或黟县东站，我们可提前为您调度固定本地专车接送，并在离店日送返车站。
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="qm-faq-item">
+            <button type="button" class="qm-faq-trigger">
+              <span data-zh="山泉石槽汤池与古法焙茶炉是包含在房费里的吗？" data-en="Is the spring stone tub included in the price?">山泉石槽汤池与古法焙茶炉是包含在房费里的吗？</span>
+              <span class="qm-faq-icon">+</span>
+            </button>
+            <div class="qm-faq-panel">
+              <div class="qm-faq-panel-inner">
+                <p data-zh="是的，山泉石槽泡池一客一换水加热、果木茶炭与院内全套明前毛峰均完全免费包含在房费内。" data-en="Yes—both the freshly heated spring tub and charcoal tea hearth are fully included.">
+                  是的，山泉石槽泡池一客一换水加热、果木茶炭与院内全套明前毛峰均完全免费包含在房费内。
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article class="qm-faq-item">
+            <button type="button" class="qm-faq-trigger">
+              <span data-zh="退改与取消政策是什么？" data-en="What is the cancellation policy?">退改与取消政策是什么？</span>
+              <span class="qm-faq-icon">+</span>
+            </button>
+            <div class="qm-faq-panel">
+              <div class="qm-faq-panel-inner">
+                <p data-zh="入住日期前 14 天取消或改期可享全额原路退还；距入住 7–14 天内可免费顺延一次档期。" data-en="Full refund up to 14 days prior to check-in; complimentary reschedule within 7–14 days.">
+                  入住日期前 14 天取消或改期可享全额原路退还；距入住 7–14 天内可免费顺延一次档期。
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S11: Full-Bleed Atmospheric Dusk CTA Banner -->
+    <section class="qm-cta-banner">
+      <img
+        src="/src/assets/images/qingzhou_night_amber_1796928785927.jpg"
+        alt="暮色竹海亮灯茶院倒影"
+        referrerpolicy="no-referrer"
+      />
+      <div class="qm-cta-scrim" aria-hidden="true"></div>
+      <div class="qm-cta-content">
+        <h2 data-zh="直接向守院人<br />预订。" data-en="Book direct<br />with the hosts.">
+          直接向守院人<br />预订。
+        </h2>
+        <div class="qm-cta-right">
+          <p data-zh="直订享免平台佣金透明房价，确认入住档期后立即安排山泉蓄水与接站事宜。" data-en="Direct booking opens cleanly with transparent total rates and zero platform commissions.">
+            直订享免平台佣金透明房价，确认入住档期后立即安排山泉蓄水与接站事宜。
+          </p>
+          <div class="qm-cta-actions">
+            <button type="button" class="qm-btn qm-btn--amber" data-open-booking="听松大院" data-zh="预订你的院落" data-en="Book your stay">
+              预订你的院落
+            </button>
+            <a href="tel:05595588920" class="qm-cta-call" data-zh="或致电 0559-5588-920" data-en="or call 0559-5588-920">
+              或致电 0559-5588-920
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S12: 4-Col Links + Laurel Trust Badges + Giant Oversized Wordmark Footer -->
+    <footer class="qm-footer">
+      <div class="qm-container">
+        <div class="qm-footer-top">
+          <div class="qm-footer-col">
+            <h4 data-zh="探索" data-en="Explore">探索</h4>
+            <ul>
+              <li><a href="#suites" data-zh="两席茶院" data-en="The suites">两席茶院</a></li>
+              <li><a href="#amenities" data-zh="院内风物" data-en="Amenities">院内风物</a></li>
+              <li><a href="#rates" data-zh="四季价目" data-en="Rates">四季价目</a></li>
+              <li><a href="#daysout" data-zh="徽州漫游径" data-en="Things to do">徽州漫游径</a></li>
+              <li><a href="#faq" data-zh="常见问答" data-en="FAQs">常见问答</a></li>
+            </ul>
+          </div>
+
+          <div class="qm-footer-col">
+            <h4 data-zh="指数" data-en="Pages">指数</h4>
+            <ul>
+              <li><a href="#suites" data-zh="听松大院" data-en="Tingsong">听松大院</a></li>
+              <li><a href="#gallery" data-zh="院内画片" data-en="Gallery">院内画片</a></li>
+              <li><a href="#story" data-zh="造园手记" data-en="About">造园手记</a></li>
+              <li><a href="#location" data-zh="抵泊坐标" data-en="Contact">抵泊坐标</a></li>
+              <li><a href="#faq" data-zh="静修公约" data-en="House rules">静修公约</a></li>
+            </ul>
+          </div>
+
+          <div class="qm-footer-col">
+            <h4 data-zh="预订渠道" data-en="Book on">预订渠道</h4>
+            <ul>
+              <li><a href="#suites" data-open-booking="听松大院" data-zh="官网直订" data-en="Book direct">官网直订</a></li>
+              <li><a href="#reviews">小红书 · 清墨 ↗</a></li>
+              <li><a href="#reviews">携程高端民宿 ↗</a></li>
+              <li><a href="tel:05595588920">0559-5588-920</a></li>
+            </ul>
+          </div>
+
+          <div class="qm-footer-col">
+            <h4 data-zh="关注" data-en="Follow">关注</h4>
+            <ul>
+              <li><a href="#gallery">微信公众号 ↗</a></li>
+              <li><a href="#gallery">小红书志 ↗</a></li>
+              <li><a href="#gallery">豆瓣画册 ↗</a></li>
+            </ul>
+          </div>
+
+          <!-- Top-Right Ribbon Medal + Guest Favourite Laurel Wreath Badges -->
+          <div class="qm-footer-badges" aria-label="荣誉徽章">
+            <svg width="26" height="40" viewBox="0 0 26 40" fill="none" aria-hidden="true">
+              <path d="M2 2h11l-3 18H2V2Z" fill="#e6534b" />
+              <path d="M13 2h11v18h-8l-3-18Z" fill="#f4d066" />
+              <circle cx="13" cy="29" r="7" fill="#ecc147" stroke="#fff" stroke-width="1.5" />
+            </svg>
+            <svg width="118" height="46" viewBox="0 0 118 46" fill="none" aria-hidden="true">
+              <path d="M22 36c-9-4-14-14-12-24 4 3 7 8 7 13" stroke="#173828" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M96 36c9-4 14-14 12-24-4 3-7 8-7 13" stroke="#173828" stroke-width="1.8" stroke-linecap="round" />
+              <text x="59" y="13" text-anchor="middle" fill="#e6a825" font-size="10">★ ★ ★</text>
+              <text x="59" y="27" text-anchor="middle" fill="#173828" font-family="serif" font-size="11.5" font-weight="600">访客挚爱</text>
+              <text x="59" y="38" text-anchor="middle" fill="#6c726d" font-size="8.5">2022–2026</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="qm-footer-bottom">
+          <div class="qm-giant-wordmark">QINGMO</div>
+
+          <div class="qm-footer-addr">
+            <strong>hello@qingmostay.cn</strong>
+            <span data-zh="安徽省黄山市黟县宏村南麓竹海 18 号<br />徽黄乡村特种旅宿备案号 · YX-2026-018" data-en="No. 18 South Bamboo Sea Rd, Hongcun, Anhui<br />Licensed Rural Sanctuary Permit · YX-2026-018">
+              安徽省黄山市黟县宏村南麓竹海 18 号<br />徽黄乡村特种旅宿备案号 · YX-2026-018
+            </span>
+          </div>
+
+          <div class="qm-footer-legal">
+            <span data-zh="隐私政策 · 入住条款 · 静修公约" data-en="Privacy Policy · Terms · Rules">隐私政策 · 入住条款 · 静修公约</span><br />
+            <span>© 2026 QINGMO Sanctuary</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Direct Booking Modal (Zero window.alert) -->
+    <div id="qm-booking-modal" class="qm-modal-backdrop" hidden>
+      <div class="qm-modal-box" role="dialog" aria-modal="true" aria-labelledby="qm-modal-title">
+        <button type="button" id="qm-close-modal" class="qm-modal-close" aria-label="关闭">✕</button>
+        <h3 id="qm-modal-title" class="qm-suite-title" style="font-size:1.9rem;margin-bottom:6px;" data-zh="官网直订双院档期" data-en="Direct Sanctuary Request">
+          官网直订双院档期
+        </h3>
+        <p style="font-size:0.86rem;color:var(--qm-muted);margin:0;" data-zh="提交计划入住日期与联系方式，阿陈将在 30 分钟内为您核实水湾档期与专车接站。" data-en="Share your preferred dates and Achen will confirm availability within 30 minutes.">
+          提交计划入住日期与联系方式，阿陈将在 30 分钟内为您核实水湾档期与专车接站。
+        </p>
+
+        <form id="qm-booking-form" class="qm-form-stack">
+          <select id="qm-modal-suite" class="qm-select">
+            <option value="听松大院">听松大院 · Tingsong Courtyard (4人 · ¥2,680起)</option>
+            <option value="观云小筑">观云小筑 · Guanyun Loft (2人 · ¥1,880起)</option>
+          </select>
+          <input id="qm-modal-dates" type="text" required placeholder="计划入住日期与晚数（例如：4.18–4.20 两晚）" class="qm-input" />
+          <input id="qm-modal-contact" type="text" required placeholder="您的称呼与手机 / 微信号" class="qm-input" />
+          <button type="submit" class="qm-btn qm-btn--pine" data-zh="确认提交直订申请" data-en="Send Booking Request">
+            确认提交直订申请
+          </button>
+          <div id="qm-booking-status" class="qm-form-status" hidden aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Story & Photo Lightbox Modal -->
+    <div id="qm-lightbox-modal" class="qm-modal-backdrop" hidden>
+      <div class="qm-modal-box" style="width:min(760px, 100%);" role="dialog" aria-modal="true">
+        <button type="button" id="qm-close-lightbox" class="qm-modal-close" aria-label="关闭">✕</button>
+        <h3 id="qm-lightbox-title" class="qm-suite-title" style="font-size:1.85rem;margin-bottom:6px;" data-zh="院内与山间 · 全部实景画片" data-en="Inside and around · Gallery">
+          院内与山间 · 全部实景画片
+        </h3>
+        <p id="qm-lightbox-desc" style="font-size:0.86rem;color:var(--qm-muted);margin:0;">
+          六张胶片实拍定格清墨竹谷的四时晨昏。
+        </p>
+        <div class="qm-lightbox-grid" id="qm-lightbox-grid">
+          <img src="/src/assets/images/shuxi_tea_living_atelier_1796933074245.jpg" alt="夯土茶院" />
+          <img src="/src/assets/images/qingzhou_hero_skylight_1796928785077.jpg" alt="天窗睡榻" />
+          <img src="/src/assets/images/ferment_kiln_lantern_1796781262843.jpg" alt="松烟茶炉" />
+          <img src="/src/assets/images/shuxi_stone_bath_sanctuary_1796933071566.jpg" alt="山泉汤池" />
+          <img src="/src/assets/images/meridian_kyoto_timber_1796816354176.jpg" alt="竹海小径" />
+          <img src="/src/assets/images/calce_dining_fresco_1796785750894.jpg" alt="夯土茶室" />
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

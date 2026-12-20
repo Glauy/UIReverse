@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — CHUYIN 初印 · SVG 十字套准跑马灯 × 原棉米白极性反转无框装帧账本</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@600;700;900&display=swap');
+    :root {
+      --bg-press: #121110;
+      --bg-paper: #f0ebe1;
+      --ink-on-paper: #171513;
+      --text-ivory: #f0ebe1;
+      --text-muted: #787268;
+      --accent-cobalt: #3b6cf5;
+      --accent-cinnabar: #d94f30;
+      --font-serif: 'Noto Serif SC', 'Songti SC', Georgia, serif;
+      --font-sans: 'Noto Sans SC', 'PingFang SC', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { overflow-x: clip; background: var(--bg-paper); }
+    body {
+      overflow-x: clip;
+      background: var(--bg-paper);
+      color: var(--ink-on-paper);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .marquee-divider {
+      overflow: hidden;
+      background: var(--bg-press);
+      border-bottom: 1px solid rgba(240, 235, 225, 0.14);
+      padding: clamp(20px, 3.2vw, 34px) 0;
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: pressMarquee 28s linear infinite;
+    }
+    .marquee-divider:hover .marquee-track { animation-play-state: paused; }
+    .marquee-group {
+      display: flex; align-items: center;
+      gap: clamp(24px, 3.6vw, 48px);
+      padding-right: clamp(24px, 3.6vw, 48px);
+      white-space: nowrap;
+    }
+    .marquee-word {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4.4vw, 56px);
+      font-weight: 700;
+      color: var(--text-ivory);
+      font-style: normal;
+    }
+    .marquee-word.is-dim { color: var(--text-muted); }
+    .cropmark { color: var(--accent-cobalt); flex-shrink: 0; }
+    @keyframes pressMarquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .ledger-band {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: clamp(44px, 6vw, 78px) clamp(18px, 3.2vw, 48px);
+    }
+    .ledger-sticky-bar {
+      display: flex; justify-content: space-between; align-items: baseline;
+      padding: 14px 0 16px;
+      border-bottom: 1px solid rgba(23, 21, 19, 0.25);
+      position: sticky; top: 0; z-index: 15;
+      background: var(--bg-paper);
+    }
+    .ledger-sticky-bar h1 {
+      font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.14em; color: #5b554c;
+    }
+    .ledger-sticky-bar span {
+      font-family: var(--font-mono); font-size: 12px; color: var(--accent-cinnabar);
+    }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: minmax(240px, 1.15fr) minmax(240px, 1fr) minmax(240px, 1.1fr);
+      gap: clamp(22px, 3.6vw, 44px);
+      padding: clamp(28px, 4vw, 44px) 0;
+      border-bottom: 1px solid rgba(23, 21, 19, 0.14);
+      align-items: start;
+      cursor: pointer;
+      transition: opacity 0.25s ease;
+    }
+    .ledger-row.is-dimmed { opacity: 0.56; }
+    .ledger-title {
+      font-family: var(--font-serif);
+      font-size: clamp(19px, 1.8vw, 24px);
+      font-weight: 700;
+      color: var(--ink-on-paper);
+      margin-bottom: 12px;
+      font-style: normal;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag {
+      font-family: var(--font-mono); font-size: 11px; padding: 4px 9px;
+      border: 1px solid rgba(23, 21, 19, 0.3); color: #4b463f;
+    }
+    .deliverables {
+      list-style: none; display: flex; flex-direction: column; gap: 7px;
+      font-size: 14px; line-height: 1.65; color: #3f3b35; margin-bottom: 16px;
+    }
+    .deliverables li::before { content: '— '; color: var(--accent-cinnabar); }
+    .fee-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .fee-chip {
+      font-family: var(--font-mono); font-size: 12px; padding: 6px 12px;
+      background: var(--ink-on-paper); color: var(--bg-paper);
+    }
+    .ledger-row.is-focused .fee-chip { background: var(--accent-cinnabar); color: #fff; }
+    .status-note {
+      font-family: var(--font-mono); font-size: 11.5px; color: #5b554c;
+    }
+    .ledger-row.is-focused .status-note { color: var(--accent-cinnabar); font-weight: 600; }
+    .stills { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stills img {
+      display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+      border: 1px solid rgba(23, 21, 19, 0.16);
+    }
+    @media (max-width: 900px) {
+      .ledger-row { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="marquee-divider" aria-label="工艺套准跑马灯">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span class="marquee-word">EDITORIAL GRID</span>
+        <svg class="cropmark" viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="14" cy="14" r="7"></circle><line x1="14" y1="2" x2="14" y2="26"></line><line x1="2" y1="14" x2="26" y2="14"></line>
+        </svg>
+        <span class="marquee-word is-dim">裸脊钴蓝锁线</span>
+        <svg class="cropmark" viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <rect x="6" y="6" width="16" height="16" transform="rotate(45 14 14)"></rect>
+        </svg>
+        <span class="marquee-word">RISOGRAPH STUDIO</span>
+        <svg class="cropmark" viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="14" cy="14" r="7"></circle><line x1="14" y1="2" x2="14" y2="26"></line><line x1="2" y1="14" x2="26" y2="14"></line>
+        </svg>
+      </div>
+      <div class="marquee-group" aria-hidden="true">
+        <span class="marquee-word">EDITORIAL GRID</span>
+        <svg class="cropmark" viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="14" cy="14" r="7"></circle><line x1="14" y1="2" x2="14" y2="26"></line><line x1="2" y1="14" x2="26" y2="14"></line>
+        </svg>
+        <span class="marquee-word is-dim">裸脊钴蓝锁线</span>
+        <svg class="cropmark" viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="6" y="6" width="16" height="16" transform="rotate(45 14 14)"></rect>
+        </svg>
+        <span class="marquee-word">RISOGRAPH STUDIO</span>
+        <svg class="cropmark" viewBox="0 0 28 28" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="14" cy="14" r="7"></circle><line x1="14" y1="2" x2="14" y2="26"></line><line x1="2" y1="14" x2="26" y2="14"></line>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <main class="ledger-band">
+    <div class="ledger-sticky-bar">
+      <h1>BINDERY / PRINT SPECIFICATIONS</h1>
+      <span id="activeReadout">已选：01 · 编辑策划与图录网格梳理</span>
+    </div>
+
+    <article class="ledger-row is-focused" data-name="01 · 编辑策划与图录网格梳理">
+      <div>
+        <h2 class="ledger-title">01 · 编辑策划与图录网格梳理</h2>
+        <div class="tags"><span class="tag">书籍结构</span><span class="tag">版心比例</span><span class="tag">中文混排</span></div>
+      </div>
+      <div>
+        <ul class="deliverables">
+          <li>整理零散展讯/影像文稿，建立章节节奏与索引逻辑</li>
+          <li>严校中英文字体配比与脚注边注栏基准</li>
+          <li>交付 InDesign 印前母版与黑白 1:1 草书装订白样</li>
+        </ul>
+        <div class="fee-row">
+          <span class="fee-chip">¥24,000 起 · 2–3 周</span>
+          <span class="status-note">● 当前聚焦工艺段</span>
+        </div>
+      </div>
+      <div class="stills">
+        <img src="/src/assets/images/mozhu_editorial_desk_1797170436994.jpg" alt="编辑网格校对桌面实拍" referrerpolicy="no-referrer" />
+        <img src="/src/assets/images/chuyin_monograph_spread_1797547372531.jpg" alt="双页摄影画册版心对比" referrerpolicy="no-referrer" />
+      </div>
+    </article>
+
+    <article class="ledger-row is-dimmed" data-name="02 · 裸脊锁线与精装装帧工程">
+      <div>
+        <h2 class="ledger-title">02 · 裸脊锁线与精装装帧工程</h2>
+        <div class="tags"><span class="tag">180° 平摊</span><span class="tag">棉布裱糊</span><span class="tag">特种纸配比</span></div>
+      </div>
+      <div>
+        <ul class="deliverables">
+          <li>内页异质纸插页克重穿插方案与书脊厚度精密换算</li>
+          <li>裸脊彩线锁线打样及强力耐翻测试</li>
+          <li>无墨击凸与电化铝烫印模版误差控制</li>
+        </ul>
+        <div class="fee-row">
+          <span class="fee-chip">¥32,000 起 · 3–4 周</span>
+          <span class="status-note">点击切换对焦行</span>
+        </div>
+      </div>
+      <div class="stills">
+        <img src="/src/assets/images/chuyin_exposed_spine_1797547371612.jpg" alt="钴蓝麻线裸脊装帧特写" referrerpolicy="no-referrer" />
+        <img src="/src/assets/images/folio_bindery_desk_1796806406036.jpg" alt="精装硬壳封面压印工艺" referrerpolicy="no-referrer" />
+      </div>
+    </article>
+
+    <article class="ledger-row is-dimmed" data-name="03 · Risograph 多鼓套色与分色试印">
+      <div>
+        <h2 class="ledger-title">03 · Risograph 多鼓套色与分色试印</h2>
+        <div class="tags"><span class="tag">大豆油墨</span><span class="tag">荧光专色</span><span class="tag">手工分色</span></div>
+      </div>
+      <div>
+        <ul class="deliverables">
+          <li>四专色（荧光橙 / 钴蓝 / 翠绿 / 炭黑）分通道调校</li>
+          <li>160g 超感纸吸墨速率配平与跨页滚轮防蹭脏烘干</li>
+          <li>含 30 套亲临现场签字确认的实机校色正稿试印</li>
+        </ul>
+        <div class="fee-row">
+          <span class="fee-chip">¥18,000 起 · 1–2 周</span>
+          <span class="status-note">点击切换对焦行</span>
+        </div>
+      </div>
+      <div class="stills">
+        <img src="/src/assets/images/chuyin_press_hero_1797547373902.jpg" alt="孔版校色试印台实拍" referrerpolicy="no-referrer" />
+        <img src="/src/assets/images/folio_riso_prints_1796806404831.jpg" alt="多色 Risograph 成品画册" referrerpolicy="no-referrer" />
+      </div>
+    </article>
+  </main>
+
+  <script>
+    const rows = Array.from(document.querySelectorAll('.ledger-row'));
+    const readout = document.getElementById('activeReadout');
+    rows.forEach((row) => {
+      row.addEventListener('click', () => {
+        rows.forEach((r) => {
+          r.classList.remove('is-focused');
+          r.classList.add('is-dimmed');
+          r.querySelector('.status-note').textContent = '点击切换对焦行';
+        });
+        row.classList.add('is-focused');
+        row.classList.remove('is-dimmed');
+        row.querySelector('.status-note').textContent = '● 当前聚焦工艺段';
+        readout.textContent = '已选：' + row.dataset.name;
+      });
+    });
+  </script>
+</body>
+</html>

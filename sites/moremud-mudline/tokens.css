@@ -1,0 +1,30 @@
+/* ==========================================================================
+   MUDLINE 泥线 — Relational Tokens (MoreMud Variant 02 · Refined Swiss Zine)
+   Pure white gallery canvas × single 20px radius × carbon black & signal cobalt
+   ========================================================================== */
+
+:root {
+  --ml-bg: #ffffff;
+  --ml-surface: #f4f4f4;
+  --ml-surface-deep: #eaeaea;
+  --ml-ink: #0a0a0a;
+  --ml-ink-muted: #52525b;
+  --ml-ink-light: #ffffff;
+
+  --ml-black: #000000;
+  --ml-cobalt: #0088ff;
+  --ml-border: rgba(10, 10, 10, 0.14);
+  --ml-border-strong: rgba(10, 10, 10, 0.9);
+
+  --ml-font-display: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+  --ml-font-body: 'Inter', 'Noto Sans SC', sans-serif;
+  --ml-font-mono: 'JetBrains Mono', monospace;
+
+  --ml-radius-card: 20px;
+  --ml-radius-ui: 7px;
+  --ml-radius-pill: 999px;
+
+  --ml-container: 1360px;
+  --ml-gutter: clamp(16px, 2.8vw, 40px);
+  --ml-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 拾页博物 · 五星贴纸粉彩评价卡与纸飞机扇贝底栏</title>
+  <style>
+    :root {
+      --bg: #F7F5EE;
+      --forest: #153024;
+      --sage: #497E64;
+      --coral: #E86A33;
+      --sky: #CBE2F6;
+      --lime: #D2E48C;
+      --blush: #F5D6E3;
+      --star: #F4BE37;
+      --font-sans: "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--forest);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+    .reviews-stage {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 48px clamp(16px, 4vw, 56px) 56px;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+    h2 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    h2 span {
+      color: var(--sage);
+      text-decoration: underline wavy var(--coral) 2px;
+      text-underline-offset: 6px;
+    }
+    .switch-btn {
+      background: #FFFDF8;
+      border: 1.5px solid var(--forest);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .quotes-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-bottom: 34px;
+    }
+    .q-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 44px 26px 26px;
+      box-shadow: 0 10px 24px rgba(21,48,36,0.07);
+      transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
+    }
+    .q-sky { background: var(--sky); transform: rotate(-2.8deg); }
+    .q-lime { background: var(--lime); transform: rotate(0deg); }
+    .q-blush { background: var(--blush); transform: rotate(2.8deg); }
+    .q-card:hover { transform: rotate(0deg) translateY(-6px); z-index: 3; }
+    .star-sticker {
+      position: absolute;
+      top: -24px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-6deg);
+      width: 50px;
+      height: 50px;
+      filter: drop-shadow(0 4px 6px rgba(21,48,36,0.12));
+    }
+    .q-card p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--forest);
+      margin-bottom: 18px;
+    }
+    .q-author strong { display: block; font-size: 15px; font-weight: 700; }
+    .q-author span { font-size: 12px; color: rgba(21,48,36,0.7); }
+    .rating-pill {
+      display: block;
+      width: fit-content;
+      margin: 0 auto;
+      background: #E2F1E5;
+      border: 1px solid rgba(73,126,100,0.35);
+      color: var(--forest);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 20px;
+      border-radius: 999px;
+    }
+    .footer-fragment {
+      position: relative;
+      background: var(--forest);
+      color: #F7F5EE;
+      padding: 44px clamp(20px, 4vw, 56px) 76px;
+      overflow: hidden;
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 32px;
+      position: relative;
+      z-index: 2;
+    }
+    .footer-brand { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+    .footer-meta { font-size: 13px; color: rgba(247,245,238,0.72); line-height: 1.8; }
+    .footer-links {
+      display: flex;
+      gap: 36px;
+      font-size: 13px;
+      color: rgba(247,245,238,0.82);
+    }
+    .plane-trail {
+      position: absolute;
+      left: 16%;
+      bottom: 34px;
+      width: 420px;
+      height: 120px;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+    .scallop-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 36px;
+      background: var(--sage);
+      mask-image: radial-gradient(circle at 36px 36px, #000 34px, transparent 35px);
+      mask-size: 72px 36px;
+      mask-repeat: repeat-x;
+      -webkit-mask-image: radial-gradient(circle at 36px 36px, #000 34px, transparent 35px);
+      -webkit-mask-size: 72px 36px;
+      -webkit-mask-repeat: repeat-x;
+    }
+    @media (max-width: 820px) {
+      .quotes-row { grid-template-columns: 1fr; gap: 36px; }
+      .q-sky, .q-lime, .q-blush { transform: rotate(0); }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <section class="reviews-stage">
+    <div class="top-bar">
+      <h2>家长与小作者们<span>怎么说</span></h2>
+      <button class="switch-btn" id="shuffleReviews">换一批实录回执</button>
+    </div>
+
+    <div class="quotes-row">
+      <article class="q-card q-sky">
+        <svg class="star-sticker" viewBox="0 0 64 64"><path d="M32 4 L40 22 L60 24 L45 37 L49 57 L32 47 L15 57 L19 37 L4 24 L24 22 Z" fill="#F4BE37" stroke="#E5A91D" stroke-width="2" stroke-linejoin="round"/></svg>
+        <p id="q1">“女儿以前去美术馆半小时就喊腿酸，跟着陈馆长画了两次青花瓶细节后，现在进门主动拿本子找光线投影。”</p>
+        <div class="q-author"><strong>周女士</strong><span>三年级妈妈 · 博物美学导览</span></div>
+      </article>
+
+      <article class="q-card q-lime">
+        <svg class="star-sticker" viewBox="0 0 64 64"><path d="M32 4 L40 22 L60 24 L45 37 L49 57 L32 47 L15 57 L19 37 L4 24 L24 22 Z" fill="#F4BE37" stroke="#E5A91D" stroke-width="2" stroke-linejoin="round"/></svg>
+        <p id="q2">“最打动我的是孩子那本《梧桐叶脉标本册》，老师没有硬套简笔画模板，而是陪着他自己用孔版油墨刷了 18 份送外婆。”</p>
+        <div class="q-author"><strong>陆先生</strong><span>五年级爸爸 · 绘本手工装帧</span></div>
+      </article>
+
+      <article class="q-card q-blush">
+        <svg class="star-sticker" viewBox="0 0 64 64"><path d="M32 4 L40 22 L60 24 L45 37 L49 57 L32 47 L15 57 L19 37 L4 24 L24 22 Z" fill="#F4BE37" stroke="#E5A91D" stroke-width="2" stroke-linejoin="round"/></svg>
+        <p id="q3">“原本担心青春期男孩内向不敢在陌生人前说话，在 4 人小小策展课上为了讲清自己收来的火车旧票足足脱稿介绍了六分钟。”</p>
+        <div class="q-author"><strong>何女士</strong><span>初二家长 · 小小策展演讲</span></div>
+      </article>
+    </div>
+
+    <div class="rating-pill">✦ 4.9 / 5 分家长复购好评 · 覆盖上海/杭州 16 座合作美术馆与工坊</div>
+  </section>
+
+  <footer class="footer-fragment">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand">SHIYUE 拾页博物社</div>
+        <div class="footer-meta">
+          hello@shiyue-atelier.cn<br />
+          周二至周日 09:30–18:30 · 安福路手账工坊与线上同步陪伴
+        </div>
+      </div>
+      <div class="footer-links">
+        <div>首页<br />探索路径<br />带队导师</div>
+        <div>月度方案<br />展陈档案<br />预约试听</div>
+      </div>
+    </div>
+
+    <svg class="plane-trail" viewBox="0 0 420 120" fill="none">
+      <path d="M12 108 C88 92, 130 34, 164 46 C198 58, 172 88, 146 72 C122 57, 198 18, 294 26" stroke="rgba(247,245,238,0.28)" stroke-width="2" stroke-dasharray="5 5"/>
+      <polygon points="298,26 274,17 282,27 272,37" fill="#D5DEC9"/>
+    </svg>
+    <div class="scallop-bottom" aria-hidden="true"></div>
+  </footer>
+
+  <script>
+    const batches = [
+      [
+        '“女儿以前去美术馆半小时就喊腿酸，跟着陈馆长画了两次青花瓶细节后，现在进门主动拿本子找光线投影。”',
+        '“最打动我的是孩子那本《梧桐叶脉标本册》，老师没有硬套简笔画模板，而是陪着他自己用孔版油墨刷了 18 份送外婆。”',
+        '“原本担心青春期男孩内向不敢在陌生人前说话，在 4 人小小策展课上为了讲清自己收来的火车旧票足足脱稿介绍了六分钟。”'
+      ],
+      [
+        '“每次上完课收到的月度观察笔记非常具体，不是客套表扬，而是写明孩子这周学会用对比色表现树影温度。”',
+        '“装帧工作台特别安全干净，锁线针脚都是导师手把手带练，做出来的笔记本至今还是我办公桌上的主力本子。”',
+        '“孩子在周末自然角做的小矿石展柜竟然吸引了一群小朋友蹲着听讲解，那种发自内心的自豪感太难得了。”'
+      ]
+    ];
+    let b = 0;
+    document.getElementById('shuffleReviews')?.addEventListener('click', () => {
+      b = (b + 1) % batches.length;
+      document.getElementById('q1').textContent = batches[b][0];
+      document.getElementById('q2').textContent = batches[b][1];
+      document.getElementById('q3').textContent = batches[b][2];
+    });
+  </script>
+</body>
+</html>

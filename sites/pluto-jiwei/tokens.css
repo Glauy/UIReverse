@@ -1,0 +1,25 @@
+:root {
+  /* Pluto -> JIWEI 极微人机 Visual Tokens */
+  --jw-obsidian: #141414;
+  --jw-obsidian-deep: #0D0D0C;
+  --jw-cream: #FBF4E6;
+  --jw-sand-wash: #EFE7D6;
+  --jw-sand-deep: #E4DAC4;
+  --jw-white: #FFFFFF;
+  --jw-ink: #181715;
+  --jw-ink-muted: rgba(24, 23, 21, 0.64);
+  --jw-cream-muted: rgba(251, 244, 230, 0.72);
+  --jw-amber: #D8A464;
+
+  --jw-hairline-dark: rgba(251, 244, 230, 0.16);
+  --jw-hairline-light: rgba(24, 23, 21, 0.14);
+  --jw-glass-bg: rgba(26, 22, 18, 0.56);
+  --jw-glass-border: rgba(251, 244, 230, 0.22);
+
+  --jw-font-display: "PingFang SC", "Noto Sans SC", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --jw-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "PingFang SC", monospace;
+
+  --jw-radius-card: 18px;
+  --jw-radius-pill: 999px;
+  --jw-container: 1360px;
+}

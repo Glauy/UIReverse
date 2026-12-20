@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计点 · 深松网格导流框 + 黑夜方格波浪收口圆角页脚</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@600;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #faf3e8; color: #1a1915; font-family: "Noto Sans SC", sans-serif; }
+    .lead-sec { padding: 48px 24px; }
+    .lead-box {
+      max-width: 960px; margin: 0 auto; background-color: #196b45; color: #fff;
+      background-image: linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 36px 36px; border: 2px solid #1a1915; box-shadow: 0 5px 0 #1a1915; border-radius: 26px;
+      padding: 36px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; align-items: center;
+    }
+    .form { display: flex; background: #fff; border: 2px solid #1a1915; border-radius: 999px; padding: 4px; margin-top: 16px; }
+    .form input { flex: 1; border: none; outline: none; padding: 8px 14px; font-size: 0.9rem; min-width: 0; }
+    .form button { border: 1.5px solid #1a1915; background: #f6b6c2; color: #1a1915; font-weight: 800; border-radius: 999px; padding: 8px 18px; cursor: pointer; }
+    .photo { width: 100%; border-radius: 18px; border: 2px solid #1a1915; transform: rotate(3deg); aspect-ratio: 4/3; object-fit: cover; }
+    .dark-fin {
+      background-color: #141c13; color: #faf3e8; padding: 56px 24px 0; text-align: center;
+      background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .fbox {
+      max-width: 960px; margin: 40px auto 0; background: #faf3e8; color: #1a1915;
+      border-radius: 28px 28px 0 0; border: 2px solid #1a1915; border-bottom: none; padding: 34px 28px 0; text-align: left;
+    }
+    .fword { font-weight: 900; font-size: clamp(2.8rem, 11vw, 7rem); line-height: 0.78; text-align: center; color: #ebe1d0; margin-top: 18px; }
+    @media (max-width: 720px) { .lead-box { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <section class="lead-sec">
+    <div class="lead-box">
+      <div>
+        <span style="display:inline-block;background:#fff;color:#1a1915;font-size:0.75rem;font-weight:800;padding:4px 12px;border-radius:999px;margin-bottom:10px;">1.2万+ 已下载</span>
+        <h2 style="margin:0 0 8px;font-size:1.8rem;">《50 套线下市集陈列模板》</h2>
+        <p style="margin:0;font-size:0.9rem;opacity:0.9;">直接领取 2 米摊位陈列动线落位图与价签话术指南。</p>
+        <form class="form" id="f">
+          <input id="em" type="email" required placeholder="输入你的接收邮箱..." />
+          <button type="submit">免费发送</button>
+        </form>
+        <div id="ok" style="margin-top:8px;font-size:0.82rem;color:#c9e47c;font-weight:700;"></div>
+      </div>
+      <img class="photo" src="/src/assets/images/yeshi_founder_flatlay_1797420877900.jpg" referrerpolicy="no-referrer" />
+    </div>
+  </section>
+  <section class="dark-fin">
+    <h2 style="margin:0;font-size:clamp(1.8rem,4vw,2.8rem);">准备好让下一个周末市集爆单吗？</h2>
+    <div class="fbox">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+        <strong>野肆主理人营 · YEAH! CAMP</strong>
+        <span style="border:2px dashed #196b45;color:#196b45;padding:8px 14px;border-radius:999px;font-size:0.75rem;font-weight:800;transform:rotate(6deg);">CERTIFIED 2026</span>
+      </div>
+      <div class="fword">YEAH! CAMP</div>
+    </div>
+  </section>
+  <script>
+    document.getElementById("f").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("ok").textContent = "✓ 指南包已排期发送至 " + document.getElementById("em").value;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

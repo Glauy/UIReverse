@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>良物司 LIANGWU · 深青绿手势插画周报卡 × 右溢出 -10° 倾斜 2×2 好物图阵</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Noto+Serif+SC:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #faf7f0;
+      --celadon: #12564f;
+      --butter: #f6df9f;
+      --ink: #3b1810;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 28px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .cta-box {
+      max-width: 1240px;
+      margin: 0 auto;
+      background: var(--celadon);
+      color: #fffdfa;
+      border-radius: 16px;
+      min-height: 440px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      position: relative;
+    }
+    .left {
+      padding: 64px 56px;
+      position: relative;
+      z-index: 2;
+    }
+    .heading-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h2 {
+      margin: 0;
+      font-family: "Fraunces", "Noto Serif SC", Georgia, serif;
+      font-size: clamp(2.2rem, 4vw, 3.6rem);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+    .sub {
+      margin: 18px 0 0;
+      max-width: 440px;
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: rgba(255, 253, 250, 0.84);
+    }
+    .form-row {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      max-width: 460px;
+    }
+    input {
+      flex: 1;
+      min-width: 220px;
+      border: none;
+      border-radius: 8px;
+      padding: 15px 18px;
+      font-size: 14px;
+      background: #fffdfa;
+      color: var(--ink);
+    }
+    .btn-butter {
+      border: none;
+      border-radius: 8px;
+      background: var(--butter);
+      color: var(--ink);
+      padding: 15px 28px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+    .btn-butter:hover { transform: translateY(-2px); }
+    .sample-link {
+      display: inline-block;
+      margin-top: 24px;
+      color: #fffdfa;
+      font-size: 14px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .feedback {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--butter);
+      min-height: 18px;
+    }
+    .right-tilted {
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 12px;
+    }
+    .tilted-grid {
+      display: grid;
+      grid-template-columns: 200px 200px;
+      gap: 16px;
+      transform: rotate(-10deg) translateX(28px);
+      transition: transform 0.55s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+    .cta-box:hover .tilted-grid {
+      transform: rotate(-7deg) translateX(18px) translateY(-6px);
+    }
+    .card {
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 3 / 3.6;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+    }
+    .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media (max-width: 900px) {
+      .cta-box { grid-template-columns: 1fr; }
+      .left { padding: 44px 28px 28px; }
+      .right-tilted { justify-content: center; padding: 12px 0 36px; }
+      .tilted-grid { transform: rotate(-6deg); grid-template-columns: 150px 150px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="cta-box">
+    <div class="left">
+      <div class="heading-row">
+        <h2>好物新刊直邮</h2>
+        <svg width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M22 38c-4 0-7-3-7-7s3-7 7-7c4.5 0 8 4 8 8.5 0 4.5-3.5 5.5-8 5.5Z" stroke="#fffdfa" stroke-width="2.4"/>
+          <path d="M28 26l6-14c1.2-2.5 4.6-1.4 4.2 1.4l-2 11M36 27l7-11c1.6-2.3 4.8-.7 3.8 1.9l-4.5 11M41 31l7-6.5c2-1.8 4.6.4 3.2 2.6L44 37c-3.5 5.5-8.5 11-16 11-8 0-14-5.5-14-14 0-5 2.5-9 6.5-11.5" stroke="#fffdfa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="sub">两周一次，只寄当季停产前最后一批耐用品清单、材质避坑实测与工坊拜访手记。</p>
+      <form class="form-row" id="nlForm">
+        <input type="email" required placeholder="输入你的常用邮箱" id="nlInput" />
+        <button type="submit" class="btn-butter">订阅周报</button>
+      </form>
+      <div class="feedback" id="nlMsg" role="status"></div>
+      <button type="button" class="sample-link" id="sampleBtn">先读一篇往期实测样刊</button>
+    </div>
+
+    <div class="right-tilted" aria-hidden="true">
+      <div class="tilted-grid">
+        <div class="card"><img src="/src/assets/images/liangwu_ceramic_mug_1797262098618.jpg" alt="" referrerpolicy="no-referrer" /></div>
+        <div class="card"><img src="/src/assets/images/liangwu_linen_towels_1797262099592.jpg" alt="" referrerpolicy="no-referrer" /></div>
+        <div class="card"><img src="/src/assets/images/liangwu_herbal_soap_1797262098470.jpg" alt="" referrerpolicy="no-referrer" /></div>
+        <div class="card"><img src="/src/assets/images/liangwu_walnut_tray_1797262100110.jpg" alt="" referrerpolicy="no-referrer" /></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById("nlForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("nlInput").value;
+      document.getElementById("nlMsg").textContent = `已把「${val}」列入第 42 期新刊投递名单，绝不发送垃圾广告。`;
+    });
+    document.getElementById("sampleBtn").addEventListener("click", () => {
+      document.getElementById("nlMsg").textContent = "样刊摘要：《为什么 32 支双股新疆长绒棉比普通精梳棉多扛 3 年水洗？》";
+    });
+  </script>
+</body>
+</html>

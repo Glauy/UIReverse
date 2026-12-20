@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>极帧视造 JIZHEN — 汽车灯光编舞、实时舞台引擎与商业视效制片工社</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;600;700;900&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S1: Misty Obsidian Stage Hero + Spread Technical Top Bar -->
+  <section class="jz-hero" id="top">
+    <div class="jz-hero-bg" aria-hidden="true">
+      <img src="/src/assets/images/crevo_obsidian_stage_1797174473625.jpg" alt="" referrerpolicy="no-referrer" />
+      <div class="jz-hero-scrim"></div>
+    </div>
+
+    <header class="jz-header">
+      <div class="jz-shell jz-header-grid">
+        <a href="#top" class="jz-emblem">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" stroke="#ffffff" stroke-width="2" />
+            <path d="M2 12H22M12 2V22" stroke="#dc2626" stroke-width="2" />
+          </svg>
+          <span data-i18n="brand">极帧视造</span>
+        </a>
+
+        <div class="jz-coord">31.23°N 121.58°E // 上海张江</div>
+
+        <div class="jz-socials">
+          <a href="#work">B站</a>
+          <a href="#work">小红书</a>
+          <a href="#work">X</a>
+          <a href="#footer">微信片场</a>
+        </div>
+
+        <div class="jz-header-ctrl">
+          <button id="langToggle" class="jz-lang-btn" type="button">EN</button>
+          <button id="openMenuBtn" class="jz-menu-btn" type="button">
+            <span>[::]</span>
+            <span data-i18n="menu_btn">索引</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="jz-hero-bottom">
+      <div class="jz-shell">
+        <div class="jz-hero-lockup">
+          <h1 class="jz-hero-wordmark">
+            JIZHEN<span class="accent">.</span>
+          </h1>
+          <div class="jz-hero-summary">
+            <p data-i18n="hero_desc">专注新能源汽车概念灯光编舞、万人级现场实时引擎视效与空间裸眼激光影像的暗室制片工社。</p>
+            <div class="jz-tag-slashes"><span>//</span> CGI · UNREAL 5 · DMX · ANAMORPHIC</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="jz-ticker-strip">
+        <div class="jz-ticker-track">
+          <span class="jz-partner-mark">OSLO OPTICS</span>
+          <span class="jz-partner-mark">KURO MOTORS</span>
+          <span class="jz-partner-mark">NOX STAGE</span>
+          <span class="jz-partner-mark">VELA CINE</span>
+          <span class="jz-partner-mark">AETHER SOUND</span>
+          <span class="jz-partner-mark">OSLO OPTICS</span>
+          <span class="jz-partner-mark">KURO MOTORS</span>
+          <span class="jz-partner-mark">NOX STAGE</span>
+          <span class="jz-partner-mark">VELA CINE</span>
+          <span class="jz-partner-mark">AETHER SOUND</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S2: // ABOUT US // Dual-Tone Manifesto + Giant Watermark 14-26 + 2x3 Crimson Wireframe Grid -->
+  <section class="jz-section" id="about">
+    <div class="jz-shell jz-about-grid">
+      <div>
+        <div class="jz-tag-slashes"><span>//</span> <span data-i18n="about_kicker">关于极帧</span> <span>//</span></div>
+        <div class="jz-about-media">
+          <img src="/src/assets/images/crevo_spatial_dome_1797174519969.jpg" alt="地下混凝土空间激光与镜面水池实时光效测试" referrerpolicy="no-referrer" />
+          <div class="jz-about-caption">
+            <span>REEL_CALIBRATION_04</span>
+            <span>60 FPS · 12K SYNC</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="jz-about-right">
+        <div class="jz-watermark-num" aria-hidden="true">14-26</div>
+        <p class="jz-dual-tone" data-i18n-html="about_statement">
+          我们把每一束实拍激光、工业级汽车曲面反光与实时演算粒子，精准缝合到同一条时间码轴上；<span class="dim">不堆砌浮夸廉价的特效模板，只打造能震慑全场的第一帧光影现场。</span>
+        </p>
+
+        <div class="jz-wire-icons">
+          <div class="jz-wire-item">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#dc2626" stroke-width="1.6">
+              <circle cx="14" cy="14" r="10" /><path d="M14 4v20M4 14h20" />
+            </svg>
+            <span data-i18n="wire_1">光学级物理渲染</span>
+          </div>
+          <div class="jz-wire-item">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#dc2626" stroke-width="1.6">
+              <rect x="4" y="6" width="20" height="16" /><path d="M9 11l4 3-4 3" />
+            </svg>
+            <span data-i18n="wire_2">实时 DMX 声光联动</span>
+          </div>
+          <div class="jz-wire-item">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#dc2626" stroke-width="1.6">
+              <polygon points="14,3 25,22 3,22" /><circle cx="14" cy="15" r="3" />
+            </svg>
+            <span data-i18n="wire_3">车载流媒体灯语</span>
+          </div>
+          <div class="jz-wire-item">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#dc2626" stroke-width="1.6">
+              <path d="M4 20L12 8l6 8 6-9" />
+            </svg>
+            <span data-i18n="wire_4">低延迟空间跟踪</span>
+          </div>
+          <div class="jz-wire-item">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#dc2626" stroke-width="1.6">
+              <rect x="5" y="5" width="7" height="7" /><rect x="16" y="16" width="7" height="7" /><path d="M12 8h7v7" />
+            </svg>
+            <span data-i18n="wire_5">异形幕布精准融合</span>
+          </div>
+          <div class="jz-wire-item">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#dc2626" stroke-width="1.6">
+              <circle cx="10" cy="14" r="5" /><circle cx="18" cy="14" r="5" />
+            </svg>
+            <span data-i18n="wire_6">全链路影棚实拍监制</span>
+          </div>
+        </div>
+
+        <button id="openBriefBtn" class="jz-btn-box" type="button">
+          <span data-i18n="btn_know_more">预约片场与技术规格书</span>
+          <span class="jz-btn-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3: // WHAT WE DO BEST // [01]..[03] Hairline Service Index -->
+  <section class="jz-section" id="services">
+    <div class="jz-shell">
+      <div class="jz-tag-slashes"><span>//</span> <span data-i18n="svc_kicker">核心制片能力</span> <span>//</span></div>
+
+      <div class="jz-services-list">
+        <div class="jz-service-row is-open" tabindex="0">
+          <div class="jz-service-idx">[01]</div>
+          <div class="jz-service-title" data-i18n="svc_1_title">整车实拍与数字光照 CG</div>
+          <div class="jz-service-tags">/ 概念车发布 / 流体烟雾 / ACEScg</div>
+          <p class="jz-service-detail" data-i18n="svc_1_desc">基于实体漆面 BRDF 实测扫光数据构建影棚数字孪生，在概念车尚处油泥模型阶段即可输出 8K 实拍质感首发短片。</p>
+        </div>
+
+        <div class="jz-service-row" tabindex="0">
+          <div class="jz-service-idx">[02]</div>
+          <div class="jz-service-title" data-i18n="svc_2_title">万人场馆实时舞台引擎</div>
+          <div class="jz-service-tags">/ Unreal 5 / Disguise / Timecode</div>
+          <p class="jz-service-detail" data-i18n="svc_2_desc">单台主机多机位 12K 同步推流至超宽 LED 巨幕，所有矩阵光束、激光扫描与现场鼓点采样维持毫秒级硬同步。</p>
+        </div>
+
+        <div class="jz-service-row" tabindex="0">
+          <div class="jz-service-idx">[03]</div>
+          <div class="jz-service-title" data-i18n="svc_3_title">建筑级空间裸眼投影</div>
+          <div class="jz-service-tags">/ 异形标定 / 激光阵列 / 沉浸展馆</div>
+          <p class="jz-service-detail" data-i18n="svc_3_desc">以点云激光雷达逆向还原工业建筑结构误差，定制零畸变空间视觉投影与交互传感器反馈。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4: SELECTED — WORK Monumental Heading + Staggered Dark Case Grid -->
+  <section class="jz-section" id="work">
+    <div class="jz-shell">
+      <div class="jz-monument-head">
+        <div class="jz-monument-title">
+          <div>SELECTED</div>
+          <div class="jz-dash-row"><span class="jz-crimson-bar" aria-hidden="true"></span><span data-i18n="work_word">WORKS</span></div>
+        </div>
+
+        <div style="text-align:right;">
+          <div class="jz-tag-slashes" style="margin-bottom:14px;"><span>14+</span> <span data-i18n="years_exp">年一线商业制片实绩</span></div>
+          <a href="#footer" class="jz-btn-box">
+            <span data-i18n="btn_view_archive">索取内部加密样片库</span>
+            <span class="jz-btn-arrow">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="jz-cases-grid">
+        <article class="jz-case-card" data-case-id="kuro" tabindex="0">
+          <div class="jz-case-img">
+            <img src="/src/assets/images/crevo_auto_cgi_1797174474715.jpg" alt="KURO GT-09 概念超跑红线灯光编舞" referrerpolicy="no-referrer" />
+          </div>
+          <div class="jz-case-meta">
+            <div>
+              <h3 data-i18n="case_1_title">KURO GT-09 激光流光车身发布片</h3>
+              <p>/ 实拍烟雾合成 / 车身光线追踪</p>
+            </div>
+            <span class="jz-case-year">@2026</span>
+          </div>
+        </article>
+
+        <article class="jz-case-card" data-case-id="nox" tabindex="0">
+          <div class="jz-case-img">
+            <img src="/src/assets/images/crevo_led_stage_1797174488554.jpg" alt="NOX 万吨混凝土体育馆主舞台柱阵" referrerpolicy="no-referrer" />
+          </div>
+          <div class="jz-case-meta">
+            <div>
+              <h3 data-i18n="case_2_title">NOX 巡演混凝土巨构主舞台视效</h3>
+              <p>/ Unreal 实时渲染 / 吊装冰屏联动</p>
+            </div>
+            <span class="jz-case-year">@2025</span>
+          </div>
+        </article>
+
+        <article class="jz-case-card jz-case-card--full" data-case-id="dome" tabindex="0">
+          <div class="jz-case-img">
+            <img src="/src/assets/images/crevo_spatial_dome_1797174519969.jpg" alt="上海西岸地下油罐水池激光几何空间" referrerpolicy="no-referrer" />
+          </div>
+          <div class="jz-case-meta">
+            <div>
+              <h3 data-i18n="case_3_title">西岸零号地下油罐 · 水面激光声景常设装置</h3>
+              <p>/ 点云激光校准 / 镜面水池光路反射 / 空间声场</p>
+            </div>
+            <span class="jz-case-year">@2025</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: CLIENT'S — WORD Stacked Chat-Bubble Testimonials -->
+  <section class="jz-section" id="clients">
+    <div class="jz-shell">
+      <div class="jz-clients-head">
+        <div class="jz-monument-title">
+          <div>CLIENT'S</div>
+          <div class="jz-dash-row"><span class="jz-crimson-bar" aria-hidden="true"></span><span>WORD</span></div>
+        </div>
+
+        <div class="jz-client-stat">
+          <div class="jz-avatar-stack" aria-hidden="true">
+            <span class="jz-avatar-chip">K</span>
+            <span class="jz-avatar-chip">N</span>
+            <span class="jz-avatar-chip">V</span>
+            <span class="jz-avatar-chip">A</span>
+          </div>
+          <strong>48+</strong>
+          <div class="jz-tag-slashes"><span>//</span> <span data-i18n="clients_sub">场千万级大型发布现场验证</span></div>
+        </div>
+      </div>
+
+      <div class="jz-bubbles-grid">
+        <div class="jz-quote-col">
+          <div class="jz-bubble-stack">
+            <div class="jz-chat-bubble" data-i18n="q1_b1">发布会前 72 小时实车大灯结构微调，原以为重渲染肯定赶不上……</div>
+            <div class="jz-chat-bubble" data-i18n="q1_b2">极帧当晚在片场直接热替换实时材质节点，零失误跑完 12K 现场巨幕！</div>
+            <div class="jz-chat-reaction">⚡ 4K→12K 现场零卡顿交付</div>
+          </div>
+          <div class="jz-quote-author">
+            <div class="jz-author-badge">陈</div>
+            <div>
+              <strong>陈靖宇 · 品牌视觉总监</strong>
+              <span>KURO MOTORS 新能源汽车</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="jz-quote-col">
+          <div class="jz-bubble-stack">
+            <div class="jz-chat-bubble" data-i18n="q2_b1">很多视效团队只在电脑屏幕前看小样，上了万人场馆色彩全糊成一团。</div>
+            <div class="jz-chat-bubble" data-i18n="q2_b2">他们对高反差红黑光比和舞台烟雾散射的控制太老练了，一秒压住现场气氛。</div>
+            <div class="jz-chat-reaction">🔥 8 站体育馆巡演零掉帧</div>
+          </div>
+          <div class="jz-quote-author">
+            <div class="jz-author-badge">林</div>
+            <div>
+              <strong>林昭然 · 总制作人</strong>
+              <span>NOX LIVE 演出制作中心</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="jz-quote-col">
+          <div class="jz-bubble-stack">
+            <div class="jz-chat-bubble" data-i18n="q3_b1">空间弧面变形校准比原计划提前两天完成，省出了整夜调色排练窗口。</div>
+            <div class="jz-chat-bubble" data-i18n="q3_b2">这是少见既懂物理摄影机光学、又吃透实时 Shader 管线的硬核工社。</div>
+            <div class="jz-chat-reaction">◎ 激光雷达 0.3mm 对位精度</div>
+          </div>
+          <div class="jz-quote-author">
+            <div class="jz-author-badge">周</div>
+            <div>
+              <strong>周行健 · 策展空间总监</strong>
+              <span>西岸空间实验室</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6: Center Atmospheric Obsidian Callout Band -->
+  <section class="jz-callout-band">
+    <img src="/src/assets/images/crevo_obsidian_stage_1797174473625.jpg" alt="" referrerpolicy="no-referrer" />
+    <div class="jz-shell jz-callout-inner">
+      <h2 data-i18n-html="callout_title">别让粗糙的演示毁掉十年磨一剑的产品，把第一帧的震撼<em>交给我们</em></h2>
+      <button id="openBriefMidBtn" class="jz-btn-box" type="button">
+        <span data-i18n="btn_start_proj">锁定下一季度档期</span>
+        <span class="jz-btn-arrow">→</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- S7: OUR CREW Asymmetric Portrait Split -->
+  <section class="jz-section" id="crew">
+    <div class="jz-shell jz-crew-split">
+      <div class="jz-crew-cards">
+        <article class="jz-crew-card">
+          <img src="/src/assets/images/crevo_director_portrait_1797174490290.jpg" alt="视效技术总监 高远" referrerpolicy="no-referrer" />
+          <div class="jz-crew-info">
+            <div>
+              <strong>高远 · K. Gao</strong>
+              <small>实时管线与灯光总监督</small>
+            </div>
+            <span class="jz-tag-slashes">[01]</span>
+          </div>
+        </article>
+
+        <article class="jz-crew-card">
+          <img src="/src/assets/images/crevo_fx_architect_1797174507287.jpg" alt="空间影像构架师 沈岚" referrerpolicy="no-referrer" />
+          <div class="jz-crew-info">
+            <div>
+              <strong>沈岚 · L. Shen</strong>
+              <small>空间投影与异形光学指导</small>
+            </div>
+            <span class="jz-tag-slashes">[02]</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="jz-crew-monument">
+        <div class="jz-tag-slashes" style="margin-bottom:14px;"><span>//</span> <span data-i18n="crew_kicker">领衔主创</span> <span>//</span></div>
+        <h2>OUR<br />EXPERTS</h2>
+        <p data-i18n="crew_desc">核心主创均出身一线电影视效组与工业灯光实验室，确保任何创意图纸都能经受片场实拍检验。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8: // ACHIEVEMENTS // Dual-Tone Manifesto + 5-Row Award Ledger -->
+  <section class="jz-section" id="awards">
+    <div class="jz-shell jz-awards-split">
+      <div>
+        <div class="jz-tag-slashes" style="margin-bottom:16px;"><span>//</span> <span data-i18n="awards_kicker">行业认可与记录</span> <span>//</span></div>
+        <p class="jz-dual-tone" data-i18n-html="awards_statement">
+          从国际商业广告电影节到实时图形图形学大会，<span class="dim">十二年间每一项荣誉背后，都是凌晨四点片场反复推倒重调的光比曲线。</span>
+        </p>
+        <div class="jz-awards-bullets">
+          <div><span style="color:#dc2626">//</span> 累计交付 38 台全球首发整车实拍数字大片</div>
+          <div><span style="color:#dc2626">//</span> 自研多通道激光实时校准系统已投入巡演实战</div>
+          <div><span style="color:#dc2626">//</span> 上海张江自持 1,400㎡ 黑盒全暗影棚与运动控制轨</div>
+        </div>
+      </div>
+
+      <div class="jz-awards-table">
+        <div class="jz-award-row">
+          <div class="jz-award-org">FWA · SOTM</div>
+          <div class="jz-award-cat">实时 WebGL 与空间互动影像奖</div>
+          <div class="jz-award-count">4X</div>
+        </div>
+        <div class="jz-award-row">
+          <div class="jz-award-org">SIGGRAPH</div>
+          <div class="jz-award-cat">Real-Time Live! 舞台光追入选</div>
+          <div class="jz-award-count">2X</div>
+        </div>
+        <div class="jz-award-row">
+          <div class="jz-award-org">RED DOT</div>
+          <div class="jz-award-cat">空间品牌动态视觉与机械装置奖</div>
+          <div class="jz-award-count">3X</div>
+        </div>
+        <div class="jz-award-row">
+          <div class="jz-award-org">CANNES</div>
+          <div class="jz-award-cat">Digital Craft 光影制片技术铜狮</div>
+          <div class="jz-award-count">1X</div>
+        </div>
+        <div class="jz-award-row">
+          <div class="jz-award-org">ARS ELECTRONICA</div>
+          <div class="jz-award-cat">大型公共激光水景空间荣誉提名</div>
+          <div class="jz-award-count">2X</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9: LET'S WORK T(↗)GETHER + Terrain Footer -->
+  <footer class="jz-footer-stage" id="footer">
+    <img class="jz-footer-bg" src="/src/assets/images/crevo_obsidian_stage_1797174473625.jpg" alt="" referrerpolicy="no-referrer" />
+    <div class="jz-footer-scrim" aria-hidden="true"></div>
+
+    <div class="jz-shell jz-footer-content">
+      <div class="jz-together-headline">
+        LET'S WORK T<button id="openBriefFooterOrb" class="jz-together-orb" type="button" aria-label="开启合作联络">↗</button>GETHER
+      </div>
+
+      <div class="jz-footer-cols">
+        <div>
+          <div class="jz-emblem" style="margin-bottom:10px;">
+            <span data-i18n="brand">极帧视造</span> · JIZHEN MOTION
+          </div>
+          <p style="font-size:0.86rem;color:#a1a1aa;max-width:340px;" data-i18n="footer_bio">订阅片场月报，不定期发送实体车棚测试幕后解析与新 Shader 技术札记。</p>
+          <form id="footerNewsForm" class="jz-news-row">
+            <input id="footerNewsEmail" type="email" required placeholder="输入邮箱订阅片场幕后" />
+            <button class="jz-news-submit" type="submit" aria-label="提交订阅">→</button>
+          </form>
+          <div id="footerNewsFeedback" style="font-size:0.78rem;color:#fca5a5;margin-top:8px;"></div>
+        </div>
+
+        <div>
+          <div class="jz-tag-slashes"><span>//</span> PAGES LINK <span>//</span></div>
+          <div class="jz-footer-links">
+            <a href="#about"><span data-i18n="nav_about">关于极帧工社</span><span>→</span></a>
+            <a href="#services"><span data-i18n="nav_services">制片与技术能力</span><span>→</span></a>
+            <a href="#work"><span data-i18n="nav_work">精选高帧案例</span><span>→</span></a>
+            <a href="#crew"><span data-i18n="nav_crew">领衔主创与影棚</span><span>→</span></a>
+          </div>
+        </div>
+
+        <div>
+          <div class="jz-tag-slashes"><span>//</span> CONTACT INFO <span>//</span></div>
+          <div class="jz-contact-lines">
+            <div>上海市浦东新区张江数字影棚 C3 栋</div>
+            <div>producer@jizhen.film</div>
+            <div>+86 (021) 5082 7740</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="jz-copy-bar">
+        <span>© 2026 极帧视造 JIZHEN MOTION STUDIO</span>
+        <span>SHANGHAI · SHENZHEN</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Index Menu Drawer -->
+  <div id="menuModal" class="jz-modal" role="dialog" aria-modal="true" aria-label="站点快速导航">
+    <div class="jz-modal-box">
+      <button id="closeMenuBtn" class="jz-modal-close" type="button">×</button>
+      <div class="jz-tag-slashes" style="margin-bottom:18px;"><span>//</span> DIRECTORY INDEX <span>//</span></div>
+      <div class="jz-footer-links">
+        <a href="#about" class="jz-menu-link"><span>01 / 关于极帧 & 硬件实拍哲学</span><span>→</span></a>
+        <a href="#services" class="jz-menu-link"><span>02 / [01]–[03] 核心制片技术栈</span><span>→</span></a>
+        <a href="#work" class="jz-menu-link"><span>03 / 精选 12K 商业片与巡演舞台</span><span>→</span></a>
+        <a href="#clients" class="jz-menu-link"><span>04 / 客户片场原声记录</span><span>→</span></a>
+        <a href="#awards" class="jz-menu-link"><span>05 / 国际奖项与黑盒影棚指标</span><span>→</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Case Breakdown Modal -->
+  <div id="caseModal" class="jz-modal" role="dialog" aria-modal="true">
+    <div class="jz-modal-box">
+      <button id="closeCaseBtn" class="jz-modal-close" type="button">×</button>
+      <img id="caseImg" src="/src/assets/images/crevo_auto_cgi_1797174474715.jpg" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:18px;" referrerpolicy="no-referrer" />
+      <div id="caseTag" class="jz-tag-slashes" style="margin-bottom:8px;"></div>
+      <h2 id="caseTitle" style="font-size:1.55rem;margin-bottom:12px;"></h2>
+      <p id="caseBody" style="color:#b4b4c0;font-size:0.94rem;line-height:1.7;"></p>
+    </div>
+  </div>
+
+  <!-- Booking Brief Modal -->
+  <div id="briefModal" class="jz-modal" role="dialog" aria-modal="true">
+    <div class="jz-modal-box">
+      <button id="closeBriefBtn" class="jz-modal-close" type="button">×</button>
+      <div class="jz-tag-slashes" style="margin-bottom:10px;"><span>//</span> PRODUCTION BRIEF <span>//</span></div>
+      <h2 style="font-size:1.5rem;margin-bottom:8px;">锁定上海黑盒影棚或巡演实时引擎档期</h2>
+      <p style="font-size:0.88rem;color:#9999a8;">填写项目类别与预计拍摄周次，制片主任将在 24 小时内回传排期与预算参考。</p>
+      <form id="briefForm">
+        <input class="jz-brief-field" type="text" required placeholder="品牌 / 制作机构名称" />
+        <input class="jz-brief-field" type="email" required placeholder="联系邮箱" />
+        <textarea class="jz-brief-field" rows="3" required placeholder="简述需求：概念车首发CGI / 万人舞台视效 / 建筑空间投影..."></textarea>
+        <button class="jz-btn-box" style="margin-top:16px;" type="submit">
+          <span>发送制片需求单</span>
+          <span class="jz-btn-arrow">→</span>
+        </button>
+        <div id="briefFeedback" style="font-size:0.84rem;color:#86efac;margin-top:10px;"></div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

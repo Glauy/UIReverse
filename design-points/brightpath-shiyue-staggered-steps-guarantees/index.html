@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 拾页博物 · 左右错落倾斜步进胶囊 + 绯粉四项保障底带</title>
+  <style>
+    :root {
+      --bg: #F7F5EE;
+      --forest: #153024;
+      --sage: #497E64;
+      --coral: #E86A33;
+      --sky: #CBE2F6;
+      --lime: #D2E48C;
+      --blush: #F5D6E3;
+      --font-sans: "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--forest);
+      font-family: var(--font-sans);
+      padding: 40px clamp(16px, 4vw, 56px);
+    }
+    .stage { max-width: 1180px; margin: 0 auto; }
+    .split-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 42px;
+    }
+    h2 {
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    h2 .accent {
+      position: relative;
+      display: inline-block;
+      color: var(--sage);
+      transform: rotate(-1.5deg);
+    }
+    h2 .accent::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 3px;
+      background: var(--coral);
+      border-radius: 3px;
+    }
+    .lead {
+      font-size: 14px;
+      line-height: 1.6;
+      color: rgba(21,48,36,0.78);
+      max-width: 36ch;
+      margin-bottom: 22px;
+    }
+    .studio-photo {
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      box-shadow: 0 12px 28px rgba(21,48,36,0.08);
+    }
+    .studio-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .steps-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .step-pill {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 20px 24px;
+      border: 1.5px solid rgba(21,48,36,0.08);
+      box-shadow: 0 6px 18px rgba(21,48,36,0.05);
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), border-color 0.25s;
+    }
+    .step-pill:nth-child(1) { transform: rotate(-1.4deg) translateX(6px); }
+    .step-pill:nth-child(2) { transform: rotate(1.5deg) translateX(-4px); }
+    .step-pill:nth-child(3) { transform: rotate(-1.1deg) translateX(8px); }
+    .step-pill:hover, .step-pill.active {
+      transform: rotate(0deg) translateX(0) scale(1.01);
+      border-color: var(--sage);
+    }
+    .num-sq {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(21,48,36,0.28);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+    .sq-1 { background: var(--sky); }
+    .sq-2 { background: var(--lime); }
+    .sq-3 { background: var(--blush); }
+    .step-text strong {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .step-text strong span {
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--sage);
+      margin-left: 6px;
+    }
+    .step-text p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(21,48,36,0.74);
+    }
+    .blush-guarantee {
+      background: var(--blush);
+      border-radius: 20px;
+      padding: 28px 30px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .g-item strong {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .g-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: #FFFDF8;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    .g-item p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(21,48,36,0.78);
+    }
+    @media (max-width: 900px) {
+      .split-grid { grid-template-columns: 1fr; }
+      .blush-guarantee { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .blush-guarantee { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="split-grid">
+      <div>
+        <h2>三步开启<span class="accent">创作节奏</span></h2>
+        <p class="lead">从第一次约见翻看孩子平时的涂鸦本开始，三周内建立看得见的观察、装帧与表达闭环。</p>
+        <div class="studio-photo">
+          <img id="stepPhoto" src="/src/assets/images/zhijing_mentor_session_1796808172117.jpg" alt="导师陪伴孩子共读绘本初稿" referrerpolicy="no-referrer" />
+        </div>
+      </div>
+
+      <div class="steps-col">
+        <article class="step-pill active" data-img="/src/assets/images/zhijing_mentor_session_1796808172117.jpg">
+          <div class="num-sq sq-1">01</div>
+          <div class="step-text">
+            <strong>见面观察 <span>— 免费初次试听</span></strong>
+            <p>带上一本孩子最喜欢的书或最近画的草稿，导师 40 分钟聊天摸底观察兴趣点。</p>
+          </div>
+        </article>
+
+        <article class="step-pill" data-img="/src/assets/images/folio_bindery_desk_1796806406036.jpg">
+          <div class="num-sq sq-2">02</div>
+          <div class="step-text">
+            <strong>匹配导师与方案 <span>— 48 小时内</span></strong>
+            <p>按性格匹配美院出身领学导师，并排定十二周博物实勘与手工出书时间表。</p>
+          </div>
+        </article>
+
+        <article class="step-pill" data-img="/src/assets/images/zhijing_study_workbook_1796808175098.jpg">
+          <div class="num-sq sq-3">03</div>
+          <div class="step-text">
+            <strong>实勘伴学与月报 <span>— 持续推进</span></strong>
+            <p>线下工坊或线上同步伴读，每月交付附有孩子原画照片的平实进步反馈册。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div class="blush-guarantee">
+      <div class="g-item">
+        <strong><span class="g-check">✓</span>严格甄选导师</strong>
+        <p>双轮试讲磨课评审，懂艺术史更懂倾听青少年不设限的奇思妙想。</p>
+      </div>
+      <div class="g-item">
+        <strong><span class="g-check">✓</span>天然微班规模</strong>
+        <p>坚持 1 对 1 或最多 4 位同伴围桌研讨，确保每个孩子都有完整发言席位。</p>
+      </div>
+      <div class="g-item">
+        <strong><span class="g-check">✓</span>看得见的成品</strong>
+        <p>不以机械背诵为目标，每季度孩子都能带回一套亲手印制的手账与小展。</p>
+      </div>
+      <div class="g-item">
+        <strong><span class="g-check">✓</span>按月灵活切换</strong>
+        <p>支持寒暑假密集加课或学期暂停，绝不捆绑跨年大额预付课包。</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const pills = document.querySelectorAll('.step-pill');
+    const photo = document.getElementById('stepPhoto');
+    pills.forEach((p) => {
+      p.addEventListener('click', () => {
+        pills.forEach((item) => item.classList.remove('active'));
+        p.classList.add('active');
+        const nextImg = p.getAttribute('data-img');
+        if (nextImg && photo) photo.src = nextImg;
+      });
+    });
+  </script>
+</body>
+</html>

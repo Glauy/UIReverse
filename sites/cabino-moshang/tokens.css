@@ -1,0 +1,16 @@
+:root {
+  --cb-canvas: #F8F6F0;
+  --cb-ink: #1E2421;
+  --cb-muted: #606863;
+  --cb-accent: #8A6D3B;
+  --cb-forest: #22302A;
+  --cb-dark: #121A16;
+  --cb-sand: #EAE5DC;
+  --cb-gold: #D4AF37;
+  --cb-font-sans: 'Noto Sans SC', 'Hanken Grotesk', system-ui, sans-serif;
+  --cb-font-serif: 'Instrument Serif', 'Noto Serif SC', serif;
+  --cb-font-mono: 'JetBrains Mono', monospace;
+  --cb-radius-card: 24px;
+  --cb-radius-control: 12px;
+  --cb-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

@@ -1,0 +1,777 @@
+@import url("./tokens.css");
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  background: var(--zs-bg);
+  color: var(--zs-vermilion);
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--zs-bg);
+  color: var(--zs-vermilion);
+  font-family: var(--zs-font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  font-style: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Scroll Reveal */
+.zs-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.65s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.zs-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Signature Fixed Swiss L-Frame (80px Top Header + 84px Left Vertical Rail) */
+.zs-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--zs-header-h);
+  background: var(--zs-bg);
+  border-bottom: 1px solid var(--zs-rule);
+  display: grid;
+  grid-template-columns: var(--zs-rail-w) 1fr;
+  z-index: 40;
+}
+
+.zs-burger-cell {
+  border: none;
+  border-right: 1px solid var(--zs-rule);
+  background: transparent;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: background 0.2s ease;
+}
+
+.zs-burger-cell:hover {
+  background: var(--zs-vermilion-wash);
+}
+
+.zs-topbar-main {
+  padding: 0 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.zs-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.zs-top-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--zs-font-mono);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.zs-lang-btn {
+  border: 1px solid var(--zs-rule);
+  background: transparent;
+  padding: 5px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.zs-lang-btn:hover {
+  background: var(--zs-vermilion);
+  color: var(--zs-white);
+}
+
+.zs-rail {
+  position: fixed;
+  top: var(--zs-header-h);
+  left: 0;
+  bottom: 0;
+  width: var(--zs-rail-w);
+  background: var(--zs-bg);
+  border-right: 1px solid var(--zs-rule);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 34px;
+  z-index: 35;
+}
+
+.zs-rail-book {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 12px 8px;
+}
+
+.zs-rail-book:hover {
+  opacity: 0.72;
+}
+
+/* Main Viewport Content Offset (Uses clip, NEVER hidden, to preserve sticky!) */
+.zs-main {
+  margin-left: var(--zs-rail-w);
+  padding-top: var(--zs-header-h);
+  overflow-x: clip;
+}
+
+/* Signature -3deg Tilted Oval CTA */
+.zs-oval-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 38px;
+  border: 1.5px solid var(--zs-vermilion);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--zs-vermilion);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transform: rotate(-3deg);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+    background 0.25s ease, color 0.25s ease;
+}
+
+.zs-oval-btn:hover {
+  transform: rotate(0deg);
+  background: var(--zs-vermilion);
+  color: var(--zs-white);
+}
+
+/* S1: Asymmetric Ruled Split Hero */
+.zs-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  border-bottom: 1px solid var(--zs-rule);
+  min-height: 620px;
+}
+
+.zs-hero-left {
+  padding: 72px 56px;
+  border-right: 1px solid var(--zs-rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.zs-rating {
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zs-hero-h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 5.2vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+
+.zs-hero-sub {
+  margin: 22px 0 36px;
+  font-size: 16.5px;
+  max-width: 440px;
+  line-height: 1.6;
+}
+
+.zs-hero-right {
+  overflow: hidden;
+  background: #eae4d9;
+}
+
+.zs-hero-right img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* S2: 3-Column Ruled Statement & Vermilion Solid Feature Cell */
+.zs-statement-grid {
+  display: grid;
+  grid-template-columns: 0.72fr 1.18fr 0.75fr;
+  border-bottom: 1px solid var(--zs-rule);
+}
+
+.zs-stat-split {
+  border-right: 1px solid var(--zs-rule);
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.zs-stat-top {
+  padding: 36px 34px;
+  border-bottom: 1px solid var(--zs-rule);
+}
+
+.zs-stat-top strong {
+  display: block;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 8px;
+}
+
+.zs-stat-bottom {
+  padding: 36px 34px;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.zs-center-photo {
+  border-right: 1px solid var(--zs-rule);
+  min-height: 440px;
+  overflow: hidden;
+}
+
+.zs-center-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zs-vermilion-cell {
+  background: var(--zs-vermilion);
+  color: var(--zs-white);
+  padding: 44px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.zs-vermilion-cell h2 {
+  margin: 0 0 18px;
+  font-size: clamp(1.85rem, 2.8vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.zs-vermilion-bullets {
+  margin: 24px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 10px;
+  font-size: 14.5px;
+}
+
+/* S3: Sticky Left Header + Multi-Row Hairline Service Ledger */
+.zs-services-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--zs-rule);
+  align-items: start;
+}
+
+.zs-services-sticky {
+  position: sticky;
+  top: calc(var(--zs-header-h) + 32px);
+  padding: 64px 56px;
+  border-right: 1px solid var(--zs-rule);
+}
+
+.zs-h2 {
+  margin: 0;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.zs-srv-stack {
+  display: grid;
+}
+
+.zs-srv-item {
+  display: grid;
+  grid-template-columns: 154px 1fr;
+  gap: 28px;
+  padding: 36px 40px;
+  border-bottom: 1px solid var(--zs-rule);
+  align-items: start;
+}
+
+.zs-srv-item:last-child {
+  border-bottom: none;
+}
+
+.zs-srv-item img {
+  width: 154px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--zs-rule);
+}
+
+.zs-srv-item h3 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.zs-srv-item p {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+}
+
+/* S4: Translucent Vermilion Marquee Band */
+.zs-marquee-band {
+  background: var(--zs-vermilion-wash);
+  border-bottom: 1px solid var(--zs-rule);
+  padding: 20px 0;
+  overflow: hidden;
+}
+
+.zs-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  width: max-content;
+  animation: zs-roll 24s linear infinite;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.zs-marquee-track span {
+  white-space: nowrap;
+}
+
+@keyframes zs-roll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* S5: 6px Thick Rule Top Results Split + Overlapping Circle Cutout */
+.zs-results-sec {
+  border-top: 6px solid var(--zs-vermilion);
+  border-bottom: 1px solid var(--zs-rule);
+  padding: 76px 56px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.zs-checks {
+  margin: 22px 0 36px;
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.zs-overlap-stage {
+  position: relative;
+  padding-bottom: 42px;
+  padding-right: 42px;
+  max-width: 520px;
+  justify-self: center;
+  width: 100%;
+}
+
+.zs-back-square {
+  width: 78%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid var(--zs-rule);
+}
+
+.zs-back-square img,
+.zs-front-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zs-front-circle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 66%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1.5px solid var(--zs-vermilion);
+  background: var(--zs-bg);
+}
+
+/* S6: Full-Bleed Architectural Divider Strip */
+.zs-photo-strip {
+  height: 360px;
+  border-bottom: 1px solid var(--zs-rule);
+  overflow: hidden;
+}
+
+.zs-photo-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+/* S7: Sticky Pricing Title Bar + Descending 4-Column Wireframe Plans */
+.zs-pricing-header {
+  padding: 40px 56px;
+  border-bottom: 1px solid var(--zs-rule);
+  background: var(--zs-bg);
+}
+
+.zs-pricing-stage {
+  padding: 44px 36px 88px;
+  border-bottom: 1px solid var(--zs-rule);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  align-items: start;
+}
+
+.zs-plan-col {
+  border: 1px solid var(--zs-rule);
+  background: var(--zs-bg);
+  margin-left: -1px;
+}
+
+.zs-plan-col:first-child {
+  margin-left: 0;
+}
+
+.zs-plan-col.st-1 { margin-top: 0; }
+.zs-plan-col.st-2 { margin-top: 72px; }
+.zs-plan-col.st-3 { margin-top: 144px; }
+.zs-plan-col.st-4 { margin-top: 216px; }
+
+.zs-plan-cap {
+  background: var(--zs-vermilion);
+  color: var(--zs-white);
+  padding: 20px 18px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.zs-plan-body {
+  padding: 26px 22px 30px;
+}
+
+.zs-plan-desc {
+  margin: 0 0 20px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.zs-plan-list {
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 9px;
+  font-size: 13.5px;
+}
+
+.zs-plan-price {
+  margin-bottom: 24px;
+  font-size: 13.5px;
+}
+
+.zs-plan-price strong {
+  font-size: 32px;
+  font-weight: 700;
+  margin-left: 8px;
+}
+
+/* S8: Large Centered Testimonial Quote Banner */
+.zs-quote-band {
+  padding: 96px 56px;
+  text-align: center;
+  border-bottom: 1px solid var(--zs-rule);
+}
+
+.zs-quote-txt {
+  margin: 0 auto 28px;
+  max-width: 820px;
+  font-size: clamp(1.35rem, 2.3vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* S9: Split How It Works with 01/02/03 Circular Hairlines */
+.zs-how-split {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  border-bottom: 1px solid var(--zs-rule);
+}
+
+.zs-how-photo {
+  border-right: 1px solid var(--zs-rule);
+  min-height: 620px;
+  overflow: hidden;
+}
+
+.zs-how-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.zs-how-steps {
+  display: grid;
+  grid-template-rows: auto repeat(3, 1fr);
+}
+
+.zs-how-title {
+  padding: 40px 44px;
+  border-bottom: 1px solid var(--zs-rule);
+}
+
+.zs-step-row {
+  padding: 36px 44px;
+  border-bottom: 1px solid var(--zs-rule);
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.zs-step-row:last-child {
+  border-bottom: none;
+}
+
+.zs-step-circle {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 1.2px solid var(--zs-rule);
+  display: grid;
+  place-items: center;
+  font-family: var(--zs-font-mono);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.zs-step-row h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.zs-step-row p {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+/* S10: Solid Full-Bleed Brick-Vermilion Insights Band */
+.zs-insights-band {
+  background: var(--zs-vermilion);
+  color: var(--zs-white);
+  padding: 72px 56px;
+  display: grid;
+  grid-template-columns: 0.85fr 2.15fr;
+  gap: 44px;
+  align-items: start;
+}
+
+.zs-insights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+}
+
+.zs-art-btn {
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--zs-white);
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 158px;
+}
+
+.zs-art-btn h3 {
+  margin: 10px 0 18px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.42;
+}
+
+.zs-art-btn:hover span.read {
+  text-decoration: underline;
+}
+
+/* S11: Hairline-Ruled 4-Column Footer */
+.zs-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--zs-rule);
+}
+
+.zs-ft-cell {
+  padding: 52px 36px;
+  border-right: 1px solid var(--zs-rule);
+}
+
+.zs-ft-cell:last-child {
+  border-right: none;
+}
+
+.zs-ft-cell h4 {
+  margin: 0 0 18px;
+  font-size: 16.5px;
+  font-weight: 700;
+}
+
+.zs-ft-links {
+  display: grid;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.zs-ft-links a:hover {
+  text-decoration: underline;
+}
+
+.zs-ft-bottom {
+  padding: 20px 36px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Slide Drawer / Appraisal Modal */
+.zs-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(247, 245, 240, 0.94);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.zs-drawer.is-open {
+  display: flex;
+}
+
+.zs-drawer-box {
+  background: var(--zs-bg);
+  border: 1.5px solid var(--zs-rule);
+  max-width: 600px;
+  width: 100%;
+  padding: 36px;
+}
+
+.zs-drawer-nav {
+  margin-top: 20px;
+  display: grid;
+  border-top: 1px solid var(--zs-rule);
+}
+
+.zs-drawer-nav a {
+  padding: 14px 4px;
+  border-bottom: 1px solid var(--zs-rule);
+  display: flex;
+  justify-content: space-between;
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.zs-drawer-nav a:hover {
+  background: var(--zs-vermilion-wash);
+}
+
+@media (max-width: 1120px) {
+  .zs-pricing-stage { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .zs-plan-col { margin-top: 0 !important; margin-left: 0; }
+  .zs-statement-grid { grid-template-columns: 1fr; }
+  .zs-stat-split, .zs-center-photo { border-right: none; border-bottom: 1px solid var(--zs-rule); }
+}
+
+@media (max-width: 960px) {
+  .zs-rail { display: none; }
+  .zs-main { margin-left: 0; }
+  .zs-topbar { grid-template-columns: 64px 1fr; }
+  .zs-topbar-main { padding: 0 18px; }
+  .zs-hero, .zs-services-split, .zs-results-sec, .zs-how-split, .zs-insights-band, .zs-insights-grid, .zs-footer-cols {
+    grid-template-columns: 1fr;
+  }
+  .zs-hero-left, .zs-services-sticky, .zs-how-photo, .zs-ft-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--zs-rule);
+    padding: 40px 24px;
+  }
+  .zs-services-sticky { position: static; }
+  .zs-results-sec, .zs-quote-band, .zs-insights-band, .zs-pricing-header { padding: 48px 24px; }
+}
+
+@media (max-width: 640px) {
+  .zs-srv-item { grid-template-columns: 1fr; padding: 28px 20px; }
+  .zs-pricing-stage { grid-template-columns: 1fr; padding: 28px 20px; }
+  .zs-step-row { grid-template-columns: 1fr; gap: 16px; padding: 28px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+  .zs-marquee-track { animation: none; }
+}

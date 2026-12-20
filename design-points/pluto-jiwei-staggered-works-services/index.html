@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 极微人机 · 2列错落作品架与渐隐聚焦能力横条</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FBF4E6;
+      --ink: #141414;
+      --muted: #6E6659;
+      --line: rgba(20, 20, 20, 0.14);
+      --font-display: "PingFang SC", "Noto Sans SC", -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-display);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 40px clamp(20px, 4vw, 56px);
+    }
+    .works-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 32px;
+    }
+    .works-head h2 {
+      font-size: clamp(32px, 4.4vw, 56px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    .works-head sup {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .works-all {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    /* Pluto's authentic 2-column staggered proportion grid */
+    .works-2col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px 28px;
+      align-items: start;
+      margin-bottom: 64px;
+    }
+    .work-card {
+      cursor: pointer;
+    }
+    .work-thumb {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #EAE2D3;
+      margin-bottom: 14px;
+    }
+    .work-card.r1l .work-thumb { aspect-ratio: 4 / 3; }
+    .work-card.r1r .work-thumb { aspect-ratio: 4 / 4.8; }
+    .work-card.r2l .work-thumb { aspect-ratio: 16 / 10; }
+    .work-card.r2r .work-thumb { aspect-ratio: 5 / 4.3; }
+    .work-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .work-card:hover .work-thumb img { transform: scale(1.04); }
+    .ongoing-pill {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(20, 20, 20, 0.56);
+      backdrop-filter: blur(8px);
+      color: var(--cream);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ongoing-pill::before {
+      content: "";
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #A3E635;
+    }
+    .work-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    .work-meta-row h3 {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .work-bullets {
+      list-style: none;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--muted);
+      text-align: right;
+    }
+    /* Giant marquee strip */
+    .marquee-band {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 20px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      margin-bottom: 8px;
+    }
+    .marquee-track {
+      display: inline-flex;
+      gap: 32px;
+      font-size: clamp(36px, 5.2vw, 72px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      animation: plutoScroll 22s linear infinite;
+    }
+    .marquee-band:hover .marquee-track { animation-play-state: paused; }
+    @keyframes plutoScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    /* 4 full-width stacked horizontal capability bands (001-004) */
+    .service-row {
+      display: grid;
+      grid-template-columns: 0.45fr 1.6fr 200px 1fr;
+      gap: 24px;
+      align-items: start;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--line);
+      cursor: pointer;
+      transition: opacity 0.35s ease;
+    }
+    .service-row:not(.is-active) { opacity: 0.34; }
+    .service-row.is-active,
+    .service-row:hover { opacity: 1; }
+    .srv-num {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .srv-body h3 {
+      font-size: 23px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .srv-body p {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 38ch;
+    }
+    .srv-photo {
+      width: 184px;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #E7DECF;
+    }
+    .srv-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .srv-inc-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .srv-inc-list {
+      list-style: none;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+    @media (max-width: 900px) {
+      .works-2col, .service-row { grid-template-columns: 1fr; }
+      .work-bullets { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="works-head">
+      <h2>精选案例<sup>(4)</sup></h2>
+      <a href="#services" class="works-all">浏览服务能力 ↓</a>
+    </div>
+
+    <div class="works-2col">
+      <article class="work-card r1l">
+        <div class="work-thumb">
+          <img src="/src/assets/images/jiwei_evtol_console_1797079123078.jpg" alt="天穹 S800 低空 eVTOL 操纵台" referrerpolicy="no-referrer" />
+        </div>
+        <div class="work-meta-row">
+          <h3>天穹 S800 eVTOL</h3>
+          <ul class="work-bullets">
+            <li>• HMI 架构设计</li>
+            <li>• 俯仰摇杆阻尼</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="work-card r1r">
+        <div class="work-thumb">
+          <img src="/src/assets/images/jiwei_rotary_knob_1797079144159.jpg" alt="机械触控旋钮编码器" referrerpolicy="no-referrer" />
+          <span class="ongoing-pill">量产交付中</span>
+        </div>
+        <div class="work-meta-row">
+          <h3>零界 L9 盲操旋钮</h3>
+          <ul class="work-bullets">
+            <li>• 磁阻阻尼调校</li>
+            <li>• 微屏幕同步环</li>
+            <li>• CNC 阳极工艺</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="work-card r2l">
+        <div class="work-thumb">
+          <img src="/src/assets/images/syntax_lidar_canopy_1796784102587.jpg" alt="全地形激光雷达仪盘" referrerpolicy="no-referrer" />
+          <span class="ongoing-pill">量产交付中</span>
+        </div>
+        <div class="work-meta-row">
+          <h3>境野 G7 全地形仪盘</h3>
+          <ul class="work-bullets">
+            <li>• 激光雷达融合</li>
+            <li>• 零延迟三维视效</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="work-card r2r">
+        <div class="work-thumb">
+          <img src="/src/assets/images/echogrid_spectral_hardware_1796929662249.jpg" alt="澜海游艇主动声学站" referrerpolicy="no-referrer" />
+        </div>
+        <div class="work-meta-row">
+          <h3>澜海游艇声学中控</h3>
+          <ul class="work-bullets">
+            <li>• IP67 防水推子</li>
+            <li>• 夜间红光模式</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span>WHAT WE DO.</span><span>核心工程能力.</span><span>WHAT WE DO.</span><span>核心工程能力.</span>
+    </div>
+  </div>
+
+  <div class="wrap" id="services">
+    <article class="service-row is-active" tabindex="0">
+      <div class="srv-num">001</div>
+      <div class="srv-body">
+        <h3>智能座舱 HMI 全栈架构</h3>
+        <p>构建兼顾 120Hz 流畅渲染与强光 1200nits 可读性的多屏信息骨架，彻底打通仪表、中控与 AR-HUD。</p>
+      </div>
+      <div class="srv-photo">
+        <img src="/src/assets/images/jiwei_cockpit_hero_1797079122123.jpg" alt="超宽域数字仪表" referrerpolicy="no-referrer" />
+      </div>
+      <div>
+        <div class="srv-inc-label">交付包含 Deliverables</div>
+        <ul class="srv-inc-list">
+          <li>• 视野热区眼动评估</li>
+          <li>• AR-HUD 合图设计</li>
+          <li>• 昼夜双态对比度锁</li>
+          <li>• 报警语音/光影时序</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="service-row" tabindex="0">
+      <div class="srv-num">002</div>
+      <div class="srv-body">
+        <h3>电磁触觉旋钮与硬件耦合</h3>
+        <p>硬软结合设计物理棘轮步进角、表面盲操凹凸纹理与屏幕反馈的毫秒级对应关系。</p>
+      </div>
+      <div class="srv-photo">
+        <img src="/src/assets/images/jiwei_rotary_knob_1797079144159.jpg" alt="金属旋钮实体模组" referrerpolicy="no-referrer" />
+      </div>
+      <div>
+        <div class="srv-inc-label">交付包含 Deliverables</div>
+        <ul class="srv-inc-list">
+          <li>• CNC 结构工程样件</li>
+          <li>• 扭矩曲线标定表</li>
+          <li>• 微屏幕同步环定义</li>
+          <li>• CAN 信号联动联调</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="service-row" tabindex="0">
+      <div class="srv-num">003</div>
+      <div class="srv-body">
+        <h3>eVTOL 航电安全告警架构</h3>
+        <p>遵循 DO-178 适航人因逻辑梳理三级告警颜色与声音阈值，在高压备降窗口下实现 0.4 秒收拢操控提示。</p>
+      </div>
+      <div class="srv-photo">
+        <img src="/src/assets/images/jiwei_evtol_console_1797079123078.jpg" alt="eVTOL 航电主控台" referrerpolicy="no-referrer" />
+      </div>
+      <div>
+        <div class="srv-inc-label">交付包含 Deliverables</div>
+        <ul class="srv-inc-list">
+          <li>• 主飞显态势视图重构</li>
+          <li>• 电池与侧风异常降级</li>
+          <li>• 双冗余操纵杆人因</li>
+          <li>• 暗室低反光曲面校验</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="service-row" tabindex="0">
+      <div class="srv-num">004</div>
+      <div class="srv-body">
+        <h3>眼动人因实测与量产走查</h3>
+        <p>直连真实车规级 SoC 芯片跑通 120Hz 眼动注视热图与防寒手套压测，输出可量产落地的 UI 资产包。</p>
+      </div>
+      <div class="srv-photo">
+        <img src="/src/assets/images/syntax_lidar_canopy_1796784102587.jpg" alt="台架实测信号硬件" referrerpolicy="no-referrer" />
+      </div>
+      <div>
+        <div class="srv-inc-label">交付包含 Deliverables</div>
+        <ul class="srv-inc-list">
+          <li>• Kanzi / Qt / Unreal 包</li>
+          <li>• 实机内存与功耗预算</li>
+          <li>• 冬测戴手套盲操压测</li>
+          <li>• 产线首件验收陪跑</li>
+        </ul>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    const rows = document.querySelectorAll('.service-row');
+    rows.forEach((row) => {
+      const activate = () => {
+        rows.forEach((r) => r.classList.remove('is-active'));
+        row.classList.add('is-active');
+      };
+      row.addEventListener('click', activate);
+      row.addEventListener('focus', activate);
+    });
+  </script>
+</body>
+</html>

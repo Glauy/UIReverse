@@ -91,4 +91,4 @@ Use it to compare different models, prompts, and reruns without merging their an
 
 ## Quick Mode & Host Catalog Bridge
 
-In Quick mode, do not create `.ui-reverse/` library files unless the user explicitly asks to save workspace assets. However, **if the host repository already maintains a standalone Design Point catalog** (e.g., `design-points/<point-slug>/index.html` + `src/data/design-points.json`), emit 3–5 regional Design Point live demos and catalog entries into that host schema so the user can inspect and reuse every region immediately.
+In Quick mode, do not create `.ui-reverse/` library files unless the user explicitly asks to save workspace assets. However, **if the host repository already maintains a standalone Design Point catalog** (e.g., `design-points/<point-slug>/index.html` + `src/data/design-points.json`), emit **3–6+ regional Design Point live demos** spanning top, mid, and lower zones and register their catalog entries into that host schema so the user can inspect and reuse every key region immediately.

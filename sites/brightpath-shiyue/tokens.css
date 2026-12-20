@@ -1,0 +1,21 @@
+:root {
+  --bg-ivory: #F7F5EE;
+  --bg-ivory-band: #ECE8D8;
+  --bg-forest: #153024;
+  --bg-sage: #497E64;
+  --bg-coral: #E86A33;
+  --bg-coral-dark: #CE5723;
+
+  --pastel-sky: #CBE2F6;
+  --pastel-lime: #D2E48C;
+  --pastel-blush: #F5D6E3;
+  --pastel-apricot: #F7D8BA;
+  --sticker-yellow: #F4BE37;
+
+  --ink-forest: #153024;
+  --ink-muted: rgba(21, 48, 36, 0.72);
+  --ink-light: #F7F5EE;
+
+  --font-sans: "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Plus Jakarta Sans", "PingFang SC", "Noto Sans SC", sans-serif;
+}

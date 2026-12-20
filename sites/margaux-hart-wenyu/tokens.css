@@ -1,0 +1,19 @@
+:root {
+  /* Deep Juniper Mineral, Warm Parchment Linen & Burnt Saffron Palette (Rotated from Burgundy) */
+  --bg-juniper: #132620;
+  --bg-juniper-deep: #0b1713;
+  --bg-linen: #f4eee4;
+  --bg-stone: #e6ded0;
+  --accent-saffron: #d45d2c;
+  --accent-saffron-soft: #b56c4f;
+
+  --ink-light: #f4eee4;
+  --ink-dark: #132620;
+  --ink-muted: #5a574f;
+  --glass-juniper: rgba(11, 23, 19, 0.30);
+
+  --font-serif: "Noto Serif SC", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Noto Sans SC", system-ui, sans-serif;
+  --font-script: "Ma Shan Zheng", "Pinyon Script", cursive;
+  --font-mono: "JetBrains Mono", monospace;
+}

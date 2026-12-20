@@ -1,103 +1,62 @@
-# 05 — Implementation, Delivery & Parity Validation
+# 05 — Stage 4 Split Build, Verification & Stage 5 10-Dim Commercial Review
 
-Read this when building and delivering. The same craft and parity standards apply in both modes; only the output location changes.
-
-## Phase 5 — Implementation Requirements
-
-### Technical constraints
-
-- Code **must** be split into multiple files. A single monolithic HTML file is forbidden:
-  - `index.html` (structure)
-  - `styles.css` (or `styles/`)
-  - `main.js` (interaction logic)
-  - Optional: `tokens.css`
-- Use Tailwind CSS (Vite/PostCSS or CDN) cleanly.
-- Full scrollable single page matching the reference's section cadence (not first-screen only).
-- **Build Design Points First when library/workspace enabled**: When producing reusable Design Points (Workspace mode or project Design Point library), construct each Design Point's standalone live region demo (`demo/index.html`) first or in lockstep, then ensure the full product page matches those exact regional implementations.
-- Must implement **every** Design Point marked **Preserve** or **Adapt**—preserving both its **spatial/container geometry** and its **interaction mechanics**.
-- Do not bolt on generic boilerplate interactions (extra modals, FAQs, scroll-progress bars, floating theme/language toolbars) that break the reference's header or section purity.
-- Provide touch and `prefers-reduced-motion` fallbacks for all interactive regions.
-- Code must be semantic, clean, and maintainable.
-
-### Quick mode output location
-
-- **Chat:** separate fenced code blocks labelled `index.html`, `styles.css`, `main.js` (and optional `tokens.css`). Do not claim files were written.
-- **Files:** write to the current directory by default, or a user-specified output directory (such as `sites/<slug>/`). Do not create `.ui-reverse/` unless requested.
-
-### Workspace mode output location
-
-- Full product build: `sites/<site-slug>/runs/<run-id>/product/build/`.
-- Tokens: `runs/<run-id>/product/design/`.
-- Reusable Design Points (`设计点`): `library/design-points/<point-slug>/` (`card.md` + `demo/index.html` + local CSS/JS).
-- Verification evidence: `runs/<run-id>/product/evidence/`.
-
-### Internationalization (mandatory)
-
-- Default delivery supports both **Chinese** and **English** copy (`data-i18n` + lightweight JS toggle, or clean equivalent).
-- Keep the language toggle visually subordinate so it **never** violates the reference's header zone count or minimalism.
-- The Chinese report must explain the bilingual strategy.
-
-### Visual & interaction discipline
-
-- Strictly follow the **Phase 1.2 IA & Container Grammar Lock** and **Phase 2.1 Preservation Contract**.
-- Micro-interactions must match the reference's calibrated amplitude and easing.
-- Real-content readiness: realistic domain copy and local imagery must not break alignment, aspect ratios, or line balance.
+Read this when coding, auditing built sites, and iterating until commercial design parity is achieved.
 
 ---
 
-## Phase 6 — Delivery
+## Stage 4 (Part B) — Clean Split Architecture & Engineering Discipline
 
-### Required artifacts
+### Required File Split (Zero Monolithic HTML)
+Deliver cleanly separated modules (matching host directory rules when inside a repo like `sites/<slug>/`):
+- `index.html` — explicit vector webfont `<link>` (`Noto Sans SC` / `Space Grotesk` / `Inter` / `JetBrains Mono` so CJK glyphs never render as bitmap fallback), semantic section landmarks, real Chinese copy + clean ZH/EN toggle (`data-i18n`), local asset paths (`referrerpolicy="no-referrer"` + `onerror` safety)
+- `tokens.css` — semantic palette, typography, surface, spacing-rhythm, and motion tokens
+- `styles.css` — pure vanilla CSS compositional grids (never `@import "tailwindcss";` in static `<link>` CSS), container discipline, responsive desktop + mobile rules, `@media (prefers-reduced-motion: reduce)`
+- `main.js` — interactive state handlers (`default/hover/active/empty/loading/error/success`), smooth `requestAnimationFrame` / scroll-scrubbed choreography (parallax depth, progressive text lighting, sticky stacking), progressive disclosure, zero `window.alert` / `window.open`
+- `analysis-report.md` — structured Chinese reverse-engineering, `Adopt / Adapt / Reject` log, and Stage 5 review verdict
 
-1. **Chinese Analysis Report**
-   - Quick chat: inline or `analysis-report.md`.
-   - Workspace: `sites/<site-slug>/runs/<run-id>/analysis/report.md`.
-   - Must contain: site/run identity, source URL, timestamp, product context, full 8-dimension dissection, **Phase 1.2 IA/Composition/Container Grammar Lock**, **Design Points inventory**, principles, **3–6 Core Design Points + preservation contract**, product carrier definition, content role & region convergence map, relational token system, bilingual strategy, parity validation checklist, artifact map.
+### Multi-Product Batch Integrity (`防退化与防趋同`)
+When building or optimizing 2+ products in one run:
+- Analyze, architect, build, and browser-verify each product **individually**. Never copy-paste identical page skeletons across different products, and never rush the 2nd/3rd deliverable into uniform white cards.
 
-2. **Product carrier definition**
-   - Quick mode: in the report.
-   - Workspace: `runs/<run-id>/product/product.md`.
+### Seamless Dual-Track Marquee & Vector Ornament Contract
+Whenever a design purposefully uses a horizontal/vertical infinite marquee, ticker, or orbital track:
+1. Track uses `display: flex; width: max-content;` enclosing **two identical sibling `.group` wrappers** (`aria-hidden="true"` on the duplicate), each spanning at least full viewport width so `-50%` translation never leaves blank gaps (`marqueeIntegrity.singleGroupVoidRisk === false`).
+2. Never apply `mask-image` fade gradients onto colored marquee wrappers that dissolve background edges into the page canvas.
+3. Replace pixelated Unicode dingbats (`✦`, `★`, `✸`) in running tickers or badges with clean inline `<svg>` vectors (`rawDingbatChars === false`).
 
-3. **Code files**
-   - `index.html`, `styles.css`, `main.js` (and optional `tokens.css`).
+### Standalone Region Demos *(Only When Catalog / Workspace Active)*
+If the host repo maintains `design-points/<point-slug>/` or `.ui-reverse/` Workspace mode is active, extract 3–6+ reusable regions across Top, Mid, and Lower zones per `references/06-library.md` rules (no redundant inner toolbars, clean `100vh` stage framing where applicable, plus vector CJK webfont `<link>`).
 
-4. **Template Card & Reusable Design Point Cards (`设计点`)**
-   - Workspace mode: mandatory `library/templates/<run-id>.md` + 3–6 `library/design-points/<point-slug>/card.md` with real `demo/index.html` region previews.
-   - Quick / standalone mode: produce Design Point demos if the user or project workflow requests reusable region assets.
+---
 
-5. **Verification evidence** (workspace `verified` only)
-   - `runs/<run-id>/analysis/checklist.md`
-   - `runs/<run-id>/product/evidence/verification.md`
-   - screenshots for desktop, mobile, and key interactive states.
+## Stage 5 — Live Visual Inspection & 10-Dimension Commercial Design Review
 
-### Workspace close-out (workspace mode only)
+**Never mark work done from code reading alone or because "the page builds cleanly."** Inspect the live rendered app on **both desktop and mobile**:
 
 ```bash
-python <skill-dir>/scripts/workspace.py sync-library --root <project-root>
-python <skill-dir>/scripts/workspace.py set-run-status --root <project-root> --run <run-id> --status verified
-python <skill-dir>/scripts/workspace.py validate --root <project-root>
+node <skill-dir>/scripts/audit_url.mjs http://localhost:3000/<target> --out .tmp_verify/desktop
+node <skill-dir>/scripts/audit_url.mjs http://localhost:3000/<target> --width 390 --out .tmp_verify/mobile
 ```
 
----
+1. Check runtime telemetry invariants (`overflowX: false` at `1440px` & `390px`, `brokenImages.count === 0`, `stickyAncestorClipViolations.length === 0`, `marqueeIntegrity` warnings `=== 0`, valid `node --check main.js`, lint & build pass).
+2. **Side-by-Side Reference Parity Check** *(when reverse-engineering a reference URL)*: Compare your `audit.json`, `slice-*.png`, **AND active motion frames (`motion-hover-sweep.png`, `motion-hover-hold.png`, `motion-drag-before.png`, `motion-drag-after.png`)** against the reference capture across **Motion Lifecycle** (dwell stays alive under stationary cursor, slow organic liquid tail decay, unbroken interpolated strokes, whole-stage infinite drag spring), **Effect Fidelity** (WebGL fluid + noise threshold crispness vs. rejecting blurry circle hacks, sculptural crest, borderless photography), **Editorial Photography Realism** (single calm subject, authentic optical film/soft-daylight texture, zero "pointing-at-monitor" stock clichés or symmetrical cluttered tool benches), **Negative Space & Contrast** (`~70%` breathable void in panoramic clouds, clean center typography over subtle radial scrims), **Typography** (crisp vector CJK glyphs, poised font weights), **Layering**, and **Pacing/Margins** before accepting the result.
+3. Inspect Top / Mid / Lower / Footer PNG captures for **both Desktop & Mobile** critically—checking the **5-Factor Breathing-Room Diagnosis** (`03a`) and fixing real compositional/density flaws before finishing (delete all temporary `.tmp_*` folders afterward).
 
-## Parity & Craft Validation Checklist
+### 10-Dimension Commercial Product Design Rubric (Evidence-Backed)
 
-Execute this checklist in both modes. Any failed **Structural Parity** item requires fixing the build before delivery.
+Every product deliverable must satisfy **all 10 dimensions** with concrete observations grounded in the rendered page (never rubber-stamped):
 
-### A. Structural & Visual Grammar Parity (Objective Diff vs. Reference)
-- [ ] **Header, Footer & Hero Geometry Parity**: Header zone count/tiering, Hero alignment (`centered + bottom stage` vs `left-split`), **Hero Surface Mode** (solid colored container vs. bright daylight photo vs. dark stage—zero unrequested dark-scrim hero collapse), signature overlays (giant bottom wordmark, dashed circular seal, scalloped badge), and footer form match Phase 1.2 `observed` spec?
-- [ ] **Color Polarity & Multi-Site Contrast**: Light/dark canvas polarity, neutral-to-accent proportion, and numbered section cadence (`S1..Sn`) match the reference—AND when built alongside sibling URLs, Hero silhouette, surface tint, and accent hue look unmistakably distinct side-by-side?
-- [ ] **No Unrequested Chrome**: Zero invented kicker pills above headings, zero extra corner tags/chips on clean cards, zero unsolicited navbar toolbar clutter?
-- [ ] **Container Boundary Parity**: Sections that are borderless editorial in the reference remain borderless (no accidental card borders, background boxes, or drop shadows)?
-- [ ] **Category/Filter Form Parity**: Navigation & discovery controls match the reference form (e.g., typographic word-cloud or mega-dropdown rather than generic bordered pills)?
-- [ ] **Type Scale Ratio Parity**: Display H1-to-body and H2-to-body contrast ratios preserve the reference's visual drama?
-- [ ] **Slot-Budget Parity**: Repeating cards/items hold no more data slots than the reference permits?
+| # | Dimension | Honest Verification Standard (Desktop & Mobile) |
+|---|---|---|
+| 1 | **产品合理性 (Product Fit)** | Does the chosen product archetype genuinely match the visual atmosphere & structural affordance (`70/30` rule), avoiding forced "XX工坊/设计所" studio shells on non-studio aesthetics? |
+| 2 | **信息架构 (Information Architecture)** | Is top-to-bottom progression effortless, with clear navigation entries and zero buried core tasks? |
+| 3 | **布局构成 (Layout Composition)** | Do container widths, asymmetric/balanced splits, and alignment axes feel deliberate rather than stacked uniform grids? |
+| 4 | **视觉层级 (Visual Hierarchy)** | Does each viewport establish a clear #1 focal point separating headline, explanation, metrics, and CTA? |
+| 5 | **空间节奏 (Spatial Rhythm)** | Do margins, inner gutters, content density, and dense-vs-open module shifts feel cohesive without cramped boxes or hollow voids? |
+| 6 | **视觉品质 (Visual Craft)** | Are typography contrast/measure, palette roles, surface layering (no redundant borders/excessive shadows), and media sharp? |
+| 7 | **交互体验 (Interaction & States)** | Do tabs, filters, forms, drawers, and motion physics respond crisply with clear feedback, empty/error/success handling, and mobile touch ergonomics? |
+| 8 | **一致性 (System Coherence)** | Do all sections follow one unified token/typographic/component language across desktop & mobile? |
+| 9 | **差异化 (Product Differentiation)** | Do same-source siblings (`01/02/03`) or side-by-side products diverge across distinct **product archetypes & business models** (DTC hardware, SaaS, media, ticketing, directory) rather than reskinning one agency skeleton? |
+| 10 | **完成度 (Commercial Readiness)** | Does every band from header through footer hold realistic detail depth, zero broken assets, and zero "AI Demo" feel? |
 
-### B. Experience DNA, Craft & Reusability
-- [ ] **One Primary Focus**: Each major section maintains deliberate hierarchy and breathing room?
-- [ ] **Component States & Motion**: Default/Hover/Active/Focus states complete; motion amplitude & timing calibrated to the reference genre?
-- [ ] **All Design Points Preserved**: Every Core Design Point marked Preserve/Adapt survives in both spatial geometry and interaction feel?
-- [ ] **Live Region Demo Stage Hygiene** *(workspace or host catalog)*: Every extracted Design Point (`设计点`) ships an isolated, interactive live region (`demo/index.html` or `design-points/<slug>/index.html`) with zero duplicate chrome bars, zero nested inner scrollbars on `100vh` stages, local media fallbacks, and `prefers-reduced-motion` support?
-- [ ] **Adjacent Divergence & Physical Mechanics Fit**: Brand, copy, vertical focus, and imagery are 100% original (no reskin/translation clone), stay within an isomorphic Zone-2 adjacent vertical, AND every operational metric/cadence (survival rate, light check, weekly bag pickup, safety lock) fits the diverged product naturally without absurdity?
-- [ ] **Real Content & Responsive Fallbacks**: Realistic Chinese/English copy (zero faux-italic Chinese `<em>`, zero 3-line H1 orphan chars, zero AI copywriting templates like `不是…而是…` / `专为…打造`) and mobile touch/reduced-motion fallbacks work without layout breakage?
-- [ ] **Split Code & Bilingual**: `index.html`, `styles.css`, `main.js` (+ optional `tokens.css`) split cleanly; Chinese + English supported?
+*(If working inside `.ui-reverse/` Workspace mode, run `workspace.py sync-library`, `set-run-status --status verified`, and `validate` after completing the rubric.)*

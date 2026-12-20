@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · Before/After Wipe Bento + Scallop Seal + Watermark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Noto+Serif+SC:wght@500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #fdf7ef;
+      color: #5a3d2b;
+      font-family: "Noto Sans SC", sans-serif;
+      padding: 40px 24px;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+    .grid {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .col { display: flex; flex-direction: column; gap: 18px; }
+    .ba {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      cursor: ew-resize;
+      user-select: none;
+      touch-action: none;
+    }
+    .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .clip { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--pos, 50%)); }
+    .line { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; background: #fff; transform: translateX(-50%); pointer-events: none; }
+    .knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 36px; height: 36px; border-radius: 50%; background: #fff; display: grid; place-items: center;
+      font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+    }
+    .tag {
+      position: absolute; top: 14px; padding: 5px 12px; border-radius: 999px;
+      background: rgba(90,61,43,0.72); backdrop-filter: blur(10px); color: #fff; font-size: 12px;
+    }
+    .tag.l { left: 14px; } .tag.r { right: 14px; }
+    .sand {
+      position: relative; background: #f7ece0; border-radius: 20px; padding: 26px; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    h3 { font-family: "Hedvig Letters Serif", "Noto Serif SC", serif; font-size: 24px; font-weight: 500; }
+    .big { font-family: "Hedvig Letters Serif", "Noto Serif SC", serif; font-size: 38px; font-weight: 500; }
+    .wm { position: absolute; left: 18px; bottom: -14px; font-family: "Hedvig Letters Serif", serif; font-size: 58px; color: rgba(90,61,43,0.12); pointer-events: none; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip { background: #fff; padding: 6px 14px; border-radius: 999px; font-size: 13px; }
+    .quote { background: #fff; border-radius: 14px; padding: 13px 15px; font-size: 13px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <div class="col">
+      <div class="ba" id="ba">
+        <img src="/src/assets/images/suyou_cracked_before_bowl_1797176030371.jpg" alt="" referrerpolicy="no-referrer" />
+        <div class="clip"><img src="/src/assets/images/suyou_before_after_bowl_1797176014405.jpg" alt="" referrerpolicy="no-referrer" /></div>
+        <span class="tag l">修复前</span><span class="tag r">12 周后</span>
+        <div class="line"><div class="knob">‹ ›</div></div>
+      </div>
+      <div class="sand" style="min-height:175px;">
+        <div style="width:52px;height:52px;display:grid;place-items:center;position:relative;color:#fff;font-size:11px;font-weight:700;">
+          <svg viewBox="0 0 60 60" style="position:absolute;inset:0;"><path d="M30 2l4.5 4.8 6.4-1.5 1.8 6.3 6.3 1.8-1.5 6.4L52 24.3l-4.2 5 4.2 5-4.5 4.5 1.5 6.4-6.3 1.8-1.8 6.3-6.4-1.5L30 58l-4.5-4.8-6.4 1.5-1.8-6.3-6.3-1.8 1.5-6.4L8 35.7l4.2-5-4.2-5 4.5-4.5-1.5-6.4 6.3-1.8 1.8-6.3 6.4 1.5L30 2Z" fill="#5a3d2b"/></svg>
+          <span style="position:relative;z-index:1;">免费</span>
+        </div>
+        <h3>预约 40× 紫外无损初检</h3>
+      </div>
+    </div>
+    <div class="col">
+      <div style="border-radius:20px;overflow:hidden;position:relative;aspect-ratio:4/3;">
+        <img src="/src/assets/images/xunwu_clay_glaze_1797174519862.jpg" style="width:100%;height:100%;object-fit:cover;" alt="" referrerpolicy="no-referrer" />
+        <div style="position:absolute;left:14px;right:14px;bottom:14px;padding:12px 16px;border-radius:14px;background:rgba(90,61,43,0.74);backdrop-filter:blur(10px);color:#fff;font-family:'Noto Serif SC',serif;">恒湿荫室温和聚合</div>
+      </div>
+      <div class="sand" style="align-items:center;text-align:center;flex:1;">
+        <div style="display:flex;">
+          <img src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #f7ece0;" alt="" referrerpolicy="no-referrer" />
+          <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #f7ece0;margin-left:-10px;" alt="" referrerpolicy="no-referrer" />
+          <img src="/src/assets/images/xunwu_craft_portrait_1797174472897.jpg" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #f7ece0;margin-left:-10px;" alt="" referrerpolicy="no-referrer" />
+        </div>
+        <h3 style="margin-top:12px;">一器一策双专家组</h3>
+      </div>
+    </div>
+    <div class="col">
+      <div class="sand" style="min-height:240px;">
+        <div>
+          <div class="big">10+ 年</div>
+          <div style="font-size:14px;margin-top:4px;">上海与景德镇双工坊</div>
+          <div class="chips"><span class="chip">2,000+ 交付件</span><span class="chip">98% 可逆达标</span></div>
+        </div>
+        <span class="wm">Since 2016</span>
+      </div>
+      <div class="sand" style="flex:1;gap:12px;">
+        <div class="big">99%</div>
+        <div class="quote">“开片纹理与原作釉泡同频，茶席日常冲泡极其稳当。” — 周先生</div>
+        <div class="quote">“拆掉前人发黄环氧胶很清澈，保住了帽筒底足包浆。” — 林女士</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const ba = document.getElementById("ba");
+    let drag = false;
+    const set = (x) => {
+      const r = ba.getBoundingClientRect();
+      const p = Math.min(92, Math.max(8, ((x - r.left) / r.width) * 100));
+      ba.style.setProperty("--pos", p.toFixed(1) + "%");
+    };
+    ba.addEventListener("pointerdown", (e) => { drag = true; ba.setPointerCapture(e.pointerId); set(e.clientX); });
+    ba.addEventListener("pointermove", (e) => { if (drag) set(e.clientX); });
+    ba.addEventListener("pointerup", () => { drag = false; });
+  </script>
+</body>
+</html>

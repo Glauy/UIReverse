@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计点 · 潜青网点交互地球仪 + 1/4 拱弧裁切与发丝线技术手风琴</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --teal: #0b2832; --mint: #36e6b0; --line: rgba(231,244,246,0.16); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--teal); color: #fff; font-family: "Noto Sans SC", sans-serif; padding: 56px 0; }
+    .shell { width: min(1220px, calc(100% - 48px)); margin-inline: auto; }
+    .top { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
+    .stat { font-size: clamp(3rem, 5.5vw, 4.6rem); font-weight: 700; color: var(--mint); line-height: 1; }
+    .m-grid { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .m-grid strong { display: block; font-size: 26px; }
+    .m-grid span { font-size: 13px; color: #9ec0c7; }
+    .why { margin-top: 84px; display: grid; grid-template-columns: 0.9fr 1fr; gap: 56px; align-items: center; }
+    .arch { aspect-ratio: 1; border-top-right-radius: 210px; overflow: hidden; background: #071b22; }
+    .arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .faq { border-bottom: 1px solid var(--line); padding: 18px 0; cursor: pointer; }
+    .faq:first-child { border-top: 1px solid var(--line); }
+    .fq-h { display: flex; justify-content: space-between; font-size: 17px; font-weight: 600; }
+    .fq-b { display: none; margin-top: 10px; color: #9ec0c7; font-size: 14px; line-height: 1.6; }
+    .faq.open .fq-b { display: block; }
+    @media (max-width: 860px) { .top, .why { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="top">
+      <div>
+        <div class="stat">1,068,000+</div>
+        <p style="color:#d4ebee;">株原生红树与大叶藻苗木完成移栽，稳固六十四公里沿岸泥滩。</p>
+        <div class="m-grid">
+          <div><strong>2,440+ 吨</strong><span>再生海底幽灵渔网</span></div>
+          <div><strong>380 万m³</strong><span>牡蛎礁日均天然滤水</span></div>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <canvas id="globe" width="400" height="400" style="max-width:100%;cursor:pointer;"></canvas>
+        <div id="stationLog" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mint);">点击地球仪切换海岸监测锚点 [舟山 30.0°N]</div>
+      </div>
+    </div>
+
+    <div class="why">
+      <div class="arch"><img src="/src/assets/images/chaosheng_seedling_kelp_1797263464014.jpg" alt="手捧东海新鲜褐藻幼苗" referrerpolicy="no-referrer" /></div>
+      <div>
+        <div class="faq open"><div class="fq-h"><span>跨学科海洋生态工程团队</span><span>−</span></div><div class="fq-b">海岸动力学者、嵌入式传感器工程师与村委共筑强台风稳态礁盘。</div></div>
+        <div class="faq"><div class="fq-h"><span>渔港社区积分回购激励</span><span>+</span></div><div class="fq-b">进港按公斤结算幽灵渔网回购补助，消除弃网沉海顽疾。</div></div>
+        <div class="faq"><div class="fq-h"><span>卫星+底泥岩芯双轨核证</span><span>+</span></div><div class="fq-b">每月公开沉积层有机碳实测数据，拒做纸面数字漂绿。</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const c = document.getElementById("globe"), ctx = c.getContext("2d");
+    const pts = Array.from({length: 440}, (_, i) => ({
+      phi: Math.acos(1 - 2 * (i + 0.5) / 440),
+      theta: Math.PI * (1 + Math.sqrt(5)) * i
+    }));
+    const pins = ["舟山 30.0°N 122.1°E", "广西北海 21.4°N 109.1°E", "福建霞浦 26.8°N 120.0°E"];
+    let rot = 1.9, pIdx = 0;
+    function tick() {
+      ctx.clearRect(0, 0, 400, 400);
+      ctx.beginPath(); ctx.arc(200, 200, 170, 0, Math.PI * 2); ctx.fillStyle = "rgba(7,27,34,0.6)"; ctx.fill();
+      ctx.strokeStyle = "rgba(54,230,176,0.28)"; ctx.stroke();
+      pts.forEach(p => {
+        const x = Math.sin(p.phi) * Math.cos(p.theta + rot);
+        const y = Math.cos(p.phi);
+        const z = Math.sin(p.phi) * Math.sin(p.theta + rot);
+        if (z > 0) {
+          ctx.beginPath(); ctx.arc(200 + x * 170, 200 - y * 170, 1.5, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(54,230,176,${z * 0.7})`; ctx.fill();
+        }
+      });
+      rot += 0.003; requestAnimationFrame(tick);
+    }
+    tick();
+    c.addEventListener("click", () => { pIdx = (pIdx + 1) % pins.length; document.getElementById("stationLog").textContent = "已定位监测站点：" + pins[pIdx]; });
+    document.querySelectorAll(".faq").forEach(f => {
+      f.addEventListener("click", () => {
+        const o = f.classList.contains("open");
+        document.querySelectorAll(".faq").forEach(x => { x.classList.remove("open"); x.querySelector("span:last-child").textContent = "+"; });
+        if (!o) { f.classList.add("open"); f.querySelector("span:last-child").textContent = "−"; }
+      });
+    });
+  </script>
+</body>
+</html>

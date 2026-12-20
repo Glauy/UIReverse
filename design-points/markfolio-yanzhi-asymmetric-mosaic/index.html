@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 言执设计工场 · 1+3 非对称能力拼图与实时 Token</title>
+  <style>
+    :root {
+      --bg: #050608;
+      --slate: #0d0f14;
+      --card: #131620;
+      --ink: #f3f5f8;
+      --sub: #b6bcc8;
+      --indigo: #4263eb;
+      --vermilion: #e8590c;
+      --border: rgba(243, 245, 248, 0.12);
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --sans: 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      padding: 36px clamp(18px, 4vw, 48px);
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .mosaic {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: rgba(116, 143, 252, 0.55); }
+    .tall { grid-row: 1 / 3; }
+    .subrow { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .tag { font-family: var(--mono); font-size: 11px; color: #748ffc; letter-spacing: 0.08em; }
+    h3 { font-size: 19px; margin: 8px 0; color: var(--ink); }
+    p { font-size: 14px; color: var(--sub); line-height: 1.65; }
+    .preview {
+      background: var(--slate);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--sub);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .line { display: flex; justify-content: space-between; align-items: center; }
+    .chip { display: inline-block; width: 13px; height: 13px; border-radius: 4px; margin-right: 8px; vertical-align: middle; }
+    .theme-btn {
+      align-self: flex-start;
+      background: var(--indigo);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    @media (max-width: 780px) {
+      .mosaic, .subrow { grid-template-columns: 1fr; }
+      .tall { grid-row: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="mosaic">
+      <div class="card tall">
+        <div>
+          <span class="tag">01 · TOKEN ENGINE</span>
+          <h3>语义化多维 Design Token 体系</h3>
+          <p>彻底告别四张相同大小 AI 方卡：左侧纵向高卡承载 W3C JSON 令牌映射实例与对比度检查，直接并入项目仓库。</p>
+        </div>
+        <div class="preview" id="tokenBox">
+          <div class="line"><span><i class="chip" id="sw1" style="background:#131620;"></i>surface.elevated</span><span id="tx1">#131620</span></div>
+          <div class="line"><span><i class="chip" id="sw2" style="background:#4263eb;"></i>accent.primary</span><span id="tx2">#4263EB</span></div>
+          <div class="line"><span><i class="chip" id="sw3" style="background:#e8590c;"></i>status.alert</span><span id="tx3">#E8590C</span></div>
+          <div class="line"><span>cjk.body.contrast</span><span style="color:#38d9a9;">9.4:1 AAA</span></div>
+        </div>
+        <button type="button" class="theme-btn" id="swapTokens">切换高对比暖铜令牌组</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="tag">02 · COMPONENT REPO</span>
+          <h3>48+ 无障碍 React 组件仓直连 PR</h3>
+          <p>覆盖键盘焦点环、空状态骨架、边界长文本折行防护与严格 TypeScript Props。</p>
+        </div>
+      </div>
+
+      <div class="subrow">
+        <div class="card">
+          <div>
+            <span class="tag">03 · CONTRAST AUDIT</span>
+            <h3>暗光与多分辨率标定</h3>
+            <p>逐层验证 ≥ 4.8:1 正文对比度，消除深灰底上的低对比阅读障碍。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div>
+            <span class="tag">04 · MOTION SPEC</span>
+            <h3>克制的交互状态机</h3>
+            <p>内置加载骨架、微反馈节流与 reduced-motion 静默降级。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    let alt = false;
+    document.getElementById('swapTokens').addEventListener('click', (e) => {
+      alt = !alt;
+      document.getElementById('sw1').style.background = alt ? '#181a1f' : '#131620';
+      document.getElementById('tx1').textContent = alt ? '#181A1F' : '#131620';
+      document.getElementById('sw2').style.background = alt ? '#d97736' : '#4263eb';
+      document.getElementById('tx2').textContent = alt ? '#D97736' : '#4263EB';
+      e.target.textContent = alt ? '切回钴蓝工作台令牌组' : '切换高对比暖铜令牌组';
+    });
+  </script>
+</body>
+</html>

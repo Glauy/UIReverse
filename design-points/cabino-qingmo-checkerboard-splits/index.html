@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design Point · 满幅 50/50 棋盘格双席撞色分栏</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #f7f3ea;
+        color: #1e2421;
+        font-family: "Noto Sans SC", system-ui, sans-serif;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 28px 20px;
+      }
+      .split-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 460px;
+      }
+      .media {
+        position: relative;
+        overflow: hidden;
+        background: #efe9dc;
+        min-height: 420px;
+      }
+      .media img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: opacity 0.25s ease;
+      }
+      .dots {
+        position: absolute;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(16, 40, 28, 0.38);
+        backdrop-filter: blur(8px);
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        border: 0;
+        padding: 0;
+        background: rgba(255, 255, 255, 0.55);
+        cursor: pointer;
+        transition: width 0.2s ease, background-color 0.2s ease;
+      }
+      .dot.is-active {
+        width: 24px;
+        background: #fff;
+      }
+      .panel {
+        background: #173828;
+        color: #fff;
+        padding: 36px 40px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .tag {
+        display: inline-block;
+        width: fit-content;
+        padding: 4px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        font-size: 0.76rem;
+        margin-bottom: 14px;
+      }
+      h1 {
+        font-family: "Instrument Serif", "Noto Serif SC", serif;
+        font-weight: 400;
+        font-size: 2.3rem;
+        margin: 0 0 10px;
+        line-height: 1.1;
+      }
+      .desc {
+        font-size: 0.9rem;
+        opacity: 0.85;
+        margin: 0 0 20px;
+        line-height: 1.55;
+      }
+      .specs {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .specs li {
+        display: flex;
+        justify-content: space-between;
+        padding: 12px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        font-size: 0.84rem;
+      }
+      .specs li:last-child {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-top: 24px;
+      }
+      .price {
+        font-family: "Instrument Serif", "Noto Serif SC", serif;
+        font-size: 2rem;
+      }
+      .cta {
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 22px;
+        background: #f4d066;
+        color: #1e2421;
+        font-size: 0.86rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      @media (max-width: 760px) {
+        .split-row { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <article class="split-row">
+        <div class="media">
+          <img id="suiteImg" src="/src/assets/images/xiangshan_alder_cabin_hero_1797022804255.jpg" alt="听松大院实景" referrerpolicy="no-referrer" />
+          <div class="dots">
+            <button type="button" class="dot is-active" data-i="0" aria-label="外景"></button>
+            <button type="button" class="dot" data-i="1" aria-label="茶室"></button>
+            <button type="button" class="dot" data-i="2" aria-label="汤池"></button>
+          </div>
+        </div>
+        <div class="panel">
+          <div>
+            <span class="tag">可住 4 人</span>
+            <h1>听松大院</h1>
+            <p class="desc">整栋家族茶院。双间独立卧房、整板老榆木茶桌与竹影掩映的露天山泉石槽汤池。</p>
+            <ul class="specs">
+              <li><span>卧房</span><span>2 间 · 1 张大床 + 2 张单人榻</span></li>
+              <li><span>卫浴</span><span>双洗漱区配雨林花洒与户外汤池</span></li>
+              <li><span>尺度</span><span>180 ㎡ 室内 + 95 ㎡ 竹影院落</span></li>
+            </ul>
+          </div>
+          <div class="foot">
+            <div><span style="font-size:0.8rem;opacity:0.75;">起价 </span><span class="price">¥2,680</span><span style="font-size:0.8rem;opacity:0.75;"> / 晚</span></div>
+            <button type="button" class="cta" id="bookBtn">预订听松大院</button>
+          </div>
+        </div>
+      </article>
+    </main>
+    <script>
+      const imgs = [
+        "/src/assets/images/xiangshan_alder_cabin_hero_1797022804255.jpg",
+        "/src/assets/images/shuxi_tea_living_atelier_1796933074245.jpg",
+        "/src/assets/images/shuxi_stone_bath_sanctuary_1796933071566.jpg"
+      ];
+      const imgEl = document.getElementById("suiteImg");
+      document.querySelectorAll(".dot").forEach((d) => {
+        d.addEventListener("click", () => {
+          const i = Number(d.getAttribute("data-i") || 0);
+          imgEl.style.opacity = "0.25";
+          setTimeout(() => { imgEl.src = imgs[i]; imgEl.style.opacity = "1"; }, 140);
+          document.querySelectorAll(".dot").forEach((x) => x.classList.toggle("is-active", x === d));
+        });
+      });
+      const bookBtn = document.getElementById("bookBtn");
+      bookBtn?.addEventListener("click", () => {
+        bookBtn.textContent = "已选中听松大院 ✓";
+      });
+    </script>
+  </body>
+</html>

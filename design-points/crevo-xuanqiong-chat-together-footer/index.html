@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · Solid Amber Bar Chat-Bubbles & T(↗)GETHER Footer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Space+Grotesk:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #080b0f; color: #f2f5f7; font-family: "Space Grotesk", "Noto Sans SC", sans-serif; }
+    .top-sec { max-width: 1080px; margin: 0 auto; padding: 52px 28px; }
+    .title { font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 800; line-height: 1.02; }
+    .bar-row { display: flex; align-items: center; gap: 18px; }
+    .bar { width: 160px; height: 12px; background: #e85d04; }
+    .chats { margin-top: 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .col { display: flex; flex-direction: column; gap: 8px; }
+    .bub { background: #131921; border: 1px solid rgba(255,255,255,0.1); padding: 14px; font-size: 13.5px; line-height: 1.5; }
+    .chip { align-self: flex-start; padding: 4px 10px; border: 1px solid #e85d04; background: rgba(232,93,4,0.12); color: #f48c06; font-family: "JetBrains Mono", monospace; font-size: 11.5px; }
+    .foot { position: relative; padding: 64px 28px 40px; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.12); }
+    .foot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.34; }
+    .foot-in { position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; }
+    .tog { font-size: clamp(2.4rem, 6vw, 5rem); font-weight: 800; line-height: 0.96; display: inline-block; }
+    .orb { display: inline-grid; place-items: center; width: 0.8em; height: 0.8em; border-radius: 50%; background: #e85d04; font-size: 0.72em; margin: 0 2px; transition: transform 0.25s ease; }
+    .tog:hover .orb { transform: scale(1.1) rotate(12deg); }
+    @media (max-width: 820px) { .chats { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <section class="top-sec">
+    <div class="title">
+      <div>CLIENT'S</div>
+      <div class="bar-row"><span class="bar"></span><span>WORD</span></div>
+    </div>
+    <div class="chats">
+      <div class="col"><div class="bub">台风前三天窗口期太短。</div><div class="bub">双机 LiDAR 36 小时交完 32 座叶片点云。</div><div class="chip">✓ 零延误交付</div></div>
+      <div class="col"><div class="bub">四节洋流下拖鱼声呐偏移大。</div><div class="bub">无人艇测绘剖面与实探误差小于 4 厘米。</div><div class="chip">↗ 误差 ≤ 4cm</div></div>
+      <div class="col"><div class="bub">三维工单把隐患直接标在了焊缝图上。</div><div class="bub">运维团队登塔排查提速四倍。</div><div class="chip">⚡ 提速 4.5×</div></div>
+    </div>
+  </section>
+  <footer class="foot">
+    <img src="/src/assets/images/xuanqiong_basalt_hero_1797176031406.jpg" alt="" referrerpolicy="no-referrer" />
+    <div class="foot-in">
+      <div class="tog">LET'S WORK<br />T<span class="orb">↗</span>GETHER</div>
+    </div>
+  </footer>
+</body>
+</html>

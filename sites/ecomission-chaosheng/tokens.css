@@ -1,0 +1,22 @@
+/* 潮生蓝碳 CHAOSHENG — Design Tokens
+ * Palette: Abyssal Marine Teal + Bioluminescent Seafoam Mint + Pale Sea Mist (rotated sharply away from terrestrial moss green & lime)
+ */
+:root {
+  --cs-teal: #0b2832;
+  --cs-teal-deep: #071b22;
+  --cs-mint: #36e6b0;
+  --cs-mint-hover: #5ff0c4;
+  --cs-mist: #f4f7f8;
+  --cs-white: #ffffff;
+  --cs-footer: #0a1012;
+  --cs-ink: #0e171a;
+  --cs-ink-mid: #4d6268;
+  --cs-ink-light: #e7f4f6;
+  --cs-ink-light-dim: #9ec0c7;
+  --cs-hairline-dark: rgba(14, 23, 26, 0.12);
+  --cs-hairline-teal: rgba(231, 244, 246, 0.16);
+  --cs-max: 1280px;
+
+  --cs-font-sans: "Noto Sans SC", "Plus Jakarta Sans", system-ui, sans-serif;
+  --cs-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

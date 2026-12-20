@@ -1,0 +1,32 @@
+/* CHUYIN PRESS 初印出版工坊 — Design Tokens */
+:root {
+  /* Color Palette — Warm Press Charcoal × Archival Cotton × Litho Cobalt & Cinnabar */
+  --bg-press: #121110;
+  --bg-elevated: #1a1816;
+  --bg-surface: #23201d;
+  --bg-paper: #f0ebe1;
+  --ink-on-paper: #171513;
+
+  --text-ivory: #f0ebe1;
+  --text-secondary: #b7b0a4;
+  --text-muted: #787268;
+  --text-bright: #faf7f0;
+
+  --accent-cobalt: #3b6cf5;
+  --accent-cobalt-soft: rgba(59, 108, 245, 0.16);
+  --accent-cinnabar: #d94f30;
+
+  --rule-hairline: rgba(240, 235, 225, 0.12);
+  --rule-strong: rgba(240, 235, 225, 0.25);
+
+  /* Typography — Editorial Serif paired with Grotesk Sans & Spec Mono */
+  --font-serif: 'Noto Serif SC', 'Songti SC', Georgia, serif;
+  --font-sans: 'Noto Sans SC', 'PingFang SC', 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Spacing & Structure */
+  --container-max: 1400px;
+  --gutter: clamp(18px, 3.2vw, 48px);
+  --header-h: 64px;
+  --ease-press: cubic-bezier(0.22, 1, 0.36, 1);
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 森活循环 · 底边居中双侧反凹切角、虚线数字账本与桥接白卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #fff; color: #212121; font-family: "Instrument Sans", "Noto Sans SC", system-ui, sans-serif; overflow-x: clip; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 44px 24px 56px; display: flex; flex-direction: column; gap: 48px; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .dot-row { display: grid; grid-template-columns: 12px 1fr; gap: 14px; align-items: start; padding: 18px 0; border-bottom: 1px dashed rgba(33,33,33,0.14); opacity: 0.44; cursor: pointer; transition: opacity 0.2s ease; }
+    .dot-row.is-active { opacity: 1; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #7eea57; margin-top: 6px; }
+    .photo { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 4/3.2; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cutout { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); background: #fff; padding: 12px 16px 2px; border-top-left-radius: 22px; border-top-right-radius: 22px; }
+    .cl, .cr { position: absolute; bottom: 0; width: 18px; height: 18px; }
+    .cl { left: -18px; } .cr { right: -18px; }
+    .lime { background: #7eea57; color: #161a18; border: none; border-radius: 999px; padding: 10px 18px; font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap; }
+    .ledger { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px dashed rgba(33,33,33,0.16); border-radius: 16px; }
+    .cell { padding: 24px 18px; border-right: 1px dashed rgba(33,33,33,0.16); display: flex; flex-direction: column; justify-content: space-between; min-height: 150px; text-align: center; }
+    .cell:last-child { border-right: none; }
+    .val { font-size: 32px; font-weight: 500; color: #212121; }
+    .dark-quotes { background: #161a18; color: #fff; border-radius: 26px; padding: 36px 28px; display: flex; align-items: center; justify-content: center; overflow-x: auto; }
+    .qcard { width: 280px; min-height: 180px; background: #fff; color: #212121; border-radius: 22px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; font-size: 13px; flex-shrink: 0; }
+    .bridge { width: 24px; height: 56px; margin-inline: -3px; flex-shrink: 0; }
+    @media (max-width: 820px) { .split, .ledger { grid-template-columns: 1fr; } .cell { border-right: none; border-bottom: 1px dashed rgba(33,33,33,0.16); min-height: 110px; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="split">
+      <div>
+        <h2 style="font-size:24px;font-weight:500;margin-bottom:8px;">虚线焦距清单与底边居中双凹切角</h2>
+        <div class="dot-row is-active" data-r><span class="dot"></span><div><strong>省去 60% 馆内施工工期</strong><p style="font-size:13px;color:#767676;">出仓完成 RFID 预匹配，进场零木工锯末。</p></div></div>
+        <div class="dot-row" data-r><span class="dot"></span><div><strong>两场巡展持平购置成本</strong><p style="font-size:13px;color:#767676;">按展期与模组数量灵活计费，告别一次性报废。</p></div></div>
+        <div class="dot-row" data-r><span class="dot"></span><div><strong>ISO 14064 减碳核证账单</strong><p style="font-size:13px;color:#767676;">随项目直接交付 ESG 年度报告减排凭证。</p></div></div>
+      </div>
+      <div class="photo">
+        <img src="/src/assets/images/senhuo_exhibition_crew_1797170453348.jpg" alt="工程团队" referrerpolicy="no-referrer" />
+        <div class="cutout">
+          <svg class="cl" viewBox="0 0 18 18" fill="none"><path d="M18 18V0C18 9.941 9.941 18 0 18H18Z" fill="#fff"/></svg>
+          <svg class="cr" viewBox="0 0 18 18" fill="none"><path d="M0 18V0C0 9.941 8.059 18 18 18H0Z" fill="#fff"/></svg>
+          <button id="teamBtn" class="lime">认识工程团队</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ledger">
+      <div class="cell"><span style="font-size:12px;color:#767676;">主结构二次复用率</span><div class="val">94%</div></div>
+      <div class="cell"><span style="font-size:12px;color:#767676;">搭建工期平均压缩</span><div class="val">-38%</div></div>
+      <div class="cell"><span style="font-size:12px;color:#767676;">拦截一次性废料（吨）</span><div class="val">620+</div></div>
+      <div class="cell"><span style="font-size:12px;color:#767676;">零件芯片溯源率</span><div class="val">100%</div></div>
+    </section>
+
+    <section class="dark-quotes">
+      <div class="qcard"><strong style="font-size:12px;">沈听雨 · 双年展制作总监</strong><p style="color:#767676;">“连续三城巡展复用同一套竹铝墙体，布展缩至 6 小时。”</p></div>
+      <svg class="bridge" viewBox="0 0 28 68" fill="none"><path d="M0 0C7 16 21 16 28 0V68C21 52 7 52 0 68V0Z" fill="#fff"/></svg>
+      <div class="qcard"><strong style="font-size:12px;">谢知行 · 音乐节场地统筹</strong><p style="color:#767676;">“海风舞台配重拆装极快，退场草坪几乎零损坏。”</p></div>
+      <svg class="bridge" viewBox="0 0 28 68" fill="none"><path d="M0 0C7 16 21 16 28 0V68C21 52 7 52 0 68V0Z" fill="#fff"/></svg>
+      <div class="qcard"><strong style="font-size:12px;">韩墨 · 快闪空间总监</strong><p style="color:#767676;">“随单减碳凭证直接纳入品牌 ESG 白皮书，极具说服力。”</p></div>
+    </section>
+  </div>
+  <script>
+    document.querySelectorAll("[data-r]").forEach((row) => row.addEventListener("click", () => {
+      document.querySelectorAll("[data-r]").forEach((x) => x.classList.remove("is-active"));
+      row.classList.add("is-active");
+    }));
+    document.getElementById("teamBtn").addEventListener("click", (e) => {
+      e.target.textContent = "已定位华东 / 华南工程组 ✓";
+    });
+  </script>
+</body>
+</html>

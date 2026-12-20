@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mudline™ 泥线 · 独立山地越野双月刊、地形档案与巡映通行证</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ml-top-strip" data-i18n="strip">
+    第 09 期湿岩特刊全球直邮 · 满 ¥280 免国内顺丰运费 · 冬季山野巡映早鸟票开放
+  </div>
+
+  <!-- Crisp 3-Zone Header with Separated Bag Pill + Count Circle -->
+  <header class="ml-header">
+    <div class="ml-header-inner">
+      <div class="ml-logo-group">
+        <a class="ml-logo" href="#">
+          <svg width="28" height="22" viewBox="0 0 32 24" fill="none" aria-hidden="true">
+            <path d="M2 19C2 11 6 5 11 5C15 5 16 12 19 12C22 12 24 4 28 4C31 4 31 19 28 19H2Z" fill="currentColor"/>
+          </svg>
+          <span>mudline™</span>
+        </a>
+        <button type="button" id="weatherBtn" class="ml-weather-pill" title="切换实测林道站气象">
+          <span id="weatherReadout">崇明东滩 · 11°C · 泥泞度 84% ↻</span>
+        </button>
+      </div>
+
+      <nav class="ml-nav" aria-label="主导航">
+        <a href="#issues" data-i18n="nav_issues">新刊发行</a>
+        <a href="#philosophy" data-i18n="nav_phil">编辑准则</a>
+        <a href="#zine" data-i18n="nav_zine">地形档案</a>
+        <a href="#field" data-i18n="nav_field">胶片墙</a>
+      </nav>
+
+      <div class="ml-header-right">
+        <button type="button" id="langToggle" class="ml-lang-btn">EN</button>
+        <button type="button" id="bagTrigger" class="ml-bag-pill" aria-label="打开书袋">
+          <span class="ml-bag-label" data-i18n="nav_bag">书袋</span>
+          <span class="ml-bag-count" id="bagCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- S1: Monumental Rounded Architectural Hero -->
+    <section class="ml-hero ml-container">
+      <div class="ml-hero-frame">
+        <img src="/src/assets/images/mudline_monograph_hero_1797614022054.jpg" alt="MUDLINE 第 09 期湿岩特刊立于玄武岩" referrerpolicy="no-referrer" />
+        <div class="ml-hero-scrim"></div>
+        <div class="ml-hero-content">
+          <h1 class="ml-hero-h1" data-i18n="hero_h1">献给湿岩与<br />荒野跑者的<br />纸本档案</h1>
+          <a href="#issues" class="ml-cta-frosted" data-i18n="hero_cta">浏览第 09 期清单 ↳</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2: Quiet, Airy Center Manifesto -->
+    <section class="ml-manifesto ml-container">
+      <p class="ml-manifesto-text" data-i18n="man_p">
+        我们厌倦了被滤镜漂白的山野。<br />
+        mudline™ 用纯棉裸脊纸、16mm 胶片与真实泥水，<br />
+        重塑人与荒野之间坦诚的触感。
+      </p>
+    </section>
+
+    <!-- S3: Horizontal Pointer-Draggable Print & Object Strip -->
+    <section id="issues">
+      <div class="ml-container ml-shop-head">
+        <h2 class="ml-h2" data-i18n="shop_h2">选购刊物与地形器物</h2>
+        <a href="#zine" class="ml-pill-outline" data-i18n="shop_all">全部档案 ↳</a>
+      </div>
+
+      <div class="ml-drag-track" id="shopTrack" aria-label="可左右拖拽浏览刊物列表">
+        <!-- SKU 1 -->
+        <article class="ml-sku-card">
+          <div class="ml-sku-media">
+            <span class="ml-sku-badge ml-sku-badge--cobalt">20% OFF</span>
+            <img src="/src/assets/images/mudline_monograph_hero_1797614022054.jpg" alt="Issue 09 封面" referrerpolicy="no-referrer" />
+            <img class="ml-sku-img-alt" src="/src/assets/images/folio_riso_prints_1796806404831.jpg" alt="Issue 09 裸脊内页" referrerpolicy="no-referrer" />
+          </div>
+          <div class="ml-sku-meta">
+            <h3 class="ml-sku-title" data-i18n="s1_t">Issue 09 · 湿岩与苔藓双月刊</h3>
+            <p class="ml-sku-price"><s>¥160</s><span>¥128</span></p>
+            <p class="ml-sku-desc" data-i18n="s1_d">184 页无涂布裸脊精印，收录 4 条湿滑泥炭山脊轨迹。</p>
+            <div class="ml-sku-actions">
+              <button type="button" class="ml-btn-line" data-inspect="sku1" data-i18n="btn_more">查看详情 ↳</button>
+              <button type="button" class="ml-btn-fill" data-add='{"id":"i09","title":"Issue 09 · 湿岩特刊","price":128}' data-i18n="btn_add">加入书袋</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- SKU 2 with Scalloped Sticker -->
+        <article class="ml-sku-card">
+          <div class="ml-sku-media">
+            <span class="ml-sku-badge ml-sku-badge--cobalt" data-i18n="tag_bundle">套装推荐</span>
+            <div class="ml-scallop-sticker" aria-hidden="true">
+              <svg viewBox="0 0 100 80" fill="#0088ff">
+                <path d="M50 4 C58 0, 66 8, 74 5 C84 2, 92 12, 94 22 C98 30, 95 42, 98 50 C96 60, 88 70, 78 72 C70 76, 60 72, 50 76 C40 72, 30 76, 22 72 C12 70, 4 60, 2 50 C5 42, 2 30, 6 22 C8 12, 16 2, 26 5 C34 8, 42 0, 50 4 Z"/>
+              </svg>
+              <span>随盒附赠<br/>地形图册</span>
+            </div>
+            <img src="/src/assets/images/mudline_compass_brass_1797614023082.jpg" alt="黄铜指北针与等高线图" referrerpolicy="no-referrer" />
+            <img class="ml-sku-img-alt" src="/src/assets/images/terrametrics_soil_cores_1796806403079.jpg" alt="岩芯与泥土样本" referrerpolicy="no-referrer" />
+          </div>
+          <div class="ml-sku-meta">
+            <h3 class="ml-sku-title" data-i18n="s2_t">湿岩函套 + 黄铜指北针组</h3>
+            <p class="ml-sku-price"><s>¥420</s><span>¥348</span></p>
+            <p class="ml-sku-desc" data-i18n="s2_d">涂蜡帆布函套配车削原铜机械指针，耐低温零电池。</p>
+            <div class="ml-sku-actions">
+              <button type="button" class="ml-btn-line" data-inspect="sku2" data-i18n="btn_more">查看详情 ↳</button>
+              <button type="button" class="ml-btn-fill" data-add='{"id":"box","title":"函套 + 黄铜指北针组","price":348}' data-i18n="btn_add">加入书袋</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- SKU 3 -->
+        <article class="ml-sku-card">
+          <div class="ml-sku-media">
+            <img src="/src/assets/images/gritwork_hero_gravel_1796783046689.jpg" alt="16mm 冬季影展胶片映前" referrerpolicy="no-referrer" />
+            <img class="ml-sku-img-alt" src="/src/assets/images/yingjie_projection_reel_1797549807760.jpg" alt="混凝土映厅视听现场" referrerpolicy="no-referrer" />
+          </div>
+          <div class="ml-sku-meta">
+            <h3 class="ml-sku-title" data-i18n="s3_t">2026 冬季山野巡映通票</h3>
+            <p class="ml-sku-price"><span>¥180</span></p>
+            <p class="ml-sku-desc" data-i18n="s3_d">含 95 分钟 16mm 长片放映及映后摄影师对谈席位。</p>
+            <div class="ml-sku-actions">
+              <button type="button" class="ml-btn-line" data-inspect="sku3" data-i18n="btn_more">查看详情 ↳</button>
+              <button type="button" class="ml-btn-fill" data-add='{"id":"pass","title":"冬季巡映单场通票","price":180}' data-i18n="btn_add">加入书袋</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- SKU 4 -->
+        <article class="ml-sku-card">
+          <div class="ml-sku-media">
+            <span class="ml-sku-badge ml-sku-badge--black" data-i18n="tag_soldout">已售罄</span>
+            <img src="/src/assets/images/mudline_trail_dispatch_1797614022088.jpg" alt="Issue 08 高地泥炭特辑" referrerpolicy="no-referrer" />
+            <img class="ml-sku-img-alt" src="/src/assets/images/kura_glacier_hero_1796782424535.jpg" alt="冰川湿地外拍档案" referrerpolicy="no-referrer" />
+          </div>
+          <div class="ml-sku-meta">
+            <h3 class="ml-sku-title" data-i18n="s4_t">Issue 08 · 苏格兰泥炭典藏卷</h3>
+            <p class="ml-sku-price"><span>已售罄 · Waitlist</span></p>
+            <p class="ml-sku-desc" data-i18n="s4_d">首印 1,200 册全数认购完毕，二刷加印登记开放。</p>
+            <div class="ml-sku-actions">
+              <button type="button" class="ml-btn-line" data-inspect="sku4" data-i18n="btn_more">查看详情 ↳</button>
+              <button type="button" class="ml-btn-fill is-muted" data-notify="Issue 08 二刷" data-i18n="btn_notify">到货提醒</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- S4: Full-Bleed Stark Black Press Marquee -->
+    <section class="ml-press-band" aria-label="媒体与设计评奖短评">
+      <div class="ml-press-track" id="pressTrack">
+        <div class="ml-press-group">
+          <div class="ml-press-item">
+            <div class="ml-press-logo">D&amp;AD Awards</div>
+            <p class="ml-press-quote" data-i18n="pr1">“2025 年度最具触感的独立出版。”</p>
+          </div>
+          <div class="ml-press-item">
+            <div class="ml-press-logo ml-press-logo--serif">VOGUE</div>
+            <p class="ml-press-quote" data-i18n="pr2">“直面烂泥与冷雾的户外新范式。”</p>
+          </div>
+          <div class="ml-press-item">
+            <div class="ml-press-logo">SIDETRACKED</div>
+            <p class="ml-press-quote" data-i18n="pr3">“黑白胶片与海拔数据的收藏样本。”</p>
+          </div>
+          <div class="ml-press-item">
+            <div class="ml-press-logo">MONOGRAPH</div>
+            <p class="ml-press-quote" data-i18n="pr4">“用纸本重写山地跑者的审美坐标。”</p>
+          </div>
+        </div>
+        <div class="ml-press-group" aria-hidden="true">
+          <div class="ml-press-item">
+            <div class="ml-press-logo">D&amp;AD Awards</div>
+            <p class="ml-press-quote">“2025 年度最具触感的独立出版。”</p>
+          </div>
+          <div class="ml-press-item">
+            <div class="ml-press-logo ml-press-logo--serif">VOGUE</div>
+            <p class="ml-press-quote">“直面烂泥与冷雾的户外新范式。”</p>
+          </div>
+          <div class="ml-press-item">
+            <div class="ml-press-logo">SIDETRACKED</div>
+            <p class="ml-press-quote">“黑白胶片与海拔数据的收藏样本。”</p>
+          </div>
+          <div class="ml-press-item">
+            <div class="ml-press-logo">MONOGRAPH</div>
+            <p class="ml-press-quote">“用纸本重写山地跑者的审美坐标。”</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: Full-Height Feature Editorial Banner -->
+    <section id="philosophy" class="ml-container ml-sec-gap-130">
+      <div class="ml-feature-banner">
+        <img src="/src/assets/images/xuanqiong_basalt_hero_1797176031406.jpg" alt="海岸玄武岩浪涌实拍" referrerpolicy="no-referrer" />
+        <div class="ml-hero-scrim ml-hero-scrim--low"></div>
+        <div class="ml-feature-top-kicker" data-i18n="fb_k">WHY MUDLINE MATTERS</div>
+        <div class="ml-feature-bottom">
+          <h2 class="ml-hero-h1" data-i18n="fb_h">我们绝不修掉<br />泥水与裂纹</h2>
+          <a href="#zine" class="ml-cta-frosted" data-i18n="fb_c">进入实地档案 ↳</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: Ray-Shaded 3D Liquid Obsidian Sculpture + Architectural #f4f4f4 Thesis Card -->
+    <section class="ml-container ml-sculpture-grid">
+      <div class="ml-canvas-box" id="sculptWrap">
+        <canvas id="mudSculptCanvas" aria-label="可随指针旋转受光的立体液态黑曜石雕塑"></canvas>
+      </div>
+
+      <div class="ml-thesis-card">
+        <div>
+          <span class="ml-feature-kicker" data-i18n="th_k">FOR RUNNERS WHO READ SLOWLY</span>
+          <h3 class="ml-thesis-title" id="thesisTitle">纸本抗水涂层不是塑料感，而是留存记忆的皮肤。</h3>
+          <p class="ml-thesis-body" id="thesisBody">
+            电子屏幕上所有的山峰都在三秒内被滑动略过。我们把 GPS 轨迹切片、气压梯度曲线与 120 胶卷暗房直冲颗粒压印在 135g 无木浆纸面——沾上雨水后晾干，起伏波纹本身就是路测的一部分。
+          </p>
+        </div>
+
+        <div class="ml-thesis-nav">
+          <div class="ml-dots" id="thesisDots">
+            <button type="button" class="ml-dot is-active" data-slide="0" aria-label="观点 1"></button>
+            <button type="button" class="ml-dot" data-slide="1" aria-label="观点 2"></button>
+            <button type="button" class="ml-dot" data-slide="2" aria-label="观点 3"></button>
+          </div>
+          <button type="button" id="thesisNext" class="ml-pill-outline" data-i18n="th_next">下一篇 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: Exact 3-Card Asymmetric Mudline Magazine Bento (1 Tall Left + 2 Stacked Right) -->
+    <section id="zine" class="ml-container ml-sec-gap-100">
+      <div class="ml-shop-head">
+        <h2 class="ml-h2" data-i18n="zine_h2">Mudline 实地志档案</h2>
+        <button type="button" id="openArchiveFilter" class="ml-pill-outline" data-i18n="zine_read">展开全部 ↳</button>
+      </div>
+
+      <div class="ml-zine-bento">
+        <article class="ml-zine-card ml-zine-card--full" data-article="0" tabindex="0">
+          <img src="/src/assets/images/baiya_cliff_airstream_hero_1797028648318.jpg" alt="威海北崖冷雾营地实拍" referrerpolicy="no-referrer" />
+          <div class="ml-zine-scrim"></div>
+          <span class="ml-zine-tag">TRAIL · ISSUE 09</span>
+          <h3 class="ml-zine-title" data-i18n="z1_t">北纬 37 度冬雾：<br />胶东砾石坡勘路记</h3>
+        </article>
+
+        <div class="ml-zine-stack">
+          <article class="ml-zine-card ml-zine-card--half" data-article="1" tabindex="0">
+            <img src="/src/assets/images/xiangshan_alder_cabin_hero_1797022804255.jpg" alt="冷雨木屋林间驿站" referrerpolicy="no-referrer" />
+            <div class="ml-zine-scrim"></div>
+            <span class="ml-zine-tag">SHELTER · FILM LOG</span>
+            <h3 class="ml-zine-title ml-zine-title--sm" data-i18n="z2_t">冻雨夜宿老林木屋：<br />纸质等高线与热红茶</h3>
+          </article>
+
+          <article class="ml-zine-card ml-zine-card--half" data-article="2" tabindex="0">
+            <img src="/src/assets/images/sauna_lakeside_hero_1796782047626.jpg" alt="冷湖桑拿木棚夜色" referrerpolicy="no-referrer" />
+            <div class="ml-zine-scrim"></div>
+            <span class="ml-zine-tag">SCREENING · 2026</span>
+            <h3 class="ml-zine-title ml-zine-title--sm" data-i18n="z3_t">泥水与蒸汽：<br />《Cold Mud》导演手记</h3>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8: Generous Center Callout + Full-Height Bottom-Aligned Wide Banner -->
+    <section class="ml-container ml-callout">
+      <h2 class="ml-callout-h2" data-i18n="call_h2">实景泥泞测试。<br />爱死这股野气。</h2>
+      <a href="#issues" class="ml-btn-black" style="text-decoration:none;" data-i18n="call_cta">认购本季特刊 ↳</a>
+    </section>
+
+    <section class="ml-container">
+      <div class="ml-feature-banner ml-feature-banner--tall">
+        <img src="/src/assets/images/xunwu_hero_mist_1797174472449.jpg" alt="山岚林屋雾色实景" referrerpolicy="no-referrer" />
+        <div class="ml-hero-scrim ml-hero-scrim--bottom"></div>
+        <div class="ml-banner-inline-caption">
+          <h2 class="ml-banner-big" data-i18n="mid_h2">山野<br />本色。</h2>
+          <p class="ml-banner-mono">我们不打算<br />用滤镜改变它。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- S9: Clean Raw-Photography Draggable Field Strip (Zero Duplicate Shop Images) -->
+    <section id="field" class="ml-sec-gap-130">
+      <div class="ml-container ml-shop-head">
+        <h2 class="ml-h2">mudline™ 田野胶片墙</h2>
+        <span class="ml-pill-outline" data-i18n="field_hint">@MUDLINE.PRESS ↳</span>
+      </div>
+
+      <div class="ml-drag-track" id="fieldTrack" aria-label="可拖拽胶片摄影长廊">
+        <figure class="ml-field-item"><img src="/src/assets/images/meridian_iceland_basalt_1796816354999.jpg" alt="冰岛玄武岩海岸" referrerpolicy="no-referrer" /><figcaption class="ml-field-cap">@陈默 · 冰岛黑礁</figcaption></figure>
+        <figure class="ml-field-item"><img src="/src/assets/images/chuyin_exposed_spine_1797547371612.jpg" alt="钴蓝锁线裸脊细节" referrerpolicy="no-referrer" /><figcaption class="ml-field-cap">@印房 · 裸脊压印</figcaption></figure>
+        <figure class="ml-field-item"><img src="/src/assets/images/vestige_alpine_field_1796784103464.jpg" alt="高山碎石草甸实拍" referrerpolicy="no-referrer" /><figcaption class="ml-field-cap">@林屿 · 川西石海</figcaption></figure>
+        <figure class="ml-field-item"><img src="/src/assets/images/kura_volcano_wind_1796782427711.jpg" alt="火山风口阴雨纪实" referrerpolicy="no-referrer" /><figcaption class="ml-field-cap">@周野 · 火山风口</figcaption></figure>
+        <figure class="ml-field-item"><img src="/src/assets/images/folio_bindery_desk_1796806406036.jpg" alt="纸本装订工作台" referrerpolicy="no-referrer" /><figcaption class="ml-field-cap">@Sora · 手工裁边</figcaption></figure>
+        <figure class="ml-field-item"><img src="/src/assets/images/meridian_kyoto_timber_1796816354176.jpg" alt="阴雨木构屋檐" referrerpolicy="no-referrer" /><figcaption class="ml-field-cap">@Tang · 湿润木构</figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <!-- Monumental ~680px Swiss Architectural Footer -->
+  <footer class="ml-container ml-footer">
+    <div class="ml-footer-top">
+      <p class="ml-footer-lead" data-i18n="ft_lead">
+        MUDLINE™ 致力于在过度精修的户外内容之外，保存真实的雨水、砂砾、冷风与实体出版物触感。不是把山野塞进精致展厅，而是陪你走回湿漉漉的现场。
+      </p>
+      <div class="ml-footer-cols">
+        <div class="ml-footer-col">
+          <h4>QUICK<br />LINKS</h4>
+          <a href="#issues">Issue 09</a>
+          <a href="#zine">Archive</a>
+          <a href="#field">Field Prints</a>
+        </div>
+        <div class="ml-footer-col">
+          <h4>CONNECT</h4>
+          <a href="#philosophy">Instagram</a>
+          <a href="#field">Are.na</a>
+          <a href="mailto:hello@mudline.press">Editorial</a>
+        </div>
+        <div class="ml-footer-col">
+          <h4>LEGAL<br />STUFF</h4>
+          <a href="#issues">Terms</a>
+          <a href="#issues">Privacy</a>
+        </div>
+        <div class="ml-footer-col">
+          <h4>ABOUT</h4>
+          <a href="#philosophy">Manifesto</a>
+          <a href="#zine">Screenings</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ml-footer-bottom">
+      <div class="ml-footer-news">
+        <strong class="ml-news-heading" data-i18n="nl_t">加入泥线读者通信</strong>
+        <p class="ml-news-desc" data-i18n="nl_d">双月一次投递，仅发送新刊印刷编号、限定巡映场次及未经删改的越野 GPX 文件链接，随时可退订。</p>
+        <form class="ml-news-form" id="mlNewsForm">
+          <input type="email" required placeholder="Email" />
+          <input type="text" required placeholder="你的常用越野路线 / 昵称" />
+          <button type="submit" data-i18n="nl_btn">订阅 SIGN UP ↳</button>
+        </form>
+        <p id="mlNewsMsg" aria-live="polite" class="ml-news-feedback"></p>
+      </div>
+
+      <div class="ml-footer-wordmark" aria-hidden="true">
+        <svg viewBox="0 0 650 245" fill="#000000" fill-rule="evenodd">
+          <!-- Rounded melted lowercase m + u + d wordmark with deep valleys & tall right stem -->
+          <path d="
+            M18 175
+            C16 118, 22 68, 66 56
+            C102 46, 128 66, 146 66
+            C166 66, 186 48, 218 52
+            C254 56, 274 78, 286 108
+            C292 78, 304 54, 344 54
+            C378 54, 386 92, 384 128
+            C382 146, 392 156, 404 156
+            C418 156, 426 142, 428 118
+            C430 82, 444 56, 478 56
+            C504 56, 514 68, 522 72
+            C530 40, 544 10, 584 12
+            C626 14, 636 64, 632 138
+            C628 198, 598 228, 550 226
+            C516 224, 496 208, 480 208
+            C456 226, 420 232, 382 222
+            C354 214, 336 196, 326 184
+            C308 214, 274 228, 240 224
+            C216 222, 204 210, 194 210
+            C172 226, 138 228, 108 222
+            C74 228, 22 222, 18 175 Z
+            M156 142 C156 124, 148 114, 138 114 C128 114, 120 124, 120 142 C120 160, 128 170, 138 170 C148 170, 156 160, 156 142 Z
+            M564 142 C564 122, 552 108, 536 108 C520 108, 508 122, 508 142 C508 162, 520 176, 536 176 C552 176, 564 162, 564 142 Z
+          "/>
+        </svg>
+        <span class="ml-footer-tm">TM</span>
+      </div>
+    </div>
+
+    <div class="ml-footer-copy">All rights reserved © 2026, mudline™</div>
+  </footer>
+
+  <!-- Live Slide-out Bag Drawer -->
+  <div id="bagBackdrop" class="ml-drawer-backdrop" role="dialog" aria-modal="true" aria-label="书袋清单">
+    <div class="ml-drawer">
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:16px; border-bottom:1px solid var(--ml-border);">
+          <strong style="font-family:var(--ml-font-display); font-size:20px;">MUDLINE BAG</strong>
+          <button type="button" id="bagClose" class="ml-lang-btn">✕</button>
+        </div>
+        <div id="bagItems" style="margin-top:20px; display:grid; gap:12px;"></div>
+      </div>
+
+      <div style="border-top:1px solid var(--ml-border); padding-top:18px;">
+        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:14px;">
+          <span>SUBTOTAL</span>
+          <span id="bagTotal">¥0</span>
+        </div>
+        <button type="button" id="bagCheckout" class="ml-btn-black" style="width:100%; justify-content:center; margin-top:0;">确认下单 DISPATCH ↳</button>
+        <p id="bagOrderMsg" aria-live="polite" style="margin:10px 0 0; font-family:var(--ml-font-mono); font-size:11px; color:#0088ff; display:none;"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zine Reader / SKU Modal -->
+  <div id="mlModal" class="ml-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="mlModalTitle">
+    <div class="ml-modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 id="mlModalTitle" style="margin:0; font-family:var(--ml-font-display); font-size:22px;"></h3>
+        <button type="button" id="mlModalClose" class="ml-lang-btn">✕</button>
+      </div>
+      <div id="mlModalBody" style="font-size:15px; line-height:1.75; color:#27272a;"></div>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

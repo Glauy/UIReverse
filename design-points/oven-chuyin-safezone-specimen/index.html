@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — CHUYIN 初印 · 中央安全区四角样张云 × 套准印章宣言</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@600;700&display=swap');
+    :root {
+      --bg-press: #121110;
+      --bg-elevated: #1a1816;
+      --text-ivory: #f0ebe1;
+      --text-secondary: #b7b0a4;
+      --text-bright: #faf7f0;
+      --accent-cobalt: #3b6cf5;
+      --rule-hairline: rgba(240, 235, 225, 0.14);
+      --rule-strong: rgba(240, 235, 225, 0.28);
+      --font-serif: 'Noto Serif SC', 'Songti SC', Georgia, serif;
+      --font-sans: 'Noto Sans SC', 'PingFang SC', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg-press);
+      color: var(--text-ivory);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .stage-wrap {
+      min-height: 100vh;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: clamp(44px, 6vw, 84px) clamp(18px, 3.5vw, 48px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(32px, 5vw, 56px);
+    }
+    .specimen-cloud {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr minmax(280px, 520px) 1fr;
+      grid-template-rows: 1fr auto 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .sp-card {
+      position: relative;
+      border: 1px solid var(--rule-hairline);
+      background: var(--bg-elevated);
+      overflow: hidden;
+      cursor: pointer;
+      padding: 0;
+      text-align: left;
+      transition: transform 0.35s ease-out, border-color 0.25s;
+      will-change: transform;
+    }
+    .sp-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      filter: brightness(0.84);
+      transition: filter 0.3s, transform 0.5s;
+    }
+    .sp-card:hover img, .sp-card.is-selected img {
+      filter: brightness(1);
+      transform: scale(1.03);
+    }
+    .sp-card.is-selected {
+      border-color: var(--accent-cobalt);
+    }
+    .sp-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 11px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--rule-hairline);
+    }
+    .sp-card.is-selected .sp-label { color: var(--text-bright); }
+    .sp-tl { grid-column: 1; grid-row: 1; justify-self: start; width: min(260px, 100%); }
+    .sp-tr { grid-column: 3; grid-row: 1; justify-self: end; width: min(250px, 100%); }
+    .sp-bl { grid-column: 1; grid-row: 3; justify-self: center; width: min(255px, 100%); }
+    .sp-br { grid-column: 3; grid-row: 3; justify-self: start; width: min(245px, 100%); }
+
+    .center-lockup {
+      grid-column: 2;
+      grid-row: 2;
+      text-align: center;
+      padding: clamp(24px, 3.6vw, 38px);
+      border: 1px solid var(--rule-strong);
+      background: rgba(18, 17, 16, 0.96);
+      z-index: 3;
+    }
+    .seal-badge {
+      display: inline-block;
+      margin-bottom: 12px;
+      transition: transform 0.35s ease-out;
+    }
+    .sp-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: #84a5ff;
+      margin-bottom: 10px;
+    }
+    .sp-headline {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.2vw, 42px);
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--text-bright);
+      font-style: normal;
+    }
+    .readout-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule-hairline);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+    .readout-box strong { color: var(--text-bright); display: block; margin-bottom: 3px; }
+    @media (max-width: 900px) {
+      .specimen-cloud {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto auto;
+        gap: 14px;
+      }
+      .sp-tl { grid-column: 1; grid-row: 1; width: 100%; }
+      .sp-tr { grid-column: 2; grid-row: 1; width: 100%; }
+      .center-lockup { grid-column: 1 / -1; grid-row: 2; }
+      .sp-bl { grid-column: 1; grid-row: 3; width: 100%; }
+      .sp-br { grid-column: 2; grid-row: 3; width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sp-card, .seal-badge, .sp-card img { transition: none !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage-wrap">
+    <section class="specimen-cloud" id="cloudStage" aria-label="四角纸样分布与中央安全区">
+      <button type="button" class="sp-card sp-tl is-selected" data-depth="0.9"
+        data-title="18 股蜡线裸脊锁线样书"
+        data-spec="140g 纯棉无涂布纸 × 钴蓝锁线 · 180° 完全平摊">
+        <img src="/src/assets/images/chuyin_exposed_spine_1797547371612.jpg" alt="裸脊钴蓝线锁线手工样书" referrerpolicy="no-referrer" />
+        <span class="sp-label"><span>SPEC.01 · 裸脊锁线</span><span>↗</span></span>
+      </button>
+
+      <button type="button" class="sp-card sp-tr" data-depth="1.35"
+        data-title="Risograph 四色大豆油墨分色测试"
+        data-spec="荧光粉 / 钴蓝 / 金黄三鼓套印 · 网点粗度 65 LPI">
+        <img src="/src/assets/images/folio_riso_prints_1796806404831.jpg" alt="多色 Risograph 孔版印张样本" referrerpolicy="no-referrer" />
+        <span class="sp-label"><span>SPEC.02 · 孔版套色</span><span>↗</span></span>
+      </button>
+
+      <div class="center-lockup">
+        <svg class="seal-badge" id="sealSvg" viewBox="0 0 80 80" width="52" height="52" fill="none" aria-hidden="true">
+          <circle cx="40" cy="40" r="30" stroke="#f0ebe1" stroke-opacity="0.7" stroke-width="1.5"/>
+          <circle cx="40" cy="40" r="19" stroke="#3b6cf5" stroke-width="1.4" stroke-dasharray="4 4"/>
+          <line x1="4" y1="40" x2="76" y2="40" stroke="#f0ebe1" stroke-opacity="0.35" stroke-width="1"/>
+          <line x1="40" y1="4" x2="40" y2="76" stroke="#f0ebe1" stroke-opacity="0.35" stroke-width="1"/>
+        </svg>
+        <p class="sp-kicker">SAFE-ZONE SPECIMEN CLOUD · 四角分槽安全区</p>
+        <h1 class="sp-headline">以纸张与油墨，<br/>建构可触摸的档案。</h1>
+        <div class="readout-box" id="specimenReadout">
+          <strong>当前审阅：18 股蜡线裸脊锁线样书</strong>
+          140g 纯棉无涂布纸 × 钴蓝锁线 · 180° 完全平摊
+        </div>
+      </div>
+
+      <button type="button" class="sp-card sp-bl" data-depth="1.1"
+        data-title="建筑图录网格与留白模数卡"
+        data-spec="ISO 216 模数切边 × 220g 特种白卡压印线">
+        <img src="/src/assets/images/mintpress_spec_plate_1796806890301.jpg" alt="无涂布环保特种纸版心网格样本" referrerpolicy="no-referrer" />
+        <span class="sp-label"><span>SPEC.03 · 版心网格</span><span>↗</span></span>
+      </button>
+
+      <button type="button" class="sp-card sp-br" data-depth="0.8"
+        data-title="印前校色灰阶对照条样"
+        data-spec="5500K D50 标准光源下机签字样张">
+        <img src="/src/assets/images/mozhu_print_proofs_1797170438513.jpg" alt="校样印张色彩与网格切边" referrerpolicy="no-referrer" />
+        <span class="sp-label"><span>SPEC.04 · 灰阶校样</span><span>↗</span></span>
+      </button>
+    </section>
+  </main>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.sp-card'));
+    const readout = document.getElementById('specimenReadout');
+    const seal = document.getElementById('sealSvg');
+    const stage = document.getElementById('cloudStage');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    cards.forEach((card) => {
+      card.addEventListener('click', () => {
+        cards.forEach((c) => c.classList.remove('is-selected'));
+        card.classList.add('is-selected');
+        readout.innerHTML = '<strong>当前审阅：' + card.dataset.title + '</strong>' + card.dataset.spec;
+      });
+    });
+
+    if (!reduced && stage) {
+      stage.addEventListener('pointermove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        cards.forEach((c) => {
+          const d = Number(c.dataset.depth || 1);
+          c.style.transform = `translate3d(${(nx * 14 * d).toFixed(1)}px, ${(ny * 10 * d).toFixed(1)}px, 0)`;
+        });
+        if (seal) {
+          seal.style.transform = `rotate(${(nx * 45).toFixed(1)}deg)`;
+        }
+      });
+      stage.addEventListener('pointerleave', () => {
+        cards.forEach((c) => { c.style.transform = ''; });
+        if (seal) seal.style.transform = '';
+      });
+    }
+  </script>
+</body>
+</html>

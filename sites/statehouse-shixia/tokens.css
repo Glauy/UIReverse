@@ -1,0 +1,22 @@
+:root {
+  --bg-cotton: #EAEAE4;
+  --bg-paper: #F7F6F1;
+  --bg-kraft: #C8B18E;
+  --bg-navy: #171D26;
+  --bg-footer: #11151C;
+  --bg-crimson: #7A1E28;
+  --bg-crimson-dark: #61151E;
+
+  --ink-navy: #171D26;
+  --ink-muted: #585D66;
+  --ink-paper: #F7F6F1;
+  --ink-paper-muted: rgba(247, 246, 241, 0.76);
+  --clip-gold: #E4B238;
+
+  --rule-dashed: rgba(23, 29, 38, 0.18);
+  --rule-dashed-light: rgba(247, 246, 241, 0.24);
+
+  --font-serif: "Songti SC", "Noto Serif SC", Georgia, "Times New Roman", serif;
+  --font-sans: "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

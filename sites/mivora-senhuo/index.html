@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>森活循环 SENHUO — 零废弃模块化展览架构与城市活动低碳材质调度平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S1 & S2: White Matte Frame + Bridged Top Bar + Hero w/ Concave Case Cutout -->
+  <div class="sh-stage-shell" id="top">
+    <section class="sh-hero-frame">
+      <img class="sh-hero-bg" src="/src/assets/images/senhuo_pavilion_hero_1797170438316.jpg" alt="零废弃竹铝模块展厅" referrerpolicy="no-referrer" />
+      <div class="sh-hero-scrim"></div>
+
+      <!-- S1: Integrated Architectural Top Header w/ Concave Bridge Neck -->
+      <header class="sh-header">
+        <div class="sh-header-bar">
+          <div class="sh-nav-main">
+            <a href="#top" class="sh-brand">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 19C4 10.5 10.5 4 19 4C19 12.5 12.5 19 4 19Z" fill="#7eea57"/>
+                <path d="M4 19L15 8" stroke="#161a18" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <span data-i18n="brand">森活循环</span>
+            </a>
+
+            <nav class="sh-nav-links" aria-label="Primary">
+              <a href="#top" data-i18n="nav_home">首页</a>
+              <a href="#about" data-i18n="nav_about">循环哲学</a>
+              <a href="#scenarios" data-i18n="nav_scenarios">应用场景</a>
+              <a href="#cases" data-i18n="nav_cases">搭建案卷</a>
+              <a href="#insights" data-i18n="nav_blog">碳研专栏</a>
+            </nav>
+
+            <button id="langToggle" class="sh-lang-toggle" type="button">EN</button>
+          </div>
+
+          <svg class="sh-nav-bridge" viewBox="0 0 18 22" fill="none" aria-hidden="true">
+            <path d="M0 0C5 4 13 4 18 0V22C13 18 5 18 0 22V0Z" fill="#ffffff"/>
+          </svg>
+
+          <div class="sh-cta-capsule">
+            <a href="#banner-cta" class="sh-pill-lime" data-i18n="nav_cta">获取调度报价</a>
+          </div>
+        </div>
+      </header>
+
+      <!-- S2 Bottom Grid -->
+      <div class="sh-hero-bottom">
+        <div class="sh-hero-copy">
+          <h1 class="sh-h1" data-i18n-html="hero_h1">零废弃展陈架构，<br/>让临时空间循环新生</h1>
+          <p class="sh-hero-lead" data-i18n="hero_lead">专为城市美术馆、音乐节与品牌快闪打造的干式榫卯竹铝桁架、生物基展墙及全城逆向回收调度系统——告别展毕即废。</p>
+          <a href="#scenarios" class="sh-pill-lime" data-i18n="hero_cta">测算循环搭建方案</a>
+        </div>
+
+        <aside class="sh-hero-case-wrap" aria-label="精选项目实绩">
+          <!-- Concave Left & Top Quarter-Circle Arcs -->
+          <svg class="sh-hero-case-corner-l" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <path d="M22 22V0C22 12.15 12.15 22 0 22H22Z" fill="#ffffff"/>
+          </svg>
+          <svg class="sh-hero-case-corner-t" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+            <path d="M22 22V0C22 12.15 12.15 22 0 22H22Z" fill="#ffffff"/>
+          </svg>
+
+          <p class="sh-case-cap" data-i18n="hero_card_cap">上海西岸艺术季如何实现 1,800㎡ 主展馆零木屑垃圾退场</p>
+          <img class="sh-case-thumb" src="/src/assets/images/senhuo_bamboo_joinery_1797170438712.jpg" alt="西岸主题馆竹铝节点实拍" referrerpolicy="no-referrer" />
+          <div class="sh-case-stats">
+            <div class="sh-case-stat">
+              <div class="sh-case-lbl" data-i18n="hero_stat1">主结构跨城二次复建率</div>
+              <div class="sh-case-num">94%</div>
+            </div>
+            <div class="sh-case-divider"></div>
+            <div class="sh-case-stat">
+              <div class="sh-case-lbl" data-i18n="hero_stat2">累计循环搭建巡展场次</div>
+              <div class="sh-case-num">200+</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <!-- S3: Editorial Manifesto + Sunburst + 3-Photo Tall Arch Composition + 3-Icon Strip -->
+    <section id="about" class="sh-sec">
+      <div class="sh-wrap">
+        <div class="sh-about-head">
+          <svg class="sh-sun-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>
+          </svg>
+          <span class="sh-eyebrow-pill" data-i18n="ab_eye">DRIVING CHANGE // 生命周期重置</span>
+          <h2 class="sh-h2" data-i18n-html="ab_h2">在森活循环，我们正将临时展亭的生命跨度<span class="tone-muted">从 5 天展期</span>延展至<span class="tone-muted">十年巡回共享。</span></h2>
+        </div>
+
+        <div class="sh-arch-three">
+          <div class="sh-arch-card sh-arch-side">
+            <img src="/src/assets/images/senhuo_bamboo_joinery_1797170438712.jpg" alt="竹铝榫卯构件细节" referrerpolicy="no-referrer" />
+          </div>
+          <div class="sh-arch-card sh-arch-center">
+            <img src="/src/assets/images/senhuo_pavilion_hero_1797170438316.jpg" alt="零废弃主题展厅" referrerpolicy="no-referrer" />
+          </div>
+          <div class="sh-arch-card sh-arch-side">
+            <img src="/src/assets/images/senhuo_modular_crates_1797170439907.jpg" alt="标准航空铝箱仓配" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+
+        <div style="text-align:center;">
+          <a href="#services" class="sh-pill-soft" data-i18n="ab_btn">深入循环物料仓</a>
+        </div>
+
+        <div class="sh-three-strip">
+          <div class="sh-strip-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1"/>
+            </svg>
+            <span data-i18n="f_01">4 小时干式榫卯拼装 · 零锯末</span>
+          </div>
+          <div class="sh-strip-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M12 3v12M8 11l4 4 4-4M4 19h16"/>
+            </svg>
+            <span data-i18n="f_02">单馆降碳 68% · 核证可追溯</span>
+          </div>
+          <div class="sh-strip-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5M20 12a8 8 0 0 1-13.7 5.7L4 15.5"/>
+            </svg>
+            <span data-i18n="f_03">12 小时逆向拆箱入库翻新</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Top-Rounded 50px #f5f5f5 Interactive Scenario Tabs -->
+    <section id="scenarios" class="sh-industries">
+      <div class="sh-wrap">
+        <span class="sh-eyebrow-pill" data-i18n="ind_eye">SCENARIOS WE BUILD</span>
+        <h2 class="sh-h2" data-i18n-html="ind_h2">为多元高周转场所定制<span class="tone-muted">更轻盈、更洁净的</span><br/>模块化循环空间</h2>
+
+        <div class="sh-ind-tabs" role="tablist">
+          <button class="sh-ind-tab is-active" data-ind="0" type="button">
+            <span class="sh-ind-iconbox">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="15" rx="2"/><path d="M8 20h8M9 10h6"/></svg>
+            </span>
+            <span>艺术双年展</span>
+          </button>
+          <button class="sh-ind-tab" data-ind="1" type="button">
+            <span class="sh-ind-iconbox">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 18h18M5 18C7 10 17 10 19 18M12 6v4"/></svg>
+            </span>
+            <span>户外音乐节</span>
+          </button>
+          <button class="sh-ind-tab" data-ind="2" type="button">
+            <span class="sh-ind-iconbox">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 9h16l-1.5 11h-13L4 9ZM8 9V6a4 4 0 0 1 8 0v3"/></svg>
+            </span>
+            <span>品牌快闪店</span>
+          </button>
+          <button class="sh-ind-tab" data-ind="3" type="button">
+            <span class="sh-ind-iconbox">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 16l2-7h10l2 7M4 16h16v3H4z"/></svg>
+            </span>
+            <span>新能源车馆</span>
+          </button>
+          <button class="sh-ind-tab" data-ind="4" type="button">
+            <span class="sh-ind-iconbox">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 4L3 9l9 5 9-5-9-5ZM6 12v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5"/></svg>
+            </span>
+            <span>高校毕业展</span>
+          </button>
+        </div>
+
+        <div class="sh-ind-panel">
+          <img id="indImg" src="/src/assets/images/senhuo_exhibition_crew_1797170453348.jpg" alt="行业场景细节" referrerpolicy="no-referrer" />
+          <div class="sh-ind-body">
+            <div>
+              <h3 id="indTitle" style="margin:0 0 12px;font-size:28px;font-weight:500;">艺术双年展与美术馆临展墙体</h3>
+              <p id="indDesc" style="margin:0;color:var(--ink-muted);font-size:15px;">摆脱传统木工石膏板双面腻子粉刷的笨重与甲醛气味，标准 1200mm 模数化生物基声学展墙进馆即可悬画。</p>
+            </div>
+            <ul class="sh-ind-checks" id="indList">
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4" fill="#212121"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>内部预埋铝合金灯轨与隐藏强弱电走线槽</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4" fill="#212121"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>单点反复承重 80kg 悬画，孔位由磁吸木塞无痕复位</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4" fill="#212121"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>撤展当夜打入 600×800 标准航空铝箱发往下一巡展城市</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="4" fill="#212121"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>随项目交付完整减碳核证清单用于年度 ESG 披露</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: #212121 Matte Charcoal Dark Services Slider + Architectural Wireframe SVGs -->
+    <section id="services" class="sh-services-dark">
+      <div class="sh-wrap">
+        <div class="sh-slider-head">
+          <div>
+            <span class="sh-eyebrow-pill is-dark" data-i18n="srv_eye">OUR CAPABILITIES</span>
+            <h2 class="sh-h2" data-i18n-html="srv_h2">模块化竹铝构建与<span class="tone-lime">全城调度服务</span></h2>
+          </div>
+          <div class="sh-slider-ctrls">
+            <button id="srvPrev" class="sh-circle-btn" type="button" aria-label="上一个">←</button>
+            <button id="srvNext" class="sh-circle-btn" type="button" aria-label="下一个">→</button>
+          </div>
+        </div>
+
+        <div id="srvTrack" class="sh-slider-track">
+          <article class="sh-service-card">
+            <div>
+              <svg class="sh-service-icon" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M5 5h14v14H5zM5 12h14M12 5v14"/>
+              </svg>
+              <h3>重组竹铝干式桁架</h3>
+              <p>高强炭化竹材与阳极氧化黑铝四向榫头免胶锁紧，兼具东方质感与跨距力学安全。</p>
+              <button class="sh-service-btn" type="button" data-spec="重组竹铝干式桁架：标准截面 120×120mm，跨距 6m–12m，循环复用寿命 > 80 场次。">查看参数</button>
+            </div>
+            <div class="sh-service-wireframe" aria-hidden="true">
+              <svg viewBox="0 0 240 96" fill="none" stroke="currentColor" stroke-width="1">
+                <rect x="24" y="18" width="192" height="58" rx="4"/>
+                <path d="M24 18L72 76M72 18L120 76M120 18L168 76M168 18L216 76M72 18v58M120 18v58M168 18v58"/>
+                <circle cx="72" cy="18" r="3" fill="#292929"/><circle cx="120" cy="47" r="3" fill="#292929"/><circle cx="168" cy="76" r="3" fill="#292929"/>
+              </svg>
+            </div>
+          </article>
+
+          <article class="sh-service-card">
+            <div>
+              <svg class="sh-service-icon" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 4v16M4 12h16"/>
+              </svg>
+              <h3>菌丝体声学展墙板</h3>
+              <p>农林秸秆与菌丝体压制的吸音隔断墙板，B1 级阻燃，自然报废后可 90 天堆肥降解。</p>
+              <button class="sh-service-btn" type="button" data-spec="菌丝体声学墙板：标准模数 1200×2800×48mm，吸声系数 NRC 0.75，单卡 4 分钟插接成墙。">查看参数</button>
+            </div>
+            <div class="sh-service-wireframe" aria-hidden="true">
+              <svg viewBox="0 0 240 96" fill="none" stroke="currentColor" stroke-width="1">
+                <rect x="44" y="14" width="44" height="72" rx="3"/>
+                <rect x="98" y="14" width="44" height="72" rx="3"/>
+                <rect x="152" y="14" width="44" height="72" rx="3"/>
+                <path d="M44 40h152M44 62h152" stroke-dasharray="3 3"/>
+                <circle cx="120" cy="40" r="2.5"/><circle cx="174" cy="62" r="2.5"/>
+              </svg>
+            </div>
+          </article>
+
+          <article class="sh-service-card">
+            <div>
+              <svg class="sh-service-icon" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M3 19h18M5 19c1.5-8 12.5-8 14 0M12 6v6"/>
+              </svg>
+              <h3>无基础抗风天棚模块</h3>
+              <p>专为户外草坪音乐节与市集设计的免水泥灌注配重基座，退场草坪无损复原。</p>
+              <button class="sh-service-btn" type="button" data-spec="户外抗风天棚：自锁水配重模块替代地下打桩，抗 8 级瞬时阵风，6.5 小时整棚搭建完成。">查看参数</button>
+            </div>
+            <div class="sh-service-wireframe" aria-hidden="true">
+              <svg viewBox="0 0 240 96" fill="none" stroke="currentColor" stroke-width="1">
+                <path d="M24 80h192M44 80C60 22 180 22 196 80"/>
+                <path d="M74 80C86 38 154 38 166 80" stroke-dasharray="3 3"/>
+                <rect x="34" y="72" width="22" height="12" rx="2"/>
+                <rect x="184" y="72" width="22" height="12" rx="2"/>
+              </svg>
+            </div>
+          </article>
+
+          <article class="sh-service-card">
+            <div>
+              <svg class="sh-service-icon" width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7z"/>
+              </svg>
+              <h3>长三角 / 珠三角仓配调度</h3>
+              <p>就近从昆山、顺德循环枢纽调拨标准化航空铝箱，省去跨省长途空车往返碳排放。</p>
+              <button class="sh-service-btn" type="button" data-spec="双区枢纽仓配：苏州昆山 + 佛山顺德双仓联动，长三角/珠三角次日进场直达。">查看参数</button>
+            </div>
+            <div class="sh-service-wireframe" aria-hidden="true">
+              <svg viewBox="0 0 240 96" fill="none" stroke="currentColor" stroke-width="1">
+                <path d="M24 72h186M46 58h96V24H46zM142 36h38l20 14v22h-58z"/>
+                <circle cx="72" cy="72" r="9"/><circle cx="174" cy="72" r="9"/>
+                <path d="M16 40h22M12 52h18" stroke-dasharray="2 3"/>
+              </svg>
+            </div>
+          </article>
+        </div>
+        <p id="srvSpec" class="sh-service-spec"></p>
+      </div>
+    </section>
+
+    <!-- S6: Why Choose Split + Progressive Focus List + Bottom-CENTERED Cutout -->
+    <section class="sh-sec">
+      <div class="sh-wrap sh-why-split">
+        <div>
+          <span class="sh-eyebrow-pill" data-i18n="why_eye">WHY SENHUO</span>
+          <h2 class="sh-h2" data-i18n-html="why_h2">为什么领先策展机构将<span class="tone-muted">森活循环</span>列为首选</h2>
+
+          <div class="sh-dot-list">
+            <div class="sh-dot-item is-active" data-why>
+              <span class="sh-green-dot"></span>
+              <div>
+                <h3 data-i18n="w1_t">进场即搭，缩减传统 60% 馆内施工周期</h3>
+                <p data-i18n="w1_d">告别木工现场锯裁灰尘与油漆晾晒等待，全套竹铝组件出仓前已完成 RFID 预检匹配。</p>
+              </div>
+            </div>
+            <div class="sh-dot-item" data-why>
+              <span class="sh-green-dot"></span>
+              <div>
+                <h3 data-i18n="w2_t">两场巡展即可持平造价，跨城复建显著省钱</h3>
+                <p data-i18n="w2_d">严格按展期日历与构件数阶梯计租，品牌方只为使用权付费，而非一次性木板填埋。</p>
+              </div>
+            </div>
+            <div class="sh-dot-item" data-why>
+              <span class="sh-green-dot"></span>
+              <div>
+                <h3 data-i18n="w3_t">随单交付 ISO 14064 展陈减碳核证账单</h3>
+                <p data-i18n="w3_d">精确比对传统木作与循环租用的材料及清运碳差值，直接纳入品牌或美术馆年度 ESG 披露。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sh-team-frame">
+          <img src="/src/assets/images/senhuo_exhibition_crew_1797170453348.jpg" alt="结构工程师团队现场拼装" referrerpolicy="no-referrer" />
+          <div class="sh-team-cutout">
+            <svg class="sh-team-cutout-l" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M18 18V0C18 9.941 9.941 18 0 18H18Z" fill="#ffffff"/>
+            </svg>
+            <svg class="sh-team-cutout-r" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M0 18V0C0 9.941 8.059 18 18 18H0Z" fill="#ffffff"/>
+            </svg>
+            <a href="#banner-cta" class="sh-pill-lime" data-i18n="why_team">认识工程团队</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: Dashed Hairline 4-KPI Ledger -->
+    <section class="sh-counter-band">
+      <div class="sh-wrap">
+        <div class="sh-counter-head">
+          <span class="sh-eyebrow-pill" data-i18n="cnt_eye">SUSTAINABILITY IN NUMBERS</span>
+          <h2 class="sh-h2" data-i18n-html="cnt_h2">每组竹铝构件的调度都转化为<br/><span class="tone-muted">真实可审计的减碳数字</span></h2>
+        </div>
+
+        <div class="sh-counter-grid">
+          <div class="sh-counter-cell">
+            <div class="sh-counter-label">主结构跨城二次复建率</div>
+            <div class="sh-counter-bottom">
+              <svg class="sh-counter-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5M20 12a8 8 0 0 1-13.7 5.7L4 15.5"/></svg>
+              <div class="sh-counter-val">94%</div>
+            </div>
+          </div>
+          <div class="sh-counter-cell">
+            <div class="sh-counter-label">展厅进场搭建平均工时降幅</div>
+            <div class="sh-counter-bottom">
+              <svg class="sh-counter-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4v14M7 13l5 5 5-5"/></svg>
+              <div class="sh-counter-val">-38%</div>
+            </div>
+          </div>
+          <div class="sh-counter-cell">
+            <div class="sh-counter-label">近一年累计拦截木质废料（吨）</div>
+            <div class="sh-counter-bottom">
+              <svg class="sh-counter-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3s6 6.2 6 10.5A6 6 0 1 1 6 13.5C6 9.2 12 3 12 3Z"/></svg>
+              <div class="sh-counter-val">620+</div>
+            </div>
+          </div>
+          <div class="sh-counter-cell">
+            <div class="sh-counter-label">构件芯片溯源与返仓翻新率</div>
+            <div class="sh-counter-bottom">
+              <svg class="sh-counter-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.2"/></svg>
+              <div class="sh-counter-val">100%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8: 3-Column Layout + Central Circular Logistics Orbit Schematic SVG -->
+    <section class="sh-sec">
+      <div class="sh-wrap sh-orbit-split">
+        <div>
+          <h2 class="sh-h2" style="margin-top:0;margin-bottom:26px;" data-i18n-html="tech_h2"><span class="tone-muted">工程化精密装配</span><br/>驱动低碳临时建筑<br/><span class="tone-muted">全域循环</span></h2>
+          <a href="#cases" class="sh-pill-lime" data-i18n="tech_cta">检阅落地案卷</a>
+        </div>
+
+        <div class="sh-orbit-diagram">
+          <svg class="sh-orbit-svg" viewBox="0 0 420 350" fill="none" aria-label="区域零废逆向物流调度环线示意图">
+            <!-- Outer Dashed Orbit -->
+            <circle cx="210" cy="175" r="136" stroke="#c8c8c8" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <!-- Direct Chord -->
+            <line x1="74" y1="175" x2="346" y2="175" stroke="#c8c8c8" stroke-width="1.2" stroke-dasharray="4 4"/>
+            <text x="148" y="74" fill="#888" font-size="10.5" font-family="Instrument Sans, Noto Sans SC, sans-serif">60KM 昆山仓</text>
+            <text x="278" y="106" fill="#888" font-size="10.5" font-family="Instrument Sans, Noto Sans SC, sans-serif">95KM 干线直达</text>
+            <text x="210" y="210" text-anchor="middle" fill="#888" font-size="10.5" font-family="Instrument Sans, Noto Sans SC, sans-serif">180KM 长三角直配闭环</text>
+            <text x="210" y="340" text-anchor="middle" fill="#888" font-size="10.5" font-family="Instrument Sans, Noto Sans SC, sans-serif">12h 超声翻新返仓入库</text>
+
+            <!-- Left Hub Node -->
+            <g class="sh-orbit-node" data-orbit="昆山 / 顺德预制共享仓：出库前完成 100% RFID 配对与承重质检。">
+              <circle cx="74" cy="175" r="22" fill="#ffffff" stroke="#d0d0d0" stroke-width="1.2"/>
+              <path d="M66 179h16v-8l-8-5-8 5v8zm4 0v-5h8v5" stroke="#444" stroke-width="1.3"/>
+            </g>
+
+            <!-- Right Venue Node -->
+            <g class="sh-orbit-node" data-orbit="城市美术馆 / 户外场地：4 小时无胶干式锁紧，零锯末施工。">
+              <circle cx="346" cy="175" r="22" fill="#ffffff" stroke="#d0d0d0" stroke-width="1.2"/>
+              <path d="M337 183h18m-15 0v-10h12v10m-8-10v-3h4v3" stroke="#444" stroke-width="1.3"/>
+            </g>
+
+            <!-- Top Transport Node -->
+            <g class="sh-orbit-node" data-orbit="纯电厢货干线调拨：单车满载 32 组标准航空箱，降排 64%。">
+              <rect x="190" y="22" width="40" height="28" rx="6" fill="#ffffff" stroke="#d0d0d0"/>
+              <path d="M198 42h24m-20 0v-9h14v9m0-6h5l3 3v3h-8" stroke="#444" stroke-width="1.3"/>
+            </g>
+
+            <!-- Center Node -->
+            <g class="sh-orbit-node" data-orbit="跨城直接调转链路：展后无需回京沪总仓，邻城直拨复建。">
+              <rect x="190" y="161" width="40" height="28" rx="6" fill="#ffffff" stroke="#7eea57" stroke-width="1.5"/>
+              <path d="M198 179h15v-7h-15v7zm15-5h6l3 3v2h-9" stroke="#161a18" stroke-width="1.3"/>
+            </g>
+
+            <!-- Bottom Refurbish Node -->
+            <g class="sh-orbit-node" data-orbit="逆向回收翻新中心：磁吸补孔、表面砂磨与寿命计次更新。">
+              <rect x="190" y="294" width="40" height="28" rx="6" fill="#ffffff" stroke="#d0d0d0"/>
+              <path d="M202 308a8 8 0 1 1 2 5.2m-2-1.2v3.5h3.5" stroke="#444" stroke-width="1.3"/>
+            </g>
+          </svg>
+          <p id="orbitReadout" class="sh-orbit-readout">点击环线任意枢纽节点，检视竹铝构件逆向调度流转数据</p>
+        </div>
+
+        <div>
+          <p style="margin:0;color:var(--ink-muted);font-size:15px;line-height:1.65;" data-i18n="tech_lead">每根竹铝杆件都在工厂内完成数控加工与荷载检验，现场只需内六角扳手即可干式锁紧：</p>
+          <ul class="sh-tech-bullets">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="1.6"><circle cx="12" cy="12" r="3.5" fill="#212121"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>无胶水四向铝合榫接头</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="1.6"><circle cx="12" cy="12" r="3.5" fill="#212121"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>参数化 3D 预搭与承重校核</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="1.6"><circle cx="12" cy="12" r="3.5" fill="#212121"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>内置磁吸低压轨道照明槽</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="1.6"><circle cx="12" cy="12" r="3.5" fill="#212121"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>RFID 芯片寿命追踪与维保提醒</span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#212121" stroke-width="1.6"><circle cx="12" cy="12" r="3.5" fill="#212121"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>同区共享仓次日退换件物流</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- S9: Dark Background + Horizontally Linked White Cards Joined by Concave Bridges -->
+    <section class="sh-testi-dark">
+      <img class="sh-testi-bg" src="/src/assets/images/senhuo_festival_stage_1797170455366.jpg" alt="展演现场" referrerpolicy="no-referrer" />
+      <div class="sh-testi-header">
+        <h2 class="sh-h2" data-i18n-html="ts_h2">他们正用森活循环<span class="tone-lime">替代一次性木作</span></h2>
+        <p style="margin:12px 0 0;color:rgba(255,255,255,0.78);font-size:15px;">受全国重点美术馆、音乐节主理人与零售品牌空间团队信任</p>
+      </div>
+
+      <div class="sh-testi-marquee">
+        <div class="sh-testi-track">
+          <!-- Set 1 -->
+          <div class="sh-testi-unit">
+            <article class="sh-testi-card">
+              <div class="sh-testi-meta">
+                <img src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="沈听雨" referrerpolicy="no-referrer" />
+                <div><strong style="font-weight:600;display:block;">沈听雨</strong><span style="font-size:12px;color:var(--ink-muted);">上海西岸制作总监</span></div>
+              </div>
+              <p>“连续三城巡展复用同一套 400 平竹铝展墙，布展时间缩至六小时，撒展时不再有垃圾车与刺鼻木屑。”</p>
+            </article>
+            <svg class="sh-card-bridge" viewBox="0 0 28 68" fill="none" aria-hidden="true"><path d="M0 0C7 16 21 16 28 0V68C21 52 7 52 0 68V0Z" fill="#ffffff"/></svg>
+          </div>
+          <div class="sh-testi-unit">
+            <article class="sh-testi-card">
+              <div class="sh-testi-meta">
+                <img src="/src/assets/images/kura_portrait_recordist_1796782427234.jpg" alt="谢知行" referrerpolicy="no-referrer" />
+                <div><strong style="font-weight:600;display:block;">谢知行</strong><span style="font-size:12px;color:var(--ink-muted);">东海音乐节场地统筹</span></div>
+              </div>
+              <p>“海风舞台最怕破坏草坪，自锁配重竹拱天棚装卸极快，演出结束三小时清场，草地完好无损。”</p>
+            </article>
+            <svg class="sh-card-bridge" viewBox="0 0 28 68" fill="none" aria-hidden="true"><path d="M0 0C7 16 21 16 28 0V68C21 52 7 52 0 68V0Z" fill="#ffffff"/></svg>
+          </div>
+          <div class="sh-testi-unit">
+            <article class="sh-testi-card">
+              <div class="sh-testi-meta">
+                <img src="/src/assets/images/timbre_mentor_guitar_1796810327098.jpg" alt="韩墨" referrerpolicy="no-referrer" />
+                <div><strong style="font-weight:600;display:block;">韩墨</strong><span style="font-size:12px;color:var(--ink-muted);">品牌体验空间负责人</span></div>
+              </div>
+              <p>“随单出具的 ISO 碳足迹核减清单直接纳入了集团年度可持续发展报告，比单纯做绿色包装实在得多。”</p>
+            </article>
+            <svg class="sh-card-bridge" viewBox="0 0 28 68" fill="none" aria-hidden="true"><path d="M0 0C7 16 21 16 28 0V68C21 52 7 52 0 68V0Z" fill="#ffffff"/></svg>
+          </div>
+          <div class="sh-testi-unit">
+            <article class="sh-testi-card">
+              <div class="sh-testi-meta">
+                <img src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="林蔚" referrerpolicy="no-referrer" />
+                <div><strong style="font-weight:600;display:block;">林蔚</strong><span style="font-size:12px;color:var(--ink-muted);">华南美术馆策展总监</span></div>
+              </div>
+              <p>“商场夜间闭店四小时即可静音拼装完毕，无需二次粉刷通风，第二天开门零甲醛味迎客。”</p>
+            </article>
+            <svg class="sh-card-bridge" viewBox="0 0 28 68" fill="none" aria-hidden="true"><path d="M0 0C7 16 21 16 28 0V68C21 52 7 52 0 68V0Z" fill="#ffffff"/></svg>
+          </div>
+
+          <!-- Duplicate Set for Seamless Loop -->
+          <div class="sh-testi-unit" aria-hidden="true">
+            <article class="sh-testi-card">
+              <div class="sh-testi-meta">
+                <img src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="" referrerpolicy="no-referrer" />
+                <div><strong style="font-weight:600;display:block;">沈听雨</strong><span style="font-size:12px;color:var(--ink-muted);">上海西岸制作总监</span></div>
+              </div>
+              <p>“连续三城巡展复用同一套 400 平竹铝展墙，布展时间缩至六小时，撒展时不再有垃圾车与刺鼻木屑。”</p>
+            </article>
+            <svg class="sh-card-bridge" viewBox="0 0 28 68" fill="none"><path d="M0 0C7 16 21 16 28 0V68C21 52 7 52 0 68V0Z" fill="#ffffff"/></svg>
+          </div>
+          <div class="sh-testi-unit" aria-hidden="true">
+            <article class="sh-testi-card">
+              <div class="sh-testi-meta">
+                <img src="/src/assets/images/kura_portrait_recordist_1796782427234.jpg" alt="" referrerpolicy="no-referrer" />
+                <div><strong style="font-weight:600;display:block;">谢知行</strong><span style="font-size:12px;color:var(--ink-muted);">东海音乐节场地统筹</span></div>
+              </div>
+              <p>“海风舞台最怕破坏草坪，自锁配重竹拱天棚装卸极快，演出结束三小时清场，草地完好无损。”</p>
+            </article>
+            <svg class="sh-card-bridge" viewBox="0 0 28 68" fill="none"><path d="M0 0C7 16 21 16 28 0V68C21 52 7 52 0 68V0Z" fill="#ffffff"/></svg>
+          </div>
+          <div class="sh-testi-unit" aria-hidden="true">
+            <article class="sh-testi-card">
+              <div class="sh-testi-meta">
+                <img src="/src/assets/images/timbre_mentor_guitar_1796810327098.jpg" alt="" referrerpolicy="no-referrer" />
+                <div><strong style="font-weight:600;display:block;">韩墨</strong><span style="font-size:12px;color:var(--ink-muted);">品牌体验空间负责人</span></div>
+              </div>
+              <p>“随单出具的 ISO 碳足迹核减清单直接纳入了集团年度可持续发展报告，比单纯做绿色包装实在得多。”</p>
+            </article>
+            <svg class="sh-card-bridge" viewBox="0 0 28 68" fill="none"><path d="M0 0C7 16 21 16 28 0V68C21 52 7 52 0 68V0Z" fill="#ffffff"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S10: Case Studies Horizontal Split Cards (Left Dashed KPI Box + Dark Pill, Right Tall Photo) -->
+    <section id="cases" class="sh-cases-sec">
+      <div class="sh-wrap">
+        <div class="sh-cases-head">
+          <div>
+            <span class="sh-eyebrow-pill">CASE STUDIES</span>
+            <h2 class="sh-h2">零废展陈实证<br/><span class="tone-muted">真实落地的循环案卷</span></h2>
+          </div>
+          <a href="#banner-cta" class="sh-pill-lime">查看全部落地案卷</a>
+        </div>
+
+        <div class="sh-cases-two">
+          <article class="sh-case-split-card">
+            <div class="sh-case-left">
+              <h3>上海西岸设计周 1,800㎡ 可拆解竹铝主题馆</h3>
+              <div>
+                <div class="sh-case-dashed-box">
+                  <div class="sh-case-kpi-row">
+                    <span class="sh-case-kpi-val">94%</span>
+                    <span class="sh-case-kpi-txt">建材构件跨南京、成都三站原样复建率</span>
+                  </div>
+                  <div class="sh-case-kpi-row">
+                    <span class="sh-case-kpi-val">14.2吨</span>
+                    <span class="sh-case-kpi-txt">整场免去一次性密度板填埋</span>
+                  </div>
+                </div>
+                <button class="sh-pill-dark case-detail-btn" type="button" data-case="上海西岸设计周主馆：18 小时完成千平无胶搭建，节省三站重复造价约 42 万元。">查看案例</button>
+              </div>
+            </div>
+            <img class="sh-case-right-img" src="/src/assets/images/senhuo_pavilion_hero_1797170438316.jpg" alt="西岸主题馆实景" referrerpolicy="no-referrer" />
+          </article>
+
+          <article class="sh-case-split-card">
+            <div class="sh-case-left">
+              <h3>东海草坪音乐节零混凝土张拉木铝天棚</h3>
+              <div>
+                <div class="sh-case-dashed-box">
+                  <div class="sh-case-kpi-row">
+                    <span class="sh-case-kpi-val">6.5h</span>
+                    <span class="sh-case-kpi-txt">主结构全员无尘拆装及草坪复原耗时</span>
+                  </div>
+                  <div class="sh-case-kpi-row">
+                    <span class="sh-case-kpi-val">68%</span>
+                    <span class="sh-case-kpi-txt">单场全生命周期碳足迹核减</span>
+                  </div>
+                </div>
+                <button class="sh-pill-dark case-detail-btn" type="button" data-case="东海草坪音乐节：3 台新能源厢货即可完成全部主棚运力，退场草皮几乎无损。">查看案例</button>
+              </div>
+            </div>
+            <img class="sh-case-right-img" src="/src/assets/images/senhuo_festival_stage_1797170455366.jpg" alt="音乐节草坪舞台" referrerpolicy="no-referrer" />
+          </article>
+        </div>
+        <p id="caseFeedback" style="margin-top:16px;font-weight:500;color:#27831d;min-height:22px;"></p>
+      </div>
+    </section>
+
+    <!-- S11: Centered Canopy Banner CTA -->
+    <section id="banner-cta" class="sh-banner-cta">
+      <img src="/src/assets/images/senhuo_pavilion_hero_1797170438316.jpg" alt="展陈咨询背景" referrerpolicy="no-referrer" />
+      <div class="sh-wrap sh-banner-inner">
+        <h2 class="sh-h2" style="color:#fff;" data-i18n="cta_h2">发起下一场零废弃展览与<br/>品牌巡展测算</h2>
+        <p style="color:rgba(255,255,255,0.84);margin:16px auto 28px;max-width:520px;font-size:15px;" data-i18n="cta_sub">提交目标城市、面积与展期，结构工程师团队将在 24 小时内回传模数复用方案与减碳核证清单。</p>
+        <button id="openQuoteDrawer" type="button" class="sh-pill-lime" data-i18n="cta_btn">联系循环工程团队</button>
+
+        <form id="quoteForm" class="sh-banner-drawer">
+          <input id="quoteInput" class="sh-banner-input" type="text" placeholder="例如：上海 · 600㎡ 美术馆快闪 · 10月" required />
+          <button type="submit" class="sh-pill-lime" style="padding:9px 18px;font-size:13px;">提交测算</button>
+        </form>
+        <p id="quoteFeedback" style="color:var(--accent-lime);font-size:14px;min-height:20px;margin-top:12px;"></p>
+      </div>
+    </section>
+
+    <!-- S12: Our Blog — Left Sticky Headline + Right Tall Cards Slider -->
+    <section id="insights" class="sh-sec">
+      <div class="sh-wrap sh-blog-split">
+        <div>
+          <span class="sh-eyebrow-pill">OUR BLOG</span>
+          <h2 class="sh-h2">推动零废展陈落地的<span class="tone-muted">前线笔记与材研实测</span></h2>
+        </div>
+
+        <div class="sh-blog-slider-wrap">
+          <button id="blogPrev" class="sh-blog-arrow is-prev" type="button" aria-label="上一篇">←</button>
+          <button id="blogNext" class="sh-blog-arrow is-next" type="button" aria-label="下一篇">→</button>
+
+          <div id="blogTrack" class="sh-blog-track">
+            <article class="sh-blog-card">
+              <img src="/src/assets/images/senhuo_modular_crates_1797170439907.jpg" alt="菌丝体展墙实测" referrerpolicy="no-referrer" />
+              <div class="sh-blog-meta"><span class="sh-blog-tag">生物材料</span><span>2026-11-18</span></div>
+              <h3>如何用菌丝体稻壳板替代 80% 临展密度板并摊薄成本</h3>
+            </article>
+
+            <article class="sh-blog-card">
+              <img src="/src/assets/images/senhuo_bamboo_joinery_1797170438712.jpg" alt="干式榫卯桁架节点" referrerpolicy="no-referrer" />
+              <div class="sh-blog-meta"><span class="sh-blog-tag">结构工艺</span><span>2026-11-04</span></div>
+              <h3>无胶四向竹铝榫卯标准：为什么干式连接耐受 80 次巡展拆装</h3>
+            </article>
+
+            <article class="sh-blog-card">
+              <img src="/src/assets/images/senhuo_exhibition_crew_1797170453348.jpg" alt="长三角仓配网络" referrerpolicy="no-referrer" />
+              <div class="sh-blog-meta"><span class="sh-blog-tag">区域仓配</span><span>2026-10-22</span></div>
+              <h3>昆山与顺德共享仓如何把全国巡展的空车运输里程砍半</h3>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S13: #f5f5f5 Rounded Client Monogram Strip -->
+    <section class="sh-ticker-section">
+      <div class="sh-wrap">
+        <div class="sh-ticker-box">
+          <div class="sh-ticker-track">
+            <span class="sh-ticker-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M7 0h2v16H7zM0 7h16v2H0z"/></svg>WEST BUND 西岸美术馆</span>
+            <span class="sh-ticker-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="12" height="12" rx="2"/></svg>UCCA 当代中心</span>
+            <span class="sh-ticker-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6"/></svg>阿那亚 ARANYA</span>
+            <span class="sh-ticker-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l7 13H1z"/></svg>CAA 中国美院设计周</span>
+            <span class="sh-ticker-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="5" width="14" height="6" rx="3"/></svg>SONG ART 松美术馆</span>
+            <span class="sh-ticker-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h5v5H2zM9 9h5v5H9zM9 2h5v5H9zM2 9h5v5H2z"/></svg>前滩太古里快闪矩阵</span>
+            <span class="sh-ticker-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M7 0h2v16H7zM0 7h16v2H0z"/></svg>WEST BUND 西岸美术馆</span>
+            <span class="sh-ticker-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="2" y="2" width="12" height="12" rx="2"/></svg>UCCA 当代中心</span>
+            <span class="sh-ticker-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><circle cx="8" cy="8" r="6"/></svg>阿那亚 ARANYA</span>
+            <span class="sh-ticker-item"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1l7 13H1z"/></svg>CAA 中国美院设计周</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- S14: Twin Floating White Panels Bridged in Center Over Aerial Photo -->
+  <footer class="sh-footer-photo">
+    <img class="sh-footer-bg" src="/src/assets/images/senhuo_festival_stage_1797170455366.jpg" alt="自然绿色场地航拍" referrerpolicy="no-referrer" />
+    <div class="sh-footer-twin">
+      <div class="sh-footer-panel sh-footer-left">
+        <div>
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 19C4 10.5 10.5 4 19 4C19 12.5 12.5 19 4 19Z" fill="#7eea57"/>
+            <path d="M4 19L15 8" stroke="#161a18" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div>
+          <h2 class="sh-h2" style="font-size:26px;" data-i18n-html="ft_h2">我们相信<span class="tone-muted">真正的环保</span>，始于每根可循环构件的源头设计。</h2>
+          <p style="margin:14px 0 0;font-size:14px;color:var(--ink-muted);">加入森活循环材质共创社群，获取全国仓库档期与月刊。</p>
+          <form id="subForm" class="sh-sub-pill-form">
+            <input id="subEmail" type="email" placeholder="输入工作邮箱" required />
+            <button type="submit" class="sh-pill-lime" style="padding:10px 22px;">订阅</button>
+          </form>
+          <p id="subFeedback" style="color:#27831d;font-size:13px;min-height:18px;margin:8px 0 0;"></p>
+        </div>
+
+        <div style="font-size:13px;color:var(--ink-muted);">
+          © 2026 森活循环 SENHUO Circular Architecture. 苏州 · 佛山 · 上海
+        </div>
+      </div>
+
+      <!-- Center Concave Waist Connector -->
+      <svg class="sh-footer-bridge" viewBox="0 0 28 78" fill="none" aria-hidden="true">
+        <path d="M0 0C7 19 21 19 28 0V78C21 59 7 59 0 78V0Z" fill="#ffffff"/>
+      </svg>
+
+      <div class="sh-footer-panel sh-footer-right">
+        <div class="sh-fcell">
+          <h3>站内导览</h3>
+          <div class="sh-f-links">
+            <a href="#top">首页</a>
+            <a href="#cases">搭建案卷</a>
+            <a href="#about">循环哲学</a>
+            <a href="#insights">碳研专栏</a>
+            <a href="#scenarios">应用场景</a>
+            <a href="#services">构件体系</a>
+            <a href="#banner-cta">调度测算</a>
+          </div>
+        </div>
+        <div class="sh-fcell">
+          <h3>仓库枢纽</h3>
+          <p>华东仓：江苏省昆山市花桥循环建材基地 A2 馆</p>
+          <p>华南仓：佛山市顺德区北滘低碳材料港 4 号门</p>
+        </div>
+        <div class="sh-fcell">
+          <h3>业务联络</h3>
+          <p>dispatch@senhuo.eco</p>
+          <p>+86 400-882-0940</p>
+        </div>
+        <div class="sh-fcell">
+          <h3>关注动态</h3>
+          <div class="sh-social-row">
+            <a href="#top" aria-label="微信">微</a>
+            <a href="#top" aria-label="小红书">红</a>
+            <a href="#top" aria-label="LinkedIn">in</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./main.js"></script>
+</body>
+</html>

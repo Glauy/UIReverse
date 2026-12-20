@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · Radial 8-Capsule Semicircle & Arch Dome Hero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Noto+Serif+SC:wght@500;600&family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #fdf7ef;
+      color: #5a3d2b;
+      font-family: "Noto Sans SC", sans-serif;
+      padding: 28px;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+    .stage {
+      width: 100%;
+      max-width: 1120px;
+      min-height: 620px;
+      border-radius: 24px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      background: #2b1d14;
+    }
+    .bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(25,16,10,0.56), rgba(25,16,10,0.38) 55%, rgba(25,16,10,0.56));
+    }
+    .copy {
+      position: relative;
+      z-index: 2;
+      padding: 64px 24px 0;
+      text-align: center;
+      color: #fff;
+      max-width: 720px;
+    }
+    h1 {
+      font-family: "Hedvig Letters Serif", "Noto Serif SC", serif;
+      font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+    p {
+      margin: 14px auto 0;
+      max-width: 520px;
+      font-size: 15px;
+      color: rgba(255,250,244,0.88);
+      line-height: 1.6;
+    }
+    .orbit-floor {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 270px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .pill {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 6px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.86);
+      backdrop-filter: blur(12px);
+      border: 1px solid #fff;
+      color: #5a3d2b;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transform: translate(var(--ox), var(--oy)) rotate(var(--orot));
+      transition: transform 0.25s ease, background 0.2s ease;
+    }
+    .pill:hover, .pill.is-active {
+      background: #fff;
+      transform: translate(var(--ox), calc(var(--oy) - 8px)) rotate(0deg) scale(1.06);
+      z-index: 5;
+    }
+    .pill img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+    .dome {
+      position: relative;
+      z-index: 4;
+      width: 220px;
+      height: 112px;
+      border-radius: 220px 220px 0 0;
+      background: #fdf7ef;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 18px 18px;
+      text-align: center;
+      gap: 6px;
+      font-family: "Hedvig Letters Serif", "Noto Serif SC", serif;
+      font-size: 15px;
+    }
+    @media (max-width: 820px) {
+      .orbit-floor { flex-wrap: wrap; height: auto; gap: 8px; padding: 16px; }
+      .pill { position: static; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <img class="bg" src="/src/assets/images/suyou_hero_conservator_1797176014538.jpg" alt="" referrerpolicy="no-referrer" />
+    <div class="scrim"></div>
+    <div class="copy">
+      <h1>让器物之伤，静谧重光</h1>
+      <p id="activeBrief">点击下方扇形工艺胶囊，体验半圆辐射菜单与拱门切换状态。</p>
+    </div>
+    <div class="orbit-floor">
+      <button type="button" class="pill is-active" data-desc="大漆金缮：22℃ 恒湿荫室 6–10 周天然固化" style="--ox:-330px;--oy:-28px;--orot:-16deg;"><img src="/src/assets/images/suyou_before_after_bowl_1797176014405.jpg" alt="" referrerpolicy="no-referrer" /><span>大漆金缮</span></button>
+      <button type="button" class="pill" data-desc="冷釉补全：分光测色微喷拟真，可完全可逆剥离" style="--ox:-276px;--oy:-114px;--orot:-11deg;"><img src="/src/assets/images/suyou_cracked_before_bowl_1797176030371.jpg" alt="" referrerpolicy="no-referrer" /><span>冷釉补全</span></button>
+      <button type="button" class="pill" data-desc="冲线封护：中性去离子水脉冲淡化十年老茶渍" style="--ox:-184px;--oy:-172px;--orot:-5deg;"><img src="/src/assets/images/kiln_ceramic_vessel_1796784102691.jpg" alt="" referrerpolicy="no-referrer" /><span>冲线封护</span></button>
+      <button type="button" class="pill" data-desc="老伤脱漆：365nm 紫外标记后温柔分解旧环氧胶" style="--ox:-72px;--oy:-194px;--orot:-2deg;"><img src="/src/assets/images/xunwu_clay_glaze_1797174519862.jpg" alt="" referrerpolicy="no-referrer" /><span>老伤脱漆</span></button>
+      <button type="button" class="pill" data-desc="紫光勘验：零接触建立高清光学底档与微裂分布图" style="--ox:52px;--oy:-194px;--orot:2deg;"><img src="/src/assets/images/suyou_lacquer_bottle_macro_1797176015854.jpg" alt="" referrerpolicy="no-referrer" /><span>紫光勘验</span></button>
+      <button type="button" class="pill" data-desc="残片接榫：对位误差控制在 0.05 毫米之内" style="--ox:152px;--oy:-168px;--orot:6deg;"><img src="/src/assets/images/chenmo_ceramic_forms_1797174492141.jpg" alt="" referrerpolicy="no-referrer" /><span>残片接榫</span></button>
+      <button type="button" class="pill" data-desc="酥胎加固：低浓度 Paraloid B-72 负压透骨稳定" style="--ox:228px;--oy:-112px;--orot:11deg;"><img src="/src/assets/images/shiying_ceramic_frames_1796924344912.jpg" alt="" referrerpolicy="no-referrer" /><span>酥胎加固</span></button>
+      <button type="button" class="pill" data-desc="传世防酸：严格禁止一切氢氟酸强腐漂白操作" style="--ox:242px;--oy:-28px;--orot:16deg;"><img src="/src/assets/images/suyou_specialist_lab_1797176015365.jpg" alt="" referrerpolicy="no-referrer" /><span>馆藏防酸</span></button>
+      <div class="dome">✦<br />探索修复门类</div>
+    </div>
+  </div>
+  <script>
+    const out = document.getElementById("activeBrief");
+    document.querySelectorAll(".pill").forEach((p) => {
+      p.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach((x) => x.classList.remove("is-active"));
+        p.classList.add("is-active");
+        out.textContent = p.getAttribute("data-desc");
+      });
+    });
+  </script>
+</body>
+</html>

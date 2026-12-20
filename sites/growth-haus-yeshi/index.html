@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>野肆主理人营 YEAH! CAMP — 独立摊位视觉策展 × 市集复购系统孵化</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Noto+Sans+SC:wght@400;600;700;900&family=Noto+Serif+SC:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S1a: Full-Width Clean White Bar (Zero Sticky Overlap) -->
+  <header class="ys-nav-wrap">
+    <nav class="ys-nav-inner" aria-label="Primary navigation">
+      <a href="#top" class="ys-brand">
+        <span class="ys-brand-mark">野</span>
+        <span data-i18n="brand">YEAH! CAMP</span>
+      </a>
+      <div class="ys-nav-links">
+        <a href="#method" data-i18n="nav_method">四步法则</a>
+        <a href="#cases" data-i18n="nav_cases">真实战绩</a>
+        <a href="#mentor" data-i18n="nav_mentor">关于林屿</a>
+        <a href="#blog" data-i18n="nav_blog">实战手记</a>
+        <a href="#faq" data-i18n="nav_faq">常见问答</a>
+      </div>
+      <div class="ys-nav-actions">
+        <button id="langToggle" class="ys-pill-outline" type="button">EN</button>
+        <a href="#lead" class="ys-pill-outline" data-i18n="nav_guide">免费领模板</a>
+        <button id="bookHeroBtn" class="ys-pill-pink" type="button" data-i18n="nav_cta">预约 1v1 诊断</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- S1b: Matcha-Lime Grid Hero + Giant Edge-Bleed H1 + Flush Borderless Arch Cutout -->
+    <section class="ys-hero">
+      <div class="ys-wrap ys-hero-wrap">
+        <div class="ys-hero-meta-bar">
+          <span>@yeshi.camp</span>
+          <span data-i18n="hero_role">林屿 · 独立市集视觉主理人</span>
+          <span data-i18n="hero_slot">2026 Q4 开放预约</span>
+        </div>
+
+        <h1 class="ys-hero-word-bg" data-i18n="hero_big">出摊热卖</h1>
+
+        <div class="ys-hero-stage">
+          <div class="ys-hero-left" data-reveal="left">
+            <p class="ys-hero-lead" data-i18n="hero_lead">帮助独立手作、风味与生活器物摊主打造让人驻足拍照、顺手买单并加群复购的市集展陈体系。</p>
+            <div class="ys-hero-btn-row">
+              <a href="#work" class="ys-oval-cta" data-i18n="hero_cta">开启爆款摊位</a>
+              <a href="#mentor" class="ys-thumb-link">
+                <img src="/src/assets/images/yeshi_mentor_portrait_1797420876247.jpg" alt="主理人林屿" referrerpolicy="no-referrer" />
+                <span data-i18n="hero_meet">认识林屿</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="ys-hero-center" data-reveal="up">
+            <span class="ys-orbit ys-orbit-a" data-i18n="orbit_a">单场复购 +38%</span>
+            <span class="ys-orbit ys-orbit-b" data-i18n="orbit_b">陈列动线</span>
+            <span class="ys-orbit ys-orbit-c" data-i18n="orbit_c">+18万 曝光</span>
+            <div class="ys-speech">
+              <span class="ys-speech-meta">NEW DM · NOW</span>
+              <span data-i18n="speech">“请问下个月城市快闪联名摊位营还有名额吗？”</span>
+            </div>
+            <div class="ys-arch-portrait">
+              <img src="/src/assets/images/yeshi_curator_hero_1797420875791.jpg" alt="野肆主理人市集摊位策展实景" referrerpolicy="no-referrer" />
+              <div class="ys-chest-ribbon" data-i18n="chest_word">更快起量</div>
+            </div>
+          </div>
+
+          <div class="ys-hero-right" data-reveal="right">
+            <div class="ys-avatar-stack" aria-hidden="true">
+              <img src="/src/assets/images/yeshi_booth_ceramic_1797420875871.jpg" alt="" referrerpolicy="no-referrer" />
+              <img src="/src/assets/images/yeshi_booth_bakery_1797420875843.jpg" alt="" referrerpolicy="no-referrer" />
+              <img src="/src/assets/images/yeshi_fragrance_booth_1797420917090.jpg" alt="" referrerpolicy="no-referrer" />
+              <img src="/src/assets/images/yeshi_mentor_portrait_1797420876247.jpg" alt="" referrerpolicy="no-referrer" />
+              <span>42+</span>
+            </div>
+            <p class="ys-hero-proof" data-i18n="hero_proof">已陪伴 <strong>1,400+</strong> 位独立品牌主理人落地全国 42 座城市市集</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2: Black Wavy SVG Marquee Separator (Zero Unicode Dingbats) -->
+    <div class="ys-wave-bridge" aria-hidden="true">
+      <svg class="ys-wave-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <defs>
+          <path id="ysWavePath" d="M-80,68 C260,18 520,108 820,56 C1100,10 1320,96 1540,48" />
+        </defs>
+        <path d="M-80,68 C260,18 520,108 820,56 C1100,10 1320,96 1540,48" fill="none" stroke="#1a1915" stroke-width="52" />
+        <text dy="6" class="ys-wave-text">
+          <textPath href="#ysWavePath" startOffset="0%">
+            <animate attributeName="startOffset" from="-33.33%" to="0%" dur="16s" repeatCount="indefinite" />
+            陈列动线 &nbsp;/&nbsp; 定价梯度 &nbsp;/&nbsp; 视觉招牌 &nbsp;/&nbsp; 试吃留资 &nbsp;/&nbsp; 联名快闪 &nbsp;/&nbsp; 私域返场 &nbsp;/&nbsp; 陈列动线 &nbsp;/&nbsp; 定价梯度 &nbsp;/&nbsp; 视觉招牌 &nbsp;/&nbsp; 试吃留资 &nbsp;/&nbsp; 联名快闪 &nbsp;/&nbsp; 私域返场 &nbsp;/&nbsp; 陈列动线 &nbsp;/&nbsp; 定价梯度 &nbsp;/&nbsp; 视觉招牌 &nbsp;/&nbsp; 试吃留资
+          </textPath>
+        </text>
+      </svg>
+    </div>
+
+    <!-- S3: Generous Cream Metric Trio + Floating Vector Seals -->
+    <section class="ys-metrics">
+      <div class="ys-wrap">
+        <div class="ys-metrics-grid">
+          <div class="ys-stat-item" data-reveal="up">
+            <svg class="ys-seal-badge ys-seal-pink" viewBox="0 0 110 110" aria-hidden="true">
+              <polygon points="55,2 68,26 94,14 82,40 108,52 84,66 96,92 68,84 55,108 42,84 14,92 26,66 2,52 28,40 16,14 42,26" fill="#f8b6cc" />
+              <text x="55" y="52" text-anchor="middle" fill="#1a1915" font-size="11" font-weight="800">曝光累计</text>
+              <text x="55" y="66" text-anchor="middle" fill="#1a1915" font-size="10" font-weight="700">自然传播</text>
+            </svg>
+            <h2 class="ys-stat-num">240万+</h2>
+            <p class="ys-stat-label" data-i18n="stat_1">孵化摊位累计斩获真实市集人流拍照与自然内容曝光</p>
+          </div>
+          <div class="ys-stat-item" data-reveal="up">
+            <svg class="ys-seal-badge ys-seal-amber" viewBox="0 0 110 110" aria-hidden="true">
+              <path d="M55,6 C68,6 76,16 86,20 C96,24 104,34 104,48 C104,60 98,70 92,82 C84,94 68,104 55,104 C42,104 26,94 18,82 C12,70 6,60 6,48 C6,34 14,24 24,20 C34,16 42,6 55,6 Z" fill="#ffae46" />
+              <text x="55" y="52" text-anchor="middle" fill="#1a1915" font-size="11" font-weight="800">陪跑认证</text>
+              <text x="55" y="66" text-anchor="middle" fill="#1a1915" font-size="10" font-weight="700">独立摊主</text>
+            </svg>
+            <h2 class="ys-stat-num">1,400+</h2>
+            <p class="ys-stat-label" data-i18n="stat_2">已完成一轮摊位动线重构并实现稳定盈余的主理人</p>
+          </div>
+          <div class="ys-stat-item" data-reveal="up">
+            <svg class="ys-seal-badge ys-seal-green" viewBox="0 0 110 110" aria-hidden="true">
+              <path d="M55,4 L66,22 L86,12 L84,32 L104,36 L92,55 L104,74 L84,78 L86,98 L66,88 L55,106 L44,88 L24,98 L26,78 L6,74 L18,55 L6,36 L26,32 L24,12 L44,22 Z" fill="#269553" />
+              <text x="55" y="52" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">战绩核验</text>
+              <text x="55" y="66" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">实际流水</text>
+            </svg>
+            <h2 class="ys-stat-num">¥8,600万</h2>
+            <p class="ys-stat-label" data-i18n="stat_3">经手策展品牌在周末市集与联名快闪累计达成销售额</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Tall Sticky Problem Stage + Floating Thought Cloud + Quote Cards -->
+    <section class="ys-problem">
+      <div class="ys-wrap ys-problem-shell">
+        <div class="ys-problem-sticky">
+          <div class="ys-thought-cloud" aria-hidden="true">
+            <img src="/src/assets/images/yeshi_founder_flatlay_1797420877900.jpg" alt="" referrerpolicy="no-referrer" />
+          </div>
+          <span class="ys-eyebrow-skew" data-i18n="prob_eyebrow">真实的摆摊卡点</span>
+          <h2 class="ys-problem-title">
+            <span data-i18n="prob_a">早起备货一整天却依然</span>
+            <span class="ys-cloud-sticker" data-i18n="prob_b">无人驻足</span>
+          </h2>
+          <p class="ys-problem-copy" data-i18n="prob_copy">你并不缺好产品，也不是市集流量太差。你只缺一套系统：三米可辨的视觉锚点、让人驻足的动作钩子，与从路人到回头客的闭环动线。</p>
+        </div>
+
+        <div class="ys-quote-stream">
+          <article class="ys-quote-bubble left" data-reveal="left">
+            <h4 data-i18n="q1_t">“路人夸东西好看，但问完价就走了。”</h4>
+            <p data-i18n="q1_d">摊位缺少 ¥38–¥68 低决策门槛的入门单品梯度。</p>
+          </article>
+          <article class="ys-quote-bubble right" data-reveal="right">
+            <h4 data-i18n="q2_t">“摆了一整天市集，只加到 6 个微信。”</h4>
+            <p data-i18n="q2_d">只有收款码，没有设计顺手领走的体验券与返场钩子。</p>
+          </article>
+          <article class="ys-quote-bubble center" data-reveal="up">
+            <h4 data-i18n="q3_t">“现场布置和同行撞款，拍照拍不出来。”</h4>
+            <p data-i18n="q3_d">缺一块三米外就能看懂你是谁的立体视觉锚点招牌。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: Borderless Tilted Organic Cutout 4-Step Method Cards -->
+    <section class="ys-method" id="method">
+      <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+        <defs>
+          <clipPath id="ysClipPetal" clipPathUnits="objectBoundingBox">
+            <path d="M0.5,0.02 C0.65,0.02 0.72,0.16 0.85,0.14 C0.98,0.12 0.98,0.34 0.88,0.48 C0.99,0.62 0.96,0.84 0.82,0.86 C0.68,0.88 0.62,0.98 0.5,0.98 C0.38,0.98 0.32,0.88 0.18,0.86 C0.04,0.84 0.01,0.62 0.12,0.48 C0.02,0.34 0.02,0.12 0.15,0.14 C0.28,0.16 0.35,0.02 0.5,0.02 Z" />
+          </clipPath>
+          <clipPath id="ysClipStar" clipPathUnits="objectBoundingBox">
+            <polygon points="0.5,0.02 0.62,0.22 0.86,0.1 0.78,0.34 0.98,0.46 0.8,0.62 0.92,0.86 0.66,0.82 0.5,0.98 0.34,0.82 0.08,0.86 0.2,0.62 0.02,0.46 0.22,0.34 0.14,0.1 0.38,0.22" />
+          </clipPath>
+          <clipPath id="ysClipClover" clipPathUnits="objectBoundingBox">
+            <path d="M0.5,0.04 C0.72,0.04 0.78,0.2 0.92,0.26 C1,0.34 0.96,0.52 0.88,0.58 C0.96,0.68 0.92,0.86 0.76,0.92 C0.62,0.98 0.54,0.9 0.5,0.96 C0.46,0.9 0.38,0.98 0.24,0.92 C0.08,0.86 0.04,0.68 0.12,0.58 C0.04,0.52 0,0.34 0.08,0.26 C0.22,0.2 0.28,0.04 0.5,0.04 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+      <div class="ys-wrap">
+        <span class="ys-eyebrow-light" data-i18n="meth_eyebrow">THE FIX → 我的四步方法论</span>
+        <h2 class="ys-section-h2" data-reveal="up">
+          <span data-i18n="meth_a">野肆</span>
+          <span class="ys-cloud-sticker ys-cloud-green" data-i18n="meth_b">四步法则</span>
+        </h2>
+        <p class="ys-section-sub" data-i18n="meth_sub">不靠碰运气挑好摊位。一套经过 1,400+ 位主理人实战打磨的市集陈列与成交闭环系统，每次出摊都能直接复用。</p>
+
+        <div class="ys-method-grid">
+          <article class="ys-step-card" data-reveal="up">
+            <div class="ys-step-cutout" style="clip-path: url(#ysClipPetal);">
+              <img src="/src/assets/images/yeshi_booth_ceramic_1797420875871.jpg" alt="步骤一 摊位定位与引流款设计" referrerpolicy="no-referrer" />
+            </div>
+            <span class="ys-step-num">STEP 01</span>
+            <h3 data-i18n="m1_t">锚定记忆点</h3>
+            <p data-i18n="m1_d">提炼三米外可识别的单品主视觉，重排 3 层价格梯队让路人敢于出手。</p>
+          </article>
+
+          <article class="ys-step-card" data-reveal="up">
+            <div class="ys-step-cutout" style="clip-path: url(#ysClipClover);">
+              <img src="/src/assets/images/yeshi_booth_bakery_1797420875843.jpg" alt="步骤二 立体高差与视觉陈列" referrerpolicy="no-referrer" />
+            </div>
+            <span class="ys-step-num">STEP 02</span>
+            <h3 data-i18n="m2_t">造出立体感</h3>
+            <p data-i18n="m2_d">用高低错落的石板木箱与清晰手写牌，告别平铺地摊感，提升客单价。</p>
+          </article>
+
+          <article class="ys-step-card" data-reveal="up">
+            <div class="ys-step-cutout" style="clip-path: url(#ysClipStar);">
+              <img src="/src/assets/images/yeshi_fragrance_booth_1797420917090.jpg" alt="步骤三 互动体验与自然停步" referrerpolicy="no-referrer" />
+            </div>
+            <span class="ys-step-num">STEP 03</span>
+            <h3 data-i18n="m3_t">停步动线场</h3>
+            <p data-i18n="m3_d">设计 15 秒闻香或试吃动作钩子，让路过人群自然停下来与主理人攀谈。</p>
+          </article>
+
+          <article class="ys-step-card" data-reveal="up">
+            <div class="ys-step-cutout" style="clip-path: url(#ysClipPetal);">
+              <img src="/src/assets/images/yeshi_curator_hero_1797420875791.jpg" alt="步骤四 离场袋中私域返场" referrerpolicy="no-referrer" />
+            </div>
+            <span class="ys-step-num">STEP 04</span>
+            <h3 data-i18n="m4_t">离店再复购</h3>
+            <p data-i18n="m4_d">在购物袋与明信片植入下次团购码，把一次性路客变为全年老主顾。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: Meet Your Mentor 50/50 Split w/ Scalloped Starburst + Bottom 3-Col Credibility Hairlines -->
+    <section class="ys-mentor-split" id="mentor">
+      <svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+        <defs>
+          <clipPath id="ysStarburstClip" clipPathUnits="objectBoundingBox">
+            <path d="M0.5,0.02 C0.62,0.02 0.72,0.14 0.84,0.16 C0.96,0.18 0.98,0.34 0.94,0.48 C0.9,0.62 0.99,0.78 0.84,0.88 C0.69,0.98 0.56,0.92 0.44,0.97 C0.32,1 0.14,0.9 0.08,0.78 C0.02,0.66 0.1,0.52 0.04,0.38 C-0.02,0.24 0.12,0.08 0.28,0.06 C0.4,0.05 0.42,0.02 0.5,0.02 Z" />
+          </clipPath>
+        </defs>
+      </svg>
+      <div class="ys-mentor-photo-pane">
+        <div class="ys-mentor-stage">
+          <div class="ys-mentor-blob">
+            <img src="/src/assets/images/yeshi_mentor_portrait_1797420876247.jpg" alt="野肆主理人营导师 林屿" referrerpolicy="no-referrer" />
+          </div>
+          <span class="ys-mentor-badge ys-mb-1" data-i18n="mentor_b1">7 年城市市集策展经验</span>
+          <span class="ys-mentor-badge ys-mb-2" data-i18n="mentor_b2">190+ 场爆满快闪实操</span>
+        </div>
+      </div>
+      <div class="ys-mentor-copy-pane" data-reveal="right">
+        <div>
+          <span class="ys-eyebrow-skew" style="background:var(--badge-amber);color:#1a1915;" data-i18n="mentor_tag">认识你的市集策展教练</span>
+          <h2 class="ys-section-h2" style="margin-bottom:24px;">
+            <span style="color:#8e8679;" data-i18n="mentor_hi">你好，我是</span>
+            <span class="ys-cloud-sticker" style="background:var(--card-coral);color:#fff;" data-i18n="mentor_name">林屿</span>
+          </h2>
+          <p style="font-size:1.05rem;line-height:1.72;color:var(--ink-muted);max-width:460px;margin:0 0 28px;" data-i18n="mentor_bio">过去七年我统筹过 190 场城市独立市集与快闪店视觉落地，帮上千个手作品牌把街角两米小摊打造成排起长队的小红书打卡点。</p>
+          <button id="mentorBookBtn" class="ys-oval-cta" type="button" data-i18n="mentor_cta">预约档期沟通</button>
+        </div>
+
+        <div class="ys-mentor-stats">
+          <div>
+            <strong>7+ 年</strong>
+            <span data-i18n="ms_1">线下视觉策展</span>
+          </div>
+          <div>
+            <strong>42 城</strong>
+            <span data-i18n="ms_2">头部市集落地</span>
+          </div>
+          <div>
+            <strong>4.9 / 5</strong>
+            <span data-i18n="ms_3">600+ 学员口碑</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7a: Amber Work-With-Us Dual-Track Seamless Marquee + Green Sticker + Flagship Bento -->
+    <section class="ys-work" id="work">
+      <div class="ys-work-marquee-wrap">
+        <div class="ys-work-marquee-track" aria-hidden="true">
+          <div class="ys-work-marquee-group">
+            <span>MENTORSHIP</span>
+            <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" fill="currentColor"/></svg>
+            <span>1对1 陪跑</span>
+            <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" fill="currentColor"/></svg>
+            <span>BOOTH AUDIT</span>
+            <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" fill="currentColor"/></svg>
+            <span>POP-UP CURATION</span>
+            <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" fill="currentColor"/></svg>
+          </div>
+          <div class="ys-work-marquee-group" aria-hidden="true">
+            <span>MENTORSHIP</span>
+            <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" fill="currentColor"/></svg>
+            <span>1对1 陪跑</span>
+            <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" fill="currentColor"/></svg>
+            <span>BOOTH AUDIT</span>
+            <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" fill="currentColor"/></svg>
+            <span>POP-UP CURATION</span>
+            <svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2Z" fill="currentColor"/></svg>
+          </div>
+        </div>
+        <h2 class="ys-work-box-sticker" data-i18n="work_title">一起把摊支棱起来</h2>
+      </div>
+      <p class="ys-work-lead" data-i18n="work_lead">可以从一次单场视觉诊断开始，也可以直接开启 90 天深度陪跑。每种方案都交付能立刻出摊落地的可执行方案。</p>
+
+      <div class="ys-wrap">
+        <article class="ys-flagship-bento" data-reveal="up">
+          <svg class="ys-spots-burst" viewBox="0 0 116 116" aria-hidden="true">
+            <polygon points="58,2 71,27 98,14 86,41 114,54 88,69 100,96 71,88 58,114 45,88 16,96 28,69 2,54 30,41 18,14 45,27" fill="#f8b6cc" stroke="#1a1915" stroke-width="2" />
+            <text x="58" y="48" text-anchor="middle" fill="#1a1915" font-size="11" font-weight="900">本季仅收</text>
+            <text x="58" y="64" text-anchor="middle" fill="#1a1915" font-size="13" font-weight="900">8 席 / 季</text>
+          </svg>
+          <div class="ys-fb-left">
+            <div>
+              <span class="ys-eyebrow-skew" style="background:#f5a93d;color:#1a1915;margin-bottom:18px;" data-i18n="p3_tag">1对1 旗舰陪跑营</span>
+              <h3 class="ys-fb-title">
+                <span data-i18n="p3_title_a">90天 1对1</span><br />
+                <em data-i18n="p3_title_b">主理人陪跑</em>
+              </h3>
+              <p class="ys-fb-desc" data-i18n="p3_desc">三个月深度共创。从重构两米桌面视觉动线、三层定价结构到对接城市头部商场中庭快闪通道，全程贴身打磨。</p>
+            </div>
+            <div>
+              <button class="ys-cta-dark ys-book-trigger" style="padding:14px 28px;font-size:0.95rem;" data-plan="90天 1对1 主理人陪跑 (¥12,800)" type="button" data-i18n="p3_cta">申请本季陪跑席位</button>
+            </div>
+          </div>
+
+          <div class="ys-fb-right">
+            <div>
+              <span style="display:block;font-size:0.74rem;font-weight:800;letter-spacing:0.08em;color:#8e8679;margin-bottom:16px;">包含交付项 / WHAT'S INCLUDED</span>
+              <ul class="ys-plan-list ys-fb-list">
+                <li data-i18n="p3_1">完整搭建「摊位主陈 + 联名快闪 + 社群复购」闭环</li>
+                <li data-i18n="p3_2">每周末出摊前后实拍复盘与陈列高度微调</li>
+                <li data-i18n="p3_3">定制入门引流款与礼盒装价标物料源文件</li>
+                <li data-i18n="p3_4">优先推荐入驻沪杭深头部商场中庭艺术市集</li>
+                <li data-i18n="p3_5">工作日随时语音回复货盘、定价与话术卡点</li>
+              </ul>
+            </div>
+            <div class="ys-fb-price-row">
+              <div class="ys-plan-price" style="font-size:clamp(2.4rem,4vw,3.4rem);">¥12,800</div>
+              <span style="font-size:0.8rem;color:var(--ink-muted);text-align:right;" data-i18n="p3_split">支持 3 期分期 · 每季仅收 8 位主理人</span>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- S7b: Crisp Warm-Cream Single-Service Shelf + Deep Olive Flush Arch -->
+      <div class="ys-single-band">
+        <div class="ys-wrap">
+          <h3 class="ys-single-heading" data-i18n="single_heading">或预约单项实战服务</h3>
+
+          <div class="ys-single-grid">
+            <article class="ys-single-card" data-reveal="up">
+              <div>
+                <h4 data-i18n="p1_title">摊位视觉诊断</h4>
+                <span class="ys-single-kicker" data-i18n="p1_kick">查清路人为什么不驻足</span>
+                <p data-i18n="p1_desc">基于你现有出摊照片拆解视线盲区与动线遮挡，重排 3 档商品价标结构，并交付定制陈列落位草图。</p>
+                <div class="ys-single-chips">
+                  <span data-i18n="p1_c1">45分钟诊脉</span>
+                  <span data-i18n="p1_c2">陈列落位图</span>
+                  <span data-i18n="p1_c3">5日内交付</span>
+                </div>
+              </div>
+              <div class="ys-single-foot">
+                <strong class="ys-single-price">¥2,400</strong>
+                <button class="ys-single-link ys-book-trigger" data-plan="摊位视觉诊断 (¥2,400)" type="button" data-i18n="single_btn">预约档期 →</button>
+              </div>
+            </article>
+
+            <article class="ys-single-card" data-reveal="up">
+              <div>
+                <h4 data-i18n="p2_title">选品定价工坊</h4>
+                <span class="ys-single-kicker" data-i18n="p2_kick">90天货盘一次排清</span>
+                <p data-i18n="p2_desc">针对当季新品设计 15 秒闻香或试吃动作钩子，实操测算成本底线与满减礼盒组合模型，附返场明信片模板。</p>
+                <div class="ys-single-chips">
+                  <span data-i18n="p2_c1">60分钟共创</span>
+                  <span data-i18n="p2_c2">价签话术包</span>
+                  <span data-i18n="p2_c3">加群明信片</span>
+                </div>
+              </div>
+              <div class="ys-single-foot">
+                <strong class="ys-single-price">¥3,200</strong>
+                <button class="ys-single-link ys-book-trigger" data-plan="选品定价工坊 (¥3,200)" type="button" data-i18n="single_btn">预约档期 →</button>
+              </div>
+            </article>
+
+            <article class="ys-single-card" data-reveal="up">
+              <div>
+                <h4 data-i18n="p4_title">全案快闪策展</h4>
+                <span class="ys-single-kicker" data-i18n="p4_kick">商场中庭整店策展</span>
+                <p data-i18n="p4_desc">适合茶饮、生活方式与美术馆衍生品整店快闪。覆盖全套木作展具打样、排队打卡视觉机位与开业日摄影。</p>
+                <div class="ys-single-chips">
+                  <span data-i18n="p4_c1">整店展具</span>
+                  <span data-i18n="p4_c2">打卡机位</span>
+                  <span data-i18n="p4_c3">达人邀约</span>
+                </div>
+              </div>
+              <div class="ys-single-foot">
+                <strong class="ys-single-price" data-i18n="p4_price">按案报价</strong>
+                <button class="ys-single-link ys-book-trigger" data-plan="全案快闪策展 (定制)" type="button" data-i18n="single_btn">预约档期 →</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="ys-arch-call">
+            <div class="ys-arch-flower">
+              <img src="/src/assets/images/yeshi_founder_flatlay_1797420877900.jpg" alt="免费初诊" referrerpolicy="no-referrer" />
+            </div>
+            <h3 style="margin:0 0 8px;font-size:1.85rem;font-weight:900;" data-i18n="arch_title">不确定选哪一档？</h3>
+            <p style="margin:0 0 24px;font-size:0.92rem;opacity:0.86;" data-i18n="arch_sub">先预约一节 15 分钟免费连线摸底，听完真实诊断建议再决定。</p>
+            <button class="ys-oval-cta ys-book-trigger" data-plan="15分钟免费初诊" type="button" data-i18n="arch_cta">预约免费初诊</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8: Cobalt Sky Showcase w/ Solid Cream Proof Card + Tilted Social Frame -->
+    <section class="ys-cases" id="cases">
+      <div class="ys-wrap">
+        <div style="text-align:center;margin-bottom:68px;" data-reveal="up">
+          <h2 class="ys-section-h2" style="color:#fff;">
+            <span data-i18n="case_h2a">晒真实账单，</span>
+            <span class="ys-cloud-sticker" style="background:#e9d15e;color:#1a1915;" data-i18n="case_h2b">不画大饼</span>
+          </h2>
+        </div>
+
+        <div class="ys-case-grid">
+          <div class="ys-case-left">
+            <div class="ys-case-tabs" id="caseTabs">
+              <button class="ys-case-tab is-active" type="button" data-case="0">
+                <img src="/src/assets/images/yeshi_booth_ceramic_1797420875871.jpg" alt="陶野小筑" referrerpolicy="no-referrer" />
+                <div>
+                  <strong style="display:block;font-size:0.95rem;">@taoye.clay</strong>
+                  <span style="font-size:0.76rem;opacity:0.8;" data-i18n="c0_tag">手工陶瓷 · 杭州</span>
+                </div>
+              </button>
+              <button class="ys-case-tab" type="button" data-case="1">
+                <img src="/src/assets/images/yeshi_booth_bakery_1797420875843.jpg" alt="慢火面包社" referrerpolicy="no-referrer" />
+                <div>
+                  <strong style="display:block;font-size:0.95rem;">@manhuo.bake</strong>
+                  <span style="font-size:0.76rem;opacity:0.8;" data-i18n="c1_tag">天然酵母 · 上海</span>
+                </div>
+              </button>
+              <button class="ys-case-tab" type="button" data-case="2">
+                <img src="/src/assets/images/yeshi_fragrance_booth_1797420917090.jpg" alt="山雾香氛局" referrerpolicy="no-referrer" />
+                <div>
+                  <strong style="display:block;font-size:0.95rem;">@shanwu.scent</strong>
+                  <span style="font-size:0.76rem;opacity:0.8;" data-i18n="c2_tag">草本线香 · 成都</span>
+                </div>
+              </button>
+            </div>
+            <div class="ys-case-arrows">
+              <button id="casePrev" class="ys-circle-btn" type="button" aria-label="Previous case">←</button>
+              <button id="caseNext" class="ys-circle-btn" type="button" aria-label="Next case">→</button>
+            </div>
+          </div>
+
+          <div class="ys-case-cream" id="casePanel">
+            <div class="ys-case-ig-frame">
+              <div class="ys-case-ig-head">
+                <img id="caseAvatar" src="/src/assets/images/yeshi_booth_ceramic_1797420875871.jpg" alt="" referrerpolicy="no-referrer" />
+                <div>
+                  <strong id="caseHandle">@taoye.clay</strong>
+                  <span id="caseSubTag">手工陶瓷 · 杭州</span>
+                </div>
+              </div>
+              <img id="caseImg" class="ys-case-photo" src="/src/assets/images/yeshi_booth_ceramic_1797420875871.jpg" alt="案例展示照片" referrerpolicy="no-referrer" />
+              <div class="ys-case-ig-foot">
+                <div style="display:flex;gap:10px;align-items:center;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#eb4b2d"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1915" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1a1915" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                </div>
+                <span id="caseLikes" style="font-size:0.75rem;font-weight:700;color:#4a443a;">12,480 赞</span>
+              </div>
+            </div>
+
+            <div class="ys-case-content">
+              <div>
+                <blockquote id="caseQuote" style="margin:0 0 22px;font-family:var(--font-serif);font-size:1.42rem;line-height:1.48;font-weight:700;color:#1a1915;">
+                  “把桌面全部垫高二十公分并加上 ¥48 小杯试买区之后，三天市集营业额顶以前一整季，连买手店都主动来约寄卖。”
+                </blockquote>
+                <span id="casePill" class="ys-case-delta-pill">单场 1.2K → 4.8W 曝光</span>
+              </div>
+
+              <div class="ys-case-kpis">
+                <div><span data-i18n="kpi_a">打卡曝光</span><strong id="kpiA">38.4万</strong></div>
+                <div><span data-i18n="kpi_b">社群沉淀</span><strong id="kpiB">+412%</strong></div>
+                <div><span data-i18n="kpi_c">周末成交</span><strong id="kpiC">¥46,800</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S9: Dual-Group Continuous Horizontal DM Conversation Marquee + S10 Pine Grid Lead Magnet -->
+    <section class="ys-dms">
+      <div class="ys-wrap">
+        <div class="ys-dm-title-row" data-reveal="up">
+          <h2 class="ys-section-h2" style="margin:0;">
+            <span data-i18n="dm_a">来自摊主群的</span>
+            <span class="ys-cloud-sticker" style="background:var(--card-coral);color:#fff;" data-i18n="dm_b">深夜捷报</span>
+          </h2>
+          <svg class="ys-dm-burst" viewBox="0 0 116 116" aria-hidden="true">
+            <path d="M58,4 C71,4 79,15 90,19 C101,23 110,34 110,49 C110,61 103,72 96,84 C87,97 71,108 58,108 C45,108 29,97 20,84 C13,72 6,61 6,49 C6,34 15,23 26,19 C37,15 45,4 58,4 Z" fill="#e7cf61" stroke="#1a1915" stroke-width="2" />
+            <text x="58" y="48" text-anchor="middle" fill="#1a1915" font-size="14" font-weight="900">600+</text>
+            <text x="58" y="64" text-anchor="middle" fill="#1a1915" font-size="10" font-weight="700">真实复盘</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ys-dm-rail">
+        <div class="ys-dm-track">
+          <div class="ys-dm-group">
+            <article class="ys-dm-card">
+              <div class="ys-dm-head">
+                <img src="/src/assets/images/yeshi_booth_ceramic_1797420875871.jpg" alt="陶野" referrerpolicy="no-referrer" />
+                <div><strong>@taoye.clay</strong><span data-i18n="dm_live">刚刚在线</span></div>
+              </div>
+              <div class="ys-msg-in" data-i18n="dm1_1">救命！下午两点前 40 只小茶碗全空了 😭</div>
+              <div class="ys-msg-in" data-i18n="dm1_2">按你教的把试饮体验壶挪到桌角右侧，停步率翻倍！</div>
+              <div class="ys-msg-out" data-i18n="dm1_3">快把加群牌摆到台面正中，今天晚上直接开下批预售！</div>
+            </article>
+
+            <article class="ys-dm-card">
+              <div class="ys-dm-head">
+                <img src="/src/assets/images/yeshi_booth_bakery_1797420875843.jpg" alt="慢火" referrerpolicy="no-referrer" />
+                <div><strong>@manhuo.bake</strong><span data-i18n="dm_live">刚刚在线</span></div>
+              </div>
+              <div class="ys-msg-in" data-i18n="dm2_1">终于不用对着收摊剩下的面包发愁了 👍</div>
+              <div class="ys-msg-in" data-i18n="dm2_2">下午五点后的两件组合立减策略太顺滑了。</div>
+              <div class="ys-msg-out" data-i18n="dm2_3">这就是陈列和价格梯度合体的威力，继续保持！</div>
+            </article>
+
+            <article class="ys-dm-card">
+              <div class="ys-dm-head">
+                <img src="/src/assets/images/yeshi_fragrance_booth_1797420917090.jpg" alt="山雾" referrerpolicy="no-referrer" />
+                <div><strong>@shanwu.scent</strong><span data-i18n="dm_live">刚刚在线</span></div>
+              </div>
+              <div class="ys-msg-in" data-i18n="dm3_1">刚拿下公园艺术节 3 天特邀大摊位！</div>
+              <div class="ys-msg-in" data-i18n="dm3_2">策展方点名喜欢我们那套原木+牛皮纸陈列提案。</div>
+              <div class="ys-msg-out" data-i18n="dm3_3">下次合作报价记得大胆往上抬三成，完全值得 ❤️</div>
+            </article>
+
+            <article class="ys-dm-card">
+              <div class="ys-dm-head">
+                <img src="/src/assets/images/yeshi_curator_hero_1797420875791.jpg" alt="拾木" referrerpolicy="no-referrer" />
+                <div><strong>@shimu.wood</strong><span data-i18n="dm_live">刚刚在线</span></div>
+              </div>
+              <div class="ys-msg-in" data-i18n="dm4_1">第一次两天周末营收破两万六 🤯</div>
+              <div class="ys-msg-in" data-i18n="dm4_2">那两层错落的原木展示台太出片了，全是回头问的。</div>
+              <div class="ys-msg-out" data-i18n="dm4_3">把这套布陈直接锁定为标准出摊模版！</div>
+            </article>
+          </div>
+
+          <div class="ys-dm-group" aria-hidden="true">
+            <article class="ys-dm-card">
+              <div class="ys-dm-head">
+                <img src="/src/assets/images/yeshi_booth_ceramic_1797420875871.jpg" alt="" referrerpolicy="no-referrer" />
+                <div><strong>@taoye.clay</strong><span>刚刚在线</span></div>
+              </div>
+              <div class="ys-msg-in">救命！下午两点前 40 只小茶碗全空了 😭</div>
+              <div class="ys-msg-in">按你教的把试饮体验壶挪到桌角右侧，停步率翻倍！</div>
+              <div class="ys-msg-out">快把加群牌摆到台面正中，今天晚上直接开下批预售！</div>
+            </article>
+
+            <article class="ys-dm-card">
+              <div class="ys-dm-head">
+                <img src="/src/assets/images/yeshi_booth_bakery_1797420875843.jpg" alt="" referrerpolicy="no-referrer" />
+                <div><strong>@manhuo.bake</strong><span>刚刚在线</span></div>
+              </div>
+              <div class="ys-msg-in">终于不用对着收摊剩下的面包发愁了 👍</div>
+              <div class="ys-msg-in">下午五点后的两件组合立减策略太顺滑了。</div>
+              <div class="ys-msg-out">这就是陈列和价格梯度合体的威力，继续保持！</div>
+            </article>
+
+            <article class="ys-dm-card">
+              <div class="ys-dm-head">
+                <img src="/src/assets/images/yeshi_fragrance_booth_1797420917090.jpg" alt="" referrerpolicy="no-referrer" />
+                <div><strong>@shanwu.scent</strong><span>刚刚在线</span></div>
+              </div>
+              <div class="ys-msg-in">刚拿下公园艺术节 3 天特邀大摊位！</div>
+              <div class="ys-msg-in">策展方点名喜欢我们那套原木+牛皮纸陈列提案。</div>
+              <div class="ys-msg-out">下次合作报价记得大胆往上抬三成，完全值得 ❤️</div>
+            </article>
+
+            <article class="ys-dm-card">
+              <div class="ys-dm-head">
+                <img src="/src/assets/images/yeshi_curator_hero_1797420875791.jpg" alt="" referrerpolicy="no-referrer" />
+                <div><strong>@shimu.wood</strong><span>刚刚在线</span></div>
+              </div>
+              <div class="ys-msg-in">第一次两天周末营收破两万六 🤯</div>
+              <div class="ys-msg-in">那两层错落的原木展示台太出片了，全是回头问的。</div>
+              <div class="ys-msg-out">把这套布陈直接锁定为标准出摊模版！</div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="ys-wrap" id="lead">
+        <!-- S10: Forest Pine Grid Lead Magnet w/ Multi-Card Collage & Starburst -->
+        <div class="ys-lead-box" style="margin-top:96px;" data-reveal="up">
+          <div>
+            <span class="ys-plan-tag" style="background:#eb4b2d;color:#fff;border:none;margin-bottom:16px;" data-i18n="lead_tag">免费领实战模板</span>
+            <h2 class="ys-section-h2" style="color:#fff;margin-bottom:14px;" data-i18n="lead_h2">《50 套线下市集高转化陈列指南》</h2>
+            <p style="margin:0;opacity:0.9;font-size:0.96rem;" data-i18n="lead_p">包含两米摊位 1:1 尺寸落位图、入门引流价标贴纸包与小红书现场打卡机位攻略。</p>
+            <form class="ys-lead-form" id="leadForm">
+              <input id="leadEmail" type="email" required placeholder="输入邮箱地址接收 PDF" data-i18n-placeholder="lead_ph" />
+              <button type="submit" data-i18n="lead_btn">免费发送</button>
+            </form>
+            <p id="leadMsg" style="margin:10px 0 0;font-size:0.82rem;color:#c9e47c;font-weight:700;"></p>
+          </div>
+          <div class="ys-lead-collage">
+            <img class="ys-lead-photo ys-lp-1" src="/src/assets/images/yeshi_founder_flatlay_1797420877900.jpg" alt="陈列指南内页样张" referrerpolicy="no-referrer" />
+            <img class="ys-lead-photo ys-lp-2" src="/src/assets/images/yeshi_booth_ceramic_1797420875871.jpg" alt="" referrerpolicy="no-referrer" />
+            <img class="ys-lead-photo ys-lp-3" src="/src/assets/images/yeshi_booth_bakery_1797420875843.jpg" alt="" referrerpolicy="no-referrer" />
+            <svg class="ys-lead-burst" viewBox="0 0 116 116" aria-hidden="true">
+              <polygon points="58,2 71,27 98,14 86,41 114,54 88,69 100,96 71,88 58,114 45,88 16,96 28,69 2,54 30,41 18,14 45,27" fill="#faf3e8" />
+              <text x="58" y="50" text-anchor="middle" fill="#eb4b2d" font-size="13" font-weight="900">1.2万+</text>
+              <text x="58" y="66" text-anchor="middle" fill="#1a1915" font-size="10" font-weight="800">主理人下载</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S11: Clean Hairline FAQs Accordion -->
+    <section class="ys-faq" id="faq">
+      <div class="ys-wrap">
+        <h2 class="ys-section-h2" style="text-align:center;margin-bottom:52px;" data-i18n="faq_h2">常见疑问 FAQS</h2>
+        <div class="ys-faq-list" id="faqList">
+          <div class="ys-faq-item is-open">
+            <button class="ys-faq-q" type="button">
+              <span data-i18n="f1_q">我才刚起步摆摊、还没有实体店能报名吗？</span>
+              <span class="ys-faq-icon">×</span>
+            </button>
+            <div class="ys-faq-a" data-i18n="f1_a">完全可以。超过七成学员在入营前月流水不足五千元。只要你有一组稳定的手作品或风味产品，我们就能帮你从零跑通线下变现模型。</div>
+          </div>
+          <div class="ys-faq-item">
+            <button class="ys-faq-q" type="button">
+              <span data-i18n="f2_q">1v1 陪跑和普通录播审美课有什么区别？</span>
+              <span class="ys-faq-icon">+</span>
+            </button>
+            <div class="ys-faq-a" data-i18n="f2_a">我们不发泛泛而谈的视频PPT。导师会直接按你下一次市集的真实摊位尺寸、灯具色温与货物清单出落地平面图，并在出摊当晚一对一复盘账单。</div>
+          </div>
+          <div class="ys-faq-item">
+            <button class="ys-faq-q" type="button">
+              <span data-i18n="f3_q">非北上广深城市也适合参与吗？</span>
+              <span class="ys-faq-icon">+</span>
+            </button>
+            <div class="ys-faq-a" data-i18n="f3_a">我们的 1,400+ 位主理人分布在成都、杭州、长沙、厦门等 42 座城市。陈列底层逻辑和低成本搭建方案不挑城市规模。</div>
+          </div>
+          <div class="ys-faq-item">
+            <button class="ys-faq-q" type="button">
+              <span data-i18n="f4_q">如果不擅长面对面推销怎么办？</span>
+              <span class="ys-faq-icon">+</span>
+            </button>
+            <div class="ys-faq-a" data-i18n="f4_a">高转化摊位靠视觉锚点与清晰手写牌自己说话，配合 15 秒闻香或试吃动作钩子，完全不用尴尬尬聊推销。</div>
+          </div>
+        </div>
+        <p style="text-align:center;margin:28px 0 0;font-size:0.88rem;color:var(--ink-muted);">还有更多问题？欢迎小红书私信 <span style="color:var(--bg-persimmon);font-weight:700;">@野肆开摊</span>，当日回复。</p>
+      </div>
+    </section>
+
+    <!-- S12: Borderless Journal Grid -->
+    <section class="ys-blog" id="blog">
+      <div class="ys-wrap">
+        <div class="ys-blog-head">
+          <h2 class="ys-section-h2" style="margin:0;">
+            <span data-i18n="blog_a">每周免费</span>
+            <span class="ys-cloud-sticker" style="background:var(--badge-pink);" data-i18n="blog_b">实战手记</span>
+          </h2>
+          <button class="ys-oval-cta ys-book-trigger" style="background:#e7cf61;color:#1a1915;" data-plan="订阅每周实战手记" type="button" data-i18n="blog_all">查看全部手记</button>
+        </div>
+
+        <div class="ys-blog-grid">
+          <article class="ys-blog-feat ys-article-card" data-article="0">
+            <div class="ys-blog-img-wrap">
+              <span class="ys-feat-ribbon">FEATURED POST</span>
+              <img src="/src/assets/images/yeshi_booth_ceramic_1797420875871.jpg" alt="三秒抓人眼球的立体摊位法则" referrerpolicy="no-referrer" />
+            </div>
+            <div style="padding:26px;">
+              <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-soft);">陈列动线 · 7分钟阅读</span>
+              <h3 style="margin:8px 0 0;font-size:1.38rem;font-weight:900;" data-i18n="b0_t">黄金三秒原则：为什么 80% 的路人看完你摊位桌面扭头就走？</h3>
+            </div>
+          </article>
+
+          <div class="ys-blog-mini-stack">
+            <article class="ys-blog-mini ys-article-card" data-article="1">
+              <img src="/src/assets/images/yeshi_booth_bakery_1797420875843.jpg" alt="市集私域拉新文案" referrerpolicy="no-referrer" />
+              <div style="padding:20px;">
+                <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-soft);">私域转化 · 5分钟阅读</span>
+                <h3 style="margin:6px 0 0;font-size:1.05rem;font-weight:900;" data-i18n="b1_t">不用硬推二维码：让顾客主动扫码加群的三张小卡片</h3>
+              </div>
+            </article>
+            <article class="ys-blog-mini ys-article-card" data-article="2">
+              <img src="/src/assets/images/yeshi_fragrance_booth_1797420917090.jpg" alt="快闪摊位定价阶梯" referrerpolicy="no-referrer" />
+              <div style="padding:20px;">
+                <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-soft);">货盘定价 · 6分钟阅读</span>
+                <h3 style="margin:6px 0 0;font-size:1.05rem;font-weight:900;" data-i18n="b2_t">如何在两米桌面上排布「百元内引流品 + 高利润主推款」</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S13 & S14: Wavy Nocturne CTA + Cream Footer Box + Monumental Bottom-Bleed Wordmark -->
+    <section class="ys-finale">
+      <div class="ys-finale-wave" aria-hidden="true">
+        <svg viewBox="0 0 1440 72" preserveAspectRatio="none">
+          <path d="M0,0 L1440,0 L1440,36 C1120,74 720,4 360,48 C180,68 70,52 0,34 Z" fill="#faf3e8"/>
+        </svg>
+      </div>
+      <div class="ys-wrap ys-finale-cta">
+        <span class="ys-eyebrow-skew" style="background:#b78c93;color:#1a1915;margin-bottom:18px;" data-i18n="fin_badge">本月开放预约 · 剩余 4 席</span>
+        <div class="ys-finale-head-wrap">
+          <svg class="ys-finale-burst" viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M60,4 C74,4 82,16 94,20 C106,24 114,36 114,52 C114,66 106,76 98,90 C88,104 74,114 60,114 C46,114 32,104 22,90 C14,76 6,66 6,52 C6,36 14,24 26,20 C38,16 46,4 60,4 Z" fill="#269553" />
+            <text x="60" y="50" text-anchor="middle" fill="#ffae46" font-size="11" font-weight="900">15分钟</text>
+            <text x="60" y="66" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">免费初诊</text>
+          </svg>
+          <h2 class="ys-section-h2" style="color:rgba(250,243,232,0.52);margin-bottom:28px;" data-i18n="fin_h2">准备好让下一场市集排起长队吗？</h2>
+        </div>
+        <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
+          <button class="ys-oval-cta ys-book-trigger" data-plan="预约下场摊位诊断" type="button" data-i18n="fin_cta1">预约 1v1 档期</button>
+          <button class="ys-oval-cta ys-book-trigger" style="background:#f6efe2;color:#1a1915;" data-plan="申请90天陪跑营" type="button" data-i18n="fin_cta2">申请陪跑席位</button>
+        </div>
+      </div>
+
+      <footer class="ys-wrap ys-footer-box">
+        <div class="ys-footer-cols">
+          <div>
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+              <span class="ys-brand-mark">野</span>
+              <strong>野肆主理人营</strong>
+            </div>
+            <p style="font-size:0.84rem;color:var(--ink-muted);max-width:240px;margin:0;" data-i18n="ft_bio">专注线下市集视觉策展、摊位定价结构与独立品牌社群复购体系落地。</p>
+          </div>
+          <div>
+            <strong style="display:block;margin-bottom:12px;font-size:0.88rem;" data-i18n="ft_c1">项目导航</strong>
+            <div style="display:grid;gap:8px;font-size:0.84rem;color:var(--ink-muted);">
+              <a href="#method">四步法则</a>
+              <a href="#work">合作方案</a>
+              <a href="#cases">真实案例</a>
+              <a href="#faq">常见问答</a>
+            </div>
+          </div>
+          <div>
+            <strong style="display:block;margin-bottom:12px;font-size:0.88rem;" data-i18n="ft_c2">城市驻点</strong>
+            <div style="display:grid;gap:8px;font-size:0.84rem;color:var(--ink-muted);">
+              <span>上海 · 安福路实验室</span>
+              <span>杭州 · 天目里市集组</span>
+              <span>成都 · 玉林街区工作坊</span>
+            </div>
+          </div>
+          <div>
+            <strong style="display:block;margin-bottom:12px;font-size:0.88rem;" data-i18n="ft_c3">联络方式</strong>
+            <div style="display:grid;gap:8px;font-size:0.84rem;color:var(--ink-muted);">
+              <span>hello@yeshi-camp.cn</span>
+              <span>小红书 @野肆开摊</span>
+            </div>
+          </div>
+          <div class="ys-stamp-seal">
+            <div>CERTIFIED<br />市集策展教练<br />since 2021</div>
+          </div>
+        </div>
+        <div class="ys-footer-legal">
+          <span>© 2026 野肆主理人营 YEAH! CAMP</span>
+          <span>Made loud across 42 cities</span>
+          <span>隐私政策 · 服务条款</span>
+        </div>
+      </footer>
+
+      <div class="ys-footer-bleed-wordmark" aria-hidden="true">YEAH! CAMP</div>
+    </section>
+  </main>
+
+  <!-- Interactive Modal (Booking / Journal Reader) -->
+  <div id="ysModal" class="ys-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="ys-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 id="modalTitle" style="margin:0;font-size:1.35rem;font-weight:900;">预约摊位诊断</h3>
+        <button id="closeModal" class="ys-circle-btn" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

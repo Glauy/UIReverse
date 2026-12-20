@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — YINGJIE 2026 · 共父容器累计粘性卡片堆叠 × 长画幅剧照 × 编码票根条码</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&family=Noto+Sans+SC:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root { --bg: #0a0a0a; --ink: #f4f4f1; --muted: #9a9aa2; --tungsten: #e5a93c; --line: rgba(255,255,255,0.1); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow-x: clip; background: var(--bg); color: var(--ink); font-family: 'Inter', 'Noto Sans SC', sans-serif; -webkit-font-smoothing: antialiased; }
+    .wrap { min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; }
+    .bar {
+      position: sticky; top: 0; z-index: 20;
+      display: grid; grid-template-columns: 1.05fr 1fr 1.15fr; gap: 28px; padding: 14px clamp(20px, 3vw, 40px);
+      background: var(--bg); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.14em;
+    }
+    .rows {
+      position: relative; display: flex; flex-direction: column; gap: 48px;
+      padding: 0 clamp(20px, 3vw, 40px) 140px;
+    }
+    .row {
+      position: sticky; top: 44px; background: var(--bg);
+      display: grid; grid-template-columns: 1.05fr 1fr 1.15fr; gap: 28px; padding: 24px 0 28px;
+      border-top: 1px solid var(--line); align-items: start; transform-origin: center top;
+      transition: opacity 0.12s linear, transform 0.12s linear;
+    }
+    .row h3 { font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif; font-size: clamp(1.35rem, 2.4vw, 2.1rem); font-weight: 400; margin-bottom: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span { padding: 4px 9px; background: #1c1c20; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #b4b4bc; }
+    .desc { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; line-height: 1.6; }
+    .add { padding: 8px 16px; background: #f4f4f1; color: #0a0a0a; border: 0; font-size: 12.5px; font-weight: 500; cursor: pointer; }
+    .add:hover { background: var(--tungsten); }
+    .stills { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stills img { width: 100%; aspect-ratio: 4/4.6; object-fit: cover; }
+    .stub {
+      padding: 16px clamp(20px, 3vw, 40px); background: #101012; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted);
+    }
+    .stub strong { color: var(--tungsten); }
+    @media (max-width: 780px) {
+      .bar { display: none; }
+      .rows { gap: 20px; padding-bottom: 40px; }
+      .row { position: static; grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="bar">
+      <span>PASSES · 向下滚动触发卡片依次叠压</span><span>INCLUSIONS</span><span></span>
+    </div>
+    <div class="rows" id="rows">
+      <div class="row" style="z-index: 1;">
+        <div>
+          <h3>单日观影通票</h3>
+          <div class="tags"><span>任选 1 日</span><span>最多 3 场</span><span>支持转赠</span></div>
+        </div>
+        <div>
+          <p class="desc">五座展映厅任选 3 场常规划座，赠第 07 届折页排片手册。</p>
+          <button type="button" class="add" data-price="180" data-name="单日观影通票">¥180 起 &middot; 加入购票袋</button>
+        </div>
+        <div class="stills">
+          <img src="/src/assets/images/yingjie_crimson_still_1797549810224.jpg" alt="红霓虹巷" referrerpolicy="no-referrer" />
+          <img src="/src/assets/images/yingjie_cobalt_still_1797549827854.jpg" alt="白岸阶梯" referrerpolicy="no-referrer" />
+        </div>
+      </div>
+
+      <div class="row" style="z-index: 2;">
+        <div>
+          <h3>三日全展通行证</h3>
+          <div class="tags"><span>含油罐 8.1 声场</span><span>优先入场</span><span>编号挂绳</span></div>
+        </div>
+        <div>
+          <p class="desc">打通 9 场长片首映与西岸油罐穹顶夜场演出的主力通行证。</p>
+          <button type="button" class="add" data-price="460" data-name="三日全展通行证">¥460 起 &middot; 加入购票袋</button>
+        </div>
+        <div class="stills">
+          <img src="/src/assets/images/yingjie_tank_hall_1797549809519.jpg" alt="西岸油罐" referrerpolicy="no-referrer" />
+          <img src="/src/assets/images/yingjie_projection_reel_1797549807760.jpg" alt="35mm放映" referrerpolicy="no-referrer" />
+        </div>
+      </div>
+
+      <div class="row" style="z-index: 3;">
+        <div>
+          <h3>开幕夜 35mm 专享</h3>
+          <div class="tags"><span>12.19 首映</span><span>主创长谈</span><span>余 19 席</span></div>
+        </div>
+        <div>
+          <p class="desc">含 35mm 拷贝开幕式中央席位及官方限量实片切片书签盒。</p>
+          <button type="button" class="add" data-price="680" data-name="开幕夜 35mm 专享">¥680 起 &middot; 加入购票袋</button>
+        </div>
+        <div class="stills">
+          <img src="/src/assets/images/yingjie_projection_reel_1797549807760.jpg" alt="胶片机房" referrerpolicy="no-referrer" />
+          <img src="/src/assets/images/yingjie_monochrome_auditorium_1797549810198.jpg" alt="银盐映厅" referrerpolicy="no-referrer" />
+        </div>
+      </div>
+    </div>
+
+    <div class="stub">
+      <span>&copy;&reg;07 &middot; DECEMBER 2026</span>
+      <svg width="96" height="24" viewBox="0 0 96 24" fill="currentColor" aria-hidden="true">
+        <rect x="0" y="1" width="3" height="22"/><rect x="5" y="1" width="1" height="22"/><rect x="9" y="1" width="4" height="22"/>
+        <rect x="16" y="1" width="2" height="22"/><rect x="21" y="1" width="5" height="22"/><rect x="29" y="1" width="2" height="22"/>
+        <rect x="34" y="1" width="4" height="22"/><rect x="41" y="1" width="2" height="22"/><rect x="46" y="1" width="5" height="22"/>
+        <rect x="54" y="1" width="1" height="22"/><rect x="58" y="1" width="3" height="22"/><rect x="64" y="1" width="4" height="22"/>
+        <rect x="71" y="1" width="2" height="22"/><rect x="76" y="1" width="5" height="22"/><rect x="84" y="1" width="2" height="22"/>
+      </svg>
+      <span id="stubStatus" aria-live="polite">当前选票：<strong>0 席 &middot; ¥0</strong></span>
+    </div>
+  </div>
+  <script>
+    let qty = 0, total = 0;
+    const status = document.getElementById('stubStatus');
+    document.querySelectorAll('.add').forEach((b) => {
+      b.addEventListener('click', () => {
+        qty += 1;
+        total += Number(b.getAttribute('data-price'));
+        status.innerHTML = `已入袋：${b.getAttribute('data-name')} &middot; <strong>共 ${qty} 席 / ¥${total}</strong>`;
+      });
+    });
+    const rows = Array.from(document.querySelectorAll('.row'));
+    function updateDeck() {
+      if (window.innerWidth <= 780) return;
+      const rects = rows.map((r) => r.getBoundingClientRect());
+      rows.forEach((row, i) => {
+        const next = rects[i + 1];
+        if (!next) { row.style.opacity = '1'; row.style.transform = 'scale(1)'; return; }
+        const ratio = Math.min(1, Math.max(0, 1 - (next.top - rects[i].top) / Math.max(220, rects[i].height)));
+        row.style.opacity = (1 - ratio * 0.85).toFixed(3);
+        row.style.transform = `scale(${(1 - ratio * 0.024).toFixed(4)})`;
+      });
+    }
+    window.addEventListener('scroll', () => requestAnimationFrame(updateDeck), { passive: true });
+    updateDeck();
+  </script>
+</body>
+</html>

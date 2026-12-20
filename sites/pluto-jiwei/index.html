@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JIWEI 极微人机 — 智能座舱与低空航电工业交互设计事务所</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S1: Crosshair-Divided Obsidian Hero -->
+  <header class="jw-hero is-motion-on" id="hero">
+    <div class="jw-hero-bg">
+      <img src="/src/assets/images/jiwei_cockpit_hero_1797079122123.jpg" alt="新能源飞行器全景暗调航电座舱与实体精密旋钮中控台" referrerpolicy="no-referrer" />
+    </div>
+    <div class="jw-cross-v" aria-hidden="true"></div>
+    <div class="jw-cross-h" aria-hidden="true"></div>
+
+    <div class="jw-hero-tl">
+      <div class="jw-wordmark">
+        <span>JIWEI</span>
+        <span class="jw-wordmark-zh" data-i18n="brandSub">极微人机</span>
+      </div>
+      <p class="jw-hero-sub" data-i18n="heroLead">
+        极微人机致力于将航电人因工程、零误触实体旋钮阻尼与全液晶座舱系统融为一体，协助出行硬件品牌打造兼具直觉与克制的旗舰驾驶席。
+      </p>
+    </div>
+
+    <div class="jw-hero-tr">
+      <nav class="jw-nav-links" aria-label="Primary Navigation">
+        <a href="#hero" class="is-active" data-i18n="navHome">首页</a>
+        <a href="#about" data-i18n="navAbout">关于</a>
+        <a href="#works" data-i18n="navWorks">案例</a>
+        <a href="#blogs" data-i18n="navJournal">洞察</a>
+      </nav>
+      <div class="jw-top-actions">
+        <button type="button" class="jw-lang-btn" id="langToggle" aria-label="Switch Language">EN</button>
+        <a href="#contact" class="jw-cta-cream" data-i18n="navContact">联系合作</a>
+      </div>
+    </div>
+
+    <div class="jw-hero-bl">
+      <button type="button" class="jw-pause-pill" id="heroMotionBtn">
+        <span id="heroMotionIcon">II</span>
+        <span data-i18n="pauseMotion">暂停动态</span>
+      </button>
+    </div>
+
+    <div class="jw-hero-br">
+      <div class="jw-featured-wrap">
+        <div class="jw-featured-tag" data-i18n="featuredLabel">Featured · 本季精选项目</div>
+        <button type="button" class="jw-glass-card" id="heroFeaturedBtn">
+          <div class="jw-glass-thumb">
+            <img src="/src/assets/images/jiwei_evtol_console_1797079123078.jpg" alt="天穹 S800 双发低空飞行器座舱" referrerpolicy="no-referrer" />
+          </div>
+          <div class="jw-glass-info">
+            <div>
+              <h3 data-i18n="featTitle">天穹 S800 航电座舱</h3>
+              <p data-i18n="featDesc">专为低空载人飞行器设计的暗光零反射全向 HUD 与冗余触觉操纵台。</p>
+            </div>
+            <span class="jw-glass-link" data-i18n="featAction">查看项目详档 →</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- S2: Cream Manifesto + Orbital Globe Divider + 2-Col Story -->
+    <section class="jw-manifesto" id="about">
+      <div class="jw-container">
+        <h1 class="jw-manifesto-title" data-i18n="manifestoTitle">
+          以精密工业手感与可靠人因数据，驱动下一代人机座舱交互跃迁。
+        </h1>
+
+        <div class="jw-orbital-divider">
+          <span data-i18n="estLabel">Est.</span>
+          <div class="jw-orbital-line"></div>
+          <div class="jw-orbital-globe" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="12" r="9"></circle>
+              <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+            </svg>
+          </div>
+          <div class="jw-orbital-line"></div>
+          <span>2026</span>
+        </div>
+
+        <div class="jw-story-grid">
+          <div class="jw-eyebrow-mono" data-i18n="aboutEyebrow">关于极微人机</div>
+          <div>
+            <p class="jw-story-copy" data-i18n="aboutBody">
+              极微人机于 2026 年在杭州与慕尼黑两地设立人因实验室，汇聚资深汽车 HMI 架构师、数控铝合金 CNC 结构工程师与嵌入式实时图形程序员。我们从概念草图起便直接接入真机台架，让每一次盲操、旋钮刻度与屏幕响应都恰如其分。
+            </p>
+            <a href="#services" class="jw-btn-dark" style="text-decoration:none" data-i18n="aboutCta">探索全链路服务 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: 2-Col Editorial Works Grid (matching Pluto's asymmetric 2-col cadence) -->
+    <section class="jw-works" id="works">
+      <div class="jw-container">
+        <div class="jw-works-header">
+          <h2 class="jw-section-heading" style="margin-bottom:0">
+            <span data-i18n="worksHeadingWord">精选案例</span><sup class="jw-sup-count">(6)</sup>
+          </h2>
+          <a href="#contact" class="jw-view-all-mono" data-i18n="viewAllWorks">预约全案评审册 →</a>
+        </div>
+
+        <div class="jw-works-grid">
+          <!-- Row 1 Left: Wide 4:3 -->
+          <button type="button" class="jw-work-card is-r1-left" data-work-id="0">
+            <div class="jw-work-media">
+              <img src="/src/assets/images/jiwei_evtol_console_1797079123078.jpg" alt="天穹 S800 低空飞行器座舱" referrerpolicy="no-referrer" />
+            </div>
+            <div class="jw-work-meta">
+              <h3><span data-i18n="w0Title">天穹 S800 eVTOL</span></h3>
+              <ul class="jw-work-bullets">
+                <li>HMI 架构设计</li>
+                <li>俯仰摇杆阻尼</li>
+              </ul>
+            </div>
+          </button>
+
+          <!-- Row 1 Right: Tall 4:5 with top-right Ongoing badge -->
+          <button type="button" class="jw-work-card is-r1-right" data-work-id="1">
+            <div class="jw-work-media">
+              <img src="/src/assets/images/jiwei_rotary_knob_1797079144159.jpg" alt="零界智驾旋钮编码器" referrerpolicy="no-referrer" />
+              <span class="jw-ongoing-badge" data-i18n="ongoingBadge">量产交付中</span>
+            </div>
+            <div class="jw-work-meta">
+              <h3><span data-i18n="w1Title">零界 L9 盲操旋钮</span></h3>
+              <ul class="jw-work-bullets">
+                <li>磁阻阻尼调校</li>
+                <li>微屏幕同步环</li>
+                <li>CNC 阳极工艺</li>
+              </ul>
+            </div>
+          </button>
+
+          <!-- Row 2 Left: Dark landscape schematic card with top-right Ongoing badge -->
+          <button type="button" class="jw-work-card is-r2-left" data-work-id="2">
+            <div class="jw-work-media">
+              <img src="/src/assets/images/syntax_lidar_canopy_1796784102587.jpg" alt="境野全地形雷达仪表系统" referrerpolicy="no-referrer" />
+              <span class="jw-ongoing-badge" data-i18n="ongoingBadge">量产交付中</span>
+            </div>
+            <div class="jw-work-meta">
+              <h3><span data-i18n="w2Title">境野 G7 全地形仪盘</span></h3>
+              <ul class="jw-work-bullets">
+                <li>激光雷达融合</li>
+                <li>零延迟三维视效</li>
+              </ul>
+            </div>
+          </button>
+
+          <!-- Row 2 Right: 1:1 / 5:4 square editorial block -->
+          <button type="button" class="jw-work-card is-r2-right" data-work-id="3">
+            <div class="jw-work-media">
+              <img src="/src/assets/images/echogrid_spectral_hardware_1796929662249.jpg" alt="澜海游艇主动声学站" referrerpolicy="no-referrer" />
+            </div>
+            <div class="jw-work-meta">
+              <h3><span data-i18n="w3Title">澜海游艇声学中控</span></h3>
+              <ul class="jw-work-bullets">
+                <li>IP67 防水推子</li>
+                <li>夜间红光模式</li>
+              </ul>
+            </div>
+          </button>
+
+          <!-- Row 3 Left: Tall 5:6 -->
+          <button type="button" class="jw-work-card is-r3-left" data-work-id="4">
+            <div class="jw-work-media">
+              <img src="/src/assets/images/vestige_monocular_stone_1796784103109.jpg" alt="远眸手持微光测距热像仪" referrerpolicy="no-referrer" />
+            </div>
+            <div class="jw-work-meta">
+              <h3><span data-i18n="w4Title">远眸工业热像观瞄镜</span></h3>
+              <ul class="jw-work-bullets">
+                <li>钛合金壳体 ID</li>
+                <li>目镜叠层 HUD</li>
+                <li>防寒手套盲操</li>
+              </ul>
+            </div>
+          </button>
+
+          <!-- Row 3 Right: Wide 16:10 -->
+          <button type="button" class="jw-work-card is-r3-right" data-work-id="5">
+            <div class="jw-work-media">
+              <img src="/src/assets/images/heliostat_dc_substation_1796807640841.jpg" alt="清能 800V 超充主控" referrerpolicy="no-referrer" />
+            </div>
+            <div class="jw-work-meta">
+              <h3><span data-i18n="w5Title">清能 800V 超充调度端</span></h3>
+              <ul class="jw-work-bullets">
+                <li>4000nits 强光屏</li>
+                <li>功率热力监测</li>
+              </ul>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Wide Atmospheric Motion Plate + 3 Principles -->
+    <section class="jw-choose">
+      <div class="jw-container">
+        <h2 class="jw-section-heading" style="text-align:center" data-i18n="chooseTitle">客户为何笃信我们</h2>
+        <p class="jw-choose-sub" data-i18n="chooseSub">
+          整车与硬科技团队选择极微人机，因为我们从不堆砌华而不实的渲染动画——每一次交付都能直接进厂开模并在实车台架上零卡顿运行。
+        </p>
+
+        <div class="jw-plate-box is-motion-on" id="choosePlate">
+          <img src="/src/assets/images/bathys_titanium_sphere_1796807639498.jpg" alt="高精度钛合金航电耐压舱结构实拍" referrerpolicy="no-referrer" />
+          <div class="jw-plate-controls">
+            <button type="button" class="jw-pause-pill" id="plateMotionBtn">
+              <span id="plateMotionIcon">II</span>
+              <span data-i18n="pauseMotion">暂停动态</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="jw-principles-grid">
+          <div class="jw-principle-item">
+            <div class="jw-principle-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="4" y="4" width="16" height="16" rx="3"></rect>
+                <path d="M9 12h6M12 9v6"></path>
+              </svg>
+            </div>
+            <h4 data-i18n="p1Title">工程级透明沟通</h4>
+            <p data-i18n="p1Desc">周度台架真机演示，零中间层传话，直接与人因主创及结构工程师联调。</p>
+          </div>
+
+          <div class="jw-principle-item">
+            <div class="jw-principle-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <polygon points="12 3 21 8 21 16 12 21 3 16 3 8"></polygon>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </div>
+            <h4 data-i18n="p2Title">核心合伙人全程驻场</h4>
+            <p data-i18n="p2Desc">每一个量产项目均由十年以上汽车与航电 HMI 资深总监从立项跟进至 SOP 量产。</p>
+          </div>
+
+          <div class="jw-principle-item">
+            <div class="jw-principle-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M12 7v5l3 3"></path>
+              </svg>
+            </div>
+            <h4 data-i18n="p3Title">眼动与热图数据验证</h4>
+            <p data-i18n="p3Desc">结合高速眼动仪、强光反射模拟与低温手套盲操测试，用可量化安全指标定版。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: Giant Marquee + 4 Full-Width Stacked Service Bands (Index | Copy | Square Img | Included) -->
+    <section class="jw-services-sec" id="services">
+      <div class="jw-marquee-wrap" aria-hidden="true">
+        <div class="jw-marquee-track">
+          <span class="jw-marquee-item">WHAT WE DO · 核心能力 ·</span>
+          <span class="jw-marquee-item">WHAT WE DO · 核心能力 ·</span>
+          <span class="jw-marquee-item">WHAT WE DO · 核心能力 ·</span>
+          <span class="jw-marquee-item">WHAT WE DO · 核心能力 ·</span>
+        </div>
+      </div>
+
+      <div class="jw-container">
+        <div class="jw-service-bands" id="serviceBands">
+          <!-- Row 001 -->
+          <article class="jw-band-row is-active" data-band="0">
+            <div class="jw-band-idx">001</div>
+            <div class="jw-band-main">
+              <h3 data-i18n="s0Title">智能座舱 HMI 全栈架构</h3>
+              <p data-i18n="s0Desc">构建兼顾 120Hz 流畅渲染与强光 1200nits 可读性的多屏信息骨架，彻底打通仪表、中控与 AR-HUD 数据语言。</p>
+            </div>
+            <div class="jw-band-thumb">
+              <img src="/src/assets/images/jiwei_cockpit_hero_1797079122123.jpg" alt="智能座舱 HMI 硬件实景" referrerpolicy="no-referrer" />
+            </div>
+            <div class="jw-band-list">
+              <span class="jw-band-list-lbl" data-i18n="includedLabel">交付包含</span>
+              <ul>
+                <li>车载信息架构梳理</li>
+                <li>AR-HUD 合图设计</li>
+                <li>夜航暗光色彩规范</li>
+                <li>多语种座舱字体排版</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Row 002 -->
+          <article class="jw-band-row" data-band="1">
+            <div class="jw-band-idx">002</div>
+            <div class="jw-band-main">
+              <h3 data-i18n="s1Title">电磁触觉旋钮与硬件耦合</h3>
+              <p data-i18n="s1Desc">通过可编程磁阻编码器实时调节棘轮扭矩刻度，让驾驶者无需视线离开路面即可盲辨温度、风量与悬架挡位。</p>
+            </div>
+            <div class="jw-band-thumb">
+              <img src="/src/assets/images/jiwei_rotary_knob_1797079144159.jpg" alt="电磁动态阻尼旋钮" referrerpolicy="no-referrer" />
+            </div>
+            <div class="jw-band-list">
+              <span class="jw-band-list-lbl" data-i18n="includedLabel">交付包含</span>
+              <ul>
+                <li>扭矩与棘轮阻尼标定</li>
+                <li>CNC 铝合金 ID 出图</li>
+                <li>旋钮微屏同步交互</li>
+                <li>车规防抖结构验证</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Row 003 -->
+          <article class="jw-band-row" data-band="2">
+            <div class="jw-band-idx">003</div>
+            <div class="jw-band-main">
+              <h3 data-i18n="s2Title">eVTOL 航电安全告警架构</h3>
+              <p data-i18n="s2Desc">遵循 DO-178 适航人因逻辑梳理三级分级告警颜色与声音阈值，在极高压力备降窗口下让飞行员 0.4 秒收拢操控提示。</p>
+            </div>
+            <div class="jw-band-thumb">
+              <img src="/src/assets/images/jiwei_evtol_console_1797079123078.jpg" alt="低空飞行器航电界面" referrerpolicy="no-referrer" />
+            </div>
+            <div class="jw-band-list">
+              <span class="jw-band-list-lbl" data-i18n="includedLabel">交付包含</span>
+              <ul>
+                <li>主飞显态势视图重构</li>
+                <li>电池与侧风异常降级</li>
+                <li>双冗余操纵杆人因</li>
+                <li>暗室低反光曲面校验</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Row 004 -->
+          <article class="jw-band-row" data-band="3">
+            <div class="jw-band-idx">004</div>
+            <div class="jw-band-main">
+              <h3 data-i18n="s3Title">眼动人因实测与量产走查</h3>
+              <p data-i18n="s3Desc">直接在模拟驾驶台架完成 120Hz 眼动注视热图、4000nit 日照眩光对比以及防寒手套盲操压测，定量签收量产版本。</p>
+            </div>
+            <div class="jw-band-thumb">
+              <img src="/src/assets/images/syntax_lidar_canopy_1796784102587.jpg" alt="点云与眼动实测台架" referrerpolicy="no-referrer" />
+            </div>
+            <div class="jw-band-list">
+              <span class="jw-band-list-lbl" data-i18n="includedLabel">交付包含</span>
+              <ul>
+                <li>眼动注视热图实验报告</li>
+                <li>冬测戴手套盲操压测</li>
+                <li>Qt / Unreal 帧率走查</li>
+                <li>OTA 热更设计版本库</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: Asymmetric 3-Column 2-Row Bento Grid (matching Pluto live DOM geometry!) -->
+    <section class="jw-proof-sec">
+      <div class="jw-container">
+        <h2 class="jw-section-heading" style="text-align:center" data-i18n="proofTitle">实车成绩，真实验证</h2>
+
+        <div class="jw-bento-3x2">
+          <!-- Column 1 Top: Photo-backed 197+ card -->
+          <div class="jw-bento-stat-photo">
+            <img src="/src/assets/images/jiwei_rotary_knob_1797079144159.jpg" alt="铝合金中控硬件特写" referrerpolicy="no-referrer" />
+            <div class="jw-bento-stat-content">
+              <div>
+                <div class="jw-big-num">197+</div>
+                <p class="jw-mono-blurb" data-i18n="stat1Desc">服务新能源旗舰车型与低空载人飞行器量产人因系统交付。</p>
+              </div>
+              <div class="jw-bento-stat-foot" data-i18n="stat1Label">台架定型与量产模块</div>
+            </div>
+          </div>
+
+          <!-- Column 2 Top: #EFE7D6 Testimonial Carousel Card with X icon bottom-right -->
+          <div class="jw-bento-quote-card">
+            <div class="jw-stars-head">
+              <div class="jw-stars" aria-label="5 stars">★★★★★</div>
+              <div class="jw-quote-arrows">
+                <button type="button" class="jw-arrow-btn" id="prevQuote" aria-label="上一条">←</button>
+                <button type="button" class="jw-arrow-btn" id="nextQuote" aria-label="下一条">→</button>
+              </div>
+            </div>
+            <p class="jw-quote-body" id="quoteText">
+              “极微人机让我们首次将盲操失误率压低了 68%。他们的旋钮棘轮手感和仪表状态机完美咬合，一次通过冬测评审。”
+            </p>
+            <div class="jw-quote-bottom">
+              <div class="jw-quote-user">
+                <img id="quoteAvatar" src="/src/assets/images/budao_coach_portrait_1797024075630.jpg" alt="陈秉文" referrerpolicy="no-referrer" />
+                <div>
+                  <div class="jw-quote-name" id="quoteName">陈秉文</div>
+                  <div class="jw-quote-role" id="quoteRole">零界智驾座舱总师 · Lingjie Auto</div>
+                </div>
+              </div>
+              <span class="jw-x-mark" aria-hidden="true">𝕏</span>
+            </div>
+          </div>
+
+          <!-- Column 3 (Full 2-Row Span): Tall machine photo fading cleanly into #EFE7D6 bottom 84% satisfaction -->
+          <div class="jw-bento-tall-satisfaction">
+            <img class="jw-tall-bg" src="/src/assets/images/jiwei_evtol_console_1797079123078.jpg" alt="低空座舱驾驶席实景" referrerpolicy="no-referrer" />
+            <div class="jw-tall-fade" aria-hidden="true"></div>
+            <div class="jw-tall-overlay">
+              <div class="jw-big-num" style="color:var(--jw-ink)">84%</div>
+              <div class="jw-tall-lbl" data-i18n="stat2Label">老客户多代电子电气架构续约与满意率</div>
+              <div class="jw-avatar-stack">
+                <img src="/src/assets/images/budao_coach_portrait_1797024075630.jpg" alt="工程师推荐 1" referrerpolicy="no-referrer" />
+                <img src="/src/assets/images/hengdu_partner_portrait_1797026817497.jpg" alt="工程师推荐 2" referrerpolicy="no-referrer" />
+                <img src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="工程师推荐 3" referrerpolicy="no-referrer" />
+                <img src="/src/assets/images/jiwei_cockpit_hero_1797079122123.jpg" alt="合作研发中心" referrerpolicy="no-referrer" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 1 Bottom: Clean Beige Cycling Client Logo Card -->
+          <button type="button" class="jw-bento-logo-card" id="brandCycleBtn" title="点击切换合作主机厂牌匾">
+            <span class="jw-brand-mark" id="brandLogoMark">◉</span>
+            <span class="jw-brand-word" id="brandLogoWord">LINGJIE</span>
+          </button>
+
+          <!-- Column 2 Bottom: Atmospheric cockpit/space visual frame with [II Pause] -->
+          <div class="jw-bento-visual-plate is-motion-on" id="bentoVisualPlate">
+            <img src="/src/assets/images/bathys_titanium_sphere_1796807639498.jpg" alt="高精航电舱体全息地球视觉" referrerpolicy="no-referrer" />
+            <button type="button" class="jw-pause-pill jw-bento-pause" id="bentoMotionBtn">
+              <span id="bentoMotionIcon">II</span>
+              <span data-i18n="pauseLabelShort">Pause</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: Sticky-Stacking Process Step Cards (White Step-01 -> Black Step-02 -> Sand Step-03) -->
+    <section class="jw-steps-sec">
+      <div class="jw-container">
+        <h2 class="jw-section-heading" style="text-align:center" data-i18n="processHeading">
+          从概念到量产：<br />可复现的工程化路径
+        </h2>
+
+        <div class="jw-sticky-stack">
+          <div class="jw-step-card is-white" style="--sticky-top: 84px">
+            <div class="jw-step-head">
+              <h3 data-i18n="st1Title">座舱人因基线定义</h3>
+              <span class="jw-step-num">Step-01</span>
+            </div>
+            <div class="jw-step-body">
+              <p class="jw-step-desc" data-i18n="st1Desc">在开启任何表层美化前，先跑通强光、夜间与盲操情景下的驾驶注意安全边界。</p>
+              <ul class="jw-step-bullets">
+                <li>眼动注视区划分</li>
+                <li>最高优先级告警树</li>
+                <li>单指盲操按键指派</li>
+              </ul>
+            </div>
+            <div class="jw-step-diagram">
+              <svg width="108" height="108" viewBox="0 0 96 96" fill="none" stroke="#181715" stroke-width="2.4">
+                <circle cx="48" cy="48" r="34" stroke-dasharray="6 4"></circle>
+                <circle cx="48" cy="48" r="18"></circle>
+                <line x1="48" y1="6" x2="48" y2="90"></line>
+                <line x1="6" y1="48" x2="90" y2="48"></line>
+              </svg>
+            </div>
+          </div>
+
+          <div class="jw-step-card is-black" style="--sticky-top: 146px">
+            <div class="jw-step-head">
+              <h3 data-i18n="st2Title">CNC 硬件与像素同步台架</h3>
+              <span class="jw-step-num">Step-02</span>
+            </div>
+            <div class="jw-step-body">
+              <p class="jw-step-desc" data-i18n="st2Desc">打磨真实铝合金旋钮棘轮力度曲线，并绑定高帧率 Shader 直出屏幕真机调试。</p>
+              <ul class="jw-step-bullets">
+                <li>磁场编码阻尼采样</li>
+                <li>Qt / Unreal 实时工程</li>
+                <li>低温带手套触碰盲测</li>
+              </ul>
+            </div>
+            <div class="jw-step-diagram">
+              <svg width="108" height="108" viewBox="0 0 96 96" fill="none" stroke="#FBF4E6" stroke-width="2.4">
+                <polygon points="48 12 82 32 82 64 48 84 14 64 14 32"></polygon>
+                <circle cx="48" cy="48" r="16" stroke="#D8A464"></circle>
+              </svg>
+            </div>
+          </div>
+
+          <div class="jw-step-card is-sand" style="--sticky-top: 208px">
+            <div class="jw-step-head">
+              <h3 data-i18n="st3Title">量产护航与发版落地</h3>
+              <span class="jw-step-num">Step-03</span>
+            </div>
+            <div class="jw-step-body">
+              <p class="jw-step-desc" data-i18n="st3Desc">与车规级座舱域控制器团队逐帧校验像素偏移、多国语种排版及 OTA 热更新包。</p>
+              <ul class="jw-step-bullets">
+                <li>量产走查与帧率压测</li>
+                <li>设计资产版本管线</li>
+                <li>SOP 长期迭代护航</li>
+              </ul>
+            </div>
+            <div class="jw-step-diagram">
+              <svg width="108" height="108" viewBox="0 0 96 96" fill="none" stroke="#181715" stroke-width="2.4">
+                <path d="M22 74 L58 38 C68 28 76 18 76 18 C76 18 66 26 56 36"></path>
+                <path d="M58 20 L76 18 L74 36"></path>
+                <circle cx="48" cy="48" r="10"></circle>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8: Horizontal 2-Col Journal Blogs + Centered Compact Connected Box -->
+    <section class="jw-blogs-sec" id="blogs">
+      <div class="jw-container">
+        <h2 class="jw-section-heading" data-i18n="blogsTitle">工程洞察 Blogs</h2>
+        <div class="jw-blogs-2col">
+          <button type="button" class="jw-blog-row-card" data-blog-id="0">
+            <div class="jw-blog-row-thumb">
+              <img src="/src/assets/images/jiwei_rotary_knob_1797079144159.jpg" alt="量化旋钮机械心理阻尼" referrerpolicy="no-referrer" />
+            </div>
+            <div class="jw-blog-row-info">
+              <h4 data-i18n="b0Title">从全触控退潮看零误触：如何量化旋钮的机械阻尼曲线？</h4>
+              <div class="jw-blog-row-foot">
+                <span>HUMAN FACTORS</span>
+                <span>2026.11</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="jw-blog-row-card" data-blog-id="1">
+            <div class="jw-blog-row-thumb">
+              <img src="/src/assets/images/jiwei_evtol_console_1797079123078.jpg" alt="eVTOL 决策窗口减负" referrerpolicy="no-referrer" />
+            </div>
+            <div class="jw-blog-row-info">
+              <h4 data-i18n="b1Title">百米低空 0.4 秒决策窗口：eVTOL 主驾界面信息减负实践</h4>
+              <div class="jw-blog-row-foot">
+                <span>AVIONICS UI</span>
+                <span>2026.10</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Signature Centered Compact Let's get connected card -->
+        <div class="jw-connect-box" id="contact">
+          <div class="jw-connect-head">
+            <h2 data-i18n="connectHeading">开启合作联络</h2>
+            <button type="button" class="jw-email-plate" id="copyEmailBtn">
+              <span class="jw-email-cap" data-i18n="emailCap">点击复制实验室直通邮箱</span>
+              <strong id="copyEmailVal">hello@jiwei-hmi.cn</strong>
+              <span class="jw-copy-badge" id="copyStatus">复制</span>
+            </button>
+          </div>
+          <form class="jw-inline-brief" id="contactForm">
+            <input type="text" id="contactName" placeholder="您的称呼与主机厂 / 项目（如：极光底盘 HMI 重构）" required />
+            <input type="email" id="contactEmail" placeholder="工作邮箱" required />
+            <button type="submit" class="jw-btn-dark" style="margin-top:0" data-i18n="submitBtn">预约台架评审 →</button>
+          </form>
+          <div class="jw-form-feedback" id="contactMsg"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- S9: Cosmic Horizon Crosshair Footer -->
+  <footer class="jw-footer">
+    <div class="jw-footer-bg">
+      <img src="/src/assets/images/jiwei_cockpit_hero_1797079122123.jpg" alt="" aria-hidden="true" referrerpolicy="no-referrer" />
+    </div>
+
+    <div class="jw-footer-top">
+      <div class="jw-footer-sub-col">
+        <h3 data-i18n="footerSubHead">订阅季度人因白皮书与工程简讯</h3>
+        <div class="jw-eyebrow-mono" style="color:var(--jw-cream-muted)" data-i18n="footerSubTag">季度仅发 4 封 · 无商业噪音</div>
+        <form class="jw-sub-form" id="newsletterForm">
+          <input type="email" id="newsEmail" placeholder="输入工作邮箱订阅简讯" required />
+          <button type="submit" data-i18n="subscribeBtn">订阅</button>
+        </form>
+        <div id="newsMsg" class="jw-mono" style="margin-top:10px;font-size:12px;color:var(--jw-amber);min-height:18px"></div>
+      </div>
+
+      <div class="jw-footer-dir-col">
+        <div class="jw-footer-dir-block">
+          <h4 data-i18n="dirPages">站点索引</h4>
+          <ul class="jw-footer-links">
+            <li><a href="#hero" data-i18n="navHome">首页</a></li>
+            <li><a href="#about" data-i18n="navAbout">关于</a></li>
+            <li><a href="#works" data-i18n="navWorks">案例 (6)</a></li>
+            <li><a href="#services" data-i18n="navServices">核心能力</a></li>
+            <li><a href="#blogs" data-i18n="navJournal">洞察</a></li>
+          </ul>
+        </div>
+        <div class="jw-footer-dir-block">
+          <h4 data-i18n="dirContact">实验室联络</h4>
+          <ul class="jw-footer-links">
+            <li>杭州滨江区聚业路人因实验室</li>
+            <li>Email: hello@jiwei-hmi.cn</li>
+            <li>Tel: +86 (571) 8809-4210</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="jw-footer-bottom">
+      <div class="jw-footer-bar">
+        <span>© 2026 JIWEI 极微人机工业设计事务所 · All Rights Reserved</span>
+        <span>BILINGUAL SYSTEM · ZH / EN</span>
+      </div>
+      <div class="jw-giant-footer-word">JIWEI</div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div class="jw-modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="jw-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="jw-modal-img">
+        <img id="modalImg" src="/src/assets/images/jiwei_evtol_console_1797079123078.jpg" alt="" referrerpolicy="no-referrer" />
+      </div>
+      <div class="jw-modal-body">
+        <div class="jw-modal-head">
+          <div>
+            <div class="jw-eyebrow-mono" id="modalMeta">SPECIFICATION DOSSIER</div>
+            <h3 id="modalTitle" style="font-size:24px;font-weight:800;margin-top:6px">天穹 S800 航电座舱</h3>
+          </div>
+          <button type="button" class="jw-modal-close" id="modalClose" aria-label="关闭弹窗">✕</button>
+        </div>
+        <p id="modalDesc" style="font-size:15px;line-height:1.68;color:var(--jw-ink-muted);margin-bottom:18px"></p>
+        <div id="modalTags" class="jw-partner-chips" style="margin-top:0"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

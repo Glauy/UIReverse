@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — KEYGRID 键格 · 右露斜插 Z-Stack 扇形步骤卡组与玻璃 Dock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #050507; --ink: #f5f5f7; --muted: #a1a1aa; --line: rgba(255,255,255,0.14); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', 'Noto Sans SC', sans-serif; min-height: 100vh; overflow-x: clip; }
+    .wrap {
+      max-width: 1100px; margin: 0 auto; padding: 48px clamp(18px, 4vw, 40px) 128px;
+      display: grid; grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr); gap: 48px; align-items: center;
+    }
+    h2 { font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif; font-size: clamp(1.8rem, 3.6vw, 2.5rem); font-weight: 500; line-height: 1.2; }
+    .muted { color: #71717a; }
+    .lead { margin: 14px 0 22px; font-size: 14px; color: var(--muted); line-height: 1.65; }
+    .tabs { display: grid; gap: 8px; }
+    .tab {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 13px 16px; border-radius: 14px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--line);
+      color: var(--muted); font-size: 13.5px; cursor: pointer; transition: all 0.2s;
+    }
+    .tab.is-on { background: rgba(76, 110, 245, 0.16); border-color: #4c6ef5; color: #fff; }
+    .stage { position: relative; min-height: 360px; perspective: 1200px; padding-right: 48px; }
+    .fan {
+      position: absolute; inset: 0 48px 0 0; border-radius: 26px; padding: 32px;
+      border: 1px solid rgba(255,255,255,0.16); cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 28px 64px rgba(0,0,0,0.62);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    .fan[data-theme="amber"] { background: linear-gradient(145deg, #2b1d12 0%, #151218 100%); }
+    .fan[data-theme="cobalt"] { background: linear-gradient(145deg, #1b2448 0%, #12141c 100%); }
+    .fan[data-theme="teal"] { background: linear-gradient(145deg, #102a29 0%, #111318 100%); }
+    .fan[data-pos="0"] { z-index: 3; transform: translate3d(0,0,0) scale(1); opacity: 1; }
+    .fan[data-pos="1"] { z-index: 2; transform: translate3d(24px,12px,-50px) scale(0.95); opacity: 0.84; }
+    .fan[data-pos="2"] { z-index: 1; transform: translate3d(48px,24px,-100px) scale(0.9); opacity: 0.65; }
+    .fan-top { display: flex; justify-content: space-between; align-items: center; }
+    .badge { padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,0.12); font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+    .dots { display: flex; gap: 6px; }
+    .dots span { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.24); }
+    .dots span.on { background: #fff; }
+    .fan h3 { font-size: 21px; font-weight: 500; margin-bottom: 8px; }
+    .fan p { font-size: 14px; color: rgba(255,255,255,0.78); line-height: 1.65; }
+    .dock {
+      position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 999px;
+      background: rgba(22, 22, 28, 0.84); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.16); box-shadow: 0 20px 50px rgba(0,0,0,0.68);
+    }
+    .d-ico {
+      width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+      color: #fff; border: 1px solid rgba(255,255,255,0.2); font-size: 13px; cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .d-ico:hover { transform: translateY(-6px) scale(1.1); }
+    .d-cta { padding: 0 16px; height: 40px; border-radius: 999px; border: 0; background: #fff; color: #050507; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    @media (max-width: 780px) {
+      .wrap { grid-template-columns: 1fr; padding-bottom: 104px; }
+      .stage { min-height: 290px; padding-right: 18px; }
+      .fan { inset: 0 18px 0 0; }
+      .dock { max-width: calc(100vw - 24px); gap: 6px; }
+      .d-ico:nth-child(n+4) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <h2>三分钟<br /><span class="muted">接管工作台</span></h2>
+      <p class="lead">点击左侧流程或直接点击右露扇形层叠卡面，Z-Stack 空间层次按 24px 横向错位轮转推进。</p>
+      <div class="tabs" id="tabs">
+        <button type="button" class="tab is-on" data-s="0"><span>Step 01 · 自动识别设备</span><span>→</span></button>
+        <button type="button" class="tab" data-s="1"><span>Step 02 · 套用专业应用模板</span><span>→</span></button>
+        <button type="button" class="tab" data-s="2"><span>Step 03 · 一键烧录板载闪存</span><span>→</span></button>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="fan" data-s="0" data-pos="0" data-theme="amber">
+        <div class="fan-top"><span class="badge">Step 01</span><div class="dots"><span class="on"></span><span></span><span></span></div></div>
+        <div><h3>插入 USB-C，1 秒自动握手</h3><p>自动识别旋钮、推子或 QMK 键盘布局，可视化实时响应键位。</p></div>
+      </div>
+      <div class="fan" data-s="1" data-pos="1" data-theme="cobalt">
+        <div class="fan-top"><span class="badge">Step 02</span><div class="dots"><span></span><span class="on"></span><span></span></div></div>
+        <div><h3>导入 40+ 剪辑与研发预设包</h3><p>一键加载调色阻尼曲线、Ableton 推杆通道与 Neovim 连击脚本。</p></div>
+      </div>
+      <div class="fan" data-s="2" data-pos="2" data-theme="teal">
+        <div class="fan-top"><span class="badge">Step 03</span><div class="dots"><span></span><span></span><span class="on"></span></div></div>
+        <div><h3>闪存直写 · 拔线带走即插即用</h3><p>键位与宏直接固化于主板芯片，切到任意棚拍工作站无需重装。</p></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="dock" aria-label="Floating Glass Dock">
+    <button type="button" class="d-ico" style="background:linear-gradient(135deg,#f59e0b,#ea580c);" data-go="0">01</button>
+    <button type="button" class="d-ico" style="background:linear-gradient(135deg,#38bdf8,#0284c7);" data-go="1">02</button>
+    <button type="button" class="d-ico" style="background:linear-gradient(135deg,#6366f1,#4338ca);" data-go="2">03</button>
+    <button type="button" class="d-ico" style="background:linear-gradient(135deg,#a855f7,#7e22ce);" data-go="0">⌘</button>
+    <button type="button" class="d-cta" id="nextBtn">轮转下一卡 →</button>
+  </nav>
+
+  <script>
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    const cards = Array.from(document.querySelectorAll('.fan'));
+    let active = 0;
+    function setStep(idx) {
+      active = idx % cards.length;
+      tabs.forEach((t, i) => t.classList.toggle('is-on', i === active));
+      cards.forEach((c, i) => c.setAttribute('data-pos', String((i - active + cards.length) % cards.length)));
+    }
+    tabs.forEach((t) => t.addEventListener('click', () => setStep(Number(t.dataset.s))));
+    cards.forEach((c) => c.addEventListener('click', () => setStep(Number(c.dataset.s) + 1)));
+    document.querySelectorAll('.d-ico').forEach((b) => b.addEventListener('click', () => setStep(Number(b.dataset.go))));
+    document.getElementById('nextBtn').addEventListener('click', () => setStep(active + 1));
+  </script>
+</body>
+</html>

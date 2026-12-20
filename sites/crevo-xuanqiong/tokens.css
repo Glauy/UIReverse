@@ -1,0 +1,17 @@
+:root {
+  --xq-bg: #080b0f;
+  --xq-surface: #0e1319;
+  --xq-bubble: #131921;
+  --xq-ink: #f2f5f7;
+  --xq-ink-mid: #9ba5b1;
+  --xq-ink-dim: #5d6773;
+  --xq-amber: #e85d04;
+  --xq-amber-bright: #f48c06;
+  --xq-hairline: rgba(242, 245, 247, 0.12);
+  --xq-hairline-strong: rgba(242, 245, 247, 0.24);
+
+  --xq-font-display: "Space Grotesk", "Syne", "Noto Sans SC", sans-serif;
+  --xq-font-sans: "Space Grotesk", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --xq-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --xq-max: 1240px;
+}

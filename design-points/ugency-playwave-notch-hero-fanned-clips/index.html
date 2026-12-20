@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — PLAYWAVE 玩浪 · 悬浮黑舌导览条与倾斜四联切片舞台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F5F5;
+      --ink: #111113;
+      --muted: #5C5C64;
+      --violet: #8763FF;
+      --azure: #529DFF;
+      --font-display: "PingFang SC", "Noto Sans SC", -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-display);
+      overflow-x: hidden;
+    }
+    .topbar {
+      position: relative;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px clamp(20px, 4vw, 48px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand-icon {
+      width: 28px; height: 22px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: #F9BA3E;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+    }
+    /* Signature sticky top-center protruding black tab notch */
+    .center-notch {
+      position: relative;
+      background: #141416;
+      color: #FFFFFF;
+      border-radius: 0 0 18px 18px;
+      padding: 12px 26px;
+      margin-top: -18px;
+      font-size: 13px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .menu-popover {
+      display: none;
+      position: absolute;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #141416;
+      color: #FFFFFF;
+      border-radius: 16px;
+      padding: 16px 24px;
+      gap: 20px;
+      font-size: 13px;
+      z-index: 20;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25);
+    }
+    .menu-popover.open { display: flex; }
+    .call-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #E7E7EC;
+      padding: 5px 14px 5px 6px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .call-pill span {
+      width: 26px; height: 26px; border-radius: 50%; background: #FFFFFF; display: grid; place-items: center; font-size: 12px;
+    }
+    .hero-center {
+      text-align: center;
+      padding: 36px 20px 28px;
+    }
+    .tag-pill {
+      display: inline-block;
+      background: #FFFFFF;
+      border: 1px solid #DFDFE5;
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+    .hero-h1 {
+      font-size: clamp(36px, 5.2vw, 70px);
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 15ch;
+      margin: 0 auto 18px;
+    }
+    .emblem-o {
+      display: inline-flex;
+      width: 0.78em; height: 0.78em;
+      border-radius: 50%;
+      border: 0.14em solid var(--ink);
+      vertical-align: -0.08em;
+      margin: 0 2px;
+      position: relative;
+    }
+    .emblem-o::after {
+      content: "";
+      position: absolute;
+      inset: 14%;
+      border-top: 0.11em solid var(--ink);
+      transform: rotate(-45deg);
+    }
+    .violet-pill {
+      display: inline-block;
+      background: var(--violet);
+      color: #FFFFFF;
+      padding: 2px 22px 4px;
+      border-radius: 999px;
+    }
+    .hero-sub {
+      max-width: 44ch;
+      margin: 0 auto 24px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    .cta-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #141416;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 20px 6px 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cta-dark span {
+      width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; color: var(--ink); display: grid; place-items: center;
+    }
+    /* Signature 4-card slanted strip */
+    .fan-strip {
+      max-width: 1320px;
+      margin: 24px auto 0;
+      padding: 12px 20px 36px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .clip-card {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      background: #1D1D22;
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.1);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .clip-card:nth-child(1) { transform: rotate(-4deg) translateY(8px); }
+    .clip-card:nth-child(2) { transform: rotate(2deg); }
+    .clip-card:nth-child(3) { transform: rotate(-2.5deg) translateY(6px); background: var(--azure); color: #FFFFFF; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .clip-card:nth-child(4) { transform: rotate(4deg) translateY(10px); }
+    .clip-card:hover { transform: rotate(0deg) translateY(-8px) scale(1.02); z-index: 4; }
+    .clip-card > img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .clip-handle {
+      position: absolute;
+      left: 14px; bottom: 14px;
+      background: rgba(16, 16, 20, 0.72);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+    .blue-kicker { font-size: 13px; color: rgba(255,255,255,0.9); text-align: center; }
+    .blue-stat { font-size: 46px; font-weight: 900; text-align: center; letter-spacing: -0.03em; }
+    .creator-pill-stack { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .c-pill {
+      background: #FFFFFF;
+      color: var(--ink);
+      border-radius: 99px;
+      padding: 5px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 900px) {
+      .fan-strip { grid-template-columns: 1fr 1fr; }
+      .clip-card { transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">▶</div>
+      <span>PLAYWAVE 玩浪</span>
+    </div>
+    <button type="button" class="center-notch" id="notchBtn">::: 导航菜单</button>
+    <div class="menu-popover" id="notchMenu">
+      <span>发行业务</span><span>试玩主播库</span><span>爆款对比</span><span>方案报价</span>
+    </div>
+    <div class="call-pill"><span>📅</span> 预约宣发评估</div>
+  </header>
+
+  <section class="hero-center">
+    <div class="tag-pill">实机切片 · 试玩直播 · 愿望单增长</div>
+    <h1 class="hero-h1">让玩家停<span class="emblem-o" aria-hidden="true"></span>下<br />指尖的 <span class="violet-pill">首帧切片</span></h1>
+    <p class="hero-sub">把独立游戏开发者的核心玩法变成有传播力的实机试玩片段，用数据测试开场钩子，直推 Steam 新品节愿望单飙升。</p>
+    <button type="button" class="cta-dark" id="shuffleClipsBtn"><span>→</span> 换一批实机切片</button>
+  </section>
+
+  <section class="fan-strip">
+    <article class="clip-card">
+      <img src="/src/assets/images/playwave_creator_studio_1797079125563.jpg" alt="B站百大游戏试玩主播录屏" referrerpolicy="no-referrer" />
+      <span class="clip-handle">@阿林试玩中 ✓</span>
+    </article>
+
+    <article class="clip-card">
+      <img src="/src/assets/images/playwave_desk_playtest_1797079126814.jpg" alt="独立团队实机联调画面" referrerpolicy="no-referrer" />
+      <span class="clip-handle">@像素工坊实况 ✓</span>
+    </article>
+
+    <article class="clip-card">
+      <div class="blue-kicker">签约认证试玩主播</div>
+      <div class="blue-stat">1,250+</div>
+      <div class="creator-pill-stack">
+        <span class="c-pill">阿哲解说 · 2.1M</span>
+        <span class="c-pill">橘子酱 · 860K</span>
+        <span class="c-pill">老高肉鸽 · 1.4M</span>
+        <span class="c-pill">Kiwi掌机 · 520K</span>
+        <span class="c-pill">白夜魂系 · 940K</span>
+        <span class="c-pill">丸子联机 · 410K</span>
+      </div>
+    </article>
+
+    <article class="clip-card">
+      <img src="/src/assets/images/playwave_trailer_shoot_1797079145472.jpg" alt="掌机高速开箱切片现场" referrerpolicy="no-referrer" />
+      <span class="clip-handle">@掌机猎手 ✓</span>
+    </article>
+  </section>
+
+  <script>
+    const notch = document.getElementById('notchBtn');
+    const pop = document.getElementById('notchMenu');
+    notch.addEventListener('click', () => pop.classList.toggle('open'));
+
+    const cards = [...document.querySelectorAll('.clip-card')];
+    document.getElementById('shuffleClipsBtn').addEventListener('click', () => {
+      cards.forEach((c, i) => {
+        c.style.transform = i % 2 === 0 ? 'rotate(3deg) translateY(-4px)' : 'rotate(-3deg) translateY(4px)';
+        setTimeout(() => { c.style.transform = ''; }, 420);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 森活循环 · 白框镶边桥接顶栏与内缩带图反凹角首屏</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100vh; font-family: "Instrument Sans", "Noto Sans SC", system-ui, sans-serif; overflow: hidden; background: #fff; color: #212121; padding: 14px; }
+    .stage { position: relative; height: 100%; border-radius: 26px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; background: #161a18; color: #fff; }
+    .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16,20,18,0.34) 0%, rgba(16,20,18,0.48) 55%, rgba(16,20,18,0.78) 100%); }
+    .topbar { position: relative; z-index: 3; padding: 14px 16px 0; display: flex; align-items: center; }
+    .nav-bar { flex: 1; background: #fff; color: #212121; border-radius: 999px; padding: 11px 28px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 500; }
+    .bridge { width: 18px; height: 22px; margin-inline: -3px; flex-shrink: 0; z-index: 2; }
+    .cta-cap { background: #fff; padding: 6px; border-radius: 999px; }
+    .lime-btn { background: #7eea57; color: #161a18; border: none; border-radius: 999px; padding: 10px 20px; font-weight: 600; font-size: 13px; cursor: pointer; }
+    .bottom { position: relative; z-index: 3; display: grid; grid-template-columns: 1.2fr 360px; gap: 32px; align-items: end; padding-left: 36px; }
+    .copy { padding-bottom: 42px; }
+    h1 { font-size: clamp(2rem, 4.1vw, 3.35rem); line-height: 1.08; font-weight: 500; letter-spacing: -0.025em; margin-bottom: 14px; font-style: normal; }
+    .lead { font-size: 15px; color: rgba(255,255,255,0.85); max-width: 480px; }
+    .case { position: relative; background: #fff; color: #212121; border-top-left-radius: 26px; padding: 18px 20px; }
+    .corner-l, .corner-t { position: absolute; width: 22px; height: 22px; pointer-events: none; }
+    .corner-l { left: -22px; bottom: 0; }
+    .corner-t { right: 0; top: -22px; }
+    .thumb { width: 100%; aspect-ratio: 16 / 7.5; object-fit: cover; border-radius: 12px; margin: 12px 0 14px; display: block; }
+    .stats { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 14px; align-items: center; }
+    .div { width: 1px; height: 42px; border-left: 1px dashed rgba(33,33,33,0.22); }
+    .lbl { font-size: 11px; color: #767676; margin-bottom: 3px; }
+    .num { font-size: 26px; font-weight: 500; color: #767676; }
+    @media (max-width: 820px) { .bottom { grid-template-columns: 1fr; padding: 0 20px 20px; } .corner-l, .corner-t, .bridge { display: none; } .case { border-radius: 20px; } }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <img class="bg" src="/src/assets/images/senhuo_pavilion_hero_1797170438316.jpg" alt="展亭现场" referrerpolicy="no-referrer" />
+    <div class="scrim"></div>
+    <header class="topbar">
+      <div class="nav-bar">
+        <strong style="font-size:16px;">森活循环</strong>
+        <span style="color:#666;">首页 · 循环哲学 · 场景 · 案卷</span>
+      </div>
+      <svg class="bridge" viewBox="0 0 18 22" fill="none"><path d="M0 0C5 4 13 4 18 0V22C13 18 5 18 0 22V0Z" fill="#ffffff"/></svg>
+      <div class="cta-cap"><button id="swap" class="lime-btn">切换案例实绩 →</button></div>
+    </header>
+    <div class="bottom">
+      <div class="copy">
+        <h1>零废弃架构，让每一场临时展陈焕发循环生命力</h1>
+        <p class="lead">外白框镶边视窗 + 顶栏凹腰桥接 + 右下带内嵌缩略图的双向反凹圆角实绩卡，还原高辨识度建筑框景感。</p>
+      </div>
+      <aside class="case">
+        <svg class="corner-l" viewBox="0 0 22 22" fill="none"><path d="M22 22V0C22 12.15 12.15 22 0 22H22Z" fill="#ffffff"/></svg>
+        <svg class="corner-t" viewBox="0 0 22 22" fill="none"><path d="M22 22V0C22 12.15 12.15 22 0 22H22Z" fill="#ffffff"/></svg>
+        <p id="cap" style="font-size:14px;font-weight:500;line-height:1.4;">上海西岸艺术季 1,800㎡ 主展馆零木屑垃圾退场</p>
+        <img id="thumb" class="thumb" src="/src/assets/images/senhuo_bamboo_joinery_1797170438712.jpg" alt="竹铝榫卯细节" referrerpolicy="no-referrer" />
+        <div class="stats">
+          <div><div class="lbl" id="l1">跨城二次复建率</div><div class="num" id="n1">94%</div></div>
+          <div class="div"></div>
+          <div><div class="lbl" id="l2">循环搭建巡展场次</div><div class="num" id="n2">200+</div></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script>
+    const cases = [
+      ["上海西岸艺术季 1,800㎡ 主展馆零木屑垃圾退场", "/src/assets/images/senhuo_bamboo_joinery_1797170438712.jpg", "94%", "跨城二次复建率", "200+", "循环搭建巡展场次"],
+      ["东海草坪音乐节：零混凝土模块化张拉木铝主天棚", "/src/assets/images/senhuo_festival_stage_1797170455366.jpg", "68%", "全周期减碳比例", "6.5h", "全馆无尘快拆耗时"]
+    ];
+    let i = 0;
+    document.getElementById("swap").addEventListener("click", () => {
+      i = (i + 1) % cases.length;
+      const c = cases[i];
+      document.getElementById("cap").textContent = c[0];
+      document.getElementById("thumb").src = c[1];
+      document.getElementById("n1").textContent = c[2];
+      document.getElementById("l1").textContent = c[3];
+      document.getElementById("n2").textContent = c[4];
+      document.getElementById("l2").textContent = c[5];
+    });
+  </script>
+</body>
+</html>

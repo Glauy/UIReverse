@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 时匣鉴真 · 钢丝螺旋活页本藏家评语卡</title>
+  <style>
+    :root {
+      --bg: #EAEAE4;
+      --paper: #F7F6F1;
+      --ink: #171D26;
+      --muted: #5C6168;
+      --crimson: #7A1E28;
+      --font-serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+      --font-sans: "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      padding: 40px 20px;
+    }
+    .notebook-shell {
+      position: relative;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .notebook-page {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid rgba(23,29,38,0.12);
+      box-shadow: 0 22px 46px rgba(23,29,38,0.12);
+      padding: 40px 48px 46px 76px;
+      min-height: 360px;
+      overflow: hidden;
+    }
+    .spiral-col {
+      position: absolute;
+      left: -14px;
+      top: 16px;
+      bottom: 16px;
+      width: 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 4;
+      pointer-events: none;
+    }
+    .spiral-ring {
+      width: 34px;
+      height: 14px;
+      border: 3px solid #9FA5AE;
+      border-right-color: #6B727E;
+      border-radius: 10px;
+      box-shadow: 0 2px 3px rgba(0,0,0,0.22);
+      transform: rotate(-8deg);
+      background: transparent;
+    }
+    .punch-margin {
+      position: absolute;
+      left: 38px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      border-left: 1px dashed rgba(23,29,38,0.16);
+    }
+    .watermark-seal {
+      position: absolute;
+      left: 50%;
+      top: 56%;
+      transform: translate(-50%, -50%) rotate(-12deg);
+      width: 240px;
+      height: 240px;
+      opacity: 0.055;
+      pointer-events: none;
+    }
+    .author-row {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px dashed rgba(23,29,38,0.18);
+    }
+    .portrait-wrap {
+      position: relative;
+      width: 108px;
+      flex-shrink: 0;
+      padding: 6px;
+      background: #FFFFFF;
+      border: 1px solid rgba(23,29,38,0.12);
+      transform: rotate(-2deg);
+    }
+    .portrait-wrap img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      display: block;
+    }
+    .portrait-stamp {
+      position: absolute;
+      right: -18px;
+      bottom: -14px;
+      width: 48px;
+      height: 48px;
+      opacity: 0.45;
+      transform: rotate(-14deg);
+    }
+    .author-meta strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    .author-meta span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .quote-body {
+      position: relative;
+      z-index: 2;
+      margin-top: 28px;
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 2.3vw, 24px);
+      line-height: 1.58;
+      color: var(--ink);
+      transition: opacity 0.25s;
+    }
+    .floating-tabs {
+      position: absolute;
+      right: -28px;
+      top: 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 5;
+    }
+    .tab-btn {
+      width: 36px;
+      height: 36px;
+      background: var(--crimson);
+      color: #F7F6F1;
+      border: none;
+      font-size: 18px;
+      border-top-right-radius: 6px;
+      border-bottom-right-radius: 6px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 6px 14px rgba(122,30,40,0.22);
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .tab-btn.secondary { background: #B07C82; }
+    .tab-btn:hover { transform: translateX(3px); }
+    .page-idx {
+      margin-top: 20px;
+      font-size: 12px;
+      color: var(--crimson);
+      letter-spacing: 0.08em;
+    }
+    @media (max-width: 720px) {
+      .notebook-page { padding: 28px 24px 32px 50px; }
+      .floating-tabs { position: static; flex-direction: row; margin-top: 14px; justify-content: center; }
+      .author-row { flex-direction: column; align-items: flex-start; gap: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="notebook-shell">
+    <div class="notebook-page">
+      <div class="spiral-col" id="spiralCol"></div>
+      <div class="punch-margin"></div>
+
+      <svg class="watermark-seal" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="#171D26" stroke-width="3" stroke-dasharray="4 3"/>
+        <circle cx="60" cy="60" r="40" fill="none" stroke="#171D26" stroke-width="1.5"/>
+        <text x="60" y="65" text-anchor="middle" font-size="16" font-family="serif">SHIXIA ARCHIVE</text>
+      </svg>
+
+      <div class="author-row">
+        <div class="portrait-wrap">
+          <img id="qImg" src="/src/assets/images/budao_coach_portrait_1797024075630.jpg" alt="藏家肖像" referrerpolicy="no-referrer" />
+          <svg class="portrait-stamp" viewBox="0 0 60 60">
+            <circle cx="30" cy="30" r="24" fill="none" stroke="#171D26" stroke-width="2"/>
+            <text x="30" y="34" text-anchor="middle" font-size="10" font-family="serif">VERIFIED</text>
+          </svg>
+        </div>
+        <div class="author-meta">
+          <strong id="qAuthor">沈敬之</strong>
+          <span id="qRole">机械计时器独立藏家 · 沪港私洽经手 19 枚孤品</span>
+        </div>
+      </div>
+
+      <blockquote class="quote-body" id="qText">
+        “朋友介绍了一枚 1978 年产钢壳计时表，表盘光洁到让人怀疑翻写。时匣用 40 倍偏振显微拍下了夜光粉边缘自然龟裂图谱并加盖火漆封签，四天内就帮我们理清了原盘身世。”
+      </blockquote>
+      <div class="page-idx" id="qIdx">档案回执 01 / 03</div>
+    </div>
+
+    <div class="floating-tabs">
+      <button class="tab-btn" id="nextBtn" aria-label="下一份证言">&rsaquo;</button>
+      <button class="tab-btn secondary" id="prevBtn" aria-label="上一份证言">&lsaquo;</button>
+    </div>
+  </div>
+
+  <script>
+    const col = document.getElementById('spiralCol');
+    for (let i = 0; i < 16; i++) {
+      const r = document.createElement('span');
+      r.className = 'spiral-ring';
+      col?.appendChild(r);
+    }
+    const quotes = [
+      {
+        img: '/src/assets/images/budao_coach_portrait_1797024075630.jpg',
+        author: '沈敬之',
+        role: '机械计时器独立藏家 · 沪港私洽经手 19 枚孤品',
+        text: '“朋友介绍了一枚 1978 年产钢壳计时表，表盘光洁到让人怀疑翻写。时匣用 40 倍偏振显微拍下了夜光粉边缘自然龟裂图谱并加盖火漆封签，四天内就帮我们理清了原盘身世。”'
+      },
+      {
+        img: '/src/assets/images/kura_portrait_recordist_1796782427234.jpg',
+        author: '林微澜',
+        role: '银盐摄影画廊主理人 · 胶片旁轴机身收藏',
+        text: '“以前收老M3最怕被拆修拼装，现在所有交易都会直接寄到静安所里建档。拿到那本盖着钢印的物理封缄册时，买卖双方的信任感完全不在一个层级。”'
+      },
+      {
+        img: '/src/assets/images/hengdu_partner_portrait_1797026817497.jpg',
+        author: '周牧野',
+        role: '旧藏拍卖行资深顾问 · 钟表部鉴定对接',
+        text: '“他们不做寄售也不赚差价，这在圈子里尤为难得。测出的摆轮微幅数据与火漆档案编号已经成为我们私洽拍品的标准随附凭证。”'
+      }
+    ];
+    let idx = 0;
+    function render() {
+      const d = quotes[idx];
+      document.getElementById('qImg').src = d.img;
+      document.getElementById('qAuthor').textContent = d.author;
+      document.getElementById('qRole').textContent = d.role;
+      document.getElementById('qText').textContent = d.text;
+      document.getElementById('qIdx').textContent = `档案回执 0${idx + 1} / 0${quotes.length}`;
+    }
+    document.getElementById('nextBtn')?.addEventListener('click', () => { idx = (idx + 1) % quotes.length; render(); });
+    document.getElementById('prevBtn')?.addEventListener('click', () => { idx = (idx - 1 + quotes.length) % quotes.length; render(); });
+  </script>
+</body>
+</html>

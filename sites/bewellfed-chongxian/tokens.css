@@ -1,0 +1,21 @@
+:root {
+  /* BeWellfed -> 宠鲜集 Visual Tokens */
+  --cx-white: #FFFFFF;
+  --cx-oat: #F9F2E6;
+  --cx-oat-deep: #EFE5D3;
+  --cx-forest: #004B1A;
+  --cx-forest-dark: #003512;
+  --cx-lime: #C4FF88;
+  --cx-lime-hover: #B4FA6E;
+  --cx-ink: #0F3518;
+  --cx-muted: #4E6652;
+  --cx-hairline: rgba(0, 75, 26, 0.16);
+
+  --cx-font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --cx-font-sans: "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --cx-radius-sm: 10px;
+  --cx-radius-md: 18px;
+  --cx-radius-lg: 26px;
+  --cx-container: 1360px;
+}

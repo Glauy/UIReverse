@@ -1,0 +1,15 @@
+:root {
+  --qs-canvas: #F5F2EB;
+  --qs-ink: #2C2621;
+  --qs-muted: #6B625A;
+  --qs-accent: #C85A32;
+  --qs-terracotta: #A64B2A;
+  --qs-dark: #1A1715;
+  --qs-sand: #E6DFD3;
+  --qs-font-sans: 'Noto Sans SC', 'Hanken Grotesk', system-ui, sans-serif;
+  --qs-font-serif: 'Instrument Serif', 'Noto Serif SC', serif;
+  --qs-font-mono: 'JetBrains Mono', monospace;
+  --qs-radius-card: 24px;
+  --qs-radius-control: 12px;
+  --qs-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

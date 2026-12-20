@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — mudline™ · 高宽交错实拍杂志瀑布墙 × 滚动加速反转黑条</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #fff; color: #090909; font-family: 'Inter', 'Noto Sans SC', sans-serif; overflow-x: clip; }
+    .band { background: #090909; color: #fff; padding: 20px 0; overflow: hidden; }
+    .track { display: flex; width: max-content; will-change: transform; }
+    .grp { display: flex; gap: 64px; padding-right: 64px; align-items: center; }
+    .item { display: flex; align-items: center; gap: 14px; font-family: 'Space Grotesk', sans-serif; font-size: 16px; }
+    .item span { font-size: 13px; color: #a1a1aa; font-family: 'Noto Sans SC', sans-serif; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 52px clamp(18px, 4vw, 44px) 80px; }
+    h2 { font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif; font-size: clamp(24px, 3vw, 34px); margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+    .col { display: grid; gap: 20px; }
+    .col:nth-child(2) { margin-top: 38px; }
+    .tile {
+      position: relative; border-radius: 20px; overflow: hidden; cursor: pointer;
+    }
+    .tile--tall { aspect-ratio: 4/5.2; }
+    .tile--wide { aspect-ratio: 4/3.1; }
+    .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .tile:hover img { transform: scale(1.04); }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, transparent 48%, rgba(0,0,0,0.72) 100%); }
+    .tag {
+      position: absolute; top: 14px; left: 14px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.2); backdrop-filter: blur(8px); color: #fff;
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px;
+    }
+    .title {
+      position: absolute; left: 18px; right: 18px; bottom: 18px;
+      color: #fff; font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif; font-size: 18px; line-height: 1.35;
+    }
+    .reader {
+      margin-top: 28px; padding: 20px 24px; border-radius: 18px; background: #f4f4f4;
+      font-size: 14px; line-height: 1.7; color: #27272a;
+    }
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+      .col:nth-child(2) { margin-top: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="band">
+    <div class="track" id="pt">
+      <div class="grp">
+        <div class="item">D&amp;AD Books <span>“2025 年度最具触感独立出版样本”</span></div>
+        <div class="item">IT'S NICE THAT <span>“敢直面烂泥、冷雾与湿透鞋袜的户外杂志”</span></div>
+        <div class="item">SIDETRACKED <span>“黑白胶片与精密海拔数据的收藏级结合”</span></div>
+      </div>
+      <div class="grp" aria-hidden="true">
+        <div class="item">D&amp;AD Books <span>“2025 年度最具触感独立出版样本”</span></div>
+        <div class="item">IT'S NICE THAT <span>“敢直面烂泥、冷雾与湿透鞋袜的户外杂志”</span></div>
+        <div class="item">SIDETRACKED <span>“黑白胶片与精密海拔数据的收藏级结合”</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h2>Mudline 实地志档案 · 非对称交错瀑布墙</h2>
+    <div class="grid">
+      <div class="col">
+        <article class="tile tile--tall" data-body="北纬 37 度海雾与泥炭路基：记录连续六小时冷雨中的 42 公里实测路线与器材损耗账本。">
+          <img src="/src/assets/images/baiya_cliff_airstream_hero_1797028648318.jpg" alt="北崖营地" referrerpolicy="no-referrer" />
+          <div class="scrim"></div>
+          <span class="tag">TRAIL · ISSUE 09</span>
+          <h3 class="title">北纬 37 度冬雾：胶东海岸 42 公里砾石陡坡勘路记</h3>
+        </article>
+        <article class="tile tile--wide" data-body="冻雨夜宿林区木屋：关掉 GPS 屏幕，在煤油灯下只凭 1:25000 纸质等高线校对次日垭口路线。">
+          <img src="/src/assets/images/xiangshan_alder_cabin_hero_1797022804255.jpg" alt="木屋驿站" referrerpolicy="no-referrer" />
+          <div class="scrim"></div>
+          <span class="tag">SHELTER · FILM LOG</span>
+          <h3 class="title">冻雨夜宿老林木屋：离线纸质等高线与热红茶</h3>
+        </article>
+      </div>
+      <div class="col">
+        <article class="tile tile--wide" data-body="实验室对比 5mm 与 7mm 耳齿在湿黏泥炭土中的排沙速率，附高帧率微距底纹抓拍。">
+          <img src="/src/assets/images/mudline_trail_dispatch_1797614022088.jpg" alt="排沙实测" referrerpolicy="no-referrer" />
+          <div class="scrim"></div>
+          <span class="tag">FOOTWEAR · LAB</span>
+          <h3 class="title">泥泞排沙实测：为什么深齿鞋底在黏土中反而失灵？</h3>
+        </article>
+        <article class="tile tile--tall" data-body="16mm 柯达 Tri-X 黑白胶片与八声道野外录音合成的冬季巡映长片《Cold Mud》导演手记。">
+          <img src="/src/assets/images/sauna_lakeside_hero_1796782047626.jpg" alt="冷湖夜色" referrerpolicy="no-referrer" />
+          <div class="scrim"></div>
+          <span class="tag">SCREENING · 2026</span>
+          <h3 class="title">泥水与蒸汽：冬季巡映长片《Cold Mud》导演手记</h3>
+        </article>
+      </div>
+    </div>
+    <div class="reader" id="reader">点击上方任意非对称杂志卡，在此预览节选档案内容（滚动页面可为上方黑条注入即时加速）。</div>
+  </div>
+
+  <script>
+    const pt = document.getElementById('pt');
+    let off = 0, vel = 0, ly = window.scrollY;
+    window.addEventListener('scroll', () => { vel += (window.scrollY - ly) * 0.25; ly = window.scrollY; }, { passive: true });
+    function tick() {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const half = pt.scrollWidth / 2 || 800;
+        vel *= 0.9; off = (off + 0.7 + Math.abs(vel)) % half;
+        pt.style.transform = `translate3d(${-off.toFixed(1)}px,0,0)`;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+    document.querySelectorAll('.tile').forEach((t) => t.addEventListener('click', () => {
+      document.getElementById('reader').textContent = t.dataset.body;
+    }));
+  </script>
+</body>
+</html>

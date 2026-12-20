@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计点 · 上沿破框倾斜拍立得双层细线方案卡 + 琥珀毛玻璃方法阵</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #132620; color: #f4eee4; font-family: "Noto Serif SC", serif; padding: 72px 24px 48px; }
+    .cards { max-width: 1020px; margin: 0 auto 48px; display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    .c {
+      position: relative; padding: 228px 22px 28px; text-align: center;
+      border: 1px solid currentColor; outline: 1px solid rgba(255,255,255,0.22); outline-offset: -7px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .c1 { background: #f4eee4; color: #132620; outline-color: rgba(19,38,32,0.2); }
+    .c2 { background: #1c3a31; }
+    .c3 { background: #0b1713; }
+    .pol { position: absolute; top: -46px; left: 50%; transform: translateX(-50%) rotate(-3deg); width: 72%; background: #fff; padding: 6px 6px 12px; box-shadow: 0 14px 28px rgba(0,0,0,0.3); }
+    .c2 .pol { transform: translateX(-50%) rotate(2.5deg); }
+    .pol img { width: 100%; aspect-ratio: 4/3.2; object-fit: cover; display: block; }
+    .btn { padding: 10px 20px; border: 1px solid currentColor; outline: 1px solid currentColor; outline-offset: -4px; background: transparent; color: inherit; cursor: pointer; font-weight: 600; }
+    .glass-stage {
+      max-width: 1020px; margin: 0 auto; padding: 36px; border: 1px solid rgba(255,255,255,0.18);
+      background: linear-gradient(rgba(11,23,19,0.42), rgba(11,23,19,0.6)), url("/src/assets/images/wenyu_amber_bottles_1797420894557.jpg") center/cover;
+      display: grid; grid-template-columns: repeat(2,1fr); gap: 16px;
+    }
+    .g { background: rgba(15,29,24,0.8); backdrop-filter: blur(10px); border: 1px solid rgba(244,238,228,0.22); padding: 22px; }
+    @media (max-width: 820px) { .cards, .glass-stage { grid-template-columns: 1fr; gap: 68px; } .glass-stage { gap: 14px; } }
+  </style>
+</head>
+<body>
+  <div id="sel" style="text-align:center;color:#d45d2c;margin-bottom:68px;font-weight:600;">点击任一方案按钮查看适用空间规模</div>
+  <div class="cards">
+    <div class="c c1"><div class="pol"><img src="/src/assets/images/wenyu_atelier_shelf_1797420896915.jpg" referrerpolicy="no-referrer" /></div><div><h3 style="margin:0 0 8px;">空间气味定义日</h3><p style="font-size:0.82rem;opacity:0.8;">一天驻场勘测出 3 版试闻小样。</p></div><button class="btn pick" data-msg="适合 80–300㎡ 买手店、画廊或独立咖啡室">¥18,800 · 选择</button></div>
+    <div class="c c2"><div class="pol"><img src="/src/assets/images/wenyu_amber_bottles_1797420894557.jpg" referrerpolicy="no-referrer" /></div><div><h3 style="margin:0 0 8px;">东方植萃嗅觉营</h3><p style="font-size:0.82rem;opacity:0.8;">打通自有香薰蜡烛产品线。</p></div><button class="btn pick" data-msg="适合正在孵化自营家居香氛产品线的主理人团队">¥24,000 · 选择</button></div>
+    <div class="c c3"><div class="pol"><img src="/src/assets/images/wenyu_sunbeam_strip_1797420900968.jpg" referrerpolicy="no-referrer" /></div><div><h3 style="margin:0 0 8px;">四季气味手信订</h3><p style="font-size:0.82rem;opacity:0.8;">每月寄达 3 支实验室实验露。</p></div><button class="btn pick" data-msg="每月 1 日寄出当季植物纯露档案卡与试香纸">¥360/月 · 选择</button></div>
+  </div>
+  <div class="glass-stage">
+    <div class="g"><small style="color:#d45d2c;">STEP 01</small><h4 style="margin:6px 0;">闻境 · Clarify</h4><p style="margin:0;font-size:0.82rem;opacity:0.85;">测算新风与石木建材含水率。</p></div>
+    <div class="g"><small style="color:#d45d2c;">STEP 02</small><h4 style="margin:6px 0;">定调 · Craft</h4><p style="margin:0;font-size:0.82rem;opacity:0.85;">冷压老陈皮、云南冷杉天然原香。</p></div>
+  </div>
+  <script>
+    document.querySelectorAll(".pick").forEach((b) => {
+      b.addEventListener("click", () => { document.getElementById("sel").textContent = "✓ 推荐范围：" + b.dataset.msg; });
+    });
+  </script>
+</body>
+</html>

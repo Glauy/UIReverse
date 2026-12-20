@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KEYGRID 键格 · 模块化创作者控制台与 QMK 固件中枢</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main>
+    <!-- S1: Pure-Void Hero + Inline Hardware Still + Diagonal Staggered Pills -->
+    <section class="kg-hero kg-wrap--wide">
+      <div class="kg-status-chip">
+        <span class="kg-pulse-dot" aria-hidden="true"></span>
+        <span data-i18n="hero_chip">v4.2 固件就绪 · 限量首批 30 台开放预订</span>
+      </div>
+
+      <h1 class="kg-hero-h1">
+        <span data-i18n="hero_l1">毫秒触控</span>
+        <span class="kg-inline-capsule">
+          <img src="/src/assets/images/keygrid_console_hero_1797614020012.jpg" alt="KEYGRID 桌面控制核心" referrerpolicy="no-referrer" onerror="this.style.opacity='0.35'" />
+        </span>
+        <br />
+        <span class="kg-muted" data-i18n="hero_l2">面向高强度</span>
+        <span data-i18n="hero_l3">创作者桌面</span>
+      </h1>
+
+      <div class="kg-tilted-pair" role="group" aria-label="Core Capabilities">
+        <button type="button" class="kg-pill kg-pill--indigo" data-jump="#presets" data-i18n="pill_a">QMK 固件直编</button>
+        <span class="kg-pill-core" aria-hidden="true">&amp;</span>
+        <button type="button" class="kg-pill kg-pill--slate" data-jump="#bento" data-i18n="pill_b">工作流自动切层</button>
+      </div>
+
+      <p class="kg-hero-sub" data-i18n="hero_sub">
+        由 <strong>KEYGRID 键格</strong> 打造的开源底层固件与零阻塞桌面引擎 —<br />
+        统一剪辑旋钮、混音推子与终端宏命令，<strong>每次触发毫秒必达。</strong>
+      </p>
+    </section>
+
+    <!-- S2: Sticky Scroll-Recede Dual-Pane Framed Showcase Cases -->
+    <section id="presets" class="kg-sticky-section kg-wrap--wide">
+      <div class="kg-stack-stage">
+        <!-- Preset 01 -->
+        <div class="kg-stack-slot">
+          <article class="kg-case-card" data-preset="color" tabindex="0">
+            <div class="kg-case-bezel">
+              <div class="kg-case-backdrop">
+                <img src="/src/assets/images/yanzhi_cockpit_ui_1797427339813.jpg" alt="" aria-hidden="true" referrerpolicy="no-referrer" />
+                <div class="kg-case-scrim"></div>
+                <div class="kg-dual-stage">
+                  <div class="kg-mock-pane kg-mock-pane--dark">
+                    <div class="kg-mock-bar">
+                      <span class="kg-mock-dots"><i></i><i></i><i></i></span>
+                      <span class="kg-mock-label">DaVinci · Color Layer 1</span>
+                    </div>
+                    <div class="kg-mock-body">
+                      <div class="kg-mock-kicker">PRIMARY WHEELS · 1000Hz</div>
+                      <div class="kg-mock-title">Lift / Gamma / Gain<br />无级阻尼映射曲线</div>
+                      <div class="kg-mock-wheels">
+                        <div class="kg-wheel"><span>LIFT</span></div>
+                        <div class="kg-wheel kg-wheel--mid"><span>GAMMA</span></div>
+                        <div class="kg-wheel kg-wheel--warm"><span>GAIN</span></div>
+                      </div>
+                      <div class="kg-mock-metrics">
+                        <span><strong>0.8ms</strong> HID 回报</span>
+                        <span><strong>16-bit</strong> 磁编分辨率</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="kg-mock-pane kg-mock-pane--photo">
+                    <img src="/src/assets/images/yanzhi_cockpit_ui_1797427339813.jpg" alt="调色与节点工作流预设" referrerpolicy="no-referrer" />
+                    <div class="kg-mock-caption">
+                      <span>PRESET 01</span>
+                      <strong>12 组节点直达宏 · 零窗口失焦</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="kg-cursor-reticle" aria-hidden="true">↗</div>
+              </div>
+            </div>
+            <div class="kg-case-footer">
+              <div class="kg-case-id">
+                <span class="kg-case-badge kg-case-badge--amber">D</span>
+                <h3 class="kg-case-title" data-i18n="c1_t">DaVinci Resolve · 一级色轮矩阵</h3>
+              </div>
+              <span class="kg-case-meta" data-i18n="c1_m">4ms HID 回报 &amp; 固件预设</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Preset 02 -->
+        <div class="kg-stack-slot">
+          <article class="kg-case-card" data-preset="audio" tabindex="0">
+            <div class="kg-case-bezel">
+              <div class="kg-case-backdrop">
+                <img src="/src/assets/images/keygrid_fader_studio_1797614021135.jpg" alt="" aria-hidden="true" referrerpolicy="no-referrer" />
+                <div class="kg-case-scrim"></div>
+                <div class="kg-dual-stage">
+                  <div class="kg-mock-pane kg-mock-pane--photo">
+                    <img src="/src/assets/images/keygrid_fader_studio_1797614021135.jpg" alt="电动推子编曲模块" referrerpolicy="no-referrer" />
+                    <div class="kg-mock-caption">
+                      <span>PRESET 02</span>
+                      <strong>电动推子 · 14-bit MIDI 总线</strong>
+                    </div>
+                  </div>
+                  <div class="kg-mock-pane kg-mock-pane--teal">
+                    <div class="kg-mock-bar">
+                      <span class="kg-mock-dots"><i></i><i></i><i></i></span>
+                      <span class="kg-mock-label">Ableton Live 12 · Fader Bank</span>
+                    </div>
+                    <div class="kg-mock-body">
+                      <div class="kg-mock-kicker">MOTORIZED AUTOMATION</div>
+                      <div class="kg-mock-title">八轨推杆包络与<br />瞬态静音反馈台</div>
+                      <div class="kg-fader-bars">
+                        <span style="--h:76%"></span>
+                        <span style="--h:48%"></span>
+                        <span style="--h:88%"></span>
+                        <span style="--h:62%"></span>
+                        <span style="--h:34%"></span>
+                        <span style="--h:71%"></span>
+                      </div>
+                      <div class="kg-mock-metrics">
+                        <span><strong>OSC</strong> 原生协议</span>
+                        <span><strong>0.1%</strong> CPU 占用</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="kg-cursor-reticle" aria-hidden="true">↗</div>
+              </div>
+            </div>
+            <div class="kg-case-footer">
+              <div class="kg-case-id">
+                <span class="kg-case-badge kg-case-badge--emerald">A</span>
+                <h3 class="kg-case-title" data-i18n="c2_t">Ableton Live · 电动推子总线台</h3>
+              </div>
+              <span class="kg-case-meta" data-i18n="c2_m">14-bit MIDI &amp; 触控唤醒</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Preset 03 -->
+        <div class="kg-stack-slot">
+          <article class="kg-case-card" data-preset="code" tabindex="0">
+            <div class="kg-case-bezel">
+              <div class="kg-case-backdrop">
+                <img src="/src/assets/images/echogrid_foley_bench_1796929643399.jpg" alt="" aria-hidden="true" referrerpolicy="no-referrer" />
+                <div class="kg-case-scrim"></div>
+                <div class="kg-dual-stage">
+                  <div class="kg-mock-pane kg-mock-pane--indigo">
+                    <div class="kg-mock-bar">
+                      <span class="kg-mock-dots"><i></i><i></i><i></i></span>
+                      <span class="kg-mock-label">~/dotfiles/keygrid.json</span>
+                    </div>
+                    <div class="kg-mock-body">
+                      <div class="kg-mock-kicker">APP-AWARE DUAL LAYER</div>
+                      <div class="kg-mock-title">终端与设计稿之间的<br />零摩擦上下文跳切</div>
+                      <pre class="kg-mock-code"><code>{
+  "focus": "nvim",
+  "layer": 2,
+  "dial_cw": "tmux-next",
+  "latency": "0.6ms"
+}</code></pre>
+                    </div>
+                  </div>
+                  <div class="kg-mock-pane kg-mock-pane--photo">
+                    <img src="/src/assets/images/keygrid_console_hero_1797614020012.jpg" alt="安静暗室桌面控制器" referrerpolicy="no-referrer" />
+                    <div class="kg-mock-caption">
+                      <span>PRESET 03</span>
+                      <strong>纯离线 EEPROM · Git 版本可控</strong>
+                    </div>
+                  </div>
+                </div>
+                <div class="kg-cursor-reticle" aria-hidden="true">↗</div>
+              </div>
+            </div>
+            <div class="kg-case-footer">
+              <div class="kg-case-id">
+                <span class="kg-case-badge kg-case-badge--indigo">N</span>
+                <h3 class="kg-case-title" data-i18n="c3_t">Neovim + Figma · 跨窗口双层栈</h3>
+              </div>
+              <span class="kg-case-meta" data-i18n="c3_m">进程监听切层 &amp; 纯离线配置</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: 1+3 Asymmetric Architecture Bento -->
+    <section id="bento" class="kg-sec kg-wrap">
+      <div class="kg-sec-head">
+        <h2 class="kg-sec-h2">
+          <span data-i18n="bento_h1">为桌面效率</span>
+          <span class="kg-muted" data-i18n="bento_h2">重新编译</span><br />
+          <span class="kg-muted" data-i18n="bento_h3">底层交互层</span>
+        </h2>
+      </div>
+
+      <div class="kg-mosaic">
+        <div class="kg-aura-card kg-aura-card--cobalt kg-mosaic-tall">
+          <div class="kg-card-body">
+            <h3 class="kg-card-h3" data-i18n="b1_t">实时热键层矩阵与旋钮曲线测试</h3>
+            <p class="kg-card-p" data-i18n="b1_d">无需重启硬件，直接写入 8 层本地 EEPROM 键值并实时验证触发。</p>
+          </div>
+          <div class="kg-live-pad">
+            <div class="kg-layer-tabs" id="layerTabs">
+              <button type="button" class="kg-layer-btn is-active" data-layer="0">Layer 0 · 通用</button>
+              <button type="button" class="kg-layer-btn" data-layer="1">Layer 1 · 剪辑</button>
+              <button type="button" class="kg-layer-btn" data-layer="2">Layer 2 · 终端</button>
+            </div>
+            <div class="kg-pad-grid" id="padGrid"></div>
+            <div class="kg-pad-readout">
+              <span id="padReadout">KEY_01 · Ready</span>
+              <span>HID: 0.8ms</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kg-mosaic-right">
+          <div class="kg-aura-card kg-aura-card--amber kg-mosaic-wide">
+            <div class="kg-card-body">
+              <h3 class="kg-card-h3" data-i18n="b2_t">焦点窗口自动切层感知</h3>
+              <p class="kg-card-p" data-i18n="b2_d">切入调色、代码或设计画布瞬间无感匹配对应键位表，零手动翻页。</p>
+            </div>
+            <div class="kg-app-chips" id="appChips">
+              <button type="button" class="kg-app-chip is-active" data-app="DaVinci → Layer 1">DaVinci Resolve</button>
+              <button type="button" class="kg-app-chip" data-app="VS Code → Layer 2">VS Code / Terminal</button>
+              <button type="button" class="kg-app-chip" data-app="Figma → Layer 0">Figma Canvas</button>
+            </div>
+          </div>
+
+          <div class="kg-aura-card kg-aura-card--violet kg-mosaic-sq">
+            <div class="kg-card-body">
+              <h3 class="kg-card-h3" data-i18n="b3_t">亚毫秒 USB / 2.4G</h3>
+              <p class="kg-card-p" data-i18n="b3_d">原生 C 固件 1000Hz 轮询，推杆阻尼丝滑零丢帧。</p>
+            </div>
+          </div>
+
+          <div class="kg-aura-card kg-aura-card--emerald kg-mosaic-sq">
+            <div class="kg-card-body">
+              <h3 class="kg-card-h3" data-i18n="b4_t">纯离线 JSON 导出</h3>
+              <p class="kg-card-p" data-i18n="b4_d">所有键位随 .keygrid 文件归档进 Git，断网永不过期。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Crisp Warm Portrait + First-Line-Indented Scroll-Lit Manifesto + Hairline Ledger -->
+    <section class="kg-sec kg-wrap">
+      <div class="kg-sec-head">
+        <h2 class="kg-sec-h2">
+          <span data-i18n="ab_h1">硬件级手感，</span><br />
+          <span class="kg-muted" data-i18n="ab_h2">代码级</span>
+          <span data-i18n="ab_h3">透明可控。</span>
+        </h2>
+      </div>
+
+      <div class="kg-about-grid">
+        <div class="kg-portrait-wrap">
+          <img src="/src/assets/images/keygrid_founder_profile_1797614019895.jpg" alt="KEYGRID 首席固件工程师周谨" referrerpolicy="no-referrer" />
+        </div>
+
+        <div class="kg-about-right">
+          <p id="scrollProse" class="kg-scroll-prose">
+            绝大多数硬件配套驱动都在悄悄吞噬你的后台内存。KEYGRID 用极简本地驻留进程与开源 QMK 内核重构了一切——插上电源线，每一颗物理键帽的触发路径都由你亲手定义，零云端强制登录，零广告弹窗。
+          </p>
+
+          <p class="kg-ledger-title" data-i18n="ledger_title">Firmware Evolution</p>
+          <div class="kg-ledger">
+            <div class="kg-ledger-row">
+              <span class="kg-ledger-ver">2025 - Present</span>
+              <span class="kg-ledger-co">v4.2 Core</span>
+              <span class="kg-ledger-role" data-i18n="lg1">开放双 16-bit 磁性旋钮编码器协议</span>
+            </div>
+            <div class="kg-ledger-row">
+              <span class="kg-ledger-ver">2024 - 2025</span>
+              <span class="kg-ledger-co">v3.0 Engine</span>
+              <span class="kg-ledger-role" data-i18n="lg2">重写纯 Rust 监听器，内存降至 9MB</span>
+            </div>
+            <div class="kg-ledger-row">
+              <span class="kg-ledger-ver">2023 - 2024</span>
+              <span class="kg-ledger-co">v2.1 Bridge</span>
+              <span class="kg-ledger-role" data-i18n="lg3">支持 DaVinci / Ableton 原生控制</span>
+            </div>
+            <div class="kg-ledger-row">
+              <span class="kg-ledger-ver">2022 - 2023</span>
+              <span class="kg-ledger-co">v1.0 Kernel</span>
+              <span class="kg-ledger-role" data-i18n="lg4">首个 QMK/VIA 六键热插拔原型开源</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: Center Coral Glow VS Comparison -->
+    <section class="kg-sec kg-wrap">
+      <div class="kg-sec-head">
+        <h2 class="kg-sec-h2">
+          <span data-i18n="vs_h1">纯粹固件</span>
+          <span class="kg-muted">vs.</span>
+          <span data-i18n="vs_h2">臃肿云驱</span>
+        </h2>
+      </div>
+
+      <div class="kg-vs-grid">
+        <div class="kg-vs-badge" aria-hidden="true">VS</div>
+        <div class="kg-vs-card kg-vs-card--win">
+          <span class="kg-vs-pill kg-vs-pill--win">KEYGRID 键格</span>
+          <ul class="kg-vs-list">
+            <li data-i18n="vsw1">9MB 纯原生轻量后台，不吃 CPU</li>
+            <li data-i18n="vsw2">完全离线配置写入硬件主板闪存</li>
+            <li data-i18n="vsw3">&lt; 1ms USB-C 与 2.4G 双模回报</li>
+            <li data-i18n="vsw4">键位配置为纯 JSON，可 Git 版本控制</li>
+            <li data-i18n="vsw5">一次买断永久更新，无强迫云订阅</li>
+          </ul>
+        </div>
+
+        <div class="kg-vs-card kg-vs-card--lose">
+          <span class="kg-vs-pill kg-vs-pill--lose" data-i18n="vsl_tag">传统厂商驱动</span>
+          <ul class="kg-vs-list">
+            <li data-i18n="vsl1">动辄 800MB Electron 进程偷跑</li>
+            <li data-i18n="vsl2">必须联网登录账号否则键位全失效</li>
+            <li data-i18n="vsl3">重装系统需手动重新排查宏库</li>
+            <li data-i18n="vsl4">窗口切换延迟高，旋钮丢帧卡顿</li>
+            <li data-i18n="vsl5">强制后台弹出营销推广</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: Sticky Left + Vertical-Cascade Atmospheric Step Deck -->
+    <section id="steps" class="kg-sec kg-wrap">
+      <div class="kg-deck-split">
+        <div class="kg-deck-left">
+          <h2 class="kg-sec-h2 kg-sec-h2--left">
+            <span data-i18n="st_h1">三分钟</span><br />
+            <span class="kg-muted" data-i18n="st_h2">接管工作台</span>
+          </h2>
+          <p class="kg-deck-sub" data-i18n="st_sub">
+            无需晦涩命令行刷写，插上线即可套用预设模板，再随时按需精调曲线。
+          </p>
+          <button type="button" class="kg-amber-cta" data-open-order="Quickstart Kit" data-i18n="st_cta">立即预约首批套件</button>
+
+          <div class="kg-deck-tabs" id="deckTabs" role="tablist">
+            <button type="button" class="kg-deck-tab is-active" data-step="0" role="tab"><span>Step 01 · 自动识别设备</span><span>→</span></button>
+            <button type="button" class="kg-deck-tab" data-step="1" role="tab"><span>Step 02 · 套用专业模板</span><span>→</span></button>
+            <button type="button" class="kg-deck-tab" data-step="2" role="tab"><span>Step 03 · 烧录板载闪存</span><span>→</span></button>
+          </div>
+        </div>
+
+        <div class="kg-deck-stage" id="deckStage">
+          <!-- Step 01 -->
+          <div class="kg-fan-card" data-step="0" data-pos="0" data-theme="crimson">
+            <div class="kg-fan-top">
+              <span class="kg-fan-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+              </span>
+              <span class="kg-step-pill">Step 01</span>
+            </div>
+            <div class="kg-fan-content">
+              <h3 class="kg-fan-title" data-i18n="sc1_t">硬件握手与自动识别</h3>
+              <p class="kg-fan-lead" data-i18n="sc1_d">插入 USB-C，1 秒完成全矩阵扫描。</p>
+              <ul class="kg-fan-list">
+                <li>自动识别旋钮、推子或 QMK 主板布局</li>
+                <li>零驱动弹窗，WebHID 即刻实时响应</li>
+                <li>生成当前桌面环境基线快照</li>
+              </ul>
+            </div>
+            <div class="kg-fan-bottom">
+              <span></span>
+              <div class="kg-fan-dots"><span class="is-on"></span><span></span><span></span></div>
+            </div>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="kg-fan-card" data-step="1" data-pos="1" data-theme="teal">
+            <div class="kg-fan-top">
+              <span class="kg-fan-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+              </span>
+              <span class="kg-step-pill">Step 02</span>
+            </div>
+            <div class="kg-fan-content">
+              <h3 class="kg-fan-title" data-i18n="sc2_t">编排映射与曲线调校</h3>
+              <p class="kg-fan-lead" data-i18n="sc2_d">策略与手感交汇于可视化矩阵。</p>
+              <ul class="kg-fan-list">
+                <li>一键加载 40+ 剪辑、调色与研发预设</li>
+                <li>细调磁编阻尼步进与推杆自动化曲线</li>
+                <li>绑定焦点窗口自动切层规则</li>
+              </ul>
+            </div>
+            <div class="kg-fan-bottom">
+              <span></span>
+              <div class="kg-fan-dots"><span></span><span class="is-on"></span><span></span></div>
+            </div>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="kg-fan-card" data-step="2" data-pos="2" data-theme="emerald">
+            <div class="kg-fan-top">
+              <span class="kg-fan-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v14M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+              </span>
+              <span class="kg-step-pill">Step 03</span>
+            </div>
+            <div class="kg-fan-content">
+              <h3 class="kg-fan-title" data-i18n="sc3_t">闪存直写与离线漫游</h3>
+              <p class="kg-fan-lead" data-i18n="sc3_d">拔线带走，切到任何工作站即插即用。</p>
+              <ul class="kg-fan-list">
+                <li>键位与宏直接固化于主板 EEPROM</li>
+                <li>同步导出 .keygrid 文件归档进 Git</li>
+                <li>离线跨 Mac / Win / Linux 零重装</li>
+              </ul>
+            </div>
+            <div class="kg-fan-bottom">
+              <span></span>
+              <div class="kg-fan-dots"><span></span><span></span><span class="is-on"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7a: Segmented Story Scrubber Quotes -->
+    <section class="kg-sec kg-wrap">
+      <div class="kg-sec-head">
+        <h2 class="kg-sec-h2">
+          <span data-i18n="qt_h1">真实创作者</span>
+          <span class="kg-muted" data-i18n="qt_h2">桌面反馈</span>
+        </h2>
+      </div>
+
+      <div class="kg-story-card" id="storyCard">
+        <div class="kg-story-bars" id="storyBars">
+          <button type="button" class="kg-story-bar is-active" aria-label="Quote 1"><span class="kg-story-fill"></span></button>
+          <button type="button" class="kg-story-bar" aria-label="Quote 2"><span class="kg-story-fill"></span></button>
+          <button type="button" class="kg-story-bar" aria-label="Quote 3"><span class="kg-story-fill"></span></button>
+          <button type="button" class="kg-story-bar" aria-label="Quote 4"><span class="kg-story-fill"></span></button>
+        </div>
+        <div class="kg-story-head">
+          <div>
+            <strong id="storyName">陆沉 · DI 调色指导</strong>
+            <div id="storyRole" class="kg-story-role">上海胶片调色棚 · Studio 套件用户</div>
+          </div>
+          <span class="kg-story-stars" aria-label="5 out of 5">5.0 / 5.0</span>
+        </div>
+        <p id="storyQuote" class="kg-quote-text">
+          “以前每换一台棚里的工作站就要重配半小时旋钮速度。现在把配置文件烧进主板，插线一秒开始推片，再也没卡过延迟。”
+        </p>
+      </div>
+      <p class="kg-story-foot">560+ 专业调色棚、音频工作室与独立研发者正在使用</p>
+    </section>
+
+    <!-- S7b: Inverted-Arch 5-Card Ecosystem Stack (NEW Signature Rhythm Band) -->
+    <section class="kg-sec kg-wrap">
+      <div class="kg-sec-head">
+        <h2 class="kg-sec-h2">
+          <span data-i18n="stk_h1">驱动背后的</span>
+          <span class="kg-muted" data-i18n="stk_h2">生态栈</span>
+        </h2>
+      </div>
+
+      <div class="kg-arch-grid">
+        <div class="kg-arch-card kg-arch-card--0">
+          <span class="kg-arch-icon kg-arch-icon--coral">DR</span>
+          <strong>DaVinci</strong>
+          <span class="kg-arch-pct">98%</span>
+        </div>
+        <div class="kg-arch-card kg-arch-card--1">
+          <span class="kg-arch-icon kg-arch-icon--mono">Ab</span>
+          <strong>Ableton</strong>
+          <span class="kg-arch-pct">94%</span>
+        </div>
+        <div class="kg-arch-card kg-arch-card--2">
+          <span class="kg-arch-icon kg-arch-icon--blue">Q</span>
+          <strong>QMK / VIA</strong>
+          <span class="kg-arch-pct">100%</span>
+        </div>
+        <div class="kg-arch-card kg-arch-card--1">
+          <span class="kg-arch-icon kg-arch-icon--violet">Fg</span>
+          <strong>Figma</strong>
+          <span class="kg-arch-pct">92%</span>
+        </div>
+        <div class="kg-arch-card kg-arch-card--0">
+          <span class="kg-arch-icon kg-arch-icon--emerald">Nv</span>
+          <strong>Neovim</strong>
+          <span class="kg-arch-pct">96%</span>
+        </div>
+      </div>
+
+      <div class="kg-pill-marquee" aria-label="Supported protocols">
+        <div class="kg-pill-track">
+          <span>Rust Native Daemon</span>
+          <span>14-bit MIDI</span>
+          <span>OSC Control</span>
+          <span>WebHID Direct</span>
+          <span>USB-C 1000Hz</span>
+          <span>Linux udev Ready</span>
+          <span>2.4GHz Low-Latency</span>
+          <span>Rust Native Daemon</span>
+          <span>14-bit MIDI</span>
+          <span>OSC Control</span>
+          <span>WebHID Direct</span>
+          <span>USB-C 1000Hz</span>
+          <span>Linux udev Ready</span>
+          <span>2.4GHz Low-Latency</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8: Tall Dual Pricing Cards + Partner Wordmarks -->
+    <section id="pricing" class="kg-sec kg-wrap">
+      <div class="kg-sec-head">
+        <h2 class="kg-sec-h2">
+          <span data-i18n="pr_h1">清晰直接的</span>
+          <span class="kg-muted" data-i18n="pr_h2">软硬件授权</span>
+        </h2>
+      </div>
+
+      <div class="kg-pricing-grid">
+        <div class="kg-price-card kg-price-card--pro">
+          <div class="kg-price-top">
+            <h3 class="kg-price-title" data-i18n="p1_t">个人极客桌面版</h3>
+            <p class="kg-price-desc" data-i18n="p1_d">含桌面直驱引擎、全套 QMK 可视化改键与离线预设导入。</p>
+            <div class="kg-price-val">
+              <span id="pricePro">¥299</span>
+              <span class="kg-price-unit" data-i18n="p1_unit">/ 终身买断</span>
+            </div>
+          </div>
+
+          <div class="kg-price-body">
+            <div class="kg-price-label">包含功能</div>
+            <ul class="kg-price-list">
+              <li data-i18n="p1_f1">绑定至多 3 台 macOS / Win / Linux 设备</li>
+              <li data-i18n="p1_f2">全量 8 层 EEPROM 无级宏脚本</li>
+              <li data-i18n="p1_f3">纯本地 JSON 导出与 Git 版本归档</li>
+              <li>焦点窗口自动识别与毫秒切层引擎</li>
+              <li>终身小版本固件免费更新</li>
+              <li>社区 40+ 调色与音频预设包直导</li>
+            </ul>
+          </div>
+
+          <button type="button" class="kg-btn-metal" data-open-order="Pro Desktop" data-i18n="p1_btn">获取桌面版授权</button>
+        </div>
+
+        <div class="kg-price-card kg-price-card--team">
+          <div class="kg-price-top">
+            <h3 class="kg-price-title" data-i18n="p2_t">硬件套装 + Studio 固件</h3>
+            <p class="kg-price-desc" data-i18n="p2_d">阳极铝六键 + 钛金属阻尼旋钮主机，出厂预烧 Studio 全套固件。</p>
+            <div class="kg-price-val">
+              <span id="priceKit">¥1,299</span>
+              <span class="kg-price-unit" data-i18n="p2_unit">/ 整套直发</span>
+            </div>
+          </div>
+
+          <div class="kg-price-body">
+            <div class="kg-price-label">套装内容</div>
+            <ul class="kg-price-list">
+              <li>CNC 6063 阳极铝机身与配重底座</li>
+              <li>双 16-bit 磁性无极阻尼旋钮编码器</li>
+              <li>热插拔凯华轴座与哑光 PBT 键帽</li>
+              <li>编织屏蔽 USB-C 航插短线</li>
+              <li>内含完整个人极客桌面版永久授权</li>
+            </ul>
+          </div>
+
+          <div class="kg-toggle-row">
+            <span data-i18n="p2_tog">加配 2.4GHz 超低延迟接收器 (+¥120)</span>
+            <button type="button" id="dongleSwitch" class="kg-switch" role="switch" aria-checked="false" aria-label="Toggle 2.4GHz Wireless Dongle"></button>
+          </div>
+
+          <button type="button" class="kg-btn-amber" data-open-order="Hardware Kit" data-i18n="p2_btn">预订首批硬件套装</button>
+        </div>
+      </div>
+
+      <div class="kg-partners">
+        <p class="kg-partners-label">被这些声音与影像工作室日常采用</p>
+        <div class="kg-partners-row">
+          <span>Swiss</span>
+          <span class="kg-p-strong">oslo.</span>
+          <span>CINEGRID</span>
+          <span>AudioLab</span>
+          <span class="kg-p-script">mono</span>
+          <span class="kg-p-strong">KbdLab.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8b: Latest Engineering Notes (NEW 2-Column Editorial Strip) -->
+    <section class="kg-sec kg-wrap">
+      <div class="kg-sec-head">
+        <h2 class="kg-sec-h2">
+          <span data-i18n="blog_h1">工程手记与</span>
+          <span class="kg-muted" data-i18n="blog_h2">固件日志</span>
+        </h2>
+      </div>
+
+      <div class="kg-notes-grid">
+        <article class="kg-note-card" data-note="cnc" tabindex="0">
+          <div class="kg-note-thumb">
+            <img src="/src/assets/images/zhuoyi_cnc_bench_1797427340671.jpg" alt="CNC 铝材阳极加工台" referrerpolicy="no-referrer" />
+          </div>
+          <div class="kg-note-copy">
+            <span class="kg-note-date">2025 · 03 · 18</span>
+            <h3>为什么我们放弃了塑料旋钮，改用双轴承磁编</h3>
+            <p>拆解阻尼手感背后的公差控制与 16-bit 角度采样抗抖算法。</p>
+          </div>
+        </article>
+
+        <article class="kg-note-card" data-note="rust" tabindex="0">
+          <div class="kg-note-thumb">
+            <img src="/src/assets/images/zhuoyi_exploded_enclosure_1797427358046.jpg" alt="外壳与主板爆炸结构" referrerpolicy="no-referrer" />
+          </div>
+          <div class="kg-note-copy">
+            <span class="kg-note-date">2025 · 02 · 04</span>
+            <h3>把后台进程从 800MB 压到 9MB 的重写纪实</h3>
+            <p>告别 Electron 套壳，用纯 Rust + 原生系统 API 实现零延迟焦点切层。</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- S9: Narrow FAQ + Closing Glow Card + Hairline Footer -->
+    <section class="kg-sec kg-wrap">
+      <div class="kg-sec-head">
+        <h2 class="kg-sec-h2" data-i18n="faq_h">常见问题解答</h2>
+      </div>
+      <div class="kg-faq-list">
+        <div class="kg-faq-item">
+          <button type="button" class="kg-faq-btn"><span data-i18n="q1">桌面软件兼容第三方 QMK / VIA 键盘吗？</span><span class="kg-faq-plus">+</span></button>
+          <div class="kg-faq-ans" data-i18n="a1">兼容所有标准 VIA v3 HID 协议主板；插入后即可直接在 UI 内调取旋钮灵敏度与切层规则。</div>
+        </div>
+        <div class="kg-faq-item">
+          <button type="button" class="kg-faq-btn"><span data-i18n="q2">如果公司内网限制登录账号，还能保存键位吗？</span><span class="kg-faq-plus">+</span></button>
+          <div class="kg-faq-ans" data-i18n="a2">全部功能均完全离线运行，配置文件既存在硬件主板 EEPROM 内，也可随时导出单文件备份。</div>
+        </div>
+        <div class="kg-faq-item">
+          <button type="button" class="kg-faq-btn"><span data-i18n="q3">macOS 原生苹果芯片下内存与电耗表现如何？</span><span class="kg-faq-plus">+</span></button>
+          <div class="kg-faq-ans" data-i18n="a3">Apple Silicon 下通用二进制安装包不足 14MB，静默监控焦点窗口的常驻内存稳定低于 9MB。</div>
+        </div>
+      </div>
+
+      <p class="kg-faq-cue">还有更多疑问？<br /><span>↓</span></p>
+
+      <div class="kg-closing-card">
+        <h2 class="kg-closing-h2" data-i18n="end_t">让我们陪你搭好第一套控制层</h2>
+        <p class="kg-closing-p" data-i18n="end_d">免费下载 14 天桌面引擎，或预约首批 CNC 阳极铝主机排期。</p>
+        <button type="button" class="kg-closing-btn" data-open-order="Download Trial" data-i18n="end_cta">获取 14 天试用包</button>
+      </div>
+
+      <footer class="kg-footer">
+        <div class="kg-footer-left">KEYGRID 键格 · Open QMK Hardware &amp; Native Daemon</div>
+        <div class="kg-footer-right">
+          <a href="#presets">预设场景</a>
+          <a href="#pricing">授权定价</a>
+          <a href="mailto:hello@keygrid.local">联系邮件</a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Fixed MacOS-Style Beveled Tactile Glass Dock (Language Switch Included) -->
+  <nav class="kg-dock" aria-label="Quick Dock Navigation">
+    <a class="kg-dock-icon kg-dock-icon--thumb" href="#">
+      <img src="/src/assets/images/keygrid_founder_profile_1797614019895.jpg" alt="KEYGRID 顶部" referrerpolicy="no-referrer" />
+      <span class="kg-dock-tip">顶部</span>
+    </a>
+    <a class="kg-dock-icon kg-dock-icon--warm" href="#presets">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="15" rx="2.5"/><path d="M9 4V2.8A1.8 1.8 0 0 1 10.8 1h2.4A1.8 1.8 0 0 1 15 2.8V4M3 10h18"/></svg>
+      <span class="kg-dock-tip">预设场景</span>
+    </a>
+    <a class="kg-dock-icon kg-dock-icon--steel" href="#bento">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+      <span class="kg-dock-tip">固件矩阵</span>
+    </a>
+    <a class="kg-dock-icon kg-dock-icon--indigo" href="#steps">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12.5 10 5 10-5"/></svg>
+      <span class="kg-dock-tip">部署流程</span>
+    </a>
+    <a class="kg-dock-icon kg-dock-icon--violet" href="#pricing">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span class="kg-dock-tip">授权定价</span>
+    </a>
+    <button type="button" id="dockOrderBtn" class="kg-dock-cta" data-i18n="dock_cta">预约硬件套件</button>
+    <span class="kg-dock-divider" aria-hidden="true"></span>
+    <button type="button" id="langBtn" class="kg-dock-icon kg-dock-icon--globe" aria-label="Switch language">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+      <span class="kg-dock-tip">EN / 中文</span>
+    </button>
+  </nav>
+
+  <!-- Preset Spec / Note / Order Modal -->
+  <div id="kgModal" class="kg-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="kg-modal-card">
+      <div class="kg-modal-head">
+        <h3 id="modalTitle">KEYGRID Preset</h3>
+        <button type="button" id="modalClose" class="kg-modal-close">✕ 关闭</button>
+      </div>
+      <div id="modalBody" class="kg-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

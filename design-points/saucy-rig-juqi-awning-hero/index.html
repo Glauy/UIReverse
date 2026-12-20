@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计点 · 扇贝雨篷黑导航 + 壁纸底纹重描边叠字首屏</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 10px; background: #fff; font-family: "Noto Sans SC", sans-serif; color: #12151a; }
+    .wall {
+      background-color: #1847c6;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Ccircle cx='35' cy='35' r='12' fill='none' stroke='%23fff' stroke-opacity='0.08' stroke-width='1.5'/%3E%3Crect x='64' y='60' width='20' height='24' rx='5' fill='none' stroke='%23fff' stroke-opacity='0.08' stroke-width='1.5'/%3E%3C/svg%3E");
+      border-radius: 16px; padding-bottom: 36px; overflow: hidden;
+    }
+    .awning {
+      position: relative; background: #12151a; color: #fff; padding: 14px 22px 20px;
+      margin: 10px 10px 0; border-radius: 14px 14px 0 0; display: flex; justify-content: space-between; align-items: center;
+    }
+    .awning::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 11px;
+      background: radial-gradient(circle at 11px 0, #12151a 10px, transparent 11px) repeat-x; background-size: 22px 11px;
+    }
+    .stack { text-align: center; margin-top: 28px; position: relative; z-index: 2; margin-bottom: -24px; }
+    .word { display: block; font-size: clamp(3.4rem, 10vw, 6.2rem); line-height: 0.92; -webkit-text-stroke: 3px #12151a; paint-order: stroke fill; font-weight: 900; }
+    .pic-box { max-width: 720px; margin: 0 auto 20px; position: relative; padding: 0 18px; }
+    .pic-box img { width: 100%; aspect-ratio: 16/8.6; object-fit: cover; border-radius: 20px; border: 3px solid #12151a; }
+    .star {
+      position: absolute; top: -20px; right: 4px; width: 88px; height: 88px; background: #146c43; color: #fff;
+      display: grid; place-items: center; text-align: center; font-size: 0.74rem; font-weight: 900;
+      clip-path: polygon(50% 0%, 61% 17%, 79% 8%, 78% 28%, 98% 31%, 85% 47%, 99% 65%, 79% 70%, 82% 90%, 62% 83%, 50% 100%, 38% 83%, 18% 90%, 21% 70%, 1% 65%, 15% 47%, 2% 31%, 22% 28%, 21% 8%, 39% 17%);
+    }
+    .btns { display: flex; justify-content: center; gap: 10px; }
+    .btn { border: none; padding: 11px 20px; border-radius: 9px; font-weight: 900; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="wall">
+    <header class="awning">
+      <strong style="color:#d9f144;">橘气冷萃车</strong>
+      <span id="status" style="font-size:0.78rem;opacity:0.85;">停靠坐标：西岸滑板广场</span>
+    </header>
+    <div class="stack">
+      <span class="word" style="color:#fff;">现萃。</span>
+      <span class="word" style="color:#f6efe2;">气泡。</span>
+      <span class="word" style="color:#d9f144;">再续杯。</span>
+    </div>
+    <div class="pic-box">
+      <div class="star">街头<br />人气王</div>
+      <img src="/src/assets/images/juqi_van_hero_1797420876365.jpg" alt="橘气餐车外景" referrerpolicy="no-referrer" />
+    </div>
+    <div class="btns">
+      <button class="btn" id="flipBg" style="background:#12151a;color:#fff;">切换壁纸基调</button>
+      <button class="btn" id="pingTruck" style="background:#d9f144;color:#12151a;">刷新实时车位</button>
+    </div>
+  </div>
+  <script>
+    const wall = document.querySelector(".wall");
+    let alt = false;
+    document.getElementById("flipBg").addEventListener("click", () => {
+      alt = !alt;
+      wall.style.backgroundColor = alt ? "#146c43" : "#1847c6";
+    });
+    const stops = ["西岸滑板广场西侧木栈道", "安福路话剧中心梧桐树口", "大宁郁金香园北门草坪"];
+    let i = 0;
+    document.getElementById("pingTruck").addEventListener("click", () => {
+      i = (i + 1) % stops.length;
+      document.getElementById("status").textContent = "✓ 最新停靠：" + stops[i];
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 时匣鉴真 · 黄色回形针别住的四步纵向作业流</title>
+  <style>
+    :root {
+      --bg: #EAEAE4;
+      --paper: #F7F5EE;
+      --ink: #171D26;
+      --muted: #5C6168;
+      --crimson: #7A1E28;
+      --clip-gold: #E4B238;
+      --font-serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+      --font-sans: "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+      border-left: 1px dashed rgba(23,29,38,0.16);
+      border-right: 1px dashed rgba(23,29,38,0.16);
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+    .kicker {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      color: var(--crimson);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4.5vw, 48px);
+      font-weight: 500;
+    }
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+    }
+    .clip-step {
+      width: min(440px, 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+    }
+    .photo-polaroid {
+      position: relative;
+      width: 280px;
+      background: #FCFBF8;
+      padding: 12px;
+      box-shadow: 0 12px 28px rgba(23,29,38,0.13);
+      z-index: 2;
+      margin-bottom: -20px;
+      transition: transform 0.35s cubic-bezier(0.22,1,0.36,1);
+    }
+    .clip-step:nth-child(odd) .photo-polaroid { transform: rotate(-2.2deg); }
+    .clip-step:nth-child(even) .photo-polaroid { transform: rotate(2.4deg); }
+    .clip-step:hover .photo-polaroid, .clip-step.active .photo-polaroid {
+      transform: rotate(0deg) translateY(-4px);
+    }
+    .photo-polaroid img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .paperclip-svg {
+      position: absolute;
+      top: -20px;
+      right: 26px;
+      width: 38px;
+      height: 54px;
+      z-index: 5;
+      filter: drop-shadow(0 3px 5px rgba(23,29,38,0.22));
+    }
+    .slip-card {
+      position: relative;
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid rgba(23,29,38,0.1);
+      padding: 36px 28px 26px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(23,29,38,0.08);
+      z-index: 1;
+      transition: border-color 0.25s;
+    }
+    .clip-step.active .slip-card {
+      border-color: var(--crimson);
+    }
+    .badge-num {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--crimson);
+      color: #F7F5EE;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(122,30,40,0.25);
+      z-index: 4;
+    }
+    .slip-card h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .slip-card p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+    .detail-note {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(23,29,38,0.18);
+      font-size: 12px;
+      color: var(--crimson);
+      display: none;
+    }
+    .clip-step.active .detail-note { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="section-head">
+      <div class="kicker">HOW WE EXAMINE · 作业规程</div>
+      <h2>鉴真四步归档流程</h2>
+    </header>
+
+    <div class="steps-stack">
+      <article class="clip-step active" tabindex="0">
+        <div class="photo-polaroid">
+          <svg class="paperclip-svg" viewBox="0 0 36 56" fill="none" stroke="#D9A72A" stroke-width="2.6" stroke-linecap="round">
+            <path d="M18 4 C26 4 30 10 30 18 L24 44 C22 50 14 52 10 47 C6 42 8 34 10 26 L16 14 C18 9 23 10 24 15 L19 36"/>
+          </svg>
+          <img src="/src/assets/images/luxin_craftsman_leather_care_1797028667704.jpg" alt="送检开箱双机位留影" referrerpolicy="no-referrer" />
+        </div>
+        <div class="slip-card">
+          <div class="badge-num">01</div>
+          <h3>双机位无剪辑开箱</h3>
+          <p>收件全程在 4K 顶部与特写机位下拆封快递箱，核对保价标签与原装配件表。</p>
+          <div class="detail-note">▶ 当前节点平均耗时：15 分钟内上传开箱校验视频至藏家手机</div>
+        </div>
+      </article>
+
+      <article class="clip-step" tabindex="0">
+        <div class="photo-polaroid">
+          <svg class="paperclip-svg" viewBox="0 0 36 56" fill="none" stroke="#D9A72A" stroke-width="2.6" stroke-linecap="round">
+            <path d="M18 4 C26 4 30 10 30 18 L24 44 C22 50 14 52 10 47 C6 42 8 34 10 26 L16 14 C18 9 23 10 24 15 L19 36"/>
+          </svg>
+          <img src="/src/assets/images/sparkswap_tool_bench_1796806406003.jpg" alt="台架显微比对工具" referrerpolicy="no-referrer" />
+        </div>
+        <div class="slip-card">
+          <div class="badge-num">02</div>
+          <h3>显微刻度与机芯校对</h3>
+          <p>采用无损生耳钳与 40 倍实体显微镜拍摄字面刻痕、机芯夹板纹路及快门帘幕材质。</p>
+          <div class="detail-note">▶ 留存至少 18 张微距原图，逐颗对比历史出厂档案库</div>
+        </div>
+      </article>
+
+      <article class="clip-step" tabindex="0">
+        <div class="photo-polaroid">
+          <svg class="paperclip-svg" viewBox="0 0 36 56" fill="none" stroke="#D9A72A" stroke-width="2.6" stroke-linecap="round">
+            <path d="M18 4 C26 4 30 10 30 18 L24 44 C22 50 14 52 10 47 C6 42 8 34 10 26 L16 14 C18 9 23 10 24 15 L19 36"/>
+          </svg>
+          <img src="/src/assets/images/yinqi_archival_seals_1796808171743.jpg" alt="火漆封缄书签印" referrerpolicy="no-referrer" />
+        </div>
+        <div class="slip-card">
+          <div class="badge-num">03</div>
+          <h3>手书结论与火漆封缄</h3>
+          <p>鉴真师联名签字、压印独立档案钢印，并用传统融蜡火漆封口防拆袋随物寄回。</p>
+          <div class="detail-note">▶ 支持全国顺丰特安件保价返程，扫码即查原件哈希摘要</div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.clip-step');
+    cards.forEach((c) => {
+      c.addEventListener('click', () => {
+        cards.forEach((item) => item.classList.remove('active'));
+        c.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

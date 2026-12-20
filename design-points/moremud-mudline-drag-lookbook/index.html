@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — mudline™ · 指针拖拽横滑陈列 × 悬停双图交叉渐变 × 锯齿贴纸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #fff; color: #090909; font-family: 'Inter', 'Noto Sans SC', sans-serif; min-height: 100vh; }
+    .head {
+      max-width: 1240px; margin: 0 auto; padding: 36px clamp(18px, 4vw, 44px) 18px;
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px;
+    }
+    h2 { font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif; font-size: clamp(24px, 3vw, 34px); }
+    .hint { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #52525b; }
+    .track {
+      display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none;
+      padding: 12px clamp(18px, 4vw, 44px) 48px; cursor: grab; user-select: none;
+    }
+    .track.is-dragging { cursor: grabbing; }
+    .track::-webkit-scrollbar { display: none; }
+    .card { flex: 0 0 330px; display: flex; flex-direction: column; }
+    .media { position: relative; aspect-ratio: 4/4.4; border-radius: 18px; overflow: hidden; background: #f4f4f4; }
+    .media img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; transition: opacity 0.35s ease; }
+    .media img.alt { position: absolute; inset: 0; opacity: 0; }
+    .card:hover .media img.alt { opacity: 1; }
+    .badge { position: absolute; top: 12px; left: 12px; z-index: 3; padding: 4px 10px; border-radius: 999px; background: #0088ff; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 11px; }
+    .sticker { position: absolute; top: 16px; right: 14px; z-index: 3; width: 76px; height: 60px; display: grid; place-items: center; text-align: center; }
+    .sticker svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .sticker span { position: relative; z-index: 1; font-size: 9.5px; font-weight: 700; color: #fff; transform: rotate(8deg); line-height: 1.15; }
+    h3 { font-size: 17px; font-weight: 600; margin: 12px 0 4px; }
+    .price { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0088ff; margin-bottom: 10px; }
+    .add { padding: 8px 16px; border-radius: 999px; border: 0; background: #090909; color: #fff; font-size: 12.5px; font-weight: 600; cursor: pointer; align-self: flex-start; }
+    .add:hover { background: #0088ff; }
+    .status {
+      position: fixed; bottom: 16px; right: 20px; padding: 8px 16px; border-radius: 999px;
+      background: #090909; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <h2>选购刊物与地形器物</h2>
+    <span class="hint">← 按住水平拖拽画廊 · 悬停查看双图显影 →</span>
+  </div>
+  <div class="track" id="track">
+    <article class="card">
+      <div class="media">
+        <span class="badge">20% OFF</span>
+        <img src="/src/assets/images/mudline_monograph_hero_1797614022054.jpg" alt="Issue 09 封面" referrerpolicy="no-referrer" />
+        <img class="alt" src="/src/assets/images/folio_riso_prints_1796806404831.jpg" alt="裸脊内页" referrerpolicy="no-referrer" />
+      </div>
+      <h3>Issue 09 · 湿岩与苔藓双月刊</h3>
+      <div class="price">¥128</div>
+      <button type="button" class="add" data-n="Issue 09">加入书袋</button>
+    </article>
+
+    <article class="card">
+      <div class="media">
+        <span class="badge">套装推荐</span>
+        <div class="sticker"><svg viewBox="0 0 100 80" fill="#0088ff"><path d="M50 4 C58 0, 66 8, 74 5 C84 2, 92 12, 94 22 C98 30, 95 42, 98 50 C96 60, 88 70, 78 72 C70 76, 60 72, 50 76 C40 72, 30 76, 22 72 C12 70, 4 60, 2 50 C5 42, 2 30, 6 22 C8 12, 16 2, 26 5 C34 8, 42 0, 50 4 Z"/></svg><span>附赠<br/>地形图册</span></div>
+        <img src="/src/assets/images/mudline_compass_brass_1797614023082.jpg" alt="黄铜指北针" referrerpolicy="no-referrer" />
+        <img class="alt" src="/src/assets/images/terrametrics_soil_cores_1796806403079.jpg" alt="岩芯" referrerpolicy="no-referrer" />
+      </div>
+      <h3>湿岩函套 + 黄铜指北针组</h3>
+      <div class="price">¥348</div>
+      <button type="button" class="add" data-n="函套指北针组">加入书袋</button>
+    </article>
+
+    <article class="card">
+      <div class="media">
+        <img src="/src/assets/images/gritwork_hero_gravel_1796783046689.jpg" alt="巡映通票" referrerpolicy="no-referrer" />
+        <img class="alt" src="/src/assets/images/yingjie_projection_reel_1797549807760.jpg" alt="16mm映厅" referrerpolicy="no-referrer" />
+      </div>
+      <h3>2026 冬季山野巡映单场通票</h3>
+      <div class="price">¥180</div>
+      <button type="button" class="add" data-n="巡映通票">加入书袋</button>
+    </article>
+
+    <article class="card">
+      <div class="media">
+        <img src="/src/assets/images/mudline_trail_dispatch_1797614022088.jpg" alt="高地泥炭" referrerpolicy="no-referrer" />
+        <img class="alt" src="/src/assets/images/kura_glacier_hero_1796782424535.jpg" alt="冰川外拍" referrerpolicy="no-referrer" />
+      </div>
+      <h3>Issue 08 · 苏格兰泥炭典藏卷</h3>
+      <div class="price">¥148</div>
+      <button type="button" class="add" data-n="Issue 08">加入书袋</button>
+    </article>
+  </div>
+  <div class="status" id="st">书袋：0 件</div>
+  <script>
+    const el = document.getElementById('track');
+    let down = false, sx = 0, sl = 0;
+    el.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      down = true; sx = e.pageX; sl = el.scrollLeft; el.classList.add('is-dragging');
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove', (e) => { if (down) el.scrollLeft = sl - (e.pageX - sx) * 1.25; });
+    const end = (e) => { down = false; el.classList.remove('is-dragging'); if (el.hasPointerCapture?.(e.pointerId)) el.releasePointerCapture(e.pointerId); };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    let n = 0;
+    document.querySelectorAll('.add').forEach((b) => b.addEventListener('click', () => {
+      n += 1; document.getElementById('st').textContent = `书袋：${n} 件 · 最新 ${b.dataset.n}`;
+    }));
+  </script>
+</body>
+</html>

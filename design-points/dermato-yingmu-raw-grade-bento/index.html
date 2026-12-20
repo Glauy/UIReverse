@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>映幕纪 YINGMU · RAW 与 Portra 实底滑块对比 Bento</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Noto+Serif+SC:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px;
+      background: #f6f4ef;
+      color: #1e2a26;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .col { display: flex; flex-direction: column; gap: 16px; }
+    .ba {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 3 / 3.8;
+      cursor: ew-resize;
+      user-select: none;
+      touch-action: none;
+      --p: 50%;
+    }
+    .ba img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+    .clip { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--p)); }
+    .div {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: var(--p);
+      width: 2px;
+      background: #fff;
+      box-shadow: 0 0 12px rgba(0,0,0,0.3);
+      z-index: 4;
+    }
+    .knob {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.94);
+      display: grid; place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .tag {
+      position: absolute;
+      top: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(18,26,23,0.56);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      z-index: 5;
+    }
+    .tag.l { left: 12px; }
+    .tag.r { right: 12px; }
+    .cap {
+      position: absolute;
+      left: 14px; right: 14px; bottom: 14px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(54, 72, 64, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(16px);
+      color: #fff;
+      z-index: 5;
+    }
+    .cap strong { display: block; font-family: "Cormorant Garamond","Noto Serif SC",serif; font-size: 19px; font-weight: 400; }
+    .cap span { font-size: 12px; color: rgba(255,255,255,0.88); }
+    .card {
+      background: #eae7df;
+      border-radius: 24px;
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .free {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+    }
+    .scallop {
+      width: 64px; height: 64px;
+      position: relative;
+      display: grid; place-items: center;
+      color: #1e2a26; font-size: 12.5px; font-weight: 600;
+    }
+    .scallop svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .scallop span { position: relative; z-index: 1; }
+    .btn {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: #3d5a4c;
+      color: #fff;
+      border: none;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .wm {
+      position: absolute;
+      right: 16px; bottom: -6px;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 52px;
+      color: rgba(30,42,38,0.08);
+      pointer-events: none;
+    }
+    .big { margin: 0; font-family: "Cormorant Garamond","Noto Serif SC",serif; font-size: 46px; font-weight: 500; line-height: 1; }
+    .chip { display: inline-block; margin-top: 8px; padding: 5px 12px; border-radius: 999px; background: #fff; font-size: 12px; font-weight: 500; }
+    .mq-view {
+      height: 310px;
+      flex: 1;
+      margin-top: 14px;
+      overflow: hidden;
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+    .mq-track {
+      list-style: none;
+      margin: 0; padding: 0;
+      animation: mqy 20s linear infinite;
+    }
+    .mq-view:hover .mq-track { animation-play-state: paused; }
+    @keyframes mqy { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+    .mini { background: #fff; border-radius: 14px; padding: 13px 15px; font-size: 12.5px; margin-bottom: 10px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <div class="col">
+      <div class="ba" id="ba">
+        <img src="/src/assets/images/yingmu_before_raw_1797257399058.jpg" alt="直出原片" referrerpolicy="no-referrer" />
+        <div class="clip"><img src="/src/assets/images/yingmu_after_grade_1797257398205.jpg" alt="Portra 校色" referrerpolicy="no-referrer" /></div>
+        <span class="tag l">直出原片</span>
+        <span class="tag r">暗房校色</span>
+        <div class="div"><div class="knob">‹ ›</div></div>
+        <div class="cap"><strong>零磨皮纯光色重塑</strong><span>历时 10 天 · 左右拖动对比</span></div>
+      </div>
+      <div class="card free">
+        <div class="scallop">
+          <svg viewBox="0 0 60 60" fill="none"><path d="M30 2l4.5 4.8 6.4-1.5 1.8 6.3 6.3 1.8-1.5 6.4L52 24.3l-4.2 5 4.2 5-4.5 4.5 1.5 6.4-6.3 1.8-1.8 6.3-6.4-1.5L30 58l-4.5-4.8-6.4 1.5-1.8-6.3-6.3-1.8 1.5-6.4L8 35.7l4.2-5-4.2-5 4.5-4.5-1.5-6.4 6.3-1.8 1.8-6.3 6.4 1.5L30 2Z" fill="#ffffff"/></svg>
+          <span>免费</span>
+        </div>
+        <strong style="font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:26px;font-weight:400;">预约 15 分钟试光评估</strong>
+        <button type="button" class="btn">预约试光顾问</button>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card" style="padding:0;">
+        <div style="padding:20px 22px 10px;"><strong style="font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:21px;font-weight:500;">从试光到定稿的无压协作</strong><div style="font-size:13px;color:#5b6863;margin-top:4px;">联机屏幕实时检视表情与光比</div></div>
+        <img src="/src/assets/images/yingmu_studio_session_1797257398526.jpg" style="width:100%;height:150px;object-fit:cover;" alt="" referrerpolicy="no-referrer" />
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="display:flex;justify-content:center;">
+          <img src="/src/assets/images/yingmu_director_camera_1797257399881.jpg" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fff;" alt="" referrerpolicy="no-referrer" />
+          <img src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-10px;" alt="" referrerpolicy="no-referrer" />
+          <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-10px;" alt="" referrerpolicy="no-referrer" />
+        </div>
+        <strong style="display:block;margin-top:10px;font-family:'Cormorant Garamond','Noto Serif SC',serif;font-size:20px;font-weight:500;">三岗协奏一客一案</strong>
+      </div>
+      <div class="card" style="padding:0;flex:1;"><img src="/src/assets/images/shiying_darkroom_prints_1796924342540.jpg" style="width:100%;height:100%;min-height:190px;object-fit:cover;" alt="" referrerpolicy="no-referrer" /></div>
+    </div>
+
+    <div class="col">
+      <div class="card" style="padding-bottom:60px;">
+        <p class="big">12+ 年</p>
+        <div style="font-size:14px;margin-top:6px;">独立人像与暗房印相经验</div>
+        <div class="chip">3,400+ 卷中画幅实底</div><br />
+        <div class="chip">48 期刊物特约人像</div>
+        <span class="wm">Since 2014</span>
+      </div>
+      <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="text-align:center;">
+          <div style="color:#b07d4f;font-size:12px;">★★★★★</div>
+          <p class="big">99%</p>
+          <div style="font-size:12.5px;color:#5b6863;margin-top:4px;">2,400+ 位长期回头受拍者</div>
+        </div>
+        <div class="mq-view">
+          <ul class="mq-track">
+            <li class="mini">“没有过度液化，连笑起来的眼尾折痕都很动人。”<br/><strong style="display:block;margin-top:6px;">沈清越 · 书店联合创始人</strong></li>
+            <li class="mini">“聊天间抓拍的一组看窗合影全家抢着装框。”<br/><strong style="display:block;margin-top:6px;">程安宁 · 建筑策展人</strong></li>
+            <li class="mini">“阴雨天的北向天窗柔和极了，色彩通透自然。”<br/><strong style="display:block;margin-top:6px;">周望 · 工业产品设计师</strong></li>
+            <li class="mini" aria-hidden="true">“没有过度液化，连笑起来的眼尾折痕都很动人。”<br/><strong style="display:block;margin-top:6px;">沈清越 · 书店联合创始人</strong></li>
+            <li class="mini" aria-hidden="true">“聊天间抓拍的一组看窗合影全家抢着装框。”<br/><strong style="display:block;margin-top:6px;">程安宁 · 建筑策展人</strong></li>
+            <li class="mini" aria-hidden="true">“阴雨天的北向天窗柔和极了，色彩通透自然。”<br/><strong style="display:block;margin-top:6px;">周望 · 工业产品设计师</strong></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const ba = document.getElementById("ba");
+    let drag = false;
+    const setP = (x) => {
+      const r = ba.getBoundingClientRect();
+      const pct = Math.min(92, Math.max(8, ((x - r.left) / r.width) * 100));
+      ba.style.setProperty("--p", pct.toFixed(1) + "%");
+    };
+    ba.addEventListener("pointerdown", (e) => { drag = true; ba.setPointerCapture(e.pointerId); setP(e.clientX); });
+    ba.addEventListener("pointermove", (e) => { if (drag) setP(e.clientX); });
+    ba.addEventListener("pointerup", () => { drag = false; });
+    ba.addEventListener("pointercancel", () => { drag = false; });
+  </script>
+</body>
+</html>

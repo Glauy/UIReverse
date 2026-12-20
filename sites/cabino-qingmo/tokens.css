@@ -1,0 +1,24 @@
+:root {
+  --qm-bg: #f7f3ea;
+  --qm-surface: #efe9dc;
+  --qm-white: #ffffff;
+  --qm-ink: #1e2421;
+  --qm-muted: #6c726d;
+  --qm-pine: #173828;
+  --qm-pine-deep: #10281c;
+  --qm-amber: #f4d066;
+  --qm-amber-hover: #ecc147;
+  --qm-line: rgba(30, 36, 33, 0.13);
+  --qm-line-light: rgba(255, 255, 255, 0.22);
+
+  --qm-font-display: "Instrument Serif", "Noto Serif SC", "Songti SC", serif;
+  --qm-font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --qm-font-block: "Space Grotesk", "Plus Jakarta Sans", sans-serif;
+  --qm-font-mono: "JetBrains Mono", monospace;
+
+  --qm-container: 1240px;
+  --qm-radius-pill: 999px;
+  --qm-radius-polaroid: 2px;
+  --qm-shadow-polaroid: 0 12px 32px rgba(24, 32, 26, 0.08), 0 2px 6px rgba(24, 32, 26, 0.04);
+  --qm-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}

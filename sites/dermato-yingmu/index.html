@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>映幕纪 YINGMU — 银盐中画幅与原生质感人像影室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S1: 3-Zone Header -->
+  <header class="ym-header" id="top">
+    <div class="ym-shell">
+      <div class="ym-header-inner">
+        <nav class="ym-nav" aria-label="主导航">
+          <a href="#top" class="is-active" data-i18n="nav_home">影室</a>
+          <a href="#director" data-i18n="nav_about">理念</a>
+          <a href="#services" data-i18n="nav_services">门类</a>
+          <a href="#booking" data-i18n="nav_contact">预约</a>
+        </nav>
+
+        <a href="#top" class="ym-brand">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.4" />
+            <circle cx="12" cy="12" r="4" stroke="#b07d4f" stroke-width="1.4" />
+            <path d="M12 2.5v4.5M20.2 7.2l-3.9 2.2M20.2 16.8l-3.9-2.2M12 21.5V17M3.8 16.8l3.9-2.2M3.8 7.2l3.9 2.2" stroke="currentColor" stroke-width="1.2" />
+          </svg>
+          <span data-i18n="brand_name">映幕纪 YINGMU</span>
+        </a>
+
+        <div class="ym-header-actions">
+          <button type="button" class="ym-lang-btn" id="langToggle" aria-label="切换语言">EN</button>
+          <a href="#booking" class="ym-pill-cta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" fill="#3d5a4c" />
+              <circle cx="12" cy="12" r="9" stroke="#3d5a4c" stroke-width="1.6" />
+            </svg>
+            <span data-i18n="nav_cta">预约拍摄档期</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- S2: Inset Rounded Hero Card w/ Radial 8-Capsule Arch & Pure-Canvas Dome -->
+    <section class="ym-hero-wrap">
+      <div class="ym-shell">
+        <div class="ym-hero-card">
+          <div class="ym-hero-bg" aria-hidden="true">
+            <img src="/src/assets/images/yingmu_hero_wide_1797257417400.jpg" alt="" referrerpolicy="no-referrer" />
+          </div>
+          <div class="ym-hero-scrim" aria-hidden="true"></div>
+
+          <div class="ym-hero-copy">
+            <h1 class="ym-hero-h1" data-i18n="hero_h1">用一格银盐<br />定格真实锋芒</h1>
+            <p class="ym-hero-sub" data-i18n="hero_sub">
+              以 120 中画幅胶片与自然天窗光影，为不愿套用千篇一律精修模板的你保留眉眼肌理与瞬间呼吸。
+            </p>
+          </div>
+
+          <div class="ym-orbital-stage">
+            <div class="ym-wheel-disc" aria-label="拍摄门类旋转轮盘">
+              <button type="button" class="ym-radial-cap is-active" style="--deg: 0deg;" data-orb="0">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/yingmu_after_grade_1797257398205.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_1">中画幅肖像</span>
+              </button>
+              <button type="button" class="ym-radial-cap" style="--deg: 20deg;" data-orb="1">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/yingmu_editorial_profile_1797257417987.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_2">自然素颜感</span>
+              </button>
+              <button type="button" class="ym-radial-cap" style="--deg: 40deg;" data-orb="2">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_3">主理人专访</span>
+              </button>
+              <button type="button" class="ym-radial-cap" style="--deg: 60deg;" data-orb="3">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/shiying_tea_couple_portrait_1796924344102.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_4">两代双人像</span>
+              </button>
+              <button type="button" class="ym-radial-cap" style="--deg: 80deg;" data-orb="4">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/yingmu_director_camera_1797257399881.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_5">暗房银盐印</span>
+              </button>
+              <button type="button" class="ym-radial-cap" style="--deg: 100deg;" data-orb="5">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/yingmu_studio_session_1797257398526.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_6">外景天窗光</span>
+              </button>
+              <button type="button" class="ym-radial-cap" style="--deg: 120deg;" data-orb="6">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/shiying_darkroom_prints_1796924342540.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_7">原底色阶卡</span>
+              </button>
+              <button type="button" class="ym-radial-cap" style="--deg: 140deg;" data-orb="7">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/shiying_analog_camera_1796924345116.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_8">全底片归档</span>
+              </button>
+              <button type="button" class="ym-radial-cap" style="--deg: 160deg;" data-orb="0">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/yingmu_after_grade_1797257398205.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_1">中画幅肖像</span>
+              </button>
+              <button type="button" class="ym-radial-cap" style="--deg: 180deg;" data-orb="1">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/yingmu_editorial_profile_1797257417987.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_2">自然素颜感</span>
+              </button>
+              <button type="button" class="ym-radial-cap" style="--deg: 200deg;" data-orb="2">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_3">主理人专访</span>
+              </button>
+              <button type="button" class="ym-radial-cap" style="--deg: 220deg;" data-orb="3">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/shiying_tea_couple_portrait_1796924344102.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_4">两代双人像</span>
+              </button>
+              <button type="button" class="ym-radial-cap" style="--deg: 240deg;" data-orb="4">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/yingmu_director_camera_1797257399881.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_5">暗房银盐印</span>
+              </button>
+              <button type="button" class="ym-radial-cap" style="--deg: 260deg;" data-orb="5">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/yingmu_studio_session_1797257398526.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_6">外景天窗光</span>
+              </button>
+              <button type="button" class="ym-radial-cap" style="--deg: 280deg;" data-orb="6">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/shiying_darkroom_prints_1796924342540.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_7">原底色阶卡</span>
+              </button>
+              <button type="button" class="ym-radial-cap" style="--deg: 300deg;" data-orb="7">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/shiying_analog_camera_1796924345116.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_8">全底片归档</span>
+              </button>
+              <button type="button" class="ym-radial-cap" style="--deg: 320deg;" data-orb="0">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/yingmu_before_raw_1797257399058.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_1">中画幅肖像</span>
+              </button>
+              <button type="button" class="ym-radial-cap" style="--deg: 340deg;" data-orb="1">
+                <span class="ym-cap-thumb"><img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="" referrerpolicy="no-referrer" /></span>
+                <span class="ym-cap-text" data-i18n="orb_2">自然素颜感</span>
+              </button>
+            </div>
+
+            <button type="button" class="ym-hero-dome" data-scroll="#services">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="#3d5a4c" stroke-width="1.5" />
+                <circle cx="12" cy="12" r="3" fill="#b07d4f" />
+              </svg>
+              <span data-i18n="dome_cta">探索拍摄门类</span>
+            </button>
+          </div>
+        </div>
+        <div class="ym-dome-note" id="orbReadout" data-i18n="orb_note_0">当前焦段：Hasselblad 503CW · 80mm f/2.8 自然光中画幅人像</div>
+      </div>
+    </section>
+
+    <!-- S3: 4-Photo Wing Collage Framing Centered Icon-Interrupted Manifesto -->
+    <section class="ym-manifesto-sec">
+      <div class="ym-shell">
+        <div class="ym-manifesto-grid">
+          <div class="ym-wing-stack is-left" aria-hidden="true">
+            <div class="ym-float-photo tall"><img src="/src/assets/images/yingmu_before_raw_1797257399058.jpg" alt="" style="object-position:center 20%;" referrerpolicy="no-referrer" /></div>
+            <div class="ym-float-photo wide"><img src="/src/assets/images/shiying_analog_camera_1796924345116.jpg" alt="" referrerpolicy="no-referrer" /></div>
+          </div>
+
+          <div class="ym-manifesto-center">
+            <span class="ym-dot-pill" data-i18n="m_kicker">拒绝流水线与畸形磨皮的肖像手艺</span>
+            <h2 class="ym-manifesto-h2" data-i18n="m_statement">
+              我们将中画幅手工测光与
+              <span class="ym-inline-ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.7" /><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="1.5" /></svg>
+              </span>
+              天窗光结合，为每位受拍者留下清澈、耐看且自带
+              <span class="ym-inline-ico" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="4" y="6" width="16" height="12" rx="2" stroke="currentColor" stroke-width="1.7" /><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7" /></svg>
+              </span>
+              <span style="white-space:nowrap;">时间温润度的真实面孔。</span>
+            </h2>
+            <div class="ym-rating-row">
+              <span class="ym-rating-circle">4.9</span>
+              <div>
+                <div class="ym-stars">★★★★★</div>
+                <span data-i18n="m_reviews">（来自 86+ 位受拍者与杂志约稿方实评）</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ym-wing-stack is-right" aria-hidden="true">
+            <div class="ym-float-photo wide"><img src="/src/assets/images/yingmu_studio_session_1797257398526.jpg" alt="" referrerpolicy="no-referrer" /></div>
+            <div class="ym-float-photo tall"><img src="/src/assets/images/yingmu_after_grade_1797257398205.jpg" alt="" style="object-position:center 18%;" referrerpolicy="no-referrer" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Wide Horizontal Expandable Package Accordions -->
+    <section class="ym-services-sec" id="services">
+      <div class="ym-shell">
+        <div class="ym-center-head">
+          <span class="ym-dot-pill" data-i18n="s4_kicker">拍摄门类与规制</span>
+          <h2 class="ym-section-h2" data-i18n="s4_h2">专为真实面孔定制的拍法方案</h2>
+        </div>
+
+        <div class="ym-service-list">
+          <article class="ym-service-row" data-srv="0">
+            <div class="ym-service-main">
+              <div class="ym-service-left">
+                <svg class="ym-service-glyph" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="14" y="16" width="36" height="32" rx="4" stroke="currentColor" stroke-width="1.4" />
+                  <circle cx="32" cy="32" r="10" stroke="currentColor" stroke-width="1.4" />
+                  <circle cx="32" cy="32" r="4" stroke="#b07d4f" stroke-width="1.4" />
+                  <circle cx="44" cy="22" r="2" fill="currentColor" />
+                </svg>
+                <h3 class="ym-service-title" data-i18n="sv_1_t">120 中画幅银盐个人肖像</h3>
+              </div>
+              <div class="ym-service-mid">
+                <p class="ym-service-desc" data-i18n="sv_1_d">两卷 Kodak Portra 实底拍摄配数码联机预演，保留清晰面部微纹理与自然神态轮廓。</p>
+                <button type="button" class="ym-outline-pill" data-toggle-srv data-i18n="view_detail">查看规格细节</button>
+              </div>
+              <button type="button" class="ym-plus-btn" data-toggle-srv aria-label="展开方案">+</button>
+            </div>
+            <div class="ym-service-drawer">
+              <div class="ym-spec-col"><span data-i18n="sp_l1">片场时长</span><strong data-i18n="sv_1_s1">2.5 小时（含化妆定调）</strong></div>
+              <div class="ym-spec-col"><span data-i18n="sp_l2">光学配置</span><strong data-i18n="sv_1_s2">哈苏 503CW + 80mm / 150mm 定焦</strong></div>
+              <div class="ym-spec-col"><span data-i18n="sp_l3">实体交付</span><strong data-i18n="sv_1_s3">12 张校色正片 + 24 张底片小样 + 精装画框 1 组</strong></div>
+            </div>
+          </article>
+
+          <article class="ym-service-row" data-srv="1">
+            <div class="ym-service-main">
+              <div class="ym-service-left">
+                <svg class="ym-service-glyph" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <circle cx="32" cy="32" r="18" stroke="currentColor" stroke-width="1.4" />
+                  <path d="M32 14v36M14 32h36" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" />
+                  <circle cx="32" cy="32" r="6" stroke="#b07d4f" stroke-width="1.4" />
+                </svg>
+                <h3 class="ym-service-title" data-i18n="sv_2_t">自然光素颜微距质感写意</h3>
+              </div>
+              <div class="ym-service-mid">
+                <p class="ym-service-desc" data-i18n="sv_2_d">仅用北向漫射天窗与轻薄丝绒反光板塑造肌肤立体光感，零重妆感、不硬拗商业姿势。</p>
+                <button type="button" class="ym-outline-pill" data-toggle-srv data-i18n="view_detail">查看规格细节</button>
+              </div>
+              <button type="button" class="ym-plus-btn" data-toggle-srv aria-label="展开方案">+</button>
+            </div>
+            <div class="ym-service-drawer">
+              <div class="ym-spec-col"><span data-i18n="sp_l1">片场时长</span><strong data-i18n="sv_2_s1">2 小时单人包场</strong></div>
+              <div class="ym-spec-col"><span data-i18n="sp_l2">光位策略</span><strong data-i18n="sv_2_s2">10:00–14:30 自然散射天光</strong></div>
+              <div class="ym-spec-col"><span data-i18n="sp_l3">实体交付</span><strong data-i18n="sv_2_s3">15 张全尺寸原色校稿 + 全部直出预览文件</strong></div>
+            </div>
+          </article>
+
+          <article class="ym-service-row" data-srv="2">
+            <div class="ym-service-main">
+              <div class="ym-service-left">
+                <svg class="ym-service-glyph" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="14" y="18" width="22" height="28" rx="3" stroke="currentColor" stroke-width="1.4" />
+                  <rect x="28" y="14" width="22" height="28" rx="3" fill="#eae7df" stroke="#b07d4f" stroke-width="1.4" />
+                </svg>
+                <h3 class="ym-service-title" data-i18n="sv_3_t">两代家庭与挚友纪实合拍</h3>
+              </div>
+              <div class="ym-service-mid">
+                <p class="ym-service-desc" data-i18n="sv_3_d">摒弃“看镜头喊茄子”式僵硬摆拍，围绕茶桌与窗台谈笑抓拍自然家庭肖像。</p>
+                <button type="button" class="ym-outline-pill" data-toggle-srv data-i18n="view_detail">查看规格细节</button>
+              </div>
+              <button type="button" class="ym-plus-btn" data-toggle-srv aria-label="展开方案">+</button>
+            </div>
+            <div class="ym-service-drawer">
+              <div class="ym-spec-col"><span data-i18n="sp_l1">入棚人数</span><strong data-i18n="sv_3_s1">2–5 人舒适室内庭院双景</strong></div>
+              <div class="ym-spec-col"><span data-i18n="sp_l2">装裱材质</span><strong data-i18n="sv_3_s2">德国哈内姆勒纯棉艺术微喷</strong></div>
+              <div class="ym-spec-col"><span data-i18n="sp_l3">交稿周期</span><strong data-i18n="sv_3_s3">14 个工作日手工压纹册交付</strong></div>
+            </div>
+          </article>
+
+          <article class="ym-service-row" data-srv="3">
+            <div class="ym-service-main">
+              <div class="ym-service-left">
+                <svg class="ym-service-glyph" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M16 48V18a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v30l-16-8-16 8Z" stroke="currentColor" stroke-width="1.4" />
+                  <path d="M24 24h16M24 31h10" stroke="#b07d4f" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+                <h3 class="ym-service-title" data-i18n="sv_4_t">建筑师、学者与主理人档案照</h3>
+              </div>
+              <div class="ym-service-mid">
+                <p class="ym-service-desc" data-i18n="sv_4_d">适用于外刊专访、个展宣传页与年度报告的高级感工作台实景肖像组合拍摄。</p>
+                <button type="button" class="ym-outline-pill" data-toggle-srv data-i18n="view_detail">查看规格细节</button>
+              </div>
+              <button type="button" class="ym-plus-btn" data-toggle-srv aria-label="展开方案">+</button>
+            </div>
+            <div class="ym-service-drawer">
+              <div class="ym-spec-col"><span data-i18n="sp_l1">外景上门</span><strong data-i18n="sv_4_s1">含影室 + 工作台双景可选</strong></div>
+              <div class="ym-spec-col"><span data-i18n="sp_l2">版权授权</span><strong data-i18n="sv_4_s2">含永久公共出版与媒体转载授权</strong></div>
+              <div class="ym-spec-col"><span data-i18n="sp_l3">加急出片</span><strong data-i18n="sv_4_s3">48 小时先遣选片交付刊物排版</strong></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: Large Tinted Director Box -->
+    <section class="ym-director-sec" id="director">
+      <div class="ym-shell">
+        <div class="ym-director-box">
+          <div class="ym-director-frame">
+            <img src="/src/assets/images/yingmu_director_camera_1797257399881.jpg" alt="映幕纪主理摄影指导林知意手持哈苏相机" referrerpolicy="no-referrer" />
+            <div class="ym-frosted-badge">
+              <div>
+                <strong data-i18n="dir_name">林知意 · 首席摄影指导</strong>
+                <span data-i18n="dir_role">前独立视觉杂志主摄影 · 执镜 14 年</span>
+              </div>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.4" />
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.4" />
+              </svg>
+            </div>
+          </div>
+
+          <div>
+            <span class="ym-dot-pill" data-i18n="s5_kicker">影室摄影伦理</span>
+            <h2 class="ym-section-h2" data-i18n="s5_h2">好的肖像不改面孔<br />只唤醒松弛瞬间</h2>
+            <p style="margin:14px 0 0;font-size:15px;color:var(--ym-ink-muted);" data-i18n="s5_lead">
+              从入棚后前二十分钟的试喝茶与闲聊定焦开始，不急于在冷冰冰的闪光灯阵前机械摆拍，而是捕捉你最自在的一次抬头瞬间。
+            </p>
+
+            <div class="ym-pillar-list">
+              <div class="ym-pillar-item">
+                <div class="ym-pillar-ico">◎</div>
+                <div>
+                  <h4 data-i18n="pl_1_t">严格拒绝“流水线换头液化”</h4>
+                  <p data-i18n="pl_1_d">只消除临时暗疮及凌乱飞丝，保留你眉眼间的笑纹、雀斑与骨骼立体感。</p>
+                </div>
+              </div>
+              <div class="ym-pillar-item">
+                <div class="ym-pillar-ico">☼</div>
+                <div>
+                  <h4 data-i18n="pl_2_t">一客一案的服装与天光预排</h4>
+                  <p data-i18n="pl_2_d">拍前三天会单独梳理衣领材质、质感色彩与当天阳光角度对照表。</p>
+                </div>
+              </div>
+              <div class="ym-pillar-item">
+                <div class="ym-pillar-ico">✦</div>
+                <div>
+                  <h4 data-i18n="pl_3_t">100% 原始选片底图开放浏览</h4>
+                  <p data-i18n="pl_3_d">取消推销员高压加片话术，所有毛片在家舒心选定后再进入暗房校色流程。</p>
+                </div>
+              </div>
+            </div>
+
+            <a href="#booking" class="ym-cta-sage">
+              <span>✳</span>
+              <span data-i18n="s5_cta">了解影室档期排法</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: 6-Tile Interactive Photography Diagnostic Bento -->
+    <section class="ym-bento-sec" id="bento">
+      <div class="ym-shell">
+        <div class="ym-center-head">
+          <span class="ym-dot-pill" data-i18n="b_kicker">直出与定稿实证</span>
+          <h2 class="ym-section-h2" data-i18n="b_h2">尊重真实肌理的<br />原生感肖像美学</h2>
+        </div>
+
+        <div class="ym-bento-grid">
+          <!-- Col 1: RAW vs Portra Wipe Slider + Scalloped Free Stamp -->
+          <div class="ym-bento-col">
+            <div class="ym-ba-card" id="baSlider" role="slider" aria-label="直出原片与中画幅校色滑块" aria-valuemin="8" aria-valuemax="92" aria-valuenow="50">
+              <img class="ym-ba-before" src="/src/assets/images/yingmu_before_raw_1797257399058.jpg" alt="直出灰片原片记录" referrerpolicy="no-referrer" />
+              <div class="ym-ba-after-clip">
+                <img class="ym-ba-after" src="/src/assets/images/yingmu_after_grade_1797257398205.jpg" alt="自然天窗塑形与Portra实底定稿" referrerpolicy="no-referrer" />
+              </div>
+              <span class="ym-ba-tag left" data-i18n="ba_before">直出原片</span>
+              <span class="ym-ba-tag right" data-i18n="ba_after">暗房校色</span>
+              <div class="ym-ba-divider">
+                <div class="ym-ba-knob">‹ ›</div>
+              </div>
+              <div class="ym-ba-caption">
+                <strong data-i18n="ba_title">零磨皮纯光色重塑</strong>
+                <span data-i18n="ba_sub">历时 10 天 · Portra 实底校色，拖动查看细节</span>
+              </div>
+            </div>
+
+            <div class="ym-tile ym-tile-tint ym-free-tile">
+              <div class="ym-scallop">
+                <svg viewBox="0 0 60 60" fill="none" aria-hidden="true">
+                  <path d="M30 2l4.5 4.8 6.4-1.5 1.8 6.3 6.3 1.8-1.5 6.4L52 24.3l-4.2 5 4.2 5-4.5 4.5 1.5 6.4-6.3 1.8-1.8 6.3-6.4-1.5L30 58l-4.5-4.8-6.4 1.5-1.8-6.3-6.3-1.8 1.5-6.4L8 35.7l4.2-5-4.2-5 4.5-4.5-1.5-6.4 6.3-1.8 1.8-6.3 6.4 1.5L30 2Z" fill="#ffffff" />
+                </svg>
+                <span data-i18n="free_tag">免费</span>
+              </div>
+              <div>
+                <h3 style="margin:0 0 18px;font-family:var(--ym-font-serif);font-size:30px;font-weight:400;line-height:1.25;" data-i18n="free_h3">预约 15 分钟试光评估</h3>
+                <a href="#booking" class="ym-cta-sage" data-i18n="free_cta">预约试光顾问</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Col 2: Split Action + Overlapping Avatars + Print Lab Photo -->
+          <div class="ym-bento-col">
+            <div class="ym-tile ym-col2-top">
+              <div class="ym-col2-top-head">
+                <h3 style="margin:0;font-family:var(--ym-font-serif);font-size:23px;font-weight:500;" data-i18n="c2_t1">从试光到定稿的无压协作</h3>
+                <p style="margin:6px 0 0;font-size:13.5px;color:var(--ym-ink-muted);" data-i18n="c2_s1">实时联机大屏回看，不合意当场重调</p>
+              </div>
+              <div class="ym-col2-top-img">
+                <img src="/src/assets/images/yingmu_studio_session_1797257398526.jpg" alt="日光影室调布景示意" referrerpolicy="no-referrer" />
+              </div>
+            </div>
+
+            <div class="ym-tile ym-avatars-tile">
+              <div class="ym-avatar-row">
+                <img src="/src/assets/images/yingmu_director_camera_1797257399881.jpg" alt="摄影指导" referrerpolicy="no-referrer" />
+                <img src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" alt="暗房冲印师" referrerpolicy="no-referrer" />
+                <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="服化顾问" referrerpolicy="no-referrer" />
+              </div>
+              <h3 style="margin:0;font-family:var(--ym-font-serif);font-size:22px;font-weight:500;" data-i18n="c2_t2">三岗专属协奏一客一案</h3>
+              <p style="margin:0;font-size:13.5px;color:var(--ym-ink-muted);" data-i18n="c2_s2">每次只服务一组客人，享完整两层日光影棚</p>
+            </div>
+
+            <div class="ym-tile ym-col2-photo">
+              <img src="/src/assets/images/shiying_darkroom_prints_1796924342540.jpg" alt="手工银盐看片桌校样" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <!-- Col 3: Since 2014 Watermark + 99% Mini Reviews -->
+          <div class="ym-bento-col">
+            <div class="ym-tile ym-since-tile">
+              <p class="ym-big-num" data-i18n="c3_n1">12+ 年</p>
+              <div style="font-size:15px;font-weight:500;margin-top:6px;" data-i18n="c3_s1">专注独立人像与胶片冲印</div>
+              <div class="ym-chip-col">
+                <span class="ym-white-chip" data-i18n="c3_p1">3,400+ 卷中画幅实底</span>
+                <span class="ym-white-chip" data-i18n="c3_p2">48 期刊物特约人像</span>
+              </div>
+              <span class="ym-watermark-since" aria-hidden="true">Since 2014</span>
+            </div>
+
+            <div class="ym-tile ym-99-tile">
+              <div>
+                <div class="ym-stars" style="margin-bottom:6px;">★★★★★</div>
+                <p class="ym-big-num">99%</p>
+                <div style="font-size:13.5px;color:var(--ym-ink-muted);margin-top:4px;" data-i18n="c3_sub">2,400+ 位长期回头受拍者</div>
+              </div>
+
+              <div class="ym-mq-viewport">
+                <ul class="ym-mini-quotes">
+                  <li class="ym-mini-quote">
+                    <div class="ym-stars" style="font-size:11px;margin-bottom:6px;">★★★★★</div>
+                    <div data-i18n="mq_1">“第一次看成片没有因为过分P图而陌生，连笑起来的眼尾折痕都很动人。”</div>
+                    <div class="ym-mq-foot">
+                      <div>
+                        <strong style="display:block;font-size:12.5px;" data-i18n="mq_1_n">沈清越</strong>
+                        <span style="font-size:11.5px;color:var(--ym-ink-muted);" data-i18n="mq_1_r">书店联合创始人</span>
+                      </div>
+                      <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="沈清越" referrerpolicy="no-referrer" />
+                    </div>
+                  </li>
+
+                  <li class="ym-mini-quote">
+                    <div class="ym-stars" style="font-size:11px;margin-bottom:6px;">★★★★★</div>
+                    <div data-i18n="mq_2">“父母起初极其局促，摄影师聊着天顺手拍下的一组看窗照片全家抢着装框。”</div>
+                    <div class="ym-mq-foot">
+                      <div>
+                        <strong style="display:block;font-size:12.5px;" data-i18n="mq_2_n">程安宁</strong>
+                        <span style="font-size:11.5px;color:var(--ym-ink-muted);" data-i18n="mq_2_r">建筑策展人</span>
+                      </div>
+                      <img src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" alt="程安宁" referrerpolicy="no-referrer" />
+                    </div>
+                  </li>
+
+                  <li class="ym-mini-quote">
+                    <div class="ym-stars" style="font-size:11px;margin-bottom:6px;">★★★★★</div>
+                    <div data-i18n="mq_3">“阴雨天的北向天窗反而柔和极了，原片色彩通透，完全不需要磨皮。”</div>
+                    <div class="ym-mq-foot">
+                      <div>
+                        <strong style="display:block;font-size:12.5px;" data-i18n="mq_3_n">周望</strong>
+                        <span style="font-size:11.5px;color:var(--ym-ink-muted);" data-i18n="mq_3_r">工业产品设计师</span>
+                      </div>
+                      <img src="/src/assets/images/yingmu_after_grade_1797257398205.jpg" alt="周望" referrerpolicy="no-referrer" />
+                    </div>
+                  </li>
+
+                  <li class="ym-mini-quote" aria-hidden="true">
+                    <div class="ym-stars" style="font-size:11px;margin-bottom:6px;">★★★★★</div>
+                    <div data-i18n="mq_1">“第一次看成片没有因为过分P图而陌生，连笑起来的眼尾折痕都很动人。”</div>
+                    <div class="ym-mq-foot">
+                      <div>
+                        <strong style="display:block;font-size:12.5px;" data-i18n="mq_1_n">沈清越</strong>
+                        <span style="font-size:11.5px;color:var(--ym-ink-muted);" data-i18n="mq_1_r">书店联合创始人</span>
+                      </div>
+                      <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="" referrerpolicy="no-referrer" />
+                    </div>
+                  </li>
+
+                  <li class="ym-mini-quote" aria-hidden="true">
+                    <div class="ym-stars" style="font-size:11px;margin-bottom:6px;">★★★★★</div>
+                    <div data-i18n="mq_2">“父母起初极其局促，摄影师聊着天顺手拍下的一组看窗照片全家抢着装框。”</div>
+                    <div class="ym-mq-foot">
+                      <div>
+                        <strong style="display:block;font-size:12.5px;" data-i18n="mq_2_n">程安宁</strong>
+                        <span style="font-size:11.5px;color:var(--ym-ink-muted);" data-i18n="mq_2_r">建筑策展人</span>
+                      </div>
+                      <img src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" alt="" referrerpolicy="no-referrer" />
+                    </div>
+                  </li>
+
+                  <li class="ym-mini-quote" aria-hidden="true">
+                    <div class="ym-stars" style="font-size:11px;margin-bottom:6px;">★★★★★</div>
+                    <div data-i18n="mq_3">“阴雨天的北向天窗反而柔和极了，原片色彩通透，完全不需要磨皮。”</div>
+                    <div class="ym-mq-foot">
+                      <div>
+                        <strong style="display:block;font-size:12.5px;" data-i18n="mq_3_n">周望</strong>
+                        <span style="font-size:11.5px;color:var(--ym-ink-muted);" data-i18n="mq_3_r">工业产品设计师</span>
+                      </div>
+                      <img src="/src/assets/images/yingmu_after_grade_1797257398205.jpg" alt="" referrerpolicy="no-referrer" />
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: 50/50 Diagnostic Light & Proofing Split -->
+    <section class="ym-tech-sec">
+      <div class="ym-shell">
+        <div class="ym-tech-grid">
+          <div>
+            <span class="ym-dot-pill" data-i18n="s7_kicker">严谨测光与底片归档</span>
+            <h2 class="ym-section-h2" data-i18n="s7_h2">每一格曝光背后的光学准则</h2>
+            <p style="margin:16px 0 0;font-size:15.5px;color:var(--ym-ink-muted);max-width:490px;" data-i18n="s7_lead">
+              从测光表校准、灰卡校色到 36 格底片接触印相，确保十年后打开相册依然耐看且肤色通透。
+            </p>
+
+            <div class="ym-check-grid">
+              <div class="ym-check-item">✓ <span data-i18n="chk_1">入棚前一对一衣橱搭色</span></div>
+              <div class="ym-check-item">✓ <span data-i18n="chk_2">全程同步联机大屏复看</span></div>
+              <div class="ym-check-item">✓ <span data-i18n="chk_3">德国纯棉无酸精装装裱</span></div>
+              <div class="ym-check-item">✓ <span data-i18n="chk_4">云端原片与小样 5 年保管</span></div>
+            </div>
+          </div>
+
+          <div class="ym-tech-photo">
+            <img src="/src/assets/images/shiying_analog_camera_1796924345116.jpg" alt="哈苏中画幅胶片机器细节" referrerpolicy="no-referrer" />
+            <div class="ym-glass-corner">
+              <strong style="display:block;font-size:16px;" data-i18n="s7_glass_t">在线选片台与随时微调响应</strong>
+              <span style="display:block;font-size:13px;opacity:0.85;margin-top:4px;" data-i18n="s7_glass_d">调色阶段可就单张明暗与颗粒在线微调</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8: Full-Width Tinted Testimonial Carousel + Rating Portrait Card -->
+    <section class="ym-carousel-sec">
+      <div class="ym-shell">
+        <div class="ym-carousel-layout">
+          <div>
+            <div class="ym-carousel-head">
+              <div>
+                <h2 class="ym-section-h2" style="margin-top:0;" data-i18n="s8_h2">受拍者真实口碑</h2>
+              </div>
+              <div class="ym-arrow-pair">
+                <button type="button" class="ym-round-arrow" id="revPrev" aria-label="上一组评价">←</button>
+                <button type="button" class="ym-round-arrow" id="revNext" aria-label="下一组评价">→</button>
+              </div>
+            </div>
+
+            <div class="ym-quote-pair" id="revPair"></div>
+          </div>
+
+          <div class="ym-rating-portrait">
+            <img class="ym-rp-bg" src="/src/assets/images/yingmu_editorial_profile_1797257417987.jpg" alt="自然天窗侧影人像作品" referrerpolicy="no-referrer" />
+            <div class="ym-rp-frosted">
+              <strong style="font-family:var(--ym-font-serif);font-size:40px;font-weight:500;line-height:1;">4.9</strong>
+              <div class="ym-stars" style="color:#f5c57a;">★★★★★</div>
+              <div style="font-size:11.5px;letter-spacing:0.12em;opacity:0.86;">CLIENTS RATING</div>
+              <div class="ym-avatar-row" style="margin-top:6px;">
+                <img src="/src/assets/images/yingmu_after_grade_1797257398205.jpg" alt="" style="width:32px;height:32px;" referrerpolicy="no-referrer" />
+                <img src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" alt="" style="width:32px;height:32px;" referrerpolicy="no-referrer" />
+                <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="" style="width:32px;height:32px;" referrerpolicy="no-referrer" />
+                <img src="/src/assets/images/yingmu_before_raw_1797257399058.jpg" alt="" style="width:32px;height:32px;" referrerpolicy="no-referrer" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S9: Insights w/ Hand-Drawn Lighting Contour SVG Overlay -->
+    <section class="ym-insights-sec" id="insights">
+      <div class="ym-shell">
+        <div class="ym-center-head">
+          <span class="ym-dot-pill" data-i18n="s9_kicker">暗房随笔与指南</span>
+          <h2 class="ym-section-h2" data-i18n="s9_h2">关于松弛感、着装与自然光影</h2>
+        </div>
+
+        <div class="ym-insights-grid">
+          <article class="ym-insight-feature" data-article="0">
+            <div class="ym-insight-cover">
+              <img src="/src/assets/images/yingmu_editorial_profile_1797257417987.jpg" alt="人像用光面部骨相轮廓线标注" referrerpolicy="no-referrer" />
+              <svg class="ym-doodle-svg" viewBox="0 0 560 420" fill="none" aria-hidden="true">
+                <path d="M210 112c38-18 82-12 108 18" stroke="rgba(255,255,255,0.88)" stroke-width="2" stroke-linecap="round" />
+                <path d="M198 205c22 38 66 54 114 42" stroke="rgba(255,255,255,0.88)" stroke-width="2" stroke-linecap="round" />
+                <path d="M174 268c-24-30-26-72-8-108" stroke="rgba(255,255,255,0.75)" stroke-width="1.6" stroke-dasharray="4 4" />
+              </svg>
+            </div>
+            <div class="ym-insight-meta" data-i18n="art_0_m">2026年11月 · 塑光手记</div>
+            <h3 class="ym-insight-title" data-i18n="art_0_t">为什么越耐看的人像，越克制使用机顶平光</h3>
+          </article>
+
+          <div class="ym-mini-articles">
+            <article class="ym-mini-article" data-article="1">
+              <img src="/src/assets/images/yingmu_studio_session_1797257398526.jpg" alt="入棚服装选色指南" referrerpolicy="no-referrer" />
+              <div>
+                <div class="ym-insight-meta" data-i18n="art_1_m">2026年10月 · 衣橱搭配</div>
+                <h3 class="ym-insight-title" style="font-size:20px;" data-i18n="art_1_t">在胶片下更显气色的五种天然织物肌理与灰度</h3>
+              </div>
+            </article>
+
+            <article class="ym-mini-article" data-article="2">
+              <img src="/src/assets/images/shiying_darkroom_prints_1796924342540.jpg" alt="胶片接触印相册保存" referrerpolicy="no-referrer" />
+              <div>
+                <div class="ym-insight-meta" data-i18n="art_2_m">2026年09月 · 暗房保存</div>
+                <h3 class="ym-insight-title" style="font-size:20px;" data-i18n="art_2_t">银盐纸基照片与纯棉装裱盒的百年防潮存放准则</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S10: Connected Booking Form + Inquiries Portrait Split -->
+    <section class="ym-booking-sec" id="booking">
+      <div class="ym-shell">
+        <div class="ym-booking-split">
+          <div class="ym-booking-form-wrap">
+            <h2 class="ym-section-h2" style="margin-top:0;font-size:clamp(1.9rem,3vw,2.6rem);" data-i18n="f_h2">提交拍摄意向档期</h2>
+            <p style="margin:8px 0 0;font-size:14.5px;color:var(--ym-ink-muted);" data-i18n="f_sub">填写预期时间与人数，档期统筹会在 24 小时内匹配天窗日历回复。</p>
+
+            <form id="bookingForm">
+              <div class="ym-form-grid">
+                <div class="ym-field">
+                  <label for="fName" data-i18n="fl_name">您的称呼 *</label>
+                  <input id="fName" type="text" required placeholder="如：周宁" data-i18n-ph="ph_name" />
+                </div>
+                <div class="ym-field">
+                  <label for="fContact" data-i18n="fl_contact">微信或电话 *</label>
+                  <input id="fContact" type="text" required placeholder="用于发送选片链接与天窗排期" data-i18n-ph="ph_contact" />
+                </div>
+                <div class="ym-field">
+                  <label for="fMonth" data-i18n="fl_month">意向月份</label>
+                  <input id="fMonth" type="text" placeholder="如：明年一月下旬周末" data-i18n-ph="ph_month" />
+                </div>
+                <div class="ym-field">
+                  <label for="fPkg" data-i18n="fl_pkg">拍摄门类 *</label>
+                  <select id="fPkg">
+                    <option value="120" data-i18n="opt_1">120 中画幅银盐个人肖像</option>
+                    <option value="natural" data-i18n="opt_2">自然光素颜微距质感写意</option>
+                    <option value="family" data-i18n="opt_3">两代家庭与挚友纪实合拍</option>
+                    <option value="editor" data-i18n="opt_4">建筑师与主理人档案照</option>
+                  </select>
+                </div>
+                <div class="ym-field ym-field-full">
+                  <label for="fNote" data-i18n="fl_note">偏好的光线感与着装想法</label>
+                  <textarea id="fNote" rows="3" placeholder="可简单描述拍摄用途（自用留念/家庭/采访）、偏好冷暖基调或希望避开的姿势" data-i18n-ph="ph_note"></textarea>
+                </div>
+              </div>
+
+              <div class="ym-form-foot">
+                <button type="submit" class="ym-cta-sage" data-i18n="f_submit">预约入棚档期</button>
+                <span style="font-size:12.5px;color:var(--ym-ink-muted);" data-i18n="f_sla">每周三至周日全日光棚接待 · 仅限预约</span>
+              </div>
+              <div class="ym-form-feedback" id="formFeedback" role="status"></div>
+            </form>
+          </div>
+
+          <div class="ym-booking-photo">
+            <img src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" alt="映幕纪影室主理预约接待示意" referrerpolicy="no-referrer" />
+            <div class="ym-inquiries-frosted">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.4" />
+                <circle cx="12" cy="12" r="3" fill="currentColor" />
+              </svg>
+              <strong style="font-family:var(--ym-font-serif);font-size:20px;font-weight:500;" data-i18n="inq_t">档期与定制直询</strong>
+              <span style="font-size:13.5px;">+86 021-5419-8260</span>
+              <span style="font-size:13.5px;">desk@yingmu-studio.cn</span>
+              <span style="font-size:12.5px;opacity:0.84;" data-i18n="inq_addr">上海市静安区巨鹿路 786 弄日光老洋房 2F</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S11: Sticky Left FAQ Column + Expandable Accordion List -->
+    <section class="ym-faq-sec">
+      <div class="ym-shell">
+        <div class="ym-faq-grid">
+          <div class="ym-faq-sticky">
+            <div>
+              <span class="ym-dot-pill" data-i18n="faq_kicker">FAQ · 常见疑惑</span>
+              <h2 class="ym-section-h2" data-i18n="faq_h2">关于镜头紧张感、选片与阴天光效</h2>
+            </div>
+
+            <div class="ym-faq-photo">
+              <img src="/src/assets/images/yingmu_studio_session_1797257398526.jpg" alt="天窗日光摄影棚实景" referrerpolicy="no-referrer" />
+              <div class="ym-frosted-badge">
+                <div>
+                  <strong style="font-size:17px;" data-i18n="faq_card_t">仍有拍摄疑问？</strong>
+                  <span data-i18n="faq_card_d">到店试喝茶看实拍样片书后再作决定</span>
+                </div>
+                <a href="#booking" class="ym-pill-cta" style="background:#f6f4ef;color:#1e2a26;padding:8px 16px;" data-i18n="faq_btn">联系档期表</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="ym-faq-list">
+            <article class="ym-faq-item is-open">
+              <button type="button" class="ym-faq-q" aria-expanded="true">
+                <span data-i18n="fq_1">平时面对镜头容易肢体僵硬、笑不自然怎么办？</span>
+                <span>−</span>
+              </button>
+              <div class="ym-faq-a" data-i18n="fa_1">影棚每次仅接待一组客人的前 20 分钟会完全用来选衣、看参考样片和随口聊天，摄影师会在你完全放松甚至不知情的情况下开始前两卷盲拍测试，再逐步进入引导。</div>
+            </article>
+
+            <article class="ym-faq-item">
+              <button type="button" class="ym-faq-q" aria-expanded="false">
+                <span data-i18n="fq_2">如果预定当日遇到下雨或阴天，天窗光效会打折扣吗？</span>
+                <span>+</span>
+              </button>
+              <div class="ym-faq-a" data-i18n="fa_2">事实上柔和均质的阴天漫射光恰恰是最利于表现肤色细腻度与冷调高级感的理想天光；若期望强烈午后阳光阴影线条，可在拍前 48 小时免费改期一次。</div>
+            </article>
+
+            <article class="ym-faq-item">
+              <button type="button" class="ym-faq-q" aria-expanded="false">
+                <span data-i18n="fq_3">精修会过度改变长相、让人看起来“不像自己”吗？</span>
+                <span>+</span>
+              </button>
+              <div class="ym-faq-a" data-i18n="fa_3">绝不会。映幕纪采用影调和光比校色为主的克制后制流程：仅整理当天散落发丝与临时小痘印，零大面积液化瘦脸、零塑料光滑磨皮。</div>
+            </article>
+
+            <article class="ym-faq-item">
+              <button type="button" class="ym-faq-q" aria-expanded="false">
+                <span data-i18n="fq_4">全部未精修原底片与小样可以自己带走保存吗？</span>
+                <span>+</span>
+              </button>
+              <div class="ym-faq-a" data-i18n="fa_4">可以。拍摄结束 3 个工作日内我们即会放出全套基础曝光校准的挑片联系表与云盘原始档，不设任何隐形加片门槛。</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S12: Authentic Left-Aligned CTA Floating Over Mask-Feathered Macro Lens Photo Into 4-Col Footer -->
+    <footer class="ym-footer-wrap">
+      <div class="ym-shell">
+        <div class="ym-finale-stage">
+          <div class="ym-finale-bg" aria-hidden="true">
+            <img src="/src/assets/images/yingmu_finale_lens_1797257399958.jpg" alt="" referrerpolicy="no-referrer" />
+          </div>
+
+          <div class="ym-finale-left">
+            <h2 data-i18n="fn_h2">把真实的自己<br />交还给一卷银盐</h2>
+            <p data-i18n="fn_sub">预约一次无压力的个人试光到店或中画幅档期排表，让多年后回望仍充满当年体温。</p>
+            <div class="ym-finale-actions">
+              <a href="#booking" class="ym-cta-sage" data-i18n="fn_cta1">预约档期拍摄</a>
+              <a href="#services" class="ym-cta-tint" data-i18n="fn_cta2">浏览拍摄门类</a>
+            </div>
+          </div>
+
+          <div class="ym-footer-cols">
+            <div>
+              <div class="ym-brand" style="justify-content:flex-start;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.4" />
+                  <circle cx="12" cy="12" r="4" stroke="#b07d4f" stroke-width="1.4" />
+                </svg>
+                <span data-i18n="brand_name">映幕纪 YINGMU</span>
+              </div>
+              <p style="margin:12px 0 0;font-size:13.5px;color:var(--ym-ink-muted);max-width:265px;" data-i18n="fn_desc">
+                驻上海静安老洋房天窗影室的中画幅肖像与手工银盐印相工社。
+              </p>
+              <div class="ym-cert-badges">
+                <span class="ym-cert-chip">◎ Hasselblad V System</span>
+                <span class="ym-cert-chip">✦ Hahnemühle Archival</span>
+              </div>
+            </div>
+
+            <div class="ym-footer-col">
+              <h4 data-i18n="fc_1">快速导览</h4>
+              <ul>
+                <li><a href="#top" data-i18n="nav_home">影室</a></li>
+                <li><a href="#director" data-i18n="nav_about">理念</a></li>
+                <li><a href="#services" data-i18n="nav_services">门类</a></li>
+                <li><a href="#bento" data-i18n="fc_ba">直出与校色对照</a></li>
+              </ul>
+            </div>
+
+            <div class="ym-footer-col">
+              <h4 data-i18n="fc_2">拍法门类</h4>
+              <ul>
+                <li><a href="#services" data-i18n="sv_1_t">120 中画幅银盐个人肖像</a></li>
+                <li><a href="#services" data-i18n="sv_2_t">自然光素颜微距质感写意</a></li>
+                <li><a href="#services" data-i18n="sv_3_t">两代家庭与挚友纪实合拍</a></li>
+                <li><a href="#services" data-i18n="sv_4_t">建筑师、学者与主理人档案照</a></li>
+              </ul>
+            </div>
+
+            <div class="ym-footer-col">
+              <h4 data-i18n="fc_3">联系影室</h4>
+              <ul>
+                <li>021-5419-8260</li>
+                <li>desk@yingmu-studio.cn</li>
+                <li data-i18n="fc_addr">上海市静安区巨鹿路 786 弄</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ym-footer-bottom">
+            <span>© 2026 YINGMU Portrait Studio · 沪影室档案备号</span>
+            <span>小红书 · 豆瓣写真 · 微信预约台</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Essay Reader Modal -->
+  <div class="ym-modal-backdrop" id="essayModal" role="dialog" aria-modal="true" aria-labelledby="essayTitle">
+    <div class="ym-modal-sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="ym-dot-pill" id="essayTag">暗房随笔</span>
+        <button type="button" id="closeModalBtn" class="ym-plus-btn" aria-label="关闭弹窗">×</button>
+      </div>
+      <h3 id="essayTitle" style="margin:18px 0 14px;font-family:var(--ym-font-serif);font-size:26px;font-weight:500;line-height:1.3;"></h3>
+      <p id="essayBody" style="margin:0;line-height:1.8;color:var(--ym-ink-muted);"></p>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

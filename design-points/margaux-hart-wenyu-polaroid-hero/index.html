@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计点 · 松石黑绿高定巨字首屏 + 拍立得人像与倾斜书法叠字</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #132620; color: #f4eee4; font-family: "Noto Serif SC", serif; padding: 20px 28px 42px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; max-width: 1120px; margin: 0 auto 12px; font-size: 0.78rem; }
+    .btn {
+      padding: 10px 22px; border: 1px solid currentColor; outline: 1px solid currentColor; outline-offset: -4px;
+      background: #f4eee4; color: #132620; cursor: pointer; font-weight: 600;
+    }
+    h1 { text-align: center; font-weight: 500; font-size: clamp(3rem, 10vw, 7.6rem); line-height: 0.94; margin: 12px auto 16px; }
+    .meta { max-width: 1080px; margin: 0 auto -12px; display: flex; justify-content: space-between; font-size: 0.74rem; opacity: 0.85; }
+    .stage { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1fr 290px 1fr; gap: 24px; align-items: end; }
+    .pol { background: #fff; color: #132620; padding: 9px 9px 22px; box-shadow: 0 22px 44px rgba(0,0,0,0.45); position: relative; }
+    .pol img { width: 100%; aspect-ratio: 3/3.5; object-fit: cover; display: block; }
+    .script {
+      position: absolute; top: -28px; left: 50%; width: max-content; white-space: nowrap; text-align: center;
+      font-family: "Ma Shan Zheng", cursive; font-size: clamp(1.6rem, 3vw, 2.45rem); color: #d45d2c; transform: translateX(-50%) rotate(-5deg);
+    }
+    @media (max-width: 780px) { .stage { grid-template-columns: 1fr; } .script { position: static; margin-bottom: 8px; } }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <span>ATELIER SHEN · 嗅觉空间导演</span>
+    <button class="btn" id="switchScript" type="button">切换手写批注</button>
+  </header>
+  <h1>沈知微 · 闻屿</h1>
+  <div class="meta"><span>|||||| 2026年12月开放预约</span><span>常驻 上海 · 安福路</span></div>
+  <div class="stage">
+    <div><p style="font-size:0.94rem;margin:0 0 16px;">为酒店、艺廊与买手空间构建推门即被记住的气味秩序。</p></div>
+    <div class="pol">
+      <div class="script" id="scr">让空气先于语言开口</div>
+      <img src="/src/assets/images/wenyu_director_hero_1797420896987.jpg" alt="闻屿主理人" referrerpolicy="no-referrer" />
+      <div style="text-align:center;font-family:'Ma Shan Zheng',cursive;font-size:1.1rem;margin-top:8px;">@atelier.wenyu</div>
+    </div>
+    <div style="text-align:right;"><strong style="font-size:2.4rem;font-weight:500;">120+</strong><div style="font-size:0.78rem;opacity:0.8;">已落地高定嗅觉空间</div></div>
+  </div>
+  <script>
+    const lines = ["让空气先于语言开口", "气味比灯光多留三年", "把客厅气味带回家"];
+    let i = 0;
+    document.getElementById("switchScript").addEventListener("click", () => {
+      i = (i + 1) % lines.length;
+      document.getElementById("scr").textContent = lines[i];
+    });
+  </script>
+</body>
+</html>

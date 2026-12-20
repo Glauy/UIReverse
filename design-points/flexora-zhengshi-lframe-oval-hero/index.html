@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计点 · 瑞士 L 形固定蓝图线框 + -3° 倾角椭圆 CTA 非对称首屏</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #f7f5f0; --red: #c83721; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--red); font-family: "Noto Sans SC", sans-serif; }
+    .top { position: fixed; top: 0; left: 0; right: 0; height: 76px; background: var(--bg); border-bottom: 1px solid var(--red); display: grid; grid-template-columns: 78px 1fr; z-index: 20; }
+    .burger { border: none; border-right: 1px solid var(--red); background: transparent; cursor: pointer; display: grid; place-items: center; }
+    .top-in { padding: 0 32px; display: flex; justify-content: space-between; align-items: center; }
+    .rail { position: fixed; top: 76px; left: 0; bottom: 0; width: 78px; background: var(--bg); border-right: 1px solid var(--red); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 28px; z-index: 15; }
+    .v-text { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 600; font-size: 14px; letter-spacing: 0.08em; cursor: pointer; }
+    .main { margin-left: 78px; padding-top: 76px; }
+    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; border-bottom: 1px solid var(--red); min-height: calc(100vh - 76px); }
+    .h-left { padding: 64px 48px; border-right: 1px solid var(--red); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+    .h-left h1 { margin: 18px 0; font-size: clamp(2.4rem, 4.8vw, 4.4rem); line-height: 1.08; }
+    .oval { padding: 15px 38px; border: 1.5px solid var(--red); border-radius: 50%; background: transparent; color: var(--red); font-weight: 600; cursor: pointer; transform: rotate(-3deg); transition: transform 0.25s ease, background 0.25s ease, color 0.25s ease; }
+    .oval:hover { transform: rotate(0deg); background: var(--red); color: var(--bg); }
+    .h-right img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @media (max-width: 820px) { .rail { display: none; } .main { margin-left: 0; } .hero { grid-template-columns: 1fr; } .h-left { border-right: none; border-bottom: 1px solid var(--red); } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <button class="burger" id="frameMode" aria-label="切换框线高亮">
+      <svg width="22" height="12" viewBox="0 0 22 12" stroke="currentColor" stroke-width="1.5"><line x1="0" y1="2" x2="22" y2="2"/><line x1="0" y1="10" x2="14" y2="10"/></svg>
+    </button>
+    <div class="top-in">
+      <strong>正时修表 · ZHENGSHI</strong>
+      <span id="statusTxt">+86 (21) 6380 4120</span>
+    </div>
+  </header>
+  <aside class="rail">
+    <div class="v-text" id="railBtn">预约送修鉴定</div>
+  </aside>
+  <main class="main">
+    <section class="hero">
+      <div class="h-left">
+        <div>★★★★★ · 4.9 / 3200+ 腕表藏家实测</div>
+        <h1>令珍贵机芯<br />重归精准律动</h1>
+        <p style="margin:0 0 32px;max-width:420px;">专注古董计时与复杂万年历机械腕表全拆解洗油、宝玑游丝同心校时及十气压防水重建。</p>
+        <button class="oval" id="tiltAction" type="button">浏览精修工单</button>
+      </div>
+      <div class="h-right"><img src="/src/assets/images/zhengshi_hero_bench_1797263511377.jpg" alt="胡桃木制表工坊拆解工作台" referrerpolicy="no-referrer" /></div>
+    </section>
+  </main>
+  <script>
+    document.getElementById("tiltAction").addEventListener("click", () => {
+      document.getElementById("statusTxt").textContent = "✓ 工位 #01 已锁定：古董计时洗油评估";
+    });
+    document.getElementById("railBtn").addEventListener("click", () => {
+      document.getElementById("statusTxt").textContent = "✓ 顺丰保价专箱预约窗口开启";
+    });
+    document.getElementById("frameMode").addEventListener("click", () => {
+      const root = document.documentElement;
+      const cur = getComputedStyle(root).getPropertyValue("--bg").trim();
+      root.style.setProperty("--bg", cur === "#f7f5f0" ? "#fffdfa" : "#f7f5f0");
+    });
+  </script>
+</body>
+</html>

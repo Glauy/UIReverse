@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>墨筑排印 MOZHU — 中文出版级网格排版与印前协同工作台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S1: Unboxed White Top Header -->
+  <header class="mz-header">
+    <div class="mz-wrap mz-nav-inner">
+      <a href="#top" class="mz-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 17.5L5.5 7.5L10 12L12 5L14 12L18.5 7.5L20 17.5H4Z" fill="url(#mzBrandGrad)"/>
+          <defs>
+            <linearGradient id="mzBrandGrad" x1="4" y1="5" x2="20" y2="18" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#8B7BFF"/>
+              <stop offset="1" stop-color="#4B35EB"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span data-i18n="brand">墨筑排印</span>
+      </a>
+
+      <nav class="mz-nav-links" aria-label="Primary">
+        <a href="#features" data-i18n="nav_features">排印引擎</a>
+        <a href="#workflow" data-i18n="nav_workflow">印前流程</a>
+        <a href="#integrations" data-i18n="nav_integrations">字体与格式</a>
+        <a href="#pricing" data-i18n="nav_pricing">订阅方案</a>
+        <a href="#roles" data-i18n="nav_roles">扩展插件</a>
+      </nav>
+
+      <div class="mz-nav-actions">
+        <button id="langToggle" class="mz-lang-btn" type="button">EN</button>
+        <a href="#cta" class="mz-btn-dark" data-i18n="nav_cta">进入工作台</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- S2: Vertical Lavender Wash Hero + Asymmetric Dual Editor Mockups -->
+    <section class="mz-hero">
+      <div class="mz-wrap">
+        <div class="mz-hero-center">
+          <div class="mz-tag-pill">
+            <span class="mz-tag-badge" data-i18n="hero_badge">上新</span>
+            <span data-i18n="hero_tag">重塑中文书刊排版与印前审校工作流</span>
+          </div>
+          <h1 class="mz-h1" data-i18n-html="hero_h1">几下点击，<br />落定出版级中文版心</h1>
+          <p class="mz-hero-lead" data-i18n-html="hero_lead">集网格定义、光学字距调校与多人实时批注于一身。让你的<strong>中文排印手感</strong>与<strong>编辑印务协同</strong>在同一桌面端顺畅推进。</p>
+          <a href="#cta" class="mz-btn-violet">
+            <span data-i18n="hero_cta">免费开启首个版面</span>
+            <span class="mz-arrow-circle">→</span>
+          </a>
+        </div>
+
+        <!-- Asymmetric 1.78fr / 0.92fr Dual Editor Windows -->
+        <div class="mz-hero-mockups">
+          <div class="mz-win-desktop">
+            <div class="mz-win-topbar">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="#141416"><path d="M4 17.5L5.5 7.5L10 12L12 5L14 12L18.5 7.5L20 17.5H4Z"/></svg>
+                <span class="mz-win-crumb">年鉴丛书 / <strong>第一辑艺术画册</strong></span>
+              </div>
+              <div class="mz-win-collabs">
+                <div class="mz-mini-avatars">
+                  <img src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="编辑许念" referrerpolicy="no-referrer" />
+                  <img src="/src/assets/images/timbre_mentor_piano_1796810327320.jpg" alt="装帧程岩" referrerpolicy="no-referrer" />
+                  <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="印务周衡" referrerpolicy="no-referrer" />
+                </div>
+                <button class="mz-share-pill" type="button" id="heroShareBtn">共享校对</button>
+              </div>
+            </div>
+
+            <div class="mz-win-body">
+              <div class="mz-tool-rail" aria-label="画布工具栏">
+                <button class="mz-tool-btn is-active" type="button" data-tool="选择与移动框架" title="选择工具">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 9-6.5 1.8L9 20.5 5 3z"/></svg>
+                </button>
+                <button class="mz-tool-btn" type="button" data-tool="贝塞尔路径与刀版线" title="钢笔工具">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                </button>
+                <button class="mz-tool-btn" type="button" data-tool="汉字纵横排印文本块" title="排印文字">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+                </button>
+                <button class="mz-tool-btn" type="button" data-tool="对页基准网线与栏间距" title="网格线">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16M4 15h16M10 3L8 21M16 3l-2 18"/></svg>
+                </button>
+                <button class="mz-tool-btn" type="button" data-tool="置入 300DPI 分色图像" title="置入图像">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                </button>
+              </div>
+
+              <div class="mz-canvas-stage">
+                <div class="mz-canvas-label" id="heroToolLabel">跨页版心 // A5 148×210 · 当前：选择与移动框架</div>
+                <div class="mz-live-cursor mz-cursor-violet">许念</div>
+                <div class="mz-spread-board">
+                  <div class="mz-spread-meta">
+                    <span class="mz-spread-kicker">MONOGRAH // P112–113</span>
+                    <h2 class="mz-spread-title" id="heroSpreadHeading">长久耐读的双语中文版式</h2>
+                    <p class="mz-spread-desc">严格对齐 24 行基线网格，自动避让行末标点，支持专色叠印实时预检。</p>
+                    <div class="mz-spread-actions">
+                      <span class="mz-spread-cta">导出 PDF/X-4</span>
+                      <span style="font-size:10.5px;color:#8e93a2;font-family:var(--font-mono);">300 DPI · 3mm BLEED</span>
+                    </div>
+                  </div>
+                  <img class="mz-spread-img" src="/src/assets/images/mozhu_editorial_desk_1797170436994.jpg" alt="双语版式画册预览" referrerpolicy="no-referrer" />
+                </div>
+                <div class="mz-live-cursor mz-cursor-coral">周衡</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mz-win-companion">
+            <div class="mz-comp-head">
+              <span>墨筑.</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </div>
+            <div class="mz-comp-art">
+              <img id="compSpecimenImg" src="/src/assets/images/mozhu_type_workbench_1797170455785.jpg" alt="开本实样卡" referrerpolicy="no-referrer" />
+            </div>
+            <div class="mz-align-dock" aria-label="对齐与字距调整条">
+              <button class="mz-align-btn is-active" type="button" data-align="左齐头" title="左齐">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4v16M8 8h10M8 14h6"/></svg>
+              </button>
+              <button class="mz-align-btn" type="button" data-align="居中基准" title="居中">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16M7 8h10M9 14h6"/></svg>
+              </button>
+              <button class="mz-align-btn" type="button" data-align="右齐尾" title="右齐">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 4v16M6 8h10M10 14h6"/></svg>
+              </button>
+              <span class="mz-align-sep"></span>
+              <button class="mz-align-btn" type="button" data-align="避头尾收紧" title="字距收紧">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M7 10v8M17 10v8"/></svg>
+              </button>
+              <button class="mz-align-btn" type="button" data-align="四分之一混排间隙" title="混排间隙">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v16M5 9h14M8 15h8"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: Ultra-Muted Monochrome Publisher Logos (Zero Borders, Zero Eyebrow Clutter) -->
+    <section class="mz-clients">
+      <div class="mz-wrap">
+        <div class="mz-client-row">
+          <span class="mz-client-logo">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><rect x="2" y="2" width="7" height="16" rx="1.5"/><rect x="11" y="2" width="7" height="9" rx="1.5"/></svg>
+            假杂志
+          </span>
+          <span class="mz-client-logo">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="10" r="7"/></svg>
+            读库视觉
+          </span>
+          <span class="mz-client-logo">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M3 4h14v3H3zm0 5h14v3H3zm0 5h9v3H3z"/></svg>
+            雅昌印艺
+          </span>
+          <span class="mz-client-logo">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><polygon points="10,2 18,17 2,17"/></svg>
+            三联画报
+          </span>
+          <span class="mz-client-logo">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M4 4h5v12H4zm7 0h5v12h-5z"/></svg>
+            未读出版
+          </span>
+          <span class="mz-client-logo">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><rect x="3" y="3" width="14" height="14" rx="4"/></svg>
+            方正字库
+          </span>
+          <span class="mz-client-logo">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2l2.4 5.5H18l-4.5 3.8 1.6 5.7-5.1-3.3-5.1 3.3 1.6-5.7L2 7.5h5.6z"/></svg>
+            理想国
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Dual-Tone Headline + 3 Pastel Interactive Canvas Stage Cards -->
+    <section id="features" class="mz-sec">
+      <div class="mz-wrap">
+        <div class="mz-sec-head">
+          <h2 class="mz-h2" data-i18n-html="f1_h2">为中文出版人打造的 <span class="muted">全套版式工具</span></h2>
+          <p class="mz-sub" data-i18n="f1_sub">不再与英文软件的断词规则苦斗，从拖拽版心框到多人批注皆可在同一画布轻松完成。</p>
+        </div>
+
+        <div class="mz-three-grid">
+          <!-- Card 1: Pastel Lilac Toolbar & Dashed Dropzone -->
+          <article class="mz-pastel-card">
+            <div class="mz-pastel-stage mz-stage-lilac">
+              <div class="mz-float-bar" id="pastelToolbar">
+                <button class="mz-bar-icon" type="button" data-bar="框选模式：点击下方画幅贴合栏网">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 9-6.5 1.8L9 20.5 5 3z"/></svg>
+                </button>
+                <button class="mz-bar-icon" type="button" data-bar="手绘路径：支持不规则绕图排文">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/></svg>
+                </button>
+                <button class="mz-bar-icon" type="button" data-bar="双语文本：中西文自动留出 1/4 字距">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M12 4v16"/></svg>
+                </button>
+                <button class="mz-bar-icon is-active" type="button" data-bar="图像容器：300DPI 图注框自动锁定基线">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/></svg>
+                </button>
+                <button class="mz-bar-icon" type="button" data-bar="栏网格：一键切换 12 栏或 8 栏开本">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16M4 15h16"/></svg>
+                </button>
+              </div>
+              <div class="mz-dropzone">
+                <img id="dragSpecimen" class="mz-drag-specimen" src="/src/assets/images/mozhu_type_workbench_1797170455785.jpg" alt="版心图框预览" referrerpolicy="no-referrer" />
+              </div>
+            </div>
+            <div class="mz-card-copy">
+              <h3 data-i18n="c1_t">直观拖拽版心排版</h3>
+              <p data-i18n="c1_d">所见即所得切换订口余量与栏网比例，对页镜像留白同步自动对齐。</p>
+              <div class="mz-stage-note" id="toolbarNote">图像容器：点击图幅可测试栏网吸附滑移</div>
+            </div>
+          </article>
+
+          <!-- Card 2: Pastel Ivory Node-Flow Prototyping Stage -->
+          <article class="mz-pastel-card">
+            <div class="mz-pastel-stage mz-stage-ivory">
+              <div class="mz-node-stage">
+                <svg class="mz-node-svg" viewBox="0 0 320 190" fill="none">
+                  <path id="flowLineA" d="M84 44 C135 44, 150 74, 232 74" stroke="rgba(17,17,20,0.22)" stroke-width="1.6"/>
+                  <path id="flowLineB" d="M262 106 C262 145, 220 148, 138 148" stroke="rgba(17,17,20,0.22)" stroke-width="1.6"/>
+                </svg>
+                <button class="mz-node-btn mz-node-gold is-active" type="button" data-flow="书稿导入：Markdown 章节目次与角注自动分层">书稿结构</button>
+                <button class="mz-node-btn mz-node-coral" type="button" data-flow="汉字排印：避头尾锁行 + 四分之一全角挤压已开启">避头尾</button>
+                <button class="mz-node-btn mz-node-violet" type="button" data-flow="印前分色：直出含 3mm 出血线的 PDF/X-4 文件">出片 ✓</button>
+              </div>
+            </div>
+            <div class="mz-card-copy">
+              <h3 data-i18n="c2_t">多规则串联预检流</h3>
+              <p data-i18n="c2_d">无需编写任何脚本，图形化串起避头尾国标、字偶挤压与四色预检规则。</p>
+              <div class="mz-stage-note" id="flowNote">书稿导入：Markdown 章节目次与角注自动分层</div>
+            </div>
+          </article>
+
+          <!-- Card 3: Pastel Ice Concentric Collaboration Radar -->
+          <article class="mz-pastel-card">
+            <div class="mz-pastel-stage mz-stage-ice">
+              <div class="mz-radar-wrap">
+                <span class="mz-radar-ring" style="width:94px;height:94px;"></span>
+                <span class="mz-radar-ring" style="width:148px;height:148px;"></span>
+                <span class="mz-radar-ring" style="width:206px;height:206px;"></span>
+                <div class="mz-radar-hub">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+                </div>
+                <button class="mz-orbit-avatar is-active" style="top:18px;left:34px;" type="button" data-collab="许念（主编）：P48 引文段落已微调为仿宋 10.5pt">
+                  <img src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="许念" referrerpolicy="no-referrer" />
+                </button>
+                <button class="mz-orbit-avatar" style="top:24px;right:42px;" type="button" data-collab="程岩（装帧）：靛蓝专色通道叠印测试合格">
+                  <img src="/src/assets/images/timbre_mentor_piano_1796810327320.jpg" alt="程岩" referrerpolicy="no-referrer" />
+                </button>
+                <button class="mz-orbit-avatar" style="bottom:20px;left:50px;" type="button" data-collab="周衡（印务）：120g 轻型纸总墨量降至 280%">
+                  <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="周衡" referrerpolicy="no-referrer" />
+                </button>
+                <button class="mz-orbit-avatar" style="bottom:24px;right:34px;" type="button" data-collab="林序（出版人）：全书 186 页核红完毕准备开机">
+                  <img src="/src/assets/images/hengdu_partner_portrait_1797026817497.jpg" alt="林序" referrerpolicy="no-referrer" />
+                </button>
+              </div>
+            </div>
+            <div class="mz-card-copy">
+              <h3 data-i18n="c3_t">编辑部与印厂实时协同</h3>
+              <p data-i18n="c3_d">编辑、设计师与印务技师直接在样张原位签批修改，告别微信传大 PDF。</p>
+              <div class="mz-stage-note" id="radarNote">许念（主编）：P48 引文段落已微调为仿宋 10.5pt</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: Unboxed 01/02/03 Steps + Right #eef1f7 Desktop Inspector Mockup -->
+    <section id="workflow" class="mz-sec">
+      <div class="mz-wrap mz-steps-split">
+        <div>
+          <h2 class="mz-h2" data-i18n-html="step_h2">化繁为简的 <span class="muted">印前流程</span></h2>
+          <div class="mz-step-list">
+            <button class="mz-step-row is-active" type="button" data-step="0">
+              <span class="mz-step-badge">01</span>
+              <div>
+                <h3 data-i18n="st1_t">导入书稿并锁定装帧开本</h3>
+                <p data-i18n="st1_d">自动识别 Markdown 章节、注释与图注层级，套用 A5 或 16 开网格。</p>
+              </div>
+            </button>
+            <button class="mz-step-row" type="button" data-step="1">
+              <span class="mz-step-badge">02</span>
+              <div>
+                <h3 data-i18n="st2_t">光学字距与中西混排精校</h3>
+                <p data-i18n="st2_d">标红孤立短行与违例标点行首，半全角符号一键统一为出版规范。</p>
+              </div>
+            </button>
+            <button class="mz-step-row" type="button" data-step="2">
+              <span class="mz-step-badge">03</span>
+              <div>
+                <h3 data-i18n="st3_t">PDF/X-4 分色预检与导出</h3>
+                <p data-i18n="st3_d">自动嵌入字体子集与套准裁切线，生成直接上印刷机的成品工程包。</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <div class="mz-inspector-stage">
+          <div class="mz-insp-win">
+            <div class="mz-win-topbar">
+              <span class="mz-win-crumb">书刊工程 / <strong id="inspCrumb">A5 开本画册</strong></span>
+              <div class="mz-win-collabs">
+                <div class="mz-mini-avatars">
+                  <img src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="协同者1" referrerpolicy="no-referrer" />
+                  <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="协同者2" referrerpolicy="no-referrer" />
+                </div>
+                <span class="mz-share-pill">Shared</span>
+              </div>
+            </div>
+            <div class="mz-insp-grid">
+              <div class="mz-tool-rail">
+                <span class="mz-tool-btn is-active" style="font-size:11px;font-weight:700;">V</span>
+                <span class="mz-tool-btn" style="font-size:11px;">T</span>
+                <span class="mz-tool-btn" style="font-size:11px;">#</span>
+              </div>
+              <div class="mz-insp-canvas">
+                <div class="mz-live-cursor mz-cursor-coral" style="top:14px;right:14px;bottom:auto;left:auto;">周衡</div>
+                <div class="mz-cobalt-sheet">
+                  <div style="font-size:10px;opacity:0.85;display:flex;justify-content:space-between;">
+                    <span>墨筑.</span>
+                    <span id="inspSheetTag">P112 封面网线</span>
+                  </div>
+                  <div style="font-weight:700;font-size:15px;line-height:1.25;" id="inspSheetTitle">欢迎回到画册审校台</div>
+                  <img id="inspSheetImg" src="/src/assets/images/mozhu_editorial_desk_1797170436994.jpg" alt="工程样张" referrerpolicy="no-referrer" />
+                </div>
+              </div>
+              <div class="mz-insp-panel">
+                <div class="mz-prop-group">
+                  <strong style="color:var(--ink);">版心框架 Frame</strong>
+                  <div class="mz-prop-row">
+                    <div class="mz-prop-chip" id="propX">X 148</div>
+                    <div class="mz-prop-chip" id="propY">Y 210</div>
+                  </div>
+                </div>
+                <div class="mz-prop-group">
+                  <span>尺寸 Layout</span>
+                  <div class="mz-prop-row">
+                    <div class="mz-prop-chip" id="propW">W 148</div>
+                    <div class="mz-prop-chip" id="propH">H 210</div>
+                  </div>
+                </div>
+                <div class="mz-prop-group">
+                  <span>出血 Bleed</span>
+                  <div class="mz-prop-row">
+                    <div class="mz-prop-chip" id="propInk">280%</div>
+                    <div class="mz-prop-chip">3mm</div>
+                  </div>
+                </div>
+                <div>
+                  <span>纸底 Fill</span>
+                  <div class="mz-prop-chip" style="margin-top:5px;">#FFFFFF · CMYK</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mz-os-strip">
+            <span data-i18n="os_note">原生支持 Windows & macOS 桌面端</span>
+            <span class="mz-os-circle" title="Windows">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5L10.5 4.4V11.4H3V5.5ZM3 12.6H10.5V19.6L3 18.5V12.6ZM11.7 4.2L21 2.8V11.4H11.7V4.2ZM11.7 12.6H21V21.2L11.7 19.8V12.6Z"/></svg>
+            </span>
+            <span class="mz-os-circle" title="macOS">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.45c.64-.78 1.07-1.86.95-2.95-.92.04-2.04.61-2.7 1.39-.58.68-1.1 1.78-.96 2.84 1.03.08 2.07-.5 2.71-1.28Z"/></svg>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: Left 2x5 Tiles -> Bezier Wires -> Violet Cube + Right Headline & Inline Quote -->
+    <section id="integrations" class="mz-sec">
+      <div class="mz-wrap mz-int-split">
+        <div class="mz-hub-card">
+          <div class="mz-tile-matrix" id="hubTiles">
+            <button class="mz-app-tile is-active" style="background:#ffffff;color:#111;" data-node="PDF/X-4 四色印刷直出通道就绪">PDF/X</button>
+            <button class="mz-app-tile" style="background:#0f172a;color:#38bdf8;" data-node="方正 / 汉仪授权中文字库子集">字库</button>
+            <button class="mz-app-tile" style="background:#1677ff;color:#fff;" data-node="InDesign IDML 图层无损导入">IDML</button>
+            <button class="mz-app-tile" style="background:#4c1d95;color:#fde047;" data-node="Pantone 专色油墨映射通道">专色</button>
+            <button class="mz-app-tile" style="background:#0f5156;color:#7ef4dc;" data-node="飞书多维文档修订双向同步">飞书</button>
+            <button class="mz-app-tile" style="background:#5b3cc4;color:#fff;" data-node="Notion 书稿大纲即时拉取">Notion</button>
+            <button class="mz-app-tile" style="background:#1d4ed8;color:#fff;" data-node="LaTeX 学术公式矢量化嵌入">LaTeX</button>
+            <button class="mz-app-tile" style="background:#d9482b;color:#fff;" data-node="Git 式多编辑版本分支对比">Git版</button>
+            <button class="mz-app-tile" style="background:#1e3a5f;color:#93c5fd;" data-node="SVG 矢量插图与表格流同步">SVG</button>
+            <button class="mz-app-tile" style="background:#f973b2;color:#fff;" data-node="印厂专有 ICC 纸张色彩配置文件">ICC色</button>
+          </div>
+
+          <svg class="mz-bezier-wires" viewBox="0 0 360 92" fill="none" aria-hidden="true">
+            <path d="M24 0 C24 52, 180 42, 180 92" stroke="rgba(94,71,255,0.28)" stroke-width="1.5"/>
+            <path d="M102 0 C102 48, 180 44, 180 92" stroke="rgba(94,71,255,0.28)" stroke-width="1.5"/>
+            <path d="M180 0 L180 92" stroke="rgba(94,71,255,0.45)" stroke-width="1.6"/>
+            <path d="M258 0 C258 48, 180 44, 180 92" stroke="rgba(94,71,255,0.28)" stroke-width="1.5"/>
+            <path d="M336 0 C336 52, 180 42, 180 92" stroke="rgba(94,71,255,0.28)" stroke-width="1.5"/>
+          </svg>
+
+          <div class="mz-center-cube" aria-label="墨筑枢纽">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="#ffffff"><path d="M4 17.5L5.5 7.5L10 12L12 5L14 12L18.5 7.5L20 17.5H4Z"/></svg>
+          </div>
+          <div class="mz-hub-status" id="hubStatus">当前激活：PDF/X-4 四色印刷直出通道就绪</div>
+        </div>
+
+        <div class="mz-int-copy">
+          <h2 class="mz-h2" data-i18n-html="int_h2">一个工作台，<br /><span class="muted">连通全部格式</span></h2>
+          <a href="#pricing" class="mz-btn-dark" data-i18n="int_cta">查看全部兼容格式</a>
+          <p class="mz-inline-quote" data-i18n="quote_txt">“过去做双语建筑年鉴，仅核对中英文折行与专色叠印就要返工三轮；换成墨筑排印后，主编、装帧师与印厂机长终于在同一画板上对齐。”</p>
+          <div class="mz-inline-author">
+            <img src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" alt="林序" referrerpolicy="no-referrer" />
+            <span data-i18n="quote_by">林序 · 独立建筑书局主编与出版人</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: Dark Showcase Band (#0d0d0f rounded-30px) -->
+    <section class="mz-sec" style="padding-top:24px;">
+      <div class="mz-wrap mz-dark-band">
+        <h2 class="mz-h2" data-i18n="dark_h2">面向高密度出版工程的底层引擎</h2>
+
+        <div class="mz-dark-two">
+          <!-- Left Visual Card: Dot-Matrix Map + Sync Cloud + Floating Cursors -->
+          <article class="mz-dark-visual-card">
+            <div class="mz-dark-stage-top">
+              <svg width="100%" height="100%" viewBox="0 0 420 175" fill="none">
+                <!-- Dot matrix world/region cluster -->
+                <g fill="rgba(255,255,255,0.16)">
+                  <circle cx="80" cy="110" r="1.8"/><circle cx="94" cy="108" r="1.8"/><circle cx="108" cy="114" r="1.8"/><circle cx="122" cy="104" r="1.8"/><circle cx="136" cy="96" r="1.8"/><circle cx="150" cy="102" r="1.8"/>
+                  <circle cx="168" cy="116" r="1.8"/><circle cx="182" cy="126" r="1.8"/><circle cx="196" cy="108" r="1.8"/><circle cx="212" cy="98" r="1.8"/><circle cx="228" cy="104" r="1.8"/><circle cx="244" cy="94" r="1.8"/>
+                  <circle cx="262" cy="98" r="1.8"/><circle cx="278" cy="110" r="1.8"/><circle cx="294" cy="118" r="1.8"/><circle cx="310" cy="106" r="1.8"/><circle cx="326" cy="114" r="1.8"/><circle cx="342" cy="124" r="1.8"/>
+                  <circle cx="100" cy="128" r="1.8"/><circle cx="116" cy="134" r="1.8"/><circle cx="132" cy="124" r="1.8"/><circle cx="220" cy="122" r="1.8"/><circle cx="236" cy="132" r="1.8"/><circle cx="252" cy="128" r="1.8"/>
+                  <circle cx="270" cy="136" r="1.8"/><circle cx="288" cy="142" r="1.8"/><circle cx="304" cy="132" r="1.8"/><circle cx="320" cy="140" r="1.8"/><circle cx="152" cy="142" r="1.8"/><circle cx="192" cy="148" r="1.8"/>
+                </g>
+                <!-- Cobalt Sync Cloud -->
+                <path d="M180 76h58c11 0 20-8.5 20-19.5S249 37 238 37c-2.2-12-12.5-21-25.5-21-11.2 0-21 7-24.4 17.2-1.8-.4-3.7-.7-5.6-.7-12.4 0-22.5 9.8-22.5 21.8C160 66.5 169 76 180 76Z" fill="#5D87FF" stroke="#85A7FF" stroke-width="2"/>
+                <path d="M209 56v34m0 0l-9-9m9 9l9-9" stroke="#C6D6FF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <div class="mz-live-cursor" style="background:#8a5d19;bottom:24px;left:28px;top:auto;">许念 · 上海编辑部</div>
+              <div class="mz-live-cursor" style="background:#2463eb;bottom:34px;right:26px;top:auto;">周衡 · 北京印务厂</div>
+            </div>
+            <div class="mz-dark-card-foot">
+              <h3 data-i18n="d1_t">跨城云端字库与工程热同步</h3>
+              <p data-i18n="d1_d">打开工程即可实时载入授权中文字库子集，编辑与印刷厂随时审阅最新版本。</p>
+            </div>
+          </article>
+
+          <!-- Right Visual Card: Electric Bolt >>> Emerald Shield -->
+          <article class="mz-dark-visual-card">
+            <div class="mz-dark-stage-top">
+              <svg width="260" height="120" viewBox="0 0 260 120" fill="none">
+                <path d="M58 14L26 64h26l-8 42 38-54H54l4-38Z" fill="url(#mzBolt)"/>
+                <path d="M108 46l12 14-12 14M124 46l12 14-12 14M140 46l12 14-12 14" stroke="rgba(255,255,255,0.16)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M206 16l34 14v28c0 24-14.5 43-34 50-19.5-7-34-26-34-50V30l34-14Z" fill="url(#mzShield)"/>
+                <circle cx="206" cy="54" r="6" fill="#0d0d0f"/>
+                <path d="M203 58h6l2 14h-10l2-14Z" fill="#0d0d0f"/>
+                <defs>
+                  <linearGradient id="mzBolt" x1="26" y1="14" x2="72" y2="106" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#FFE055"/><stop offset="1" stop-color="#F59E0B"/>
+                  </linearGradient>
+                  <linearGradient id="mzShield" x1="172" y1="16" x2="240" y2="108" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#19D27D"/><stop offset="1" stop-color="#059669"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="mz-dark-card-foot">
+              <h3 data-i18n="d2_t">毫秒级印前预检与分色防护</h3>
+              <p data-i18n="d2_d">每一次文本折行与图像置入自动触发 300DPI 及总墨量扫描，杜绝发片惊吓。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="mz-dark-three">
+          <div>
+            <div class="mz-dark-icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+            </div>
+            <h4 data-i18n="d3_t">毫厘级基准线吸附</h4>
+            <p data-i18n="d3_d">任意图框、角注与题注自动贴合行距基准线，确保对页横向齐整。</p>
+          </div>
+          <div>
+            <div class="mz-dark-icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+            </div>
+            <h4 data-i18n="d4_t">专色与叠印模拟</h4>
+            <p data-i18n="d4_d">在画布中直接预览烫金、专色叠印及纸张吸收率变化。</p>
+          </div>
+          <div>
+            <div class="mz-dark-icon-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            </div>
+            <h4 data-i18n="d5_t">一键交付印厂工程包</h4>
+            <p data-i18n="d5_d">自动核验出血线、缺字预警与 ICC 配置，导出即可上机打样。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8: Open Editorial Split Testimonial + Tilted Square-Rounded Avatar Stack -->
+    <section class="mz-sec">
+      <div class="mz-wrap mz-testi-split">
+        <div>
+          <h2 class="mz-h2" data-i18n-html="t_h2">深受装帧师 <span class="muted">与编辑部喜爱</span></h2>
+        </div>
+
+        <div>
+          <div class="mz-tilted-avatars" id="avatarStack">
+            <button class="mz-tilt-btn is-active" type="button" data-idx="0" aria-label="陈思雨">
+              <img src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="陈思雨" referrerpolicy="no-referrer" />
+            </button>
+            <button class="mz-tilt-btn" type="button" data-idx="1" aria-label="陆明远">
+              <img src="/src/assets/images/timbre_mentor_piano_1796810327320.jpg" alt="陆明远" referrerpolicy="no-referrer" />
+            </button>
+            <button class="mz-tilt-btn" type="button" data-idx="2" aria-label="周芷若">
+              <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="周芷若" referrerpolicy="no-referrer" />
+            </button>
+            <button class="mz-tilt-btn" type="button" data-idx="3" aria-label="林序">
+              <img src="/src/assets/images/hengdu_partner_portrait_1797026817497.jpg" alt="林序" referrerpolicy="no-referrer" />
+            </button>
+            <button class="mz-tilt-btn" type="button" data-idx="4" aria-label="苏清和">
+              <img src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" alt="苏清和" referrerpolicy="no-referrer" />
+            </button>
+          </div>
+          <blockquote class="mz-open-quote" id="testiQuote">“双语对照展览图录过去总因为中文折行把英文顶乱，用墨筑的双基准线锁死后，400 页画册三天内便定稿交厂。”</blockquote>
+          <p class="mz-open-author" id="testiAuthor">陈思雨 · 杭州当代美术馆出版部设计总监</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- S9: Light Outer Pricing Cards w/ White Inner Header Sub-Cards -->
+    <section id="pricing" class="mz-sec" style="padding-top:20px;">
+      <div class="mz-wrap">
+        <div class="mz-sec-head">
+          <h2 class="mz-h2" data-i18n-html="p_h2">灵活透明的 <span class="muted">出版订阅方案</span></h2>
+          <p class="mz-sub" data-i18n="p_sub">从独立一人小册子开始，随时按出版体量平滑升级至团队协同印前。</p>
+          <div class="mz-bill-switch">
+            <span>按月</span>
+            <button id="billSwitch" class="mz-switch-track" type="button" aria-label="切换按年或按月计费">
+              <span class="mz-switch-knob"></span>
+            </button>
+            <span>按年 <span class="mz-save-pill">省 20%</span></span>
+          </div>
+        </div>
+
+        <div class="mz-pricing-grid">
+          <article class="mz-price-outer">
+            <div class="mz-price-inner">
+              <div class="mz-price-top">
+                <div>
+                  <h3>个人排印师</h3>
+                  <p>适合独立设计师与<br />Zine 创作者</p>
+                </div>
+                <div class="mz-price-num">
+                  <strong class="mz-price-val" data-m="¥59" data-y="¥47">¥59</strong>
+                  <span>/月</span>
+                </div>
+              </div>
+              <button class="mz-plan-cta-dark plan-pick" type="button" data-plan="个人排印师">立即开始</button>
+            </div>
+            <div class="mz-price-perks">
+              <p class="mz-perks-title">包含功能：</p>
+              <ul class="mz-perk-list">
+                <li>3 个并行出版项目工程</li>
+                <li>中文避头尾与竖排基准线</li>
+                <li>2GB 云端印前打样存储</li>
+                <li>高精度 PDF/X-4 标准导出</li>
+                <li class="is-off">编辑部与印厂多人批注标尺</li>
+                <li class="is-off">正版商业字库即时子集化</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="mz-price-outer">
+            <div class="mz-price-inner">
+              <div class="mz-price-top">
+                <div>
+                  <h3>编辑部协作版</h3>
+                  <p>适合独立出版工作室与<br />品牌视觉团队</p>
+                </div>
+                <div class="mz-price-num">
+                  <strong class="mz-price-val" data-m="¥169" data-y="¥135">¥169</strong>
+                  <span>/月</span>
+                </div>
+              </div>
+              <button class="mz-plan-cta-violet plan-pick" type="button" data-plan="编辑部协作版">开通团队版</button>
+            </div>
+            <div class="mz-price-perks">
+              <p class="mz-perks-title">包含功能：</p>
+              <ul class="mz-perk-list">
+                <li>无限数量书籍与杂志工程</li>
+                <li>编辑部与印厂多人实时批注</li>
+                <li>专色通道模拟与版本回溯</li>
+                <li>云端商业字库即时子集化</li>
+                <li>跨书册统一组件样式库</li>
+                <li class="is-off">专属印刷机 ICC 色彩校准</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="mz-price-outer">
+            <div class="mz-price-inner">
+              <div class="mz-price-top">
+                <div>
+                  <h3>出版机构版</h3>
+                  <p>适合大型出版社与<br />艺术馆编审部</p>
+                </div>
+                <div class="mz-price-num">
+                  <strong class="mz-price-val" data-m="¥329" data-y="¥263">¥329</strong>
+                  <span>/月</span>
+                </div>
+              </div>
+              <button class="mz-plan-cta-dark plan-pick" type="button" data-plan="出版机构版">预约机构演示</button>
+            </div>
+            <div class="mz-price-perks">
+              <p class="mz-perks-title">包含功能：</p>
+              <ul class="mz-perk-list">
+                <li>包含编辑部协作版全部能力</li>
+                <li>跨部门审校签批与权限隔离</li>
+                <li>专属印刷机 ICC 色彩档案</li>
+                <li>本地私有云归档与工程接口</li>
+                <li>7×24 小时印前工程师专线</li>
+                <li>无限历史版次无损归档</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+        <p id="planFeedback" style="text-align:center;font-size:13px;color:var(--accent-deep);font-weight:600;min-height:20px;margin-top:16px;"></p>
+      </div>
+    </section>
+
+    <!-- S10: Left Swatch Popover + Dark Specimen Stage / Right 2x3 Violet Arrow Role Links -->
+    <section id="roles" class="mz-sec">
+      <div class="mz-wrap mz-role-split">
+        <div class="mz-swatch-stage">
+          <div class="mz-dark-phone">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;">
+              <span>墨筑.</span>
+              <span id="roleAccentPill" style="color:#a78bfa;font-size:11px;">专色预设</span>
+            </div>
+            <div style="font-size:15px;font-weight:600;text-align:center;margin:4px 0;" id="roleCardHeading">书籍装帧师 · 订口与双页基线</div>
+            <div class="mz-phone-row">
+              <img src="/src/assets/images/mozhu_editorial_desk_1797170436994.jpg" alt="开本样本1" referrerpolicy="no-referrer" />
+              <div style="font-size:12px;"><strong>A5 建筑年鉴</strong><div id="roleSpec1" style="color:#a3e635;font-family:var(--font-mono);">18mm 订口</div></div>
+            </div>
+            <div class="mz-phone-row">
+              <img src="/src/assets/images/mozhu_print_proofs_1797170438513.jpg" alt="开本样本2" referrerpolicy="no-referrer" />
+              <div style="font-size:12px;"><strong>双语艺术图录</strong><div id="roleSpec2" style="color:#a3e635;font-family:var(--font-mono);">300 DPI</div></div>
+            </div>
+            <div class="mz-phone-row">
+              <img src="/src/assets/images/mozhu_type_workbench_1797170455785.jpg" alt="开本样本3" referrerpolicy="no-referrer" />
+              <div style="font-size:12px;"><strong>专色打样工程</strong><div id="roleSpec3" style="color:#a3e635;font-family:var(--font-mono);">PDF/X-4</div></div>
+            </div>
+          </div>
+
+          <div class="mz-swatch-popover">
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
+              <span>专色色板样式</span>
+              <span>≡ +</span>
+            </div>
+            <div style="margin-top:8px;background:#f3f4f8;border-radius:6px;padding:5px 8px;font-size:11px;color:#848794;">检索专色编号…</div>
+            <div class="mz-swatch-dots">
+              <button class="mz-dot-btn is-active" style="background:#5e47ff;" type="button" data-color="#a78bfa" title="墨筑紫"></button>
+              <button class="mz-dot-btn" style="background:#a3e635;" type="button" data-color="#a3e635" title="荧光绿"></button>
+              <button class="mz-dot-btn" style="background:#f97316;" type="button" data-color="#fb923c" title="印朱橙"></button>
+              <button class="mz-dot-btn" style="background:#0ea5e9;" type="button" data-color="#38bdf8" title="天青蓝"></button>
+              <button class="mz-dot-btn" style="background:#f43f5e;" type="button" data-color="#fb7185" title="胭脂红"></button>
+              <button class="mz-dot-btn" style="background:#141416;" type="button" data-color="#e4e4e7" title="松烟黑"></button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="mz-h2" data-i18n-html="role_h2">适配各类 <span class="muted">中文出版角色</span></h2>
+          <p class="mz-sub" data-i18n="role_sub">无论你负责单本 Zine 的独立编排，还是跨院馆年度图录的大规模协同校对，都能找到精准对位的版式预设。</p>
+          <div class="mz-role-links">
+            <button class="mz-role-link is-active" type="button" data-role="书籍装帧师 · 订口与双页基线" data-s1="18mm 订口" data-s2="300 DPI" data-s3="PDF/X-4"><span class="arr">→</span><span>书籍装帧师</span></button>
+            <button class="mz-role-link" type="button" data-role="字体排印师 · OpenType 字偶微调" data-s1="1/4 全角空隙" data-s2="严格避头尾" data-s3="竖排旋转"><span class="arr">→</span><span>字体排印师</span></button>
+            <button class="mz-role-link" type="button" data-role="美术馆出版组 · 双语对照年鉴" data-s1="双基准线锁" data-s2="400 页无卡顿" data-s3="专色校色"><span class="arr">→</span><span>美术馆出版组</span></button>
+            <button class="mz-role-link" type="button" data-role="独立杂志社 · 栏网与图注系统" data-s1="12 栏弹性网" data-s2="自动题注流" data-s3="轻型纸油墨"><span class="arr">→</span><span>独立杂志社</span></button>
+            <button class="mz-role-link" type="button" data-role="包装印务部 · 刀版与烫金通道" data-s1="刀版专色层" data-s2="起鼓烫金模拟" data-s3="总墨量 280%"><span class="arr">→</span><span>包装印务部</span></button>
+            <button class="mz-role-link" type="button" data-role="品牌内容团队 · 跨期组件复用" data-s1="云端母版同步" data-s2="多人同行校对" data-s3="直出画册包"><span class="arr">→</span><span>品牌内容团队</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S11: Full-Bleed Lavender Finale + Flush Interactive Desktop Layers Editor -->
+    <section id="cta" class="mz-finale">
+      <div class="mz-wrap">
+        <div class="mz-hero-center">
+          <h2 class="mz-h2" style="font-size:clamp(2.1rem,4vw,3.1rem);" data-i18n-html="cta_h2">把中文书刊排印 <span class="muted">推向下一水准</span></h2>
+          <p class="mz-hero-lead" data-i18n="cta_sub">立即领取首发开本网格预设与 14 天团队全功能通行证，告别反复转存返工。</p>
+          <div class="mz-finale-cta-row">
+            <button id="openEmailCapture" class="mz-btn-violet" type="button">
+              <span data-i18n="cta_btn">开启首本样书</span>
+              <span class="mz-arrow-circle">→</span>
+            </button>
+            <span class="mz-platform-circle" title="Windows">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5L10.5 4.4V11.4H3V5.5ZM3 12.6H10.5V19.6L3 18.5V12.6ZM11.7 4.2L21 2.8V11.4H11.7V4.2ZM11.7 12.6H21V21.2L11.7 19.8V12.6Z"/></svg>
+            </span>
+            <span class="mz-platform-circle" title="macOS">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.45c.64-.78 1.07-1.86.95-2.95-.92.04-2.04.61-2.7 1.39-.58.68-1.1 1.78-.96 2.84 1.03.08 2.07-.5 2.71-1.28Z"/></svg>
+            </span>
+          </div>
+          <form id="ctaForm" class="mz-inline-capture">
+            <input id="ctaEmail" type="email" placeholder="输入工作邮箱 name@studio.cn" required />
+            <button class="mz-btn-dark" type="submit" style="padding:8px 18px;">发送通行证</button>
+          </form>
+          <p id="ctaFeedback" style="font-size:13px;color:var(--accent-deep);font-weight:600;min-height:20px;"></p>
+        </div>
+
+        <!-- Flush Oversized Desktop Workspace Mockup Resting Directly on Dark Footer -->
+        <div class="mz-finale-win">
+          <div class="mz-win-topbar">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="#141416"><path d="M4 17.5L5.5 7.5L10 12L12 5L14 12L18.5 7.5L20 17.5H4Z"/></svg>
+              <span class="mz-win-crumb">出版工程 / <strong>中国艺术年鉴</strong></span>
+            </div>
+            <div class="mz-win-collabs">
+              <div class="mz-mini-avatars">
+                <img src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="许念" referrerpolicy="no-referrer" />
+                <img src="/src/assets/images/timbre_mentor_piano_1796810327320.jpg" alt="程岩" referrerpolicy="no-referrer" />
+              </div>
+              <span class="mz-share-pill">Share</span>
+            </div>
+          </div>
+
+          <div class="mz-finale-grid">
+            <div class="mz-tool-rail">
+              <span class="mz-tool-btn is-active" style="font-size:11px;">V</span>
+              <span class="mz-tool-btn" style="font-size:11px;">T</span>
+              <span class="mz-tool-btn" style="font-size:11px;">#</span>
+              <span class="mz-tool-btn" style="font-size:11px;">□</span>
+            </div>
+
+            <div class="mz-layers-col">
+              <h4>图层 Layers</h4>
+              <button class="mz-layer-item is-active" type="button" data-layer="页面 1 · A5 封面对页">页面 1 · 封面</button>
+              <button class="mz-layer-item" type="button" data-layer="页面 2 · 目录基准线网">页面 2 · 目录网</button>
+              <button class="mz-layer-item" type="button" data-layer="版心框架 #148×210">版心框架</button>
+              <button class="mz-layer-item" type="button" data-layer="正文文本流（避头尾锁定）">正文文本流</button>
+              <button class="mz-layer-item" type="button" data-layer="300DPI 分色图像盒">分色图像</button>
+            </div>
+
+            <div class="mz-finale-canvas">
+              <div class="mz-live-cursor mz-cursor-violet" style="top:6px;left:18px;right:auto;bottom:auto;">许念</div>
+              <div class="mz-artboard-main" style="margin-top:16px;">
+                <div style="font-size:11px;font-weight:700;display:flex;justify-content:space-between;">
+                  <span id="finaleArtTitle">页面 1 · A5 封面对页</span>
+                  <span>≡</span>
+                </div>
+                <img src="/src/assets/images/mozhu_print_proofs_1797170438513.jpg" alt="封面对页打样" referrerpolicy="no-referrer" />
+              </div>
+
+              <div class="mz-variants-box">
+                <div style="font-size:11px;color:var(--accent-deep);font-weight:700;">✦ 组件变体 Variants</div>
+                <button class="mz-variant-pill" style="background:#ffffff;color:var(--ink);" type="button">版式默认态</button>
+                <button class="mz-variant-pill" style="background:#141416;color:#ffffff;" type="button">核红批注态</button>
+                <button class="mz-variant-pill" style="background:#4b35eb;color:#ffffff;" type="button">出片锁定态</button>
+              </div>
+            </div>
+
+            <div class="mz-insp-panel">
+              <div class="mz-prop-group">
+                <strong style="color:var(--ink);">Frame</strong>
+                <div class="mz-prop-row">
+                  <div class="mz-prop-chip">X 148</div>
+                  <div class="mz-prop-chip">Y 210</div>
+                </div>
+              </div>
+              <div class="mz-prop-group">
+                <span>Layout</span>
+                <div class="mz-prop-row">
+                  <div class="mz-prop-chip">W 210</div>
+                  <div class="mz-prop-chip">H 285</div>
+                </div>
+              </div>
+              <div class="mz-prop-group">
+                <span>Appearance</span>
+                <div class="mz-prop-row">
+                  <div class="mz-prop-chip">100%</div>
+                  <div class="mz-prop-chip">R 10</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- S12: Full-Bleed Obsidian Dark Footer -->
+  <footer class="mz-footer">
+    <div class="mz-wrap">
+      <div class="mz-footer-grid">
+        <div>
+          <a href="#top" class="mz-brand" style="color:#ffffff;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 17.5L5.5 7.5L10 12L12 5L14 12L18.5 7.5L20 17.5H4Z" fill="#7c69ff"/>
+            </svg>
+            <span>墨筑排印 MOZHU</span>
+          </a>
+          <p style="font-size:13px;color:#8b8f9c;margin:14px 0 0;max-width:260px;">为中文独立出版机构、书刊装帧师与印刷工艺部门打造的云端网格排印系统。</p>
+          <div style="margin-top:20px;font-size:12px;color:#6b6e7b;">关注动态：</div>
+          <div class="mz-social-row">
+            <a class="mz-social-btn" href="#top" aria-label="微博">微</a>
+            <a class="mz-social-btn" href="#top" aria-label="X">X</a>
+            <a class="mz-social-btn" href="#top" aria-label="In">in</a>
+            <a class="mz-social-btn" href="#top" aria-label="邮">✉</a>
+          </div>
+        </div>
+
+        <div class="mz-footer-col">
+          <h4>产品核心</h4>
+          <div class="mz-footer-links">
+            <a href="#features">排印手感引擎</a>
+            <a href="#workflow">印前校对流程</a>
+            <a href="#integrations">字体与格式中心</a>
+            <a href="#pricing">团队订阅方案</a>
+          </div>
+        </div>
+
+        <div class="mz-footer-col">
+          <h4>全部页面</h4>
+          <div class="mz-footer-links">
+            <a href="#roles">排印扩展 <span class="mz-new-tag">New</span></a>
+            <a href="#workflow">PDF/X-4 出片标准</a>
+            <a href="#integrations">正版中文字库表</a>
+            <a href="#cta">桌面端下载中心</a>
+          </div>
+        </div>
+
+        <div class="mz-footer-col">
+          <h4>联络与支援</h4>
+          <div class="mz-footer-links">
+            <a href="#cta">上海静安区铜仁路 258 号</a>
+            <a href="#cta">studio@mozhu.press</a>
+            <a href="#cta">印前技术热线 · 7×24</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mz-footer-bottom">
+        <span>© 2026 墨筑排印 MOZHU Press System. 保留所有权利。</span>
+        <span>Built on CJK typographic baseline architecture.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./main.js"></script>
+</body>
+</html>

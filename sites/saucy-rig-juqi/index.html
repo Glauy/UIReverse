@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>橘气冷萃车 ZEST RIG — 城市移动现萃乌龙气泡特调与脆皮华夫车</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S1 + S2 + S3 + S4 Cobalt Framed Block -->
+  <div class="jq-cobalt-wall">
+    <div class="jq-util">
+      <span data-i18n="util_l">● 18小时冷萃茶底 × 当日现切鲜果气泡 · 每日限量出杯</span>
+      <span data-i18n="util_r">提前致电免排队：400-882-0917</span>
+    </div>
+
+    <header class="jq-header">
+      <nav class="jq-nav-links" aria-label="Primary nav">
+        <a href="#menu" data-i18n="nav_menu">今日特调</a>
+        <a href="#find" data-i18n="nav_find">寻车坐标</a>
+        <a href="#areas" data-i18n="nav_areas">出车圈层</a>
+        <a href="#cater" data-i18n="nav_cater">派对包车</a>
+      </nav>
+
+      <a href="#top" class="jq-logo-center">橘气<br />冷萃车</a>
+
+      <div class="jq-nav-right">
+        <span class="jq-nav-phone">400-882-0917</span>
+        <button id="langToggle" class="jq-lang-btn" type="button">EN</button>
+        <button id="orderTopBtn" class="jq-btn-white" type="button" data-i18n="nav_cta">窗口自取预约</button>
+      </div>
+    </header>
+
+    <section class="jq-hero" id="top">
+      <h1 class="jq-hero-stack">
+        <span class="jq-outline-word jq-w1" data-i18n="hw1">现萃。</span>
+        <span class="jq-outline-word jq-w2" data-i18n="hw2">气泡。</span>
+        <span class="jq-w3-wrap">
+          <span class="jq-tilt-pill jq-hpill" data-i18n="hpill">双倍鲜果冷压</span>
+          <span class="jq-outline-word jq-w3" data-i18n="hw3">再续杯。</span>
+        </span>
+      </h1>
+
+      <div class="jq-hero-photo-wrap">
+        <div class="jq-starburst" data-i18n="star1">街头<br />人气王</div>
+        <img class="jq-hero-photo" src="/src/assets/images/juqi_van_hero_1797420876365.jpg" alt="橘气冷萃车钴蓝老爷餐车外景" referrerpolicy="no-referrer" />
+      </div>
+
+      <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;">
+        <a href="#menu" class="jq-btn-dark" data-i18n="hcta1">查看今日特调</a>
+        <a href="#find" class="jq-btn-lime" data-i18n="hcta2">今天车停哪？</a>
+      </div>
+
+      <!-- S3: Bold Sinusoidal Wavy Ribbon TextPath (Zero Unicode Dingbats) -->
+      <div class="jq-wave-sep" aria-hidden="true">
+        <svg viewBox="0 0 1440 156" preserveAspectRatio="none">
+          <defs>
+            <path id="jqWave" d="M-60,86 C260,18 580,140 960,64 C1180,22 1340,94 1520,44" />
+          </defs>
+          <path d="M-60,86 C260,18 580,140 960,64 C1180,22 1340,94 1520,44" fill="none" stroke="#f6efe2" stroke-width="64" />
+          <text dy="7" fill="#12151a" font-weight="900" font-size="19" letter-spacing="2.8">
+            <textPath href="#jqWave" startOffset="0%">
+              <animate attributeName="startOffset" from="-33.33%" to="0%" dur="15s" repeatCount="indefinite" />
+              冷泡清香乌龙 &nbsp;/&nbsp; 红西柚气泡 &nbsp;/&nbsp; 海盐焦糖厚乳 &nbsp;/&nbsp; 脆皮黄油华夫 &nbsp;/&nbsp; 冷泡清香乌龙 &nbsp;/&nbsp; 红西柚气泡 &nbsp;/&nbsp; 海盐焦糖厚乳 &nbsp;/&nbsp; 脆皮黄油华夫 &nbsp;/&nbsp; 冷泡清香乌龙 &nbsp;/&nbsp; 红西柚气泡 &nbsp;/&nbsp; 海盐焦糖厚乳
+            </textPath>
+          </text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- S4: What's Pouring Scallop Menu Quartet -->
+    <section class="jq-wrap" id="menu">
+      <div class="jq-menu-head" data-reveal="up">
+        <div style="position:relative;">
+          <span class="jq-tilt-pill" style="background:var(--bg-chartreuse);color:#12151a;margin-bottom:8px;transform:rotate(-6deg);" data-i18n="menu_tag">口碑必点</span>
+          <h2 class="jq-h2-chunky" data-i18n="menu_h2">今日现萃</h2>
+        </div>
+        <div style="max-width:340px;color:#ffffff;">
+          <p style="margin:0 0 16px;font-size:0.94rem;opacity:0.94;" data-i18n="menu_sub">小菜单精挑 4 款招牌。每天清晨冷萃罐现场封鲜，当日售罄即刻收摊。</p>
+          <button id="fullMenuBtn" class="jq-btn-white" type="button" data-i18n="menu_btn">预约今日打包</button>
+        </div>
+      </div>
+
+      <div class="jq-menu-grid">
+        <article class="jq-scallop-card jq-sc-1" data-reveal="up">
+          <div>
+            <h3 class="jq-card-title" style="color:#f5a93d;" data-i18n="m1_t">西柚乌龙</h3>
+            <div class="jq-dash-frame">
+              <img src="/src/assets/images/juqi_citrus_oolong_1797420875636.jpg" alt="红西柚气泡冷萃乌龙" referrerpolicy="no-referrer" />
+              <span class="jq-price-ticket">¥28</span>
+            </div>
+          </div>
+          <p class="jq-card-desc" data-i18n="m1_d">18小时炭焙冻顶乌龙冷萃底，手压新鲜红西柚果肉加碎冰薄荷叶。</p>
+        </article>
+
+        <article class="jq-scallop-card jq-sc-2" data-reveal="up">
+          <div>
+            <h3 class="jq-card-title" style="color:#ff9c92;" data-i18n="m2_t">青柠芭乐</h3>
+            <div class="jq-dash-frame">
+              <img src="/src/assets/images/juqi_guava_fizz_1797420892767.jpg" alt="青柠红心芭乐气泡冷饮" referrerpolicy="no-referrer" />
+              <span class="jq-price-ticket" style="background:#ffae46;color:#12151a;">¥32</span>
+            </div>
+          </div>
+          <p class="jq-card-desc" data-i18n="m2_d">高香气红心芭乐泥冲入强气泡白毫茉莉茶汤，贴片香水青柠皮。</p>
+        </article>
+
+        <article class="jq-scallop-card jq-sc-3" data-reveal="up">
+          <div>
+            <h3 class="jq-card-title" style="color:#ff9c92;" data-i18n="m3_t">海盐厚乳</h3>
+            <div class="jq-dash-frame">
+              <img src="/src/assets/images/juqi_sea_salt_latte_1797420896678.jpg" alt="烤大麦海盐芝士冷萃" referrerpolicy="no-referrer" />
+              <span class="jq-price-ticket" style="background:#f6efe2;color:#12151a;">¥26</span>
+            </div>
+          </div>
+          <p class="jq-card-desc" data-i18n="m3_d">低温慢萃乌龙燕麦奶盖层，撒现烤炙糖脆碎与法国海盐粒。</p>
+        </article>
+
+        <article class="jq-scallop-card jq-sc-4" data-reveal="up">
+          <div>
+            <h3 class="jq-card-title" style="color:#ffffff;" data-i18n="m4_t">焦糖华夫</h3>
+            <div class="jq-dash-frame">
+              <img src="/src/assets/images/juqi_waffle_cone_1797420894319.jpg" alt="现烤橙花脆皮气泡华夫" referrerpolicy="no-referrer" />
+              <span class="jq-price-ticket" style="background:#ff4b2b;color:#fff;">¥22</span>
+            </div>
+          </div>
+          <p class="jq-card-desc" data-i18n="m4_d">法国发酵黄油现烤六角气泡华夫，淋百花蜂蜜与鲜刨柑橘皮屑。</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- S5: Obsidian Schedule Ticket Block -->
+  <section class="jq-block jq-schedule" id="find">
+    <div class="jq-wrap jq-sched-grid">
+      <div>
+        <span class="jq-tilt-pill" style="background:var(--bg-emerald);color:#fff;margin-bottom:10px;transform:rotate(-8deg);" data-i18n="sch_tag">本周巡游</span>
+        <h2 class="jq-h2-chunky" style="color:var(--bg-chartreuse);margin-bottom:16px;" data-i18n="sch_h2">追踪今日坐标</h2>
+        <p style="font-size:0.9rem;opacity:0.8;margin:0;line-height:1.6;" data-i18n="sch_sub">每天早上八点半确认车位停靠地标。如遇雷雨移至廊下点位，点击右侧排班条可预览定位详情。</p>
+        <div class="jq-hotline-card">
+          <div style="font-size:0.72rem;font-weight:800;opacity:0.72;margin-bottom:4px;" data-i18n="hotline_lbl">餐车移动调度专线</div>
+          <strong style="font-size:1.55rem;font-weight:900;">400-882-0917</strong>
+        </div>
+        <p id="schedNote" style="margin:24px 0 0;font-size:0.84rem;color:var(--bg-chartreuse);font-weight:700;">✓ 当前激活：今日停靠西岸滨江滑板广场西侧树荫</p>
+      </div>
+
+      <div class="jq-ticket-rows" id="ticketRows">
+        <button class="jq-ticket-row is-active" type="button" data-note="今日停靠：徐汇西岸滑板广场西侧木栈道（出地铁步行4分钟）">
+          <div class="jq-ticket-day" data-i18n="d0">今天</div>
+          <div><strong style="display:block;font-size:1.05rem;">西岸滑板广场</strong><small style="opacity:0.78;">龙腾大道 2800 号林荫口</small></div>
+          <span class="jq-hours-pill">11:00–22:00</span>
+        </button>
+        <button class="jq-ticket-row" type="button" data-note="周四驻点：安福路话剧中心转角广场（近武康路口）">
+          <div class="jq-ticket-day" data-i18n="d1">周四</div>
+          <div><strong style="display:block;font-size:1.05rem;">安福路转角口</strong><small style="opacity:0.78;">安福路 288 号梧桐树下</small></div>
+          <span class="jq-hours-pill">11:00–21:00</span>
+        </button>
+        <button class="jq-ticket-row" type="button" data-note="周五夜市：大宁公园北门草坪夜市（现场备双倍冷萃罐）">
+          <div class="jq-ticket-day" data-i18n="d2">周五</div>
+          <div><strong style="display:block;font-size:1.05rem;">北门林下夜市</strong><small style="opacity:0.78;">大宁郁金香园北广场</small></div>
+          <span class="jq-hours-pill">17:00–01:00</span>
+        </button>
+        <button class="jq-ticket-row" type="button" data-note="周六市集：愚园路百货公司后院设计周市集">
+          <div class="jq-ticket-day" data-i18n="d3">周六</div>
+          <div><strong style="display:block;font-size:1.05rem;">愚园路市集</strong><small style="opacity:0.78;">愚园路 1107 号院内</small></div>
+          <span class="jq-hours-pill">10:00–16:00</span>
+        </button>
+        <button class="jq-ticket-row" type="button" data-note="周日悠闲场：世纪公园镜天湖东侧骑行驿站">
+          <div class="jq-ticket-day" data-i18n="d4">周日</div>
+          <div><strong style="display:block;font-size:1.05rem;">镜天湖驿站</strong><small style="opacity:0.78;">锦绣路 1001 号草坪区</small></div>
+          <span class="jq-hours-pill">11:00–18:00</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6: Full-Bleed Atmospheric Interlude w/ Dual-Group Continuous Horizontal Marquee -->
+  <section class="jq-block jq-interlude">
+    <img src="/src/assets/images/juqi_drinks_quartet_1797420876829.jpg" alt="街头桌面派对特调现场" referrerpolicy="no-referrer" />
+    <div class="jq-interlude-overlay">
+      <div class="jq-interlude-track">
+        <div class="jq-interlude-group">
+          <h2 class="jq-interlude-words" data-i18n="inter_h2">冰块咔哒作响才对味。</h2>
+          <div class="jq-interlude-seal" data-i18n="inter_seal">吸管餐巾<br />管够*</div>
+          <h2 class="jq-interlude-words" aria-hidden="true">冰块咔哒作响才对味。</h2>
+          <div class="jq-interlude-seal" aria-hidden="true">吸管餐巾<br />管够*</div>
+        </div>
+        <div class="jq-interlude-group" aria-hidden="true">
+          <h2 class="jq-interlude-words">冰块咔哒作响才对味。</h2>
+          <div class="jq-interlude-seal">吸管餐巾<br />管够*</div>
+          <h2 class="jq-interlude-words">冰块咔哒作响才对味。</h2>
+          <div class="jq-interlude-seal">吸管餐巾<br />管够*</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7: Cream Service Areas Bento (Deep Tonal Cards) -->
+  <section class="jq-block jq-areas" id="areas">
+    <div class="jq-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;">
+        <div>
+          <span class="jq-tilt-pill" style="background:var(--bg-lilac);color:#fff;margin-bottom:8px;" data-i18n="area_tag">开进你的街区</span>
+          <h2 class="jq-h2-chunky" style="color:#ff5b36;" data-i18n="area_h2">驻点服务圈层</h2>
+        </div>
+        <p style="max-width:340px;margin:0;font-size:0.9rem;color:var(--ink-muted);line-height:1.6;" data-i18n="area_sub">公司茶歇、户外草坪婚礼及独立书店周年快闪，市中心 35 公里内均支持开入直供，核心圈免收跨区调度费。</p>
+      </div>
+
+      <div class="jq-zones-grid">
+        <div class="jq-zone-box jq-zone-1" data-reveal="up">
+          <div style="text-align:center;">
+            <h3 class="jq-zone-title" data-i18n="z1_t">核心城央圈</h3>
+            <span style="font-size:0.86rem;opacity:0.86;font-weight:700;color:#fff;">0–10 km · 免调度费</span>
+          </div>
+          <div class="jq-tumbled-tags">
+            <span class="jq-tumble-pill jq-stamp" style="background:#f6efe2;color:#12151a;transform:rotate(-6deg) translateY(3px);">安福路</span>
+            <span class="jq-tumble-pill" style="background:#ffffff;color:#12151a;transform:rotate(5deg) translateY(-6px);">西岸梦中心</span>
+            <span class="jq-tumble-pill jq-stamp" style="background:var(--bg-chartreuse);color:#12151a;transform:rotate(-4deg) translateY(4px);">新天地广场</span>
+            <span class="jq-tumble-pill" style="background:var(--bg-apricot);color:#12151a;transform:rotate(5deg) translateY(-2px);">愚园路</span>
+            <span class="jq-tumble-pill" style="background:#69493f;color:#ffffff;transform:rotate(-7deg) translateY(4px);">武康路</span>
+          </div>
+        </div>
+
+        <div class="jq-zone-box jq-zone-2" data-reveal="up">
+          <div style="text-align:center;">
+            <h3 class="jq-zone-title" data-i18n="z2_t">文创活力圈</h3>
+            <span style="font-size:0.86rem;opacity:0.86;font-weight:700;color:#fff;">10–20 km · 高频市集带</span>
+          </div>
+          <div class="jq-tumbled-tags">
+            <span class="jq-tumble-pill jq-stamp" style="background:var(--bg-chartreuse);color:#12151a;transform:rotate(8deg) translateY(-10px);">前滩太古里</span>
+            <span class="jq-tumble-pill" style="background:#ffffff;color:#12151a;transform:rotate(-7deg) translateY(4px);">大宁郁金香园</span>
+            <span class="jq-tumble-pill jq-stamp" style="background:#ff4b2b;color:#fff;transform:rotate(6deg) translateY(-16px);">上生新所</span>
+            <span class="jq-tumble-pill" style="background:var(--bg-emerald);color:#fff;transform:rotate(-9deg) translateY(8px);">江湾体育场</span>
+            <span class="jq-tumble-pill" style="background:#f6efe2;color:#12151a;transform:rotate(4deg) translateY(2px);">龙华会</span>
+          </div>
+        </div>
+
+        <div class="jq-zone-box jq-zone-3" data-reveal="up">
+          <div style="text-align:center;">
+            <h3 class="jq-zone-title" style="color:#12151a;" data-i18n="z3_t">近郊音乐节带</h3>
+            <span style="font-size:0.86rem;opacity:0.82;font-weight:700;color:#12151a;">20–35 km · 露营/婚礼专场</span>
+          </div>
+          <div class="jq-tumbled-tags">
+            <span class="jq-tumble-pill" style="background:#ffffff;color:#12151a;transform:rotate(-7deg) translateY(6px);">蟠龙天地</span>
+            <span class="jq-tumble-pill jq-stamp" style="background:var(--bg-cobalt);color:#fff;transform:rotate(9deg) translateY(-14px);">佘山露营基地</span>
+            <span class="jq-tumble-pill jq-stamp" style="background:var(--bg-emerald);color:#fff;transform:rotate(-6deg) translateY(8px);">滴水湖草坪</span>
+            <span class="jq-tumble-pill" style="background:#f6efe2;color:#12151a;transform:rotate(11deg) translateY(-4px);">广富林公园</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="jq-black-ribbon" data-reveal="up">
+        <strong style="font-size:0.96rem;" data-i18n="rib_txt">你的场地没出现在清单上？周末依然可以顺路开进园里。</strong>
+        <button id="askAreaBtn" class="jq-btn-white" style="background:#ff4b2b;color:#fff;" type="button" data-i18n="rib_btn">400-882-0917 咨询档期</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8 + S9 Cobalt Catering & Reviews Block -->
+  <div class="jq-cobalt-wall">
+    <section class="jq-cater" id="cater">
+      <div class="jq-wrap jq-cater-grid">
+        <div style="position:relative;" data-reveal="left">
+          <img style="border-radius:26px;transform:rotate(-2deg);box-shadow:0 18px 42px rgba(0,0,0,0.28);" src="/src/assets/images/juqi_van_hero_1797420876365.jpg" alt="户外包车派对冷萃车实景" referrerpolicy="no-referrer" />
+          <div class="jq-starburst" style="top:auto;bottom:-24px;right:auto;left:-14px;" data-i18n="star2">400+ 场<br />派对完售</div>
+        </div>
+        <div data-reveal="right">
+          <span class="jq-tilt-pill" style="background:var(--bg-lilac);color:#fff;margin-bottom:10px;" data-i18n="cat_tag">包车与团建定制</span>
+          <h2 class="jq-h2-chunky" style="color:var(--bg-chartreuse);margin-bottom:18px;" data-i18n="cat_h2">把冷萃车开进你的派对</h2>
+          <p style="font-size:0.96rem;opacity:0.94;margin:0 0 26px;line-height:1.6;" data-i18n="cat_sub">婚礼迎宾、新品发布或公司园区午后能量站。整车开进直供现压冷萃与现烤华夫，无需外接复杂水电。</p>
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+            <button id="caterBtn" class="jq-btn-dark" type="button" data-i18n="cat_cta">获取包车方案</button>
+            <strong style="font-size:0.92rem;text-decoration:underline;text-underline-offset:4px;">或直拨 400-882-0917</strong>
+          </div>
+          <div class="jq-cater-kpis">
+            <div class="jq-kpi-stub jq-kpi-cream" style="transform:rotate(-2deg);"><strong>50杯+</strong><span data-i18n="ck1">整车起订门槛</span></div>
+            <div class="jq-kpi-stub jq-kpi-amber" style="transform:rotate(2deg);"><strong>¥35起</strong><span data-i18n="ck2">人均特调+小食</span></div>
+            <div class="jq-kpi-stub jq-kpi-white" style="transform:rotate(-1.5deg);"><strong>2 周前</strong><span data-i18n="ck3">建议锁车档期</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="jq-reviews">
+      <div class="jq-wrap">
+        <div style="text-align:center;">
+          <span class="jq-tilt-pill" style="background:var(--bg-lilac);color:#fff;margin-bottom:10px;" data-i18n="rev_tag">街头口碑实录</span>
+          <h2 class="jq-h2-chunky" style="color:var(--bg-cream);" data-i18n="rev_h2">喝过的人都在自发安利</h2>
+        </div>
+
+        <div class="jq-rev-grid">
+          <article class="jq-scallop-card jq-sc-2">
+            <div>
+              <div class="jq-stars-row" aria-label="5 stars">
+                <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.5 14,11.8 15.6,18 10,14.6 4.4,18 6,11.8 1,7.5 7.4,7" fill="#f3ae3b"/></svg>
+                <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.5 14,11.8 15.6,18 10,14.6 4.4,18 6,11.8 1,7.5 7.4,7" fill="#f3ae3b"/></svg>
+                <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.5 14,11.8 15.6,18 10,14.6 4.4,18 6,11.8 1,7.5 7.4,7" fill="#f3ae3b"/></svg>
+                <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.5 14,11.8 15.6,18 10,14.6 4.4,18 6,11.8 1,7.5 7.4,7" fill="#f3ae3b"/></svg>
+                <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.5 14,11.8 15.6,18 10,14.6 4.4,18 6,11.8 1,7.5 7.4,7" fill="#f3ae3b"/></svg>
+              </div>
+              <p style="font-size:0.92rem;margin:0 0 24px;line-height:1.6;" data-i18n="r1_t">“每周追着他们微博和排班表去西岸买红西柚冷萃，冰镇乌龙气泡配黄油华夫太解暑了！”</p>
+            </div>
+            <div class="jq-rev-author">
+              <img src="/src/assets/images/juqi_citrus_oolong_1797420875636.jpg" alt="" referrerpolicy="no-referrer" />
+              <span>陈语汐 · 滑板公园常客</span>
+            </div>
+          </article>
+
+          <article class="jq-scallop-card jq-sc-3">
+            <div>
+              <div class="jq-stars-row" aria-label="5 stars">
+                <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.5 14,11.8 15.6,18 10,14.6 4.4,18 6,11.8 1,7.5 7.4,7" fill="#f3ae3b"/></svg>
+                <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.5 14,11.8 15.6,18 10,14.6 4.4,18 6,11.8 1,7.5 7.4,7" fill="#f3ae3b"/></svg>
+                <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.5 14,11.8 15.6,18 10,14.6 4.4,18 6,11.8 1,7.5 7.4,7" fill="#f3ae3b"/></svg>
+                <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.5 14,11.8 15.6,18 10,14.6 4.4,18 6,11.8 1,7.5 7.4,7" fill="#f3ae3b"/></svg>
+                <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.5 14,11.8 15.6,18 10,14.6 4.4,18 6,11.8 1,7.5 7.4,7" fill="#f3ae3b"/></svg>
+              </div>
+              <p style="font-size:0.92rem;margin:0 0 24px;line-height:1.6;" data-i18n="r2_t">“森林草坪婚礼请来整辆橘气车停在主仪式草地旁，宾客排队拍照喝光两桶海盐厚乳，零冷场。”</p>
+            </div>
+            <div class="jq-rev-author">
+              <img src="/src/assets/images/juqi_sea_salt_latte_1797420896678.jpg" alt="" referrerpolicy="no-referrer" />
+              <span>林知远 · 草坪婚礼新人</span>
+            </div>
+          </article>
+
+          <article class="jq-scallop-card" style="--card-bg:#12151a;background:#12151a;color:#fff;">
+            <div>
+              <div class="jq-stars-row" aria-label="5 stars">
+                <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.5 14,11.8 15.6,18 10,14.6 4.4,18 6,11.8 1,7.5 7.4,7" fill="#f3ae3b"/></svg>
+                <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.5 14,11.8 15.6,18 10,14.6 4.4,18 6,11.8 1,7.5 7.4,7" fill="#f3ae3b"/></svg>
+                <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.5 14,11.8 15.6,18 10,14.6 4.4,18 6,11.8 1,7.5 7.4,7" fill="#f3ae3b"/></svg>
+                <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.5 14,11.8 15.6,18 10,14.6 4.4,18 6,11.8 1,7.5 7.4,7" fill="#f3ae3b"/></svg>
+                <svg viewBox="0 0 20 20"><polygon points="10,1 12.6,7 19,7.5 14,11.8 15.6,18 10,14.6 4.4,18 6,11.8 1,7.5 7.4,7" fill="#f3ae3b"/></svg>
+              </div>
+              <p style="font-size:0.92rem;margin:0 0 24px;line-height:1.6;" data-i18n="r3_t">“公司秋季市集邀他们连驻三天，钴蓝小车出片率百分百，同事一致投票明年继续返场。”</p>
+            </div>
+            <div class="jq-rev-author">
+              <img src="/src/assets/images/juqi_guava_fizz_1797420892767.jpg" alt="" referrerpolicy="no-referrer" />
+              <span>周婉清 · 园区文化行政</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Continuous Dual-Group Horizontal Food Photo Marquee (Live Motion!) -->
+  <div class="jq-photo-marquee-wrap">
+    <div class="jq-photo-marquee-track">
+      <div class="jq-photo-group">
+        <img src="/src/assets/images/juqi_citrus_oolong_1797420875636.jpg" alt="红西柚气泡乌龙" referrerpolicy="no-referrer" />
+        <img src="/src/assets/images/juqi_guava_fizz_1797420892767.jpg" alt="青柠红心芭乐" referrerpolicy="no-referrer" />
+        <img src="/src/assets/images/juqi_sea_salt_latte_1797420896678.jpg" alt="海盐焦糖厚乳冷萃" referrerpolicy="no-referrer" />
+        <img src="/src/assets/images/juqi_waffle_cone_1797420894319.jpg" alt="焦糖橙花脆皮华夫" referrerpolicy="no-referrer" />
+      </div>
+      <div class="jq-photo-group" aria-hidden="true">
+        <img src="/src/assets/images/juqi_citrus_oolong_1797420875636.jpg" alt="" referrerpolicy="no-referrer" />
+        <img src="/src/assets/images/juqi_guava_fizz_1797420892767.jpg" alt="" referrerpolicy="no-referrer" />
+        <img src="/src/assets/images/juqi_sea_salt_latte_1797420896678.jpg" alt="" referrerpolicy="no-referrer" />
+        <img src="/src/assets/images/juqi_waffle_cone_1797420894319.jpg" alt="" referrerpolicy="no-referrer" />
+      </div>
+    </div>
+  </div>
+
+  <!-- S10: Obsidian Footer + Giant Wordmark + Emerald Seal Bar -->
+  <footer class="jq-footer">
+    <div class="jq-wrap jq-footer-top">
+      <div>
+        <h3 style="margin:0 0 8px;font-size:1.85rem;font-weight:900;color:var(--bg-apricot);" data-i18n="ft_h3">嘴巴开始馋了吗？</h3>
+        <p style="margin:0 0 18px;font-size:0.86rem;opacity:0.78;" data-i18n="ft_p">提前十分钟窗口电话预下单，路过餐车免排队直接取杯。</p>
+        <button id="footerOrderBtn" class="jq-btn-white" style="background:#ff4b2b;color:#fff;" type="button">400-882-0917</button>
+      </div>
+      <div>
+        <strong style="display:block;color:var(--bg-apricot);margin-bottom:10px;font-size:0.9rem;" data-i18n="ft_c1">探索板块</strong>
+        <div style="display:grid;gap:8px;font-size:0.84rem;opacity:0.82;">
+          <a href="#menu">今日特调</a>
+          <a href="#find">寻车坐标</a>
+          <a href="#areas">驻点范围</a>
+          <a href="#cater">派对包车</a>
+        </div>
+      </div>
+      <div>
+        <strong style="display:block;color:var(--bg-apricot);margin-bottom:10px;font-size:0.9rem;" data-i18n="ft_c2">日常营业时段</strong>
+        <div style="display:grid;gap:8px;font-size:0.84rem;opacity:0.82;">
+          <span>周一至周四 · 11:00–21:00</span>
+          <span>周五夜市 · 17:00–01:00</span>
+          <span>周六日 · 10:00–18:00</span>
+        </div>
+      </div>
+      <div>
+        <strong style="display:block;color:var(--bg-apricot);margin-bottom:10px;font-size:0.9rem;" data-i18n="ft_c3">车库联络处</strong>
+        <div style="display:grid;gap:8px;font-size:0.84rem;opacity:0.82;">
+          <span>hello@juqi-rig.cn</span>
+          <span>中央茶坊：徐汇龙耀路 92 号</span>
+          <span>小红书 @橘气冷萃车</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="jq-giant-word">ZEST RIG</div>
+
+    <div class="jq-emerald-bar">
+      <span>© 2026 橘气冷萃车 Zest Rig · 全程独立冷链现萃</span>
+      <div class="jq-seals">
+        <div class="jq-foil-seal">A级卫生<br />冷饮准营</div>
+        <div class="jq-foil-seal">移动快闪<br />特许牌照</div>
+      </div>
+      <span>城市驻点 · 隐私协议</span>
+    </div>
+  </footer>
+
+  <!-- Interactive Pickup & Catering Quote Modal -->
+  <div id="jqModal" class="jq-modal-bg" role="dialog" aria-modal="true">
+    <div class="jq-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h3 id="jqModalTitle" style="margin:0;font-size:1.3rem;font-weight:900;">窗口自取预点</h3>
+        <button id="jqClose" class="jq-btn-dark" style="padding:6px 12px;" type="button">×</button>
+      </div>
+      <form id="jqForm" style="display:grid;gap:12px;">
+        <input id="jqName" type="text" required placeholder="取餐人称呼 / 尾号" style="padding:11px 14px;border:2px solid #12151a;border-radius:10px;" />
+        <select style="padding:11px 14px;border:2px solid #12151a;border-radius:10px;background:#fff;">
+          <option>西柚冷萃乌龙 × 1 (¥28)</option>
+          <option>青柠红心芭乐 × 1 (¥32)</option>
+          <option>烤大麦海盐厚乳 × 1 (¥26)</option>
+          <option>50杯+ 企业/婚礼派对包车报价</option>
+        </select>
+        <input type="tel" required placeholder="手机号接收出杯叫号提醒" style="padding:11px 14px;border:2px solid #12151a;border-radius:10px;" />
+        <button type="submit" class="jq-btn-lime">立即锁定出杯</button>
+      </form>
+      <p id="jqDone" style="margin:12px 0 0;font-weight:800;font-size:0.86rem;color:var(--bg-emerald);"></p>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计点 · 抹茶网格首屏 + 圆拱人像、环绕气泡与波浪字桥</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700;900&family=Noto+Serif+SC:wght@900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Noto Sans SC", sans-serif; color: #1a1915; background: #faf3e8; }
+    .hero {
+      background-color: #c9e47c;
+      background-image: linear-gradient(rgba(26,25,21,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(26,25,21,0.08) 1px, transparent 1px);
+      background-size: 44px 44px;
+      padding: 22px 24px 72px;
+      overflow: hidden;
+    }
+    .nav {
+      max-width: 820px; margin: 0 auto 24px; background: #fff; border: 2px solid #1a1915;
+      box-shadow: 0 3px 0 #1a1915; border-radius: 999px; padding: 8px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .big-word {
+      text-align: center; font-weight: 900; font-size: clamp(4.8rem, 18vw, 11rem);
+      line-height: 0.85; letter-spacing: -0.05em; margin-bottom: -44px; user-select: none;
+    }
+    .stage { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 1fr 290px 1fr; gap: 20px; align-items: end; }
+    .arch-wrap { position: relative; }
+    .arch {
+      width: 100%; aspect-ratio: 3/3.8; border-radius: 170px 170px 24px 24px;
+      border: 2px solid #1a1915; box-shadow: 0 5px 0 #1a1915; overflow: hidden; background: #4aa1df; position: relative;
+    }
+    .arch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ribbon {
+      position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%) rotate(-5deg);
+      background: #e65d35; color: #c9e47c; font-family: "Noto Serif SC", serif; font-weight: 900; font-size: 1.25rem;
+      padding: 4px 16px; border: 2px solid #1a1915; border-radius: 10px; white-space: nowrap;
+    }
+    .pill {
+      position: absolute; border: 2px solid #1a1915; box-shadow: 0 3px 0 #1a1915;
+      border-radius: 999px; padding: 6px 12px; font-size: 0.78rem; font-weight: 800; cursor: pointer; transition: transform 0.2s;
+    }
+    .pill:hover { transform: scale(1.08) rotate(0deg) !important; }
+    .pa { top: 44px; left: -24px; background: #f3ae3b; transform: rotate(-10deg); }
+    .pb { bottom: 48px; left: -30px; background: #279c73; color: #fff; transform: rotate(8deg); }
+    .pc { top: 28px; right: -26px; background: #f4b7c7; transform: rotate(9deg); }
+    .btn {
+      display: inline-block; border: 2px solid #1a1915; box-shadow: 0 3px 0 #1a1915; background: #e65d35;
+      color: #fff; padding: 11px 22px; border-radius: 999px; font-weight: 800; text-decoration: none; cursor: pointer;
+    }
+    .wave { margin-top: -42px; background: linear-gradient(to bottom, transparent 48%, #faf3e8 49%); }
+    svg { width: 100%; height: 92px; display: block; }
+    @media (max-width: 780px) { .stage { grid-template-columns: 1fr; } .pill { display: none; } .big-word { margin-bottom: -14px; } }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="nav">
+      <strong>@yeshi.camp</strong>
+      <span id="orbitStatus" style="font-size:0.82rem;font-weight:700;color:#e65d35;">点按人像旁倾斜贴纸检验数据</span>
+    </div>
+    <div class="big-word">开摊</div>
+    <div class="stage">
+      <div>
+        <p style="font-weight:700;font-size:0.96rem;margin:0 0 16px;">把城市市集 2 米摊位重塑成排长队的复合体验磁极。</p>
+        <button id="toggleGridBtn" class="btn" type="button">切换网格密度</button>
+      </div>
+      <div class="arch-wrap">
+        <button class="pill pa" data-note="单场平均微信进群加粉 38%">单场复购 +38%</button>
+        <button class="pill pb" data-note="20cm 立体高差让视线停顿翻倍">陈列动线</button>
+        <button class="pill pc" data-note="小红书摊位自然拍照打卡破 18 万">+18万 曝光</button>
+        <div class="arch">
+          <img src="/src/assets/images/yeshi_curator_hero_1797420875791.jpg" alt="主理人圆拱人像" referrerpolicy="no-referrer" />
+          <div class="ribbon">出摊即爆单</div>
+        </div>
+      </div>
+      <div style="text-align:right;font-size:0.84rem;font-weight:700;">已陪伴 1,400+ 主理人<br />落地 42 城市集</div>
+    </div>
+  </section>
+  <div class="wave">
+    <svg viewBox="0 0 1200 100" preserveAspectRatio="none">
+      <path id="wp" d="M-40,52 C280,10 580,92 920,44 C1080,22 1180,68 1260,40" fill="none" stroke="#1a1915" stroke-width="38" />
+      <text dy="5" fill="#fff" font-size="14" font-weight="800" letter-spacing="2">
+        <textPath href="#wp" startOffset="0%">
+          <animate attributeName="startOffset" from="-25%" to="0%" dur="12s" repeatCount="indefinite" />
+          陈列动线 ★ 试吃留资 ★ 定价梯度 ★ 私域返场 ★ 陈列动线 ★ 试吃留资 ★ 定价梯度
+        </textPath>
+      </text>
+    </svg>
+  </div>
+  <script>
+    const hero = document.querySelector(".hero");
+    let tight = false;
+    document.getElementById("toggleGridBtn").addEventListener("click", () => {
+      tight = !tight;
+      hero.style.backgroundSize = tight ? "24px 24px" : "44px 44px";
+    });
+    document.querySelectorAll(".pill").forEach((p) => {
+      p.addEventListener("click", () => {
+        document.getElementById("orbitStatus").textContent = "✓ " + p.dataset.note;
+      });
+    });
+  </script>
+</body>
+</html>

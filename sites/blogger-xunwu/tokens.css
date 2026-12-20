@@ -1,0 +1,27 @@
+:root {
+  --xw-paper: #ffffff;
+  --xw-surface: #fafafa;
+  --xw-ink: #18181a;
+  --xw-ink-soft: #4e4e56;
+  --xw-ink-muted: #7b7b85;
+  --xw-hairline: #eaeaea;
+
+  /* Aurora Ambient Edge Washes */
+  --xw-aurora-peach: #fbe1da;
+  --xw-aurora-rose: #f6c9e5;
+  --xw-aurora-violet: #d8d5fb;
+  --xw-aurora-sky: #cfe4fb;
+
+  /* Typography */
+  --xw-font-serif: "Instrument Serif", "Noto Serif SC", "Songti SC", Georgia, serif;
+  --xw-font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii & Shadows */
+  --xw-radius-card: 16px;
+  --xw-radius-banner: 22px;
+  --xw-radius-pill: 999px;
+  --xw-shadow-card: 0 12px 32px rgba(24, 24, 26, 0.06);
+  --xw-shadow-drawer: 0 24px 64px rgba(18, 18, 24, 0.16);
+
+  --xw-max-width: 1180px;
+}

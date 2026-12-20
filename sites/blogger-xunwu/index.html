@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>巡物志 XUNWU — 城市风物、地方手艺与慢行田野长文别册</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S1 + S2: Top Edge Aurora Framing + Atmospheric Pale-Wash Editorial Hero -->
+  <div class="xw-top-stage" id="top">
+    <div class="xw-top-aurora" aria-hidden="true"></div>
+
+    <header class="xw-header">
+      <div class="xw-shell xw-header-row">
+        <a href="#top" class="xw-brand">
+          <span data-i18n="brand">巡物志</span>
+          <span class="xw-brand-sub">XUNWU</span>
+        </a>
+
+        <nav class="xw-nav" aria-label="Primary Navigation">
+          <a href="#top" class="is-active" data-i18n="nav_home">首页</a>
+          <a href="#featured" data-i18n="nav_columns">特稿</a>
+          <a href="#topics" data-i18n="nav_topics">主题</a>
+          <a href="#archive" data-i18n="nav_archive">别册</a>
+          <a href="#newsletter" data-i18n="nav_about">关于</a>
+        </nav>
+
+        <div class="xw-header-actions">
+          <button id="openSearchBtn" class="xw-icon-btn" type="button" aria-label="站内检索">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </button>
+          <button id="langToggle" class="xw-lang-btn" type="button">EN</button>
+          <a href="#newsletter" class="xw-pill-cta" data-i18n="nav_subscribe">订阅期刊</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="xw-hero">
+      <div class="xw-shell">
+        <div class="xw-hero-wash">
+          <div class="xw-hero-wash-media" aria-hidden="true">
+            <img src="/src/assets/images/xunwu_hero_mist_1797174472449.jpg" alt="" referrerpolicy="no-referrer" />
+          </div>
+          <div class="xw-hero-content">
+            <h1 data-i18n="hero_title">记录器物、街巷与时间的慢行长文刊</h1>
+            <p data-i18n="hero_desc">每月刊发地方手艺田野调查、独立书店对谈与深夜声音纪实，在信息洪流中留出一块安静耐读的纸上留白。</p>
+            <a href="#featured" class="xw-pill-cta" data-i18n="hero_cta">开始阅读本期</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- S3: 4 Tall 2:3 Portrait Featured Stories -->
+  <section class="xw-section" id="featured">
+    <div class="xw-shell">
+      <h2 class="xw-section-title-center" data-i18n="sec_featured">本期重磅特稿</h2>
+      <div class="xw-featured-grid">
+        <article class="xw-portrait-card" data-article-id="woodblock" tabindex="0">
+          <img src="/src/assets/images/xunwu_craft_portrait_1797174472897.jpg" alt="苏州雕版匠人手记" referrerpolicy="no-referrer" />
+          <div class="xw-portrait-scrim">
+            <span class="xw-pill-badge" data-i18n="tag_craft">造物田野</span>
+            <div class="xw-portrait-meta">
+              <h3 data-i18n="feat_1_title">一块梨木雕版与四十道构树皮抄纸工序</h3>
+              <span data-i18n="feat_1_by">文 · 沈知微</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="xw-portrait-card" data-article-id="vinyl" tabindex="0">
+          <img src="/src/assets/images/xunwu_vinyl_listening_1797174490414.jpg" alt="杭州深夜电子管听音室" referrerpolicy="no-referrer" />
+          <div class="xw-portrait-scrim">
+            <span class="xw-pill-badge" data-i18n="tag_sound">夜读声景</span>
+            <div class="xw-portrait-meta">
+              <h3 data-i18n="feat_2_title">运河边的电子管温暖：零点后的十二张开盘带</h3>
+              <span data-i18n="feat_2_by">文 · 许南风</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="xw-portrait-card" data-article-id="glaze" tabindex="0">
+          <img src="/src/assets/images/xunwu_clay_glaze_1797174519862.jpg" alt="景德镇矿物釉试片" referrerpolicy="no-referrer" />
+          <div class="xw-portrait-scrim">
+            <span class="xw-pill-badge" data-i18n="tag_kiln">窑火考</span>
+            <div class="xw-portrait-meta">
+              <h3 data-i18n="feat_3_title">松灰与孔雀石：六组山矿釉色里的宋瓷余韵</h3>
+              <span data-i18n="feat_3_by">文 · 陆青岩</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="xw-portrait-card" data-article-id="alley" tabindex="0">
+          <img src="/src/assets/images/xunwu_night_ramen_1797174507686.jpg" alt="成都雨夜六座老面馆" referrerpolicy="no-referrer" />
+          <div class="xw-portrait-scrim">
+            <span class="xw-pill-badge" data-i18n="tag_city">巷陌食记</span>
+            <div class="xw-portrait-meta">
+              <h3 data-i18n="feat_4_title">雨落玉林竹巷：只有六张高脚凳的宵夜灯火</h3>
+              <span data-i18n="feat_4_by">文 · 顾小安</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4: 5 Circular Topic Medallions -->
+  <section class="xw-section" id="topics">
+    <div class="xw-shell">
+      <h2 class="xw-section-title-center" data-i18n="sec_topics">热门专栏主题</h2>
+      <div class="xw-topics-row">
+        <button class="xw-topic-medallion" type="button" data-topic="craft">
+          <img src="/src/assets/images/xunwu_craft_portrait_1797174472897.jpg" alt="器物" referrerpolicy="no-referrer" />
+          <span class="xw-topic-overlay">
+            <strong data-i18n="top_1_title">器物</strong>
+            <small data-i18n="top_1_count">18 篇</small>
+          </span>
+        </button>
+        <button class="xw-topic-medallion" type="button" data-topic="fieldwork">
+          <img src="/src/assets/images/xunwu_fieldwork_tea_1797174472901.jpg" alt="山野" referrerpolicy="no-referrer" />
+          <span class="xw-topic-overlay">
+            <strong data-i18n="top_2_title">山野</strong>
+            <small data-i18n="top_2_count">14 篇</small>
+          </span>
+        </button>
+        <button class="xw-topic-medallion" type="button" data-topic="space">
+          <img src="/src/assets/images/xunwu_architecture_hall_1797174472959.jpg" alt="阅读空间" referrerpolicy="no-referrer" />
+          <span class="xw-topic-overlay">
+            <strong data-i18n="top_3_title">书店</strong>
+            <small data-i18n="top_3_count">11 篇</small>
+          </span>
+        </button>
+        <button class="xw-topic-medallion" type="button" data-topic="sound">
+          <img src="/src/assets/images/xunwu_vinyl_listening_1797174490414.jpg" alt="夜读声景" referrerpolicy="no-referrer" />
+          <span class="xw-topic-overlay">
+            <strong data-i18n="top_4_title">声景</strong>
+            <small data-i18n="top_4_count">9 篇</small>
+          </span>
+        </button>
+        <button class="xw-topic-medallion" type="button" data-topic="city">
+          <img src="/src/assets/images/xunwu_night_ramen_1797174507686.jpg" alt="巷陌食记" referrerpolicy="no-referrer" />
+          <span class="xw-topic-overlay">
+            <strong data-i18n="top_5_title">巷陌</strong>
+            <small data-i18n="top_5_count">16 篇</small>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: Asymmetric Recent Archive Grid (Row1: 3 | Row2: 2fr Gradient + 1fr | Row3: 3) -->
+  <section class="xw-section" id="archive">
+    <div class="xw-shell">
+      <div class="xw-section-split-head">
+        <h2 data-i18n="sec_recent">近期刊登目录</h2>
+        <button id="resetTopicBtn" class="xw-pill-cta" type="button" data-i18n="btn_view_all">查看全部归档</button>
+      </div>
+
+      <div id="filterStatus" class="xw-filter-status">
+        <span id="filterStatusText"></span>
+        <button id="clearFilterChip" class="xw-reset-chip" type="button" data-i18n="clear_filter">显示全部</button>
+      </div>
+
+      <div class="xw-archive-grid" id="archiveGrid">
+        <!-- Row 1 (3 standard clean cards) -->
+        <article class="xw-essay-card" data-cat="space" data-article-id="bookstore">
+          <div class="xw-essay-media">
+            <span class="xw-pill-badge xw-essay-badge-float" data-i18n="cat_space">空间与书</span>
+            <img src="/src/assets/images/xunwu_architecture_hall_1797174472959.jpg" alt="上海清水混凝土独立书店" referrerpolicy="no-referrer" />
+          </div>
+          <div class="xw-essay-body">
+            <h3 data-i18n="art_1_title">午后四点西晒里的橡木长桌：上海九家坚持纸媒陈列的小型读物馆</h3>
+            <div class="xw-essay-date">2026年11月 · 8 分钟阅读</div>
+          </div>
+        </article>
+
+        <article class="xw-essay-card" data-cat="fieldwork" data-article-id="tea">
+          <div class="xw-essay-media">
+            <span class="xw-pill-badge xw-essay-badge-float" data-i18n="cat_field">山野纪行</span>
+            <img src="/src/assets/images/xunwu_fieldwork_tea_1797174472901.jpg" alt="闽北晨雾石阶茶道" referrerpolicy="no-referrer" />
+          </div>
+          <div class="xw-essay-body">
+            <h3 data-i18n="art_2_title">雾散前的青苔石阶：重走武夷北麓老茶贩的三条挑茶古道</h3>
+            <div class="xw-essay-date">2026年11月 · 12 分钟阅读</div>
+          </div>
+        </article>
+
+        <article class="xw-essay-card" data-cat="craft" data-article-id="woodblock">
+          <div class="xw-essay-media">
+            <span class="xw-pill-badge xw-essay-badge-float" data-i18n="cat_craft">造物田野</span>
+            <img src="/src/assets/images/xunwu_craft_portrait_1797174472897.jpg" alt="手工构树皮纸作坊" referrerpolicy="no-referrer" />
+          </div>
+          <div class="xw-essay-body">
+            <h3 data-i18n="art_3_title">不用机器裁切的纸边：在江南古镇寻回带天然毛边的版画用纸</h3>
+            <div class="xw-essay-date">2026年10月 · 9 分钟阅读</div>
+          </div>
+        </article>
+
+        <!-- Row 2: Wide 2-col Blurred Chromatic Overlay Feature + 1 Standard Right Card -->
+        <article class="xw-essay-card xw-essay-card--wide" data-cat="fieldwork" data-article-id="mist">
+          <img class="xw-essay-wide-bg" src="/src/assets/images/xunwu_hero_mist_1797174472449.jpg" alt="姑苏秋雾" referrerpolicy="no-referrer" />
+          <div class="xw-essay-wide-top">
+            <span class="xw-pill-badge" data-i18n="cat_special">年度策划特集</span>
+          </div>
+          <div class="xw-essay-wide-bottom">
+            <h3 data-i18n="art_wide_title">江南檐角听雨集：我们花半年记录了十二座老屋瓦当的水声频谱</h3>
+            <p data-i18n="art_wide_desc">建筑声学与地方记忆的跨界合辑——随文附完整高采样自然田野声景与手工屋檐剖面速写图录。</p>
+            <div class="xw-essay-date">2026年10月 · 16 分钟阅读</div>
+          </div>
+        </article>
+
+        <article class="xw-essay-card" data-cat="sound" data-article-id="vinyl">
+          <div class="xw-essay-media">
+            <span class="xw-pill-badge xw-essay-badge-float" data-i18n="cat_sound">夜读声景</span>
+            <img src="/src/assets/images/xunwu_vinyl_listening_1797174490414.jpg" alt="杭州深夜听音角" referrerpolicy="no-referrer" />
+          </div>
+          <div class="xw-essay-body">
+            <h3 data-i18n="art_4_title">为什么年轻听众重新购买二手胆机与实体封套印刷黑胶？</h3>
+            <div class="xw-essay-date">2026年10月 · 7 分钟阅读</div>
+          </div>
+        </article>
+
+        <!-- Row 3 (3 standard cards) -->
+        <article class="xw-essay-card" data-cat="craft" data-article-id="glaze">
+          <div class="xw-essay-media">
+            <span class="xw-pill-badge xw-essay-badge-float" data-i18n="cat_kiln">窑火考</span>
+            <img src="/src/assets/images/xunwu_clay_glaze_1797174519862.jpg" alt="景德镇青瓷釉试杯" referrerpolicy="no-referrer" />
+          </div>
+          <div class="xw-essay-body">
+            <h3 data-i18n="art_5_title">三号釉杯与七号矿石：陶艺家工作室里失控却迷人的还原气氛记录</h3>
+            <div class="xw-essay-date">2026年9月 · 11 分钟阅读</div>
+          </div>
+        </article>
+
+        <article class="xw-essay-card" data-cat="city" data-article-id="alley">
+          <div class="xw-essay-media">
+            <span class="xw-pill-badge xw-essay-badge-float" data-i18n="cat_city">巷陌食记</span>
+            <img src="/src/assets/images/xunwu_night_ramen_1797174507686.jpg" alt="竹影深巷夜宵面馆" referrerpolicy="no-referrer" />
+          </div>
+          <div class="xw-essay-body">
+            <h3 data-i18n="art_6_title">城市夜归人的公共客厅：那些不开外送、只认熟面孔的社区小馆</h3>
+            <div class="xw-essay-date">2026年9月 · 8 分钟阅读</div>
+          </div>
+        </article>
+
+        <article class="xw-essay-card" data-cat="space" data-article-id="mist">
+          <div class="xw-essay-media">
+            <span class="xw-pill-badge xw-essay-badge-float" data-i18n="cat_field">山野纪行</span>
+            <img src="/src/assets/images/xunwu_hero_mist_1797174472449.jpg" alt="秋日银杏屋檐" referrerpolicy="no-referrer" />
+          </div>
+          <div class="xw-essay-body">
+            <h3 data-i18n="art_7_title">十月银杏落院时：旧院落修缮中保留自然旧木香气的建筑原则</h3>
+            <div class="xw-essay-date">2026年9月 · 10 分钟阅读</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6: Full-Width Chromatic Aurora Sponsor / Annual Print Pass Banner -->
+  <section class="xw-section">
+    <div class="xw-shell">
+      <div class="xw-sponsor-ribbon">
+        <div class="xw-sponsor-copy">
+          <span class="xw-sponsor-tag" data-i18n="pass_kicker">巡物通 · 年度纸本别册计划</span>
+          <h2 data-i18n="pass_title">把全年的田野纪实装订成一本可以传阅的实体季刊</h2>
+          <p data-i18n="pass_desc">含全年四期穿线裸脊印刷刊、手工矿物色样卡片，以及全套高码率建筑声景线上收听权。</p>
+        </div>
+        <button id="openPassModal" class="xw-pill-cta" type="button" data-i18n="pass_cta">了解年度实体刊计划</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7: 2 Wide Missed Highlights w/ Circular White Arrow Pins -->
+  <section class="xw-section">
+    <div class="xw-shell">
+      <div class="xw-section-split-head">
+        <h2 data-i18n="sec_missed">遗珠重读</h2>
+        <a href="#archive" class="xw-pill-cta" data-i18n="btn_explore_more">重温往期专题</a>
+      </div>
+
+      <div class="xw-missed-grid">
+        <article class="xw-missed-card" data-article-id="bookstore" tabindex="0">
+          <img src="/src/assets/images/xunwu_architecture_hall_1797174472959.jpg" alt="独立杂志陈列室" referrerpolicy="no-referrer" />
+          <div class="xw-missed-scrim">
+            <span class="xw-pill-badge" data-i18n="cat_space">空间与书</span>
+            <div class="xw-missed-footer">
+              <div class="xw-missed-text">
+                <span>2026年8月 · 深度特辑</span>
+                <h3 data-i18n="miss_1_title">纸媒并未退场，它正回到安静的桌面</h3>
+              </div>
+              <span class="xw-arrow-circle" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="xw-missed-card" data-article-id="tea" tabindex="0">
+          <img src="/src/assets/images/xunwu_fieldwork_tea_1797174472901.jpg" alt="云雾古道行旅" referrerpolicy="no-referrer" />
+          <div class="xw-missed-scrim">
+            <span class="xw-pill-badge" data-i18n="cat_field">山野纪行</span>
+            <div class="xw-missed-footer">
+              <div class="xw-missed-text">
+                <span>2026年8月 · 田野记录</span>
+                <h3 data-i18n="miss_2_title">慢过高铁的时代：沿茶山石阶徒步七日手记</h3>
+              </div>
+              <span class="xw-arrow-circle" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8 + S9: Newsletter + 3-Col Open Footer above Mirrored Aurora Glow -->
+  <footer class="xw-bottom-stage" id="newsletter">
+    <div class="xw-bottom-aurora" aria-hidden="true"></div>
+
+    <div class="xw-shell">
+      <div class="xw-newsletter">
+        <div class="xw-newsletter-copy">
+          <h3 data-i18n="news_title">每月一日，向邮箱寄出一封安静的田野来信</h3>
+          <p data-i18n="news_desc">不发营销广告，只包含当月深度长文与线下读者放片会时间。</p>
+        </div>
+
+        <form class="xw-newsletter-form" id="newsletterForm">
+          <input id="newsletterEmail" class="xw-email-input" type="email" required placeholder="输入常用电子邮箱" data-i18n-placeholder="news_ph" />
+          <button class="xw-pill-cta" type="submit" data-i18n="news_btn">订阅来信</button>
+          <div id="newsletterFeedback" class="xw-feedback-note" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="xw-footer-cols">
+        <div class="xw-footer-brand">
+          <div class="xw-brand">
+            <span data-i18n="brand">巡物志</span>
+            <span class="xw-brand-sub">XUNWU PRESS</span>
+          </div>
+          <p data-i18n="footer_bio">由驻上海、杭州与景德镇的编辑、摄影师与田野记录者共同运营的独立文化长文刊物。</p>
+        </div>
+
+        <div class="xw-footer-col">
+          <h4 data-i18n="footer_col_1">栏目与专题</h4>
+          <ul>
+            <li><a href="#featured" data-i18n="nav_columns">本期重磅特稿</a></li>
+            <li><a href="#topics" data-i18n="nav_topics">热门专栏主题</a></li>
+            <li><a href="#archive" data-i18n="nav_archive">近期刊登目录</a></li>
+            <li><a href="#top" data-i18n="pass_kicker">巡物通年度别册</a></li>
+          </ul>
+        </div>
+
+        <div class="xw-footer-col">
+          <h4 data-i18n="footer_col_2">编辑部与协议</h4>
+          <ul>
+            <li><a href="#newsletter" data-i18n="footer_pitch">投稿与采风提案</a></li>
+            <li><a href="#newsletter" data-i18n="footer_print">独立书店寄售名录</a></li>
+            <li><a href="#newsletter" data-i18n="footer_terms">版权与读者公约</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="xw-copyright">
+        <span data-i18n="copy_text">© 2026 巡物志编辑部 · 慢行文化独立出版计划</span>
+        <span>hello@xunwu.press</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Article Reading Sheet -->
+  <div id="readerModal" class="xw-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="xw-modal-sheet">
+      <button id="closeReaderBtn" class="xw-modal-close" type="button" aria-label="关闭阅读窗">×</button>
+      <img id="readerImg" class="xw-reader-hero" src="/src/assets/images/xunwu_craft_portrait_1797174472897.jpg" alt="" referrerpolicy="no-referrer" />
+      <span id="readerTag" class="xw-pill-badge"></span>
+      <h2 id="readerTitle" class="xw-reader-title"></h2>
+      <div id="readerMeta" class="xw-reader-meta"></div>
+      <div id="readerProse" class="xw-reader-prose"></div>
+    </div>
+  </div>
+
+  <!-- Interactive Search Modal -->
+  <div id="searchModal" class="xw-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="searchHeading">
+    <div class="xw-modal-sheet">
+      <button id="closeSearchBtn" class="xw-modal-close" type="button" aria-label="关闭检索">×</button>
+      <h2 id="searchHeading" class="xw-reader-title" data-i18n="search_heading">检索巡物志长文归档</h2>
+      <input id="searchQueryInput" class="xw-email-input" style="width:100%;margin-top:14px;" type="search" placeholder="输入关键词，例如：雕版、书店、窑火、黑胶..." />
+      <div id="searchResultsList" class="xw-search-list"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

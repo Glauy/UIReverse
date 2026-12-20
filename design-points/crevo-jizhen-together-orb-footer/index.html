@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · T(↗)GETHER Crimson Orb Headline + Dark Terrain Footer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Syne:wght@800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #0a0a0a;
+      color: #f4f4f6;
+      font-family: "Noto Sans SC", sans-serif;
+      position: relative;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 56px 28px;
+    }
+    .bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.3;
+      z-index: 0;
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10,10,10,0.9), rgba(10,10,10,0.72), #0a0a0a);
+      z-index: 1;
+    }
+    .inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .headline {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(2.4rem, 7vw, 6.2rem);
+      font-weight: 800;
+      line-height: 1;
+      text-align: center;
+      letter-spacing: -0.03em;
+      margin-bottom: 56px;
+    }
+    .orb {
+      display: inline-grid;
+      place-items: center;
+      width: clamp(44px, 6vw, 82px);
+      height: clamp(44px, 6vw, 82px);
+      border-radius: 50%;
+      background: #b91c1c;
+      color: #fff;
+      border: 0;
+      font-size: 0.56em;
+      vertical-align: middle;
+      margin: 0 4px;
+      cursor: pointer;
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+    .orb:hover { background: #dc2626; transform: scale(1.08) rotate(12deg); }
+    .cols {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.9fr;
+      gap: 36px;
+      padding-top: 36px;
+      border-top: 1px solid rgba(255,255,255,0.14);
+    }
+    .kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: #71717a;
+      margin-bottom: 12px;
+    }
+    .kicker span { color: #dc2626; }
+    .news-row {
+      display: flex;
+      margin-top: 14px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(17,17,19,0.9);
+    }
+    .news-row input {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      padding: 12px 14px;
+      outline: none;
+    }
+    .news-row button {
+      width: 44px;
+      border: 0;
+      background: #b91c1c;
+      color: #fff;
+      cursor: pointer;
+    }
+    .links a {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      color: #a1a1aa;
+      text-decoration: none;
+      font-size: 0.88rem;
+    }
+    .links a:hover { color: #fff; border-bottom-color: #b91c1c; }
+    @media (max-width: 780px) { .cols { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <img class="bg" src="/src/assets/images/crevo_obsidian_stage_1797174473625.jpg" alt="" referrerpolicy="no-referrer" />
+  <div class="scrim"></div>
+  <div class="inner">
+    <div class="headline">
+      LET'S WORK T<button class="orb" id="orbBtn" type="button">↗</button>GETHER
+    </div>
+    <div class="cols">
+      <div>
+        <strong style="display:block;margin-bottom:8px;">极帧视造 JIZHEN</strong>
+        <p style="font-size:0.86rem;color:#a1a1aa;">订阅片场月报，接收车棚测试幕后解析与新 Shader 札记。</p>
+        <form class="news-row" id="f">
+          <input type="email" required placeholder="输入邮箱接收片场月报" />
+          <button type="submit">→</button>
+        </form>
+        <div id="msg" style="font-size:0.78rem;color:#fca5a5;margin-top:8px;"></div>
+      </div>
+      <div class="links">
+        <div class="kicker"><span>//</span> PAGES LINK <span>//</span></div>
+        <a href="#top"><span>关于极帧工社</span><span>→</span></a>
+        <a href="#top"><span>精选高帧案例</span><span>→</span></a>
+        <a href="#top"><span>领衔主创与影棚</span><span>→</span></a>
+      </div>
+      <div>
+        <div class="kicker"><span>//</span> CONTACT INFO <span>//</span></div>
+        <p style="font-size:0.88rem;color:#a1a1aa;line-height:1.8;">上海市浦东新区张江影棚 C3<br />producer@jizhen.film<br />+86 (021) 5082 7740</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.getElementById("orbBtn").addEventListener("click", () => {
+      document.getElementById("msg").textContent = "已触发圆形斜箭（O→↗）档期直连动作！";
+    });
+    document.getElementById("f").addEventListener("submit", (e) => {
+      e.preventDefault();
+      document.getElementById("msg").textContent = "邮箱已登记至片场月报清单。";
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

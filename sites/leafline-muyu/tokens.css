@@ -1,0 +1,21 @@
+:root {
+  --xt-canvas: #F4EFE2;
+  --xt-forest: #18341C;
+  --xt-forest-deep: #0D2211;
+  --xt-ink: #1C241E;
+  --xt-muted: #536056;
+  --xt-lime: #B8E048;
+  --xt-lime-dark: #8FB52E;
+  --xt-sand: #ECE5D1;
+  --xt-blush: #F2C7B4;
+  --xt-lavender: #E6D9F2;
+  --xt-card-bg: #FFFFFF;
+  --xt-border: rgba(24, 52, 28, 0.12);
+  --xt-font-sans: 'Noto Sans SC', 'Hanken Grotesk', system-ui, sans-serif;
+  --xt-font-serif: 'Instrument Serif', 'Noto Serif SC', serif;
+  --xt-font-mono: 'JetBrains Mono', monospace;
+  --xt-radius-frame: 44px;
+  --xt-radius-card: 30px;
+  --xt-radius-control: 16px;
+  --xt-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}

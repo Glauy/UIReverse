@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陈默 CHENMO — 独立品牌指导、空间视觉系统与数字字体建筑师</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@500;700;900&family=Noto+Serif+SC:wght@500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Fixed Top-Left Rail w/ Monogram, Stacked Nav & Vector Barcode -->
+  <aside class="cm-fixed-rail" aria-label="Primary Rail">
+    <a href="#about" class="cm-monogram">
+      <span>C</span>
+      <span class="cm-monogram-bar" aria-hidden="true"></span>
+      <span>M</span>
+    </a>
+
+    <nav class="cm-rail-nav">
+      <a href="#about" data-i18n="nav_about">关于 ABOUT</a>
+      <a href="#work" data-i18n="nav_work">作品 WORK</a>
+      <a href="#awards" data-i18n="nav_awards">荣誉 AWARDS</a>
+      <a href="#contact" data-i18n="nav_contact">联络 CONTACT</a>
+    </nav>
+
+    <div class="cm-barcode-block">
+      <svg width="108" height="28" viewBox="0 0 108 28" fill="#050505" aria-hidden="true">
+        <rect x="0" y="0" width="3" height="28" />
+        <rect x="5" y="0" width="1.5" height="28" />
+        <rect x="9" y="0" width="4" height="28" />
+        <rect x="16" y="0" width="2" height="28" />
+        <rect x="20" y="0" width="5" height="28" />
+        <rect x="28" y="0" width="1.5" height="28" />
+        <rect x="33" y="0" width="3" height="28" />
+        <rect x="39" y="0" width="2" height="28" />
+        <rect x="44" y="0" width="5" height="28" />
+        <rect x="52" y="0" width="2" height="28" />
+        <rect x="57" y="0" width="4" height="28" />
+        <rect x="64" y="0" width="1.5" height="28" />
+        <rect x="69" y="0" width="3" height="28" />
+        <rect x="75" y="0" width="5" height="28" />
+        <rect x="83" y="0" width="2" height="28" />
+        <rect x="88" y="0" width="3" height="28" />
+        <rect x="94" y="0" width="1.5" height="28" />
+        <rect x="98" y="0" width="4" height="28" />
+        <rect x="104" y="0" width="3" height="28" />
+      </svg>
+      <span class="cm-barcode-date">1996-08-24</span>
+    </div>
+
+    <button id="langToggle" class="cm-lang-btn" type="button">EN</button>
+  </aside>
+
+  <!-- Fixed Top-Right Trigger -->
+  <button id="openProjectBtn" class="cm-top-action" type="button" data-i18n="btn_start_project">START PROJECT</button>
+
+  <!-- Responsive Sticky Bar for Mobile/Tablet -->
+  <header class="cm-mobile-bar">
+    <a href="#about" class="cm-monogram">
+      <span>C</span><span class="cm-monogram-bar"></span><span>M</span>
+    </a>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <button id="mobileLangBtn" class="cm-lang-btn" type="button">EN</button>
+      <button id="mobileProjectBtn" class="cm-lang-btn" style="background:#050505;color:#fff;border-color:#050505;" type="button" data-i18n="btn_start_project">START PROJECT</button>
+    </div>
+  </header>
+
+  <main class="cm-canvas">
+    <!-- S1: Hero Split (0px Double-Exposure Portrait + Black Marquee vs Mid-Height Scroll-Unblur Manifesto) -->
+    <section class="cm-hero-grid" id="about">
+      <div>
+        <div class="cm-portrait-frame">
+          <img src="/src/assets/images/chenmo_motion_portrait_1797174492547.jpg" alt="陈默 个人双曝光动感肖像" referrerpolicy="no-referrer" />
+        </div>
+        <div class="cm-portrait-ticker" aria-hidden="true">
+          <div class="cm-ticker-track">
+            <span>Independent</span>
+            <span class="cm-serif-tag">Art Director</span>
+            <span>Typography</span>
+            <span class="cm-serif-tag">Creative Dev</span>
+            <span>Independent</span>
+            <span class="cm-serif-tag">Art Director</span>
+            <span>Typography</span>
+            <span class="cm-serif-tag">Creative Dev</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cm-manifesto-col">
+        <h1 class="cm-manifesto-copy">
+          <span data-i18n="hero_head">我是陈默，常驻上海与苏黎世的独立品牌指导。十年来专注构建克制、锐利且</span><span id="blurTail" class="cm-blur-tail" data-i18n="hero_tail">兼具高辨识度字体排印与实时工程交付的数字及空间品牌系统。</span>
+        </h1>
+
+        <span class="cm-serif-tag cm-skills-label">Experienced in:</span>
+        <ul class="cm-skills-list">
+          <li data-i18n="skill_1">数字体验架构 · WEB EXPERIENCE</li>
+          <li data-i18n="skill_2">完整品牌识别 · BRAND IDENTITY</li>
+          <li data-i18n="skill_3">零售空间导视 · SPATIAL SYSTEMS</li>
+          <li data-i18n="skill_4">中英文定制字形 · TYPOGRAPHY</li>
+          <li data-i18n="skill_5">高帧互动工程 · CREATIVE DEV</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- S2: 2014 - 26 + Selected work + 2x2 Borderless 0px Case Grid -->
+    <section id="work">
+      <div class="cm-works-head">
+        <div class="cm-era-numerals">2014 - 26</div>
+        <span class="cm-serif-tag cm-works-sub">Selected work</span>
+      </div>
+
+      <div class="cm-cases-grid">
+        <article class="cm-case-item" data-case-id="stone" tabindex="0">
+          <div class="cm-case-photo">
+            <img src="/src/assets/images/chenmo_stone_object_1797174490259.jpg" alt="素屿皮革零售视觉系统" referrerpolicy="no-referrer" />
+          </div>
+          <div class="cm-case-row">
+            <h3 data-i18n="case_1_title">素屿 SUYU 建筑感箱包线上展厅</h3>
+            <span class="cm-serif-tag">Web & Commerce</span>
+          </div>
+        </article>
+
+        <article class="cm-case-item" data-case-id="prism" tabindex="0">
+          <div class="cm-case-photo">
+            <img src="/src/assets/images/chenmo_prism_flora_1797174492257.jpg" alt="棱镜声学实验室动态识别" referrerpolicy="no-referrer" />
+          </div>
+          <div class="cm-case-row">
+            <h3 data-i18n="case_2_title">棱镜光学 PRISMA 动态色彩与互动册</h3>
+            <span class="cm-serif-tag">UI / Motion</span>
+          </div>
+        </article>
+
+        <article class="cm-case-item" data-case-id="ceramic" tabindex="0">
+          <div class="cm-case-photo">
+            <img src="/src/assets/images/chenmo_ceramic_forms_1797174492141.jpg" alt="白昼白瓷陈列与包装视觉" referrerpolicy="no-referrer" />
+          </div>
+          <div class="cm-case-row">
+            <h3 data-i18n="case_3_title">止窑器皿馆全渠道包装与字标矩阵</h3>
+            <span class="cm-serif-tag">Brand System</span>
+          </div>
+        </article>
+
+        <article class="cm-case-item" data-case-id="library" tabindex="0">
+          <div class="cm-case-photo">
+            <img src="/src/assets/images/xunwu_architecture_hall_1797174472959.jpg" alt="衡山阅览室空间导视与出版物" referrerpolicy="no-referrer" />
+          </div>
+          <div class="cm-case-row">
+            <h3 data-i18n="case_4_title">衡山建筑读物馆空间导视与索引网</h3>
+            <span class="cm-serif-tag">Spatial Identity</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- S3: OUR AWARDS 2-Col Pure Typographic Recognition Ledger -->
+    <section class="cm-awards-section" id="awards">
+      <h2 class="cm-awards-title" data-i18n="awards_title">HONORS & AWARDS</h2>
+
+      <div class="cm-awards-cols">
+        <div class="cm-awards-col">
+          <h3>HONORABLE MENTIONS</h3>
+          <ul class="cm-awards-list">
+            <li>品牌字体实验系统 <span class="cm-serif-tag">Type Directors Club</span></li>
+            <li>高转化独立零售网页架构 <span class="cm-serif-tag">Awwwards SOTD</span></li>
+            <li>个人档案瑞士网格排版奖 <span class="cm-serif-tag">Inspire Archive</span></li>
+            <li>几何极简徽标标识系统 <span class="cm-serif-tag">FWA of the Day</span></li>
+            <li>独立创作者年度执业提名 <span class="cm-serif-tag">Communication Arts</span></li>
+            <li>中文西文混排基线研究奖 <span class="cm-serif-tag">Tokyo TDC</span></li>
+            <li>移动端无帧损动效架构 <span class="cm-serif-tag">Mobile Excellence</span></li>
+            <li>空间导视金属铭牌规范 <span class="cm-serif-tag">D&AD Wood Pencil</span></li>
+            <li>WebGL 光学折射互动界面 <span class="cm-serif-tag">Dev Spotlight</span></li>
+            <li>模块化设计资产系统 <span class="cm-serif-tag">Red Dot Award</span></li>
+          </ul>
+        </div>
+
+        <div class="cm-awards-col">
+          <h3>DIGITAL & TYPE AWARDS</h3>
+          <ul class="cm-awards-list">
+            <li>零干扰着陆页转化美学 <span class="cm-serif-tag">SiteInspire</span></li>
+            <li>建筑书店双语排版规范 <span class="cm-serif-tag">DFA Design for Asia</span></li>
+            <li>实时产品数字孪生交互 <span class="cm-serif-tag">Shorty Craft</span></li>
+            <li>旗舰硬件跨媒介视觉统一 <span class="cm-serif-tag">iF Design Gold</span></li>
+            <li>年度独立视觉指导名单 <span class="cm-serif-tag">Wallpaper* Index</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Right-Aligned Contact Email + Hairline Colophon -->
+    <footer class="cm-footer" id="contact">
+      <div class="cm-contact-right">
+        <span class="cm-serif-tag">Have a project in mind?</span>
+        <a href="mailto:hello@chenmo.design" id="copyEmailLink" class="cm-contact-email">HELLO@CHENMO.DESIGN</a>
+        <div id="emailNotice" style="font-size:0.82rem;color:#71717a;margin-top:8px;"></div>
+      </div>
+
+      <div class="cm-pages-right">
+        <span class="cm-serif-tag">Pages</span>
+        <div class="cm-pages-links">
+          <a href="#work">WORK</a>
+          <a href="#awards">AWARDS</a>
+          <a href="#about">ARCHIVE</a>
+        </div>
+      </div>
+
+      <div class="cm-colophon">
+        <div>DESIGNED & CODED BY <span class="cm-serif-tag">Chen Mo</span> · SHANGHAI</div>
+        <div>ARCHIVED SERIES <span class="cm-serif-tag">2014–2026</span></div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Case Inspection Modal -->
+  <div id="caseModal" class="cm-modal" role="dialog" aria-modal="true">
+    <div class="cm-modal-sheet">
+      <button id="closeCaseBtn" class="cm-modal-close" type="button">×</button>
+      <img id="caseImg" src="/src/assets/images/chenmo_stone_object_1797174490259.jpg" alt="" style="width:100%;aspect-ratio:16/10;object-fit:cover;margin-bottom:18px;" referrerpolicy="no-referrer" />
+      <span id="caseTag" class="cm-serif-tag" style="display:block;font-size:1rem;margin-bottom:6px;"></span>
+      <h2 id="caseTitle" style="font-size:1.55rem;text-transform:uppercase;margin-bottom:12px;"></h2>
+      <p id="caseBody" style="font-size:0.94rem;color:#4a4a4e;line-height:1.75;"></p>
+    </div>
+  </div>
+
+  <!-- Start Project Brief Modal -->
+  <div id="projectModal" class="cm-modal" role="dialog" aria-modal="true">
+    <div class="cm-modal-sheet">
+      <button id="closeProjectBtn" class="cm-modal-close" type="button">×</button>
+      <span class="cm-serif-tag" style="font-size:1.05rem;">Project Inquiry · 2026 Q2</span>
+      <h2 style="font-size:1.65rem;text-transform:uppercase;margin:8px 0;">START A PROJECT</h2>
+      <p style="font-size:0.9rem;color:#4a4a4e;">仅接受每季度 2 席独立品牌指导与网站交付名额，填写核心诉求后 48 小时内直复。</p>
+      <form id="projectForm">
+        <input class="cm-field" type="text" required placeholder="您的姓名 / 品牌" />
+        <input class="cm-field" type="email" required placeholder="回复邮箱" />
+        <textarea class="cm-field" rows="3" required placeholder="需求范围：全套品牌字体识别 / 旗舰网站设计与开发 / 空间导视..."></textarea>
+        <button class="cm-submit-btn" type="submit">提交项目委托书 →</button>
+        <div id="projectFeedback" style="font-size:0.84rem;color:#15803d;margin-top:10px;"></div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

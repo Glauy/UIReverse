@@ -15,9 +15,11 @@
 
 ---
 
-## 第二步：生成并落位定制配图
+## 第二步：生成并落位定制实拍风配图
 
-- 所有图片资产统一生成或存放在 `/src/assets/images/` 下，严禁直接外链不稳定的第三方图床（如 Unsplash）。
+- 所有图片资产统一生成并存放在 `/src/assets/images/` 下，严禁直接外链不稳定的第三方图床（如 Unsplash）。
+- **美术指导红线**：所有提示词必须遵循 [`06-image-art-direction-sop.md`](./06-image-art-direction-sop.md) ——采用真实光学器材参数（`Hasselblad / Mamiya / Leica + Portra/HP5`）、克制单主体+`35–45%` 留白与单向自然光；严禁「指屏幕团队」「对称工具满桌摆拍」「伪 UI 界面与炫酷激光霓虹光」。
+- 新生成的每张图片须同步登记至 `/src/data/image-manifest.json`（含 `aspectRatio`、`promptEn`、`status`），且不同站严禁直接照搬同一张封面图。
 - 站点内所有 `<img>` 标签必须包含：
   - 精确路径 `/src/assets/images/<filename>.jpg`
   - `referrerpolicy="no-referrer"`（HTML 中）或 `referrerPolicy="no-referrer"`（JSX 中）

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZHUOYI 灼仪工业设计所 — 硬件工业造型、CNC 手板与结构工程落地</title>
+  <meta name="description" content="坐标深圳与杭州的精品工业设计所：承接消费硬件 ID 造型、±0.03mm 堆叠结构与 DFM 评审、阳极氧化 CMF 样品库及小批量治具落地。" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header" id="top">
+    <a href="#top" class="brand-lockup">
+      <svg class="brand-reticle" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="7.5"></circle>
+        <line x1="12" y1="2" x2="12" y2="22"></line>
+        <line x1="2" y1="12" x2="22" y2="12"></line>
+      </svg>
+      <span>ZHUOYI 灼仪工业</span>
+    </a>
+
+    <nav class="main-nav" aria-label="主导航">
+      <a href="#top" class="is-active" data-i18n="nav_home">概览</a>
+      <a href="#selected-work" data-i18n="nav_work">量产案卷</a>
+      <a href="#capabilities" data-i18n="nav_services">工艺账本</a>
+      <a href="#roster" data-i18n="nav_roster">合作名录</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="lang-btn" id="langToggle" aria-label="Switch Language">EN / 中</button>
+      <button type="button" class="inquiry-pill-btn" id="headerInquiryBtn" data-i18n="nav_cta">评估打样</button>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="打开菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="移动端导航">
+    <a href="#top" data-i18n="nav_home">概览</a>
+    <a href="#selected-work" data-i18n="nav_work">量产案卷</a>
+    <a href="#capabilities" data-i18n="nav_services">工艺账本</a>
+    <a href="#roster" data-i18n="nav_roster">合作名录</a>
+  </nav>
+
+  <main>
+    <!-- S1 Full-Bleed Obsidian Hero with 16:9 Bench Reel, Live Clock & Edge Wordmark -->
+    <section class="hero-stage">
+      <div class="hero-upper">
+        <div class="hero-reel-col">
+          <button type="button" class="reel-card" id="openReelBtn" aria-label="检视实验室试制实录">
+            <img src="/src/assets/images/zhuoyi_cnc_bench_1797427340671.jpg" alt="灼仪工业五轴 CNC 数显试制工作台与千分尺实景" referrerpolicy="no-referrer" />
+            <span class="reel-overlay">
+              <span><span class="play-dot">▶</span><span data-i18n="hero_reel">播放试制实录 Bench Reel</span></span>
+              <span>01:48</span>
+            </span>
+          </button>
+
+          <div class="hero-telemetry">
+            <span><span data-i18n="hero_loc">深圳南山 / 杭州西湖</span> · <strong id="cstClock">14:22 CST</strong></span>
+            <span><span data-i18n="hero_tol">ISO 2768-mK 公差基线</span> · <strong>±0.03mm</strong></span>
+          </div>
+        </div>
+
+        <div class="hero-role-col">
+          <span class="hero-kicker" data-i18n="hero_kicker">INDUSTRIAL DESIGN · DFM · CMF LAB</span>
+          <h1 class="hero-lead-title" data-i18n="hero_title">从五轴手板第一刀切屑到万级产线合模交付的硬核伙伴。</h1>
+          <p class="hero-sub" data-i18n="hero_sub">
+            不为概念渲染图而设计。灼仪承接精品小家电、桌面声学设备与精密传感器的外观 ID、内部堆叠与结构工程落地。
+          </p>
+          <div class="hero-cta-row">
+            <a href="#selected-work" class="btn-outline-machined" data-i18n="hero_btn_work">查阅量产案卷 ↓</a>
+            <button type="button" class="btn-outline-machined" id="heroInquiryBtn" data-i18n="hero_btn_dfm">预约结构评估</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-wordmark-wrap" aria-hidden="true">
+        <div class="hero-edge-wordmark">ZHUOYI<sup>™</sup></div>
+      </div>
+    </section>
+
+    <!-- S2 Brushed Crest + Scroll-Illuminated Manifesto -->
+    <section class="manifesto-stage" id="about-studio">
+      <div class="crest-container" aria-hidden="true">
+        <div class="metallic-prism" id="metallicPrism">
+          <svg viewBox="0 0 180 180" width="150" height="150" fill="none">
+            <defs>
+              <linearGradient id="machinedSteel" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f2f1ed"/>
+                <stop offset="48%" stop-color="#6b6e76"/>
+                <stop offset="100%" stop-color="#191b1f"/>
+              </linearGradient>
+              <linearGradient id="copperBevel" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#8b4214"/>
+                <stop offset="50%" stop-color="#d97736"/>
+                <stop offset="100%" stop-color="#f3b283"/>
+              </linearGradient>
+            </defs>
+            <circle cx="90" cy="90" r="68" stroke="url(#machinedSteel)" stroke-width="2.2"/>
+            <polygon points="90,26 146,58 146,122 90,154 34,122 34,58" fill="url(#machinedSteel)" fill-opacity="0.22" stroke="url(#machinedSteel)" stroke-width="1.4"/>
+            <circle cx="90" cy="90" r="24" stroke="url(#copperBevel)" stroke-width="2.4"/>
+            <line x1="22" y1="90" x2="158" y2="90" stroke="#e4e2dc" stroke-opacity="0.35" stroke-width="1"/>
+            <line x1="90" y1="22" x2="90" y2="158" stroke="#e4e2dc" stroke-opacity="0.35" stroke-width="1"/>
+          </svg>
+        </div>
+      </div>
+
+      <p class="manifesto-copy" id="manifestoCopy">
+        <span class="illum-word" data-i18n="man_1">好的硬件设计不在渲染棚里发光，</span>
+        <span class="illum-word is-copper" data-i18n="man_2">而在拔模斜度、筋位壁厚与零台阶装配隙缝间</span>
+        <span class="illum-word" data-i18n="man_3">被真实触摸、反复扭动十年不松垮的日常之中。</span>
+      </p>
+    </section>
+
+    <!-- S3 Specimen Depth Cloud -->
+    <section class="idea-cloud-stage" id="specimenCloud">
+      <div class="cloud-grid" aria-hidden="true">
+        <div class="cloud-tile tile-a" data-depth="0.9">
+          <img src="/src/assets/images/zhuoyi_kettle_cmf_1797427340967.jpg" alt="哑光细嘴手冲壶与阳极氧化色片" referrerpolicy="no-referrer" />
+        </div>
+        <div class="cloud-tile tile-b" data-depth="1.5">
+          <img src="/src/assets/images/zhuoyi_hifi_dac_1797427339892.jpg" alt="整块铝铣桌面音频解码器与铜制旋钮" referrerpolicy="no-referrer" />
+        </div>
+        <div class="cloud-tile tile-c" data-depth="0.7">
+          <img src="/src/assets/images/jiwei_rotary_knob_1797079144159.jpg" alt="磁阻刻痕精密控制旋钮微距" referrerpolicy="no-referrer" />
+        </div>
+        <div class="cloud-tile tile-d" data-depth="1.4">
+          <img src="/src/assets/images/zhuoyi_exploded_enclosure_1797427358046.jpg" alt="阳极氧化铝合金机壳拆解零件" referrerpolicy="no-referrer" />
+        </div>
+        <div class="cloud-tile tile-e" data-depth="1.0">
+          <img src="/src/assets/images/zhuoyi_packaging_box_1797427360725.jpg" alt="可降解模压纸浆防震工业包装盒" referrerpolicy="no-referrer" />
+        </div>
+      </div>
+
+      <div class="idea-center-scrim">
+        <p class="idea-kicker" data-i18n="cloud_kicker">SPECIMEN TO TOOLING</p>
+        <h2 class="idea-headline" data-i18n="cloud_headline">从图纸公差，到掌心实体。</h2>
+      </div>
+    </section>
+
+    <!-- S4 Selected Work Showcase: 22+ Stat Header + 1px Borderless Dossier Masonry -->
+    <section class="selected-work" id="selected-work">
+      <div class="work-header-grid">
+        <div class="work-stat-num">22<span>+</span></div>
+        <div class="work-header-meta">
+          <h2 data-i18n="work_heading">量产硬件工程案卷</h2>
+          <p data-i18n="work_sub">覆盖精密厨电、桌面 Hi-Fi、车载触控旋钮与低碳包装工程，点击任意图版展开公差、打样周期与 CMF 详档。</p>
+        </div>
+        <div class="work-filter-pills" role="tablist" aria-label="产品类型筛选">
+          <button type="button" class="filter-tab is-active" data-filter="all" data-i18n="filter_all">全部 5 例</button>
+          <button type="button" class="filter-tab" data-filter="appliance" data-i18n="filter_appliance">精密器具</button>
+          <button type="button" class="filter-tab" data-filter="audio" data-i18n="filter_audio">声学与控制</button>
+          <button type="button" class="filter-tab" data-filter="packaging" data-i18n="filter_pkg">包材与治具</button>
+        </div>
+      </div>
+
+      <div class="masonry-gallery" id="masonryGallery">
+        <button type="button" class="case-plate is-wide" data-cat="appliance" data-case="kettle">
+          <img src="/src/assets/images/zhuoyi_kettle_cmf_1797427340967.jpg" alt="KETTLE-M4 恒温手冲咖啡壶与 CMF 样块" referrerpolicy="no-referrer" />
+          <div class="case-caption-bar">
+            <div>
+              <span class="case-code">NO.01 · KETTLE-M4 · ±0.04mm CNC 首版</span>
+              <div class="case-title" data-i18n="case_kettle_t">墨刻 M4 PID 温控手冲壶 — 壶嘴流线与握持配重重构</div>
+              <p class="case-spec" data-i18n="case_kettle_s">304 激光微焊鹅颈 · 高阻尼铜轴旋钮 · 累计出货 42,000 台</p>
+            </div>
+            <span class="case-action-chip" data-i18n="case_open">检视详档 ↗</span>
+          </div>
+        </button>
+
+        <button type="button" class="case-plate" data-cat="audio" data-case="dac">
+          <img src="/src/assets/images/zhuoyi_hifi_dac_1797427339892.jpg" alt="DAC-09 一体铝铣桌面音频解码器" referrerpolicy="no-referrer" />
+          <div class="case-caption-bar">
+            <div>
+              <span class="case-code">NO.02 · ACOUSTIC DAC-09</span>
+              <div class="case-title" data-i18n="case_dac_t">声屿 R2R 桌面前级解码器</div>
+              <p class="case-spec" data-i18n="case_dac_s">6063 一体铝挤 × 双滚花实心黄铜电位器</p>
+            </div>
+            <span class="case-action-chip" data-i18n="case_open">检视详档 ↗</span>
+          </div>
+        </button>
+
+        <button type="button" class="case-plate" data-cat="audio" data-case="knob">
+          <img src="/src/assets/images/jiwei_rotary_knob_1797079144159.jpg" alt="DIAL-S2 磁阻机械旋钮交互模块" referrerpolicy="no-referrer" />
+          <div class="case-caption-bar">
+            <div>
+              <span class="case-code">NO.03 · TACTILE DIAL-S2</span>
+              <div class="case-title" data-i18n="case_knob_t">桌面双模磁阻阻尼编程旋钮</div>
+              <p class="case-spec" data-i18n="case_knob_s">24 档无接触霍尔触发 · 锆珠喷砂深空灰</p>
+            </div>
+            <span class="case-action-chip" data-i18n="case_open">检视详档 ↗</span>
+          </div>
+        </button>
+
+        <button type="button" class="case-plate" data-cat="appliance" data-case="enclosure">
+          <img src="/src/assets/images/zhuoyi_exploded_enclosure_1797427358046.jpg" alt="FRAME-X1 铝合金堆叠机壳零部件" referrerpolicy="no-referrer" />
+          <div class="case-caption-bar">
+            <div>
+              <span class="case-code">NO.04 · ENCLOSURE FRAME-X1</span>
+              <div class="case-title" data-i18n="case_enc_t">医疗级空气微颗粒传感外壳</div>
+              <p class="case-spec" data-i18n="case_enc_s">无螺丝暗扣防拆结构 · IP54 硅胶压合密封</p>
+            </div>
+            <span class="case-action-chip" data-i18n="case_open">检视详档 ↗</span>
+          </div>
+        </button>
+
+        <button type="button" class="case-plate" data-cat="packaging" data-case="packaging">
+          <img src="/src/assets/images/zhuoyi_packaging_box_1797427360725.jpg" alt="PACK-E7 原生竹浆模塑防震包装盒" referrerpolicy="no-referrer" />
+          <div class="case-caption-bar">
+            <div>
+              <span class="case-code">NO.05 · ECO MOLDED PACK-E7</span>
+              <div class="case-title" data-i18n="case_pkg_t">甘蔗竹浆零塑防震缓冲盒系统</div>
+              <p class="case-spec" data-i18n="case_pkg_s">ISTA-3A 跌落通过 · 模具首期摊销降低 38%</p>
+            </div>
+            <span class="case-action-chip" data-i18n="case_open">检视详档 ↗</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- S5 Giant Dual-Track Marquee with Geometric SVG Reticle -->
+    <section class="marquee-divider" aria-label="工艺能力滚动条">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-word">INDUSTRIAL ID</span>
+          <svg class="marquee-reticle" viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="14" cy="14" r="9"></circle><line x1="14" y1="2" x2="14" y2="26"></line><line x1="2" y1="14" x2="26" y2="14"></line>
+          </svg>
+          <span class="marquee-word is-dim" data-i18n="mq_1">结构公差与 DFM</span>
+          <svg class="marquee-reticle" viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <polygon points="14,3 25,14 14,25 3,14"></polygon>
+          </svg>
+          <span class="marquee-word">CMF LIBRARY</span>
+          <svg class="marquee-reticle" viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="14" cy="14" r="9"></circle><line x1="14" y1="2" x2="14" y2="26"></line><line x1="2" y1="14" x2="26" y2="14"></line>
+          </svg>
+          <span class="marquee-word is-dim" data-i18n="mq_2">手板验证与工装夹具</span>
+          <svg class="marquee-reticle" viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <polygon points="14,3 25,14 14,25 3,14"></polygon>
+          </svg>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-word">INDUSTRIAL ID</span>
+          <svg class="marquee-reticle" viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="14" cy="14" r="9"></circle><line x1="14" y1="2" x2="14" y2="26"></line><line x1="2" y1="14" x2="26" y2="14"></line>
+          </svg>
+          <span class="marquee-word is-dim" data-i18n="mq_1">结构公差与 DFM</span>
+          <svg class="marquee-reticle" viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="14,3 25,14 14,25 3,14"></polygon>
+          </svg>
+          <span class="marquee-word">CMF LIBRARY</span>
+          <svg class="marquee-reticle" viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="14" cy="14" r="9"></circle><line x1="14" y1="2" x2="14" y2="26"></line><line x1="2" y1="14" x2="26" y2="14"></line>
+          </svg>
+          <span class="marquee-word is-dim" data-i18n="mq_2">手板验证与工装夹具</span>
+          <svg class="marquee-reticle" viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <polygon points="14,3 25,14 14,25 3,14"></polygon>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6 Sticky Header + 4-Row Unboxed Capabilities Ledger + Dual Stills -->
+    <section class="capabilities-section" id="capabilities">
+      <div class="cap-sticky-bar">
+        <h2 data-i18n="cap_bar_l">SERVICES / CAPABILITIES LEDGER</h2>
+        <span data-i18n="cap_bar_r">DESCRIPTIONS &amp; RMB BENCHMARKS</span>
+      </div>
+
+      <article class="cap-row is-focused" data-scope="01 产品工业造型与人机">
+        <div>
+          <h3 class="cap-row-title" data-i18n="cap1_t">01 · 产品工业造型与人机握持</h3>
+          <div class="cap-tag-grid">
+            <span class="cap-tag">ID 方案</span>
+            <span class="cap-tag">1:1 油泥/SLA 模型</span>
+            <span class="cap-tag">握感配重</span>
+          </div>
+        </div>
+        <div>
+          <ul class="cap-deliverables">
+            <li data-i18n="cap1_d1">三轮比例油泥/光固化等比白模手板手感验证</li>
+            <li data-i18n="cap1_d2">完整 Class-A 曲面 STP 档案与工程比例三视图</li>
+            <li data-i18n="cap1_d3">物理按键力矩曲线与声学导音微孔美学排布</li>
+          </ul>
+          <div class="cap-fee-row">
+            <span class="cap-fee-chip" data-i18n="cap1_fee">¥42,000 起 · 3–4 周</span>
+            <button type="button" class="cap-select-btn" data-select-scope="01 产品工业造型与人机" data-i18n="cap_select">带入需求评估</button>
+          </div>
+        </div>
+        <div class="cap-stills-pair">
+          <img src="/src/assets/images/zhuoyi_kettle_cmf_1797427340967.jpg" alt="手冲壶人体工学把手曲率手板" referrerpolicy="no-referrer" />
+          <img src="/src/assets/images/jiwei_rotary_knob_1797079144159.jpg" alt="实体金属旋钮倒角纹理实拍" referrerpolicy="no-referrer" />
+        </div>
+      </article>
+
+      <article class="cap-row" data-scope="02 堆叠结构工程与 DFM">
+        <div>
+          <h3 class="cap-row-title" data-i18n="cap2_t">02 · 堆叠结构与可制造性 DFM</h3>
+          <div class="cap-tag-grid">
+            <span class="cap-tag">PCB 限位堆叠</span>
+            <span class="cap-tag">拔模与筋位</span>
+            <span class="cap-tag">±0.03mm</span>
+          </div>
+        </div>
+        <div>
+          <ul class="cap-deliverables">
+            <li data-i18n="cap2_d1">主板散热风道、防水硅胶圈压缩量与卡扣应力仿真</li>
+            <li data-i18n="cap2_d2">注塑模流分型线优化与压铸 CNC 二次精修图纸</li>
+            <li data-i18n="cap2_d3">跟随T1/T2试模现场核查飞边、缩水与台阶错位</li>
+          </ul>
+          <div class="cap-fee-row">
+            <span class="cap-fee-chip" data-i18n="cap2_fee">¥58,000 起 · 4–6 周</span>
+            <button type="button" class="cap-select-btn" data-select-scope="02 堆叠结构工程与 DFM" data-i18n="cap_select">带入需求评估</button>
+          </div>
+        </div>
+        <div class="cap-stills-pair">
+          <img src="/src/assets/images/zhuoyi_exploded_enclosure_1797427358046.jpg" alt="精密外壳爆炸图与公差标注" referrerpolicy="no-referrer" />
+          <img src="/src/assets/images/zhengshi_movement_macro_1797263509348.jpg" alt="精密金属机芯零部件组装微距" referrerpolicy="no-referrer" />
+        </div>
+      </article>
+
+      <article class="cap-row" data-scope="03 CMF 表面工艺打样库">
+        <div>
+          <h3 class="cap-row-title" data-i18n="cap3_t">03 · CMF 表面材质与限样封板</h3>
+          <div class="cap-tag-grid">
+            <span class="cap-tag">锆珠喷砂</span>
+            <span class="cap-tag">PVD 镀膜</span>
+            <span class="cap-tag">限样封板</span>
+          </div>
+        </div>
+        <div>
+          <ul class="cap-deliverables">
+            <li data-i18n="cap3_d1">6061/6063 铝合金阳极本色氧化与耐汗渍涂层测试</li>
+            <li data-i18n="cap3_d2">双射包胶（TPE/PPSU）止滑微纹理模具咬花规格书</li>
+            <li data-i18n="cap3_d3">签署供方三方限度签样块（上下限色差 ΔE ≤ 0.6）</li>
+          </ul>
+          <div class="cap-fee-row">
+            <span class="cap-fee-chip" data-i18n="cap3_fee">¥26,000 起 · 2–3 周</span>
+            <button type="button" class="cap-select-btn" data-select-scope="03 CMF 表面工艺打样库" data-i18n="cap_select">带入需求评估</button>
+          </div>
+        </div>
+        <div class="cap-stills-pair">
+          <img src="/src/assets/images/zhuoyi_hifi_dac_1797427339892.jpg" alt="拉丝黑钛铝配黄铜旋钮 CMF" referrerpolicy="no-referrer" />
+          <img src="/src/assets/images/zhuoyi_cnc_bench_1797427340671.jpg" alt="数显卡尺核对阳极氧化表面样板" referrerpolicy="no-referrer" />
+        </div>
+      </article>
+
+      <article class="cap-row" data-scope="04 环保包材与产线测试治具">
+        <div>
+          <h3 class="cap-row-title" data-i18n="cap4_t">04 · 低碳包装工程与治具交付</h3>
+          <div class="cap-tag-grid">
+            <span class="cap-tag">竹浆模塑</span>
+            <span class="cap-tag">ISTA 跌落</span>
+            <span class="cap-tag">装配治具</span>
+          </div>
+        </div>
+        <div>
+          <ul class="cap-deliverables">
+            <li data-i18n="cap4_d1">湿压甘蔗/竹纤维内衬结构设计与快递跌落合规测试</li>
+            <li data-i18n="cap4_d2">免胶水自锁瓦楞外箱刀模图与阻尼开盒体验调校</li>
+            <li data-i18n="cap4_d3">首百台小批量产线定位工装与气密测试治具出图</li>
+          </ul>
+          <div class="cap-fee-row">
+            <span class="cap-fee-chip" data-i18n="cap4_fee">¥24,000 起 · 2–3 周</span>
+            <button type="button" class="cap-select-btn" data-select-scope="04 环保包材与产线测试治具" data-i18n="cap_select">带入需求评估</button>
+          </div>
+        </div>
+        <div class="cap-stills-pair">
+          <img src="/src/assets/images/zhuoyi_packaging_box_1797427360725.jpg" alt="湿压竹纤维工业保护包装" referrerpolicy="no-referrer" />
+          <img src="/src/assets/images/zhuoyi_workshop_monochrome_1797427340509.jpg" alt="小批量组装与检测台实景" referrerpolicy="no-referrer" />
+        </div>
+      </article>
+    </section>
+
+    <!-- S7 Monochrome Workshop Flanked Timeline + Partner Roster + Barcode Colophon -->
+    <section class="roster-stage" id="roster">
+      <img src="/src/assets/images/zhuoyi_workshop_monochrome_1797427340509.jpg" alt="灼仪深圳试制工坊黑白实景" class="roster-bg-photo" referrerpolicy="no-referrer" />
+      <div class="roster-scrim" aria-hidden="true"></div>
+
+      <div class="roster-top-grid">
+        <div class="flank-word" data-i18n="roster_since">始于</div>
+
+        <div class="roster-center">
+          <p class="roster-kicker" data-i18n="roster_kicker">SELECTED HARDWARE PARTNERS · CLICK TO INSPECT</p>
+          <div class="roster-list" role="list">
+            <button type="button" class="roster-item-btn is-active" data-partner="moke">墨刻咖啡器具 MOKE LAB</button>
+            <button type="button" class="roster-item-btn" data-partner="shengyu">声屿音频 ACOUSTIC BAY</button>
+            <button type="button" class="roster-item-btn" data-partner="jingxu">净序环境传感器 JINGXU</button>
+            <button type="button" class="roster-item-btn" data-partner="xunxing">巡星桌面外设 ORBIT KEY</button>
+          </div>
+          <div class="roster-detail-readout" id="rosterReadout">
+            2023–2025 深度协同：完成 M4 PID 手冲壶双色注塑把手及精密底盘结构，一次试模良率达 96.4%，三年累计量产交付 42,000+ 台。
+          </div>
+        </div>
+
+        <div class="flank-word">2018</div>
+      </div>
+
+      <div class="roster-colophon">
+        <span>SPECIMEN CODE · DFM-ISO2768-MK · SHENZHEN / HANGZHOU</span>
+        <svg viewBox="0 0 180 28" width="150" height="24" fill="currentColor" aria-hidden="true">
+          <rect x="0" y="2" width="3" height="24"/><rect x="6" y="2" width="1.5" height="24"/><rect x="11" y="2" width="4" height="24"/><rect x="19" y="2" width="2" height="24"/>
+          <rect x="25" y="2" width="5" height="24"/><rect x="34" y="2" width="1.5" height="24"/><rect x="39" y="2" width="3" height="24"/><rect x="46" y="2" width="2" height="24"/>
+          <rect x="52" y="2" width="6" height="24"/><rect x="62" y="2" width="2" height="24"/><rect x="68" y="2" width="3" height="24"/><rect x="76" y="2" width="1.5" height="24"/>
+          <rect x="82" y="2" width="4" height="24"/><rect x="91" y="2" width="2.5" height="24"/><rect x="98" y="2" width="5" height="24"/><rect x="108" y="2" width="1.5" height="24"/>
+          <rect x="114" y="2" width="3" height="24"/><rect x="122" y="2" width="2" height="24"/><rect x="129" y="2" width="4.5" height="24"/><rect x="138" y="2" width="2" height="24"/>
+          <rect x="145" y="2" width="5" height="24"/><rect x="155" y="2" width="2" height="24"/><rect x="162" y="2" width="4" height="24"/>
+        </svg>
+        <span data-i18n="roster_cert">NDA 保密协议签署 · 3D 文件全权移交委托方</span>
+      </div>
+    </section>
+
+    <!-- S8 Staggered Closing Stage -->
+    <section class="closing-stage">
+      <div class="closing-headline-grid">
+        <h2 class="closing-display">
+          <span data-i18n="close_l1">聊聊你的</span>
+          <span class="offset-line" data-i18n="close_l2">下一个硬件。</span>
+        </h2>
+        <div class="closing-cta-box">
+          <p data-i18n="close_desc">发送草图、PCB 边界 DXF 或初步构想，工程师将在 48 小时内给出工模预算与首版打样排期建议。</p>
+          <button type="button" class="inquiry-pill-btn" id="footerInquiryBtn" data-i18n="close_btn">发起项目结构评估 →</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h3>ZHUOYI INDUSTRIAL LAB</h3>
+        <p data-i18n="ft_bio">灼仪工业设计所专注硬科技早期产品的造型落地、精密公差结构与量产 CMF 控制，陪伴团队走完从 0 到 10,000 台最难的一公里。</p>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="ft_labs">WORKSHOPS &amp; HOURS</h3>
+        <p data-i18n="ft_sz">深圳南山高新南区 · 手板与 CMF 样板室</p>
+        <p data-i18n="ft_hz">杭州西湖云栖小镇 · 结构与 DFM 工程组</p>
+      </div>
+      <div class="footer-col">
+        <h3 data-i18n="ft_contact">DIRECT LINE</h3>
+        <a href="mailto:dfm@zhuoyi-lab.cn">dfm@zhuoyi-lab.cn</a>
+        <a href="#selected-work" data-i18n="ft_cases">案卷档案 01–05</a>
+        <a href="#capabilities" data-i18n="ft_rates">工艺收费标准</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ZHUOYI INDUSTRIAL DESIGN LAB · ALL DRAWINGS TRANSFERRED TO CLIENT</span>
+      <span>SHENZHEN 22.54°N · HANGZHOU 30.27°N</span>
+    </div>
+  </footer>
+
+  <!-- Case Dossier Modal -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div>
+          <span class="case-code" id="caseModalCode">NO.01</span>
+          <h3 class="case-title" id="caseModalTitle">案件详情</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeCaseModal" aria-label="关闭窗口">×</button>
+      </div>
+      <img id="caseModalImg" src="/src/assets/images/zhuoyi_kettle_cmf_1797427340967.jpg" alt="硬件细节图" class="modal-img" referrerpolicy="no-referrer" />
+      <div class="modal-specs">
+        <div class="modal-spec-cell">
+          <span data-i18n="m_tol">核心公差与工艺</span>
+          <strong id="caseModalSpecA">—</strong>
+        </div>
+        <div class="modal-spec-cell">
+          <span data-i18n="m_cycle">开发到试模周期</span>
+          <strong id="caseModalSpecB">—</strong>
+        </div>
+        <div class="modal-spec-cell">
+          <span data-i18n="m_batch">当前出货量级</span>
+          <strong id="caseModalSpecC">—</strong>
+        </div>
+      </div>
+      <p id="caseModalDesc" style="color: var(--text-secondary); font-size: 14.5px; line-height: 1.75;"></p>
+    </div>
+  </div>
+
+  <!-- Inquiry Drawer Modal -->
+  <div class="modal-backdrop" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inqTitle">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div>
+          <span class="case-code">NEW BRIEF · NDA READY</span>
+          <h3 class="case-title" id="inqTitle" data-i18n="inq_title">预约工业造型与 DFM 结构评估</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeInquiryModal" aria-label="关闭表单">×</button>
+      </div>
+      <form class="inquiry-form" id="inquiryForm">
+        <label>
+          <span data-i18n="inq_scope">需求阶段</span>
+          <select id="inqScopeSelect" name="scope">
+            <option value="01 产品工业造型与人机">01 · 产品工业造型与人机 (¥42,000 起)</option>
+            <option value="02 堆叠结构工程与 DFM">02 · 堆叠结构工程与 DFM (¥58,000 起)</option>
+            <option value="03 CMF 表面工艺打样库">03 · CMF 表面工艺打样库 (¥26,000 起)</option>
+            <option value="04 环保包材与产线测试治具">04 · 环保包材与产线测试治具 (¥24,000 起)</option>
+          </select>
+        </label>
+        <label>
+          <span data-i18n="inq_name">联系人与团队名称</span>
+          <input type="text" required placeholder="例如：林工 · 深圳智感硬件团队" id="inqContactName" />
+        </label>
+        <label>
+          <span data-i18n="inq_brief">主板尺寸、目标材质或预计首发批次量</span>
+          <textarea rows="3" required placeholder="例如：桌面空气质量终端，主板 62x48mm，希望上壳 6063 氧化拉丝，首批目标 3,000 台..." id="inqNotes"></textarea>
+        </label>
+        <button type="submit" class="inquiry-pill-btn" style="align-self: flex-start; min-height: 44px; padding: 0 24px;" data-i18n="inq_submit">生成初步评估工单</button>
+        <div class="form-feedback" id="formFeedback"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

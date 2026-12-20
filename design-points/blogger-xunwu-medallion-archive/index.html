@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · Circular Topic Medallions + 2fr+1fr Aurora Gradient Card</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #ffffff;
+      color: #18181a;
+      font-family: "Noto Sans SC", sans-serif;
+      padding: 40px 28px 56px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    h2 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.9rem;
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .circles {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 20px;
+      max-width: 880px;
+      margin: 0 auto 48px;
+    }
+    .circle-btn {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.25s ease, border-color 0.2s ease;
+    }
+    .circle-btn img { width: 100%; height: 100%; object-fit: cover; }
+    .circle-btn span {
+      position: absolute;
+      inset: 0;
+      background: rgba(18, 18, 22, 0.36);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+    .circle-btn.is-active {
+      border-color: #18181a;
+      transform: translateY(-4px);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .wide-card {
+      grid-column: span 2;
+      position: relative;
+      min-height: 310px;
+      border-radius: 22px;
+      overflow: hidden;
+      padding: 26px 30px;
+      color: #ffffff;
+      background: linear-gradient(128deg, #ef9ac5 0%, #9b8cf2 46%, #7cb8f6 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .wide-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.24;
+      mix-blend-mode: overlay;
+    }
+    .wide-card > * { position: relative; z-index: 2; }
+    .wide-card h3 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.65rem;
+      line-height: 1.32;
+      margin-bottom: 8px;
+    }
+    .std-card .media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .std-card img { width: 100%; height: 100%; object-fit: cover; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      color: #18181a;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .std-card .badge { position: absolute; top: 12px; left: 12px; }
+    .std-card h3 {
+      font-family: "Noto Serif SC", serif;
+      font-size: 1.15rem;
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .std-card small { color: #7b7b85; }
+    @media (max-width: 780px) {
+      .circles { grid-template-columns: repeat(3, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+      .wide-card { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>圆形摄影主题筛选 × 非对称跨列渐变归档流</h2>
+    <div class="circles" id="topics">
+      <button class="circle-btn is-active" type="button" data-filter="all"><img src="/src/assets/images/xunwu_craft_portrait_1797174472897.jpg" alt="" /><span>全部专栏</span></button>
+      <button class="circle-btn" type="button" data-filter="field"><img src="/src/assets/images/xunwu_fieldwork_tea_1797174472901.jpg" alt="" /><span>山野</span></button>
+      <button class="circle-btn" type="button" data-filter="space"><img src="/src/assets/images/xunwu_architecture_hall_1797174472959.jpg" alt="" /><span>书店</span></button>
+      <button class="circle-btn" type="button" data-filter="sound"><img src="/src/assets/images/xunwu_vinyl_listening_1797174490414.jpg" alt="" /><span>声景</span></button>
+      <button class="circle-btn" type="button" data-filter="city"><img src="/src/assets/images/xunwu_night_ramen_1797174507686.jpg" alt="" /><span>巷陌</span></button>
+    </div>
+
+    <div class="grid" id="grid">
+      <article class="wide-card" data-cat="field">
+        <img src="/src/assets/images/xunwu_hero_mist_1797174472449.jpg" alt="" referrerpolicy="no-referrer" />
+        <div><span class="badge">年度策划 · 2fr 跨列渐变卡</span></div>
+        <div>
+          <h3>江南檐角听雨集：十二座老屋瓦当的水声频谱档案</h3>
+          <p style="font-size:0.9rem;opacity:0.9;">打破 3 列平均卡片机械排列，左卡跨两列并以多色模糊渐变叠底呈现编辑部主推专题。</p>
+        </div>
+      </article>
+      <article class="std-card" data-cat="sound">
+        <div class="media">
+          <span class="badge">夜读声景</span>
+          <img src="/src/assets/images/xunwu_vinyl_listening_1797174490414.jpg" alt="" referrerpolicy="no-referrer" />
+        </div>
+        <h3>为什么年轻听众重新购买二手胆机与黑胶？</h3>
+        <small>2026年10月 · 7 分钟阅读</small>
+      </article>
+      <article class="std-card" data-cat="space">
+        <div class="media">
+          <span class="badge">空间与书</span>
+          <img src="/src/assets/images/xunwu_architecture_hall_1797174472959.jpg" alt="" referrerpolicy="no-referrer" />
+        </div>
+        <h3>午后四点西晒里的橡木长桌：上海九家小型读物馆</h3>
+        <small>2026年11月 · 8 分钟阅读</small>
+      </article>
+      <article class="std-card" data-cat="city">
+        <div class="media">
+          <span class="badge">巷陌食记</span>
+          <img src="/src/assets/images/xunwu_night_ramen_1797174507686.jpg" alt="" referrerpolicy="no-referrer" />
+        </div>
+        <h3>雨落玉林竹巷：只有六张高脚凳的宵夜灯火</h3>
+        <small>2026年9月 · 8 分钟阅读</small>
+      </article>
+      <article class="std-card" data-cat="field">
+        <div class="media">
+          <span class="badge">山野纪行</span>
+          <img src="/src/assets/images/xunwu_fieldwork_tea_1797174472901.jpg" alt="" referrerpolicy="no-referrer" />
+        </div>
+        <h3>雾散前的青苔石阶：重走武夷北麓三条挑茶古道</h3>
+        <small>2026年11月 · 12 分钟阅读</small>
+      </article>
+    </div>
+  </div>
+  <script>
+    const btns = document.querySelectorAll(".circle-btn");
+    const cards = document.querySelectorAll("#grid > article");
+    btns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        btns.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const f = btn.dataset.filter;
+        cards.forEach((c) => {
+          c.style.display = f === "all" || c.dataset.cat === f ? "" : "none";
+        });
+      });
+    });
+  </script>
+</body>
+</html>

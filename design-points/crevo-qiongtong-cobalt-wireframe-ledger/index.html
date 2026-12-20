@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计点 · 16-26 水印双色调宣言 + 电钴 CAD 线框与 [01..05] 折叠账本</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #0a0a0d; --cobalt: #4f7cff; --cobalt-b: #7aa0ff; --ink: #f4f6fb; --mid: #a0a7b8; --dim: #5d6475; --line: rgba(244,246,251,0.12); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 32px 32px; color: var(--ink); font-family: "Noto Sans SC", sans-serif; padding: 64px 0; }
+    .shell { width: min(1240px, calc(100% - 48px)); margin-inline: auto; }
+    .about-grid { position: relative; display: grid; grid-template-columns: 240px 1fr; gap: 40px; }
+    .kicker { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--dim); letter-spacing: 0.1em; margin-bottom: 18px; }
+    .thumb { border: 1px solid var(--line); background: #111319; }
+    .thumb img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .thumb div { padding: 8px 10px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--mid); border-top: 1px solid var(--line); }
+    .wm { position: absolute; top: -32px; right: 0; font-family: "Space Grotesk", sans-serif; font-size: clamp(5rem, 13vw, 11rem); font-weight: 800; color: rgba(244,246,251,0.04); line-height: 0.85; pointer-events: none; }
+    .manifesto { font-size: clamp(1.35rem, 2.5vw, 2rem); line-height: 1.48; margin: 0 0 36px; position: relative; z-index: 2; }
+    .manifesto .dim { color: var(--dim); transition: color 0.3s ease; }
+    .manifesto.lit .dim { color: var(--ink); }
+    .wire { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 32px; }
+    .wire-item { border-top: 1px solid var(--line); padding-top: 16px; }
+    .wire-item svg { width: 28px; height: 28px; color: var(--cobalt); margin-bottom: 10px; }
+    .wire-item h4 { margin: 0 0 6px; font-size: 15px; }
+    .wire-item p { margin: 0; font-size: 13px; color: var(--mid); }
+    .btn { display: inline-flex; border: 1px solid rgba(244,246,251,0.22); background: #111319; color: var(--ink); cursor: pointer; font: inherit; }
+    .btn span { padding: 10px 18px; font-size: 13px; }
+    .btn em { width: 40px; background: var(--cobalt); display: grid; place-items: center; font-style: normal; font-weight: 700; }
+    .ledger { margin-top: 72px; }
+    .row { border-bottom: 1px solid var(--line); padding: 24px 0; cursor: pointer; }
+    .row:first-child { border-top: 1px solid var(--line); }
+    .top { display: grid; grid-template-columns: 72px 1fr 0.7fr; align-items: center; gap: 16px; }
+    .idx { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--cobalt-b); }
+    .title { margin: 0; font-size: clamp(1.35rem, 2.6vw, 2.15rem); font-weight: 600; }
+    .tags { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--mid); text-align: right; }
+    .drawer { display: none; margin-top: 16px; padding-left: 88px; color: var(--mid); font-size: 14px; }
+    .row.open .drawer { display: block; }
+    @media (max-width: 900px) { .about-grid, .wire, .top { grid-template-columns: 1fr; } .tags { text-align: left; } .drawer { padding-left: 0; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="about-grid">
+      <div>
+        <div class="kicker">// ABOUT US //</div>
+        <div class="thumb">
+          <img src="/src/assets/images/qiongtong_adaptive_mirror_1797263445720.jpg" alt="洁净室副镜校准" referrerpolicy="no-referrer" />
+          <div>AO-HEX-09 · Cleanroom</div>
+        </div>
+      </div>
+
+      <div style="position:relative;">
+        <div class="wm">16-26</div>
+        <p class="manifesto" id="mf">
+          自 2016 年起，穹瞳专注极寒低压环境大口径伺服驱动与科学相机研发，
+          <span class="dim">让零下三十度高原风沙夜中的每一个角秒，都沉稳如实验室光学平台。</span>
+        </p>
+
+        <div class="wire">
+          <div class="wire-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+            <h4>直驱力矩台架</h4>
+            <p>盲跟均方根 &lt; 0.08 角秒/小时</p>
+          </div>
+          <div class="wire-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5"/></svg>
+            <h4>97 单元共相副镜</h4>
+            <p>2kHz 实时补偿高空湍流波前</p>
+          </div>
+          <div class="wire-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="16" height="16"/><circle cx="12" cy="12" r="4"/></svg>
+            <h4>深冷科学 sCMOS</h4>
+            <p>-95°C 真空腔体封装</p>
+          </div>
+        </div>
+
+        <button class="btn" id="litBtn" type="button"><span>切换宣言灰阶高亮点亮</span><em>→</em></button>
+      </div>
+    </div>
+
+    <div class="ledger">
+      <div class="kicker">// CAPABILITIES LEDGER //</div>
+      <div class="row open">
+        <div class="top"><span class="idx">[01]</span><h3 class="title">大口径直驱经纬仪跟踪系统</h3><span class="tags">/ 力矩直驱 / 28位光栅</span></div>
+        <div class="drawer">在 4000m 高原九级瞬间阵风冲击下维持 0.15 角秒稳定盲跟，直接适配巡天望远镜闭环指令。</div>
+      </div>
+      <div class="row">
+        <div class="top"><span class="idx">[02]</span><h3 class="title">深冷背照式天文科学相机</h3><span class="tags">/ 95mm 靶面 / 1.1e- 噪声</span></div>
+        <div class="drawer">离子泵保压真空腔支持三年连续无霜观测周期，FITS 原生直传巡天流水线。</div>
+      </div>
+      <div class="row">
+        <div class="top"><span class="idx">[03]</span><h3 class="title">碳纤维双缝全自动闭舱圆顶</h3><span class="tags">/ 红外云雷达 / 16秒封闭</span></div>
+        <div class="drawer">内置电容不间断独立安全闭舱供电，突发暴雪冻雨断电也可零延迟密闭防护。</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    document.getElementById("litBtn").addEventListener("click", () => {
+      document.getElementById("mf").classList.toggle("lit");
+    });
+    document.querySelectorAll(".row").forEach((r) => {
+      r.addEventListener("click", () => {
+        const open = r.classList.contains("open");
+        document.querySelectorAll(".row").forEach((x) => x.classList.remove("open"));
+        if (!open) r.classList.add("open");
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+:root {
+  /* Warm Sunlit Cotton Paper Polarity (Rotated Hue System vs Variant 01) */
+  --lw-paper: #faf7f0;
+  --lw-white: #fffdfa;
+  --lw-apricot: #fbe9df;
+  --lw-apricot-deep: #f5ddd0;
+  --lw-butter: #f6df9f;
+
+  /* Rich Espresso Lacquer Ink & Kiln Celadon Accent */
+  --lw-ink: #3b1810;
+  --lw-body: #3d332e;
+  --lw-muted: #6e6059;
+  --lw-celadon: #12564f;
+  --lw-celadon-dark: #0c3d38;
+  --lw-rose: #b84239;
+
+  /* Borders & Hairlines */
+  --lw-hairline: rgba(59, 24, 16, 0.11);
+  --lw-hairline-strong: rgba(59, 24, 16, 0.22);
+
+  /* Typography */
+  --lw-font-display: "Fraunces", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --lw-font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout & Geometry */
+  --lw-max: 1320px;
+  --lw-radius-sm: 8px;
+  --lw-radius-md: 12px;
+  --lw-radius-lg: 16px;
+
+  /* Motion */
+  --lw-ease: cubic-bezier(0.165, 0.84, 0.44, 1);
+}

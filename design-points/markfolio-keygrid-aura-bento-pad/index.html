@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — KEYGRID 键格 · 1+3 呼吸方位光晕拼图与 QMK 实时测试台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #050507; --card: #121216; --ink: #f5f5f7; --muted: #a1a1aa; --line: rgba(255,255,255,0.12); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg); color: var(--ink); font-family: 'Inter', 'Noto Sans SC', sans-serif; min-height: 100vh; }
+    .stage { max-width: 1120px; margin: 0 auto; padding: 40px clamp(18px, 4vw, 40px); }
+    .head { text-align: center; margin-bottom: 32px; }
+    .head h2 { font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif; font-size: clamp(1.7rem, 3.6vw, 2.5rem); font-weight: 500; }
+    .head span { color: #71717a; }
+    .mosaic { display: grid; grid-template-columns: 0.96fr 1.04fr; gap: 18px; align-items: stretch; }
+    .right { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .wide { grid-column: 1 / -1; }
+    .card {
+      position: relative; overflow: hidden; border-radius: 24px; padding: 26px;
+      background: var(--card); border: 1px solid var(--line);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .card::before {
+      content: ""; position: absolute; width: 280px; height: 280px; border-radius: 50%;
+      filter: blur(52px); opacity: 0.42; pointer-events: none;
+      animation: breathe 8s ease-in-out infinite alternate;
+    }
+    .card--cobalt::before { background: rgba(76, 110, 245, 0.55); top: -90px; left: -90px; }
+    .card--amber::before { background: rgba(255, 120, 71, 0.46); top: -80px; right: -80px; }
+    .card--violet::before { background: rgba(168, 85, 247, 0.42); bottom: -80px; left: -60px; }
+    .card--emerald::before { background: rgba(16, 185, 129, 0.36); bottom: -80px; right: -60px; }
+    @keyframes breathe { from { transform: scale(0.95); opacity: 0.34; } to { transform: scale(1.1); opacity: 0.56; } }
+    .card > * { position: relative; z-index: 2; }
+    h3 { font-family: 'Space Grotesk', 'Noto Sans SC', sans-serif; font-size: 19px; font-weight: 500; margin-bottom: 6px; }
+    p { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+    .pad {
+      padding: 16px; border-radius: 16px;
+      background: rgba(5, 5, 8, 0.72); border: 1px solid rgba(255,255,255,0.09);
+    }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab, .chip {
+      padding: 6px 11px; border-radius: 999px; font-family: 'JetBrains Mono', monospace; font-size: 11px;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--line); color: var(--muted); cursor: pointer;
+    }
+    .tab.is-on, .chip.is-on { background: rgba(76, 110, 245, 0.25); border-color: #4c6ef5; color: #fff; }
+    .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .key {
+      padding: 12px 8px; border-radius: 10px; background: #191a22; border: 1px solid rgba(255,255,255,0.1);
+      color: var(--ink); font-family: 'JetBrains Mono', monospace; font-size: 11px; text-align: center; cursor: pointer;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .key.is-hit { transform: translateY(2px); border-color: #ff7847; background: rgba(255, 120, 71, 0.18); }
+    .readout {
+      margin-top: 10px; display: flex; justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8b9dff;
+    }
+    @media (max-width: 820px) {
+      .mosaic, .right { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="head">
+      <h2>为桌面效率 <span>重新编译交互层</span></h2>
+    </div>
+    <div class="mosaic">
+      <div class="card card--cobalt">
+        <div>
+          <h3>实时热键层矩阵与旋钮曲线</h3>
+          <p>直接写入 8 层本地 EEPROM 键值，点击任意物理键格模拟 0.8ms HID 上报。</p>
+        </div>
+        <div class="pad">
+          <div class="tabs" id="tabs">
+            <button type="button" class="tab is-on" data-l="0">Layer 0 · 通用</button>
+            <button type="button" class="tab" data-l="1">Layer 1 · 剪辑</button>
+            <button type="button" class="tab" data-l="2">Layer 2 · 终端</button>
+          </div>
+          <div class="keys" id="keys"></div>
+          <div class="readout"><span id="ro">HID_READY</span><span>1000Hz · 0.8ms</span></div>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="card card--amber wide">
+          <div>
+            <h3>焦点窗口自动切层感知</h3>
+            <p>切入调色、代码或浏览器瞬间匹配对应键位层，点击下方软件验证同步联动。</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;" id="apps">
+            <button type="button" class="chip is-on" data-l="1">DaVinci Resolve → Layer 1</button>
+            <button type="button" class="chip" data-l="2">VS Code / Terminal → Layer 2</button>
+            <button type="button" class="chip" data-l="0">Figma Canvas → Layer 0</button>
+          </div>
+        </div>
+
+        <div class="card card--violet">
+          <div>
+            <h3>亚毫秒 USB / 2.4G</h3>
+            <p>原生 C 固件 1000Hz 轮询，推杆阻尼零卡顿丢帧。</p>
+          </div>
+        </div>
+
+        <div class="card card--emerald">
+          <div>
+            <h3>纯离线 JSON 导出</h3>
+            <p>键位随 .keygrid 归档进 Git 仓库，断网永不过期。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LAYERS = [
+      ['⌘C 复制', '⌘V 粘贴', '⌘Z 撤回', 'Spotlight', '区域截屏', '一键静音'],
+      ['刀片 (B)', '重置色轮', '旁通节点', '逐帧退回', '逐帧推进', '导出队列'],
+      ['tmux 分屏', 'git status', 'Clear', 'Nvim 保存', 'FZF 搜索', '运行测试'],
+    ];
+    const keysEl = document.getElementById('keys');
+    const ro = document.getElementById('ro');
+    const tabs = Array.from(document.querySelectorAll('#tabs .tab'));
+    function render(l) {
+      keysEl.innerHTML = LAYERS[l].map((k, i) => `<button type="button" class="key"><span style="opacity:.45;display:block;font-size:9px">K${i+1}</span>${k}</button>`).join('');
+      keysEl.querySelectorAll('.key').forEach((btn) => btn.addEventListener('click', () => {
+        keysEl.querySelectorAll('.key').forEach((b) => b.classList.remove('is-hit'));
+        btn.classList.add('is-hit');
+        ro.textContent = `HID_SEND -> ${btn.textContent.slice(2)}`;
+      }));
+    }
+    tabs.forEach((t) => t.addEventListener('click', () => {
+      tabs.forEach((b) => b.classList.remove('is-on')); t.classList.add('is-on');
+      render(Number(t.dataset.l)); ro.textContent = `LAYER -> ${t.dataset.l}`;
+    }));
+    document.querySelectorAll('#apps .chip').forEach((c) => c.addEventListener('click', () => {
+      document.querySelectorAll('#apps .chip').forEach((x) => x.classList.remove('is-on')); c.classList.add('is-on');
+      const l = Number(c.dataset.l);
+      tabs.forEach((b, i) => b.classList.toggle('is-on', i === l));
+      render(l); ro.textContent = `APP_FOCUS -> Layer ${l}`;
+    }));
+    render(0);
+  </script>
+</body>
+</html>

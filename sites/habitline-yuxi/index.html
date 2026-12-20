@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>语汐 YUXI — 每日 15 分钟真实语境影子跟读与听觉留存伴侣</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S1: Floating 3-Island Pill Header -->
+  <div class="yx-header-wrap">
+    <div class="yx-header-row">
+      <a href="#top" class="yx-island yx-brand-pill">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <circle cx="14" cy="14" r="14" fill="url(#yxGrad)" />
+          <path d="M7 15h3l2-5 3 8 2-4h4" stroke="#131515" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <defs>
+            <linearGradient id="yxGrad" x1="0" y1="0" x2="28" y2="28">
+              <stop stop-color="#f95b16" />
+              <stop offset="1" stop-color="#fbbf24" />
+            </linearGradient>
+          </defs>
+        </svg>
+        <span data-i18n="brand">语汐 YUXI</span>
+      </a>
+
+      <nav class="yx-island yx-nav-pill" aria-label="主导航">
+        <a href="#inside" class="yx-nav-link is-active" data-i18n="nav_1">内部构造</a>
+        <a href="#usecase" class="yx-nav-link" data-i18n="nav_2">适用人群</a>
+        <a href="#metrics" class="yx-nav-link" data-i18n="nav_3">真实成效</a>
+        <a href="#assist" class="yx-nav-link" data-i18n="nav_4">智能调度</a>
+      </nav>
+
+      <div class="yx-island yx-store-pill">
+        <button id="langToggle" class="yx-icon-btn" type="button">EN</button>
+        <a href="#download" class="yx-icon-btn" aria-label="下载 App">↓</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- S2: Obsidian Burnt-Amber Hero fading into Clean Light Surface -->
+  <section class="yx-hero" id="top">
+    <div class="yx-hero-bg" aria-hidden="true">
+      <img src="/src/assets/images/yuxi_hero_silhouette_1797176015493.jpg" alt="" referrerpolicy="no-referrer" />
+    </div>
+    <div class="yx-hero-overlay" aria-hidden="true"></div>
+
+    <div class="yx-shell yx-hero-content">
+      <div class="yx-new-pill">
+        <span class="yx-new-badge" data-i18n="new_badge">新版 2.4</span>
+        <span data-i18n="new_sub">更轻盈且入耳的语言习得节律</span>
+      </div>
+
+      <h1 class="yx-hero-h1" data-i18n="hero_h1">让外语听说真正留在记忆里</h1>
+      <p class="yx-hero-sub" data-i18n="hero_sub">只在适合当下通勤或睡前的片段，推给你一句恰当声轨与 3 分钟跟读卡片，告别大部头背词焦虑。</p>
+
+      <div class="yx-hero-actions">
+        <a href="#download" class="yx-btn-white" data-i18n="hero_btn1">免费开启今日听读</a>
+        <button type="button" id="openDemoBtn" class="yx-btn-glass" data-i18n="hero_btn2">▶ 试听跟读片段</button>
+      </div>
+
+      <!-- Emerging Dark Translucent Mobile Widget Trio -->
+      <div class="yx-hero-widgets">
+        <div class="yx-glass-widget">
+          <div style="width:38px;height:38px;border-radius:50%;background:var(--yx-orange);display:grid;place-items:center;margin:0 auto 10px;font-size:16px;">✦</div>
+          <div style="font-weight:700;font-size:14px;" data-i18n="hw_left_t">7 天无压语感激活</div>
+          <div style="font-size:12px;opacity:0.7;margin-top:4px;" data-i18n="hw_left_s">每日仅需 15 分钟盲听</div>
+        </div>
+
+        <div class="yx-glass-widget yx-hero-phone">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;opacity:0.75;">
+            <span>07:32</span>
+            <span data-i18n="hw_streak">连续 18 天</span>
+          </div>
+          <div style="text-align:left;font-weight:700;font-size:15px;margin-top:8px;" data-i18n="hw_today">今日听读胶囊 · 3/5</div>
+          <div class="yx-task-row">
+            <span data-i18n="hw_t1">早班地铁精听 · 12/14</span>
+            <span class="yx-pct-pill yx-pct-amber">85%</span>
+          </div>
+          <div class="yx-task-row">
+            <span data-i18n="hw_t2">三段原声跟读校准</span>
+            <span class="yx-pct-pill yx-pct-green">100%</span>
+          </div>
+          <div class="yx-task-row">
+            <span data-i18n="hw_t3">生词微回响复习</span>
+            <span class="yx-pct-pill yx-pct-mint">67%</span>
+          </div>
+        </div>
+
+        <div class="yx-glass-widget">
+          <div style="font-size:12.5px;font-weight:600;opacity:0.85;" data-i18n="hw_right_t">本周三项留存指标</div>
+          <div class="yx-ring-row">
+            <div><div class="yx-ring-circle">65%</div><div style="font-size:11px;opacity:0.75;margin-top:4px;" data-i18n="hr_1">连读</div></div>
+            <div><div class="yx-ring-circle">87%</div><div style="font-size:11px;opacity:0.75;margin-top:4px;" data-i18n="hr_2">语调</div></div>
+            <div><div class="yx-ring-circle">94%</div><div style="font-size:11px;opacity:0.75;margin-top:4px;" data-i18n="hr_3">盲听</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3: Inline-Capsule Manifesto + Centered Interactive Phone Wall -->
+  <section class="yx-manifesto-sec">
+    <div class="yx-shell">
+      <h2 class="yx-manifesto-h2" data-i18n="s3_h2">
+        用真正贴合早间通勤<span class="yx-inline-cap"><img src="/src/assets/images/yuxi_lifestyle_commute_1797176015834.jpg" alt="" referrerpolicy="no-referrer" /></span>与睡前片刻的界面，把听力<span class="yx-inline-cap"><img src="/src/assets/images/linqi_acoustic_pod_1796808172748.jpg" alt="" referrerpolicy="no-referrer" /></span>与口语巩固变成日常呼吸。
+      </h2>
+
+      <div class="yx-hash-row">
+        <span class="yx-hash-tag" data-i18n="ht_1">#外企例会</span>
+        <span class="yx-hash-tag" data-i18n="ht_2">#雅思考生</span>
+        <span class="yx-hash-tag" data-i18n="ht_3">#数字游民</span>
+        <span class="yx-hash-tag" data-i18n="ht_4">#播客精听</span>
+      </div>
+    </div>
+
+    <div class="yx-phone-stage">
+      <div class="yx-flank-wall" aria-hidden="true">
+        <div class="yx-flank-track">
+          <div class="yx-tile-sq"><div class="yx-glow-orb" style="background:#f95b16;">♪</div><span data-i18n="ft_1">早间新闻盲听</span></div>
+          <div class="yx-tile-sq is-photo"><img src="/src/assets/images/yuxi_lifestyle_commute_1797176015834.jpg" alt="" referrerpolicy="no-referrer" /></div>
+          <div class="yx-tile-sq"><div class="yx-glow-orb" style="background:#3b82f6;">🎙</div><span data-i18n="ft_2">影子跟读 5 min</span></div>
+          <div class="yx-flank-spacer"></div>
+          <div class="yx-tile-sq is-photo"><img src="/src/assets/images/zhijing_study_workbook_1796808175098.jpg" alt="" referrerpolicy="no-referrer" /></div>
+          <div class="yx-tile-sq"><div class="yx-glow-orb" style="background:#ec4899;">✎</div><span data-i18n="ft_3">句式随手记</span></div>
+          <div class="yx-tile-sq is-photo"><img src="/src/assets/images/yuxi_hero_silhouette_1797176015493.jpg" alt="" referrerpolicy="no-referrer" /></div>
+        </div>
+        <div class="yx-flank-track">
+          <div class="yx-tile-sq is-photo"><img src="/src/assets/images/linqi_study_teahouse_1796808171800.jpg" alt="" referrerpolicy="no-referrer" /></div>
+          <div class="yx-tile-sq"><div class="yx-glow-orb" style="background:#ef4444;">≋</div><span data-i18n="ft_4">弱读连读分解</span></div>
+          <div class="yx-tile-sq is-photo"><img src="/src/assets/images/linqi_acoustic_pod_1796808172748.jpg" alt="" referrerpolicy="no-referrer" /></div>
+          <div class="yx-flank-spacer"></div>
+          <div class="yx-tile-sq"><div class="yx-glow-orb" style="background:#8b5cf6;">☾</div><span data-i18n="ft_5">睡前零屏幕听</span></div>
+          <div class="yx-tile-sq is-photo"><img src="/src/assets/images/yuxi_lifestyle_commute_1797176015834.jpg" alt="" referrerpolicy="no-referrer" /></div>
+          <div class="yx-tile-sq"><div class="yx-glow-orb" style="background:#10b981;">✓</div><span data-i18n="ft_6">周末无负担补录</span></div>
+        </div>
+      </div>
+
+      <!-- Interactive Center Phone -->
+      <div class="yx-iphone-frame">
+        <div class="yx-iphone-screen">
+          <div class="yx-phone-dark-chart">
+            <div style="display:flex;justify-content:space-between;font-size:12px;">
+              <strong id="chartPctLabel">86% 本周入耳专注</strong>
+              <span style="opacity:0.7;">Mon – Sun</span>
+            </div>
+            <svg viewBox="0 0 280 86" width="100%" style="margin-top:12px;" aria-hidden="true">
+              <defs>
+                <linearGradient id="lineFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop stop-color="#f95b16" stop-opacity="0.38" />
+                  <stop offset="1" stop-color="#f95b16" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path d="M8 62 C44 26, 78 52, 118 46 C158 40, 186 18, 224 26 C248 31, 260 44, 272 48 L272 86 L8 86 Z" fill="url(#lineFill)" />
+              <path d="M8 62 C44 26, 78 52, 118 46 C158 40, 186 18, 224 26 C248 31, 260 44, 272 48" fill="none" stroke="#f95b16" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="118" cy="46" r="5" fill="#141517" stroke="#ffffff" stroke-width="2.5" />
+            </svg>
+          </div>
+
+          <div class="yx-phone-body">
+            <div class="yx-kpi-pair">
+              <div class="yx-kpi-mini"><strong style="font-size:18px;">12</strong> <span data-i18n="ip_s1">周连贯跟读</span></div>
+              <div class="yx-kpi-mini"><strong style="font-size:18px;">07</strong> <span data-i18n="ip_s2">实景音库集</span></div>
+            </div>
+
+            <div style="font-size:12.5px;font-weight:700;margin-top:14px;" data-i18n="ip_stacks">点选切入声景组合</div>
+            <div class="yx-stack-tabs">
+              <button type="button" class="yx-stack-card is-selected" data-stack="morning" style="background:var(--yx-mint);">
+                <strong style="display:block;font-size:12px;" data-i18n="st_1_t">早班地铁精听</strong>
+                <span style="font-size:11px;color:var(--yx-ink-mid);" data-i18n="st_1_d">慢速拆词 · 跟读 3 句</span>
+              </button>
+              <button type="button" class="yx-stack-card" data-stack="night" style="background:var(--yx-lavender);">
+                <strong style="display:block;font-size:12px;" data-i18n="st_2_t">睡前闭眼复现</strong>
+                <span style="font-size:11px;color:var(--yx-ink-mid);" data-i18n="st_2_d">去屏幕 · 10 min 回听</span>
+              </button>
+            </div>
+
+            <div class="yx-ai-hint-box">
+              <strong style="color:#6d28d9;">✦ <span data-i18n="ip_ai_h">声学记忆建议</span></strong>
+              <p id="phoneStackAdvice" style="margin:4px 0 0;color:var(--yx-ink-mid);" data-i18n="ip_ai_b">据本周复听记录，你在早晨 08:20 对弱读连音的识别准确率高出 24%。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="yx-shell">
+      <div class="yx-rating-pill">
+        <span style="color:#f59e0b;">★</span>
+        <strong>4.7</strong>
+        <span style="color:var(--yx-ink-muted);" data-i18n="s3_rate">评分（基于 125+ 位真实跟读用户反馈）</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4: What's Inside Two Interactive Bento Panels -->
+  <section class="yx-inside-sec" id="inside">
+    <div class="yx-shell">
+      <div class="yx-split-head">
+        <div>
+          <span class="yx-tag-pill" data-i18n="s4_pill">结构清晰无负担</span>
+          <h2 class="yx-h2" data-i18n="s4_h2">让每日开口保持清晰秩序</h2>
+        </div>
+        <p style="margin:0;color:var(--yx-ink-mid);" data-i18n="s4_lead">放弃打满红点的打卡强迫症。遇到出差加班或喉咙疲惫，可一键切换护嗓倾听日，保留你累积至今的全部连贯感。</p>
+      </div>
+
+      <div class="yx-two-cards">
+        <article class="yx-inside-card">
+          <div>
+            <h3 style="margin:0 0 8px;font-size:21px;" data-i18n="c1_h3">弹性断签豁免日历</h3>
+            <p style="margin:0 0 20px;font-size:14.5px;color:var(--yx-ink-mid);" data-i18n="c1_p">传统软件错过 1 天便清零 50 天记录；语汐允许每周设置 2 天休整日。</p>
+
+            <div class="yx-grace-cal">
+              <strong style="font-size:16px;" data-i18n="cal_title">已稳定维持 28 天语感</strong>
+              <div class="yx-cal-dots">
+                <div><div class="yx-day-btn is-grace">✈</div><div style="font-size:11px;margin-top:4px;">周一</div></div>
+                <div><div class="yx-day-btn">13</div><div style="font-size:11px;margin-top:4px;">周二</div></div>
+                <div><div class="yx-day-btn">14</div><div style="font-size:11px;margin-top:4px;">周三</div></div>
+                <div><div class="yx-day-btn">15</div><div style="font-size:11px;margin-top:4px;">周四</div></div>
+                <div><div class="yx-day-btn">16</div><div style="font-size:11px;margin-top:4px;">周五</div></div>
+                <div><div class="yx-day-btn" style="background:#d4d8dd;color:#444;">17</div><div style="font-size:11px;margin-top:4px;">周六</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="yx-grace-pills">
+            <button type="button" class="yx-grace-chip is-active" data-grace="出差降频模式开启" data-i18n="gp_1">✈ 出差模式保护中</button>
+            <button type="button" class="yx-grace-chip" data-grace="声带休息 · 仅保留纯盲听" data-i18n="gp_2">☺ 护嗓只听不说日</button>
+            <button type="button" class="yx-grace-chip" data-grace="周末弹性减半时长" data-i18n="gp_3">☀ 周末双倍温习</button>
+          </div>
+        </article>
+
+        <article class="yx-inside-card yx-nature-card">
+          <div>
+            <h3 style="margin:0 0 8px;font-size:21px;" data-i18n="c2_h3">随一天光线排布的听读流</h3>
+            <p style="margin:0 0 22px;font-size:14.5px;color:rgba(255,255,255,0.75);" data-i18n="c2_p">只显示此刻最顺耳的那一条音频任务，不被几十集待播课程淹没。</p>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div class="yx-time-bar is-accent">
+              <span>07:00 AM · <strong data-i18n="tb_1">晨起慢听 1 段热身</strong></span>
+              <span>5 min</span>
+            </div>
+            <div class="yx-time-bar">
+              <span>07:30 AM · <strong data-i18n="tb_2">地铁影子跟读训练</strong></span>
+              <span>15 min</span>
+            </div>
+            <div class="yx-time-bar">
+              <span>09:00 PM · <strong data-i18n="tb_3">盲听复盘 3 个难点句</strong></span>
+              <span>Before Sleep</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: Dotted-Paper Interactive Lifestyle Scenario Stage -->
+  <section id="usecase" style="padding:10px 0 60px;">
+    <div class="yx-shell">
+      <div class="yx-dot-stage">
+        <span class="yx-tag-pill" data-i18n="s5_pill">贴合真实生活节奏</span>
+        <h2 class="yx-h2" style="max-width:540px;margin-inline:auto;" data-i18n="s5_h2">为不同的学习场域自然适配</h2>
+
+        <div class="yx-tab-pills" role="tablist">
+          <button type="button" class="yx-tab-pill is-active" data-scene="pro" data-i18n="sc_1">外企与跨境职场</button>
+          <button type="button" class="yx-tab-pill" data-scene="student" data-i18n="sc_2">备考研读学生</button>
+          <button type="button" class="yx-tab-pill" data-scene="remote" data-i18n="sc_3">远程居家协同</button>
+          <button type="button" class="yx-tab-pill" data-scene="parent" data-i18n="sc_4">居家碎片带娃</button>
+        </div>
+
+        <div class="yx-scene-frame">
+          <img id="sceneImg" src="/src/assets/images/yuxi_lifestyle_commute_1797176015834.jpg" alt="使用情景展示" referrerpolicy="no-referrer" />
+          <div class="yx-scene-overlay">
+            <p id="sceneDesc" style="margin:0 0 12px;font-size:14.5px;line-height:1.6;" data-i18n="sc_1_d">面向高频跨国例会与漫长通勤路途：自动切为 6 分钟纯音频盲听与连音标记。</p>
+            <div><strong id="sceneStat" style="font-size:32px;line-height:1;">87%</strong> <span style="font-size:13px;opacity:0.85;" data-i18n="sc_metric">四周后连贯留存率</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6: 4-Portrait Outcomes Strip -->
+  <section class="yx-outcomes-sec" id="metrics">
+    <div class="yx-shell">
+      <div class="yx-split-head" style="margin-bottom:0;">
+        <h2 class="yx-h2" data-i18n="s6_h2">大家正在用语汐实现的改变</h2>
+        <div style="text-align:right;font-size:14px;color:var(--yx-ink-mid);" data-i18n="s6_sub">51+ 真实长期学习者长期打卡追踪 ★★★★★</div>
+      </div>
+
+      <div class="yx-outcomes-grid">
+        <article class="yx-outcome-card">
+          <img src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" alt="用户顾屿" referrerpolicy="no-referrer" />
+          <div class="yx-outcome-scrim">
+            <div style="font-size:13px;">顾屿 · 跨境产品总监</div>
+            <div><div style="font-size:28px;font-weight:700;">87%</div><div style="font-size:13px;opacity:0.86;" data-i18n="oc_1">早晚例会听辨反应速度明显加快</div></div>
+          </div>
+        </article>
+        <article class="yx-outcome-card">
+          <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="用户林知夏" referrerpolicy="no-referrer" />
+          <div class="yx-outcome-scrim">
+            <div style="font-size:13px;">林知夏 · 远程全栈工程师</div>
+            <div><div style="font-size:15px;font-weight:600;line-height:1.4;" data-i18n="oc_2">切换到周末弹性模式后，半年内不再像过去那样一断就彻底放弃。</div></div>
+          </div>
+        </article>
+        <article class="yx-outcome-card">
+          <img src="/src/assets/images/playwave_podcast_host_1797079171600.jpg" alt="用户程然" referrerpolicy="no-referrer" />
+          <div class="yx-outcome-scrim">
+            <div style="font-size:13px;">程然 · 留学口语备考</div>
+            <div><div style="font-size:15px;font-weight:600;line-height:1.4;" data-i18n="oc_3">本月用声景队列完成了 40 组雅思高频跟读切片，口音自然很多。</div></div>
+          </div>
+        </article>
+        <article class="yx-outcome-card">
+          <img src="/src/assets/images/xunwu_craft_portrait_1797174472897.jpg" alt="用户沈佳" referrerpolicy="no-referrer" />
+          <div class="yx-outcome-scrim">
+            <div style="font-size:13px;">沈佳 · 独立插画师</div>
+            <div><div style="font-size:15px;font-weight:600;line-height:1.4;" data-i18n="oc_4">画图间隙听 15 分钟原声访谈，三个月后不用字幕也能看懂海外工艺频道。</div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7: Glowing 62,000+ Counter + Earth Horizon -->
+  <section class="yx-earth-sec">
+    <div class="yx-shell">
+      <span class="yx-tag-pill" data-i18n="s7_pill">真实留存数据</span>
+      <h2 class="yx-h2" style="max-width:520px;margin-inline:auto;" data-i18n="s7_h2">日积月累的语音输入如何跨越时间</h2>
+
+      <div class="yx-glow-num-wrap">
+        <p class="yx-glow-num">62,000+</p>
+        <span class="yx-tilted-note" data-i18n="s7_badge">上月累计完成真实语境跟读</span>
+      </div>
+    </div>
+    <div class="yx-earth-img-wrap">
+      <img src="/src/assets/images/yuxi_earth_horizon_1797176031764.jpg" alt="清晨云端之上地球地平线" referrerpolicy="no-referrer" />
+    </div>
+  </section>
+
+  <!-- S8: Adaptive AI Schedule Panel -->
+  <section class="yx-ai-sec" id="assist">
+    <div class="yx-shell">
+      <div class="yx-ai-grid">
+        <div>
+          <span class="yx-tag-pill" data-i18n="s8_pill">更少纠结，自然开口</span>
+          <h2 class="yx-h2" data-i18n="s8_h2">顺应当天精力动态调整的听读调度</h2>
+          <p style="margin:14px 0 0;color:var(--yx-ink-mid);" data-i18n="s8_p">系统不会死板塞满未读提醒，而是识别通勤时段与过往跟读疲劳点自动重排顺序。</p>
+
+          <div class="yx-ai-modes">
+            <button type="button" class="yx-ai-btn is-active" data-slot="commute">
+              <strong style="display:block;font-size:15px;" data-i18n="ai_1_t">通勤噪音动态匹配</strong>
+              <span style="font-size:13px;color:var(--yx-ink-mid);" data-i18n="ai_1_d">自动推入高清晰度访谈片段，无需盯屏幕</span>
+            </button>
+            <button type="button" class="yx-ai-btn" data-slot="priority">
+              <strong style="display:block;font-size:15px;" data-i18n="ai_2_t">难点弱读复现优先级</strong>
+              <span style="font-size:13px;color:var(--yx-ink-mid);" data-i18n="ai_2_d">将前日卡壳句自动前移至当日最佳记忆窗</span>
+            </button>
+            <button type="button" class="yx-ai-btn" data-slot="weekly">
+              <strong style="display:block;font-size:15px;" data-i18n="ai_3_t">每周输入/输出平衡洞察</strong>
+              <span style="font-size:13px;color:var(--yx-ink-mid);" data-i18n="ai_3_d">精简无效泛听，提示最需要开口的 10 分钟</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="yx-sky-panel">
+          <div class="yx-sky-phone">
+            <div style="font-size:12px;font-weight:700;color:var(--yx-ink-muted);" data-i18n="sp_hdr">今日调度预览 · 19:02</div>
+            <div class="yx-slot-card" style="background:#e9fbe9;">
+              <span data-i18n="sp_1">✓ 晨起连读热身</span>
+              <span>07:18</span>
+            </div>
+            <div class="yx-slot-card is-suggested" id="aiSuggestedRow">
+              <span id="aiSuggestedText" data-i18n="sp_2">⇢ 已智能插入：8 分钟地铁精听</span>
+              <strong style="color:#2563eb;" data-i18n="sp_2_tag">马上可用</strong>
+            </div>
+            <div class="yx-slot-card">
+              <span data-i18n="sp_3">◎ 核心工作块 · 暂停推送</span>
+              <span>10:30</span>
+            </div>
+            <div class="yx-slot-card">
+              <span data-i18n="sp_4">☾ 睡前盲听巩固</span>
+              <span>22:15</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S9: 3-Col Masonry Review Wall w/ Expand Button -->
+  <section class="yx-reviews-sec">
+    <div class="yx-shell">
+      <div style="text-align:center;">
+        <span class="yx-tag-pill" data-i18n="s9_pill">每天真实使用瞬间</span>
+        <h2 class="yx-h2" data-i18n="s9_h2">在通勤地铁、书桌与清晨散步之间</h2>
+      </div>
+
+      <div class="yx-masonry-wrap" id="masonryWrap">
+        <div class="yx-masonry-grid">
+          <article class="yx-review-tile">
+            <p style="margin:0;font-size:14.5px;" data-i18n="rv_1">“终于有一个不靠催命小红点和断签惩罚逼人的英语工具，早上的 10 分钟跟读让我重新盼望佩戴耳机。”</p>
+            <div class="yx-rev-foot">
+              <div class="yx-rev-person"><img src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" alt="" referrerpolicy="no-referrer" /><div><strong style="display:block;font-size:13.5px;">周晨</strong><span style="font-size:12px;color:var(--yx-ink-muted);">大四备考</span></div></div>
+              <span class="yx-x-dot">𝕏</span>
+            </div>
+          </article>
+
+          <article class="yx-review-tile">
+            <p style="margin:0;font-size:14.5px;" data-i18n="rv_2">“之前试过五款软件都在两周后吃灰，语汐最妙的地方是出差点一下护嗓只听不说，回到家还能丝滑接上第 41 天。”</p>
+            <div class="yx-rev-foot">
+              <div class="yx-rev-person"><img src="/src/assets/images/crevo_director_portrait_1797174490290.jpg" alt="" referrerpolicy="no-referrer" /><div><strong style="display:block;font-size:13.5px;">李明</strong><span style="font-size:12px;color:var(--yx-ink-muted);">硬件产品顾问</span></div></div>
+              <span class="yx-x-dot">𝕏</span>
+            </div>
+          </article>
+
+          <article class="yx-review-tile">
+            <p style="margin:0;font-size:14.5px;" data-i18n="rv_3">“弱读和连音波形提示太精准了，连续用两个月后听美剧原声终于不用死盯着字幕下方。”</p>
+            <div class="yx-rev-foot">
+              <div class="yx-rev-person"><img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="" referrerpolicy="no-referrer" /><div><strong style="display:block;font-size:13.5px;">许诺</strong><span style="font-size:12px;color:var(--yx-ink-muted);">品牌编辑</span></div></div>
+              <span class="yx-x-dot">𝕏</span>
+            </div>
+          </article>
+
+          <article class="yx-review-tile is-extra">
+            <p style="margin:0;font-size:14.5px;" data-i18n="rv_4">“每周回顾图表清晰标出我在周四晚上最容易分神，调整到早上八点跟读后一次全对率涨了很多。”</p>
+            <div class="yx-rev-foot">
+              <div class="yx-rev-person"><img src="/src/assets/images/xunwu_craft_portrait_1797174472897.jpg" alt="" referrerpolicy="no-referrer" /><div><strong style="display:block;font-size:13.5px;">赵毅</strong><span style="font-size:12px;color:var(--yx-ink-muted);">后端研发</span></div></div>
+              <span class="yx-x-dot">𝕏</span>
+            </div>
+          </article>
+
+          <article class="yx-review-tile is-extra">
+            <p style="margin:0;font-size:14.5px;" data-i18n="rv_5">“界面清爽像天气预报一样没有任何社交排名干扰，非常安静，这正是我想要的。”</p>
+            <div class="yx-rev-foot">
+              <div class="yx-rev-person"><img src="/src/assets/images/playwave_podcast_host_1797079171600.jpg" alt="" referrerpolicy="no-referrer" /><div><strong style="display:block;font-size:13.5px;">林可</strong><span style="font-size:12px;color:var(--yx-ink-muted);">体验设计师</span></div></div>
+              <span class="yx-x-dot">𝕏</span>
+            </div>
+          </article>
+
+          <article class="yx-review-tile is-extra">
+            <p style="margin:0;font-size:14.5px;" data-i18n="rv_6">“每张音频卡片不超过三行汉字提示，散步戴蓝牙耳机盲操切下一句很安全。”</p>
+            <div class="yx-rev-foot">
+              <div class="yx-rev-person"><img src="/src/assets/images/crevo_fx_architect_1797174507287.jpg" alt="" referrerpolicy="no-referrer" /><div><strong style="display:block;font-size:13.5px;">韩悦</strong><span style="font-size:12px;color:var(--yx-ink-muted);">跨境电商运营</span></div></div>
+              <span class="yx-x-dot">𝕏</span>
+            </div>
+          </article>
+        </div>
+
+        <div style="text-align:center;margin-top:28px;">
+          <button type="button" id="toggleReviewsBtn" class="yx-btn-white" style="background:var(--yx-ink);color:var(--yx-white);" data-i18n="rv_more">查看全部 6 条实评 ↓</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S10: Sticky FAQ Split + Cloud QR Finale + Minimal 465px Footer -->
+  <section class="yx-faq-sec">
+    <div class="yx-shell">
+      <div class="yx-faq-layout">
+        <div>
+          <span class="yx-tag-pill" data-i18n="faq_pill">常见疑问</span>
+          <h2 class="yx-h2" data-i18n="faq_h2">关于音库、免打扰与离线跟读</h2>
+
+          <div class="yx-support-box">
+            <div style="width:42px;height:42px;border-radius:50%;background:var(--yx-orange);color:#fff;display:grid;place-items:center;font-size:18px;margin-bottom:14px;">🎧</div>
+            <strong style="display:block;font-size:17px;margin-bottom:12px;" data-i18n="sup_t">没找到你要问的问题？</strong>
+            <a href="#download" class="yx-btn-white" style="background:#464a4d;color:#fff;padding:10px 18px;" data-i18n="sup_b">联系支持团队</a>
+          </div>
+        </div>
+
+        <div class="yx-faq-list">
+          <article class="yx-faq-item is-open">
+            <button type="button" class="yx-faq-q" aria-expanded="true"><span data-i18n="fq1">每天同时跟读多少句效果最理想？</span><span>−</span></button>
+            <div class="yx-faq-a" data-i18n="fa1">系统不限上限，但超过 80% 连续半年留存的长期用户每天仅精听并开口跟读 3 至 5 组短句（约 12–15 分钟）。</div>
+          </article>
+          <article class="yx-faq-item">
+            <button type="button" class="yx-faq-q" aria-expanded="false"><span data-i18n="fq2">地铁信号不好可以纯离线缓存听读吗？</span><span>+</span></button>
+            <div class="yx-faq-a" data-i18n="fa2">支持。每晚在 Wi-Fi 下会自动预载次日高音质 15 分钟片段与端侧连读波形分析包，进出隧道无卡顿。</div>
+          </article>
+          <article class="yx-faq-item">
+            <button type="button" class="yx-faq-q" aria-expanded="false"><span data-i18n="fq3">支持导入自己喜欢的商业播客音频吗？</span><span>+</span></button>
+            <div class="yx-faq-a" data-i18n="fa3">支持一键导入公开 RSS 播客或 MP3 原声，语汐会在 20 秒内完成句段切片与精简弱读标音卡生成。</div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="yx-qr-finale" id="download">
+    <div class="yx-shell">
+      <div class="yx-qr-grid">
+        <div>
+          <h2 class="yx-h2" data-i18n="dl_h2">更轻松自在地听懂每一段对话</h2>
+          <p style="margin:14px 0 24px;color:var(--yx-ink-mid);" data-i18n="dl_sub">记录真实提升，顺应自己步调，让每日开口告别压力。</p>
+          <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start;">
+            <button type="button" class="yx-btn-white" style="background:var(--yx-ink);color:#fff;" data-open-dl data-i18n="dl_ios"> 下载 iPhone 版</button>
+            <button type="button" class="yx-btn-white" style="background:#eceeef;color:var(--yx-ink);" data-open-dl data-i18n="dl_and">▶ 获取 Android 安装包</button>
+          </div>
+        </div>
+
+        <div class="yx-hand-phone">
+          <img src="/src/assets/images/yuxi_handheld_clouds_1797176031138.jpg" alt="手持智能手机置于清晨洁白云海上方" referrerpolicy="no-referrer" />
+        </div>
+
+        <div style="justify-self:center;text-align:left;">
+          <h3 style="margin:0;font-size:26px;font-weight:700;line-height:1.25;" data-i18n="qr_h3">手机扫码立即体验跟读</h3>
+          <div class="yx-qr-card">
+            <svg viewBox="0 0 168 168" width="100%" aria-label="语汐下载二维码">
+              <rect width="168" height="168" fill="#ffffff" />
+              <rect x="8" y="8" width="44" height="44" fill="none" stroke="#131515" stroke-width="6" />
+              <rect x="20" y="20" width="20" height="20" fill="#131515" />
+              <rect x="116" y="8" width="44" height="44" fill="none" stroke="#131515" stroke-width="6" />
+              <rect x="128" y="20" width="20" height="20" fill="#131515" />
+              <rect x="8" y="116" width="44" height="44" fill="none" stroke="#131515" stroke-width="6" />
+              <rect x="20" y="128" width="20" height="20" fill="#131515" />
+              <path d="M64 12h12v24H64zM92 16h12v16H92zM64 48h28v12H64zM12 64h24v12H12zM48 64h16v24H48zM108 64h20v16h-20zM140 64h16v32h-16zM16 92h20v14H16zM112 96h24v24h-24zM64 116h24v16H64zM96 124h16v28H96zM128 136h28v16h-28z" fill="#131515" />
+              <circle cx="84" cy="84" r="22" fill="#f95b16" />
+              <path d="M74 85h4l3-7 4 11 3-5h6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <footer class="yx-footer">
+        <strong style="font-size:16px;color:var(--yx-ink);" data-i18n="brand">语汐 YUXI</strong>
+        <div style="display:flex;gap:22px;flex-wrap:wrap;">
+          <a href="#inside" data-i18n="nav_1">内部构造</a>
+          <a href="#usecase" data-i18n="nav_2">适用人群</a>
+          <a href="#metrics" data-i18n="nav_3">真实成效</a>
+          <a href="#assist" data-i18n="nav_4">智能调度</a>
+        </div>
+        <span>© 2026 YUXI Audio Lab · 沪ICP备语汐声学号</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Interactive Demo Modal -->
+  <div class="yx-modal" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+    <div class="yx-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="yx-tag-pill" data-i18n="md_tag">60 秒跟读预览</span>
+        <button type="button" id="closeDemoBtn" class="yx-icon-btn" aria-label="关闭弹窗">×</button>
+      </div>
+      <h3 id="demoModalTitle" style="margin:16px 0 8px;font-size:22px;" data-i18n="md_title">早班地铁 · 原声连读节拍器</h3>
+      <p style="margin:0 0 18px;font-size:14.5px;color:var(--yx-ink-mid);" data-i18n="md_desc">“We kept the schedule open so the team can weigh in cleanly.” — 点击下方试听渐进连读降调提示。</p>
+      <button type="button" id="playChimeBtn" class="yx-btn-white" style="background:var(--yx-orange);color:#fff;" data-i18n="md_play">▶ 播放语汐声波节拍</button>
+      <div id="demoStatus" style="margin-top:12px;font-size:13px;color:var(--yx-ink-mid);"></div>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

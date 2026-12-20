@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design Point · 建筑简画锚点 + S形虚线时间游径地图</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #f7f3ea;
+        color: #1e2421;
+        font-family: "Noto Sans SC", system-ui, sans-serif;
+      }
+      .trail-stage {
+        max-width: 920px;
+        margin: 0 auto;
+        padding: 36px 20px 56px;
+        text-align: center;
+      }
+      h1 {
+        font-family: "Instrument Serif", "Noto Serif SC", serif;
+        font-weight: 400;
+        font-size: clamp(2rem, 3.8vw, 3rem);
+        margin: 0 0 8px;
+      }
+      .sub {
+        font-size: 0.88rem;
+        color: #6c726d;
+        margin: 0 0 28px;
+      }
+      .trail-canvas {
+        position: relative;
+        padding-top: 12px;
+      }
+      .anchor-pavilion {
+        width: 100px;
+        margin: 0 auto -8px;
+        position: relative;
+        z-index: 3;
+      }
+      .scurve {
+        position: absolute;
+        top: 66px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 220px;
+        height: calc(100% - 100px);
+        pointer-events: none;
+        z-index: 1;
+      }
+      .rows {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        gap: 36px;
+        padding-top: 38px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 72px 1fr;
+        align-items: center;
+        gap: 20px;
+        text-align: left;
+      }
+      .badge {
+        grid-column: 2;
+        justify-self: center;
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: #f4d066;
+        color: #1e2421;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.76rem;
+        font-weight: 700;
+        line-height: 1.1;
+        cursor: pointer;
+        border: 0;
+        transition: transform 0.25s ease;
+      }
+      .badge:hover, .badge.is-active {
+        transform: scale(1.1);
+        background: #ecc147;
+      }
+      .card {
+        background: #fff;
+        padding: 10px 10px 16px;
+        border-radius: 2px;
+        box-shadow: 0 12px 30px rgba(24, 32, 26, 0.08);
+        max-width: 280px;
+        transition: transform 0.35s ease, opacity 0.35s ease;
+        opacity: 0.65;
+      }
+      .card.is-active {
+        opacity: 1;
+      }
+      .card--left {
+        grid-column: 1;
+        justify-self: end;
+        transform: rotate(-2.4deg);
+      }
+      .card--right {
+        grid-column: 3;
+        justify-self: start;
+        transform: rotate(2.3deg);
+      }
+      .card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        margin-bottom: 10px;
+      }
+      .card h2 {
+        font-family: "Instrument Serif", "Noto Serif SC", serif;
+        font-weight: 400;
+        font-size: 1.18rem;
+        margin: 0 4px 4px;
+      }
+      .card p {
+        margin: 0 4px;
+        font-size: 0.8rem;
+        color: #6c726d;
+        line-height: 1.45;
+      }
+      @media (max-width: 720px) {
+        .scurve { display: none; }
+        .row { grid-template-columns: 1fr; justify-items: center; }
+        .badge, .card--left, .card--right { grid-column: 1; justify-self: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="trail-stage">
+      <h1>徽州漫游径</h1>
+      <p class="sub">手绘竹海路书与茶农私藏野径，点击任意分钟节点高亮路径。</p>
+
+      <div class="trail-canvas">
+        <div class="anchor-pavilion" aria-hidden="true">
+          <svg viewBox="0 0 120 88" fill="none">
+            <path d="M60 10 L110 38 L94 42 L60 22 L26 42 L10 38 Z" fill="#173828" />
+            <path d="M28 42 L28 74 L92 74 L92 42" stroke="#173828" stroke-width="2" fill="#f7f3ea" />
+            <path d="M52 48 L52 74 M68 48 L68 74 M52 48 L68 48" stroke="#c6b9a2" stroke-width="1.8" />
+          </svg>
+        </div>
+        <svg class="scurve" viewBox="0 0 220 700" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M 110,0 C 160,140 60,280 110,430 C 160,560 70,630 110,690" fill="none" stroke="#173828" stroke-width="2" stroke-dasharray="5 7" stroke-linecap="round" />
+        </svg>
+
+        <div class="rows">
+          <div class="row">
+            <article class="card card--left is-active">
+              <img src="/src/assets/images/jingbo_reed_prow_portrait_1797025157998.jpg" alt="奇墅湖竹筏" referrerpolicy="no-referrer" />
+              <h2>奇墅湖手划竹筏</h2>
+              <p>清晨六点半避开游人，滑入红杉倒影与白鹭栖息的静水浅湾。</p>
+            </article>
+            <button type="button" class="badge is-active" data-step="0">10<br />分钟</button>
+          </div>
+
+          <div class="row">
+            <button type="button" class="badge" data-step="1">20<br />分钟</button>
+            <article class="card card--right">
+              <img src="/src/assets/images/meridian_kyoto_timber_1796816354176.jpg" alt="木坑竹海" referrerpolicy="no-referrer" />
+              <h2>穿行木坑万亩竹海</h2>
+              <p>从山腰古石阶穿入深谷竹林，路遇当地老茶农新采的野茶棚。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script>
+      const badges = document.querySelectorAll(".badge");
+      const cards = document.querySelectorAll(".card");
+      badges.forEach((b, idx) => {
+        b.addEventListener("click", () => {
+          badges.forEach((x, i) => x.classList.toggle("is-active", i === idx));
+          cards.forEach((c, i) => c.classList.toggle("is-active", i === idx));
+        });
+      });
+    </script>
+  </body>
+</html>

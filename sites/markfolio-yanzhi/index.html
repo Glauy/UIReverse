@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YANZHI.WORKS 言执设计工场 — 独立设计系统架构与 React 工程直连</title>
+  <meta name="description" content="陈言执个人独立设计系统工作室：服务 AI 桌面工作台、数字孪生中控与智能硬件伴随端，一站交付 Figma Token 规范与生产级 React 组件仓。" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Quiet Top Utility -->
+  <header class="top-utility" id="top">
+    <a href="#top" class="studio-badge">
+      <span class="status-dot" aria-hidden="true"></span>
+      <span data-i18n="top_status">YANZHI.WORKS · Q2 开放 1 席合作排期</span>
+    </a>
+    <div class="top-actions">
+      <button type="button" class="btn-ghost" id="langToggle" aria-label="Switch Language">EN / 中</button>
+      <button type="button" class="btn-primary-pill" id="topContactBtn" data-i18n="top_cta">预约档期沟通</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- S1 Centered Editorial Two-Tone Hero + Embedded UI Still + Tilted Dual-Role Pills -->
+    <section class="hero-section">
+      <p class="hero-kicker" data-i18n="hero_kicker">CHENGDU &amp; SHANGHAI · DESIGN SYSTEMS ARCHITECT</p>
+      <h1 class="hero-display">
+        <span class="inline-ui-capsule" aria-hidden="true">
+          <img src="/src/assets/images/yanzhi_cockpit_ui_1797427339813.jpg" alt="" referrerpolicy="no-referrer" />
+        </span>
+        <span data-i18n="hero_l1">把复杂数字业务，</span>
+        <span class="dim-line" data-i18n="hero_l2">做成研发团队可直接复用的产品系统。</span>
+      </h1>
+
+      <div class="role-pill-row" aria-label="核心交付角色">
+        <span class="role-pill is-indigo" data-i18n="role_a">设计系统架构</span>
+        <span class="role-amp">[&amp;]</span>
+        <span class="role-pill is-vermilion" data-i18n="role_b">React / TS 工程直连</span>
+      </div>
+
+      <p class="hero-sub" data-i18n="hero_sub">
+        我是陈言执。过去七年专注 B 端工作台与 AI 原生软件界面架构——不只画 Figma 高保真稿，而是与你的前端主程直接对表 Token、状态机与无障碍组件库。
+      </p>
+
+      <div class="hero-actions">
+        <a href="#work" class="btn-primary-pill" data-i18n="hero_btn_work">查阅落地系统案例 ↓</a>
+        <button type="button" class="btn-ghost" id="heroCompareBtn" data-i18n="hero_btn_scope">了解固定期数合作报价</button>
+      </div>
+    </section>
+
+    <!-- S2 Sticky Stacking Framed Case Windows -->
+    <section class="sticky-stack-section" id="work">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="work_kicker">SELECTED SHIPPED SYSTEMS</span>
+            <h2 class="section-title" data-i18n="work_title">可上线的真实系统交付样本</h2>
+          </div>
+          <p class="section-lead" data-i18n="work_lead">点击任意层叠窗口查看完整架构拆解、Design Token 颗粒度与研发交接清单。</p>
+        </div>
+
+        <div class="sticky-stack-list">
+          <article class="case-window" data-case="cloudview" role="button" tabindex="0">
+            <div class="case-window-bar">
+              <span class="case-window-name" data-i18n="c1_name">CASE 01 · 云枢 AI 智能分析桌面工作台</span>
+              <div class="case-window-meta">
+                <span>Figma Tokens + React 19</span>
+                <span class="case-window-chip" data-i18n="case_inspect">查看拆解 ↗</span>
+              </div>
+            </div>
+            <div class="case-window-media">
+              <img src="/src/assets/images/yanzhi_cockpit_ui_1797427339813.jpg" alt="云枢 AI 工作台界面与语义配色令牌看板" referrerpolicy="no-referrer" />
+            </div>
+          </article>
+
+          <article class="case-window" data-case="mobilesys" role="button" tabindex="0">
+            <div class="case-window-bar">
+              <span class="case-window-name" data-i18n="c2_name">CASE 02 · 跨端硬件伴随与移动遥测设计规范</span>
+              <div class="case-window-meta">
+                <span>iOS / PadOS / Web 共源</span>
+                <span class="case-window-chip" data-i18n="case_inspect">查看拆解 ↗</span>
+              </div>
+            </div>
+            <div class="case-window-media">
+              <img src="/src/assets/images/yanzhi_mobile_system_1797427359723.jpg" alt="跨手机与平板的暗色硬件控制界面系统" referrerpolicy="no-referrer" />
+            </div>
+          </article>
+
+          <article class="case-window" data-case="avionics" role="button" tabindex="0">
+            <div class="case-window-bar">
+              <span class="case-window-name" data-i18n="c3_name">CASE 03 · 高密度航电调度与数字孪生态势看板</span>
+              <div class="case-window-meta">
+                <span>WCAG AA Dark Contrast</span>
+                <span class="case-window-chip" data-i18n="case_inspect">查看拆解 ↗</span>
+              </div>
+            </div>
+            <div class="case-window-media">
+              <img src="/src/assets/images/jiwei_evtol_console_1797079123078.jpg" alt="高密度暗光数字孪生监控面板" referrerpolicy="no-referrer" />
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3 Asymmetric 1 + 3 Capability Mosaic -->
+    <section class="mosaic-section" id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker" data-i18n="cap_kicker">SYSTEM ARCHITECTURE MOSAIC</span>
+            <h2 class="section-title" data-i18n="cap_title">非对称四大核心交付板块</h2>
+          </div>
+          <p class="section-lead" data-i18n="cap_lead">打破“只交几张静态图”的断层：每一项产出直接映射到代码仓库变量。</p>
+        </div>
+
+        <div class="mosaic-grid">
+          <div class="mosaic-card is-tall">
+            <div>
+              <span class="mosaic-tag">01 · TOKEN ENGINE</span>
+              <h3 data-i18n="m1_t">语义化多维 Design Token 体系</h3>
+              <p data-i18n="m1_d">把表面层级、边框强度、交互态对比度与中英文混排节奏抽离成 JSON W3C 标准令牌，彻底告别前端硬编码色号。</p>
+            </div>
+            <div class="mosaic-token-preview" aria-label="Token 输出样例">
+              <div class="token-swatch-line">
+                <span><i class="swatch-chip" style="background:#131620;"></i>surface.elevated</span>
+                <span>#131620</span>
+              </div>
+              <div class="token-swatch-line">
+                <span><i class="swatch-chip" style="background:#4263eb;"></i>accent.primary</span>
+                <span>#4263EB</span>
+              </div>
+              <div class="token-swatch-line">
+                <span><i class="swatch-chip" style="background:#e8590c;"></i>status.alert</span>
+                <span>#E8590C</span>
+              </div>
+              <div class="token-swatch-line">
+                <span>measure.cjk.body</span>
+                <span>1.65 / 38ch</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mosaic-card">
+            <div>
+              <span class="mosaic-tag">02 · COMPONENT REPO</span>
+              <h3 data-i18n="m2_t">48+ 高复用无障碍组件仓</h3>
+              <p data-i18n="m2_d">交付带键盘焦点环、边界空状态与严格 Props 类型的 React + Tailwind 组件库，直接提 PR 并入主仓。</p>
+            </div>
+          </div>
+
+          <div class="mosaic-subrow">
+            <div class="mosaic-card">
+              <div>
+                <span class="mosaic-tag">03 · CONTRAST AUDIT</span>
+                <h3 data-i18n="m3_t">暗光与多分辨率标定</h3>
+                <p data-i18n="m3_d">逐层校核 ≥ 4.8:1 正文对比度，兼顾桌面高密度与移动端可读。</p>
+              </div>
+            </div>
+            <div class="mosaic-card">
+              <div>
+                <span class="mosaic-tag">04 · MOTION SPEC</span>
+                <h3 data-i18n="m4_t">有节制的交互状态机</h3>
+                <p data-i18n="m4_d">涵盖加载骨架、微反馈阈值与 prefers-reduced-motion 降级路径。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4 Portrait + Bio with Hairline Career Timeline -->
+    <section class="about-section" id="about">
+      <div class="container">
+        <div class="about-split">
+          <div class="portrait-frame">
+            <img src="/src/assets/images/yanzhi_designer_portrait_1797427339806.jpg" alt="陈言执设计师肖像" referrerpolicy="no-referrer" />
+          </div>
+
+          <div>
+            <span class="section-kicker" data-i18n="ab_kicker">FOUNDER &amp; SYSTEMS ARCHITECT</span>
+            <h2 class="section-title" data-i18n="ab_title">陈言执 · 兼写 TypeScript 的系统设计师</h2>
+            <p class="bio-copy" data-i18n="ab_bio">
+              曾主导千万级日活 B 端开发者控制台与新能源座舱人机规范重构。我相信“好设计”必须经得起代码合并时的边界挤压——不靠虚空大卡片堆字数，而是靠真实清晰的层次让用户少点三次鼠标。
+            </p>
+
+            <div class="career-ledger" aria-label="履历时间线">
+              <div class="career-row">
+                <span class="career-year">2024 — 至今</span>
+                <span class="career-role" data-i18n="car1_r">独立设计系统与产品工程顾问</span>
+                <span class="career-org">YANZHI.WORKS</span>
+              </div>
+              <div class="career-row">
+                <span class="career-year">2021 — 2024</span>
+                <span class="career-role" data-i18n="car2_r">智能座舱与多端设计架构负责人</span>
+                <span class="career-org" data-i18n="car2_o">某新能源主机厂数字中心</span>
+              </div>
+              <div class="career-row">
+                <span class="career-year">2019 — 2021</span>
+                <span class="career-role" data-i18n="car3_r">资深产品设计师 &amp; 前端工程师</span>
+                <span class="career-org" data-i18n="car3_o">云原生可观测性平台</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5 Dual Comparison with Center Overlapping VS Badge -->
+    <section class="compare-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">DELIVERY DIFFERENCE</span>
+            <h2 class="section-title" data-i18n="cmp_title">为什么需要系统化的研发直连模式？</h2>
+          </div>
+        </div>
+
+        <div class="compare-wrapper">
+          <div class="compare-col is-highlight">
+            <h3 data-i18n="cmp_l_t">YANZHI · 系统直连交付</h3>
+            <ul class="compare-list">
+              <li data-i18n="cmp_l1">先审计真实业务流，剔除多余包装盒与伪装饰卡</li>
+              <li data-i18n="cmp_l2">Figma Variables 与代码 Tailwind/CSS Token 单向锁定</li>
+              <li data-i18n="cmp_l3">交付涵盖空白页、超长折行、错误回退完整状态集</li>
+              <li data-i18n="cmp_l4">每周两轮双端 Chromium 实测回归，直接提 PR</li>
+            </ul>
+          </div>
+
+          <div class="vs-medallion" aria-hidden="true">VS</div>
+
+          <div class="compare-col">
+            <h3 data-i18n="cmp_r_t">传统设计外包 / 模板套壳</h3>
+            <ul class="compare-list">
+              <li data-i18n="cmp_r1">盲目铺设三列等高卡片 + 无意义大留白占位图</li>
+              <li data-i18n="cmp_r2">只给静止 PSD/Figma 图，前端实现时间距字号全走样</li>
+              <li data-i18n="cmp_r3">只做理想单句英文排版，换上真实中文后到处断行重叠</li>
+              <li data-i18n="cmp_r4">缺乏代码交接文档，上线后第二迭代即失控返工</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6 Sticky-Left Process Breakdown + Interactive 3-Layer Peeking Card Deck -->
+    <section class="process-section" id="process">
+      <div class="container">
+        <div class="process-grid">
+          <div class="process-sticky">
+            <span class="section-kicker">3-STEP ENGAGEMENT</span>
+            <h2 class="section-title" data-i18n="proc_title">三步拆解，四周见效</h2>
+            <p class="section-lead" style="margin-top: 12px;" data-i18n="proc_lead">跳过漫长无尽头的工作坊废话，第一周即在测试分支看到真实排版与 Token 重构结果。</p>
+            <div class="step-tabs">
+              <button type="button" class="step-tab-btn is-active" data-step="0" data-i18n="proc_tab1">01 · 界面诊断与层级梳理（第 1 周）</button>
+              <button type="button" class="step-tab-btn" data-step="1" data-i18n="proc_tab2">02 · 语义 Token 与核心界面建模（第 2–3 周）</button>
+              <button type="button" class="step-tab-btn" data-step="2" data-i18n="proc_tab3">03 · 组件库验收与研发交接（第 4 周）</button>
+            </div>
+          </div>
+
+          <div class="deck-stage">
+            <div class="deck-card is-active" data-step="0">
+              <div class="deck-step-num">STEP 01 · FULL-FLOW AUDIT</div>
+              <h4 data-i18n="deck1_t">全链路截面诊断与去模板重构</h4>
+              <p data-i18n="deck1_d">拉取当前线上或原型全流程截屏，定位信息过载、卡片重复堆砌与移动端碰撞区，出具逐像素修改清单与新版结构线框。</p>
+            </div>
+            <div class="deck-card" data-step="1">
+              <div class="deck-step-num">STEP 02 · TOKEN &amp; CORE FLOWS</div>
+              <h4 data-i18n="deck2_t">设计令牌对齐与核心高频工作台重构</h4>
+              <p data-i18n="deck2_d">建立双主题对比度规范与中英文阅读宽度尺度，并用真实业务数据（而非“Lorem Ipsum”）重做主控制台、表单及列表筛选流。</p>
+            </div>
+            <div class="deck-card" data-step="2">
+              <div class="deck-step-num">STEP 03 · CODE PR &amp; HANDOFF</div>
+              <h4 data-i18n="deck3_t">生产组件库直出与团队复训交接</h4>
+              <p data-i18n="deck3_d">输出 Storybook 交互文档、完整边界状态组件代码与后续设计巡检列表，确保研发团队可独立持续扩展。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7 Client Quotes Carousel + Segmented Progress Indicator -->
+    <section class="quotes-section">
+      <div class="container">
+        <div class="quote-box">
+          <span class="section-kicker" data-i18n="qt_kicker">ENGINEERING &amp; PRODUCT VOICES</span>
+          <p class="quote-text" id="quoteText">
+            “言执帮我们删掉了看板里 40% 的多余装饰框线，仅通过重组字体字阶和对比关系，客户演示转化周期缩短了整整两周。”
+          </p>
+          <div class="quote-footer">
+            <div class="quote-author">
+              <strong id="quoteAuthor">周谨 · 云枢智能联合创始人 &amp; CTO</strong>
+              <span id="quoteOrg">AI 工业视觉工作台 · 2025 交付项目</span>
+            </div>
+            <div class="seg-bars" role="tablist" aria-label="切换客户评价">
+              <button type="button" class="seg-btn is-active" data-q="0" aria-label="评价 1"><span></span></button>
+              <button type="button" class="seg-btn" data-q="1" aria-label="评价 2"><span></span></button>
+              <button type="button" class="seg-btn" data-q="2" aria-label="评价 3"><span></span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8 Ghost Watermark Retainer Cards & FAQ -->
+    <section class="pricing-section" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">TRANSPARENT ENGAGEMENTS</span>
+            <h2 class="section-title" data-i18n="pr_title">两种直接透明的合作周期</h2>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="retainer-card">
+            <div class="retainer-ghost">SPRINT</div>
+            <div>
+              <span class="section-kicker">4-WEEK REDESIGN</span>
+              <h3 style="font-size: 22px;" data-i18n="p1_t">专项产品界面与体系重构冲刺</h3>
+              <div class="retainer-price">¥68,000</div>
+              <p class="retainer-desc" data-i18n="p1_d">适合准备重塑主力工作台、移动端伴随应用或商业化官网的成长期团队，一次交付完整可用系统。</p>
+            </div>
+            <button type="button" class="btn-primary-pill" data-open-inq="专项 4 周重构冲刺 (¥68,000)" data-i18n="p_cta">预约档期锁定</button>
+          </div>
+
+          <div class="retainer-card">
+            <div class="retainer-ghost">ADVISOR</div>
+            <div>
+              <span class="section-kicker">MONTHLY EMBEDDED</span>
+              <h3 style="font-size: 22px;" data-i18n="p2_t">嵌入式设计系统主理（按月顾问）</h3>
+              <div class="retainer-price">¥24,000 / 月</div>
+              <p class="retainer-desc" data-i18n="p2_d">每周固定时段参与研发站会、审阅新增组件 PR、维护多业务线设计一致性，随时暂停或续期。</p>
+            </div>
+            <button type="button" class="btn-ghost" style="align-self:flex-start;min-height:40px;padding:0 18px;" data-open-inq="按月嵌入式系统顾问 (¥24,000/月)" data-i18n="p_cta">预约档期锁定</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">COMMON QUESTIONS</span>
+            <h2 class="section-title" data-i18n="faq_title">合作前常问的四件事</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item is-open">
+            <button type="button" class="faq-trigger">
+              <span data-i18n="f1_q">必须整站重做吗，还是只调整已有系统的界面层级？</span>
+              <span>+</span>
+            </button>
+            <div class="faq-body" data-i18n="f1_a">无需推倒重来。通常先针对用户高频主路径进行排版层级与组件收口审计，保留你们顺手的业务逻辑，再用统一 Token 逐步覆盖老旧模块。</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span data-i18n="f2_q">支持哪些前端技术栈直连交付？</span>
+              <span>+</span>
+            </button>
+            <div class="faq-body" data-i18n="f2_a">主力交付 React + TypeScript + Tailwind CSS（兼容 Radix/shadcn 基底），也可依据你们现有 Vue 3 + Vite 项目输出 CSS 变量与无状态视图组件。</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-trigger">
+              <span data-i18n="f3_q">中文业务长表格与复杂表单如何避免页面“无呼吸感”？</span>
+              <span>+</span>
+            </button>
+            <div class="faq-body" data-i18n="f3_a">秘诀在于限制不必要的嵌套边框与重复徽章，用清晰的字号对比、行内分组分割线与克制的字段宽度（36–48ch）建立视线通道，而非靠空洞留白撑高度。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing-banner">
+      <div class="container">
+        <h2 class="section-title" style="margin-bottom:14px;" data-i18n="end_t">想把产品体验往商业水准再推一步？</h2>
+        <p class="section-lead" style="margin:0 auto 24px;max-width:52ch;" data-i18n="end_d">带上你目前正在头疼的页面截图或仓库，来聊 30 分钟工程化梳理。</p>
+        <button type="button" class="btn-primary-pill" id="closingInqBtn" data-i18n="end_cta">发送诊断链接与档期咨询 →</button>
+
+        <footer class="site-footer" style="margin-top:48px;">
+          <span>© 2026 YANZHI.WORKS · 陈言执独立设计系统工场</span>
+          <span>CHENGDU · SHANGHAI · HELLO@YANZHI.WORKS</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Translucent Floating Glass Dock (Mobile-Safe Compact Mode) -->
+  <nav class="floating-dock" aria-label="快捷悬浮导航">
+    <a href="#work" class="dock-link is-active">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><line x1="3" y1="9" x2="21" y2="9"/></svg>
+      <span class="dock-text" data-i18n="dk_work">精选案例</span>
+    </a>
+    <a href="#capabilities" class="dock-link">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+      <span class="dock-text" data-i18n="dk_cap">能力板块</span>
+    </a>
+    <a href="#about" class="dock-link">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+      <span class="dock-text" data-i18n="dk_about">履历</span>
+    </a>
+    <button type="button" class="dock-link dock-cta" id="dockInqBtn" style="border:none;cursor:pointer;">
+      <span class="dock-text" data-i18n="dk_cta">预约</span>
+    </button>
+  </nav>
+
+  <!-- Case Architecture Modal -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h3 id="cmTitle">案例架构详档</h3>
+        <button type="button" class="modal-close" id="closeCaseModal" aria-label="关闭">×</button>
+      </div>
+      <img id="cmImg" src="/src/assets/images/yanzhi_cockpit_ui_1797427339813.jpg" alt="系统案例配图" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px;" referrerpolicy="no-referrer" />
+      <p id="cmDesc" style="color:var(--ink-secondary);font-size:14.5px;line-height:1.75;margin-bottom:14px;"></p>
+      <div id="cmMetrics" style="padding:12px 16px;background:var(--bg-slate);border-radius:10px;font-family:var(--font-mono);font-size:12.5px;color:#bac8ff;"></div>
+    </div>
+  </div>
+
+  <!-- Booking Inquiry Modal -->
+  <div class="modal-backdrop" id="inqModal" role="dialog" aria-modal="true" aria-labelledby="imTitle">
+    <div class="modal-panel">
+      <div class="modal-top">
+        <h3 id="imTitle" data-i18n="im_title">预约 30 分钟设计系统诊断</h3>
+        <button type="button" class="modal-close" id="closeInqModal" aria-label="关闭">×</button>
+      </div>
+      <form class="inquiry-form" id="inqForm">
+        <label>
+          <span data-i18n="im_track">合作模式</span>
+          <select id="imSelect">
+            <option value="专项 4 周重构冲刺 (¥68,000)">专项 4 周重构冲刺 (¥68,000)</option>
+            <option value="按月嵌入式系统顾问 (¥24,000/月)">按月嵌入式系统顾问 (¥24,000/月)</option>
+          </select>
+        </label>
+        <label>
+          <span data-i18n="im_team">姓名与产品名称</span>
+          <input type="text" required id="imName" placeholder="例如：张明 · DeepFlow AI 桌面客户端" />
+        </label>
+        <label>
+          <span data-i18n="im_url">需诊断页面方向或核心卡点</span>
+          <textarea rows="3" required id="imNote" placeholder="例如：数据过滤台页面层级散乱、多套暗黑配色不一致、移动端折叠卡死..."></textarea>
+        </label>
+        <button type="submit" class="btn-primary-pill" style="align-self:flex-start;" data-i18n="im_submit">提交预约清单</button>
+        <div class="form-msg" id="imMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

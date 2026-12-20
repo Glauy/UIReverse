@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>良物司 LIANGWU · 居中宣言与四列反向垂直商品画廊首屏</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Noto+Serif+SC:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #faf7f0;
+      --apricot: #fbe9df;
+      --ink: #3b1810;
+      --muted: #665852;
+      --celadon: #12564f;
+      --butter: #f6df9f;
+      --hair: rgba(59, 24, 16, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 40px 24px 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .stage {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+    .hero-copy {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    h1 {
+      margin: 0;
+      font-family: "Fraunces", "Noto Serif SC", Georgia, serif;
+      font-size: clamp(2.5rem, 5vw, 4.625rem);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .dot-ring {
+      display: inline-block;
+      width: 0.22em;
+      height: 0.22em;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      margin: 0 0.16em 0.1em 0.06em;
+      vertical-align: baseline;
+    }
+    .sub {
+      margin: 22px auto 0;
+      max-width: 580px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+    .actions {
+      margin-top: 32px;
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .btn-primary,
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.165, 0.84, 0.44, 1), background 0.22s ease;
+    }
+    .btn-primary {
+      background: var(--celadon);
+      color: #fffdfa;
+      border: 1px solid var(--celadon);
+    }
+    .btn-primary:hover { transform: translateY(-2px); background: #0c3f3a; }
+    .btn-outline {
+      background: #fffdfa;
+      color: var(--ink);
+      border: 1px solid var(--hair);
+    }
+    .btn-outline:hover { transform: translateY(-2px); border-color: var(--ink); }
+
+    .tray {
+      margin-top: 64px;
+      background: linear-gradient(180deg, var(--apricot) 0%, #f7dfd2 100%);
+      border-radius: 16px;
+      padding: 22px;
+      height: 440px;
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    }
+    .cols {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      height: 100%;
+    }
+    .col {
+      overflow: hidden;
+      position: relative;
+    }
+    .track {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .track.up { animation: loopUp 26s linear infinite; }
+    .track.down { animation: loopDown 28s linear infinite; }
+    .tray:hover .track { animation-play-state: paused; }
+    .card {
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      background: #e9e4db;
+    }
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    @keyframes loopUp {
+      from { transform: translateY(0); }
+      to { transform: translateY(-50%); }
+    }
+    @keyframes loopDown {
+      from { transform: translateY(-50%); }
+      to { transform: translateY(0); }
+    }
+    @media (max-width: 820px) {
+      .cols { grid-template-columns: repeat(2, 1fr); }
+      .col:nth-child(n+3) { display: none; }
+      .tray { height: 340px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .track { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <section class="stage">
+    <div class="hero-copy">
+      <h1>精挑<span class="dot-ring"></span>耐造<span class="dot-ring"></span><br />每日都会用到的好器物<span class="dot-ring"></span></h1>
+      <p class="sub">不用耗费整晚做攻略、也不用拆箱才发现克重虚标。我们把中国认真做日用器物的小众厂牌筛好，直接摊开放在这里。</p>
+      <div class="actions">
+        <button type="button" class="btn-primary" id="togglePause">暂停画廊流动</button>
+        <button type="button" class="btn-outline" id="btnRule">查看严选尺度</button>
+      </div>
+    </div>
+
+    <div class="tray" id="tray">
+      <div class="cols">
+        <div class="col"><div class="track up">
+          <div class="card"><img src="/src/assets/images/liangwu_ceramic_mug_1797262098618.jpg" alt="景德镇青釉咖啡杯" referrerpolicy="no-referrer" /></div>
+          <div class="card"><img src="/src/assets/images/liangwu_walnut_tray_1797262100110.jpg" alt="黑胡桃整木托盘" referrerpolicy="no-referrer" /></div>
+          <div class="card"><img src="/src/assets/images/liangwu_ceramic_mug_1797262098618.jpg" alt="景德镇青釉咖啡杯" referrerpolicy="no-referrer" /></div>
+          <div class="card"><img src="/src/assets/images/liangwu_walnut_tray_1797262100110.jpg" alt="黑胡桃整木托盘" referrerpolicy="no-referrer" /></div>
+        </div></div>
+        <div class="col"><div class="track down">
+          <div class="card"><img src="/src/assets/images/liangwu_linen_towels_1797262099592.jpg" alt="新疆长绒棉厚浴巾" referrerpolicy="no-referrer" /></div>
+          <div class="card"><img src="/src/assets/images/liangwu_glass_carafe_1797262117266.jpg" alt="高硼硅床头水壶" referrerpolicy="no-referrer" /></div>
+          <div class="card"><img src="/src/assets/images/liangwu_linen_towels_1797262099592.jpg" alt="新疆长绒棉厚浴巾" referrerpolicy="no-referrer" /></div>
+          <div class="card"><img src="/src/assets/images/liangwu_glass_carafe_1797262117266.jpg" alt="高硼硅床头水壶" referrerpolicy="no-referrer" /></div>
+        </div></div>
+        <div class="col"><div class="track up">
+          <div class="card"><img src="/src/assets/images/liangwu_herbal_soap_1797262098470.jpg" alt="艾草山茶冷制皂" referrerpolicy="no-referrer" /></div>
+          <div class="card"><img src="/src/assets/images/liangwu_canvas_tote_1797262118635.jpg" alt="24安重磅棉帆布袋" referrerpolicy="no-referrer" /></div>
+          <div class="card"><img src="/src/assets/images/liangwu_herbal_soap_1797262098470.jpg" alt="艾草山茶冷制皂" referrerpolicy="no-referrer" /></div>
+          <div class="card"><img src="/src/assets/images/liangwu_canvas_tote_1797262118635.jpg" alt="24安重磅棉帆布袋" referrerpolicy="no-referrer" /></div>
+        </div></div>
+        <div class="col"><div class="track down">
+          <div class="card"><img src="/src/assets/images/liangwu_tea_canister_1797262099990.jpg" alt="砂釉密封茶叶罐" referrerpolicy="no-referrer" /></div>
+          <div class="card"><img src="/src/assets/images/liangwu_apron_artisan_1797262100119.jpg" alt="水洗亚麻工坊围裙" referrerpolicy="no-referrer" /></div>
+          <div class="card"><img src="/src/assets/images/liangwu_tea_canister_1797262099990.jpg" alt="砂釉密封茶叶罐" referrerpolicy="no-referrer" /></div>
+          <div class="card"><img src="/src/assets/images/liangwu_apron_artisan_1797262100119.jpg" alt="水洗亚麻工坊围裙" referrerpolicy="no-referrer" /></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const btn = document.getElementById("togglePause");
+    const tracks = document.querySelectorAll(".track");
+    let paused = false;
+    btn.addEventListener("click", () => {
+      paused = !paused;
+      tracks.forEach((t) => { t.style.animationPlayState = paused ? "paused" : "running"; });
+      btn.textContent = paused ? "恢复画廊流动" : "暂停画廊流动";
+    });
+    document.getElementById("btnRule").addEventListener("click", (e) => {
+      e.currentTarget.textContent = "已核验：无贴牌 · 全成分透明";
+    });
+  </script>
+</body>
+</html>

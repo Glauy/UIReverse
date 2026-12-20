@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 时匣鉴真 · 树影光斑画布、打孔相片页与火漆报价条</title>
+  <style>
+    :root {
+      --bg: #EAEAE4;
+      --paper: #F7F6F1;
+      --ink: #171D26;
+      --muted: #5C6168;
+      --crimson: #7A1E28;
+      --kraft: #C8B18E;
+      --font-serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+      --font-sans: "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(ellipse 680px 360px at 16% 18%, rgba(255,255,255,0.45) 0%, transparent 70%),
+        radial-gradient(ellipse 520px 420px at 78% 12%, rgba(23,29,38,0.06) 0%, transparent 65%),
+        radial-gradient(ellipse 460px 380px at 56% 78%, rgba(23,29,38,0.05) 0%, transparent 65%);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+    .page-margins {
+      max-width: 1260px;
+      margin: 0 auto;
+      border-left: 1px dashed rgba(23,29,38,0.16);
+      border-right: 1px dashed rgba(23,29,38,0.16);
+      padding: 48px clamp(20px, 4vw, 56px) 56px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--crimson);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(38px, 5.2vw, 68px);
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      font-weight: 500;
+      margin-bottom: 18px;
+    }
+    h1 .crimson-accent {
+      color: var(--crimson);
+      font-style: normal;
+    }
+    .lead {
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 38ch;
+      margin-bottom: 24px;
+    }
+    .btn-stamped {
+      display: inline-block;
+      background: var(--crimson);
+      color: #F7F6F1;
+      border: 1px solid var(--crimson);
+      outline: 1px dashed rgba(247,246,241,0.55);
+      outline-offset: -4px;
+      padding: 13px 26px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-stamped:hover { transform: translateY(-2px); background: #64161F; }
+    .hero-rule {
+      border: none;
+      border-top: 1px dashed rgba(23,29,38,0.2);
+      margin: 28px 0 20px;
+    }
+    .promises {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .promises span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .collage-stage {
+      position: relative;
+      min-height: 410px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .punched-sheet {
+      width: min(350px, 85%);
+      background: #FCFBF8;
+      padding: 16px 16px 20px 38px;
+      box-shadow: 0 20px 44px rgba(23,29,38,0.14);
+      transform: rotate(3.5deg);
+      position: relative;
+      border: 1px solid rgba(23,29,38,0.1);
+    }
+    .binder-holes {
+      position: absolute;
+      left: 11px;
+      top: 18px;
+      bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .binder-holes i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--bg);
+      box-shadow: inset 0 1px 2px rgba(23,29,38,0.28);
+      display: block;
+    }
+    .sheet-caption {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .punched-sheet img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.04) saturate(0.92);
+    }
+    .wax-seal {
+      position: absolute;
+      top: 48%;
+      right: 6%;
+      width: 68px;
+      height: 68px;
+      z-index: 4;
+      filter: drop-shadow(0 6px 12px rgba(90,15,24,0.34));
+      transform: rotate(-8deg);
+    }
+    .chit-slip {
+      position: absolute;
+      left: 2%;
+      bottom: 8px;
+      width: min(345px, 88%);
+      background: #F4F2EC;
+      border: 1px dashed rgba(23,29,38,0.24);
+      padding: 18px 20px;
+      box-shadow: 0 14px 32px rgba(23,29,38,0.15);
+      transform: rotate(-4deg);
+      z-index: 3;
+    }
+    .chit-head {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .chit-head strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--ink);
+    }
+    .chit-head span {
+      font-size: 12px;
+      color: var(--crimson);
+      font-weight: 600;
+    }
+    .chit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 8px;
+      font-size: 13px;
+      border-bottom: 1px dotted rgba(23,29,38,0.22);
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+    .chit-row:hover, .chit-row.active {
+      background: rgba(122,30,40,0.08);
+    }
+    .chit-row strong {
+      color: var(--crimson);
+      font-family: var(--font-serif);
+    }
+    .kraft-scrap {
+      position: absolute;
+      right: 0;
+      bottom: 6px;
+      background: #DEC9A7;
+      padding: 10px 16px;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      color: #4D3B26;
+      transform: rotate(-7deg);
+      clip-path: polygon(2% 8%, 96% 0%, 100% 88%, 85% 98%, 5% 92%, 0% 42%);
+      box-shadow: 0 6px 14px rgba(23,29,38,0.12);
+      z-index: 2;
+    }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .collage-stage { min-height: 440px; margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-margins">
+    <section class="hero-grid">
+      <div>
+        <div class="kicker">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 3h6l-1 8 4 3v3H6v-3l4-3-1-8zm-4 16h14v2H5v-2z"/></svg>
+          <span>上海静安 · 名表与胶片相机溯源鉴定所</span>
+        </div>
+        <h1>原件真伪。<br />可查的<span class="crimson-accent">火漆封缄</span></h1>
+        <p class="lead">我们独立受理二手高端机械腕表与复古旁轴相机的开盖显微核验、零件原厂比对，并出具带钢印编号的纸质封缄档案册。</p>
+        <button class="btn-stamped" id="bookBtn">预约送检档案编号 →</button>
+        <div id="statusNotice" style="margin-top:10px; font-size:13px; color:var(--crimson); min-height:20px;"></div>
+        <hr class="hero-rule" />
+        <div class="promises">
+          <span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A1E28" stroke-width="1.6"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h6m-6 4h4"/></svg>
+            当日开盒留影建档
+          </span>
+          <span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7A1E28" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+            独立第三方零寄售利益关联
+          </span>
+        </div>
+      </div>
+
+      <div class="collage-stage">
+        <div class="punched-sheet">
+          <div class="binder-holes"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="sheet-caption">档案编号 SH-2026-0842 · 物证封签照片</div>
+          <img src="/src/assets/images/shiying_analog_camera_1796924345116.jpg" alt="徕卡旁轴相机鉴真桌拍" referrerpolicy="no-referrer" />
+        </div>
+
+        <svg class="wax-seal" viewBox="0 0 80 80" aria-hidden="true">
+          <path d="M40,4 C49,4 54,10 61,11 C68,12 75,20 75,28 C75,35 78,42 75,50 C72,58 66,64 60,70 C52,77 45,76 38,76 C29,76 23,71 16,66 C9,61 6,52 6,44 C6,35 4,29 9,21 C14,13 21,11 28,7 C33,4 37,4 40,4 Z" fill="#8C1D28"/>
+          <circle cx="40" cy="40" r="24" fill="#73151E" stroke="#A63440" stroke-width="1.5"/>
+          <circle cx="40" cy="40" r="19" fill="none" stroke="#B64B55" stroke-width="1" stroke-dasharray="2 2"/>
+          <text x="40" y="44" text-anchor="middle" fill="#F2D7D9" font-size="11" font-family="serif" font-weight="600">时匣</text>
+        </svg>
+
+        <div class="chit-slip">
+          <div class="chit-head">
+            <strong>公证标准费率单</strong>
+            <span>点击条目预选档位 · 零隐形增项</span>
+          </div>
+          <div class="chit-row active" data-plan="单机芯/镜头走时校验 · ¥480"><span>单表走时与真伪核验</span><strong>¥480</strong></div>
+          <div class="chit-row" data-plan="全套溯源鉴真 + 火漆封缄书 · ¥1,280"><span>全套鉴真加火漆档案册</span><strong>¥1,280</strong></div>
+          <div class="chit-row" data-plan="藏家年度托管与保险估值契 · ¥2,400"><span>藏家年度重检存证契约</span><strong>¥2,400</strong></div>
+        </div>
+
+        <div class="kraft-scrap">Sealed<br />Authentic</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let currentPlan = '单机芯/镜头走时校验 · ¥480';
+    const notice = document.getElementById('statusNotice');
+    document.querySelectorAll('.chit-row').forEach((row) => {
+      row.addEventListener('click', () => {
+        document.querySelectorAll('.chit-row').forEach((r) => r.classList.remove('active'));
+        row.classList.add('active');
+        currentPlan = row.getAttribute('data-plan') || currentPlan;
+        if (notice) notice.textContent = '已勾选方案：' + currentPlan;
+      });
+    });
+    document.getElementById('bookBtn')?.addEventListener('click', () => {
+      if (notice) notice.textContent = '已生成临时预约号：SX-0918（' + currentPlan + '），受理人将致电核对顺丰保价箱号。';
+    });
+  </script>
+</body>
+</html>

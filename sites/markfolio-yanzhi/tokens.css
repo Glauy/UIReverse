@@ -1,0 +1,31 @@
+/* YANZHI.WORKS Design Systems Studio — Design Tokens */
+:root {
+  --bg-canvas: #050608;
+  --bg-slate: #0d0f14;
+  --bg-card: #131620;
+  --bg-card-hover: #191d2a;
+  --bg-dock: rgba(16, 19, 27, 0.84);
+
+  --ink-primary: #f3f5f8;
+  --ink-secondary: #b6bcc8;
+  --ink-muted: #7c8393;
+
+  --accent-indigo: #4263eb;
+  --accent-indigo-soft: rgba(66, 99, 235, 0.16);
+  --accent-vermilion: #e8590c;
+  --accent-vermilion-soft: rgba(232, 89, 12, 0.16);
+
+  --border-subtle: rgba(243, 245, 248, 0.1);
+  --border-strong: rgba(243, 245, 248, 0.22);
+
+  --font-display: 'Noto Sans SC', 'PingFang SC', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius-card: 20px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+
+  --container-max: 1180px;
+  --gutter: clamp(18px, 3.5vw, 44px);
+}

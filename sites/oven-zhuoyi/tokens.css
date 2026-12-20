@@ -1,0 +1,38 @@
+/* ZHUOYI Industrial Hardware Lab — Design Tokens */
+:root {
+  /* Color Palette — Brushed Graphite & Precision Copper-Tungsten */
+  --bg-obsidian: #0c0d0e;
+  --bg-elevated: #141619;
+  --bg-surface: #1b1e22;
+  --bg-glass: rgba(12, 13, 14, 0.84);
+
+  --text-primary: #e4e2dc;
+  --text-secondary: #a2a3a6;
+  --text-muted: #686a70;
+  --text-bright: #f7f6f2;
+
+  --accent-copper: #d97736;
+  --accent-copper-soft: rgba(217, 119, 54, 0.16);
+  --accent-silver: #c9cdd4;
+
+  --rule-hairline: rgba(228, 226, 220, 0.11);
+  --rule-strong: rgba(228, 226, 220, 0.24);
+
+  /* Typography */
+  --font-display: 'Noto Sans SC', 'PingFang SC', 'Inter', system-ui, sans-serif;
+  --font-sans: 'Inter', 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace;
+
+  /* Radii — Sharp Machined Precision */
+  --radius-none: 0px;
+  --radius-micro: 3px;
+  --radius-pill: 999px;
+
+  /* Spacing & Layout */
+  --container-max: 1420px;
+  --gutter: clamp(18px, 3vw, 48px);
+  --header-h: 64px;
+
+  /* Transitions */
+  --ease-precision: cubic-bezier(0.22, 1, 0.36, 1);
+}

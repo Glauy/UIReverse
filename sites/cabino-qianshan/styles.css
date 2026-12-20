@@ -1,0 +1,471 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--qs-font-sans);
+  background-color: var(--qs-canvas);
+  color: var(--qs-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.qs-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(245, 242, 235, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(44, 38, 33, 0.08);
+}
+
+.qs-wrap {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.qs-header-row {
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.qs-brand {
+  font-family: var(--qs-font-serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--qs-ink);
+  text-decoration: none;
+}
+
+.qs-nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.qs-nav a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--qs-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.qs-nav a:hover {
+  color: var(--qs-ink);
+}
+
+.qs-head-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.qs-lang-switch {
+  background: transparent;
+  border: 1px solid rgba(44, 38, 33, 0.2);
+  border-radius: var(--qs-radius-control);
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--qs-ink);
+}
+
+.qs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.qs-btn:hover {
+  transform: translateY(-2px);
+}
+
+.qs-btn--terracotta {
+  background: var(--qs-terracotta);
+  color: #fff;
+  border: none;
+}
+
+.qs-btn--terracotta:hover {
+  background: var(--qs-accent);
+}
+
+/* ── S1: Asymmetric Sticky-Left + Twin Staggered Pillars Hero ── */
+.qs-hero {
+  padding: 60px 0 100px 0;
+}
+
+.qs-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.qs-sticky-col {
+  position: sticky;
+  top: 110px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.qs-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--qs-accent);
+}
+
+.qs-h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 4.8vw, 4.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.qs-h1 em {
+  font-family: var(--qs-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--qs-accent);
+}
+
+.qs-hero-desc {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--qs-muted);
+}
+
+.qs-stagger-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.qs-pillar {
+  border-radius: var(--qs-radius-card);
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  aspect-ratio: 3/4;
+}
+
+.qs-pillar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qs-pillar--offset {
+  margin-top: 60px;
+}
+
+/* ── Scroll Story Section ───────────────────────────────────── */
+.qs-story-section {
+  padding: 80px 0;
+  background: var(--qs-sand);
+}
+
+.qs-story-text {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--qs-terracotta);
+}
+
+.qs-story-text span {
+  opacity: 0.3;
+  transition: opacity 0.4s var(--qs-ease);
+}
+
+.qs-story-text span.active {
+  opacity: 1;
+  color: var(--qs-ink);
+}
+
+/* ── Stacked Units Cards ────────────────────────────────────── */
+.qs-units-section {
+  padding: 100px 0;
+}
+
+.qs-sec-head {
+  margin-bottom: 50px;
+}
+
+.qs-units-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.qs-unit-card {
+  background: #ffffff;
+  border-radius: var(--qs-radius-card);
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+  border: 1px solid rgba(44, 38, 33, 0.08);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+}
+
+.qs-unit-gallery {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 16/10;
+}
+
+.qs-unit-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qs-angle-pills {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  gap: 8px;
+  background: rgba(26, 23, 21, 0.75);
+  backdrop-filter: blur(8px);
+  padding: 6px;
+  border-radius: 12px;
+}
+
+.qs-angle-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.qs-angle-btn.is-active,
+.qs-angle-btn:hover {
+  background: var(--qs-terracotta);
+}
+
+.qs-unit-info h3 {
+  margin: 0 0 10px 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.qs-unit-info p {
+  margin: 0 0 24px 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--qs-muted);
+}
+
+.qs-unit-meta {
+  display: flex;
+  gap: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--qs-accent);
+  margin-bottom: 24px;
+}
+
+/* ── Full-Bleed Dark Terracotta Contrast Stage + Frosted Cards ── */
+.qs-dark-stage {
+  background: var(--qs-dark);
+  color: #fff;
+  padding: 100px 0;
+  margin: 60px 0;
+}
+
+.qs-dark-gallery-main {
+  border-radius: 28px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  margin-bottom: 24px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+}
+
+.qs-dark-gallery-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qs-thumbs-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 50px;
+}
+
+.qs-thumb {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16/10;
+  cursor: pointer;
+  opacity: 0.6;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.qs-thumb.active,
+.qs-thumb:hover {
+  opacity: 1;
+  border-color: var(--qs-accent);
+}
+
+.qs-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.qs-glass-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.qs-glass-card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--qs-radius-card);
+  padding: 32px;
+}
+
+.qs-glass-card h4 {
+  margin: 0 0 10px 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #F3A068;
+}
+
+.qs-glass-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ── Seasonal Estimator & Days Out Timeline ─────────────────── */
+.qs-estimator-section {
+  padding: 80px 0;
+}
+
+.qs-estimator-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.qs-seasons-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.qs-season-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  border: 1px solid rgba(44, 38, 33, 0.08);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.qs-season-card.active {
+  border-color: var(--qs-terracotta);
+  background: #FAF6F0;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+.qs-calc-card {
+  background: #ffffff;
+  border-radius: var(--qs-radius-card);
+  padding: 40px;
+  border: 1px solid rgba(44, 38, 33, 0.08);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+}
+
+.qs-timeline-section {
+  padding: 80px 0 120px 0;
+}
+
+.qs-timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  border-left: 2px dashed rgba(44, 38, 33, 0.2);
+  padding-left: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.qs-timeline-item {
+  position: relative;
+}
+
+.qs-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -47px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--qs-terracotta);
+  border: 3px solid var(--qs-canvas);
+}
+
+/* ── Footer ─────────────────────────────────────────────────── */
+.qs-footer {
+  background: var(--qs-dark);
+  color: #fff;
+  padding: 70px 0 40px 0;
+}
+
+@media (max-width: 1024px) {
+  .qs-hero-grid,
+  .qs-unit-card,
+  .qs-glass-cards-grid,
+  .qs-estimator-grid {
+    grid-template-columns: 1fr;
+  }
+}

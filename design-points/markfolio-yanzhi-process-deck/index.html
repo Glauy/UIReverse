@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 言执设计工场 · 粘滞左栏配三步可点叠卡栈</title>
+  <style>
+    :root {
+      --bg: #050608;
+      --slate: #0d0f14;
+      --card: #131620;
+      --active: #171c29;
+      --ink: #f3f5f8;
+      --sub: #b6bcc8;
+      --indigo: #4263eb;
+      --border: rgba(243, 245, 248, 0.14);
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+      --sans: 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      overflow-x: clip;
+      padding: 36px clamp(18px, 4vw, 48px);
+    }
+    .grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(250px, 0.85fr) minmax(0, 1.15fr);
+      gap: 44px;
+      align-items: start;
+    }
+    .sticky-left { position: sticky; top: 24px; }
+    .kicker { font-family: var(--mono); font-size: 11.5px; color: #748ffc; letter-spacing: 0.12em; margin-bottom: 8px; display: block; }
+    h2 { font-size: clamp(24px, 3vw, 34px); margin-bottom: 12px; }
+    .lead { font-size: 14px; color: var(--sub); line-height: 1.65; margin-bottom: 20px; }
+    .tabs { display: flex; flex-direction: column; gap: 8px; }
+    .tab-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: var(--slate);
+      border: 1px solid var(--border);
+      color: var(--sub);
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .tab-btn.is-active { background: rgba(66, 99, 235, 0.18); border-color: #748ffc; color: var(--ink); }
+    .deck { display: flex; flex-direction: column; gap: 14px; }
+    .deck-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      cursor: pointer;
+      transition: transform 0.25s, border-color 0.25s, background 0.25s;
+    }
+    .deck-card.is-active {
+      background: var(--active);
+      border-color: #748ffc;
+      transform: translateX(-6px);
+    }
+    .step-code { font-family: var(--mono); font-size: 11.5px; color: #748ffc; margin-bottom: 6px; }
+    .deck-card h3 { font-size: 18px; margin-bottom: 8px; }
+    .deck-card p { font-size: 14px; color: var(--sub); line-height: 1.65; }
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+      .sticky-left { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid">
+    <div class="sticky-left">
+      <span class="kicker">3-STEP ENGAGEMENT</span>
+      <h2>三步拆解，四周见效</h2>
+      <p class="lead">左栏锚定当前协同阶段，右栏三张层叠步骤卡支持点击任意步骤联动聚焦。</p>
+      <div class="tabs">
+        <button type="button" class="tab-btn is-active" data-s="0">01 · 界面诊断与层级梳理（第 1 周）</button>
+        <button type="button" class="tab-btn" data-s="1">02 · 语义 Token 与核心界面（第 2–3 周）</button>
+        <button type="button" class="tab-btn" data-s="2">03 · 组件库验收与 PR 交接（第 4 周）</button>
+      </div>
+    </div>
+
+    <div class="deck">
+      <div class="deck-card is-active" data-s="0">
+        <div class="step-code">STEP 01 · FULL-FLOW AUDIT</div>
+        <h3>全链路截面诊断与去模板重构</h3>
+        <p>定位信息过载、卡片重复堆砌与移动端碰撞区，出具逐像素修改清单与新版结构线框。</p>
+      </div>
+      <div class="deck-card" data-s="1">
+        <div class="step-code">STEP 02 · TOKEN &amp; CORE FLOWS</div>
+        <h3>设计令牌对齐与高频工作台重构</h3>
+        <p>建立双主题对比度规范与中英文阅读宽度尺度，用真实业务数据重做主控制台与筛选流。</p>
+      </div>
+      <div class="deck-card" data-s="2">
+        <div class="step-code">STEP 03 · CODE PR &amp; HANDOFF</div>
+        <h3>生产组件库直出与研发交接</h3>
+        <p>输出 Storybook 文档、完整边界状态组件代码与设计巡检清单，助力团队持续演进。</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('.deck-card');
+    const sync = (idx) => {
+      tabs.forEach((t, i) => t.classList.toggle('is-active', i === idx));
+      cards.forEach((c, i) => c.classList.toggle('is-active', i === idx));
+    };
+    tabs.forEach((t) => t.addEventListener('click', () => sync(Number(t.getAttribute('data-s')))));
+    cards.forEach((c) => c.addEventListener('click', () => sync(Number(c.getAttribute('data-s')))));
+  </script>
+</body>
+</html>

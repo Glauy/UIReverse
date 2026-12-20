@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLAYWAVE 玩浪发行 — 独立游戏与创意应用全球宣发与实机切片</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Top-Center Black Tab Notch -->
+  <div class="pw-notch-anchor">
+    <button type="button" class="pw-notch-btn" id="notchToggle">
+      <span>:::</span>
+      <span data-i18n="menuNotch">菜单导览</span>
+    </button>
+    <nav class="pw-notch-popover" id="notchPopover" aria-label="Sticky Notch Menu">
+      <a href="#mission" data-i18n="navMission">使命洞察</a>
+      <a href="#grow" data-i18n="navGrow">增长能力叠卡</a>
+      <a href="#compare" data-i18n="navCompare">对比矩阵</a>
+      <a href="#steps" data-i18n="navProcess">S/1–S/4 流</a>
+      <a href="#impact" data-i18n="navImpact">转化实绩</a>
+      <a href="#pricing" data-i18n="navPricing">切片报价</a>
+    </nav>
+  </div>
+
+  <!-- S1: Header & High-Energy Fanned Showcase Hero -->
+  <header class="pw-topbar">
+    <a href="#" class="pw-brand">
+      <span class="pw-brand-icon">▶</span>
+      <span>PLAYWAVE</span>
+    </a>
+
+    <div class="pw-top-right">
+      <button type="button" class="pw-lang-btn" id="langToggle">EN</button>
+      <button type="button" class="pw-pill-call open-book-btn">
+        <span class="pw-pill-icon">📅</span>
+        <span data-i18n="bookBtn">预约试玩诊断</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="pw-hero">
+      <div class="pw-container">
+        <span class="pw-hero-tag" data-i18n="heroBadge">独立游戏发行 · Steam 新品节切片 · 主播实况矩阵</span>
+        <h1 class="pw-h1">
+          <span data-i18n="h1A">让玩家刷到</span><br />
+          <span data-i18n="h1B">停</span><span class="pw-inline-ban" aria-hidden="true"></span><span data-i18n="h1C">不下来的</span><span class="pw-violet-pill" data-i18n="h1Pill">首帧实机</span>
+        </h1>
+        <p class="pw-hero-sub" data-i18n="heroSub">
+          拒绝生硬买量贴片。PLAYWAVE 联合 1,250+ 垂直单机主播与高玩剪辑师，用 3 秒抓眼玩法钩子把短视频观众转化成 Steam 愿望单真实转化。
+        </p>
+        <button type="button" class="pw-cta-black open-book-btn">
+          <span class="pw-cta-circle">→</span>
+          <span data-i18n="heroCta">启动游戏愿望单增长</span>
+        </button>
+      </div>
+
+      <!-- Slanted 4-Card Showcase Fan -->
+      <div class="pw-fan-showcase">
+        <div class="pw-fan-tile">
+          <img src="/src/assets/images/playwave_creator_studio_1797079125563.jpg" alt="游戏试玩主播实况直播棚" referrerpolicy="no-referrer" />
+          <div class="pw-fan-cap" data-i18n="fan1Cap">B站 / Twitch 主播直录</div>
+        </div>
+
+        <div class="pw-fan-tile">
+          <img src="/src/assets/images/playwave_desk_playtest_1797079126814.jpg" alt="Steam新品节试玩Demo桌面多机位实拍" referrerpolicy="no-referrer" />
+          <div class="pw-fan-cap" data-i18n="fan2Cap">新品节 48h 试玩抢先切</div>
+        </div>
+
+        <div class="pw-fan-tile">
+          <div class="pw-creator-avatars">
+            <img src="/src/assets/images/budao_coach_portrait_1797024075630.jpg" alt="签约试玩主播 1" referrerpolicy="no-referrer" />
+            <img src="/src/assets/images/hengdu_partner_portrait_1797026817497.jpg" alt="签约试玩主播 2" referrerpolicy="no-referrer" />
+            <img src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="签约试玩主播 3" referrerpolicy="no-referrer" />
+          </div>
+          <div>
+            <div style="font-size:42px;font-weight:900;line-height:1;letter-spacing:-0.03em">1,250+</div>
+            <p style="font-size:13px;font-weight:700;margin-top:8px" data-i18n="fan3Sub">签约合作高转化游戏与数码实况主</p>
+          </div>
+          <div style="font-size:11px;font-weight:700;background:rgba(255,255,255,0.45);padding:6px 10px;border-radius:999px">
+            肉鸽 · 类魂 · 模拟经营全覆盖
+          </div>
+        </div>
+
+        <div class="pw-fan-tile">
+          <img src="/src/assets/images/playwave_trailer_shoot_1797079145472.jpg" alt="高能预告片与片场绿幕拍摄现场" referrerpolicy="no-referrer" />
+          <div class="pw-fan-cap" data-i18n="fan4Cap">0.8 秒爽感打击帧剪辑</div>
+        </div>
+      </div>
+
+      <div class="pw-platform-marquee">
+        <span>Steam Next Fest</span><span>•</span>
+        <span>Bilibili 单机区</span><span>•</span>
+        <span>TikTok Gaming</span><span>•</span>
+        <span>YouTube Shorts</span><span>•</span>
+        <span>TapTap 预约榜</span><span>•</span>
+        <span>小红书游戏</span>
+      </div>
+    </section>
+
+    <!-- S2: Editorial Pain Paragraphs w/ Inline Highlight Chips + Staggered Photos w/ Reaction Pills -->
+    <section class="pw-sound-familiar" id="mission">
+      <div class="pw-container">
+        <div class="pw-pain-block">
+          <span class="pw-hero-tag" style="margin-bottom:24px" data-i18n="famBadge">说中了吗？</span>
+          <p class="pw-pain-copy" data-i18n="painLine1">
+            你的宣传片正在<span class="pw-hl-amber">拖累热度</span>，而最扎心的是，你心里其实早有察觉。
+          </p>
+          <p class="pw-pain-copy" data-i18n="painLine2">
+            花大价钱做了四平八稳的三维 CG 片头却被 0.8 秒划走——<span class="pw-muted-line">玩家要的不是“精装修PPT”，而是上头的手感瞬间。</span>
+          </p>
+          <p class="pw-pain-copy" data-i18n="painLine3">
+            天天发实机日志依然<span class="pw-hl-pink">⊘ 零愿望单。</span>点赞收藏不等于商店下单，真正缺的是可归因的<span class="pw-hl-blue-box">玩法切片策略</span>，不是日更排班表。
+          </p>
+          <p class="pw-pain-copy" data-i18n="painLine4">
+            没有 3 秒强钩子、全凭运气蹭算法——同档期竞品早已跑通切片增长飞轮，而你还在 <span class="pw-wing">🕊</span> 盲飞碰运气 <span class="pw-wing">🕊</span>。
+          </p>
+        </div>
+
+        <!-- 2-Col Mission Stage matching Ugency Dual Photo Collage + Skewed Reaction Pills -->
+        <div class="pw-mission-stage">
+          <div class="pw-collage-pair">
+            <div class="pw-collage-tall">
+              <img src="/src/assets/images/playwave_creator_studio_1797079125563.jpg" alt="游戏主播实况" referrerpolicy="no-referrer" />
+              <span class="pw-skew-pill is-tl">♥ 12M 完播</span>
+              <span class="pw-skew-pill is-br">💬 82万+ 热评</span>
+            </div>
+            <div class="pw-collage-wide">
+              <img src="/src/assets/images/playwave_trailer_shoot_1797079145472.jpg" alt="高燃试玩片场" referrerpolicy="no-referrer" />
+              <span class="pw-skew-pill is-tr">👁 18.8M 曝光</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="pw-hero-tag" style="margin-bottom:14px" data-i18n="missionTag">核心使命</span>
+            <h2 class="pw-sec-title" data-i18n="missionHead">我们让真实玩家的尖叫，变成你最硬核的增长资产。</h2>
+            <p style="margin-top:16px;font-size:15px;color:var(--pw-muted);line-height:1.68" data-i18n="missionDesc">
+              以真实转化数据为锚，拆包 Demo 锁定前 3 秒上瘾瞬间、精准指派匹配垂类硬核主播，用高完播率原生实机推动 Steam 愿望单可持续攀升。
+            </p>
+            <a href="#grow" class="pw-cta-black" style="margin-top:24px">
+              <span class="pw-cta-circle">→</span>
+              <span data-i18n="missionBtn">查看增长引擎架构</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: HOW WE GROW YOU — Giant Title + 4 Sticky Stacking Full-Width Colored Capability Cards -->
+    <section class="pw-grow-sec" id="grow">
+      <div class="pw-container">
+        <div style="text-align:center;margin-bottom:44px">
+          <h2 class="pw-giant-condensed" data-i18n="growHeading">HOW WE GROW YOU · 核心增长能力矩阵</h2>
+        </div>
+
+        <div class="pw-folder-stack">
+          <!-- Folder 1: Sky Azure #529DFF -->
+          <article class="pw-sticky-folder is-blue" style="--f-top: 84px">
+            <div class="pw-folder-top">
+              <div>
+                <h3 data-i18n="f1Title">UGC 原生实机切片制片</h3>
+                <p data-i18n="f1Desc">从拆解试玩包到剪出“让路人 0.5 秒暂停”的首帧战斗钩子，每条片段以商店跳入率为唯一标准制作，而非内部自嗨。</p>
+                <div class="pw-check-pills">
+                  <span>✓ 核心主播匹配</span>
+                  <span>✓ 全套爆点口播脚本</span>
+                  <span>✓ 48h 无限细调</span>
+                </div>
+              </div>
+              <div class="pw-folder-circle">🎥</div>
+            </div>
+            <div class="pw-folder-bottom">
+              <div class="pw-folder-stat">1,200+</div>
+              <div class="pw-folder-media">
+                <img src="/src/assets/images/playwave_creator_studio_1797079125563.jpg" alt="实机切片棚拍现场" referrerpolicy="no-referrer" />
+              </div>
+            </div>
+          </article>
+
+          <!-- Folder 2: Flamingo Pink #FFA6EE -->
+          <article class="pw-sticky-folder is-pink" style="--f-top: 108px">
+            <div class="pw-folder-top">
+              <div>
+                <h3 data-i18n="f2Title">垂类硬核试玩传播战役</h3>
+                <p data-i18n="f2Desc">拒绝无脑撒币买大网红——按肉鸽、类魂、基地建造与叙事解谜细分品类数据库，精准投递高重合度忠实单机玩家群。</p>
+                <div class="pw-check-pills">
+                  <span>✓ 真实胜率库派单</span>
+                  <span>✓ 新品节排期并发</span>
+                  <span>✓ 分主播 UTM 追踪</span>
+                </div>
+              </div>
+              <div class="pw-folder-circle">🎯</div>
+            </div>
+            <div class="pw-folder-bottom">
+              <div class="pw-folder-stat">120+</div>
+              <div class="pw-folder-media">
+                <img src="/src/assets/images/playwave_desk_playtest_1797079126814.jpg" alt="试玩评测播主工作台" referrerpolicy="no-referrer" />
+              </div>
+            </div>
+          </article>
+
+          <!-- Folder 3: Emerald Mint #19CA7D -->
+          <article class="pw-sticky-folder is-mint" style="--f-top: 132px">
+            <div class="pw-folder-top">
+              <div>
+                <h3 data-i18n="f3Title">高转化信息流首帧竞价素材</h3>
+                <p data-i18n="f3Desc">同步裁切 9:16 竖屏信息流、Steam 商店动图与多语种本地化配音变体，用单条切片带动数倍愿望单成本下降。</p>
+                <div class="pw-check-pills">
+                  <span>✓ 3 组首帧 A/B 钩子</span>
+                  <span>✓ 中英日本地化配音</span>
+                  <span>✓ Steam 动图直出</span>
+                </div>
+              </div>
+              <div class="pw-folder-circle">⚡</div>
+            </div>
+            <div class="pw-folder-bottom">
+              <div class="pw-folder-stat">4.8X</div>
+              <div class="pw-folder-media">
+                <img src="/src/assets/images/playwave_trailer_shoot_1797079145472.jpg" alt="新品节短片录制" referrerpolicy="no-referrer" />
+              </div>
+            </div>
+          </article>
+
+          <!-- Folder 4: Marigold #FFB938 -->
+          <article class="pw-sticky-folder is-gold" style="--f-top: 156px">
+            <div class="pw-folder-top">
+              <div>
+                <h3 data-i18n="f4Title">首发周全平台帐号矩阵陪跑</h3>
+                <p data-i18n="f4Desc">从 B 站官方蓝号日常碎片到 TikTok/Shorts 热梗翻拍与评论区玩梗互动，帮开发团队稳稳接住新品节泼天流量。</p>
+                <div class="pw-check-pills">
+                  <span>✓ 首发日密集连发</span>
+                  <span>✓ 玩家热评区二次切片</span>
+                  <span>✓ 周度复盘报告</span>
+                </div>
+              </div>
+              <div class="pw-folder-circle">📡</div>
+            </div>
+            <div class="pw-folder-bottom">
+              <div class="pw-folder-stat">80M+</div>
+              <div class="pw-folder-media">
+                <img src="/src/assets/images/playwave_podcast_host_1797079171600.jpg" alt="游戏评测主播对话录制" referrerpolicy="no-referrer" />
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Dark Obsidian Rounded Comparison Block -->
+    <section class="pw-dark-compare-wrap" id="compare">
+      <div class="pw-dark-compare">
+        <div class="pw-dark-head">
+          <span class="pw-dark-pill" data-i18n="cmpBadge">WHY PLAYWAVE</span>
+          <h2 class="pw-sec-title" data-i18n="cmpTitle">不是所有宣发代理都打得通核心玩家圈</h2>
+        </div>
+
+        <div class="pw-compare-grid">
+          <div class="pw-compare-old">
+            <h3 style="font-size:20px;font-weight:800" data-i18n="oldHead">传统纯买量外包团队</h3>
+            <ul class="pw-compare-list">
+              <li>✕ 使用泛娱乐剧本套拍，完全不懂玩法系统</li>
+              <li>✕ 漫长周报排期与多层 PM 沟通扯皮</li>
+              <li>✕ 仅保底“粉丝量/播放量”而不看商店页转化</li>
+              <li>✕ 忽视欧美 Steam 时区与多语言本地梗文化</li>
+              <li>✕ 动辄捆绑长约保底却无数据看板透明度</li>
+            </ul>
+          </div>
+
+          <div class="pw-compare-new">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <h3 style="font-size:22px;font-weight:900">▶ PLAYWAVE 玩浪矩阵</h3>
+              <span style="background:var(--pw-mint);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:800">实机驱动</span>
+            </div>
+            <ul class="pw-compare-list">
+              <li>✓ 由玩过千款作品的制作人与核心主播联手拆帧</li>
+              <li>✓ 7 天拿到首批高质量多版本横竖屏可投切片</li>
+              <li>✓ 直接接入 Steamworks UTM 与独立归因看板</li>
+              <li>✓ 支持中日英三语原生配音剪辑与全球新品节排期</li>
+              <li>✓ 透明按期包干计费，未达标试玩曝光免费补拍</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: Sticky Blurring Heading + 4 Top-Tabbed S/1-S/4 Process Columns (Ugency Signature!) -->
+    <section class="pw-steps-tabs-sec" id="steps">
+      <div class="pw-container">
+        <div class="pw-sticky-headline" id="stickyStepsHead">
+          <span class="pw-hero-tag" style="margin-bottom:14px" data-i18n="howWorksTag">如何落地执行</span>
+          <h2 class="pw-h1" style="font-size:clamp(38px,5vw,66px)">
+            <span data-i18n="stepsLine1">从发来 DEMO 到愿望单</span><br />
+            <span class="pw-violet-pill" data-i18n="stepsPill">直接转化</span>
+          </h2>
+        </div>
+
+        <!-- 4 Side-by-Side Colored Columns EACH crowned by its Top Protruding Tab (S/1..S/4) -->
+        <div class="pw-tabbed-cols">
+          <!-- S/1 Marigold -->
+          <article class="pw-tab-col is-amber is-selected" data-step-tab="0">
+            <div class="pw-top-protrude">S/1</div>
+            <div class="pw-tab-inner">
+              <div class="pw-checklist-stack">
+                <div class="pw-task-tile"><span class="pw-chk is-green">✓</span><div><strong>竞品爽点拆帧</strong><small>已完成 3 部同品类对照</small></div></div>
+                <div class="pw-task-tile"><span class="pw-chk is-org">●</span><div><strong>3 秒首帧钩子稿</strong><small>正生生成 6 套方案…</small></div></div>
+                <div class="pw-task-tile"><span class="pw-chk is-grey">○</span><div><strong>主播试玩 Brief</strong><small>待团队确认口径</small></div></div>
+              </div>
+              <div class="pw-tab-copy">
+                <h3 data-i18n="s1ColT">拆解玩法与定调</h3>
+                <p data-i18n="s1ColD">提交构筑包，我们深玩拆解出最具直播张力的时刻，无需反复开会。</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- S/2 Azure w/ Orbital Creator Ring -->
+          <article class="pw-tab-col is-blue" data-step-tab="1">
+            <div class="pw-top-protrude">S/2</div>
+            <div class="pw-tab-inner">
+              <div class="pw-orbit-stage">
+                <div class="pw-orbit-ring">
+                  <img class="pw-orb-av is-a" src="/src/assets/images/budao_coach_portrait_1797024075630.jpg" alt="" referrerpolicy="no-referrer" />
+                  <img class="pw-orb-av is-b" src="/src/assets/images/hengdu_partner_portrait_1797026817497.jpg" alt="" referrerpolicy="no-referrer" />
+                  <img class="pw-orb-av is-c" src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="" referrerpolicy="no-referrer" />
+                  <div class="pw-orbit-core">
+                    <strong>92%</strong>
+                    <span>转化匹配度</span>
+                  </div>
+                </div>
+              </div>
+              <div class="pw-tab-copy">
+                <h3 data-i18n="s2ColT">高胜率匹配主播</h3>
+                <p data-i18n="s2ColD">剔除泡沫播放量，只调度经数据验证真正能带高 Steam 转化的人选。</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- S/3 Emerald Mint w/ Thumbnail + Ok to Live Badges -->
+          <article class="pw-tab-col is-mint" data-step-tab="2">
+            <div class="pw-top-protrude">S/3</div>
+            <div class="pw-tab-inner">
+              <div class="pw-live-preview">
+                <img src="/src/assets/images/playwave_desk_playtest_1797079126814.jpg" alt="实机审校成片" referrerpolicy="no-referrer" />
+                <span class="pw-ok-live-pill">Ok to live</span>
+              </div>
+              <div class="pw-mint-chips">
+                <span>第 7 天全域同步发片</span>
+                <span>✓ 团队亲自终审</span>
+              </div>
+              <div class="pw-tab-copy">
+                <h3 data-i18n="s3ColT">拍剪审同步上架</h3>
+                <p data-i18n="s3ColD">成片配音直出，第 7 天准时推送全平台首页池与新品节频道。</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- S/4 Tangerine Orange w/ Bar Chart & Inset White Footer CTA -->
+          <article class="pw-tab-col is-orange" data-step-tab="3">
+            <div class="pw-top-protrude">S/4</div>
+            <div class="pw-tab-inner" style="padding-bottom:0">
+              <div class="pw-bars-widget">
+                <span style="height:42%"></span>
+                <span style="height:58%"></span>
+                <span style="height:72%"></span>
+                <span class="is-dark-bar" style="height:98%"></span>
+                <span style="height:64%"></span>
+                <span style="height:82%"></span>
+              </div>
+              <div class="pw-tab-copy">
+                <h3 data-i18n="s4ColT">追踪并加投爆款</h3>
+                <p data-i18n="s4ColD">精确比对每支切片愿望单归因成本，保留黑马模型快速放量。</p>
+              </div>
+              <button type="button" class="pw-orange-footer-cta open-book-btn">
+                <span data-i18n="bookStepBtn">预约免费诊断</span>
+                <span>→</span>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Live Interactive Readout Tray below S/1-S/4 tabs -->
+        <div class="pw-step-drawer" id="stepDrawerBox">
+          <strong id="drawerStageLabel">S/1 · PLAYTEST &amp; HOOK DISSECTION (Day 1–2)</strong>
+          <span id="drawerStageDetail">点击上方任一 S/1–S/4 标签列切换细则：实玩编辑先完成 2 轮主流程，拆解高尖叫帧并输出 6 套高点击首帧剧本。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: 1,200+ By The Numbers Asymmetric Bento + Horizontal Metric Rows + Infinite Pill Strip -->
+    <section class="pw-impact-sec" id="impact">
+      <div class="pw-container">
+        <div class="pw-bento-pair">
+          <div class="pw-bento-left-photo">
+            <img src="/src/assets/images/playwave_podcast_host_1797079171600.jpg" alt="游戏玩家实拍现场" referrerpolicy="no-referrer" />
+            <div class="pw-photo-overlay-type">
+              <span data-i18n="leftOver1">真实增长。</span>
+              <span data-i18n="leftOver2">真实玩家。</span>
+              <span data-i18n="leftOver3">真实转化。</span>
+            </div>
+          </div>
+
+          <div class="pw-bento-right-metrics">
+            <div style="text-align:center">
+              <span class="pw-hero-tag" style="margin-bottom:14px" data-i18n="impBadge">可量化发行成绩单</span>
+              <div class="pw-giant-1200">1,200<span>+</span></div>
+              <p style="font-size:14px;color:var(--pw-muted);margin-top:8px" data-i18n="impDesc">已完成测试、过审并上线转化的高能独立游戏实机短视频</p>
+            </div>
+
+            <!-- 3 Clean Horizontal Hairline Metric Rows (120+ Azure / 4.8X Amber / 80M+ Mint) -->
+            <div class="pw-hr-metric-list">
+              <div class="pw-hr-row">
+                <div class="pw-hr-fig">120<span style="color:var(--pw-azure)">+</span></div>
+                <div class="pw-hr-desc"><strong>合作独立工作室</strong><span>涵盖肉鸽、卡牌与仿真全品类</span></div>
+              </div>
+              <div class="pw-hr-row">
+                <div class="pw-hr-fig">4.8<span style="color:var(--pw-marigold)">X</span></div>
+                <div class="pw-hr-desc"><strong>新品节愿望单均值增幅</strong><span>近 5 倍的自然商店页转化跳入</span></div>
+              </div>
+              <div class="pw-hr-row">
+                <div class="pw-hr-fig">80<span style="color:var(--pw-mint)">M+</span></div>
+                <div class="pw-hr-desc"><strong>全网原生实机播放总量</strong><span>零水军自然推荐流累计触发</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infinite Icon-Pill Feature Marquee -->
+      <div class="pw-feat-marquee-wrap">
+        <div class="pw-feat-marquee-track">
+          <span class="pw-feat-chip">↻ 48 小时不限次修改成片</span>
+          <span class="pw-feat-chip">◎ 内含 3 组首帧钩子测速</span>
+          <span class="pw-feat-chip">⚡ 胜率算法直连垂类 UP 主</span>
+          <span class="pw-feat-chip">📊 周度 Steam UTM 归因看板</span>
+          <span class="pw-feat-chip">✓ 成片版权与剪辑权全归开发商</span>
+          <span class="pw-feat-chip">↻ 48 小时不限次修改成片</span>
+          <span class="pw-feat-chip">◎ 内含 3 组首帧钩子测速</span>
+          <span class="pw-feat-chip">⚡ 胜率算法直连垂类 UP 主</span>
+          <span class="pw-feat-chip">📊 周度 Steam UTM 归因看板</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: Monthly / Quarterly Toggle Pricing with Protruding Azure Tab -->
+    <section class="pw-pricing-sec" id="pricing">
+      <div class="pw-container" style="text-align:center">
+        <h2 class="pw-sec-title" data-i18n="priceTitle">灵活透明的游戏宣发席位方案</h2>
+        <div class="pw-toggle-wrap">
+          <button type="button" class="pw-bill-btn is-active" data-bill="monthly" data-i18n="billMon">单月测试冲刺</button>
+          <button type="button" class="pw-bill-btn" data-bill="quarterly">
+            <span data-i18n="billQtr">季度跨新品节</span>
+            <span class="pw-save-badge">-20%</span>
+          </button>
+        </div>
+
+        <div class="pw-tiers-grid" style="text-align:left">
+          <div class="pw-tier-card">
+            <div>
+              <h3 style="font-size:20px;font-weight:800" data-i18n="tier0T">独立首发 Starter</h3>
+              <p style="font-size:13px;color:var(--pw-muted);margin-top:4px">适合首次测试 Steam 商店页曝光与 Demo 反响</p>
+              <div class="pw-price-fig" data-m="¥18,000" data-q="¥14,400">¥18,000<small style="font-size:14px;font-weight:500">/月</small></div>
+              <ul class="pw-compare-list">
+                <li>✓ 10 条竖屏爆点切片 + 6 套创意封面</li>
+                <li>✓ 10 位垂直主播实况试玩发码组织</li>
+                <li>✓ UTM 归因短链点击追踪月报</li>
+              </ul>
+            </div>
+            <button type="button" class="pw-cta-black open-book-btn" style="width:100%;justify-content:center;margin-top:24px" data-plan="Starter">
+              <span>选择 Starter 方案 →</span>
+            </button>
+          </div>
+
+          <div class="pw-tier-card is-popular">
+            <span class="pw-azure-tab" data-i18n="popTab">最受欢迎 · 新品节主力</span>
+            <div>
+              <h3 style="font-size:20px;font-weight:800" data-i18n="tier1T">增长矩阵 Growth</h3>
+              <p style="font-size:13px;color:var(--pw-muted);margin-top:4px">面向冲刺 Steam 热门即将推出与 B 站单机榜</p>
+              <div class="pw-price-fig" data-m="¥32,000" data-q="¥25,600">¥32,000<small style="font-size:14px;font-weight:500">/月</small></div>
+              <ul class="pw-compare-list">
+                <li>✓ 24 条精细配音剪辑切片（支持中/英双版）</li>
+                <li>✓ 25 位精准匹配腰部+头部游戏 UP 主实测</li>
+                <li>✓ 新品节专题直播联动与愿望单日盯盘优化</li>
+              </ul>
+            </div>
+            <button type="button" class="pw-cta-black open-book-btn" style="width:100%;justify-content:center;margin-top:24px;background:var(--pw-violet)" data-plan="Growth">
+              <span>锁定 Growth 主力 →</span>
+            </button>
+          </div>
+
+          <div class="pw-tier-card">
+            <div>
+              <h3 style="font-size:20px;font-weight:800" data-i18n="tier2T">全球发行 Global</h3>
+              <p style="font-size:13px;color:var(--pw-muted);margin-top:4px">跨欧美日韩全语种海外短视频、播客及展会全案</p>
+              <div class="pw-price-fig" data-m="¥54,000" data-q="¥43,200">¥54,000<small style="font-size:14px;font-weight:500">/月</small></div>
+              <ul class="pw-compare-list">
+                <li>✓ 45+ 跨文化配音实机片与主预告制作</li>
+                <li>✓ 50+ 全球多语言主播联合排期首播</li>
+                <li>✓ 专属发行顾问驻群及多语言本地化校对</li>
+              </ul>
+            </div>
+            <button type="button" class="pw-cta-black open-book-btn" style="width:100%;justify-content:center;margin-top:24px" data-plan="Global">
+              <span>预约 Global 定制 →</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8: 4-Corner Tilted Ready CTA Stage -->
+    <section class="pw-ready-sec" id="ready">
+      <div class="pw-container">
+        <div class="pw-ready-stage">
+          <div class="pw-corner-thumb pw-c1"><img src="/src/assets/images/playwave_creator_studio_1797079125563.jpg" alt="" referrerpolicy="no-referrer" /></div>
+          <div class="pw-corner-thumb pw-c2"><img src="/src/assets/images/playwave_desk_playtest_1797079126814.jpg" alt="" referrerpolicy="no-referrer" /></div>
+          <div class="pw-corner-thumb pw-c3"><img src="/src/assets/images/playwave_trailer_shoot_1797079145472.jpg" alt="" referrerpolicy="no-referrer" /></div>
+          <div class="pw-corner-thumb pw-c4"><img src="/src/assets/images/playwave_podcast_host_1797079171600.jpg" alt="" referrerpolicy="no-referrer" /></div>
+
+          <h2 class="pw-sec-title" style="max-width:720px;margin:0 auto 18px" data-i18n="readyTitle">准备好在下一届新品节引爆愿望单了吗？</h2>
+          <p style="max-width:48ch;margin:0 auto 28px;font-size:15px;color:var(--pw-muted)" data-i18n="readySub">
+            发来您的 Steam 商店页预览或试玩包地址，领取 15 分钟一对一首帧剪辑与主播选品诊断。
+          </p>
+          <button type="button" class="pw-cta-black open-book-btn">
+            <span class="pw-cta-circle">→</span>
+            <span data-i18n="readyBtn">立即预约发行诊断</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- S9: Dark Obsidian Rounded Bento Footer -->
+  <footer class="pw-footer">
+    <div class="pw-container">
+      <div class="pw-footer-grid">
+        <div>
+          <a href="#" class="pw-brand" style="color:var(--pw-white)">
+            <span class="pw-brand-icon" style="background:var(--pw-marigold);color:var(--pw-ink)">▶</span>
+            <span>PLAYWAVE</span>
+          </a>
+          <p style="margin-top:14px;font-size:13px;color:var(--pw-muted-inv);max-width:34ch" data-i18n="footBio">
+            专注将独立游戏真实可玩性与高燃实机切片推向全球玩家首页。上海 · 东京 · 洛杉矶联合宣发网络。
+          </p>
+          <div class="pw-social-dots">
+            <span style="background:var(--pw-violet)">ST</span>
+            <span style="background:var(--pw-azure)">BL</span>
+            <span style="background:#EF4444">YT</span>
+            <span style="background:var(--pw-mint);color:var(--pw-ink)">DC</span>
+          </div>
+          <div style="margin-top:24px;font-size:13px;color:var(--pw-muted-inv)">
+            <div>+86 (021) 6048-9102</div>
+            <div>publish@playwave-gg.cn</div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:12px;font-weight:800;letter-spacing:0.06em;margin-bottom:12px;color:var(--pw-muted-inv)">COMPANY PAGES</div>
+          <div class="pw-pill-nav-grid">
+            <a href="#" class="pw-footer-pill"><span>首页</span><span>⌂</span></a>
+            <a href="#grow" class="pw-footer-pill"><span>增长引擎</span><span>⚡</span></a>
+            <a href="#compare" class="pw-footer-pill"><span>矩阵优势</span><span>★</span></a>
+            <a href="#steps" class="pw-footer-pill"><span>S/1–S/4 流</span><span>📁</span></a>
+            <a href="#pricing" class="pw-footer-pill"><span>切片报价</span><span>💳</span></a>
+            <a href="#ready" class="pw-footer-pill"><span>联络团队</span><span>✉</span></a>
+          </div>
+          <button type="button" class="pw-marigold-bar open-book-btn" data-i18n="footMarigoldBtn">立即预约 15 分钟诊断通话</button>
+
+          <div style="font-size:12px;font-weight:800;letter-spacing:0.06em;margin-bottom:10px;color:var(--pw-muted-inv)">STAY AHEAD OF THE FEED</div>
+          <form class="pw-news-box" id="newsForm">
+            <input type="email" id="newsEmail" placeholder="输入工作室邮箱接收每周Steam爆款拆解" required />
+            <button type="submit" class="pw-pink-send" aria-label="提交订阅">↗</button>
+          </form>
+          <div id="newsMsg" style="font-size:12px;color:var(--pw-mint);margin-top:8px;min-height:18px"></div>
+        </div>
+      </div>
+
+      <div style="margin-top:42px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.1);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--pw-muted-inv)">
+        <span>© 2026 PLAYWAVE 玩浪数字发行 · All Rights Reserved</span>
+        <span>INDIE GAME LAUNCHES &amp; CREATOR CLIPS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Diagnostic Modal -->
+  <div class="pw-modal-backdrop" id="bookModal" aria-hidden="true">
+    <div class="pw-modal" role="dialog" aria-modal="true">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <h3 style="font-size:22px;font-weight:900">预约 15 分钟新品节宣发诊断</h3>
+        <button type="button" id="closeBook" style="border:none;background:#EEE;width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--pw-muted);margin-bottom:18px">留下游戏 Steam 链接或 Demo 构建状态，我们当天回传 3 条免费首帧剪辑抓手建议。</p>
+      <form id="bookForm">
+        <input class="pw-input" type="text" id="bookStudio" placeholder="游戏项目名与工作室" required />
+        <input class="pw-input" type="email" id="bookEmail" placeholder="联络工作邮箱" required />
+        <input class="pw-input" type="text" id="bookTier" placeholder="感兴趣方案（如：Growth 增长矩阵）" />
+        <button type="submit" class="pw-cta-black" style="width:100%;justify-content:center;padding:12px 20px">提交并锁定诊断档期 →</button>
+        <div id="bookMsg" style="font-size:12px;color:var(--pw-save-green);margin-top:10px;font-weight:700;min-height:18px"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

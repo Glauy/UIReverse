@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 墨筑排印 · 暗黑点阵云图舞台与白芯套灰阶梯订阅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #fff; color: #111114; font-family: "Noto Sans SC", system-ui, sans-serif; overflow-x: clip; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 40px 24px 60px; display: flex; flex-direction: column; gap: 56px; }
+    .dark { background: #0d0d0f; color: #fff; border-radius: 30px; padding: 52px 40px; }
+    .dtwo { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin: 32px 0 36px; }
+    .dcard { background: #161619; border: 1px solid rgba(255,255,255,0.09); border-radius: 22px; overflow: hidden; }
+    .dtop { height: 175px; background: #121215; display: grid; place-items: center; position: relative; }
+    .dfoot { padding: 20px 24px; }
+    .dthree { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .ibox { width: 36px; height: 36px; border-radius: 10px; background: #1f1f25; border: 1px solid rgba(255,255,255,0.08); display: grid; place-items: center; margin-bottom: 12px; color: #9ca0af; }
+    .switch-row { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; font-size: 13.5px; font-weight: 600; }
+    .track { width: 46px; height: 24px; border-radius: 999px; background: #5e47ff; border: none; padding: 3px; cursor: pointer; }
+    .knob { width: 18px; height: 18px; border-radius: 50%; background: #fff; display: block; transition: transform 0.2s ease; }
+    .track.y .knob { transform: translateX(22px); }
+    .pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 28px; }
+    .pouter { background: #f3f4f8; border-radius: 24px; padding: 10px 10px 22px; display: flex; flex-direction: column; gap: 18px; }
+    .pinner { background: #fff; border-radius: 18px; padding: 22px 20px; display: flex; flex-direction: column; gap: 18px; }
+    .ptop { display: flex; justify-content: space-between; align-items: flex-start; }
+    .cta-d, .cta-v { width: 100%; border: none; border-radius: 999px; padding: 10px; font-weight: 600; cursor: pointer; color: #fff; }
+    .cta-d { background: #1c1c20; }
+    .cta-v { background: linear-gradient(180deg,#6d57ff,#563ef5); box-shadow: 0 8px 20px rgba(94,71,255,0.34); }
+    .plist { list-style: none; padding: 0 16px; display: flex; flex-direction: column; gap: 7px; font-size: 12.5px; }
+    .plist li.off { color: #9ba0ad; text-decoration: line-through; }
+    @media (max-width: 860px) { .dtwo, .dthree, .pgrid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="dark">
+      <h2 style="text-align:center;font-size:clamp(1.6rem,3vw,2.2rem);">高密度出版工程的底层极夜引擎</h2>
+      <div class="dtwo">
+        <div class="dcard">
+          <div class="dtop">
+            <svg width="260" height="120" viewBox="0 0 260 120" fill="none">
+              <circle cx="50" cy="86" r="1.8" fill="#555"/><circle cx="70" cy="82" r="1.8" fill="#555"/><circle cx="110" cy="94" r="1.8" fill="#555"/><circle cx="150" cy="88" r="1.8" fill="#555"/><circle cx="195" cy="92" r="1.8" fill="#555"/>
+              <path d="M106 54h46c9 0 16-7 16-16s-7-16-16-16c-2-10-10-17-21-17-9 0-17 6-20 14-10 0-18 8-18 18s8 17 17 17Z" fill="#5D87FF"/>
+              <path d="M129 38v28m0 0l-7-7m7 7l7-7" stroke="#C6D6FF" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="dfoot"><h3 style="font-size:17px;margin-bottom:4px;">跨城云端字库与热同步</h3><p style="font-size:13px;color:#8f93a1;">编辑与印刷厂随时审校最新版本样张。</p></div>
+        </div>
+        <div class="dcard">
+          <div class="dtop">
+            <svg width="220" height="96" viewBox="0 0 220 96" fill="none">
+              <path d="M46 10L22 50h22l-6 36 32-46H44l2-30Z" fill="#FBBF24"/>
+              <path d="M90 36l10 12-10 12M104 36l10 12-10 12" stroke="rgba(255,255,255,0.2)" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M168 12l28 12v22c0 20-12 36-28 42-16-6-28-22-28-42V24l28-12Z" fill="#10B981"/>
+              <circle cx="168" cy="44" r="5" fill="#0d0d0f"/>
+            </svg>
+          </div>
+          <div class="dfoot"><h3 style="font-size:17px;margin-bottom:4px;">毫秒级印前预检防护</h3><p style="font-size:13px;color:#8f93a1;">实时校验 300DPI 图像与四色总墨量。</p></div>
+        </div>
+      </div>
+      <div class="dthree">
+        <div><div class="ibox">#</div><h4 style="margin-bottom:4px;">基准线自动吸附</h4><p style="font-size:12.5px;color:#8f93a1;">对页栏框与注解横向齐整。</p></div>
+        <div><div class="ibox">◎</div><h4 style="margin-bottom:4px;">专色与烫金预览</h4><p style="font-size:12.5px;color:#8f93a1;">在画布中检视叠印工艺通道。</p></div>
+        <div><div class="ibox">↓</div><h4 style="margin-bottom:4px;">一键打包给印厂</h4><p style="font-size:12.5px;color:#8f93a1;">核验出血线与 ICC 自动上机。</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div style="text-align:center;">
+        <h2 style="font-size:28px;">白芯套灰轻盈方案卡与删线权限对比</h2>
+        <div class="switch-row">
+          <span>按月</span>
+          <button id="sw" class="track" type="button"><span class="knob"></span></button>
+          <span>按年 <span style="color:#5e47ff;">省 20%</span></span>
+        </div>
+      </div>
+      <div class="pgrid">
+        <div class="pouter">
+          <div class="pinner">
+            <div class="ptop"><div><strong>个人排印师</strong><div style="font-size:12px;color:#5e616e;">独立创作者</div></div><div><strong class="pv" data-m="¥59" data-y="¥47" style="font-size:26px;">¥59</strong>/月</div></div>
+            <button class="cta-d pick" data-n="个人排印师">立即开始</button>
+          </div>
+          <ul class="plist"><li>• 3 个并行工程</li><li>• 中文避头尾预设</li><li class="off">• 多人批注标尺</li></ul>
+        </div>
+        <div class="pouter">
+          <div class="pinner">
+            <div class="ptop"><div><strong>编辑部协作版</strong><div style="font-size:12px;color:#5e616e;">独立出版团队</div></div><div><strong class="pv" data-m="¥169" data-y="¥135" style="font-size:26px;">¥169</strong>/月</div></div>
+            <button class="cta-v pick" data-n="编辑部协作版">开通团队版</button>
+          </div>
+          <ul class="plist"><li>• 无限数量工程</li><li>• 编辑印厂同屏批注</li><li class="off">• 私有 ICC 曲线</li></ul>
+        </div>
+        <div class="pouter">
+          <div class="pinner">
+            <div class="ptop"><div><strong>出版机构版</strong><div style="font-size:12px;color:#5e616e;">出版社与美术馆</div></div><div><strong class="pv" data-m="¥329" data-y="¥263" style="font-size:26px;">¥329</strong>/月</div></div>
+            <button class="cta-d pick" data-n="出版机构版">预约演示</button>
+          </div>
+          <ul class="plist"><li>• 含协作版全功能</li><li>• 私有 ICC 与专线</li><li>• 7×24 印前支持</li></ul>
+        </div>
+      </div>
+      <p id="out" style="text-align:center;margin-top:14px;font-size:13px;color:#5e47ff;font-weight:700;min-height:18px;"></p>
+    </section>
+  </div>
+  <script>
+    let yr = false;
+    const sw = document.getElementById("sw");
+    sw.addEventListener("click", () => {
+      yr = !yr;
+      sw.classList.toggle("y", yr);
+      document.querySelectorAll(".pv").forEach((v) => { v.textContent = yr ? v.dataset.y : v.dataset.m; });
+    });
+    document.querySelectorAll(".pick").forEach((b) => b.addEventListener("click", () => {
+      document.getElementById("out").textContent = `已选定「${b.dataset.n} · ${yr ? "按年省20%" : "按月"}」。`;
+    }));
+  </script>
+</body>
+</html>

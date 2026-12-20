@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 宠鲜集 · 错落厨拍舞台、双描边 01/02/03 步进与四项宏量 SKU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest: #004B1A;
+      --lime: #C4FF88;
+      --oat: #F9F2E6;
+      --white: #FFFFFF;
+      --muted: #526755;
+      --font-serif: "Noto Serif SC", "Songti SC", Georgia, serif;
+      --font-sans: "PingFang SC", -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--white);
+      color: var(--forest);
+      font-family: var(--font-sans);
+      overflow-x: clip;
+    }
+    .green-band {
+      background: var(--forest);
+      color: #FFFFFF;
+      padding: 52px clamp(20px, 4vw, 56px);
+    }
+    .band-head { text-align: center; margin-bottom: 40px; }
+    .green-pill {
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 99px;
+      padding: 4px 14px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .band-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4vw, 50px);
+      font-weight: 500;
+    }
+    /* Staggered Asymmetric Kitchen Still Stage */
+    .kitchen-stage {
+      max-width: 1180px;
+      margin: 0 auto 36px;
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 28px;
+      align-items: end;
+    }
+    .k-left {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+    }
+    .k-left img, .k-right img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .k-float-cap {
+      position: absolute;
+      left: 14px; right: 14px; bottom: 14px;
+      background: rgba(0, 75, 26, 0.88);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .k-right {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      transform: translateY(-20px);
+      box-shadow: 0 22px 42px rgba(0,0,0,0.25);
+    }
+    /* 3 Double-Bordered Step Cards */
+    .steps-trio {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      text-align: center;
+    }
+    .step-card {
+      border: none;
+      border-radius: 14px;
+      padding: 10px;
+      cursor: pointer;
+      transition: transform 0.25s;
+      font-family: inherit;
+    }
+    .step-card:hover { transform: translateY(-3px); }
+    .step-card.lime { background: var(--lime); color: var(--forest); }
+    .step-card.oat { background: var(--oat); color: var(--forest); }
+    .step-card.white { background: #FFFFFF; color: var(--forest); }
+    .step-inner {
+      border: 1.5px solid rgba(0, 75, 26, 0.35);
+      border-radius: 9px;
+      padding: 28px 20px;
+      height: 100%;
+    }
+    .step-num {
+      width: 34px; height: 34px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 75, 26, 0.22);
+      color: var(--forest);
+      font-family: var(--font-serif);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .step-inner h3 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .step-inner p { font-size: 13px; line-height: 1.6; opacity: 0.85; }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 52px clamp(20px, 4vw, 56px);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .dish-frame {
+      border: 1px solid var(--forest);
+      border-radius: 10px;
+      padding: 12px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .dish-frame img {
+      width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; margin-bottom: 12px;
+    }
+    .dish-frame h3 { font-family: var(--font-serif); font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+    .macro-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .macro-pills span {
+      background: #F1F1ED; color: var(--muted); font-size: 11px; padding: 3px 8px; border-radius: 99px;
+    }
+    .dish-price { font-family: var(--font-serif); font-size: 20px; font-weight: 700; }
+    @media (max-width: 960px) {
+      .kitchen-stage, .steps-trio { grid-template-columns: 1fr; }
+      .k-right { transform: none; }
+      .menu-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <section class="green-band">
+    <div class="band-head">
+      <div class="green-pill">• 三步完成科学鲜食订阅 •</div>
+      <h2>从体况建模到开袋即食</h2>
+    </div>
+
+    <div class="kitchen-stage">
+      <div class="k-left">
+        <img id="stageImg" src="/src/assets/images/chongxian_turkey_pack_1797079143917.jpg" alt="低温分装鲜食餐包" referrerpolicy="no-referrer" />
+        <div class="k-float-cap" id="stageCap">
+          <strong>01 选定每日鲜食套餐：</strong> 填写品种与敏感肉源后，系统自动匹配每顿克重分装包。
+        </div>
+      </div>
+      <div class="k-right">
+        <img src="/src/assets/images/chongxian_hero_prep_1797079124342.jpg" alt="当日手切生鲜原料" referrerpolicy="no-referrer" />
+      </div>
+    </div>
+
+    <div class="steps-trio">
+      <button type="button" class="step-card lime" data-step="0">
+        <div class="step-inner">
+          <div class="step-num">01</div>
+          <h3>选定每日鲜食套餐</h3>
+          <p>每周轮换主肉源配方，避开毛孩致敏食材，按卡路里分袋定克重。</p>
+        </div>
+      </button>
+      <button type="button" class="step-card oat" data-step="1">
+        <div class="step-inner">
+          <div class="step-num">02</div>
+          <h3>当日现烹氮气分袋</h3>
+          <p>滨江中央厨房清晨 78℃ 慢蒸锁汁，充氮独立分袋后冰板冷链出发。</p>
+        </div>
+      </button>
+      <button type="button" class="step-card white" data-step="2">
+        <div class="step-inner">
+          <div class="step-num">03</div>
+          <h3>45 秒温水回温光盘</h3>
+          <p>每袋按餐定量拆袋即享，免洗砧板免称重，玻璃胃也能每日光盘。</p>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <h2 style="font-family:var(--font-serif);font-size:32px;font-weight:500;">1px 细绿边框本周鲜食餐单</h2>
+    <div class="menu-grid">
+      <article class="dish-frame">
+        <img src="/src/assets/images/chongxian_salmon_bowl_1797079125248.jpg" alt="三文鱼碗" referrerpolicy="no-referrer" />
+        <div>
+          <h3>冰鲜三文鱼美毛餐</h3>
+          <div class="macro-pills"><span>蛋白 16.4%</span><span>脂肪 6.2%</span><span>142 kcal</span><span>Omega-3</span></div>
+          <div class="dish-price">¥26 <small style="font-size:12px">/ 袋</small></div>
+        </div>
+      </article>
+      <article class="dish-frame">
+        <img src="/src/assets/images/chongxian_turkey_pack_1797079143917.jpg" alt="火鸡控卡餐" referrerpolicy="no-referrer" />
+        <div>
+          <h3>慢煮散养火鸡控卡餐</h3>
+          <div class="macro-pills"><span>蛋白 17.8%</span><span>低脂 3.1%</span><span>118 kcal</span><span>零谷无豆</span></div>
+          <div class="dish-price">¥24 <small style="font-size:12px">/ 袋</small></div>
+        </div>
+      </article>
+      <article class="dish-frame">
+        <img src="/src/assets/images/chongxian_beef_bowl_1797079170685.jpg" alt="草饲牛霖餐" referrerpolicy="no-referrer" />
+        <div>
+          <h3>草原草饲牛霖活力餐</h3>
+          <div class="macro-pills"><span>蛋白 18.2%</span><span>脂肪 5.8%</span><span>151 kcal</span><span>AAFCO全标</span></div>
+          <div class="dish-price">¥28 <small style="font-size:12px">/ 袋</small></div>
+        </div>
+      </article>
+      <article class="dish-frame">
+        <img src="/src/assets/images/chongxian_duck_bowl_1797079171288.jpg" alt="鸭胸护胃餐" referrerpolicy="no-referrer" />
+        <div>
+          <h3>清润鲜鸭梨泥低敏餐</h3>
+          <div class="macro-pills"><span>蛋白 16.0%</span><span>单一鸭肉</span><span>益生元</span><span>改善泪痕</span></div>
+          <div class="dish-price">¥25 <small style="font-size:12px">/ 袋</small></div>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    const DATA = [
+      { img: '/src/assets/images/chongxian_turkey_pack_1797079143917.jpg', cap: '<strong>01 选定每日鲜食套餐：</strong> 填写品种与敏感肉源后，系统自动匹配每顿克重分装包。' },
+      { img: '/src/assets/images/chongxian_hero_prep_1797079124342.jpg', cap: '<strong>02 当日现烹氮气分袋：</strong> 78°C 蒸汽温和熟化，锁住完整肌肉肌红蛋白汁水与维生素。' },
+      { img: '/src/assets/images/chongxian_salmon_bowl_1797079125248.jpg', cap: '<strong>03 45 秒温水回温光盘：</strong> 开袋剪开倒入瓷碗即可喂食，挑食玻璃胃告别软便烦恼。' }
+    ];
+    document.querySelectorAll('.step-card').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const d = DATA[Number(btn.getAttribute('data-step'))];
+        document.getElementById('stageImg').src = d.img;
+        document.getElementById('stageCap').innerHTML = d.cap;
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+:root {
+  --jz-bg: #0a0a0a;
+  --jz-surface: #111113;
+  --jz-surface-2: #161619;
+  --jz-ink: #f4f4f6;
+  --jz-ink-dim: #71717a;
+  --jz-ink-mid: #a1a1aa;
+  --jz-crimson: #b91c1c;
+  --jz-crimson-bright: #dc2626;
+  --jz-hairline: rgba(255, 255, 255, 0.12);
+  --jz-hairline-strong: rgba(255, 255, 255, 0.22);
+
+  --jz-font-display: "Syne", "Space Grotesk", "Noto Sans SC", sans-serif;
+  --jz-font-sans: "Space Grotesk", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --jz-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --jz-max-width: 1240px;
+}

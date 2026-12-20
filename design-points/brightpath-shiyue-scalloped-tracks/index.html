@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 拾页博物 · 云朵波浪分隔带与四色马卡龙学科路径卡</title>
+  <style>
+    :root {
+      --bg-hero: #F7F5EE;
+      --bg-band: #EDE9DA;
+      --forest: #153024;
+      --sage: #497E64;
+      --coral: #E86A33;
+      --sky: #CBE2F6;
+      --lime: #D2E48C;
+      --blush: #F5D6E3;
+      --apricot: #F7D8BA;
+      --font-sans: "PingFang SC", "Noto Sans SC", -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-hero);
+      color: var(--forest);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+    .scallop-wave {
+      width: 100%;
+      height: 54px;
+      background: var(--bg-band);
+      mask-image: radial-gradient(circle at 38px 54px, #000 37px, transparent 38px);
+      mask-size: 76px 54px;
+      mask-repeat: repeat-x;
+      -webkit-mask-image: radial-gradient(circle at 38px 54px, #000 37px, transparent 38px);
+      -webkit-mask-size: 76px 54px;
+      -webkit-mask-repeat: repeat-x;
+    }
+    .band {
+      background: var(--bg-band);
+      padding: 28px clamp(20px, 4vw, 56px) 56px;
+    }
+    .inner { max-width: 1200px; margin: 0 auto; }
+    .head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    h2 {
+      font-size: clamp(32px, 4.4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tilted-accent {
+      position: relative;
+      display: inline-block;
+      color: var(--sage);
+      transform: rotate(-2deg);
+    }
+    .underline-svg {
+      position: absolute;
+      left: -4px;
+      bottom: -8px;
+      width: calc(100% + 8px);
+      height: 12px;
+      pointer-events: none;
+    }
+    .sparkle-svg {
+      position: absolute;
+      right: -20px;
+      top: -12px;
+      width: 20px;
+      height: 20px;
+    }
+    .cta-coral {
+      background: var(--coral);
+      color: #FFFDF8;
+      border: 2px solid var(--forest);
+      box-shadow: 0 3px 0 var(--forest);
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .track-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .track-card {
+      border-radius: 18px;
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s;
+      border: 2px solid transparent;
+    }
+    .track-card:hover, .track-card.active {
+      transform: translateY(-5px);
+      border-color: var(--forest);
+      box-shadow: 0 8px 0 rgba(21,48,36,0.16);
+    }
+    .t-sky { background: var(--sky); }
+    .t-lime { background: var(--lime); }
+    .t-blush { background: var(--blush); }
+    .t-apricot { background: var(--apricot); }
+    .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(21,48,36,0.38);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 14px;
+    }
+    .track-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .track-card p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(21,48,36,0.78);
+      margin-bottom: 16px;
+    }
+    .thumb-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .syllabus-drawer {
+      margin-top: 24px;
+      background: #FFFDF8;
+      border: 1.5px solid rgba(21,48,36,0.2);
+      border-radius: 16px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .syllabus-drawer strong { font-size: 16px; display: block; margin-bottom: 4px; }
+    .syllabus-drawer span { font-size: 13px; color: rgba(21,48,36,0.75); }
+    @media (max-width: 960px) {
+      .track-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .track-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div style="padding: 18px 20px 6px; text-align:center; font-size:12px; color:#6D756D;">上方承接浅象牙首屏过渡</div>
+  <div class="scallop-wave" aria-hidden="true"></div>
+  <section class="band">
+    <div class="inner">
+      <div class="head-row">
+        <h2>
+          选一条
+          <span class="tilted-accent">
+            博物路径
+            <svg class="sparkle-svg" viewBox="0 0 24 24" fill="none" stroke="#E86A33" stroke-width="2.4" stroke-linecap="round">
+              <line x1="6" y1="12" x2="12" y2="5"/><line x1="12" y1="15" x2="19" y2="11"/><line x1="13" y1="20" x2="20" y2="20"/>
+            </svg>
+            <svg class="underline-svg" viewBox="0 0 180 14" fill="none" stroke="#E86A33" stroke-width="2.6" stroke-linecap="round">
+              <path d="M2 8 Q90 2 178 9"/>
+              <path d="M18 12 Q92 7 166 11" opacity="0.7"/>
+            </svg>
+          </span>
+        </h2>
+        <button class="cta-coral" id="cycleTrackBtn">轮换推荐课程 →</button>
+      </div>
+
+      <div class="track-grid">
+        <article class="track-card t-sky active" data-title="博物美学导览 · 7–12岁" data-meta="每周六上午馆内实景速写 + 文物细节观察口述表达">
+          <div>
+            <div class="icon-box">展</div>
+            <h3>博物美学导览</h3>
+            <p>带着放大镜与水彩本走进博物馆特展厅，把瓷器纹样与建筑构图画进速写日记。</p>
+          </div>
+          <div class="thumb-wrap"><img src="/src/assets/images/cadence_museum_rotunda_1796806893141.jpg" alt="美术馆穹顶实景导览" referrerpolicy="no-referrer" /></div>
+        </article>
+
+        <article class="track-card t-lime" data-title="田野自然观察笔记 · 8–14岁" data-meta="植物叶片拓印、昆虫标本手绘与季节生态观察手册">
+          <div>
+            <div class="icon-box">叶</div>
+            <h3>田野自然笔记</h3>
+            <p>在城市公园与植物园采集落叶与种子形态，练习科学的双语命名与色彩记录。</p>
+          </div>
+          <div class="thumb-wrap"><img src="/src/assets/images/petal_curled_monstera_1796785749377.jpg" alt="植物形态观察记录" referrerpolicy="no-referrer" /></div>
+        </article>
+
+        <article class="track-card t-blush" data-title="手工绘本与孔版印刷装帧 · 9–15岁" data-meta="三折页立体书结构、Riso 分色套印与线装成册">
+          <div>
+            <div class="icon-box">印</div>
+            <h3>绘本手工装帧</h3>
+            <p>从三幕小故事分镜出发，亲手体验折纸、锁线装帧并印出属于自己的第一本画册。</p>
+          </div>
+          <div class="thumb-wrap"><img src="/src/assets/images/folio_riso_prints_1796806404831.jpg" alt="孔版印刷与手工装帧" referrerpolicy="no-referrer" /></div>
+        </article>
+
+        <article class="track-card t-apricot" data-title="小小策展人与公开演讲 · 10–16岁" data-meta="从个人藏品梳理主题展签，完成五分钟小讲堂陈述">
+          <div>
+            <div class="icon-box">讲</div>
+            <h3>小小策展演讲</h3>
+            <p>学习如何搭建迷你桌面展陈柜、撰写清晰有趣的展签文字并自信向家长介绍。</p>
+          </div>
+          <div class="thumb-wrap"><img src="/src/assets/images/cadence_docent_studio_1796806891627.jpg" alt="小讲师展陈备课桌" referrerpolicy="no-referrer" /></div>
+        </article>
+      </div>
+
+      <div class="syllabus-drawer">
+        <div>
+          <strong id="drawerTitle">博物美学导览 · 7–12岁</strong>
+          <span id="drawerMeta">每周六上午馆内实景速写 + 文物细节观察口述表达</span>
+        </div>
+        <span style="font-weight:700; color:var(--sage);">4人满额小班 / 一对一伴学可选</span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.track-card'));
+    const dTitle = document.getElementById('drawerTitle');
+    const dMeta = document.getElementById('drawerMeta');
+    function selectCard(card) {
+      cards.forEach((c) => c.classList.remove('active'));
+      card.classList.add('active');
+      if (dTitle) dTitle.textContent = card.getAttribute('data-title') || '';
+      if (dMeta) dMeta.textContent = card.getAttribute('data-meta') || '';
+    }
+    cards.forEach((c) => c.addEventListener('click', () => selectCard(c)));
+    let cur = 0;
+    document.getElementById('cycleTrackBtn')?.addEventListener('click', () => {
+      cur = (cur + 1) % cards.length;
+      selectCard(cards[cur]);
+    });
+  </script>
+</body>
+</html>

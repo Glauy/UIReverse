@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · Dotted-Grid Scenario Switcher + Grace Calendar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f7f7f7;
+      color: #131515;
+      font-family: "Noto Sans SC", sans-serif;
+      padding: 40px 24px;
+    }
+    .dot-box {
+      max-width: 1020px;
+      margin: 0 auto;
+      background-color: #fff;
+      background-image: radial-gradient(rgba(19,21,21,0.12) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-radius: 32px;
+      padding: 48px 36px;
+      text-align: center;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.04);
+    }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 22px; }
+    .pills { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
+    .pill { padding: 10px 16px; border-radius: 12px; border: 1px solid rgba(19,21,21,0.1); background: #fff; cursor: pointer; font-size: 13.5px; }
+    .pill.on { background: #f1f2f4; border-color: #131515; font-weight: 600; }
+    .frame { position: relative; border-radius: 24px; overflow: hidden; aspect-ratio: 16 / 7.5; max-width: 860px; margin: 0 auto; }
+    .frame img { width: 100%; height: 100%; object-fit: cover; }
+    .glass {
+      position: absolute; right: 20px; bottom: 20px; width: min(340px, calc(100% - 40px));
+      padding: 20px; border-radius: 18px; background: rgba(24,26,28,0.68); backdrop-filter: blur(12px);
+      color: #fff; text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="dot-box">
+    <h2>为不同生活场域自然适配的听读视图</h2>
+    <div class="pills">
+      <button type="button" class="pill on" data-k="0">外企跨境职场</button>
+      <button type="button" class="pill" data-k="1">备考研读学生</button>
+      <button type="button" class="pill" data-k="2">远程研发协同</button>
+    </div>
+    <div class="frame">
+      <img id="im" src="/src/assets/images/yuxi_lifestyle_commute_1797176015834.jpg" alt="" referrerpolicy="no-referrer" />
+      <div class="glass">
+        <p id="tx" style="font-size:14px;line-height:1.55;margin-bottom:10px;">自动切换 6 分钟通勤纯音频盲听，早晚例会听辨准确率提升。</p>
+        <strong id="st" style="font-size:30px;">87%</strong> <span style="font-size:12.5px;opacity:0.8;">4 周连贯留存</span>
+      </div>
+    </div>
+  </div>
+  <script>
+    const D = [
+      { img: "/src/assets/images/yuxi_lifestyle_commute_1797176015834.jpg", tx: "自动切换 6 分钟通勤纯音频盲听，早晚例会听辨准确率提升。", st: "87%" },
+      { img: "/src/assets/images/zhijing_study_workbook_1796808175098.jpg", tx: "拆解英澳口音连音弱读，睡前盲听重现核心考点句。", st: "91%" },
+      { img: "/src/assets/images/linqi_acoustic_pod_1796808172748.jpg", tx: "番茄钟歇息间隙推送 4 分钟技术播客精华对谈。", st: "89%" }
+    ];
+    document.querySelectorAll(".pill").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".pill").forEach((x) => x.classList.remove("on"));
+        b.classList.add("on");
+        const item = D[Number(b.getAttribute("data-k"))];
+        document.getElementById("im").src = item.img;
+        document.getElementById("tx").textContent = item.tx;
+        document.getElementById("st").textContent = item.st;
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+:root {
+  --ym-bg: #f6f4ef;
+  --ym-tint: #eae7df;
+  --ym-tint-pill: #e4e0d6;
+  --ym-white: #ffffff;
+  --ym-ink: #1e2a26;
+  --ym-ink-deep: #121a17;
+  --ym-ink-muted: #5b6863;
+  --ym-accent: #3d5a4c;
+  --ym-accent-hover: #2f473c;
+  --ym-brass: #b07d4f;
+  --ym-border: rgba(30, 42, 38, 0.08);
+  --ym-hairline: rgba(30, 42, 38, 0.06);
+  --ym-frosted-glass: rgba(54, 72, 64, 0.44);
+  --ym-frosted-border: rgba(255, 255, 255, 0.18);
+  --ym-frosted-light: rgba(246, 244, 239, 0.86);
+
+  --ym-font-serif: "Cormorant Garamond", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --ym-font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --ym-radius-xl: 30px;
+  --ym-radius-lg: 24px;
+  --ym-radius-md: 18px;
+  --ym-radius-pill: 999px;
+  --ym-max: 1340px;
+
+  --ym-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ym-orbit-duration: 76s;
+  --ym-marquee-duration: 24s;
+}

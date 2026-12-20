@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>宠鲜集 Chongxian — 人类食用级犬猫低温鲜食周配厨房</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S1: 3-Zone Header & Semicircular Hero -->
+  <header class="cx-header">
+    <nav class="cx-nav-left" aria-label="Primary Navigation">
+      <a href="#menu" data-i18n="navMenu">鲜食餐单</a>
+      <a href="#lifestyle" data-i18n="navStory">科学配方</a>
+      <a href="#steps" data-i18n="navSteps">制作流程</a>
+      <a href="#faq" data-i18n="navFaq">营养答疑</a>
+    </nav>
+
+    <a href="#" class="cx-logo-center">
+      <span class="cx-logo-badge">鲜</span>
+      <span data-i18n="brandName">宠鲜集</span>
+    </a>
+
+    <div class="cx-head-right">
+      <div class="cx-kitchen-addr">
+        <div data-i18n="addrL1">杭州滨江中央低温厨房</div>
+        <div data-i18n="addrL2">长三角 0–4°C 恒温冷链次晨达</div>
+      </div>
+      <button type="button" class="cx-lang-btn" id="langToggle">EN</button>
+      <a href="#menu" class="cx-btn-forest" data-i18n="headCta">选购餐单</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="cx-hero">
+      <div class="cx-hero-grid">
+        <div>
+          <span class="cx-pill-eyebrow" data-i18n="heroBadge">持证兽医营养师联合监制</span>
+          <h1 class="cx-hero-title">
+            <span data-i18n="h1L1">人类食用级食材，</span><br />
+            <span class="cx-underline-lime" data-i18n="h1L2">看得见真肉鲜营养</span>
+          </h1>
+          <p class="cx-hero-sub" data-i18n="heroDesc">
+            全谷物零填料、无人工诱食剂、当日低温巴氏慢烹直出。由农大背景宠物营养团队按犬猫每日代谢能量配比，冷链冰袋直达门前。
+          </p>
+          <div class="cx-hero-actions">
+            <a href="#menu" class="cx-btn-lime" data-i18n="heroCta">浏览本周鲜食餐单</a>
+            <a href="#plans" class="cx-btn-forest" data-i18n="heroSecondary">对比周配方案 →</a>
+          </div>
+          <div class="cx-hero-trust">
+            <div class="cx-trust-item">
+              <div class="cx-trust-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+              </div>
+              <span data-i18n="t1">整块原切鲜肉</span>
+            </div>
+            <div class="cx-trust-item">
+              <div class="cx-trust-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="8"></circle>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </div>
+              <span data-i18n="t2">0 防腐剂 0 诱食剂</span>
+            </div>
+            <div class="cx-trust-item">
+              <div class="cx-trust-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"></path>
+                </svg>
+              </div>
+              <span data-i18n="t3">78°C 锁鲜慢烹</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cx-hero-visual">
+          <div class="cx-seal-badge" aria-hidden="true">
+            <svg class="cx-seal-spin" viewBox="0 0 120 120">
+              <defs>
+                <path id="sealCircle" d="M 60, 60 m -42, 0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0" />
+              </defs>
+              <text fill="#C4FF88" font-size="10.2" font-weight="700" letter-spacing="2.2">
+                <textPath href="#sealCircle">零防腐剂 · 零诱食剂 · 零肉粉勾兑 ·</textPath>
+              </text>
+            </svg>
+            <div class="cx-seal-core">零添</div>
+          </div>
+          <div class="cx-semicircle-frame">
+            <img src="/src/assets/images/chongxian_hero_prep_1797079124342.jpg" alt="宠鲜集低温鲜食料理厨房手切三文鱼与时蔬" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2: Deep Forest Green Staggered Kitchen Choreography + 3 Double-Bordered Step Cards -->
+    <section class="cx-forest-band" id="steps">
+      <div class="cx-container">
+        <div class="cx-section-center">
+          <span class="cx-pill-eyebrow is-dark" data-i18n="stepsBadge">三步完成科学鲜食订阅</span>
+          <h2 class="cx-h2-serif" data-i18n="stepsTitle">从体况建模到开袋即食，从未如此省心</h2>
+        </div>
+
+        <!-- Staggered Asymmetric Kitchen Still Backdrop matching Bewellfed scroll -->
+        <div class="cx-kitchen-stage">
+          <div class="cx-kitchen-left">
+            <img id="kitchenLeadImg" src="/src/assets/images/chongxian_turkey_pack_1797079143917.jpg" alt="低温分装鲜食餐包" referrerpolicy="no-referrer" />
+            <div class="cx-kitchen-float-cap" id="stepCaption">
+              <strong>01 选定周配食谱：</strong> 填写品种与敏感肉源后，系统自动匹配每顿克重分装包。
+            </div>
+          </div>
+          <div class="cx-kitchen-right">
+            <img src="/src/assets/images/chongxian_hero_prep_1797079124342.jpg" alt="滨江厨房当日手切生鲜原料" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+
+        <!-- 3 Double-Bordered Step Cards (Lime 01 / Oat 02 / White 03) with Centered Number Circles -->
+        <div class="cx-steps-trio">
+          <button type="button" class="cx-step-card is-lime is-active" data-step="0">
+            <div class="cx-step-inner">
+              <div class="cx-step-circle">01</div>
+              <h3 data-i18n="st0Title">选定每日鲜食套餐</h3>
+              <p data-i18n="st0Desc">浏览每周轮换餐单，按犬猫年龄、绝育体重与过敏原挑出最适主食碗。</p>
+            </div>
+          </button>
+
+          <button type="button" class="cx-step-card is-oat" data-step="1">
+            <div class="cx-step-inner">
+              <div class="cx-step-circle">02</div>
+              <h3 data-i18n="st1Title">当日现烹氮气分袋</h3>
+              <p data-i18n="st1Desc">清晨后厨 78°C 巴氏慢煮，分顿独立真空锁汁不经挤压膨胀，冰袋装车。</p>
+            </div>
+          </button>
+
+          <button type="button" class="cx-step-card is-white" data-step="2">
+            <div class="cx-step-inner">
+              <div class="cx-step-circle">03</div>
+              <h3 data-i18n="st2Title">45 秒温水回温光盘</h3>
+              <p data-i18n="st2Desc">每袋按餐定量拆袋即享，免洗砧板免称克重，玻璃胃也能安心每日光盘。</p>
+            </div>
+          </button>
+        </div>
+
+        <div class="cx-farms-strip">
+          <span class="cx-pill-eyebrow is-dark" data-i18n="farmsBadge">全原料批次可溯源供应链</span>
+          <div class="cx-farm-logos">
+            <span>挪威冰鲜三文鱼</span>
+            <span>安吉原生态火鸡</span>
+            <span>呼伦贝尔草饲牛霖</span>
+            <span>有机红心贝贝南瓜</span>
+            <span>砀山鲜梨膳食纤维</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: White Healthy Meal Delivery Split (Bullet Traits left + Circular/Arch Bowl Photo Right) -->
+    <section class="cx-lifestyle-sec" id="lifestyle">
+      <div class="cx-container">
+        <div class="cx-lifestyle-grid">
+          <div>
+            <span class="cx-pill-eyebrow" data-i18n="lifeBadge">按毛孩子生命阶段适配</span>
+            <h2 class="cx-h2-serif" style="color:var(--cx-forest)" data-i18n="lifeTitle">无论挑嘴还是玻璃胃，都有专属鲜食解法</h2>
+            <p style="margin-top:14px;font-size:15px;color:var(--cx-muted)" data-i18n="lifeDesc">
+              点击下方任意养宠饮食目标，下方餐单即时过滤并高亮匹配配方：
+            </p>
+            <div class="cx-traits-grid" id="traitsGrid">
+              <button type="button" class="cx-trait-btn is-active" data-filter="all"><span class="cx-dot-sq"></span><span>挑嘴不爱吃干粮</span></button>
+              <button type="button" class="cx-trait-btn" data-filter="sensitive"><span class="cx-dot-sq"></span><span>易泪痕 &amp; 软便玻璃胃</span></button>
+              <button type="button" class="cx-trait-btn" data-filter="lean"><span class="cx-dot-sq"></span><span>绝育期高饱腹控脂</span></button>
+              <button type="button" class="cx-trait-btn" data-filter="sensitive"><span class="cx-dot-sq"></span><span>鸡牛肉源过敏避坑</span></button>
+              <button type="button" class="cx-trait-btn" data-filter="all"><span class="cx-dot-sq"></span><span>Omega-3 美毛爆毛</span></button>
+              <button type="button" class="cx-trait-btn" data-filter="lean"><span class="cx-dot-sq"></span><span>轻胰腺负担温和代谢</span></button>
+            </div>
+          </div>
+
+          <div class="cx-arch-plate">
+            <img src="/src/assets/images/chongxian_salmon_bowl_1797079125248.jpg" alt="人类级三文鱼与有机时蔬鲜食餐盘" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Weekly Fresh Bowls SKU Cards (1px Forest Border Grid) -->
+    <section class="cx-menu-sec" id="menu">
+      <div class="cx-container">
+        <div class="cx-menu-head">
+          <div>
+            <span class="cx-pill-eyebrow" data-i18n="menuBadge">本周现烹发车</span>
+            <h2 class="cx-h2-serif" style="color:var(--cx-forest);margin-top:12px" data-i18n="menuTitle">探索本周鲜食餐单</h2>
+          </div>
+          <div class="cx-filter-tabs" id="menuTabs">
+            <button type="button" class="cx-tab-btn is-active" data-cat="all" data-i18n="tabAll">全部鲜食 (4)</button>
+            <button type="button" class="cx-tab-btn" data-cat="sensitive" data-i18n="tabSensitive">单一蛋白低敏</button>
+            <button type="button" class="cx-tab-btn" data-cat="lean" data-i18n="tabLean">高蛋白轻量减脂</button>
+          </div>
+        </div>
+
+        <div class="cx-sku-grid" id="skuGrid">
+          <article class="cx-sku-card" data-cat="sensitive">
+            <div class="cx-sku-img">
+              <img src="/src/assets/images/chongxian_salmon_bowl_1797079125248.jpg" alt="挪威三文鱼西蓝花南瓜低温鲜食餐" referrerpolicy="no-referrer" />
+            </div>
+            <div class="cx-sku-body">
+              <div>
+                <h3 class="cx-sku-title" data-i18n="d0Title">冰鲜三文鱼美毛餐</h3>
+                <p class="cx-sku-desc" data-i18n="d0Desc">深海三文鱼占 72%，富含 Omega-3 与虾青素，稳步改善皮屑与泪痕。</p>
+                <div class="cx-macros-grid">
+                  <span class="cx-macro-pill">粗蛋白 16.4%</span>
+                  <span class="cx-macro-pill">粗脂肪 6.2%</span>
+                  <span class="cx-macro-pill">142 kcal</span>
+                  <span class="cx-macro-pill">钙磷 1.2:1</span>
+                </div>
+              </div>
+              <div class="cx-sku-foot">
+                <span class="cx-sku-price">¥26 <small style="font-size:12px;font-weight:400">/袋</small></span>
+                <button type="button" class="cx-add-btn" data-dish="冰鲜三文鱼美毛餐">+ 加入试吃盒</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cx-sku-card" data-cat="lean">
+            <div class="cx-sku-img">
+              <img src="/src/assets/images/chongxian_turkey_pack_1797079143917.jpg" alt="安吉散养火鸡紫薯低温鲜食餐包" referrerpolicy="no-referrer" />
+            </div>
+            <div class="cx-sku-body">
+              <div>
+                <h3 class="cx-sku-title" data-i18n="d1Title">慢煮散养火鸡控卡餐</h3>
+                <p class="cx-sku-desc" data-i18n="d1Desc">低脂火鸡胸配板栗南瓜与亚麻籽油，高饱腹感不给胰腺添负担。</p>
+                <div class="cx-macros-grid">
+                  <span class="cx-macro-pill">粗蛋白 17.8%</span>
+                  <span class="cx-macro-pill">粗脂肪 3.1%</span>
+                  <span class="cx-macro-pill">118 kcal</span>
+                  <span class="cx-macro-pill">零谷物无豆</span>
+                </div>
+              </div>
+              <div class="cx-sku-foot">
+                <span class="cx-sku-price">¥24 <small style="font-size:12px;font-weight:400">/袋</small></span>
+                <button type="button" class="cx-add-btn" data-dish="慢煮散养火鸡控卡餐">+ 加入试吃盒</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cx-sku-card" data-cat="all">
+            <div class="cx-sku-img">
+              <img src="/src/assets/images/chongxian_beef_bowl_1797079170685.jpg" alt="草原牛霖肉藜麦西蓝花均衡鲜食餐" referrerpolicy="no-referrer" />
+            </div>
+            <div class="cx-sku-body">
+              <div>
+                <h3 class="cx-sku-title" data-i18n="d2Title">草原草饲牛霖活力餐</h3>
+                <p class="cx-sku-desc" data-i18n="d2Desc">80% 原切牛霖与牛肝精配三色藜麦与胡萝卜丁，支持强健肌肉体格。</p>
+                <div class="cx-macros-grid">
+                  <span class="cx-macro-pill">粗蛋白 18.2%</span>
+                  <span class="cx-macro-pill">粗脂肪 5.8%</span>
+                  <span class="cx-macro-pill">151 kcal</span>
+                  <span class="cx-macro-pill">AAFCO 全标</span>
+                </div>
+              </div>
+              <div class="cx-sku-foot">
+                <span class="cx-sku-price">¥28 <small style="font-size:12px;font-weight:400">/袋</small></span>
+                <button type="button" class="cx-add-btn" data-dish="草原草饲牛霖活力餐">+ 加入试吃盒</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="cx-sku-card" data-cat="sensitive">
+            <div class="cx-sku-img">
+              <img src="/src/assets/images/chongxian_duck_bowl_1797079171288.jpg" alt="单一鸭肉梨藕清热护肠湿粮鲜食" referrerpolicy="no-referrer" />
+            </div>
+            <div class="cx-sku-body">
+              <div>
+                <h3 class="cx-sku-title" data-i18n="d3Title">清润鲜鸭梨泥低敏餐</h3>
+                <p class="cx-sku-desc" data-i18n="d3Desc">100% 单一鸭肉源搭配砀山鲜梨泥与复合益生元，温和降火护肠胃。</p>
+                <div class="cx-macros-grid">
+                  <span class="cx-macro-pill">粗蛋白 16.0%</span>
+                  <span class="cx-macro-pill">粗脂肪 4.9%</span>
+                  <span class="cx-macro-pill">单一肉源</span>
+                  <span class="cx-macro-pill">益生元+牛磺酸</span>
+                </div>
+              </div>
+              <div class="cx-sku-foot">
+                <span class="cx-sku-price">¥25 <small style="font-size:12px;font-weight:400">/袋</small></span>
+                <button type="button" class="cx-add-btn" data-dish="清润鲜鸭梨泥低敏餐">+ 加入试吃盒</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: 3-Column Weekly Plans (White / Lime / Oat) -->
+    <section class="cx-plans-sec" id="plans">
+      <div class="cx-container">
+        <div class="cx-section-center">
+          <span class="cx-pill-eyebrow" data-i18n="plansBadge">灵活按周订餐</span>
+          <h2 class="cx-h2-serif" style="color:var(--cx-forest)" data-i18n="plansTitle">透明按周计价，可随时暂停或微调口味</h2>
+        </div>
+
+        <div class="cx-plans-grid">
+          <div class="cx-plan-card is-white">
+            <div>
+              <div class="cx-plan-inner">
+                <div class="cx-plan-top">
+                  <strong style="font-size:17px" data-i18n="p0Name">拌粮试吃尝鲜装</strong>
+                </div>
+                <div class="cx-plan-price">¥158 <span>/ 7日 · 7袋</span></div>
+              </div>
+              <ul class="cx-plan-list">
+                <li>自选 3 种招牌鲜食混合尝鲜</li>
+                <li>随箱附赠换粮过渡 7 日食谱卡</li>
+                <li>适合配合现有优质风干粮伴食</li>
+                <li>次晨顺丰冷链包邮到家</li>
+              </ul>
+            </div>
+            <button type="button" class="cx-btn-forest cx-plan-btn" data-plan="拌粮试吃尝鲜装 (¥158/周)">立即预约试吃装</button>
+          </div>
+
+          <div class="cx-plan-card is-lime">
+            <div>
+              <div class="cx-plan-inner">
+                <div class="cx-plan-top">
+                  <strong style="font-size:17px" data-i18n="p1Name">全鲜食均衡周配箱</strong>
+                  <span class="cx-plan-badge" data-i18n="popularTag">最受欢迎</span>
+                </div>
+                <div class="cx-plan-price">¥238 <span>/ 7日 · 14袋</span></div>
+              </div>
+              <ul class="cx-plan-list">
+                <li>14 顿早晚独立克重真空袋装</li>
+                <li>包含单一蛋白三文鱼与鲜鸭防泪痕轮换</li>
+                <li>营养师月度 1v1 微信体重跟踪</li>
+                <li>任意提前 24 小时自助停发或改地址</li>
+              </ul>
+            </div>
+            <button type="button" class="cx-btn-forest cx-plan-btn" data-plan="全鲜食均衡周配箱 (¥238/周)">启动主食周配</button>
+          </div>
+
+          <div class="cx-plan-card is-oat">
+            <div>
+              <div class="cx-plan-inner">
+                <div class="cx-plan-top">
+                  <strong style="font-size:17px" data-i18n="p2Name">肠胃/体重处方定制</strong>
+                </div>
+                <div class="cx-plan-price">¥268 <span>/ 7日 · 14袋</span></div>
+              </div>
+              <ul class="cx-plan-list">
+                <li>每顿严格锁定 3.1% 超低粗脂肪配比</li>
+                <li>添加后生元微生态与深海鱼油护毛胶囊</li>
+                <li>覆盖胰腺恢复、软便调理及减肥期</li>
+                <li>多猫/多犬家庭享第二只 88 折叠加</li>
+              </ul>
+            </div>
+            <button type="button" class="cx-btn-forest cx-plan-btn" data-plan="肠胃/体重处方定制 (¥268/周)">定制专属处方</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: Tilted Cream/Forest Quote Cards flanking Upright Video Portrait + Lime-Divided Metrics -->
+    <section class="cx-reviews-sec">
+      <div class="cx-container">
+        <div class="cx-section-center">
+          <span class="cx-pill-eyebrow" data-i18n="revBadge">2,400+ 位铲屎官真实晒单</span>
+          <h2 class="cx-h2-serif" style="color:var(--cx-forest)" data-i18n="revTitle">毛孩碗底一干二净的真实回馈</h2>
+        </div>
+
+        <div class="cx-mixed-fan">
+          <!-- Tilted Left Cream Card -->
+          <article class="cx-tilt-quote is-left">
+            <img class="cx-quote-avatar" src="/src/assets/images/budao_coach_portrait_1797024075630.jpg" alt="沈子昂头像" referrerpolicy="no-referrer" />
+            <div class="cx-orange-stars">★★★★★</div>
+            <p class="cx-tilt-copy">“家里七岁边牧换过三家冻干都轻微软便，改吃宠鲜集鸭肉梨泥两周后粪便完全成型，毛色亮泽到邻居天天问。”</p>
+            <div>
+              <div class="cx-tilt-author">沈子昂</div>
+              <div class="cx-tilt-meta">7岁边牧「阿福」家长 · 续订第 11 月</div>
+            </div>
+          </article>
+
+          <!-- Center Upright Dark Video/Story Portrait Card with Lime Play Circle -->
+          <div class="cx-video-portrait" id="videoStoryBtn">
+            <img class="cx-video-bg" src="/src/assets/images/rongjie_fluffy_cushions_bento_1797029929129.jpg" alt="阳光下的健康金毛犬与餐后日常" referrerpolicy="no-referrer" />
+            <div class="cx-video-top">
+              <img src="/src/assets/images/hengdu_partner_portrait_1797026817497.jpg" alt="林雨晨头像" referrerpolicy="no-referrer" />
+              <div>
+                <strong>林雨晨</strong>
+                <span>三文鱼单一蛋白 · 已吃 8 个月</span>
+              </div>
+            </div>
+            <button type="button" class="cx-lime-play" id="openVideoStory" aria-label="播放喂养日记故事">▶</button>
+          </div>
+
+          <!-- Tilted Right Cream Card -->
+          <article class="cx-tilt-quote is-right">
+            <img class="cx-quote-avatar" src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="许若晴头像" referrerpolicy="no-referrer" />
+            <div class="cx-orange-stars">★★★★★</div>
+            <p class="cx-tilt-copy">“很少见到直接把钙磷实测比和克重印在包装正面的低温鲜食。给院里胰腺恢复期的柯基订控脂火鸡包省心太多。”</p>
+            <div>
+              <div class="cx-tilt-author">许若晴</div>
+              <div class="cx-tilt-meta">注册小动物医师 · 临床营养指导</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Rolling Odometer Style Counters Separated by Thin Lime Dividers -->
+        <div class="cx-stats-divided">
+          <div class="cx-stat-cell">
+            <div class="cx-stat-num">2,400+</div>
+            <p data-i18n="stMetric1">每周稳定复购的犬猫家庭</p>
+          </div>
+          <div class="cx-lime-rule" aria-hidden="true"></div>
+          <div class="cx-stat-cell">
+            <div class="cx-stat-num">98%</div>
+            <p data-i18n="stMetric2">首周试吃光盘与便态改善率</p>
+          </div>
+          <div class="cx-lime-rule" aria-hidden="true"></div>
+          <div class="cx-stat-cell">
+            <div class="cx-stat-num">6 年</div>
+            <p data-i18n="stMetric3">自建低温厨房零召回品控记录</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: Deep Forest Cold-Chain Checker (Dark Forest Inset Left Card w/ Pin Pills & Cropped Photos) -->
+    <section class="cx-delivery-sec">
+      <div class="cx-container">
+        <div class="cx-area-split">
+          <!-- Left Darker Forest Rounded Container matching Bewellfed We're in your area -->
+          <div class="cx-area-dark-card">
+            <h3 data-i18n="zoneHeading">冷链覆盖区域</h3>
+            <div class="cx-zone-pins" id="cityPills">
+              <button type="button" class="cx-pin-pill is-active" data-city="hz">📍 杭州主城</button>
+              <button type="button" class="cx-pin-pill" data-city="sh">📍 上海徐汇</button>
+              <button type="button" class="cx-pin-pill" data-city="sz">📍 苏州园区</button>
+              <button type="button" class="cx-pin-pill" data-city="nj">📍 南京河西</button>
+              <button type="button" class="cx-pin-pill" data-city="nb">📍 宁波鄞州</button>
+              <button type="button" class="cx-pin-pill is-white-expand" data-city="more">+ 更多城市即将开通</button>
+            </div>
+            <div class="cx-area-bottom-strip">
+              <img src="/src/assets/images/chongxian_salmon_bowl_1797079125248.jpg" alt="三文鱼餐盒" referrerpolicy="no-referrer" />
+              <img src="/src/assets/images/chongxian_beef_bowl_1797079170685.jpg" alt="草饲牛霖餐盒" referrerpolicy="no-referrer" />
+              <img src="/src/assets/images/chongxian_duck_bowl_1797079171288.jpg" alt="鲜鸭梨泥餐盒" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <!-- Right Editorial Promise & Interactive Cutoff Dispatch Output -->
+          <div>
+            <span class="cx-pill-eyebrow is-dark" data-i18n="delBadge">自建城市低温冷链专送</span>
+            <h2 class="cx-h2-serif" data-i18n="delTitle">今日现烹入箱，明早鲜达门前</h2>
+            <p style="margin-top:16px;font-size:15px;color:rgba(255,255,255,0.82);line-height:1.72" data-i18n="delDesc">
+              宠鲜集只在自有恒温厨房当日清晨烹制，经真空急速冷却后配备食品级固冰直接发往您所在的社区网点，全程拒绝高温膨化与冻库久存。
+            </p>
+            <div class="cx-dispatch-box" id="dispatchInfo">
+              <strong>杭州主城冷链圈：</strong> 当日 16:00 前下单，当晚滨江厨房慢煮冷却装箱，次日早 07:30–10:30 冷链专车配冰板免邮送达。
+            </div>
+          </div>
+        </div>
+
+        <div class="cx-promises-bar">
+          <div>✓ 食品级 EPP 循环保温箱</div>
+          <div>✓ 0–4°C 温度芯片随箱记录</div>
+          <div>✓ 满周订免冷运保鲜箱费</div>
+          <div>✓ 全年节假日照常发车</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8: Nutritional Recipes + FAQ Accordion with Vet Contact Card -->
+    <section class="cx-journal-sec" id="faq">
+      <div class="cx-container">
+        <div class="cx-menu-head" style="margin-bottom:28px">
+          <h2 class="cx-h2-serif" style="color:var(--cx-forest);margin-top:0" data-i18n="recTitle">科学喂养笔记</h2>
+        </div>
+
+        <div class="cx-recipe-grid">
+          <article class="cx-recipe-card">
+            <div class="cx-recipe-img">
+              <img src="/src/assets/images/chongxian_salmon_bowl_1797079125248.jpg" alt="如何判断犬猫肠胃对新肉源适应" referrerpolicy="no-referrer" />
+            </div>
+            <span class="cx-recipe-tag">换粮科学</span>
+            <h4>“7日循序过渡法”：从高碳膨化干粮切换低温鲜食的三步观察期</h4>
+          </article>
+
+          <article class="cx-recipe-card">
+            <div class="cx-recipe-img">
+              <img src="/src/assets/images/chongxian_duck_bowl_1797079171288.jpg" alt="泪痕改善与单一白肉蛋白对比" referrerpolicy="no-referrer" />
+            </div>
+            <span class="cx-recipe-tag">泪痕改善</span>
+            <h4>为什么鸭肉与深海鱼配比能显著减少比熊与扁脸猫红褐色泪痕？</h4>
+          </article>
+
+          <article class="cx-recipe-card">
+            <div class="cx-recipe-img">
+              <img src="/src/assets/images/chongxian_turkey_pack_1797079143917.jpg" alt="鲜食冷冻与冷藏解冻建议" referrerpolicy="no-referrer" />
+            </div>
+            <span class="cx-recipe-tag">储鲜常识</span>
+            <h4>冷藏 7 天、冷冻 90 天：隔水温和回温不烫嘴的 45 秒出餐指南</h4>
+          </article>
+        </div>
+
+        <div class="cx-faq-split">
+          <div class="cx-vet-card">
+            <div class="cx-vet-avatars">
+              <img src="/src/assets/images/budao_coach_portrait_1797024075630.jpg" alt="宠物营养师团队 1" referrerpolicy="no-referrer" />
+              <img src="/src/assets/images/hengdu_partner_portrait_1797026817497.jpg" alt="宠物营养师团队 2" referrerpolicy="no-referrer" />
+              <img src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="宠物营养师团队 3" referrerpolicy="no-referrer" />
+            </div>
+            <h3 class="cx-serif" style="font-size:24px;color:var(--cx-forest);margin-bottom:10px" data-i18n="vetTitle">拿不准克重或过敏源？</h3>
+            <p style="font-size:13px;color:var(--cx-muted);margin-bottom:20px" data-i18n="vetDesc">
+              把犬猫近期体检报告、年龄体重发给我们，注册动物营养师免费为您核算每日热量并指定试吃体验包。
+            </p>
+            <a href="#menu" class="cx-btn-forest" data-i18n="vetCta">直接预约营养师搭配</a>
+          </div>
+
+          <div class="cx-faq-list" id="faqList">
+            <div class="cx-faq-item is-open">
+              <button type="button" class="cx-faq-q">
+                <span>鲜食能完全替代猫狗粮作为主食长期喂养吗？</span>
+                <span>−</span>
+              </button>
+              <div class="cx-faq-a">
+                完全可以。宠鲜集所有主食配方均对照 AAFCO 与 FEDIAF 全价营养标准添加独立鳌合矿物质、维生素 D/E 及牛磺酸，并非无平衡配比的简易自制水煮肉，长期主食喂养不缺钙不偏科。
+              </div>
+            </div>
+
+            <div class="cx-faq-item">
+              <button type="button" class="cx-faq-q">
+                <span>需要解冻吗？冰箱能放多久？</span>
+                <span>+</span>
+              </button>
+              <div class="cx-faq-a">
+                随箱前 7 天份量于冰箱 0–4°C 冷藏可直接隔温水 45 秒加热即食；其余周备包建议置于 -18°C 冷冻库，可锁鲜保存长达 90 天，前一天移至冷藏解冻即可。
+              </div>
+            </div>
+
+            <div class="cx-faq-item">
+              <button type="button" class="cx-faq-q">
+                <span>如果家里毛孩子挑嘴试吃不爱吃怎么办？</span>
+                <span>+</span>
+              </button>
+              <div class="cx-faq-a">
+                首周《拌粮试吃尝鲜装》支持“不吃退换”无忧政策，收到试吃 7 日内若主子拒绝进食，拍摄剩碗照片联系客服即可免手续费全额退回剩余餐费或免费换寄其他肉源。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- S9: Oat 3-Column Footer -->
+  <footer class="cx-footer">
+    <div class="cx-container">
+      <div class="cx-footer-grid">
+        <div>
+          <a href="#" class="cx-logo-center" style="margin-bottom:14px">
+            <span class="cx-logo-badge">鲜</span>
+            <span>宠鲜集 Chongxian</span>
+          </a>
+          <p style="font-size:13px;color:var(--cx-muted);max-width:34ch" data-i18n="footerBio">
+            用人类餐厅后厨品控做给犬猫吃的每日低温鲜食，在杭州滨江自有中央厨房每周现烹发出。
+          </p>
+        </div>
+
+        <div>
+          <strong style="color:var(--cx-forest);font-size:14px">站点导航</strong>
+          <ul class="cx-footer-links">
+            <li><a href="#menu">本周鲜食餐单</a></li>
+            <li><a href="#plans">周配方案价格</a></li>
+            <li><a href="#steps">冷链配送范围</a></li>
+            <li><a href="#faq">喂养常见答疑</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <strong style="color:var(--cx-forest);font-size:14px">厨房地址与热线</strong>
+          <ul class="cx-footer-links">
+            <li>浙江省杭州市滨江区越达巷鲜厨 2 号楼</li>
+            <li>客服热线：400-882-0936 (09:00–21:00)</li>
+            <li>nutrition@chongxian-pet.cn</li>
+          </ul>
+        </div>
+      </div>
+      <div style="padding-top:20px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--cx-muted)">
+        <span>© 2026 宠鲜集 Chongxian Fresh Pet Kitchen. All Rights Reserved.</span>
+        <span>0% PRESERVATIVES · FRESHLY COOKED WEEKLY</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Video / Diary Story Lightbox -->
+  <div class="cx-modal-backdrop" id="storyModal" aria-hidden="true">
+    <div class="cx-story-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <strong style="color:var(--cx-forest);font-size:18px">林雨晨 &amp;「年糕」的 8 个月鲜食实录</strong>
+        <button type="button" id="closeStoryModal" style="border:none;background:var(--cx-oat);width:32px;height:32px;border-radius:50%;cursor:pointer">✕</button>
+      </div>
+      <img src="/src/assets/images/rongjie_fluffy_cushions_bento_1797029929129.jpg" alt="健康英短与伴侣犬" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:14px" referrerpolicy="no-referrer" />
+      <p style="font-size:14px;color:var(--cx-muted);line-height:1.7">
+        “此前试过很多去泪痕粉都不管用，改用单一深海三文鱼配南瓜的低温鲜食后，第 5 周开始泪痕几乎完全退净。每天温水 45 秒隔袋泡热直接剪开倒入瓷碗，连汤汁都会舔得干干净净。”
+      </p>
+    </div>
+  </div>
+
+  <!-- Interactive Box Basket Toast -->
+  <div class="cx-toast is-hidden" id="basketToast" role="status">
+    <span id="toastText">已将鲜食加入本周试吃盒 (1袋)</span>
+    <button type="button" id="toastClear" style="background:transparent;border:none;color:#C4FF88;text-decoration:underline;cursor:pointer;font-size:12px">清空</button>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

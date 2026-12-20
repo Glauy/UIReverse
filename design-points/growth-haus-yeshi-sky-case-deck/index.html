@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计点 · 天空蓝云雾磨砂战绩切换卡 + 倾角选单栈</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@700&family=Noto+Sans+SC:wght@600;800;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: linear-gradient(180deg, #1b59c6 0%, #3a7be0 100%); color: #fff; font-family: "Noto Sans SC", sans-serif; min-height: 100vh; padding: 36px 24px; }
+    .wrap { max-width: 1000px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; margin-top: 28px; }
+    .tabs { display: grid; gap: 12px; }
+    .tab {
+      border: 2px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.2); border-radius: 16px;
+      padding: 12px 14px; display: flex; align-items: center; gap: 10px; color: #fff; cursor: pointer; text-align: left;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .tab:nth-child(1) { transform: rotate(-2deg); }
+    .tab:nth-child(2) { transform: rotate(2deg); }
+    .tab:nth-child(3) { transform: rotate(-1.5deg); }
+    .tab.active { background: #fff; color: #1a1915; border-color: #f3ae3b; box-shadow: 0 4px 0 #1a1915; transform: rotate(0deg) translateX(6px); }
+    .tab img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; }
+    .glass {
+      background: rgba(255,255,255,0.22); backdrop-filter: blur(14px); border: 2px solid rgba(255,255,255,0.48);
+      border-radius: 24px; padding: 24px; display: grid; grid-template-columns: 230px 1fr; gap: 24px; align-items: center;
+    }
+    .photo { width: 100%; aspect-ratio: 4/4.2; border-radius: 16px; border: 2px solid #1a1915; object-fit: cover; }
+    .delta { display: inline-block; background: #1a1915; color: #c9e47c; font-family: "JetBrains Mono", monospace; font-size: 0.78rem; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
+    .kpis { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 18px; border-top: 1px solid rgba(255,255,255,0.35); padding-top: 14px; }
+    .kpis strong { display: block; font-size: 1.35rem; }
+    @media (max-width: 780px) { .grid, .glass { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h2 style="margin:0;text-align:center;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:900;">晒真实账单，不画大饼</h2>
+    <div class="grid">
+      <div class="tabs">
+        <button class="tab active" data-i="0"><img src="/src/assets/images/yeshi_booth_ceramic_1797420875871.jpg" referrerpolicy="no-referrer" /><div><strong>@taoye.clay</strong><div style="font-size:0.75rem;opacity:0.75;">手工陶瓷</div></div></button>
+        <button class="tab" data-i="1"><img src="/src/assets/images/yeshi_booth_bakery_1797420875843.jpg" referrerpolicy="no-referrer" /><div><strong>@manhuo.bake</strong><div style="font-size:0.75rem;opacity:0.75;">天然酵母</div></div></button>
+        <button class="tab" data-i="2"><img src="/src/assets/images/yeshi_fragrance_booth_1797420917090.jpg" referrerpolicy="no-referrer" /><div><strong>@shanwu.scent</strong><div style="font-size:0.75rem;opacity:0.75;">草本线香</div></div></button>
+      </div>
+      <div class="glass">
+        <img id="img" class="photo" src="/src/assets/images/yeshi_booth_ceramic_1797420875871.jpg" referrerpolicy="no-referrer" />
+        <div>
+          <span class="delta" id="delta">单场 1.2K → 4.8W 曝光</span>
+          <p id="quote" style="margin:0;font-family:'Noto Serif SC',serif;font-size:1.18rem;line-height:1.45;font-weight:700;">“垫高桌面二十公分并加上 ¥48 小杯试买区之后，三天市集营业额顶以前一整季。”</p>
+          <div class="kpis">
+            <div><strong id="ka">38.4万</strong><span>打卡曝光</span></div>
+            <div><strong id="kb">+412%</strong><span>社群留存</span></div>
+            <div><strong id="kc">¥46,800</strong><span>周末成交</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const d = [
+      { img: "/src/assets/images/yeshi_booth_ceramic_1797420875871.jpg", delta: "单场 1.2K → 4.8W 曝光", quote: "“垫高桌面二十公分并加上 ¥48 小杯试买区之后，三天市集营业额顶以前一整季。”", a: "38.4万", b: "+412%", c: "¥46,800" },
+      { img: "/src/assets/images/yeshi_booth_bakery_1797420875843.jpg", delta: "下午 4 点提前全部售罄", quote: "“重画天然酵母菜单牌与组合立减贴纸后，回头客每周末专程找我们订周卡。”", a: "29.6万", b: "+285%", c: "¥34,200" },
+      { img: "/src/assets/images/yeshi_fragrance_booth_1797420917090.jpg", delta: "受邀入驻商场主中庭快闪", quote: "“套用原木高差与闻香卡片方案后，商场策展方主动发来主中庭联名邀请。”", a: "52.1万", b: "+530%", c: "¥61,900" }
+    ];
+    document.querySelectorAll(".tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        const it = d[Number(t.dataset.i)];
+        document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+        t.classList.add("active");
+        document.getElementById("img").src = it.img;
+        document.getElementById("delta").textContent = it.delta;
+        document.getElementById("quote").textContent = it.quote;
+        document.getElementById("ka").textContent = it.a;
+        document.getElementById("kb").textContent = it.b;
+        document.getElementById("kc").textContent = it.c;
+      });
+    });
+  </script>
+</body>
+</html>

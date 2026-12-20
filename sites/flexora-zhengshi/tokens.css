@@ -1,0 +1,18 @@
+/* 正时修表 ZHENGSHI — Design Tokens
+ * Palette: Warm Parchment Blueprint + High-Contrast Brick Vermilion (rotated distinctly from cool slate & saturated bright orange)
+ */
+:root {
+  --zs-bg: #f7f5f0;
+  --zs-surface: #faf8f4;
+  --zs-vermilion: #c83721;
+  --zs-vermilion-deep: #a52a18;
+  --zs-vermilion-wash: rgba(200, 55, 33, 0.16);
+  --zs-ink: #c83721;
+  --zs-white: #faf8f4;
+  --zs-rule: #c83721;
+  --zs-header-h: 80px;
+  --zs-rail-w: 84px;
+
+  --zs-font-sans: "Noto Sans SC", "Plus Jakarta Sans", system-ui, sans-serif;
+  --zs-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

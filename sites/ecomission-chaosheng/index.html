@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>潮生蓝碳 CHAOSHENG — 中国近海大型海藻牧场、牡蛎礁修复与幽灵渔网再生公社</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S1: Translucent Overlay Header + 50/50 Split Hero + Bioluminescent Mint Continuous Ticker -->
+  <header class="cs-header">
+    <div class="cs-shell cs-nav-row">
+      <a href="#top" class="cs-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="#36e6b0" />
+          <path d="M6.5 13c2.5-3.2 8.5-3.2 11 0-2.5 3.2-8.5 3.2-11 0z" fill="#0b2832" />
+        </svg>
+        <span data-i18n="brand">潮生蓝碳 · Chaosheng</span>
+      </a>
+
+      <div class="cs-nav-right">
+        <nav class="cs-nav-links">
+          <a href="#top" data-i18n="nav_1">• 首页</a>
+          <a href="#about" data-i18n="nav_2">我们是谁</a>
+          <a href="#solutions" data-i18n="nav_3">生态方案</a>
+          <a href="#insights" data-i18n="nav_4">海岸观察</a>
+        </nav>
+        <button id="langToggle" class="cs-lang-pill" type="button">EN</button>
+        <a href="#footer" class="cs-nav-pill" data-i18n="nav_cta">联系公社</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="cs-hero" id="top">
+    <div class="cs-hero-split">
+      <div class="cs-hero-left">
+        <h1 class="cs-hero-h1" data-i18n="hero_h1">守护近海湿地，<br />固碳向海而生</h1>
+        <p class="cs-hero-sub" data-i18n="hero_sub">我们联结渔村合作社、海洋科研站与材料企业，通过海藻牧场培植、潮间带牡蛎礁筑造与废旧渔网高值再生，让每一次潮汐更清澈。</p>
+        <button type="button" id="openJoinModal" class="cs-pill-dark" data-i18n="hero_cta">加入蓝碳护海公社</button>
+
+        <!-- Silhouette Mangrove & Kelp Anchor -->
+        <svg class="cs-hero-silhouette" viewBox="0 0 140 120" fill="currentColor" aria-hidden="true">
+          <path d="M74 120 L74 88 C68 74 52 60 44 48 C34 40 24 38 18 28 C26 24 38 28 46 38 C40 24 44 12 52 4 C56 14 58 26 56 38 C64 26 74 16 86 12 C88 22 82 32 76 42 C90 34 106 32 118 36 C112 46 98 52 84 54 C94 60 106 68 112 78 C98 80 86 74 78 68 L78 120 Z" />
+        </svg>
+      </div>
+
+      <div class="cs-hero-right">
+        <img src="/src/assets/images/chaosheng_hero_ocean_1797263465240.jpg" alt="浙江舟山外海大型海带浮筏固碳带俯瞰" referrerpolicy="no-referrer" />
+      </div>
+    </div>
+
+    <div class="cs-marquee-bar">
+      <div class="cs-marquee-track">
+        <div class="cs-marquee-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c4-5 6-9 6-14a6 6 0 0 0-12 0c0 5 2 9 6 14z"/><path d="M12 8v14"/></svg>
+          <span>修复近岸<br />大叶藻与海带草场</span>
+        </div>
+        <div class="cs-marquee-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M4.5 9h15M4.5 15h15M12 3a13 13 0 0 0 0 18"/></svg>
+          <span>建立渔港<br />幽灵网具闭环再生</span>
+        </div>
+        <div class="cs-marquee-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 3 3"/><path d="M3 11c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 3 3"/></svg>
+          <span>降低近海<br />微塑料与氮磷富集</span>
+        </div>
+        <div class="cs-marquee-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3 6 6 1-4.5 4.2L17.8 20 12 16.8 6.2 20l1.3-6.8L3 9l6-1z"/></svg>
+          <span>原位监测<br />蓝碳碳汇卫星核算</span>
+        </div>
+        <!-- Duplicate track for continuous flow -->
+        <div class="cs-marquee-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c4-5 6-9 6-14a6 6 0 0 0-12 0c0 5 2 9 6 14z"/><path d="M12 8v14"/></svg>
+          <span>修复近岸<br />大叶藻与海带草场</span>
+        </div>
+        <div class="cs-marquee-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M4.5 9h15M4.5 15h15M12 3a13 13 0 0 0 0 18"/></svg>
+          <span>建立渔港<br />幽灵网具闭环再生</span>
+        </div>
+        <div class="cs-marquee-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 16c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 3 3"/><path d="M3 11c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 3 3"/></svg>
+          <span>降低近海<br />微塑料与氮磷富集</span>
+        </div>
+        <div class="cs-marquee-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3 6 6 1-4.5 4.2L17.8 20 12 16.8 6.2 20l1.3-6.8L3 9l6-1z"/></svg>
+          <span>原位监测<br />蓝碳碳汇卫星核算</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S2: Who We Are Split (156px Vertical Breathing Room + Monochrome Ally Badges) -->
+  <section class="cs-who-sec cs-reveal" id="about">
+    <div class="cs-shell cs-who-grid">
+      <div class="cs-who-photo">
+        <img src="/src/assets/images/chaosheng_diver_reef_1797263463748.jpg" alt="近海滩涂生态学者实地勘查天然牡蛎礁恢复框" referrerpolicy="no-referrer" />
+      </div>
+
+      <div>
+        <div class="cs-sub-kicker" data-i18n="who_k">我们是谁</div>
+        <h2 class="cs-who-lead" data-i18n="who_lead">我们是一支长期驻守海岛港湾、以科学核算推动近海蓝碳与海藻再生的行动工程队。</h2>
+
+        <div class="cs-allies-box">
+          <div style="font-size:13px;color:var(--cs-ink-mid);" data-i18n="allies_k">近海生态协作伙伴</div>
+          <div class="cs-allies-grid">
+            <span class="cs-ally">◇ 东海海藻实验室</span>
+            <span class="cs-ally">◎ 嵊泗渔业合作社</span>
+            <span class="cs-ally">△ 南部红树林基金</span>
+            <span class="cs-ally">□ 蔚蓝纺丝工场</span>
+            <span class="cs-ally">◈ 北部湾观测网</span>
+            <span class="cs-ally">✳ 霞浦海草苗圃</span>
+            <span class="cs-ally">⬢ 潮汐传感院</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3: Pale Sea Mist Horizontal 3-Column Carousel (Solutions) -->
+  <section class="cs-solutions-sec cs-reveal" id="solutions">
+    <div class="cs-shell">
+      <div class="cs-sec-head">
+        <h2 class="cs-h2" data-i18n="sol_h2">近海生态修复与碳汇方案</h2>
+        <button type="button" id="viewAllSolBtn" class="cs-pill-mint" data-i18n="sol_cta">查看全部五项能力</button>
+      </div>
+
+      <div class="cs-carousel-viewport">
+        <div class="cs-carousel-track" id="solTrack">
+          <article class="cs-sol-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 17c2-4 6-10 7-13 1 3 5 9 7 13"/><path d="M3 20h18"/></svg>
+            <div>
+              <h3 data-i18n="sc_1_t">深海浮筏大型海藻牧场</h3>
+              <p data-i18n="sc_1_d">在潮流畅通海域规模化播植本土裙带菜与江蓠，实现高速吸收二氧化碳与近海富营养盐。</p>
+            </div>
+          </article>
+
+          <article class="cs-sol-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="6" width="16" height="12" rx="2"/><path d="M9 11l3 3 3-3"/></svg>
+            <div>
+              <h3 data-i18n="sc_2_t">废弃幽灵渔网再生闭环</h3>
+              <p data-i18n="sc_2_d">依托沿海渔港回收站，经脱盐清洗、色选造粒并纺制为工业耐腐工程尼龙母粒。</p>
+            </div>
+          </article>
+
+          <article class="cs-sol-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M7 14c1.5-2 3.5-2 5 0s3.5 2 5 0"/></svg>
+            <div>
+              <h3 data-i18n="sc_3_t">仿生潮间带立体牡蛎礁</h3>
+              <p data-i18n="sc_3_d">利用贝壳环保基质搭建消浪防蚀礁体，天然滤水并促成稚鱼、甲壳类栖息繁衍。</p>
+            </div>
+          </article>
+
+          <article class="cs-sol-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 18V6m0 12h16M8 14l4-4 3 3 5-6"/></svg>
+            <div>
+              <h3 data-i18n="sc_4_t">水下光谱碳汇自动核证</h3>
+              <p data-i18n="sc_4_d">部署溶解氧、碳酸盐与底泥岩芯浮标传感阵，按周生成可审计的蓝碳计量台账。</p>
+            </div>
+          </article>
+
+          <article class="cs-sol-card">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
+            <div>
+              <h3 data-i18n="sc_5_t">渔村休渔期生态管护转型</h3>
+              <p data-i18n="sc_5_d">培训渔民掌舵海底清洁船与幼苗抚育基地，让护海巡检成为稳定可靠的季节性收入。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="cs-carousel-nav">
+        <button type="button" id="solPrev" class="cs-arrow-btn prev" aria-label="上一组方案">←</button>
+        <button type="button" id="solNext" class="cs-arrow-btn" aria-label="下一组方案">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4: Deep Marine Teal Impact + Interactive Halftone Dotted Globe + Quarter-Arch Accordion -->
+  <section class="cs-impact-sec cs-reveal">
+    <div class="cs-shell">
+      <div class="cs-globe-split">
+        <div>
+          <div class="cs-big-stat">1,068,000+</div>
+          <p class="cs-big-desc" data-i18n="imp_d">株本土红树与潮间带大叶藻苗木完成实测移栽，稳固绵延六十四公里淤泥岸线。</p>
+
+          <div class="cs-metrics-grid">
+            <div class="cs-metric-cell">
+              <strong>2,440+ 吨</strong>
+              <span data-i18n="m_1">打捞清运与造粒再生海底废网</span>
+            </div>
+            <div class="cs-metric-cell">
+              <strong>380 万m³</strong>
+              <span data-i18n="m_2">人工牡蛎礁日均天然滤清海水</span>
+            </div>
+            <div class="cs-metric-cell">
+              <strong>14 座</strong>
+              <span data-i18n="m_3">西太平洋沿岸水文蓝碳观测站</span>
+            </div>
+            <div class="cs-metric-cell">
+              <strong>196+ 户</strong>
+              <span data-i18n="m_4">签约共建休渔护海协作渔民家庭</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-globe-wrap">
+          <canvas id="dotGlobe" class="cs-globe-canvas" width="500" height="500"></canvas>
+          <div class="cs-globe-readout" id="globeReadout">实时遥测锚点 · 点击或悬停观测东海—南海观测点 [舟山 30.0°N]</div>
+        </div>
+      </div>
+
+      <!-- Quarter-Arch Cropped Photo + Expandable Hairline Accordion -->
+      <div class="cs-why-split">
+        <div class="cs-arch-photo">
+          <img src="/src/assets/images/chaosheng_seedling_kelp_1797263464014.jpg" alt="手捧东海新鲜采收培养的大型棕色海藻样本" referrerpolicy="no-referrer" />
+        </div>
+
+        <div>
+          <div class="cs-faq-row is-open">
+            <div class="cs-faq-head">
+              <span data-i18n="fq_1_t">跨学科海岸海洋工程团队</span>
+              <span class="cs-faq-plus">+</span>
+            </div>
+            <div class="cs-faq-body" data-i18n="fq_1_d">汇集近海养殖学者、海底传感硬件研发工程师与海岛基层村委，保证每一套礁体构型与浮标锚系经受过强台风过境验算。</div>
+          </div>
+
+          <div class="cs-faq-row">
+            <div class="cs-faq-head">
+              <span data-i18n="fq_2_t">渔港社区深度参与机制</span>
+              <span class="cs-faq-plus">+</span>
+            </div>
+            <div class="cs-faq-body" data-i18n="fq_2_d">按每公斤上交幽灵渔网直接兑付环保津贴与柴油补助，彻底解决以往废弃网具随手沉海的治理顽疾。</div>
+          </div>
+
+          <div class="cs-faq-row">
+            <div class="cs-faq-head">
+              <span data-i18n="fq_3_t">卫星与岩芯双轨实证碳汇</span>
+              <span class="cs-faq-plus">+</span>
+            </div>
+            <div class="cs-faq-body" data-i18n="fq_3_d">每月披露沉积物有机碳采样与遥感植被叶面积数据，杜绝“纸面植树”或估算失真，面向合作机构开放溯源面板。</div>
+          </div>
+
+          <div class="cs-faq-row">
+            <div class="cs-faq-head">
+              <span data-i18n="fq_4_t">零微塑料天然基质礁体工艺</span>
+              <span class="cs-faq-plus">+</span>
+            </div>
+            <div class="cs-faq-body" data-i18n="fq_4_d">拒用常规废轮胎与高碱混凝土投放海底，全部采用粉碎废贝壳、糯米灰浆及天然麻绳编织固定网床。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5: Alternating Half-Arch Bento Initiatives -->
+  <section class="cs-bento-sec cs-reveal" id="cases">
+    <div class="cs-shell">
+      <div class="cs-sec-head">
+        <h2 class="cs-h2" data-i18n="bn_h2">近海实质行动案卷</h2>
+        <button type="button" id="openBentoAll" class="cs-pill-dark" data-i18n="bn_cta">阅读实地验收简报</button>
+      </div>
+
+      <div class="cs-bento-stack">
+        <div class="cs-bento-row row-a">
+          <div class="cs-arch-img-left">
+            <img src="/src/assets/images/chaosheng_macro_seawater_1797263464856.jpg" alt="滩涂湿泥中托举生根海岸红树幼苗" referrerpolicy="no-referrer" />
+          </div>
+          <div class="cs-mint-card">
+            <div>
+              <h3 data-i18n="bc_1_t">北部湾防风红树带：十年滩涂植被复育</h3>
+              <button type="button" class="cs-pill-white inspect-case-btn" data-case="0" data-i18n="bc_btn">查看案卷详情</button>
+            </div>
+            <div class="cs-mint-stat">
+              <strong>150万+ 吨</strong>
+              <span data-i18n="bc_1_s">沿岸示范区预期全周期固定碳汇当量</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cs-bento-row row-b">
+          <div class="cs-mint-card">
+            <div>
+              <h3 data-i18n="bc_2_t">浙江台州外港：废旧渔网高纯度再生工场</h3>
+              <button type="button" class="cs-pill-white inspect-case-btn" data-case="1" data-i18n="bc_btn">查看案卷详情</button>
+            </div>
+            <div class="cs-mint-stat">
+              <strong>200+ 吨</strong>
+              <span data-i18n="bc_2_s">单座港口站点年均回收并纺纱的高分子渔网</span>
+            </div>
+          </div>
+          <div class="cs-arch-img-right">
+            <img src="/src/assets/images/chaosheng_ghostnet_sort_1797263463034.jpg" alt="渔港工人在码头分拣蓝色打捞归航废弃网具" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6: Dark Macro Sea Water Photo Testimonial Banner -->
+  <section class="cs-banner-sec cs-reveal">
+    <div class="cs-banner-bg" aria-hidden="true">
+      <img src="/src/assets/images/chaosheng_macro_seawater_1797263464856.jpg" alt="" referrerpolicy="no-referrer" />
+    </div>
+
+    <div class="cs-shell">
+      <div class="cs-banner-inner">
+        <h2 class="cs-h2" style="color:#fff;margin-bottom:24px;" data-i18n="ban_h2">每一寸近海湿地修复，都能为下一代留住潮间带生机。</h2>
+        <button type="button" id="bannerJoinBtn" class="cs-pill-mint" data-i18n="hero_cta">加入蓝碳护海公社</button>
+
+        <div class="cs-stars">★ ★ ★ ★ ★</div>
+        <p class="cs-quote-txt" id="quoteBody">“以前台风过后礁盘里总是挂满断掉的塑料刺网，现在全村船老大多了海底打捞积分和海藻护育收入，今年青蟹洄游明显比前五年都密。”</p>
+        <div style="font-weight:700;font-size:15px;" id="quoteAuthor">陈渔生</div>
+        <div style="font-size:13px;color:var(--cs-ink-light-dim);" id="quoteRole">东海嵊泗县海藻共养合作社理事长</div>
+
+        <div style="margin-top:22px;display:flex;gap:16px;">
+          <button type="button" id="quotePrev" class="cs-arrow-btn prev" style="color:#fff;" aria-label="上一位证言">←</button>
+          <button type="button" id="quoteNext" class="cs-arrow-btn" style="color:#fff;" aria-label="下一位证言">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7: 3-Column Clean Insights Editorial Grid -->
+  <section class="cs-insights-sec cs-reveal" id="insights">
+    <div class="cs-shell">
+      <h2 class="cs-h2" style="text-align:center;" data-i18n="ins_h2">海洋低碳工程前线手记与深度观察</h2>
+
+      <div class="cs-articles-grid">
+        <article class="cs-article-card" data-art="0">
+          <div class="cs-article-media">
+            <img src="/src/assets/images/chaosheng_article_solar_1797263465091.jpg" alt="近岸光伏微网驱动的海水环境监测基站" referrerpolicy="no-referrer" />
+          </div>
+          <div class="cs-article-bar">
+            <span>2026 年 3 月 18 日</span>
+            <span class="cs-round-arrow">→</span>
+          </div>
+          <h3 class="cs-article-title" data-i18n="art_1">离网滩涂光伏站：零碳传感浮标如何在冬季寒潮保持在线</h3>
+        </article>
+
+        <article class="cs-article-card" data-art="1">
+          <div class="cs-article-media">
+            <img src="/src/assets/images/chaosheng_seedling_kelp_1797263464014.jpg" alt="东海海藻多营养层级综合养殖苗种培育" referrerpolicy="no-referrer" />
+          </div>
+          <div class="cs-article-bar">
+            <span>2026 年 3 月 11 日</span>
+            <span class="cs-round-arrow">→</span>
+          </div>
+          <h3 class="cs-article-title" data-i18n="art_2">从碳汇测算到渔民收益：立体贝藻混养的双重生态账</h3>
+        </article>
+
+        <article class="cs-article-card" data-art="2">
+          <div class="cs-article-media">
+            <img src="/src/assets/images/chaosheng_ghostnet_sort_1797263463034.jpg" alt="沿海渔港废弃聚酰胺渔网脱盐再生工序" referrerpolicy="no-referrer" />
+          </div>
+          <div class="cs-article-bar">
+            <span>2026 年 2 月 27 日</span>
+            <span class="cs-round-arrow">→</span>
+          </div>
+          <h3 class="cs-article-title" data-i18n="art_3">一吨海捞幽灵渔网的旅程：清洗脱盐、化学造粒与工程重塑</h3>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S8: Deep Charcoal Footer (#0a1012) -->
+  <footer class="cs-footer" id="footer">
+    <div class="cs-shell">
+      <div class="cs-footer-grid">
+        <div>
+          <a href="#top" class="cs-brand" style="margin-bottom:20px;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" fill="#36e6b0" />
+              <path d="M6.5 13c2.5-3.2 8.5-3.2 11 0-2.5 3.2-8.5 3.2-11 0z" fill="#0b2832" />
+            </svg>
+            <span data-i18n="brand">潮生蓝碳 · Chaosheng</span>
+          </a>
+          <div style="font-size:17px;font-weight:600;" data-i18n="ft_sub">订阅月度近海碳汇监测简报</div>
+          <form class="cs-sub-form" id="csSubForm">
+            <input type="email" required placeholder="输入邮箱地址以接收实地简报" />
+            <button type="submit" data-i18n="ft_btn">订阅简报</button>
+          </form>
+          <div id="csSubMsg" style="margin-top:10px;font-size:13px;color:var(--cs-mint);"></div>
+        </div>
+
+        <div>
+          <div class="cs-ft-col-title" data-i18n="ft_pages">站点页面</div>
+          <div class="cs-ft-links">
+            <a href="#top">首页概览</a>
+            <a href="#insights">前沿观察</a>
+            <a href="#about">我们是谁</a>
+            <a href="#solutions">生态方案</a>
+            <a href="#cases">实景案卷</a>
+            <a href="#footer">志愿招募</a>
+            <a href="#cases">碳汇核算</a>
+            <a href="#footer">隐私声明</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="cs-ft-col-title" data-i18n="ft_contact">海岸基地连线</div>
+          <div class="cs-ft-contact">
+            <span><strong style="color:var(--cs-mint);">TEL</strong> +86 (580) 802-4190</span>
+            <span><strong style="color:var(--cs-mint);">MAIL</strong> hello@chaosheng-blue.cn</span>
+            <span><strong style="color:var(--cs-mint);">BASE</strong> 浙江省舟山市定海临城滨海路 108 号蓝碳实验中心</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-ft-bottom">
+        <span>© 2026 潮生蓝碳 Chaosheng Marine Commons · 近海碳汇与渔网再生协作网络</span>
+        <span>舟山 · 北海 · 霞浦</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Inspection Modal -->
+  <div class="cs-modal" id="csModal" role="dialog" aria-modal="true" aria-labelledby="csModalTitle">
+    <div class="cs-modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <span style="font-family:var(--cs-font-mono);font-size:12px;color:var(--cs-teal);font-weight:600;">CHAOSHENG MARINE REPORT</span>
+        <button type="button" id="closeCsModal" style="border:1px solid var(--cs-hairline-dark);background:#fff;padding:6px 12px;cursor:pointer;font-weight:600;">关闭 ×</button>
+      </div>
+      <h3 id="csModalTitle" style="margin:0 0 12px;font-size:22px;"></h3>
+      <div id="csModalBody" style="color:var(--cs-ink-mid);line-height:1.75;font-size:15px;"></div>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

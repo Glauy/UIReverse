@@ -1,0 +1,44 @@
+:root {
+  /* Brand Palette - Tactile Matcha-Lime, Buttercream & Persimmon Zine (Rotated from Growth Haus yellow/red) */
+  --bg-hero: #c9e47c;
+  --bg-hero-grid: rgba(20, 34, 18, 0.08);
+  --bg-paper: #faf3e8;
+  --bg-paper-warm: #f2e8d7;
+  --bg-ink: #1a1915;
+  --bg-persimmon: #e65d35;
+  --bg-arch: #6c4d19;
+  --bg-cobalt: #1851b4;
+  --bg-pine: #196b45;
+  --bg-nocturne: #141c13;
+  --bg-nocturne-grid: rgba(255, 255, 255, 0.05);
+
+  /* Card Accents */
+  --card-rose: #f6b6c2;
+  --card-apricot: #f6b44d;
+  --card-lemon: #ead562;
+  --card-coral: #ee7e66;
+  --badge-teal: #279c73;
+  --badge-amber: #f3ae3b;
+  --badge-pink: #f4b7c7;
+  --badge-mint: #5ec193;
+
+  /* Ink & Borders */
+  --ink-strong: #1a1915;
+  --ink-muted: #5d574c;
+  --ink-soft: #857d6e;
+  --ink-on-dark: #faf3e8;
+  --border-ink: 2px solid #1a1915;
+  --shadow-ink-sm: 0 3px 0 #1a1915;
+  --shadow-ink-md: 0 5px 0 #1a1915;
+
+  /* Type */
+  --font-display: "Noto Sans SC", "Space Grotesk", system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", "Playfair Display", Georgia, serif;
+  --font-sans: "Noto Sans SC", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Radii */
+  --r-pill: 999px;
+  --r-card: 24px;
+  --r-bubble: 18px;
+}

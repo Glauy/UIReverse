@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>素釉所 SUYOU — 古器陶瓷金缮与冷釉无痕修复诊研室</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Serif:opsz@12..24&family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S1: 3-Zone Warm Linen Header -->
+  <header class="sy-header">
+    <div class="sy-shell sy-header-grid">
+      <nav class="sy-nav-left" aria-label="主导航">
+        <a href="#top" class="sy-nav-pill" data-i18n="nav_home">首页</a>
+        <a href="#treatments" class="sy-nav-link" data-i18n="nav_craft">修复门类</a>
+        <a href="#bento" class="sy-nav-link" data-i18n="nav_cases">实拍对比</a>
+        <a href="#insights" class="sy-nav-link" data-i18n="nav_notes">工艺手记</a>
+      </nav>
+
+      <a href="#top" class="sy-brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2.5C13.6 6.2 15.8 8.4 19.5 10C15.8 11.6 13.6 13.8 12 17.5C10.4 13.8 8.2 11.6 4.5 10C8.2 8.4 10.4 6.2 12 2.5Z" stroke="currentColor" stroke-width="1.5" />
+          <circle cx="12" cy="10" r="2" fill="currentColor" />
+        </svg>
+        <span data-i18n="brand_name">素釉所 SUYOU</span>
+      </a>
+
+      <div class="sy-header-right">
+        <button id="langToggle" class="sy-lang-btn" type="button">EN</button>
+        <a href="#booking" class="sy-cta-sand">
+          <span data-i18n="nav_cta">预约初检</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- S2: Radial-Orbit Hero with Bottom Semicircle Arch Cutout -->
+    <section class="sy-hero-wrap">
+      <div class="sy-shell">
+        <div class="sy-hero-stage">
+          <img
+            class="sy-hero-img"
+            src="/src/assets/images/suyou_hero_conservator_1797176014538.jpg"
+            alt="素釉所主修师正在自然采光下检视宋韵青瓷金缮茶盏"
+            referrerpolicy="no-referrer"
+            onerror="this.onerror=null;this.src='/src/assets/images/suyou_before_after_bowl_1797176014405.jpg';"
+          />
+          <div class="sy-hero-scrim" aria-hidden="true"></div>
+
+          <div class="sy-hero-copy">
+            <h1 class="sy-hero-h1" data-i18n="hero_h1">
+              让器物之伤<br />静谧重光
+            </h1>
+            <p class="sy-hero-sub" data-i18n="hero_sub">
+              以 40 倍体视显微测绘与天然生漆矿物冷釉工艺，为传世瓷器、紫砂与古玩提供可逆、温和且不留火气的专业级救护。
+            </p>
+          </div>
+
+          <div class="sy-orbit-floor">
+            <div class="sy-orbit-ring">
+              <button type="button" class="sy-orbit-pill" data-scroll="#treatments" style="--ox:-340px;--oy:-28px;--orot:-16deg;">
+                <img src="/src/assets/images/suyou_before_after_bowl_1797176014405.jpg" alt="" referrerpolicy="no-referrer" />
+                <span data-i18n="orb_1">大漆金缮</span>
+              </button>
+              <button type="button" class="sy-orbit-pill" data-scroll="#treatments" style="--ox:-286px;--oy:-118px;--orot:-11deg;">
+                <img src="/src/assets/images/suyou_cracked_before_bowl_1797176030371.jpg" alt="" referrerpolicy="no-referrer" />
+                <span data-i18n="orb_2">冷釉补全</span>
+              </button>
+              <button type="button" class="sy-orbit-pill" data-scroll="#treatments" style="--ox:-192px;--oy:-176px;--orot:-5deg;">
+                <img src="/src/assets/images/kiln_ceramic_vessel_1796784102691.jpg" alt="" referrerpolicy="no-referrer" />
+                <span data-i18n="orb_3">冲线封护</span>
+              </button>
+              <button type="button" class="sy-orbit-pill" data-scroll="#treatments" style="--ox:-80px;--oy:-198px;--orot:-2deg;">
+                <img src="/src/assets/images/xunwu_clay_glaze_1797174519862.jpg" alt="" referrerpolicy="no-referrer" />
+                <span data-i18n="orb_4">老伤脱漆</span>
+              </button>
+              <button type="button" class="sy-orbit-pill" data-scroll="#treatments" style="--ox:46px;--oy:-198px;--orot:2deg;">
+                <img src="/src/assets/images/suyou_lacquer_bottle_macro_1797176015854.jpg" alt="" referrerpolicy="no-referrer" />
+                <span data-i18n="orb_5">开片洗净</span>
+              </button>
+              <button type="button" class="sy-orbit-pill" data-scroll="#treatments" style="--ox:148px;--oy:-174px;--orot:6deg;">
+                <img src="/src/assets/images/chenmo_ceramic_forms_1797174492141.jpg" alt="" referrerpolicy="no-referrer" />
+                <span data-i18n="orb_6">紫光勘验</span>
+              </button>
+              <button type="button" class="sy-orbit-pill" data-scroll="#treatments" style="--ox:232px;--oy:-118px;--orot:11deg;">
+                <img src="/src/assets/images/shiying_ceramic_frames_1796924344912.jpg" alt="" referrerpolicy="no-referrer" />
+                <span data-i18n="orb_7">残片接榫</span>
+              </button>
+              <button type="button" class="sy-orbit-pill" data-scroll="#treatments" style="--ox:248px;--oy:-28px;--orot:16deg;">
+                <img src="/src/assets/images/suyou_specialist_lab_1797176015365.jpg" alt="" referrerpolicy="no-referrer" />
+                <span data-i18n="orb_8">馆藏防酸</span>
+              </button>
+            </div>
+
+            <a href="#treatments" class="sy-arch-dome">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3V21M3 12H21M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+              </svg>
+              <span data-i18n="dome_cta">探索修复门类</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: Asymmetric Corner Photo Cluster + Mid-Sentence Icon Manifesto -->
+    <section class="sy-manifesto-sec">
+      <div class="sy-corner-photo sy-cp-tl">
+        <img src="/src/assets/images/suyou_before_after_bowl_1797176014405.jpg" alt="青瓷局部细部" referrerpolicy="no-referrer" />
+      </div>
+      <div class="sy-corner-photo sy-cp-tr">
+        <img src="/src/assets/images/kiln_ceramic_vessel_1796784102691.jpg" alt="素烧窑器形态" referrerpolicy="no-referrer" />
+      </div>
+      <div class="sy-corner-photo sy-cp-bl">
+        <img src="/src/assets/images/suyou_lacquer_bottle_macro_1797176015854.jpg" alt="天然生漆滴管调配" referrerpolicy="no-referrer" />
+      </div>
+      <div class="sy-corner-photo sy-cp-br">
+        <img src="/src/assets/images/suyou_cracked_before_bowl_1797176030371.jpg" alt="待修残瓷胎底" referrerpolicy="no-referrer" />
+      </div>
+
+      <div class="sy-shell sy-manifesto-center">
+        <span class="sy-dot-pill" data-i18n="m_kicker">十载专注古器毫厘修护</span>
+        <p class="sy-manifesto-statement" data-i18n="m_statement">
+          从宋代青瓷微冲线，到清末民窑大口残缺，素釉所坚持<span class="sy-inline-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 4h10l-1.5 6.5a5.5 5.5 0 0 1-7 0L7 4Z" stroke="currentColor" stroke-width="1.5"/><path d="M12 12v8M8 20h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>零破坏无酸可逆修缮，以天然材料延续每件器物<span class="sy-inline-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.2"/></svg></span>原有包浆与岁月温度。
+        </p>
+        <div class="sy-review-score">
+          <strong>4.9</strong>
+          <span class="sy-stars">★★★★★</span>
+          <span data-i18n="m_reviews">(累计 86+ 位藏家与机构实评)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Wide Horizontal Treatment Cards -->
+    <section class="sy-treatments-sec" id="treatments">
+      <div class="sy-shell">
+        <div class="sy-center-head">
+          <span class="sy-dot-pill" data-i18n="t_kicker">专项修复体系</span>
+          <h2 class="sy-section-h2" data-i18n="t_h2">专为传世瓷器定制的系统修护</h2>
+        </div>
+
+        <div class="sy-treatments-stack">
+          <article class="sy-treat-card is-open" data-treat="0">
+            <div class="sy-treat-main">
+              <div class="sy-treat-left">
+                <svg class="sy-treat-glyph" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M14 26c0 12 8 22 18 22s18-10 18-22H14Z" stroke="currentColor" stroke-width="1.4" />
+                  <path d="M36 26l-8 14 7 8" stroke="#c9973b" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M22 52h20" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+                <h3 class="sy-treat-title" data-i18n="tr_1_title">大漆金缮嵌补</h3>
+              </div>
+              <div class="sy-treat-mid">
+                <p class="sy-treat-desc" data-i18n="tr_1_desc">选用秦岭生漆配合天然麦漆与瓦灰腻子逐层阴干固化，表层点染纯度 99.8% 金消粉或银粉，可安心盛茶实用。</p>
+                <button type="button" class="sy-treat-detail-btn" data-toggle-treat data-i18n="view_detail">展开工期细节</button>
+              </div>
+              <button type="button" class="sy-treat-plus" data-toggle-treat aria-label="切换详情">+</button>
+            </div>
+            <div class="sy-treat-drawer">
+              <div class="sy-drawer-col">
+                <span data-i18n="dl_cycle">标准周期</span>
+                <strong data-i18n="tr_1_c1">6 – 10 周（22℃ 恒湿荫室固化）</strong>
+              </div>
+              <div class="sy-drawer-col">
+                <span data-i18n="dl_mat">核心材质</span>
+                <strong data-i18n="tr_1_c2">熟生漆 / 纯金消粉 / 无水乙醇</strong>
+              </div>
+              <div class="sy-drawer-col">
+                <span data-i18n="dl_rev">可逆性标准</span>
+                <strong data-i18n="tr_1_c3">100% 物理剥离，零强酸蚀胎</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="sy-treat-card" data-treat="1">
+            <div class="sy-treat-main">
+              <div class="sy-treat-left">
+                <svg class="sy-treat-glyph" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M22 14h20l-4 12v22a6 6 0 0 1-12 0V26l-4-12Z" stroke="currentColor" stroke-width="1.4" />
+                  <circle cx="32" cy="36" r="6" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2 2" />
+                </svg>
+                <h3 class="sy-treat-title" data-i18n="tr_2_title">冷釉光学无痕补全</h3>
+              </div>
+              <div class="sy-treat-mid">
+                <p class="sy-treat-desc" data-i18n="tr_2_desc">基于分光光度计测量古瓷釉面折射率与开片走线，采用耐候冷固釉液微喷均光，实现 30 厘米内视觉隐痕。</p>
+                <button type="button" class="sy-treat-detail-btn" data-toggle-treat data-i18n="view_detail">展开工期细节</button>
+              </div>
+              <button type="button" class="sy-treat-plus" data-toggle-treat aria-label="切换详情">+</button>
+            </div>
+            <div class="sy-treat-drawer">
+              <div class="sy-drawer-col">
+                <span data-i18n="dl_cycle">标准周期</span>
+                <strong data-i18n="tr_2_c1">8 – 12 周（含十年黄变加速校准）</strong>
+              </div>
+              <div class="sy-drawer-col">
+                <span data-i18n="dl_mat">核心材质</span>
+                <strong data-i18n="tr_2_c2">进口考古级冷釉树脂 / 矿物色粉</strong>
+              </div>
+              <div class="sy-drawer-col">
+                <span data-i18n="dl_rev">适用器型</span>
+                <strong data-i18n="tr_2_c3">官窑素瓷 / 青花 / 粉彩陈设立件</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="sy-treat-card" data-treat="2">
+            <div class="sy-treat-main">
+              <div class="sy-treat-left">
+                <svg class="sy-treat-glyph" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <circle cx="32" cy="32" r="18" stroke="currentColor" stroke-width="1.4" />
+                  <path d="M24 24l16 16M38 22l-6 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+                <h3 class="sy-treat-title" data-i18n="tr_3_title">老旧误修脱胶与洗净</h3>
+              </div>
+              <div class="sy-treat-mid">
+                <p class="sy-treat-desc" data-i18n="tr_3_desc">安全移除早期发黄环氧树脂、粗糙石膏垫补及油污茶渍，使用中性去离子冷敷恢复断口清澈胎质。</p>
+                <button type="button" class="sy-treat-detail-btn" data-toggle-treat data-i18n="view_detail">展开工期细节</button>
+              </div>
+              <button type="button" class="sy-treat-plus" data-toggle-treat aria-label="切换详情">+</button>
+            </div>
+            <div class="sy-treat-drawer">
+              <div class="sy-drawer-col">
+                <span data-i18n="dl_cycle">标准周期</span>
+                <strong data-i18n="tr_3_c1">2 – 4 周（微创脉冲软化分解）</strong>
+              </div>
+              <div class="sy-drawer-col">
+                <span data-i18n="dl_mat">检测步骤</span>
+                <strong data-i18n="tr_3_c2">365nm 紫外荧光成像逐寸标定</strong>
+              </div>
+              <div class="sy-drawer-col">
+                <span data-i18n="dl_rev">风险控制</span>
+                <strong data-i18n="tr_3_c3">零强酸洗釉 / 零机械盲磨</strong>
+              </div>
+            </div>
+          </article>
+
+          <article class="sy-treat-card" data-treat="3">
+            <div class="sy-treat-main">
+              <div class="sy-treat-left">
+                <svg class="sy-treat-glyph" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <rect x="18" y="18" width="28" height="28" rx="6" stroke="currentColor" stroke-width="1.4" />
+                  <path d="M24 32h16M32 24v16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                </svg>
+                <h3 class="sy-treat-title" data-i18n="tr_4_title">酥胎微创加固与防酸封护</h3>
+              </div>
+              <div class="sy-treat-mid">
+                <p class="sy-treat-desc" data-i18n="tr_4_desc">针对高古低温陶器及酥粉窑口胎底，在负压箱内注入高透气丙烯酸加固剂，稳定微粒而不改变哑光质感。</p>
+                <button type="button" class="sy-treat-detail-btn" data-toggle-treat data-i18n="view_detail">展开工期细节</button>
+              </div>
+              <button type="button" class="sy-treat-plus" data-toggle-treat aria-label="切换详情">+</button>
+            </div>
+            <div class="sy-treat-drawer">
+              <div class="sy-drawer-col">
+                <span data-i18n="dl_cycle">标准周期</span>
+                <strong data-i18n="tr_4_c1">3 – 5 周（分级真空浸透平衡）</strong>
+              </div>
+              <div class="sy-drawer-col">
+                <span data-i18n="dl_mat">材质指标</span>
+                <strong data-i18n="tr_4_c2">Paraloid B-72 低浓度中性液</strong>
+              </div>
+              <div class="sy-drawer-col">
+                <span data-i18n="dl_rev">交付附件</span>
+                <strong data-i18n="tr_4_c3">含全套显微前后对照数字档案</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: Soft-Sand Feature Box -->
+    <section class="sy-sand-box-sec">
+      <div class="sy-shell">
+        <div class="sy-sand-feature">
+          <div class="sy-specialist-frame">
+            <img src="/src/assets/images/suyou_specialist_lab_1797176015365.jpg" alt="素釉所主修师沈清越在恒温工坊使用体视显微镜修复古瓷" referrerpolicy="no-referrer" />
+            <div class="sy-specialist-badge">
+              <div>
+                <strong data-i18n="sp_name">沈清越 · 首席修复师</strong>
+                <span data-i18n="sp_role">前文博古陶瓷保护中心高级修复员 · 从业 16 年</span>
+              </div>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.3" />
+                <path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+            </div>
+          </div>
+
+          <div>
+            <span class="sy-dot-pill" data-i18n="s5_kicker">为什么藏家信赖素釉所</span>
+            <h2 class="sy-section-h2" data-i18n="s5_h2">敬畏原作，只以温和工艺介入</h2>
+
+            <div class="sy-trust-list">
+              <div class="sy-trust-item">
+                <div class="sy-circle-ico">◈</div>
+                <div>
+                  <h4 data-i18n="tr_b1_t">严格遵从最小干预</h4>
+                  <p data-i18n="tr_b1_d">绝不为追求假整而大面积打磨原生老釉面，保留每一道岁月自然包浆。</p>
+                </div>
+              </div>
+              <div class="sy-trust-item">
+                <div class="sy-circle-ico">✧</div>
+                <div>
+                  <h4 data-i18n="tr_b2_t">一器一档的透明流程</h4>
+                  <p data-i18n="tr_b2_d">拆残洗胶、填胎上灰、冷釉色阶试片全程微距留影，重要节点需经藏家确认。</p>
+                </div>
+              </div>
+              <div class="sy-trust-item">
+                <div class="sy-circle-ico">◌</div>
+                <div>
+                  <h4 data-i18n="tr_b3_t">博物馆级可逆用料</h4>
+                  <p data-i18n="tr_b3_d">全部粘接与补全媒剂均可随年代更换时安全脱除，确保后世依然具备二次研究价值。</p>
+                </div>
+              </div>
+            </div>
+
+            <a href="#booking" class="sy-cta-espresso">
+              <span>✳</span>
+              <span data-i18n="s5_cta">了解工坊守则与排期</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: 6-Tile Interactive Diagnostic Bento Grid -->
+    <section class="sy-bento-sec" id="bento">
+      <div class="sy-shell">
+        <div class="sy-center-head">
+          <span class="sy-dot-pill" data-i18n="b_kicker">显微实证档案</span>
+          <h2 class="sy-section-h2" data-i18n="b_h2">以尊重器物生命为先的修复美学</h2>
+        </div>
+
+        <div class="sy-bento-grid">
+          <!-- Column 1: Interactive Before/After Slider + Scallop FREE Tile -->
+          <div class="sy-bento-col">
+            <div class="sy-ba-card" id="baSlider" role="slider" aria-label="修复前后滑动对比" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+              <img class="sy-ba-before" src="/src/assets/images/suyou_cracked_before_bowl_1797176030371.jpg" alt="修复前：青瓷盏冲线茶渍" referrerpolicy="no-referrer" />
+              <div class="sy-ba-after-clip">
+                <img class="sy-ba-after" src="/src/assets/images/suyou_before_after_bowl_1797176014405.jpg" alt="修复后：12周冷釉无痕补全" referrerpolicy="no-referrer" />
+              </div>
+              <span class="sy-ba-tag left" data-i18n="ba_before">修复前</span>
+              <span class="sy-ba-tag right" data-i18n="ba_after">修复后</span>
+              <div class="sy-ba-divider">
+                <div class="sy-ba-knob">‹ ›</div>
+              </div>
+              <div class="sy-ba-caption">
+                <span data-i18n="ba_dur">历时 12 周</span>
+                <span data-i18n="ba_note">宋韵青瓷冲线 · 拖动查看</span>
+              </div>
+            </div>
+
+            <div class="sy-tile sy-tile-sand sy-free-tile">
+              <div class="sy-scallop-seal">
+                <svg viewBox="0 0 60 60" fill="none" aria-hidden="true">
+                  <path d="M30 2l4.5 4.8 6.4-1.5 1.8 6.3 6.3 1.8-1.5 6.4L52 24.3l-4.2 5 4.2 5-4.5 4.5 1.5 6.4-6.3 1.8-1.8 6.3-6.4-1.5L30 58l-4.5-4.8-6.4 1.5-1.8-6.3-6.3-1.8 1.5-6.4L8 35.7l4.2-5-4.2-5 4.5-4.5-1.5-6.4 6.3-1.8 1.8-6.3 6.4 1.5L30 2Z" fill="#5a3d2b" />
+                </svg>
+                <span data-i18n="free_tag">免费</span>
+              </div>
+              <div>
+                <h3 style="margin:0 0 14px;font-family:var(--sy-font-serif);font-size:22px;font-weight:500;" data-i18n="free_title">预约首次无损紫外勘验与定损</h3>
+                <a href="#booking" class="sy-cta-espresso" data-i18n="free_cta">预约来馆初检</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Gentle Craft + Overlapping Artisans + Studio Procedure -->
+          <div class="sy-bento-col">
+            <div class="sy-tile sy-photo-caption-tile">
+              <img src="/src/assets/images/xunwu_clay_glaze_1797174519862.jpg" alt="工坊手部细致调釉" referrerpolicy="no-referrer" />
+              <div class="sy-bottom-glass" data-i18n="b_c2_t1">恒温湿荫室自然固化</div>
+            </div>
+
+            <div class="sy-tile sy-avatars-tile">
+              <div class="sy-avatar-row">
+                <img src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" alt="修复师" referrerpolicy="no-referrer" />
+                <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="色彩师" referrerpolicy="no-referrer" />
+                <img src="/src/assets/images/xunwu_craft_portrait_1797174472897.jpg" alt="漆艺师" referrerpolicy="no-referrer" />
+              </div>
+              <h3 style="margin:0;font-family:var(--sy-font-serif);font-size:21px;font-weight:500;" data-i18n="b_c2_t2">双学科导师团队定制一器一策</h3>
+            </div>
+
+            <div class="sy-tile sy-photo-caption-tile" style="flex:1;aspect-ratio:auto;min-height:220px;">
+              <img src="/src/assets/images/mozhi_mural_conservation_1796929642845.jpg" alt="紫外波段探伤勘验" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <!-- Column 3: Since 2016 Watermark + 99% Vertical Mini Quotes -->
+          <div class="sy-bento-col">
+            <div class="sy-tile sy-since-tile">
+              <p class="sy-big-num" data-i18n="b_c3_n1">10+ 年</p>
+              <div style="font-size:15px;font-weight:500;" data-i18n="b_c3_s1">上海与景德镇双工坊</div>
+              <div class="sy-pill-tags">
+                <span class="sy-white-chip" data-i18n="b_c3_p1">2,000+ 件交付件</span>
+                <span class="sy-white-chip" data-i18n="b_c3_p2">98% 复原合意度</span>
+              </div>
+              <span class="sy-watermark-since" aria-hidden="true">Since 2016</span>
+            </div>
+
+            <div class="sy-tile sy-99-tile">
+              <div>
+                <p class="sy-big-num">99%</p>
+                <div style="font-size:14px;color:var(--sy-espresso-muted);margin-top:4px;" data-i18n="b_c3_sub">藏家长期托管复修率</div>
+              </div>
+              <div class="sy-mini-quotes">
+                <div class="sy-mini-quote">
+                  <div data-i18n="mq_1">“开片走势与老釉几乎完全同频，日常茶席使用极其稳当。”</div>
+                  <div class="sy-mini-quote-author">
+                    <img src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" alt="" referrerpolicy="no-referrer" />
+                    <span data-i18n="mq_1_a">周先生 · 茶器藏家</span>
+                  </div>
+                </div>
+                <div class="sy-mini-quote">
+                  <div data-i18n="mq_2">“把之前发黄的劣质胶水剥离得很干净，救回了家中长辈传下的帽筒。”</div>
+                  <div class="sy-mini-quote-author">
+                    <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="" referrerpolicy="no-referrer" />
+                    <span data-i18n="mq_2_a">林女士 · 私人艺术品顾问</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: 50/50 Diagnostic Split -->
+    <section class="sy-diag-sec">
+      <div class="sy-shell">
+        <div class="sy-diag-grid">
+          <div>
+            <span class="sy-dot-pill" data-i18n="s7_kicker">科学检测为先</span>
+            <h2 class="sy-section-h2" data-i18n="s7_h2">每一道釉下修补，都建立在真实检测数据之上</h2>
+            <p style="margin:18px 0 0;color:var(--sy-espresso-muted);" data-i18n="s7_lead">
+              拒绝盲目经验式补色。动刀之前，我们用非接触光学仪器建立胎釉成分、历史胶迹与微裂纹延伸图谱。
+            </p>
+            <div class="sy-diag-checks">
+              <div class="sy-diag-check"><span class="sy-circle-ico">✓</span><span data-i18n="dc_1">365nm 紫外荧光旧胶扫描</span></div>
+              <div class="sy-diag-check"><span class="sy-circle-ico">✓</span><span data-i18n="dc_2">40× 体视微裂深度测绘</span></div>
+              <div class="sy-diag-check"><span class="sy-circle-ico">✓</span><span data-i18n="dc_3">分光色差精准釉调配</span></div>
+              <div class="sy-diag-check"><span class="sy-circle-ico">✓</span><span data-i18n="dc_4">恒湿环境十年稳定性档案</span></div>
+            </div>
+          </div>
+
+          <div class="sy-diag-photo">
+            <img src="/src/assets/images/suyou_hero_conservator_1797176014538.jpg" alt="工坊科学照明下修复记录" referrerpolicy="no-referrer" />
+            <div class="sy-247-badge">
+              <strong style="display:block;font-size:15px;" data-i18n="s7_badge_t">全周期进度专席沟通</strong>
+              <span style="font-size:13px;color:rgba(255,250,244,0.85);" data-i18n="s7_badge_d">每 7 日寄送微距工期图文回执</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8: Full-Width #f7ece0 Testimonial Carousel + Portrait Card -->
+    <section class="sy-carousel-sec">
+      <div class="sy-shell">
+        <div class="sy-carousel-layout">
+          <div>
+            <div class="sy-carousel-head">
+              <div>
+                <span class="sy-dot-pill" data-i18n="s8_kicker">藏家回响</span>
+                <h2 class="sy-section-h2" data-i18n="s8_h2">修复交付之后的真实评价</h2>
+              </div>
+              <div class="sy-carousel-arrows">
+                <button type="button" id="revPrev" class="sy-round-arrow" aria-label="上一组">←</button>
+                <button type="button" id="revNext" class="sy-round-arrow" aria-label="下一组">→</button>
+              </div>
+            </div>
+
+            <div class="sy-quote-pair" id="revPair"></div>
+          </div>
+
+          <div class="sy-rating-portrait">
+            <img class="sy-rp-img" src="/src/assets/images/suyou_specialist_lab_1797176015365.jpg" alt="工坊主修师专注实景" referrerpolicy="no-referrer" />
+            <div class="sy-rp-glass">
+              <div>
+                <div style="font-size:18px;font-weight:600;">4.9 <span class="sy-stars">★★★★★</span></div>
+                <div style="font-size:12px;letter-spacing:0.06em;opacity:0.86;" data-i18n="s8_rate_lbl">藏家实评口碑评分</div>
+              </div>
+              <div class="sy-avatar-row">
+                <img src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" alt="" referrerpolicy="no-referrer" />
+                <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="" referrerpolicy="no-referrer" />
+                <img src="/src/assets/images/xunwu_craft_portrait_1797174472897.jpg" alt="" referrerpolicy="no-referrer" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S9: Asymmetric Insights Showcase w/ Cream Contour Doodle Overlay -->
+    <section class="sy-insights-sec" id="insights">
+      <div class="sy-shell">
+        <div class="sy-insights-top">
+          <div>
+            <span class="sy-dot-pill" data-i18n="i_kicker">工坊札记</span>
+            <h2 class="sy-section-h2" data-i18n="i_h2">深入拆解古陶瓷修护的材料与克制原则</h2>
+          </div>
+          <a href="#booking" class="sy-cta-espresso" data-i18n="i_all">查阅全部学术随笔</a>
+        </div>
+
+        <div class="sy-insights-grid">
+          <article class="sy-insight-feature" data-article="0">
+            <div class="sy-insight-cover">
+              <img src="/src/assets/images/suyou_before_after_bowl_1797176014405.jpg" alt="宋代青瓷开片特征分析" referrerpolicy="no-referrer" />
+              <svg class="sy-doodle-svg" viewBox="0 0 600 450" fill="none" aria-hidden="true">
+                <path d="M52 135c90-45 190 40 270-18s140-48 220 12" stroke="rgba(253,247,239,0.72)" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 8" />
+                <ellipse cx="305" cy="238" rx="142" ry="74" transform="rotate(-12 305 238)" stroke="rgba(253,247,239,0.68)" stroke-width="1.8" />
+              </svg>
+            </div>
+            <div class="sy-insight-meta" data-i18n="art0_meta">材料随笔 · 2026 年 11 月 12 日</div>
+            <h3 class="sy-insight-title-lg" data-i18n="art0_title">为什么「越看不见修补痕迹」反而更需要警惕酸洗？</h3>
+          </article>
+
+          <div class="sy-insight-list">
+            <article class="sy-insight-row" data-article="1">
+              <div class="sy-insight-thumb">
+                <img src="/src/assets/images/suyou_lacquer_bottle_macro_1797176015854.jpg" alt="生漆湿度固化对照" referrerpolicy="no-referrer" />
+              </div>
+              <div>
+                <div class="sy-insight-meta" data-i18n="art1_meta">漆艺工艺 · 10 月 28 日</div>
+                <h3 style="margin:0;font-family:var(--sy-font-serif);font-size:20px;font-weight:500;" data-i18n="art1_title">22℃ 与 75% 湿度：天然大漆在荫室里的漫长聚合</h3>
+              </div>
+            </article>
+
+            <article class="sy-insight-row" data-article="2">
+              <div class="sy-insight-thumb">
+                <img src="/src/assets/images/kiln_ceramic_vessel_1796784102691.jpg" alt="紫光灯鉴别旧胶" referrerpolicy="no-referrer" />
+              </div>
+              <div>
+                <div class="sy-insight-meta" data-i18n="art2_meta">藏品实务 · 09 月 19 日</div>
+                <h3 style="margin:0;font-family:var(--sy-font-serif);font-size:20px;font-weight:500;" data-i18n="art2_title">家用日常实用茶盏的日常洗护清单：水温与茶垢避坑</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S10: 50/50 Request Intake Form + Frosted Studio Info -->
+    <section class="sy-booking-sec" id="booking">
+      <div class="sy-shell">
+        <div class="sy-booking-grid">
+          <form class="sy-form-box" id="intakeForm">
+            <span class="sy-dot-pill" data-i18n="f_kicker">预约定损</span>
+            <h2 class="sy-section-h2" data-i18n="f_h2">填写器物基础信息，安排一对一初检</h2>
+
+            <div class="sy-form-2col">
+              <input class="sy-input" type="text" required placeholder="您的称呼" data-i18n-ph="ph_name" />
+              <input class="sy-input" type="tel" required placeholder="联系电话 / 微信" data-i18n-ph="ph_phone" />
+              <input class="sy-input" type="text" placeholder="器物年代与窑口（如宋青瓷）" data-i18n-ph="ph_era" />
+              <select class="sy-input" aria-label="偏好修护取向">
+                <option value="kintsugi" data-i18n="opt_1">偏好：大漆金缮嵌补</option>
+                <option value="glaze" data-i18n="opt_2">偏好：冷釉光学无痕</option>
+                <option value="strip" data-i18n="opt_3">偏好：旧修脱胶清洗</option>
+              </select>
+            </div>
+
+            <textarea class="sy-textarea" placeholder="简述破损部位（口沿飞皮、冲线长度或旧胶发黄位置）" data-i18n-ph="ph_msg"></textarea>
+
+            <label class="sy-form-check">
+              <input type="checkbox" required checked />
+              <span data-i18n="f_agree">我同意素釉所仅将图片与联系信息用于修复排期与安全装箱指导</span>
+            </label>
+
+            <button type="submit" class="sy-cta-espresso" data-i18n="f_submit">提交初检申请</button>
+            <div style="margin-top:12px;font-size:13px;color:var(--sy-espresso-muted);" data-i18n="f_sla">主修师将在 24–48 小时内联系您确认快递木箱规格或到访时间。</div>
+            <div class="sy-form-feedback" id="formFeedback" role="status"></div>
+          </form>
+
+          <div class="sy-studio-photo-card">
+            <img src="/src/assets/images/suyou_before_after_bowl_1797176014405.jpg" alt="素釉所安福路工坊接待室" referrerpolicy="no-referrer" />
+            <div class="sy-studio-frosted">
+              <strong>+86 021-6482-9104</strong>
+              <span>atelier@suyou-lab.cn</span>
+              <span data-i18n="studio_addr">上海市徐汇区五原路 128 弄修研室 · 周二至周日接待</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S11: Sticky FAQ Split + Unified Macro Bottle CTA & Open 4-Col Footer -->
+    <section class="sy-faq-sec">
+      <div class="sy-shell">
+        <div class="sy-faq-grid">
+          <div class="sy-faq-sticky">
+            <div>
+              <span class="sy-dot-pill" data-i18n="faq_kicker">常见问题</span>
+              <h2 class="sy-section-h2" data-i18n="faq_h2">关于材料安全性、实用度与异地寄修</h2>
+            </div>
+
+            <div class="sy-faq-help-card">
+              <img src="/src/assets/images/suyou_hero_conservator_1797176014538.jpg" alt="客服咨询示意" referrerpolicy="no-referrer" />
+              <div class="sy-bottom-glass" style="display:flex;align-items:center;justify-content:space-between;">
+                <span data-i18n="faq_help">仍有疑问？直接连线工坊主理台</span>
+                <a href="#booking" class="sy-cta-sand" style="padding:7px 14px;" data-i18n="faq_btn">去咨询</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="sy-faq-list">
+            <article class="sy-faq-item is-open">
+              <button type="button" class="sy-faq-q" aria-expanded="true">
+                <span data-i18n="fq_1">天然大漆金缮修补后的茶盏可以冲泡热茶吗？</span>
+                <span>−</span>
+              </button>
+              <div class="sy-faq-a" data-i18n="fa_1">可以。经恒湿荫室彻底聚合固化并覆以足量纯金粉的天然生漆符合食品接触稳定标准，可耐受 95℃ 以下热水冲泡，唯一注意避免放入洗碗机或微烤加热。</div>
+            </article>
+            <article class="sy-faq-item">
+              <button type="button" class="sy-faq-q" aria-expanded="false">
+                <span data-i18n="fq_2">外地藏品如果不便亲赴上海，如何保障寄送安全？</span>
+                <span>+</span>
+              </button>
+              <div class="sy-faq-a" data-i18n="fa_2">登记初检后，工坊可提前寄出一只带高密度双层异形海绵内衬的桐木防震箱及气泡袋包扎视频，回程统一采用保价顺丰特快直达。</div>
+            </article>
+            <article class="sy-faq-item">
+              <button type="button" class="sy-faq-q" aria-expanded="false">
+                <span data-i18n="fq_3">高价值古玩能否做完全不留胶痕、未来也可拆解的无损修复？</span>
+                <span>+</span>
+              </button>
+              <div class="sy-faq-a" data-i18n="fa_3">可以。对于博物馆或高阶藏家的珍稀器型，我们采用国际文博通用 Paraloid B-72 与物理可逆补灰系统，绝不伤胎，随时可通过特定温和溶剂无损解除。</div>
+            </article>
+            <article class="sy-faq-item">
+              <button type="button" class="sy-faq-q" aria-expanded="false">
+                <span data-i18n="fq_4">为什么工期大多需要 6 到 12 周这么久？</span>
+                <span>+</span>
+              </button>
+              <div class="sy-faq-a" data-i18n="fa_4">生漆的聚合依靠天然漆酶在恒湿环境里吸收氧气缓慢交联，单遍薄涂便需干透 3 至 7 天，急躁升温会导致起皱回软。时间是材料不缩水脱落的唯一前提。</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sy-footer-wrap">
+      <div class="sy-shell">
+        <div class="sy-finale-stage">
+          <div class="sy-finale-bg" aria-hidden="true">
+            <img src="/src/assets/images/suyou_lacquer_bottle_macro_1797176015854.jpg" alt="" referrerpolicy="no-referrer" />
+          </div>
+
+          <div class="sy-finale-hero-box">
+            <h2 data-i18n="fn_h2">让器物带着岁月温润重逢</h2>
+            <a href="#booking" class="sy-cta-espresso" data-i18n="fn_cta">预约一对一初检与定损</a>
+          </div>
+
+          <div class="sy-footer-cols">
+            <div>
+              <div class="sy-brand">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 2.5C13.6 6.2 15.8 8.4 19.5 10C15.8 11.6 13.6 13.8 12 17.5C10.4 13.8 8.2 11.6 4.5 10C8.2 8.4 10.4 6.2 12 2.5Z" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                <span data-i18n="brand_name">素釉所 SUYOU</span>
+              </div>
+              <p style="margin:12px 0 0;font-size:13.5px;color:var(--sy-espresso-muted);max-width:260px;" data-i18n="fn_desc">
+                专注古董瓷器、紫砂与茶道器物的温和可逆修复工作室。
+              </p>
+              <div class="sy-cert-badges">
+                <span class="sy-cert-chip">IIC 文博修复标准</span>
+                <span class="sy-cert-chip">365nm 无损检验</span>
+              </div>
+            </div>
+
+            <div class="sy-footer-col">
+              <h4 data-i18n="fc_1">快速导览</h4>
+              <ul>
+                <li><a href="#top" data-i18n="nav_home">首页概览</a></li>
+                <li><a href="#bento" data-i18n="nav_cases">显微对比档</a></li>
+                <li><a href="#insights" data-i18n="nav_notes">学术手记</a></li>
+                <li><a href="#booking" data-i18n="nav_cta">预约定损</a></li>
+              </ul>
+            </div>
+
+            <div class="sy-footer-col">
+              <h4 data-i18n="fc_2">专项门类</h4>
+              <ul>
+                <li><a href="#treatments" data-i18n="tr_1_title">大漆金缮嵌补</a></li>
+                <li><a href="#treatments" data-i18n="tr_2_title">冷釉光学补全</a></li>
+                <li><a href="#treatments" data-i18n="tr_3_title">老伤脱漆洗净</a></li>
+                <li><a href="#treatments" data-i18n="tr_4_title">酥胎防酸加固</a></li>
+              </ul>
+            </div>
+
+            <div class="sy-footer-col">
+              <h4 data-i18n="fc_3">联系工坊</h4>
+              <ul>
+                <li>021-6482-9104</li>
+                <li>atelier@suyou-lab.cn</li>
+                <li data-i18n="fc_addr">上海徐汇区五原路 128 弄</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="sy-footer-bottom">
+            <span>© 2026 SUYOU Conservation Atelier · 沪工坊备号</span>
+            <span>小红书 · 微信服务号 · B站工艺专栏</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Essay Reader Modal -->
+  <div class="sy-modal-backdrop" id="essayModal" role="dialog" aria-modal="true" aria-labelledby="essayTitle">
+    <div class="sy-modal-sheet">
+      <div class="sy-modal-head">
+        <span class="sy-dot-pill" id="essayTag">学术手记</span>
+        <button type="button" id="closeModalBtn" class="sy-treat-plus" aria-label="关闭阅读窗">×</button>
+      </div>
+      <h3 id="essayTitle" style="margin:18px 0 14px;font-family:var(--sy-font-serif);font-size:26px;font-weight:500;line-height:1.3;"></h3>
+      <p id="essayBody" style="margin:0;line-height:1.8;color:var(--sy-espresso-muted);"></p>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

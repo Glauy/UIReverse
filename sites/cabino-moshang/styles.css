@@ -1,0 +1,471 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--cb-font-sans);
+  background-color: var(--cb-canvas);
+  color: var(--cb-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+.cb-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(248, 246, 240, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(30, 36, 33, 0.08);
+}
+
+.cb-wrap {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.cb-header-row {
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cb-brand {
+  font-family: var(--cb-font-serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cb-ink);
+  text-decoration: none;
+}
+
+.cb-nav {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.cb-nav a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--cb-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.cb-nav a:hover {
+  color: var(--cb-ink);
+}
+
+.cb-head-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.cb-lang-switch {
+  background: transparent;
+  border: 1px solid rgba(30, 36, 33, 0.2);
+  border-radius: var(--cb-radius-control);
+  padding: 6px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--cb-ink);
+}
+
+.cb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.cb-btn:hover {
+  transform: translateY(-2px);
+}
+
+.cb-btn--gold {
+  background: var(--cb-ink);
+  color: #fff;
+  border: none;
+}
+
+.cb-btn--gold:hover {
+  background: var(--cb-forest);
+}
+
+/* ── S1: Asymmetric Sticky-Left + Twin Staggered Pillars Hero ── */
+.cb-hero {
+  padding: 60px 0 100px 0;
+}
+
+.cb-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.cb-sticky-col {
+  position: sticky;
+  top: 110px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.cb-eyebrow {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cb-accent);
+}
+
+.cb-h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 4.8vw, 4.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.cb-h1 em {
+  font-family: var(--cb-font-serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cb-accent);
+}
+
+.cb-hero-desc {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--cb-muted);
+}
+
+.cb-stagger-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.cb-pillar {
+  border-radius: var(--cb-radius-card);
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+  aspect-ratio: 3/4;
+}
+
+.cb-pillar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cb-pillar--offset {
+  margin-top: 60px;
+}
+
+/* ── Scroll Story Section ───────────────────────────────────── */
+.cb-story-section {
+  padding: 80px 0;
+  background: var(--cb-sand);
+}
+
+.cb-story-text {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: clamp(1.8rem, 3.2vw, 2.8rem);
+  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--cb-forest);
+}
+
+.cb-story-text span {
+  opacity: 0.3;
+  transition: opacity 0.4s var(--cb-ease);
+}
+
+.cb-story-text span.active {
+  opacity: 1;
+  color: var(--cb-ink);
+}
+
+/* ── Stacked Units Cards ────────────────────────────────────── */
+.cb-units-section {
+  padding: 100px 0;
+}
+
+.cb-sec-head {
+  margin-bottom: 50px;
+}
+
+.cb-units-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.cb-unit-card {
+  background: #ffffff;
+  border-radius: var(--cb-radius-card);
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+  border: 1px solid rgba(30, 36, 33, 0.08);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+}
+
+.cb-unit-gallery {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 16/10;
+}
+
+.cb-unit-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cb-angle-pills {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  gap: 8px;
+  background: rgba(18, 26, 22, 0.75);
+  backdrop-filter: blur(8px);
+  padding: 6px;
+  border-radius: 12px;
+}
+
+.cb-angle-btn {
+  background: transparent;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cb-angle-btn.is-active,
+.cb-angle-btn:hover {
+  background: var(--cb-accent);
+}
+
+.cb-unit-info h3 {
+  margin: 0 0 10px 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.cb-unit-info p {
+  margin: 0 0 24px 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--cb-muted);
+}
+
+.cb-unit-meta {
+  display: flex;
+  gap: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cb-forest);
+  margin-bottom: 24px;
+}
+
+/* ── Full-Bleed Dark Forest Contrast Gallery + Frosted Cards ── */
+.cb-dark-stage {
+  background: var(--cb-forest);
+  color: #fff;
+  padding: 100px 0;
+  margin: 60px 0;
+}
+
+.cb-dark-gallery-main {
+  border-radius: 28px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  margin-bottom: 24px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+}
+
+.cb-dark-gallery-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cb-thumbs-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 50px;
+}
+
+.cb-thumb {
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 16/10;
+  cursor: pointer;
+  opacity: 0.6;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+}
+
+.cb-thumb.active,
+.cb-thumb:hover {
+  opacity: 1;
+  border-color: var(--cb-gold);
+}
+
+.cb-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cb-glass-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.cb-glass-card {
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--cb-radius-card);
+  padding: 32px;
+}
+
+.cb-glass-card h4 {
+  margin: 0 0 10px 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cb-gold);
+}
+
+.cb-glass-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* ── Seasonal Estimator & Days Out Timeline ─────────────────── */
+.cb-estimator-section {
+  padding: 80px 0;
+}
+
+.cb-estimator-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 50px;
+  align-items: start;
+}
+
+.cb-seasons-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.cb-season-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 24px;
+  border: 1px solid rgba(30, 36, 33, 0.08);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cb-season-card.active {
+  border-color: var(--cb-accent);
+  background: #FAF8F2;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+}
+
+.cb-calc-card {
+  background: #ffffff;
+  border-radius: var(--cb-radius-card);
+  padding: 40px;
+  border: 1px solid rgba(30, 36, 33, 0.08);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+}
+
+.cb-timeline-section {
+  padding: 80px 0 120px 0;
+}
+
+.cb-timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  border-left: 2px dashed rgba(30, 36, 33, 0.2);
+  padding-left: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.cb-timeline-item {
+  position: relative;
+}
+
+.cb-timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -47px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--cb-accent);
+  border: 3px solid var(--cb-canvas);
+}
+
+/* ── Footer ─────────────────────────────────────────────────── */
+.cb-footer {
+  background: var(--cb-dark);
+  color: #fff;
+  padding: 70px 0 40px 0;
+}
+
+@media (max-width: 1024px) {
+  .cb-hero-grid,
+  .cb-unit-card,
+  .cb-glass-cards-grid,
+  .cb-estimator-grid {
+    grid-template-columns: 1fr;
+  }
+}

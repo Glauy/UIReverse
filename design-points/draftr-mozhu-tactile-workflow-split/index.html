@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 墨筑排印 · 三色粉彩画布卡与实时属性检视舞台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #fff; color: #111114; font-family: "Noto Sans SC", system-ui, sans-serif; overflow-x: clip; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 48px 24px 60px; display: flex; flex-direction: column; gap: 56px; }
+    .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .card { background: #fff; border: 1px solid rgba(17,17,20,0.08); border-radius: 24px; padding: 12px 12px 22px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 8px 28px rgba(17,17,20,0.04); }
+    .stage { height: 205px; border-radius: 18px; padding: 16px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+    .lilac { background: radial-gradient(circle at 30% 25%, #f5e6ff, #f3e8ff); }
+    .ivory { background: radial-gradient(circle at 70% 30%, #fcf7eb, #f8f2e4); }
+    .ice { background: radial-gradient(circle at 50% 50%, #e7ecff, #f1f4ff); }
+    .bar { background: #fff; border-radius: 10px; padding: 6px 10px; display: flex; justify-content: space-between; box-shadow: 0 4px 14px rgba(0,0,0,0.07); }
+    .ibtn { border: none; background: transparent; padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .ibtn.is-active { background: #141416; color: #fff; }
+    .dz { border: 1.5px dashed rgba(94,71,255,0.38); border-radius: 14px; height: 108px; display: flex; align-items: center; justify-content: flex-end; padding: 10px; }
+    .dz img { width: 66%; height: 74px; object-fit: cover; border-radius: 12px; cursor: pointer; transition: transform 0.25s ease; }
+    .dz img.shift { transform: translateX(-30%); }
+    .nbtn { position: absolute; border: 1.5px solid rgba(17,17,20,0.16); cursor: pointer; font-size: 11px; font-weight: 700; display: grid; place-items: center; }
+    .nbtn.is-active { border-color: #5e47ff; transform: scale(1.07); }
+    .radar { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
+    .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(94,71,255,0.16); }
+    .hub { width: 48px; height: 48px; border-radius: 50%; background: #5e47ff; color: #fff; display: grid; place-items: center; font-weight: 700; z-index: 2; }
+    .av { position: absolute; width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; overflow: hidden; padding: 0; cursor: pointer; z-index: 3; }
+    .av img { width: 100%; height: 100%; object-fit: cover; }
+    .av.is-active { border-color: #5e47ff; transform: scale(1.16); }
+    .steps { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 44px; align-items: center; }
+    .srow { display: flex; gap: 16px; background: transparent; border: none; text-align: left; cursor: pointer; padding: 6px 0; }
+    .sbadge { width: 34px; height: 34px; border-radius: 8px; background: #f1f2f7; display: grid; place-items: center; font-weight: 700; flex-shrink: 0; }
+    .srow.is-active .sbadge { background: #5e47ff; color: #fff; }
+    .istage { background: #eef1f7; border-radius: 28px; padding: 28px; }
+    .iwin { background: #fff; border-radius: 16px; display: grid; grid-template-columns: 1fr 150px; overflow: hidden; box-shadow: 0 18px 40px rgba(45,30,133,0.12); }
+    .icanvas { background: #f8f9fc; padding: 18px; display: grid; place-items: center; }
+    .sheet { background: #1055ff; color: #fff; border-radius: 12px; padding: 14px; width: 100%; }
+    .sheet img { width: 100%; aspect-ratio: 4/2.6; object-fit: cover; border-radius: 8px; margin-top: 8px; }
+    .ipanel { padding: 12px; border-left: 1px solid rgba(17,17,20,0.08); font-size: 11px; display: flex; flex-direction: column; gap: 8px; }
+    .pchip { background: #f3f4f8; border-radius: 5px; padding: 4px 6px; font-family: monospace; }
+    @media (max-width: 860px) { .three, .steps, .iwin { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="three">
+      <article class="card">
+        <div class="stage lilac">
+          <div class="bar"><button class="ibtn is-active" data-bar="框选工具">框选</button><button class="ibtn" data-bar="文字流">T 文本</button><button class="ibtn" data-bar="基线网"># 栏网</button></div>
+          <div class="dz"><img id="dzImg" src="/src/assets/images/mozhu_type_workbench_1797170455785.jpg" alt="版心框" referrerpolicy="no-referrer" /></div>
+        </div>
+        <div style="padding:0 10px;"><h3 style="font-size:17px;margin-bottom:4px;">直观拖拽版心排版</h3><p id="bNote" style="font-size:12.5px;color:#5e616e;">点击工具或图幅测试栏网吸附。</p></div>
+      </article>
+
+      <article class="card">
+        <div class="stage ivory">
+          <button class="nbtn is-active" style="left:16px;top:16px;width:62px;height:56px;border-radius:8px;background:#f7cf5b;" data-f="书稿导入分层">书稿</button>
+          <button class="nbtn" style="right:24px;top:44px;width:58px;height:58px;border-radius:50%;background:#f26b47;color:#fff;" data-f="避头尾规则就绪">规则</button>
+          <button class="nbtn" style="left:60px;bottom:14px;width:68px;height:58px;border-radius:12px;background:#7d62ff;color:#fff;" data-f="PDF/X-4 分色出片">出片</button>
+        </div>
+        <div style="padding:0 10px;"><h3 style="font-size:17px;margin-bottom:4px;">多规则串联预检流</h3><p id="fNote" style="font-size:12.5px;color:#5e616e;">书稿导入分层 · 点击节点切换。</p></div>
+      </article>
+
+      <article class="card">
+        <div class="stage ice">
+          <div class="radar">
+            <span class="ring" style="width:92px;height:92px;"></span>
+            <span class="ring" style="width:152px;height:152px;"></span>
+            <div class="hub">批</div>
+            <button class="av is-active" style="top:14px;left:32px;" data-r="主编 许念：P48 行距微调"><img src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="许念" referrerpolicy="no-referrer" /></button>
+            <button class="av" style="bottom:16px;right:34px;" data-r="印务 周衡：总墨量 280% 合格"><img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="周衡" referrerpolicy="no-referrer" /></button>
+          </div>
+        </div>
+        <div style="padding:0 10px;"><h3 style="font-size:17px;margin-bottom:4px;">编辑部与印厂实时协同</h3><p id="rNote" style="font-size:12.5px;color:#5e616e;">主编 许念：P48 行距微调</p></div>
+      </article>
+    </section>
+
+    <section class="steps">
+      <div style="display:flex;flex-direction:column;gap:18px;">
+        <button class="srow is-active" data-s="0"><span class="sbadge">01</span><div><h4>导入书稿锁定开本</h4><p style="font-size:13px;color:#5e616e;">无框编号行直连右侧实时属性栏。</p></div></button>
+        <button class="srow" data-s="1"><span class="sbadge">02</span><div><h4>光学字距与混排校对</h4><p style="font-size:13px;color:#5e616e;">标红孤立行与标点避头尾违规。</p></div></button>
+        <button class="srow" data-s="2"><span class="sbadge">03</span><div><h4>PDF/X-4 分色导出</h4><p style="font-size:13px;color:#5e616e;">嵌入裁切线与子集字体直接上机。</p></div></button>
+      </div>
+      <div class="istage">
+        <div class="iwin">
+          <div class="icanvas">
+            <div class="sheet">
+              <strong id="shTitle">A5 开本画册审校</strong>
+              <img id="shImg" src="/src/assets/images/mozhu_editorial_desk_1797170436994.jpg" alt="样张" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+          <div class="ipanel">
+            <strong>Frame 版心</strong>
+            <div class="pchip" id="pDim">W 148 · H 210</div>
+            <strong>Bleed 出血</strong>
+            <div class="pchip" id="pInk">3mm · 280%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    const dzImg = document.getElementById("dzImg");
+    document.querySelectorAll("[data-bar]").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("[data-bar]").forEach((x) => x.classList.remove("is-active"));
+      b.classList.add("is-active");
+      dzImg.classList.toggle("shift");
+      document.getElementById("bNote").textContent = "已激活：" + b.dataset.bar;
+    }));
+    dzImg.addEventListener("click", () => dzImg.classList.toggle("shift"));
+    document.querySelectorAll("[data-f]").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("[data-f]").forEach((x) => x.classList.remove("is-active"));
+      b.classList.add("is-active");
+      document.getElementById("fNote").textContent = b.dataset.f;
+    }));
+    document.querySelectorAll("[data-r]").forEach((b) => b.addEventListener("click", () => {
+      document.querySelectorAll("[data-r]").forEach((x) => x.classList.remove("is-active"));
+      b.classList.add("is-active");
+      document.getElementById("rNote").textContent = b.dataset.r;
+    }));
+    const ss = [
+      ["A5 开本画册审校", "W 148 · H 210", "3mm · 280%", "/src/assets/images/mozhu_editorial_desk_1797170436994.jpg"],
+      ["中西混排光学字偶", "W 185 · H 260", "3mm · 265%", "/src/assets/images/mozhu_type_workbench_1797170455785.jpg"],
+      ["PDF/X-4 分色出片", "W 210 · H 285", "3mm · 300%", "/src/assets/images/mozhu_print_proofs_1797170438513.jpg"]
+    ];
+    document.querySelectorAll(".srow").forEach((r) => r.addEventListener("click", () => {
+      document.querySelectorAll(".srow").forEach((x) => x.classList.remove("is-active"));
+      r.classList.add("is-active");
+      const d = ss[r.dataset.s];
+      document.getElementById("shTitle").textContent = d[0];
+      document.getElementById("pDim").textContent = d[1];
+      document.getElementById("pInk").textContent = d[2];
+      document.getElementById("shImg").src = d[3];
+    }));
+  </script>
+</body>
+</html>

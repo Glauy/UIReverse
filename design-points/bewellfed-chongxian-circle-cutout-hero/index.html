@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 宠鲜集 · 四分圆弧实拍首屏与旋转印章</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --oat: #F9F2E6;
+      --forest: #004B1A;
+      --lime: #C4FF88;
+      --ink: #0F3518;
+      --muted: #526755;
+      --font-serif: "Noto Serif SC", "Songti SC", Georgia, serif;
+      --font-sans: "PingFang SC", -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--oat);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      overflow-x: hidden;
+    }
+    .header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 18px clamp(20px, 4vw, 48px);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-left {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--forest);
+    }
+    .logo-center {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--forest);
+    }
+    .logo-badge {
+      background: var(--lime);
+      border: 1px solid var(--forest);
+      padding: 3px 7px;
+      border-radius: 6px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .head-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 16px;
+    }
+    .head-addr {
+      text-align: right;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .btn-forest {
+      background: var(--forest);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hero-grid {
+      position: relative;
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      align-items: center;
+      min-height: 540px;
+      padding-left: clamp(20px, 4vw, 48px);
+      gap: 24px;
+    }
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 75, 26, 0.16);
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-size: 12px;
+      color: var(--forest);
+      margin-bottom: 20px;
+    }
+    .hero-h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(38px, 4.8vw, 68px);
+      font-weight: 500;
+      line-height: 1.12;
+      color: var(--forest);
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+    .hero-h1 .em-word {
+      font-weight: 600;
+      color: #0E6B2D;
+      border-bottom: 3px solid var(--lime);
+    }
+    .hero-desc {
+      max-width: 38ch;
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+    .btn-lime {
+      background: var(--lime);
+      color: var(--forest);
+      border: 1px solid var(--forest);
+      border-radius: 6px;
+      padding: 12px 28px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn-lime:hover {
+      background: #B3FA6E;
+      transform: translateY(-1px);
+    }
+    .trust-trio {
+      margin-top: 34px;
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--forest);
+      font-weight: 500;
+    }
+    /* Signature giant semicircular right photo stage */
+    .circle-stage {
+      position: relative;
+      height: 520px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    .semicircle-mask {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px 0 0 9999px;
+      overflow: hidden;
+      background: #1B291E;
+      box-shadow: -8px 0 32px rgba(0, 75, 26, 0.08);
+    }
+    .semicircle-mask img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .seal-stamp {
+      position: absolute;
+      left: 34%;
+      top: 52%;
+      transform: translate(-50%, -50%);
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: var(--forest);
+      color: var(--oat);
+      border: 2px solid var(--lime);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+      transition: transform 0.25s;
+    }
+    .seal-stamp:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+    .seal-ring {
+      position: absolute;
+      inset: 4px;
+      animation: spinSeal 18s linear infinite;
+    }
+    .seal-center {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .seal-tooltip {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--forest);
+      font-weight: 500;
+      min-height: 18px;
+    }
+    @keyframes spinSeal {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @media (max-width: 900px) {
+      .nav-left, .head-addr { display: none; }
+      .header { grid-template-columns: auto 1fr; }
+      .hero-grid { grid-template-columns: 1fr; padding-right: clamp(20px, 4vw, 48px); }
+      .circle-stage { height: 340px; }
+      .semicircle-mask { border-radius: 9999px; }
+      .seal-stamp { left: 50%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .seal-ring { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav-left" aria-label="导航">
+      <span>每周鲜食单</span>
+      <span>厨房溯源</span>
+      <span>如何喂养</span>
+      <span>联系营养师</span>
+    </nav>
+    <div class="logo-center">
+      <span class="logo-badge">鲜</span>
+      <span>宠鲜集</span>
+    </div>
+    <div class="head-right">
+      <div class="head-addr">上海市徐汇区桂林路 120 号<br />人食级低温鲜食厨房</div>
+      <button type="button" class="btn-forest" id="nextMealBtn">切换灶台实拍</button>
+    </div>
+  </header>
+
+  <section class="hero-grid">
+    <div>
+      <div class="eyebrow-pill">• 宠物营养师联合配方 •</div>
+      <h1 class="hero-h1">真材鲜食，<br />看得见的<span class="em-word">活力</span></h1>
+      <p class="hero-desc">当日凌晨采购人食级三文鱼、南瓜与鸡胸低温慢蒸锁水，冷链直达家门，告别膨化干粮的诱食剂与防腐剂。</p>
+      <button type="button" class="btn-lime" id="ctaBtn">挑选本周鲜食配方</button>
+      <p class="seal-tooltip" id="statusTip"></p>
+
+      <div class="trust-trio">
+        <div class="trust-item">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c-4-3-7-6.5-7-10a7 7 0 0 1 14 0c0 3.5-3 7-7 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+          <span>人食级整块鲜肉</span>
+        </div>
+        <div class="trust-item">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <span>零诱食剂零防腐</span>
+        </div>
+        <div class="trust-item">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16h16v2a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-2z"/><path d="M6 12a6 6 0 0 1 12 0"/></svg>
+          <span>营养主厨当日现蒸</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="circle-stage">
+      <div class="semicircle-mask">
+        <img id="heroPrepImg" src="/src/assets/images/chongxian_hero_prep_1797079124342.jpg" alt="宠鲜集营养厨房新鲜切配三文鱼与南瓜现场" referrerpolicy="no-referrer" />
+      </div>
+      <button type="button" class="seal-stamp" id="sealBtn" aria-label="查看零添加检测承诺">
+        <svg class="seal-ring" viewBox="0 0 100 100" aria-hidden="true">
+          <defs><path id="circleText" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
+          <text fill="#C4FF88" font-size="8.2" letter-spacing="2.2">
+            <textPath href="#circleText">• 零诱食剂 • 零卡拉胶 • 零防腐剂 </textPath>
+          </text>
+        </svg>
+        <span class="seal-center">零添加</span>
+      </button>
+    </div>
+  </section>
+
+  <script>
+    const SHOTS = [
+      '/src/assets/images/chongxian_hero_prep_1797079124342.jpg',
+      '/src/assets/images/chongxian_salmon_bowl_1797079125248.jpg',
+      '/src/assets/images/chongxian_duck_bowl_1797079171288.jpg'
+    ];
+    let si = 0;
+    document.getElementById('nextMealBtn').addEventListener('click', () => {
+      si = (si + 1) % SHOTS.length;
+      document.getElementById('heroPrepImg').src = SHOTS[si];
+    });
+    document.getElementById('sealBtn').addEventListener('click', () => {
+      document.getElementById('statusTip').textContent = '✓ 每批次附华测第三方零黄曲霉毒素与钙磷比检疫报告（批号 CX-2026-W18）。';
+    });
+    document.getElementById('ctaBtn').addEventListener('click', () => {
+      document.getElementById('statusTip').textContent = '✓ 已定位本周 4 款热卖鲜食碗与低敏处方食谱。';
+    });
+  </script>
+</body>
+</html>

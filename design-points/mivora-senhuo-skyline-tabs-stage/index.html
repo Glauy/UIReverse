@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 森活循环 · 三峰高耸摄影拱阵与虚线图标场景台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #fff; color: #212121; font-family: "Instrument Sans", "Noto Sans SC", system-ui, sans-serif; overflow-x: clip; }
+    .top { max-width: 1180px; margin: 0 auto; padding: 48px 24px 56px; text-align: center; }
+    .pill-eye { display: inline-block; padding: 4px 13px; border-radius: 999px; border: 1px solid rgba(33,33,33,0.16); font-size: 11px; letter-spacing: 0.12em; color: #767676; margin-bottom: 12px; }
+    .arch { margin-top: 34px; display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 20px; align-items: flex-end; }
+    .card { border-radius: 20px; overflow: hidden; }
+    .card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .side { height: 230px; } .center { height: 300px; }
+    .round-sec { background: #f5f5f5; border-top-left-radius: 50px; border-top-right-radius: 50px; padding: 56px 24px; }
+    .inner { max-width: 1180px; margin: 0 auto; }
+    .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 28px 0 24px; }
+    .tab { background: transparent; border: 1px dashed rgba(33,33,33,0.18); border-radius: 12px; padding: 11px 12px; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 10px; color: #767676; }
+    .tab.is-active { background: #fff; color: #212121; border: 1px dashed #212121; }
+    .ibox { width: 32px; height: 32px; border-radius: 7px; background: rgba(33,33,33,0.06); display: grid; place-items: center; flex-shrink: 0; color: #212121; }
+    .panel { background: #fff; border-radius: 22px; padding: 24px; display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 28px; align-items: center; }
+    .panel img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; display: block; }
+    @media (max-width: 820px) { .arch, .tabs, .panel { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <section class="top">
+    <div style="margin-bottom:8px;color:#767676;">☀</div>
+    <span class="pill-eye">DRIVING CHANGE</span>
+    <h2 style="font-size:clamp(1.6rem,3vw,2.3rem);font-weight:500;">把临时展亭生命跨度<span style="color:#767676;">从 5 天展期</span>延展至<span style="color:#767676;">十年巡回循环</span></h2>
+    <div class="arch">
+      <div class="card side"><img src="/src/assets/images/senhuo_bamboo_joinery_1797170438712.jpg" alt="榫卯" referrerpolicy="no-referrer" /></div>
+      <div class="card center"><img src="/src/assets/images/senhuo_pavilion_hero_1797170438316.jpg" alt="主题馆" referrerpolicy="no-referrer" /></div>
+      <div class="card side"><img src="/src/assets/images/senhuo_modular_crates_1797170439907.jpg" alt="箱组" referrerpolicy="no-referrer" /></div>
+    </div>
+  </section>
+
+  <section class="round-sec">
+    <div class="inner">
+      <span class="pill-eye">SCENARIOS WE BUILD</span>
+      <h2 style="font-size:26px;font-weight:500;">50px 顶圆角<span style="color:#767676;">虚线框</span>场景切换台</h2>
+      <div class="tabs">
+        <button class="tab is-active" data-i="0"><span class="ibox">▣</span><span>艺术双年展</span></button>
+        <button class="tab" data-i="1"><span class="ibox">△</span><span>户外音乐节</span></button>
+        <button class="tab" data-i="2"><span class="ibox">◈</span><span>品牌快闪店</span></button>
+        <button class="tab" data-i="3"><span class="ibox">⬡</span><span>新能源车馆</span></button>
+        <button class="tab" data-i="4"><span class="ibox">◎</span><span>高校毕业展</span></button>
+      </div>
+      <div class="panel">
+        <img id="pImg" src="/src/assets/images/senhuo_exhibition_crew_1797170453348.jpg" alt="场景图" referrerpolicy="no-referrer" />
+        <div>
+          <h3 id="pTit" style="font-size:22px;font-weight:500;margin-bottom:10px;">艺术双年展与美术馆临展墙体</h3>
+          <p id="pDesc" style="font-size:14px;color:#767676;line-height:1.6;">标准 1200mm 生物基声学展墙进馆即可挂画，撤展当夜打入航空铝箱转运下一城市。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    const data = [
+      ["艺术双年展与美术馆临展墙体", "标准 1200mm 生物基声学展墙进馆即可挂画，撤展当夜打入航空铝箱转运下一城市。", "/src/assets/images/senhuo_exhibition_crew_1797170453348.jpg"],
+      ["户外音乐节免基础天棚", "自锁水配重配炭化竹铝拱架，零草皮破坏且抗 8 级阵风。", "/src/assets/images/senhuo_festival_stage_1797170455366.jpg"],
+      ["商场闭店 4 小时无尘快闪店", "夜间无锯末无气味拼装，展后原位分拆回收复用。", "/src/assets/images/senhuo_pavilion_hero_1797170438316.jpg"],
+      ["新能源巡展大跨距铝桁车馆", "9m 无柱悬挑配 B1 级吸音板，全巡回十城共用骨架构件。", "/src/assets/images/senhuo_bamboo_joinery_1797170438712.jpg"],
+      ["高校设计院年度毕业展共享台", "单件 11kg 内，学生亲手组装，学年结束叠箱入仓。", "/src/assets/images/senhuo_modular_crates_1797170439907.jpg"]
+    ];
+    document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => {
+      document.querySelectorAll(".tab").forEach((x) => x.classList.remove("is-active"));
+      t.classList.add("is-active");
+      const d = data[t.dataset.i];
+      document.getElementById("pTit").textContent = d[0];
+      document.getElementById("pDesc").textContent = d[1];
+      document.getElementById("pImg").src = d[2];
+    }));
+  </script>
+</body>
+</html>

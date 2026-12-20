@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YINGJIE 映界 2026 — 上海西岸独立电影与空间视听双年展官方票务</title>
+  <meta name="description" content="2026年12月19日至27日于上海西岸油罐与M50同步开启：18部华语与亚洲实验电影首映、35mm胶片放映、全景穹顶声画演出官方排片及在线选票。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S0 Seamless Minimal Top Navigation -->
+  <header class="site-header" id="top">
+    <a href="#top" class="brand-lockup" aria-label="YINGJIE 映界首页">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <polygon points="12,2 21,7 21,17 12,22 3,17 3,7"></polygon>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+      <span>YINGJIE<sup>+</sup></span>
+    </a>
+
+    <nav class="main-nav" aria-label="主导航">
+      <a href="#top" class="is-active" data-i18n="nav_home">首页</a>
+      <a href="#program" data-i18n="nav_program">片单</a>
+      <a href="#passes" data-i18n="nav_passes">通票</a>
+      <a href="#venues" data-i18n="nav_venues">映厅</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="lang-btn" id="langToggle" aria-label="Switch Language">EN / 中</button>
+      <button type="button" class="header-marquee-cta" id="openBagHeaderBtn" aria-label="打开选票购票袋">
+        <span class="cta-dot" aria-hidden="true"></span>
+        <span data-i18n="header_cta">选票购票</span>
+        <span class="cta-chev" aria-hidden="true">&raquo;</span>
+        <span class="bag-count-inline" id="headerBagCount">1</span>
+      </button>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="打开菜单" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <line x1="4" y1="8" x2="20" y2="8"></line>
+          <line x1="4" y1="15" x2="20" y2="15"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="移动端导航">
+    <a href="#top" data-i18n="nav_home">首页</a>
+    <a href="#program" data-i18n="nav_program">片单</a>
+    <a href="#passes" data-i18n="nav_passes">通票</a>
+    <a href="#venues" data-i18n="nav_venues">映厅</a>
+  </nav>
+
+  <main>
+    <!-- S1 Hero Stage: True GPU Fluid Pointer-Reveal Layer + Serene Upper Void + Lower Reel/Editorial Deck + Edge Wordmark -->
+    <section class="hero-stage" id="heroStage">
+      <canvas class="hero-fluid-canvas" id="heroFluidCanvas" data-fluid-reveal aria-hidden="true"></canvas>
+
+      <div class="hero-deck">
+        <div class="hero-left-col" data-parallax="-0.06">
+          <button type="button" class="reel-frame" id="openTrailerBtn" aria-label="观看 2026 映界双年展先导片">
+            <img src="/src/assets/images/yingjie_projection_reel_1797549807760.jpg" alt="35mm胶片放映机房与放映师校准镜头" referrerpolicy="no-referrer" onerror="this.style.opacity='0.3'" />
+            <span class="reel-center-play">
+              <svg viewBox="0 0 20 20" width="14" height="14" fill="currentColor" aria-hidden="true">
+                <polygon points="5,3 17,10 5,17"></polygon>
+              </svg>
+              <span data-i18n="hero_play">播放先导片</span>
+            </span>
+          </button>
+
+          <div class="hero-meta-lines">
+            <span><span data-i18n="hero_city">上海西岸 · M50</span> &middot; <span data-i18n="hero_clock_label">北京时间</span> <strong id="cstClock">15:40 CST</strong></span>
+            <span data-i18n="hero_dates">第 07 届冬季展映 2026.12.19 &mdash; 12.27</span>
+          </div>
+        </div>
+
+        <div class="hero-right-col" data-parallax="-0.04">
+          <h1 class="hero-brief" data-i18n="hero_brief">35mm 胶片首映 + 穹顶声画现场<br />上海西岸官方选片与票务</h1>
+          <a href="#program" class="hero-inline-link" data-i18n="hero_link">浏览 18 部官方片单 &amp; 选座 &rarr;</a>
+          <span class="hero-fluid-whisper" id="heroFluidWhisper" data-i18n="hero_fluid_hint">在黑色暗幕上划动指针，透视 35mm 胶片潜影</span>
+        </div>
+      </div>
+
+      <div class="hero-wordmark-band" aria-hidden="true" data-parallax="0.08">
+        <div class="hero-edge-wordmark">YINGJIE<sup>+26</sup></div>
+      </div>
+    </section>
+
+    <!-- S2 Sculpted Chrome Aperture Crest + Scroll-Scrubbed Word Illumination -->
+    <section class="manifesto-stage" id="manifesto">
+      <div class="manifesto-inner">
+        <div class="chrome-crest-wrap" id="chromeCrest" aria-hidden="true">
+          <svg class="chrome-crest-svg" viewBox="0 0 260 260" fill="none">
+            <defs>
+              <linearGradient id="chromeMetalA" x1="20" y1="15" x2="235" y2="245" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="18%" stop-color="#8b8e96" />
+                <stop offset="38%" stop-color="#17181c" />
+                <stop offset="56%" stop-color="#f3f4f6" />
+                <stop offset="76%" stop-color="#2b2d34" />
+                <stop offset="100%" stop-color="#c4c7cf" />
+              </linearGradient>
+              <linearGradient id="chromeMetalB" x1="220" y1="30" x2="40" y2="230" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#e4e4e7" />
+                <stop offset="42%" stop-color="#1c1d22" />
+                <stop offset="68%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#52525b" />
+              </linearGradient>
+              <radialGradient id="chromeRimGlow" cx="50%" cy="46%" r="52%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.32" />
+                <stop offset="68%" stop-color="#3f3f46" stop-opacity="0.18" />
+                <stop offset="100%" stop-color="#09090b" stop-opacity="0" />
+              </radialGradient>
+              <filter id="chromeSoftShadow" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#000000" flood-opacity="0.72" />
+              </filter>
+            </defs>
+
+            <circle cx="130" cy="130" r="118" fill="url(#chromeRimGlow)" />
+
+            <g filter="url(#chromeSoftShadow)">
+              <!-- Upper Bevel Prism Block -->
+              <path
+                d="M130 26 L216 74 C222 77 222 86 216 90 L164 118 C154 123 144 118 138 110 L116 82 L82 101 L156 144 L132 158 L46 110 C38 105 38 93 46 88 L118 26 C122 23 126 23 130 26 Z"
+                fill="url(#chromeMetalA)"
+                stroke="#ffffff"
+                stroke-opacity="0.55"
+                stroke-width="1.4"
+              />
+              <!-- Lower Bevel Prism Block -->
+              <path
+                d="M130 234 L44 186 C38 183 38 174 44 170 L96 142 C106 137 116 142 122 150 L144 178 L178 159 L104 116 L128 102 L214 150 C222 155 222 167 214 172 L142 234 C138 237 134 237 130 234 Z"
+                fill="url(#chromeMetalB)"
+                stroke="#f4f4f5"
+                stroke-opacity="0.5"
+                stroke-width="1.4"
+              />
+              <!-- Specular Inner Channel Line -->
+              <path d="M98 76 L178 122 M82 138 L162 184" stroke="#ffffff" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+
+        <p class="manifesto-statement" id="manifestoStatement">
+          <span class="scrub-seg" data-i18n="ms_1">我们是一座</span><span class="scrub-seg" data-i18n="ms_2">在冬夜向城市敞开的</span><span class="scrub-seg" data-i18n="ms_3">独立电影与</span><span class="scrub-seg" data-i18n="ms_4">空间声场院线，</span><span class="scrub-seg" data-i18n="ms_5">把 35 毫米原版胶片、</span><span class="scrub-seg" data-i18n="ms_6">穹顶全向声波、</span><span class="scrub-seg" data-i18n="ms_7">导演长谈与五座沿江映厅</span><span class="scrub-seg" data-i18n="ms_8">交还给专注凝视银幕的</span><span class="scrub-seg" data-i18n="ms_9">每一位入席观众。</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- S3 Infinite Seamless Tiled Panoramic Drag + Parallax Film Cloud -->
+    <section class="parallax-cloud-stage" id="cloudStage" aria-label="本届影展全景可拖拽氛围剧照云">
+      <div class="cloud-infinite-canvas" id="cloudInfiniteCanvas" data-draggable></div>
+
+      <div class="cloud-center-core" data-parallax="-0.04">
+        <h2 class="cloud-display">
+          <span id="cloudTypeText">胶片入匣，声场破界。</span><span class="cloud-caret" aria-hidden="true">|</span>
+        </h2>
+        <p class="cloud-hint" data-i18n="cloud_hint">按住任意区域自由拖拽全景拼贴 · 轻点剧照直达场次选座</p>
+      </div>
+    </section>
+
+    <!-- S4 Selected Program: Asymmetric 18+ Numeral + Borderless Clean Plates (Hover Reveal) -->
+    <section class="program-stage" id="program">
+      <div class="program-header">
+        <div class="program-header-left">
+          <span class="micro-label" data-i18n="prog_eyebrow">OFFICIAL SELECTION</span>
+        </div>
+
+        <div class="program-header-right">
+          <div class="stat-lockup" data-reveal>
+            <span class="stat-prefix" data-i18n="prog_prefix">入围</span>
+            <span class="stat-numeral">18+</span>
+            <p class="stat-summary" data-i18n="prog_summary">
+              覆盖华语长片世界首映、35mm 经典拷贝修复、西岸油罐穹顶声画委托及冬夜实验短片集。
+            </p>
+          </div>
+
+          <div class="program-filters" role="group" aria-label="单元筛选">
+            <button type="button" class="filter-link is-active" data-filter="all" data-i18n="f_all">全部 18 部</button>
+            <button type="button" class="filter-link" data-filter="35mm" data-i18n="f_35mm">35mm 胶片</button>
+            <button type="button" class="filter-link" data-filter="dome" data-i18n="f_dome">穹顶声画</button>
+            <button type="button" class="filter-link" data-filter="coastal" data-i18n="f_coastal">海岸竞赛</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="program-gallery">
+        <article class="program-plate" data-cat="35mm" data-film="rain-alley" data-reveal tabindex="0">
+          <div class="plate-media">
+            <img src="/src/assets/images/yingjie_crimson_still_1797549810224.jpg" alt="《红霓虹巷》导演映后特别首映" referrerpolicy="no-referrer" />
+            <div class="plate-hover-veil">
+              <span class="plate-hover-slot">12.19 19:30 &middot; 油罐 5 号厅 &middot; 选座 &rarr;</span>
+            </div>
+          </div>
+          <div class="plate-subrow">
+            <span class="plate-title">《红霓虹巷》开幕夜 35mm 首映</span>
+            <span class="plate-format">35MM KODAK 500T &middot; ¥120</span>
+          </div>
+        </article>
+
+        <article class="program-plate" data-cat="coastal" data-film="cobalt-stairs" data-reveal tabindex="0">
+          <div class="plate-media">
+            <img src="/src/assets/images/yingjie_cobalt_still_1797549827854.jpg" alt="《白岸阶梯》海风建筑竞赛单元" referrerpolicy="no-referrer" />
+            <div class="plate-hover-veil">
+              <span class="plate-hover-slot">12.21 15:00 &middot; M50 暗房剧场 &middot; 选座 &rarr;</span>
+            </div>
+          </div>
+          <div class="plate-subrow">
+            <span class="plate-title">《白岸阶梯》建筑影像竞赛</span>
+            <span class="plate-format">4K DCP &middot; ¥95</span>
+          </div>
+        </article>
+
+        <article class="program-plate is-wide" data-cat="dome" data-film="tank-dome" data-reveal tabindex="0">
+          <div class="plate-media">
+            <img src="/src/assets/images/yingjie_tank_hall_1797549809519.jpg" alt="西岸油罐穹顶 8.1 实时声画专场" referrerpolicy="no-referrer" />
+            <div class="plate-hover-veil">
+              <span class="plate-hover-slot">12.25 21:00 &middot; 西岸油罐艺术中心 8.1 全景声场 &middot; 选座 &rarr;</span>
+            </div>
+          </div>
+          <div class="plate-subrow">
+            <span class="plate-title">《声场沉降》西岸油罐穹顶跨夜声画现场</span>
+            <span class="plate-format">SPATIAL AV LIVE &middot; ¥160</span>
+          </div>
+        </article>
+
+        <article class="program-plate" data-cat="35mm" data-film="booth-chronicle" data-reveal tabindex="0">
+          <div class="plate-media">
+            <img src="/src/assets/images/yingjie_projection_reel_1797549807760.jpg" alt="《片孔纪事》放映师双机交接实录" referrerpolicy="no-referrer" />
+            <div class="plate-hover-veil">
+              <span class="plate-hover-slot">12.22 19:00 &middot; 外滩胶片资料馆 &middot; 选座 &rarr;</span>
+            </div>
+          </div>
+          <div class="plate-subrow">
+            <span class="plate-title">《片孔纪事》胶片修复与放映室观察</span>
+            <span class="plate-format">35MM ARCHIVE &middot; ¥110</span>
+          </div>
+        </article>
+
+        <article class="program-plate" data-cat="dome" data-film="catwalk-beam" data-reveal tabindex="0">
+          <div class="plate-media">
+            <img src="/src/assets/images/yingjie_monochrome_auditorium_1797549810198.jpg" alt="《银盐切光》闭幕无声电影现场配乐" referrerpolicy="no-referrer" />
+            <div class="plate-hover-veil">
+              <span class="plate-hover-slot">12.27 20:00 &middot; 民生码头声场厅 &middot; 选座 &rarr;</span>
+            </div>
+          </div>
+          <div class="plate-subrow">
+            <span class="plate-title">《银盐切光》闭幕无声影像现场配乐</span>
+            <span class="plate-format">16MM + LIVE SCORE &middot; ¥140</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- S5 Seamless Monumental Marquee Band -->
+    <div class="marquee-band" aria-label="影展核心亮点循环条">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item">35MM PREMIERES</span>
+          <svg class="marquee-mark" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <line x1="12" y1="2" x2="12" y2="22" /><line x1="2" y1="12" x2="22" y2="12" /><circle cx="12" cy="12" r="5" />
+          </svg>
+          <span class="marquee-item">西岸油罐穹顶声画</span>
+          <svg class="marquee-mark" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <line x1="12" y1="2" x2="12" y2="22" /><line x1="2" y1="12" x2="22" y2="12" /><circle cx="12" cy="12" r="5" />
+          </svg>
+          <span class="marquee-item">EDITION 07 SHANGHAI</span>
+          <svg class="marquee-mark" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <line x1="12" y1="2" x2="12" y2="22" /><line x1="2" y1="12" x2="22" y2="12" /><circle cx="12" cy="12" r="5" />
+          </svg>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item">35MM PREMIERES</span>
+          <svg class="marquee-mark" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <line x1="12" y1="2" x2="12" y2="22" /><line x1="2" y1="12" x2="22" y2="12" /><circle cx="12" cy="12" r="5" />
+          </svg>
+          <span class="marquee-item">西岸油罐穹顶声画</span>
+          <svg class="marquee-mark" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <line x1="12" y1="2" x2="12" y2="22" /><line x1="2" y1="12" x2="22" y2="12" /><circle cx="12" cy="12" r="5" />
+          </svg>
+          <span class="marquee-item">EDITION 07 SHANGHAI</span>
+          <svg class="marquee-mark" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <line x1="12" y1="2" x2="12" y2="22" /><line x1="2" y1="12" x2="22" y2="12" /><circle cx="12" cy="12" r="5" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- S6 Cumulative Shared-Parent Sticky Pass Ledger (01 -> 02 -> 03 -> 04 Deck Stacking) -->
+    <section class="passes-stage" id="passes">
+      <div class="sticky-ledger-head">
+        <span>PASSES</span>
+        <span>INCLUSIONS</span>
+        <span></span>
+      </div>
+
+      <div class="passes-stack" id="passesStack">
+        <!-- 01 -->
+        <article class="pass-sticky-row" style="z-index: 1;">
+          <div class="pass-col-left">
+            <h3 class="pass-title" data-i18n="p1_title">单日观影通票</h3>
+            <div class="pass-flat-tags">
+              <span>任选 1 日</span>
+              <span>最多 3 场</span>
+              <span>支持转赠</span>
+            </div>
+          </div>
+
+          <div class="pass-col-mid">
+            <p class="pass-summary" data-i18n="p1_desc">适合周末单日深度观影：自由预约 12.19 至 12.27 任选一天的常规展映场次。</p>
+            <ul class="pass-perks">
+              <li>五座展映厅当日任选 3 场常规胶片/DCP 划座</li>
+              <li>赠送第 07 届双年展油墨折页排片手册</li>
+              <li>支持开场前 24 小时免费转赠电子码</li>
+            </ul>
+            <button type="button" class="pass-white-cta" data-add-pass="day-pass" data-label="单日观影通票" data-price="180">
+              ¥180 起 &middot; 加入购票袋
+            </button>
+          </div>
+
+          <div class="pass-tall-stills">
+            <img src="/src/assets/images/yingjie_crimson_still_1797549810224.jpg" alt="单日通票红霓虹巷剧照" referrerpolicy="no-referrer" />
+            <img src="/src/assets/images/yingjie_cobalt_still_1797549827854.jpg" alt="单日通票白岸阶梯剧照" referrerpolicy="no-referrer" />
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="pass-sticky-row" style="z-index: 2;">
+          <div class="pass-col-left">
+            <h3 class="pass-title" data-i18n="p2_title">三日全展通行证</h3>
+            <div class="pass-flat-tags">
+              <span>含油罐声画场</span>
+              <span>优先 15 分钟入场</span>
+              <span>限售 400 席</span>
+            </div>
+          </div>
+
+          <div class="pass-col-mid">
+            <p class="pass-summary" data-i18n="p2_desc">面向资深影迷与声音艺术爱好者，打通长片首映与西岸油罐穹顶夜场演出的主力通行证。</p>
+            <ul class="pass-perks">
+              <li>连续或分散 3 日共预约 9 场展映与演出</li>
+              <li>包含 1 场西岸油罐 8.1 声场特别现场席位</li>
+              <li>实名编号丝网挂绳证件 + 实体编码纪念票根</li>
+            </ul>
+            <button type="button" class="pass-white-cta" data-add-pass="three-day-pass" data-label="三日全展通行证" data-price="460">
+              ¥460 起 &middot; 加入购票袋
+            </button>
+          </div>
+
+          <div class="pass-tall-stills">
+            <img src="/src/assets/images/yingjie_tank_hall_1797549809519.jpg" alt="西岸油罐穹顶内景" referrerpolicy="no-referrer" />
+            <img src="/src/assets/images/yingjie_projection_reel_1797549807760.jpg" alt="35mm 放映室实景" referrerpolicy="no-referrer" />
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="pass-sticky-row" style="z-index: 3;">
+          <div class="pass-col-left">
+            <h3 class="pass-title" data-i18n="p3_title">开幕夜 35mm 专享</h3>
+            <div class="pass-flat-tags">
+              <span>12.19 开幕夜</span>
+              <span>含导演 Q&amp;A</span>
+              <span>余 19 席</span>
+            </div>
+          </div>
+
+          <div class="pass-col-mid">
+            <p class="pass-summary" data-i18n="p3_desc">包含 12 月 19 日开幕式与全球首映礼黄金视线中区座席，映后设 45 分钟主创长谈。</p>
+            <ul class="pass-perks">
+              <li>《红霓虹巷》35mm 拷贝开幕首映中央第 4&ndash;6 排</li>
+              <li>展映期间 12 场常规胶片单元任意加选</li>
+              <li>附赠官方限量 35mm 实片切片金属书签盒</li>
+            </ul>
+            <button type="button" class="pass-white-cta" data-add-pass="opening-vip" data-label="开幕夜 + 35mm 专享席" data-price="680">
+              ¥680 起 &middot; 加入购票袋
+            </button>
+          </div>
+
+          <div class="pass-tall-stills">
+            <img src="/src/assets/images/yingjie_projection_reel_1797549807760.jpg" alt="35mm 胶片放映" referrerpolicy="no-referrer" />
+            <img src="/src/assets/images/yingjie_monochrome_auditorium_1797549810198.jpg" alt="开幕映厅视角" referrerpolicy="no-referrer" />
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="pass-sticky-row is-last" style="z-index: 4;">
+          <div class="pass-col-left">
+            <h3 class="pass-title" data-i18n="p4_title">双人同行 &amp; 学生票</h3>
+            <div class="pass-flat-tags">
+              <span>同场连座</span>
+              <span>高校社团</span>
+              <span>2026 冬季</span>
+            </div>
+          </div>
+
+          <div class="pass-col-mid">
+            <p class="pass-summary" data-i18n="p4_desc">鼓励结伴看片与高校电影社团组队入场，双人同笔订单自动锁定相邻连座并享九折立减。</p>
+            <ul class="pass-perks">
+              <li>包含两张同场次展映门票及 1 场建筑影像对谈</li>
+              <li>支持微信 / 支付宝直接开具电子报销凭证</li>
+              <li>凭全日制学生证核验享夜场无障碍换票</li>
+            </ul>
+            <button type="button" class="pass-white-cta" data-add-pass="duo-pass" data-label="双人同行联票" data-price="290">
+              ¥290 起 &middot; 加入购票袋
+            </button>
+          </div>
+
+          <div class="pass-tall-stills">
+            <img src="/src/assets/images/yingjie_cobalt_still_1797549827854.jpg" alt="建筑竞赛双人看片推荐" referrerpolicy="no-referrer" />
+            <img src="/src/assets/images/yingjie_tank_hall_1797549809519.jpg" alt="西岸穹顶剧场连座" referrerpolicy="no-referrer" />
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- S7 Monochrome Venues Roster + Split Flanks + Barcode Stub Colophon -->
+    <section class="venues-stage" id="venues">
+      <div class="venues-backdrop" aria-hidden="true">
+        <img src="/src/assets/images/yingjie_monochrome_auditorium_1797549810198.jpg" alt="上海展映影厅黑白建筑阶梯" referrerpolicy="no-referrer" />
+      </div>
+
+      <div class="venues-inner">
+        <div class="venues-top-lead">
+          <span class="venues-brand-tag">YINGJIE<sup>+</sup></span>
+          <p class="venues-lead-text" data-i18n="venues_lead">
+            五座沿江艺术剧场与胶片放映厅同步联网排片，实时更新余票与声场参数。
+          </p>
+        </div>
+
+        <div class="venues-split-stage">
+          <div class="flank-numeral" data-parallax="-0.08" aria-hidden="true">
+            <span>第 07</span>
+            <span>届</span>
+          </div>
+
+          <div class="venue-center-list">
+            <ul class="venue-list">
+              <li><button type="button" class="venue-btn is-active" data-venue="tank5">西岸油罐 5 号厅 &middot; Tank Hall 05</button></li>
+              <li><button type="button" class="venue-btn" data-venue="m50">M50 暗房当代剧场 &middot; M50 Darkroom</button></li>
+              <li><button type="button" class="venue-btn" data-venue="bund">外滩胶片资料馆 &middot; Bund 35mm Archive</button></li>
+              <li><button type="button" class="venue-btn" data-venue="minsheng">民生码头声场厅 &middot; Minsheng Audio</button></li>
+              <li><button type="button" class="venue-btn" data-venue="westbund">龙美术馆阶梯影室 &middot; West Bund Room</button></li>
+              <li><button type="button" class="venue-btn" data-venue="rockbund">洛克外滩 16mm 放映室 &middot; Rockbund</button></li>
+              <li><button type="button" class="venue-btn" data-venue="psa">当代艺术馆报告厅 &middot; PSA Theater</button></li>
+            </ul>
+            <p class="venue-live-caption" id="venueReadout" aria-live="polite">
+              油罐 5 号厅 &middot; 240 席 / 8.1 穹顶声场 + 双机 4K 激光 &middot; 12.19 余票 19 席
+            </p>
+          </div>
+
+          <div class="flank-numeral is-right" data-parallax="0.08" aria-hidden="true">
+            <span>2026</span>
+            <span>上 海</span>
+          </div>
+        </div>
+
+        <div class="ticket-stub-colophon">
+          <div class="colophon-cell">
+            <strong>©®07</strong>
+            <span>OFFICIAL SELECTION</span>
+            <span>SHANGHAI EDITION</span>
+          </div>
+          <div class="colophon-divider" aria-hidden="true"></div>
+          <svg width="96" height="34" viewBox="0 0 96 34" fill="currentColor" aria-hidden="true">
+            <rect x="0" y="2" width="3" height="30" /><rect x="5" y="2" width="1" height="30" />
+            <rect x="8" y="2" width="4" height="30" /><rect x="14" y="2" width="2" height="30" />
+            <rect x="18" y="2" width="5" height="30" /><rect x="26" y="2" width="1" height="30" />
+            <rect x="30" y="2" width="3" height="30" /><rect x="35" y="2" width="4" height="30" />
+            <rect x="42" y="2" width="2" height="30" /><rect x="46" y="2" width="6" height="30" />
+            <rect x="55" y="2" width="1" height="30" /><rect x="58" y="2" width="3" height="30" />
+            <rect x="64" y="2" width="2" height="30" /><rect x="69" y="2" width="5" height="30" />
+            <rect x="76" y="2" width="2" height="30" /><rect x="81" y="2" width="4" height="30" />
+            <rect x="88" y="2" width="2" height="30" /><rect x="92" y="2" width="4" height="30" />
+          </svg>
+          <div class="colophon-divider" aria-hidden="true"></div>
+          <div class="colophon-cell is-globe">
+            <svg width="36" height="22" viewBox="0 0 36 22" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+              <ellipse cx="18" cy="11" rx="16" ry="9" />
+              <ellipse cx="18" cy="11" rx="7" ry="9" />
+              <line x1="2" y1="11" x2="34" y2="11" />
+            </svg>
+            <span>DECEMBER &mdash; 2026</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8 Monumental Staggered Closing CTA -->
+    <section class="closing-cta-stage">
+      <div class="stagger-row" data-reveal>
+        <p class="stagger-word" data-i18n="close_1">立即</p>
+        <button type="button" class="closing-reel-btn" id="openBagClosingBtn" aria-label="打开购票结算抽屉">
+          <img src="/src/assets/images/yingjie_tank_hall_1797549809519.jpg" alt="点击打开购票出票窗" referrerpolicy="no-referrer" />
+        </button>
+      </div>
+      <div class="stagger-row is-second" data-reveal>
+        <p class="stagger-word" data-i18n="close_2">入席</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <span class="footer-brand">YINGJIE 映界 2026</span>
+        <p class="footer-desc" data-i18n="footer_desc">
+          第 07 届上海西岸独立电影与空间视听双年展官方售票平台 &middot; 2026 年 12 月 19 日 &mdash; 27 日
+        </p>
+      </div>
+      <div>
+        <span class="footer-label">NAVIGATION</span>
+        <div class="footer-links">
+          <a href="#top">首页</a>
+          <a href="#program">18 部官方片单</a>
+          <a href="#passes">通票与票档说明</a>
+          <a href="#venues">沿江合作映厅</a>
+        </div>
+      </div>
+      <div>
+        <span class="footer-label">BOX OFFICE</span>
+        <div class="footer-links">
+          <span>tickets@yingjie-biennale.cn</span>
+          <span>上海市徐汇区龙腾大道 2380 号油罐中心</span>
+          <span>每日售票核验 10:00 &mdash; 21:30 CST</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 YINGJIE FILM &amp; SPATIAL SOUND BIENNALE</span>
+      <span>SHANGHAI WEST BUND &middot; 2026-12-17</span>
+    </div>
+  </footer>
+
+  <!-- Film Screening Dossier Modal -->
+  <div class="modal-backdrop" id="filmModal" role="dialog" aria-modal="true" aria-labelledby="filmModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span class="micro-label" id="filmModalMeta">35MM PREMIERE &middot; 12.19 19:30</span>
+          <h2 id="filmModalTitle" class="modal-heading">《红霓虹巷》</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeFilmModal" aria-label="关闭窗口">&times;</button>
+      </div>
+      <img class="modal-img" id="filmModalImg" src="/src/assets/images/yingjie_crimson_still_1797549810224.jpg" alt="" referrerpolicy="no-referrer" />
+      <p id="filmModalDesc" class="modal-desc"></p>
+      <div class="modal-foot-row">
+        <span id="filmModalSeatInfo" class="modal-seat-info">单场余票 19 席 &middot; ¥120/席</span>
+        <button type="button" class="pass-white-cta" id="addFilmTicketBtn">加入本次单场购票</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticket Bag & E-Ticket Checkout Modal -->
+  <div class="modal-backdrop" id="bagModal" role="dialog" aria-modal="true" aria-labelledby="bagModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span class="micro-label">BOX OFFICE &middot; 在线出票柜台</span>
+          <h2 id="bagModalTitle" class="modal-heading">已选票档与电子出票</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeBagModal" aria-label="关闭购票窗口">&times;</button>
+      </div>
+
+      <div id="bagItemsList"></div>
+
+      <div class="bag-total-row">
+        <span>合计应付 (RMB)</span>
+        <strong id="bagTotalPrice">¥460</strong>
+      </div>
+
+      <form class="form-grid" id="ticketCheckoutForm" novalidate>
+        <div class="form-field">
+          <label for="buyerName">观影人姓名</label>
+          <input id="buyerName" type="text" placeholder="例如：林知行" required />
+        </div>
+        <div class="form-field">
+          <label for="buyerPhone">接收电子票根手机号</label>
+          <input id="buyerPhone" type="tel" placeholder="例如：138 0013 8000" required />
+        </div>
+        <div class="form-field">
+          <label for="visitDate">首日核验日期 (2026 展期)</label>
+          <select id="visitDate">
+            <option value="2026-12-19 开幕夜">2026-12-19 (周六 开幕夜)</option>
+            <option value="2026-12-20 周日场">2026-12-20 (周日 展映日)</option>
+            <option value="2026-12-25 圣诞夜穹顶场">2026-12-25 (周五 油罐夜场)</option>
+            <option value="2026-12-27 闭幕夜">2026-12-27 (周日 闭幕式)</option>
+          </select>
+        </div>
+        <button type="submit" class="pass-white-cta is-full">确认出票并生成入场码</button>
+      </form>
+
+      <div id="checkoutStatus" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- 2026 Trailer Preview Modal -->
+  <div class="modal-backdrop" id="trailerModal" role="dialog" aria-modal="true" aria-labelledby="trailerTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div>
+          <span class="micro-label">OFFICIAL TRAILER &middot; 2026.12</span>
+          <h2 id="trailerTitle" class="modal-heading">第 07 届映界双年展 90 秒片花实录</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeTrailerModal" aria-label="关闭预告窗">&times;</button>
+      </div>
+      <img class="modal-img" src="/src/assets/images/yingjie_projection_reel_1797549807760.jpg" alt="35mm 胶片实录预览帧" referrerpolicy="no-referrer" />
+      <p class="modal-desc">
+        汇集《红霓虹巷》《白岸阶梯》《声场沉降》《银盐切光》四部重点首映片断。2026 年 12 月 19 日晚 19:30 于上海西岸油罐 5 号厅准时起片。
+      </p>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

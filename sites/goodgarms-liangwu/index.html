@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>良物司 LIANGWU — 精挑耐用的中国日常器物严选电商</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400&family=Noto+Serif+SC:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S1: Single-line Header (Logo / Minimal Nav / Actions + Butter CTA) -->
+  <header class="lw-header">
+    <div class="lw-shell lw-header-inner">
+      <a href="#top" class="lw-brand" aria-label="良物司首页">
+        <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="2" />
+          <path d="M18 8c-4.5 0-8 3.6-8 8.2 0 5 4.2 8.8 9.2 8.8 3.4 0 6.2-1.8 6.8-4.5h-7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="lw-brand-name" data-i18n="brand">良物司 LIANGWU</span>
+      </a>
+
+      <div class="lw-nav-cluster">
+        <nav class="lw-nav-links" aria-label="主导航">
+          <a href="#featured" class="is-rose" data-i18n="nav_gift">伴手礼单</a>
+          <div class="lw-dropdown-wrap" id="shopByWrap">
+            <button type="button" class="lw-nav-drop-btn" id="shopByBtn" aria-expanded="false" data-i18n="nav_shopby">按品类挑 ▾</button>
+            <div class="lw-dropdown-menu" role="menu">
+              <button type="button" data-pick-cat="all" data-i18n="cat_all">全部长寿日常品 <span>8</span></button>
+              <button type="button" data-pick-cat="ceramic" data-i18n="cat_ceramic">餐桌与茶陶 <span>3</span></button>
+              <button type="button" data-pick-cat="textile" data-i18n="cat_textile">棉麻家纺织物 <span>3</span></button>
+              <button type="button" data-pick-cat="botanical" data-i18n="cat_botanical">草木洁护冷皂 <span>1</span></button>
+              <button type="button" data-pick-cat="wood" data-i18n="cat_wood">整木与黄铜器 <span>1</span></button>
+            </div>
+          </div>
+          <a href="#articles" data-i18n="nav_articles">材质手记</a>
+          <a href="#how" data-i18n="nav_about">选品准则</a>
+        </nav>
+
+        <div class="lw-header-actions">
+          <button type="button" class="lw-icon-btn" id="langBtn">EN</button>
+          <button type="button" class="lw-icon-btn" id="openBagBtn">
+            <span data-i18n="bag_btn">购物袋</span>
+            <span class="lw-bag-count" id="bagCount">1</span>
+          </button>
+          <a href="#categories" class="lw-btn-butter" data-i18n="nav_all">逛全部好物</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- S2: Centered Editorial Hero + 4-Column Opposing Vertical Photo Tray -->
+    <section class="lw-hero-sec lw-divider-bottom">
+      <div class="lw-shell">
+        <div class="lw-hero-copy">
+          <h1 data-i18n="hero_h1">
+            精挑<span class="lw-dot-ring"></span>耐造<span class="lw-dot-ring"></span><br />每天都用得住的好物<span class="lw-dot-ring"></span>
+          </h1>
+          <p class="lw-hero-sub" data-i18n="hero_sub">
+            不用翻遍评测踩雷、也不用拆箱才发现偷工减料。我们把全国认真做日常器物的小众工坊筛好摆在一起，每件都能经得住十年反复使用。
+          </p>
+          <div class="lw-hero-actions">
+            <a href="#categories" class="lw-btn-celadon" data-i18n="hero_cta1">挑选日常好物</a>
+            <a href="#how" class="lw-btn-outline" data-i18n="hero_cta2">了解严选准则</a>
+          </div>
+        </div>
+
+        <div class="lw-hero-tray" aria-hidden="true">
+          <div class="lw-hero-cols">
+            <div class="lw-hero-col"><div class="lw-hero-track up">
+              <div class="lw-hero-thumb"><img src="/src/assets/images/liangwu_ceramic_mug_1797262098618.jpg" alt="" referrerpolicy="no-referrer" /></div>
+              <div class="lw-hero-thumb"><img src="/src/assets/images/liangwu_walnut_tray_1797262100110.jpg" alt="" referrerpolicy="no-referrer" /></div>
+              <div class="lw-hero-thumb"><img src="/src/assets/images/liangwu_ceramic_mug_1797262098618.jpg" alt="" referrerpolicy="no-referrer" /></div>
+              <div class="lw-hero-thumb"><img src="/src/assets/images/liangwu_walnut_tray_1797262100110.jpg" alt="" referrerpolicy="no-referrer" /></div>
+            </div></div>
+
+            <div class="lw-hero-col"><div class="lw-hero-track down">
+              <div class="lw-hero-thumb"><img src="/src/assets/images/liangwu_linen_towels_1797262099592.jpg" alt="" referrerpolicy="no-referrer" /></div>
+              <div class="lw-hero-thumb"><img src="/src/assets/images/liangwu_glass_carafe_1797262117266.jpg" alt="" referrerpolicy="no-referrer" /></div>
+              <div class="lw-hero-thumb"><img src="/src/assets/images/liangwu_linen_towels_1797262099592.jpg" alt="" referrerpolicy="no-referrer" /></div>
+              <div class="lw-hero-thumb"><img src="/src/assets/images/liangwu_glass_carafe_1797262117266.jpg" alt="" referrerpolicy="no-referrer" /></div>
+            </div></div>
+
+            <div class="lw-hero-col"><div class="lw-hero-track up">
+              <div class="lw-hero-thumb"><img src="/src/assets/images/liangwu_herbal_soap_1797262098470.jpg" alt="" referrerpolicy="no-referrer" /></div>
+              <div class="lw-hero-thumb"><img src="/src/assets/images/liangwu_canvas_tote_1797262118635.jpg" alt="" referrerpolicy="no-referrer" /></div>
+              <div class="lw-hero-thumb"><img src="/src/assets/images/liangwu_herbal_soap_1797262098470.jpg" alt="" referrerpolicy="no-referrer" /></div>
+              <div class="lw-hero-thumb"><img src="/src/assets/images/liangwu_canvas_tote_1797262118635.jpg" alt="" referrerpolicy="no-referrer" /></div>
+            </div></div>
+
+            <div class="lw-hero-col"><div class="lw-hero-track down">
+              <div class="lw-hero-thumb"><img src="/src/assets/images/liangwu_tea_canister_1797262099990.jpg" alt="" referrerpolicy="no-referrer" /></div>
+              <div class="lw-hero-thumb"><img src="/src/assets/images/liangwu_apron_artisan_1797262100119.jpg" alt="" referrerpolicy="no-referrer" /></div>
+              <div class="lw-hero-thumb"><img src="/src/assets/images/liangwu_tea_canister_1797262099990.jpg" alt="" referrerpolicy="no-referrer" /></div>
+              <div class="lw-hero-thumb"><img src="/src/assets/images/liangwu_apron_artisan_1797262100119.jpg" alt="" referrerpolicy="no-referrer" /></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: Why Curated + Outline Word + Hand-Drawn SVG Underline + 3 Open Pillars -->
+    <section class="lw-why-sec lw-divider-bottom">
+      <div class="lw-shell">
+        <div class="lw-center-head">
+          <h2 class="lw-h2" data-i18n="why_h2">
+            为什么<span class="lw-outline">用</span><span class="lw-brush-word">良物司？
+              <svg class="lw-brush-svg" viewBox="0 0 240 16" fill="none" aria-hidden="true">
+                <path d="M4 11c52-6 142-7 232-2" stroke="#12564f" stroke-width="3.2" stroke-linecap="round" />
+              </svg>
+            </span>
+          </h2>
+        </div>
+
+        <div class="lw-pillars">
+          <article class="lw-pillar">
+            <svg width="42" height="50" viewBox="0 0 42 50" fill="none" aria-hidden="true">
+              <path d="M17 24V7a3.5 3.5 0 0 1 7 0v14m0-4a3.5 3.5 0 0 1 7 0v7m0-2a3.5 3.5 0 0 1 7 0v11c0 7.5-5.5 13-13 13h-3.5C14 46 9 40.5 9 33v-6.5a3.5 3.5 0 0 1 7 0" stroke="#12564f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <h3 data-i18n="w1_t">好东西都在这一屏</h3>
+            <p data-i18n="w1_d">把散落在景德镇窑口、南通老纺织车间与安吉竹木社里的诚实日用品汇整成单，不用跨十几个店铺拼凑一家人的生活器皿。</p>
+          </article>
+
+          <article class="lw-pillar">
+            <svg width="42" height="50" viewBox="0 0 42 50" fill="none" aria-hidden="true">
+              <path d="M14 23V7.5a3.2 3.2 0 0 1 6.4 0V22m0-12a3.2 3.2 0 0 1 6.4 0v13m0-3a3.2 3.2 0 0 1 6.4 0v13c0 7.5-5.2 13-12.5 13h-2.5C11 46 6.5 40.5 6.5 33v-7a3.2 3.2 0 0 1 6.4 0" stroke="#12564f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <h3 data-i18n="w2_t">每件拆开查过底料</h3>
+            <p data-i18n="w2_d">从支数克重、釉料无铅送检单到实木擦漆配方全部核实公开；虚标产地、拿代工贴牌充原创的款式一律不上架。</p>
+          </article>
+
+          <article class="lw-pillar">
+            <svg width="42" height="50" viewBox="0 0 42 50" fill="none" aria-hidden="true">
+              <path d="M12 22V8a3 3 0 0 1 6 0v14m0-16a3 3 0 0 1 6 0v16m0-13a3 3 0 0 1 6 0v15m0-3a3 3 0 0 1 6 0v11c0 7.5-5.5 13-13 13h-3C10.5 46 6 40.5 6 33v-6a3 3 0 0 1 6 0" stroke="#12564f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <h3 data-i18n="w3_t">省下海量比价时间</h3>
+            <p data-i18n="w3_d">不做虚高标价再满减凑单，直接定明源头合理实价，省掉刷上百条真假掺半评论与来回退换货的时间。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Horizontal Sliding Shelf 1 (NEW IN) -->
+    <section class="lw-shelf-sec" id="newin">
+      <div class="lw-shell">
+        <div class="lw-shelf-head">
+          <div>
+            <span class="lw-kicker" data-i18n="s4_k">NEW IN · 本周新到</span>
+            <h2 class="lw-shelf-title" data-i18n="s4_t">刚从源头车间拆封上架的好物</h2>
+          </div>
+          <div class="lw-shelf-arrows">
+            <button type="button" class="lw-arrow-tick" data-scroll-target="shelfNew" data-dir="-1" aria-label="向左滑动">←</button>
+            <button type="button" class="lw-arrow-tick" data-scroll-target="shelfNew" data-dir="1" aria-label="向右滑动">→</button>
+          </div>
+        </div>
+
+        <div class="lw-shelf-scroller" id="shelfNew"></div>
+
+        <div class="lw-progress-bar">
+          <div class="lw-progress-track">
+            <div class="lw-progress-fill" id="progNew"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: Dark Espresso Contrast Band — Shop By Category w/ Thumbnail Count Badges -->
+    <section class="lw-cat-band" id="categories">
+      <div class="lw-shell">
+        <div class="lw-center-head">
+          <h2 class="lw-h2" style="color:var(--lw-white);" data-i18n="s5_h2">
+            按<span class="lw-outline-light">使用</span>品类挑好物
+          </h2>
+          <p class="lw-cat-lead" data-i18n="s5_lead">正在添置特定区域器物？轻点下方品类，筛出最耐用的常青器皿。</p>
+        </div>
+
+        <div class="lw-cat-grid" id="catChips">
+          <button type="button" class="lw-cat-chip is-active" data-cat="all">
+            <img src="/src/assets/images/liangwu_ceramic_mug_1797262098618.jpg" alt="" referrerpolicy="no-referrer" />
+            <span data-i18n="ch_all">全部好物</span>
+            <span class="lw-count-sq">8</span>
+          </button>
+          <button type="button" class="lw-cat-chip" data-cat="ceramic">
+            <img src="/src/assets/images/liangwu_tea_canister_1797262099990.jpg" alt="" referrerpolicy="no-referrer" />
+            <span data-i18n="ch_cer">餐桌与茶陶</span>
+            <span class="lw-count-sq">3</span>
+          </button>
+          <button type="button" class="lw-cat-chip" data-cat="textile">
+            <img src="/src/assets/images/liangwu_linen_towels_1797262099592.jpg" alt="" referrerpolicy="no-referrer" />
+            <span data-i18n="ch_tex">棉麻家纺</span>
+            <span class="lw-count-sq">3</span>
+          </button>
+          <button type="button" class="lw-cat-chip" data-cat="botanical">
+            <img src="/src/assets/images/liangwu_herbal_soap_1797262098470.jpg" alt="" referrerpolicy="no-referrer" />
+            <span data-i18n="ch_bot">草木洁护</span>
+            <span class="lw-count-sq">1</span>
+          </button>
+          <button type="button" class="lw-cat-chip" data-cat="wood">
+            <img src="/src/assets/images/liangwu_walnut_tray_1797262100110.jpg" alt="" referrerpolicy="no-referrer" />
+            <span data-i18n="ch_wood">整木与黄铜</span>
+            <span class="lw-count-sq">1</span>
+          </button>
+        </div>
+
+        <div class="lw-cat-results" id="catGrid"></div>
+
+        <div class="lw-cat-cta-wrap">
+          <button type="button" class="lw-btn-butter" id="resetCatBtn" data-i18n="s5_cta">重置并查看全部</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: Horizontal Sliding Shelf 2 (FEATURED) -->
+    <section class="lw-shelf-sec" id="featured">
+      <div class="lw-shell">
+        <div class="lw-shelf-head">
+          <div>
+            <span class="lw-kicker" data-i18n="s6_k">FEATURED · 复购常青款</span>
+            <h2 class="lw-shelf-title" data-i18n="s6_t">本月大家反复囤货的日常伴手与自用好物</h2>
+          </div>
+          <div class="lw-shelf-arrows">
+            <button type="button" class="lw-arrow-tick" data-scroll-target="shelfFeat" data-dir="-1" aria-label="向左滑动">←</button>
+            <button type="button" class="lw-arrow-tick" data-scroll-target="shelfFeat" data-dir="1" aria-label="向右滑动">→</button>
+          </div>
+        </div>
+
+        <div class="lw-shelf-scroller" id="shelfFeat"></div>
+
+        <div class="lw-progress-bar">
+          <div class="lw-progress-track">
+            <div class="lw-progress-fill" id="progFeat"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: Tilted Ribbon Marquee 1 -->
+    <div class="lw-ribbon-wrap">
+      <div class="lw-ribbon tilt-neg">
+        <div class="lw-ribbon-track" data-i18n="rib_1">
+          <span>买得少一些，用得久十年 <span class="lw-dot-sep"></span> 拒绝一次性易耗塑料 <span class="lw-dot-sep"></span> 买得少一些，用得久十年 <span class="lw-dot-sep"></span></span>
+          <span>买得少一些，用得久十年 <span class="lw-dot-sep"></span> 拒绝一次性易耗塑料 <span class="lw-dot-sep"></span> 买得少一些，用得久十年 <span class="lw-dot-sep"></span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- S8: How It Works — Split Rows w/ Peach-Framed Miniature UI Cards -->
+    <section class="lw-how-sec" id="how">
+      <div class="lw-shell">
+        <div class="lw-center-head">
+          <h2 class="lw-h2" data-i18n="how_h2">
+            怎么<span class="lw-outline">用</span>更<span class="lw-brush-word">顺心
+              <svg class="lw-oval-svg" viewBox="0 0 220 90" fill="none" aria-hidden="true">
+                <path d="M18 48C14 22 65 8 122 10c55 2 88 20 84 44-4 22-56 32-112 28C44 79 20 66 24 44" stroke="#12564f" stroke-width="2.4" stroke-linecap="round" />
+              </svg>
+            </span>
+          </h2>
+        </div>
+
+        <div class="lw-how-rows">
+          <!-- Row 1: Interactive Filter Mockup -->
+          <div class="lw-how-row">
+            <div>
+              <h3 data-i18n="h1_t">先按真材实料筛掉花架子</h3>
+              <p data-i18n="h1_d">不必在真假难辨的电商详情页里逐行捉虫。我们按织物支数、高温矿釉与植物冷制三大核心工艺提前归类，让你三秒对齐自己最看重的标准。</p>
+            </div>
+            <div class="lw-peach-stage">
+              <div class="lw-mini-ui">
+                <div class="lw-mini-bar">
+                  <strong style="color:var(--lw-ink);" data-i18n="ui1_h">工艺实筛浏览器</strong>
+                  <span data-i18n="ui1_badge">零虚标承诺</span>
+                </div>
+                <div class="lw-mini-tags" id="uiFilterTags">
+                  <button type="button" class="lw-mini-tag is-on" data-ui-tag="cotton" data-i18n="tag_1">新疆长绒棉</button>
+                  <button type="button" class="lw-mini-tag" data-ui-tag="kiln" data-i18n="tag_2">1280℃ 无铅釉</button>
+                  <button type="button" class="lw-mini-tag" data-ui-tag="cold" data-i18n="tag_3">零香精冷制</button>
+                </div>
+                <div class="lw-mini-preview-cards" id="uiFilterCards"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 2: Flipped Spec Ledger Mockup -->
+          <div class="lw-how-row is-flipped">
+            <div>
+              <h3 data-i18n="h2_t">拆开写清每一克底料与出处</h3>
+              <p data-i18n="h2_d">从原料产地县市、实测厚度克重到无铅镉第三方抽检编号全部摊在明面上，好东西不需要用含混不清的修饰词包装自己。</p>
+            </div>
+            <div class="lw-peach-stage">
+              <div class="lw-mini-ui">
+                <div class="lw-mini-bar">
+                  <strong style="color:var(--lw-ink);" data-i18n="ui2_h">原厂原料底账卡</strong>
+                  <div style="display:flex;gap:6px;">
+                    <button type="button" class="lw-mini-tag is-on" data-spec-i="0">棉织</button>
+                    <button type="button" class="lw-mini-tag" data-spec-i="1">陶釉</button>
+                  </div>
+                </div>
+                <div class="lw-spec-split">
+                  <div id="specRows"></div>
+                  <div style="border-radius:8px;overflow:hidden;aspect-ratio:3/4;">
+                    <img id="specPhoto" src="/src/assets/images/liangwu_linen_towels_1797262099592.jpg" alt="" style="width:100%;height:100%;object-fit:cover;" referrerpolicy="no-referrer" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Row 3: 5% Rural Craft Apprentice Impact -->
+          <div class="lw-how-row">
+            <div>
+              <h3 data-i18n="h3_t">日常采买顺便托举一把手艺人</h3>
+              <p data-i18n="h3_d">你在良物司买下的每一件常青日用器物，我们都会从平台服务佣金中拨出 5%，定向投入传统乡镇瓷窑、织机与竹木年轻学徒补助金。</p>
+            </div>
+            <div class="lw-peach-stage">
+              <div class="lw-mini-ui">
+                <div class="lw-mini-bar">
+                  <strong style="color:var(--lw-ink);" data-i18n="ui3_h">合作社透明台账 · 2026 Q4</strong>
+                  <span style="color:var(--lw-celadon);font-weight:700;" data-i18n="ui3_pct">5% 公益回馈</span>
+                </div>
+                <div class="lw-spec-split">
+                  <div>
+                    <div style="font-size:12px;letter-spacing:0.08em;color:var(--lw-muted);" data-i18n="ui3_sub">景德镇 · 南通 · 安吉工坊联合</div>
+                    <h4 style="margin:6px 0 12px;font-family:var(--lw-font-display);font-size:24px;font-weight:400;" data-i18n="ui3_title">本季已拨付学徒津贴 ¥42,800</h4>
+                    <div class="lw-mini-tags">
+                      <span class="lw-mini-tag" style="background:var(--lw-butter);">无商业买榜</span>
+                      <span class="lw-mini-tag" style="background:var(--lw-butter);">支持单件补配</span>
+                    </div>
+                    <button type="button" class="lw-btn-celadon" style="margin-top:18px;width:100%;" id="openFaqFromHow" data-i18n="ui3_btn">查看资金拨付明细 →</button>
+                  </div>
+                  <div style="border-radius:8px;overflow:hidden;aspect-ratio:3/4;">
+                    <img src="/src/assets/images/liangwu_apron_artisan_1797262100119.jpg" alt="工坊手艺人" style="width:100%;height:100%;object-fit:cover;" referrerpolicy="no-referrer" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S9: Tilted Ribbon Marquee 2 -->
+    <div class="lw-ribbon-wrap">
+      <div class="lw-ribbon tilt-pos">
+        <div class="lw-ribbon-track" data-i18n="rib_2">
+          <span>微小而踏实的替换，每天都在发生 <span class="lw-dot-sep"></span> 买一件能用五年的器物 <span class="lw-dot-sep"></span> 微小而踏实的替换，每天都在发生 <span class="lw-dot-sep"></span></span>
+          <span>微小而踏实的替换，每天都在发生 <span class="lw-dot-sep"></span> 买一件能用五年的器物 <span class="lw-dot-sep"></span> 微小而踏实的替换，每天都在发生 <span class="lw-dot-sep"></span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- S10: Articles w/ Soft Apricot-Framed Collage Thumbnails -->
+    <section class="lw-articles-sec lw-divider-bottom" id="articles">
+      <div class="lw-shell">
+        <span class="lw-kicker" data-i18n="art_k">ARTICLES · 材质避坑实测</span>
+        <h2 class="lw-shelf-title" style="font-size:clamp(1.85rem,3vw,2.6rem);" data-i18n="art_h2">买之前花三分钟读懂真实料子</h2>
+
+        <div class="lw-articles-grid">
+          <article class="lw-article-card" data-art="0">
+            <div class="lw-collage-box">
+              <img src="/src/assets/images/liangwu_linen_towels_1797262099592.jpg" alt="长绒棉毛巾纤维细节" referrerpolicy="no-referrer" />
+              <img src="/src/assets/images/liangwu_canvas_tote_1797262118635.jpg" alt="原胚厚帆布纹路" referrerpolicy="no-referrer" />
+            </div>
+            <h3 data-i18n="a0_t">新疆长绒棉 vs 水洗亚麻：哪种更耐家常机洗？</h3>
+            <p data-i18n="a0_d">连续六个月每周高温洗烘对照测试后，我们拆开讲清楚两者的吸水性、回弹率与起球边界。</p>
+            <div class="lw-article-meta" data-i18n="a0_m">2026年11月 · 7 分钟阅读</div>
+          </article>
+
+          <article class="lw-article-card" data-art="1">
+            <div class="lw-collage-box">
+              <img src="/src/assets/images/liangwu_ceramic_mug_1797262098618.jpg" alt="粗陶咖啡杯釉面" referrerpolicy="no-referrer" />
+              <img src="/src/assets/images/liangwu_tea_canister_1797262099990.jpg" alt="粗陶砂釉茶罐" referrerpolicy="no-referrer" />
+            </div>
+            <h3 data-i18n="a1_t">为什么建议避开 19 块包邮的强酸亮光彩釉水杯？</h3>
+            <p data-i18n="a1_d">低温贴花釉与高温还原矿釉隔着完全不同的烧成温区，直接决定长期盛热咖啡和茶汤时的安全余量。</p>
+            <div class="lw-article-meta" data-i18n="a1_m">2026年10月 · 9 分钟阅读</div>
+          </article>
+
+          <article class="lw-article-card" data-art="2">
+            <div class="lw-collage-box">
+              <img src="/src/assets/images/liangwu_walnut_tray_1797262100110.jpg" alt="整木托盘黄铜" referrerpolicy="no-referrer" />
+              <img src="/src/assets/images/liangwu_glass_carafe_1797262117266.jpg" alt="高硼硅床头水壶" referrerpolicy="no-referrer" />
+            </div>
+            <h3 data-i18n="a2_t">朋友乔迁新居，怎么挑一套每天真用得上的礼盒？</h3>
+            <p data-i18n="a2_d">避开落灰摆件与香精过浓的扩香瓶，整理这份三百到五百元之间零闲置率的实用器物礼单。</p>
+            <div class="lw-article-meta" data-i18n="a2_m">2026年09月 · 5 分钟阅读</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S11: Centered Customer Testimonial Box w/ Oversized Celadon Quote Marks -->
+    <section class="lw-quotes-sec">
+      <div class="lw-shell">
+        <div class="lw-center-head">
+          <h2 class="lw-h2" data-i18n="q_h2">
+            买过的人<span class="lw-outline">怎么</span><span class="lw-brush-word">说？
+              <svg class="lw-brush-svg" viewBox="0 0 180 16" fill="none" aria-hidden="true">
+                <path d="M4 11c48-5 112-6 172-2" stroke="#12564f" stroke-width="3.2" stroke-linecap="round" />
+              </svg>
+            </span>
+          </h2>
+          <p class="lw-hero-sub" style="margin-top:16px;" data-i18n="q_sub">来自日常真实买家的三年长用反馈</p>
+        </div>
+
+        <div class="lw-quote-box">
+          <span class="lw-quote-mark open" aria-hidden="true">“</span>
+          <img class="lw-quote-avatar" id="qAvatar" src="/src/assets/images/liangwu_apron_artisan_1797262100119.jpg" alt="买家头像" referrerpolicy="no-referrer" />
+          <p class="lw-quote-text" id="qText"></p>
+          <div class="lw-quote-author" id="qAuthor"></div>
+          <div class="lw-quote-dots" id="qDots"></div>
+          <span class="lw-quote-mark close" aria-hidden="true">”</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- S12: Tilted Ribbon Marquee 3 -->
+    <div class="lw-ribbon-wrap">
+      <div class="lw-ribbon tilt-neg">
+        <div class="lw-ribbon-track" data-i18n="rib_3">
+          <span>不接收暗广买榜，真实才算诚意 <span class="lw-dot-sep"></span> 把每一分佣金去向说清楚 <span class="lw-dot-sep"></span> 不接收暗广买榜，真实才算诚意 <span class="lw-dot-sep"></span></span>
+          <span>不接收暗广买榜，真实才算诚意 <span class="lw-dot-sep"></span> 把每一分佣金去向说清楚 <span class="lw-dot-sep"></span> 不接收暗广买榜，真实才算诚意 <span class="lw-dot-sep"></span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- S13: Clean Hairline FAQ Accordion -->
+    <section class="lw-faq-sec" id="faq">
+      <div class="lw-shell">
+        <div class="lw-center-head">
+          <h2 class="lw-h2" data-i18n="faq_h2">常见问题解答</h2>
+          <p class="lw-hero-sub" style="margin-top:16px;" data-i18n="faq_sub">还有其他疑问？随时发邮件给 desk@liangwu.cn 与选品编辑直接沟通。</p>
+        </div>
+
+        <div class="lw-faq-list" id="faqList">
+          <div class="lw-faq-row is-open">
+            <button type="button" class="lw-faq-trigger" aria-expanded="true">
+              <span data-i18n="fq1">良物司是怎么挑选入驻工坊和产品的？</span>
+              <span class="lw-faq-plus">+</span>
+            </button>
+            <div class="lw-faq-body" data-i18n="fa1">
+              所有上架单品必须经历“产地查厂 + 原料抽检 + 编辑团队至少 60 天实景自用”三个环节；如果存在虚标支数、贴牌代工充原创或涂层掉漆问题，无论佣金多高都会直接拒收。
+            </div>
+          </div>
+
+          <div class="lw-faq-row">
+            <button type="button" class="lw-faq-trigger" aria-expanded="false">
+              <span data-i18n="fq2">商家可以花钱买首页推荐位或榜单排名吗？</span>
+              <span class="lw-faq-plus">+</span>
+            </button>
+            <div class="lw-faq-body" data-i18n="fa2">
+              绝对不行。我们的所有「本周新到」与「本月大家都在囤」推荐栏位，100% 根据用户长周期复购率、低退货率及工坊品控稳定性自然排序，不收取任何坑位费。
+            </div>
+          </div>
+
+          <div class="lw-faq-row">
+            <button type="button" class="lw-faq-trigger" aria-expanded="false">
+              <span data-i18n="fq3">那你们平时是怎么维持平台运转和盈利的？</span>
+              <span class="lw-faq-plus">+</span>
+            </button>
+            <div class="lw-faq-body" data-i18n="fa3">
+              我们与工坊签订透明一致的阶梯代销分账协议（固定在商品出厂价基础上透明分润），不加价虚标再打假折；同时把平台每一笔佣金收益里的 5% 单独划入乡村手艺学徒基金。
+            </div>
+          </div>
+
+          <div class="lw-faq-row">
+            <button type="button" class="lw-faq-trigger" aria-expanded="false">
+              <span data-i18n="fq4">如果茶杯盖碎了或者想要单独补配零件怎么办？</span>
+              <span class="lw-faq-plus">+</span>
+            </button>
+            <div class="lw-faq-body" data-i18n="fa4">
+              长寿日用品不应该因为少了一个盖子或硅胶密封圈就被扔掉。我们与所有常青款工坊均签有 3–5 年散件备品协定，可在购物袋售后栏直接按成本价补寄单个部件。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S14: Dark Celadon Newsletter Banner w/ Tilted 2x2 Overflow Photo Grid -->
+    <section class="lw-cta-sec">
+      <div class="lw-shell">
+        <div class="lw-cta-card">
+          <div class="lw-cta-left">
+            <div class="lw-cta-head">
+              <h2 data-i18n="cta_h2">好物新刊直邮</h2>
+              <svg width="48" height="48" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M22 38c-4 0-7-3-7-7s3-7 7-7c4.5 0 8 4 8 8.5 0 4.5-3.5 5.5-8 5.5Z" stroke="#fffdfa" stroke-width="2.4"/>
+                <path d="M28 26l6-14c1.2-2.5 4.6-1.4 4.2 1.4l-2 11M36 27l7-11c1.6-2.3 4.8-.7 3.8 1.9l-4.5 11M41 31l7-6.5c2-1.8 4.6.4 3.2 2.6L44 37c-3.5 5.5-8.5 11-16 11-8 0-14-5.5-14-14 0-5 2.5-9 6.5-11.5" stroke="#fffdfa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <p data-i18n="cta_p">每两周寄出一次：只聊怎么挑耐用好面料、哪些日常用品不值得花冤枉钱，以及刚刚通过查厂验货的新作。</p>
+            <form class="lw-nl-row" id="ctaForm">
+              <input type="email" required placeholder="输入你的常用邮箱" data-i18n-ph="ph_email" id="ctaEmail" />
+              <button type="submit" class="lw-btn-butter" data-i18n="cta_btn">立即订阅</button>
+            </form>
+            <div style="margin-top:10px;font-size:12.5px;opacity:0.75;" data-i18n="cta_note">不发营销轰炸，随时可一键退订。</div>
+            <button type="button" id="sampleJournalBtn" style="margin-top:20px;background:none;border:none;padding:0;color:#fffdfa;text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:14px;" data-i18n="cta_sample">先试读一篇往期实测简报 →</button>
+            <div id="ctaFeedback" style="margin-top:10px;font-size:13px;color:var(--lw-butter);" role="status"></div>
+          </div>
+
+          <div class="lw-cta-tilted" aria-hidden="true">
+            <div class="lw-tilted-grid" id="tiltedGrid">
+              <div class="lw-tilted-card"><img src="/src/assets/images/liangwu_ceramic_mug_1797262098618.jpg" alt="" referrerpolicy="no-referrer" /></div>
+              <div class="lw-tilted-card"><img src="/src/assets/images/liangwu_linen_towels_1797262099592.jpg" alt="" referrerpolicy="no-referrer" /></div>
+              <div class="lw-tilted-card"><img src="/src/assets/images/liangwu_herbal_soap_1797262098470.jpg" alt="" referrerpolicy="no-referrer" /></div>
+              <div class="lw-tilted-card"><img src="/src/assets/images/liangwu_walnut_tray_1797262100110.jpg" alt="" referrerpolicy="no-referrer" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Structured Editorial Footer -->
+  <footer class="lw-footer">
+    <div class="lw-shell">
+      <div class="lw-footer-top">
+        <div>
+          <a href="#top" class="lw-brand">
+            <svg width="26" height="26" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="2" />
+              <path d="M18 8c-4.5 0-8 3.6-8 8.2 0 5 4.2 8.8 9.2 8.8 3.4 0 6.2-1.8 6.8-4.5h-7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span class="lw-brand-name" style="font-size:22px;" data-i18n="brand">良物司 LIANGWU</span>
+          </a>
+          <p style="margin:12px 0 0;max-width:340px;font-size:14.5px;color:var(--lw-muted);" data-i18n="f_desc">
+            订阅我们的材质科普专栏，学习如何挑选真正陪伴十年的长寿日常器物。
+          </p>
+        </div>
+
+        <form class="lw-nl-row" style="margin-top:0;" id="footForm">
+          <input type="email" required placeholder="输入你的邮箱" data-i18n-ph="ph_email" style="border:1px solid var(--lw-hairline);" />
+          <button type="submit" class="lw-btn-celadon" data-i18n="cta_btn">订阅专栏</button>
+        </form>
+      </div>
+
+      <div class="lw-footer-cols">
+        <div class="lw-footer-col">
+          <h4 data-i18n="fc1">日常品类</h4>
+          <ul>
+            <li><a href="#categories" data-pick-cat="ceramic" data-i18n="fl_1">餐桌与茶陶</a></li>
+            <li><a href="#categories" data-pick-cat="textile" data-i18n="fl_2">棉麻家纺织物</a></li>
+            <li><a href="#categories" data-pick-cat="botanical" data-i18n="fl_3">草木冷制洁护</a></li>
+            <li><a href="#categories" data-pick-cat="wood" data-i18n="fl_4">黑胡桃与黄铜器</a></li>
+          </ul>
+        </div>
+        <div class="lw-footer-col">
+          <h4 data-i18n="fc2">底料与标准</h4>
+          <ul>
+            <li><a href="#how" data-i18n="fl_5">新疆长绒棉 680g</a></li>
+            <li><a href="#how" data-i18n="fl_6">1280℃ 还原焰矿釉</a></li>
+            <li><a href="#how" data-i18n="fl_7">A 类母婴安全送检</a></li>
+            <li><a href="#how" data-i18n="fl_8">零散件长期补配</a></li>
+          </ul>
+        </div>
+        <div class="lw-footer-col">
+          <h4 data-i18n="fc3">合作源头工坊</h4>
+          <ul>
+            <li><a href="#newin">景德镇青作窑</a></li>
+            <li><a href="#newin">南通大生老织厂</a></li>
+            <li><a href="#newin">安吉竹木工坊</a></li>
+            <li><a href="#newin">大理苍山草木社</a></li>
+            <li><a href="#newin">淄博晶作吹玻厂</a></li>
+          </ul>
+        </div>
+        <div class="lw-footer-col">
+          <h4 data-i18n="fc4">关于良物司</h4>
+          <ul>
+            <li><a href="#articles" data-i18n="nav_articles">材质百科文章</a></li>
+            <li><a href="#faq" data-i18n="nav_faq">透明选品问答</a></li>
+            <li><a href="#how" data-i18n="fl_9">5% 乡村学徒基金</a></li>
+            <li><a href="mailto:desk@liangwu.cn">desk@liangwu.cn</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="lw-footer-bottom">
+        <span data-i18n="f_left">杭州西湖区留和路 139 号手作选品工作室 · 拒绝买榜与虚标</span>
+        <span>© 2026 良物司 LIANGWU</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Bag & SKU Quick Inspection Drawer -->
+  <div class="lw-drawer-backdrop" id="bagDrawer" role="dialog" aria-modal="true" aria-label="选品购物袋">
+    <div class="lw-drawer-panel">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;border-bottom:1px solid var(--lw-hairline);">
+          <strong style="font-family:var(--lw-font-display);font-size:24px;font-weight:400;" data-i18n="bag_title">我的良物购物袋</strong>
+          <button type="button" class="lw-icon-btn" id="closeBagBtn">✕</button>
+        </div>
+
+        <div id="bagItems" style="margin-top:20px;display:flex;flex-direction:column;gap:16px;"></div>
+      </div>
+
+      <div style="border-top:1px solid var(--lw-hairline);padding-top:20px;">
+        <div style="display:flex;justify-content:space-between;font-size:15px;margin-bottom:8px;">
+          <span style="color:var(--lw-muted);" data-i18n="bag_craft_tip">预计拨付 5% 乡村学徒助学金</span>
+          <strong style="color:var(--lw-celadon);" id="bagCharity">¥8.40</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:20px;font-family:var(--lw-font-display);margin-bottom:18px;">
+          <span data-i18n="bag_total">合计小计</span>
+          <strong id="bagTotal">¥168</strong>
+        </div>
+        <button type="button" class="lw-btn-celadon" style="width:100%;" id="checkoutBtn" data-i18n="bag_checkout">生成现货直邮清单</button>
+        <div id="bagMsg" style="margin-top:10px;font-size:13px;color:var(--lw-celadon);" role="status"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail & Article Reader Modal -->
+  <div class="lw-modal-backdrop" id="detailModal" role="dialog" aria-modal="true" aria-label="详情阅读">
+    <div class="lw-modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+        <span class="lw-kicker" id="modalTag"></span>
+        <button type="button" class="lw-icon-btn" id="closeModalBtn">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHIYUE 拾页博物社 — 青少年博物导览、手账绘本装帧与小小策展伴学社</title>
+  <meta name="description" content="陪伴 7–16 岁青少年走进真实美术馆、野外植被田野与手工印制工坊：每周小班现场实勘、绘本手工装帧与小小策展人公众表达伴学。" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S0 Header -->
+  <header class="bp-header" id="top">
+    <a href="#top" class="bp-logo">
+      <span class="bp-logo-badge" aria-hidden="true">拾</span>
+      <strong>SHIYUE 拾页博物社</strong>
+    </a>
+
+    <nav class="bp-nav" aria-label="主导航">
+      <a href="#top" class="is-active" data-i18n="nav_home">首页</a>
+      <a href="#programs" data-i18n="nav_programs">兴趣路径</a>
+      <a href="#mentors" data-i18n="nav_mentors">带队导师</a>
+      <a href="#plans" data-i18n="nav_plans">月度方案</a>
+      <a href="#faq" data-i18n="nav_faq">家长问答</a>
+    </nav>
+
+    <div class="bp-header-right">
+      <button type="button" class="bp-lang" id="bpLangBtn">EN / 中</button>
+      <button type="button" class="btn-dark-pill" id="topTrialBtn" data-i18n="nav_cta">预约首次伴学</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- S1 Playful Centered Hero with Tilted Highlight, Sparkles & S-Curve Sage Ribbon -->
+    <section class="bp-hero">
+      <div class="hero-pill" data-i18n="hero_pill">• 面向 7–16 岁 · 馆内实景伴学 &amp; 工坊装帧</div>
+
+      <h1>
+        <span data-i18n="hero_line1">跟着好奇心走近</span><br />
+        <span data-i18n="hero_line2">真实的</span>
+        <span class="sage-tilted">
+          <span data-i18n="hero_accent">博物现场</span>
+          <svg class="sparkle-rays" viewBox="0 0 24 24" fill="none" stroke="#E86A33" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="12" x2="12" y2="5"/><line x1="12" y1="15" x2="19" y2="11"/><line x1="13" y1="20" x2="20" y2="20"/>
+          </svg>
+          <svg class="coral-underline" viewBox="0 0 220 14" fill="none" stroke="#E86A33" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M2 8 Q110 2 218 9"/>
+            <path d="M24 12 Q115 7 196 11" opacity="0.72"/>
+          </svg>
+        </span>
+      </h1>
+
+      <div class="hero-cta-row">
+        <button type="button" class="btn-coral-pill" id="heroTrialBtn" data-i18n="cta_free">预约免费试听观察课</button>
+        <a href="#programs" class="btn-outline-pill" data-i18n="cta_browse">浏览四大路径</a>
+      </div>
+
+      <!-- S-Curve Flowing Ribbon Behind 3 Tilted Photo Stickers -->
+      <div class="hero-ribbon-stage">
+        <svg class="scurve-svg" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+          <path id="ribbonPath" d="M-40,188 C280,175 410,60 720,96 C1030,132 1190,42 1480,32" fill="none" stroke="#497E64" stroke-width="34" stroke-linecap="round"/>
+          <text fill="#F7F5EE" font-size="13" font-weight="600" dy="5">
+            <textPath href="#ribbonPath" startOffset="4%">
+              实景速写导览 ｜ 最多 4 人小班 ｜ 每月手工出版一本作品册 ｜ 田野采风笔记 ｜ 自信策展演讲 ｜
+            </textPath>
+          </text>
+        </svg>
+
+        <div class="collage-trio">
+          <div class="photo-card card-left">
+            <div class="smiley-sticker" aria-hidden="true">
+              <svg viewBox="0 0 56 56" width="52" height="52">
+                <path d="M28,3 C34,3 38,8 44,10 C50,12 53,19 52,25 C51,31 54,37 49,43 C44,49 38,51 31,52 C24,53 18,49 12,46 C6,42 4,34 5,27 C6,20 4,14 9,9 C14,4 21,3 28,3 Z" fill="#F7D8BA"/>
+                <circle cx="22" cy="24" r="2.2" fill="#153024"/><circle cx="34" cy="24" r="2.2" fill="#153024"/>
+                <path d="M21 32 Q28 38 35 32" fill="none" stroke="#153024" stroke-width="2.4" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <img src="/src/assets/images/xiangtang_playful_studio_desk_1796933057964.jpg" alt="工坊画桌前开心展示版画的小作者" referrerpolicy="no-referrer" />
+          </div>
+
+          <div class="photo-card card-center">
+            <img src="/src/assets/images/cadence_museum_rotunda_1796806893141.jpg" alt="孩子站在美术馆旋转建筑空间内速写观察" referrerpolicy="no-referrer" />
+          </div>
+
+          <div class="photo-card card-right">
+            <div class="cloud-sticker" aria-hidden="true">
+              <svg viewBox="0 0 56 56" width="50" height="50">
+                <path d="M28,4 C36,4 44,9 46,16 C52,18 54,28 50,35 C52,43 44,50 36,49 C30,54 18,53 14,46 C6,46 3,37 6,29 C3,21 9,12 17,12 C20,6 24,4 28,4 Z" fill="#497E64"/>
+              </svg>
+            </div>
+            <img src="/src/assets/images/zhijing_mentor_session_1796808172117.jpg" alt="导师与青少年共同梳理研学笔记手册" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2 Scalloped Cloud Wave Divider + 4 Macaron Pastel Tracks -->
+    <div class="scallop-top-edge" aria-hidden="true"></div>
+    <section class="programs-band" id="programs">
+      <div class="bp-container">
+        <div class="band-head-row">
+          <h2>
+            <span data-i18n="pick_pre">选一条</span>
+            <span class="sage-tilted">
+              <span data-i18n="pick_accent">兴趣路径</span>
+              <svg class="sparkle-rays" viewBox="0 0 24 24" fill="none" stroke="#E86A33" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                <line x1="6" y1="12" x2="12" y2="5"/><line x1="12" y1="15" x2="19" y2="11"/>
+              </svg>
+              <svg class="coral-underline" viewBox="0 0 180 14" fill="none" stroke="#E86A33" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+                <path d="M2 8 Q90 2 178 9"/>
+              </svg>
+            </span>
+          </h2>
+          <a href="#levels" class="btn-coral-pill sm-btn" data-i18n="btn_all_prog">查看对应阶段</a>
+        </div>
+
+        <div class="pastel-grid">
+          <article class="pastel-card bg-sky is-selected" data-track="博物美学导览 · 周六美术馆常设展与特展手账">
+            <div>
+              <div class="sq-icon">展</div>
+              <h3>博物美学导览</h3>
+              <p>带着放大镜与随身水彩本走进博物馆特展厅，把瓷器纹样、碑帖线条与光线阴影写进速写集。</p>
+            </div>
+            <figure><img src="/src/assets/images/cadence_museum_rotunda_1796806893141.jpg" alt="博物馆穹顶导览实景" referrerpolicy="no-referrer" /></figure>
+          </article>
+
+          <article class="pastel-card bg-lime" data-track="田野自然笔记 · 植物叶脉拓印与标本绘本采集">
+            <div>
+              <div class="sq-icon">叶</div>
+              <h3>田野自然笔记</h3>
+              <p>循着节气在植物园与城市公园采风，对照中英文图鉴绘制叶片解剖图并制作压花植物册。</p>
+            </div>
+            <figure><img src="/src/assets/images/petal_curled_monstera_1796785749377.jpg" alt="自然叶片写生与记录" referrerpolicy="no-referrer" /></figure>
+          </article>
+
+          <article class="pastel-card bg-blush" data-track="绘本手工装帧 · 安福路工坊锁线与 Riso 孔版刷印">
+            <div>
+              <div class="sq-icon">印</div>
+              <h3>绘本手工装帧</h3>
+              <p>亲手完成分镜脚本、双色孔版刷印与传统蝴蝶装/锁线缝制，带走真正能传阅的小书。</p>
+            </div>
+            <figure><img src="/src/assets/images/folio_riso_prints_1796806404831.jpg" alt="孔版印刷与手工装帧工作台" referrerpolicy="no-referrer" /></figure>
+          </article>
+
+          <article class="pastel-card bg-apricot" data-track="小小策展演讲 · 桌面迷你展览与五分钟自信陈述">
+            <div>
+              <div class="sq-icon">讲</div>
+              <h3>小小策展演讲</h3>
+              <p>把孩子平时收藏的火车票、矿石或旧邮票梳理出叙事主题，完成人生第一次公开策展导赏。</p>
+            </div>
+            <figure><img src="/src/assets/images/cadence_docent_studio_1796806891627.jpg" alt="小小策展研究工作桌" referrerpolicy="no-referrer" /></figure>
+          </article>
+        </div>
+
+        <div class="track-focus-strip" id="trackFocusBanner">
+          当前选定路径：<strong>博物美学导览 · 周六美术馆常设展与特展手账</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3 Dark Forest Monolith Stat Anchor + Overlapping Tilted Studio Portrait -->
+    <section class="monolith-section">
+      <div class="bp-container monolith-wrap">
+        <div class="monolith-card">
+          <div class="mono-row">
+            <span class="mono-num">360+</span>
+            <span class="mono-desc">累计共创出版的青少年手账书与展厅册</span>
+          </div>
+          <div class="mono-row reverse">
+            <span class="mono-desc">一学期后愿意独立站在展柜前介绍自己作品的学员</span>
+            <span class="mono-num">92%</span>
+          </div>
+          <div class="mono-row">
+            <span class="mono-num">4.9/5</span>
+            <span class="mono-desc">300+ 位陪伴家长的连续三个学期真实评价</span>
+          </div>
+          <div class="mono-foot-pill">• 被好奇的家庭信任，以孩子的真实表达成效为尺。</div>
+        </div>
+
+        <div class="monolith-photo">
+          <img src="/src/assets/images/solarium_sunlit_desk_1796783047691.jpg" alt="日光伴学书桌与工作计时仪" referrerpolicy="no-referrer" />
+        </div>
+      </div>
+    </section>
+
+    <!-- S4 "How it works" — Photo Left + 3 Alternating Tilted Step Pills Above Blush Guarantee Bar -->
+    <section class="steps-section">
+      <div class="bp-container">
+        <div class="steps-split">
+          <div>
+            <h2>
+              三周开启
+              <span class="sage-tilted">创作节奏
+                <svg class="coral-underline" viewBox="0 0 180 14" fill="none" stroke="#E86A33" stroke-width="2.6" stroke-linecap="round"><path d="M2 8 Q90 2 178 9"/></svg>
+              </span>
+            </h2>
+            <p class="muted-lead">从第一次约见翻看孩子平时的涂鸦本开始，三周内建立看得见的观察、装帧与表达闭环。</p>
+            <div class="steps-photo-box">
+              <img id="stepShowcaseImg" src="/src/assets/images/zhijing_mentor_session_1796808172117.jpg" alt="导师与学员一起讨论构图与文字" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+
+          <div class="tilted-steps-list">
+            <article class="tilted-pill is-active" data-img="/src/assets/images/zhijing_mentor_session_1796808172117.jpg" tabindex="0">
+              <div class="sq-badge bg-sky">01</div>
+              <div>
+                <strong>初次见面与聊画本 <span>— 免费 40 分钟试听</span></strong>
+                <p>带上孩子最近画的一张画或一本喜欢读的图画书，在工坊喝茶聊透当下好奇点。</p>
+              </div>
+            </article>
+
+            <article class="tilted-pill" data-img="/src/assets/images/folio_bindery_desk_1796806406036.jpg" tabindex="0">
+              <div class="sq-badge bg-lime">02</div>
+              <div>
+                <strong>匹配带队导师与展季日历 <span>— 48 小时内</span></strong>
+                <p>避开拥挤热门大团，为孩子编排专属的八周馆内观察清单与对应纸本制作工序。</p>
+              </div>
+            </article>
+
+            <article class="tilted-pill" data-img="/src/assets/images/zhijing_study_workbook_1796808175098.jpg" tabindex="0">
+              <div class="sq-badge bg-blush">03</div>
+              <div>
+                <strong>每周实勘出书与月度成长单 <span>— 持续陪伴</span></strong>
+                <p>小班四人与线下/线上同步，每月收到记录孩子思考原话与实物照片的成长档案单。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="blush-guarantee-bar">
+          <div>
+            <strong><span class="g-dot">✓</span>双轮甄选美院与博物导师</strong>
+            <p>不仅具备艺术史或印刷工艺功底，更懂得平等倾听少年儿童天马行空的描述。</p>
+          </div>
+          <div>
+            <strong><span class="g-dot">✓</span>绝对 4 人微班刻度</strong>
+            <p>大桌共创最多容四名同伴或一对一伴学，坚决拒绝流水线三十人喧闹大课。</p>
+          </div>
+          <div>
+            <strong><span class="g-dot">✓</span>看得见的实体结业作品</strong>
+            <p>不以机械刷题或套话背诵结尾，每学期孩子都能抱回一册亲手锁线成书的图录。</p>
+          </div>
+          <div>
+            <strong><span class="g-dot">✓</span>按月选修不捆绑年卡</strong>
+            <p>寒暑假灵活切换密集营或暂停顺延，真正留住孩子自愿推门而入的长期热情。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5 Full-Bleed Sky-Blue #CBE2F6 Mentors Carousel Row -->
+    <section class="mentors-sky-band" id="mentors">
+      <div class="bp-container">
+        <header class="mentors-head">
+          <h2>
+            遇见我们的
+            <span class="sage-tilted">领学导师
+              <svg class="coral-underline" viewBox="0 0 180 14" fill="none" stroke="#E86A33" stroke-width="2.6" stroke-linecap="round"><path d="M2 8 Q90 2 178 9"/></svg>
+            </span>
+          </h2>
+        </header>
+
+        <div class="mentor-cards-grid">
+          <article class="mentor-card m-forest">
+            <div class="m-head">
+              <strong>陈知夏</strong>
+              <span>博物美学导览</span>
+            </div>
+            <div class="m-img"><img src="/src/assets/images/xiangtang_playful_studio_desk_1796933057964.jpg" alt="陈知夏导师工作室肖像" referrerpolicy="no-referrer" /></div>
+            <p>前省博公共教育策展人，擅长用九个生活提问把枯燥古器物变成少年的连环画线索。</p>
+          </article>
+
+          <article class="mentor-card m-lime">
+            <div class="m-head">
+              <strong>许南山</strong>
+              <span>田野自然笔记</span>
+            </div>
+            <div class="m-img"><img src="/src/assets/images/budao_coach_portrait_1797024075630.jpg" alt="许南山植物博物导师肖像" referrerpolicy="no-referrer" /></div>
+            <p>植物分类插画师，带孩子们用三支水彩笔与一只放大镜建起城市的树木档案库。</p>
+          </article>
+
+          <article class="mentor-card m-blush">
+            <div class="m-head">
+              <strong>周清禾</strong>
+              <span>绘本手工装帧</span>
+            </div>
+            <div class="m-img"><img src="/src/assets/images/kura_portrait_recordist_1796782427234.jpg" alt="周清禾装帧书籍艺术导师肖像" referrerpolicy="no-referrer" /></div>
+            <p>独立出版与孔版印刷手作人，陪孩子攻克锁线与立体折页结构，爱极了童言分镜。</p>
+          </article>
+
+          <article class="mentor-card m-mist">
+            <div class="m-head">
+              <strong>陆明城</strong>
+              <span>小小策展演讲</span>
+            </div>
+            <div class="m-img"><img src="/src/assets/images/hengdu_partner_portrait_1797026817497.jpg" alt="陆明城策展表达导师肖像" referrerpolicy="no-referrer" /></div>
+            <p>建筑空间与叙事设计师，帮内向孩子把收集来的碎石头与旧邮票讲出完整好故事。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6 "Start where you are" — 2x2 Interactive Level Entry Cards -->
+    <section class="levels-band" id="levels">
+      <div class="bp-container">
+        <div class="levels-head">
+          <h2>从孩子当下的<span class="sage-tilted">兴趣出发</span></h2>
+          <p>每个孩子的阅读节奏与专注耐力不同，免费试听课后我们会选出最舒服的起点。</p>
+        </div>
+
+        <div class="levels-grid">
+          <button type="button" class="level-tile" data-level="刚产生好奇心 · 7–8岁启蒙">
+            <div class="sq-icon bg-sky">芽</div>
+            <div class="level-copy">
+              <strong>刚刚产生好奇</strong>
+              <span>从玩转放大镜与 3 句展厅寻宝线索开始建立兴趣</span>
+            </div>
+            <span class="circle-arrow">→</span>
+          </button>
+
+          <button type="button" class="level-tile" data-level="补足观察与表达 · 9–11岁">
+            <div class="sq-icon bg-lime">枝</div>
+            <div class="level-copy">
+              <strong>建立细致观察力</strong>
+              <span>通过手绘解剖与对照抄录养成耐心写生定力</span>
+            </div>
+            <span class="circle-arrow">→</span>
+          </button>
+
+          <button type="button" class="level-tile" data-level="周中持续输出 · 手工成册">
+            <div class="sq-icon bg-blush">书</div>
+            <div class="level-copy">
+              <strong>保持创作不断线</strong>
+              <span>每周两小时安福路工作台，稳步推进季刊画册印刷</span>
+            </div>
+            <span class="circle-arrow">→</span>
+          </button>
+
+          <button type="button" class="level-tile" data-level="小小策展与作品集进阶 · 12–16岁">
+            <div class="sq-icon bg-apricot">展</div>
+            <div class="level-copy">
+              <strong>进阶独立小策展</strong>
+              <span>完成完整个人研究项目立项、展签排版与公开导览</span>
+            </div>
+            <span class="circle-arrow">→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7 Full-Bleed Lime #D2E48C Hybrid Center/Online Band -->
+    <section class="hybrid-lime-band">
+      <div class="bp-container hybrid-split">
+        <div class="hybrid-photo">
+          <img src="/src/assets/images/qingzhou_paper_reading_1796928785880.jpg" alt="安静翻阅博物建筑设计画册的长桌" referrerpolicy="no-referrer" />
+        </div>
+
+        <div class="hybrid-copy">
+          <div class="hero-pill">• 线下工坊 + 居家线上伴学</div>
+          <h2>
+            在最自在的地方<br />
+            <span class="sage-tilted">沉浸生长
+              <svg class="coral-underline" viewBox="0 0 180 14" fill="none" stroke="#E86A33" stroke-width="2.6" stroke-linecap="round"><path d="M2 8 Q90 2 178 9"/></svg>
+            </span>
+          </h2>
+          <p>可以周末带娃走入上海安福路手账工坊与美术馆群，也可在外地通过双向桌面摄像头参加一模一样的材料盒邮寄线上小班。</p>
+          <div class="schedule-chips">
+            <span>周中放后工坊</span>
+            <span>周末馆内导览</span>
+            <span>异地材料包网课</span>
+            <span>寒暑季出版营</span>
+          </div>
+          <button type="button" class="btn-coral-pill" id="limeScheduleBtn">预约匹配当下时段</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8 Tilted Pastel Quote Cards with Yellow 5-Point Star Stickers -->
+    <section class="reviews-band">
+      <div class="bp-container">
+        <h2 class="center-title">
+          家长与小作者们<span class="sage-tilted">怎么说</span>
+        </h2>
+
+        <div class="pastel-quotes-row">
+          <article class="pq-card bg-sky tilt-a">
+            <svg class="star-pin" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L40 22 L60 24 L45 37 L49 57 L32 47 L15 57 L19 37 L4 24 L24 22 Z" fill="#F4BE37" stroke="#E5A91D" stroke-width="2" stroke-linejoin="round"/></svg>
+            <p>“女儿以前进美术馆二十分钟就吵着走，跟着陈老师画了三次宋瓷细节图谱后，现在自己拉着我看铭文拓片。”</p>
+            <div class="pq-meta">
+              <img src="/src/assets/images/kura_portrait_recordist_1796782427234.jpg" alt="周女士头像" referrerpolicy="no-referrer" />
+              <div><strong>周女士</strong><span>家长 · 博物美学导览</span></div>
+            </div>
+          </article>
+
+          <article class="pq-card bg-blush tilt-b">
+            <svg class="star-pin" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L40 22 L60 24 L45 37 L49 57 L32 47 L15 57 L19 37 L4 24 L24 22 Z" fill="#F4BE37" stroke="#E5A91D" stroke-width="2" stroke-linejoin="round"/></svg>
+            <p>“每月手写的观察反馈太珍贵了，不堆空泛表扬词，能明确知道孩子用孔版油墨印第一本书时遇到了什么问题又如何自己改过来。”</p>
+            <div class="pq-meta">
+              <img src="/src/assets/images/budao_coach_portrait_1797024075630.jpg" alt="陆先生头像" referrerpolicy="no-referrer" />
+              <div><strong>陆先生</strong><span>家长 · 绘本手工装帧</span></div>
+            </div>
+          </article>
+
+          <article class="pq-card bg-apricot tilt-c">
+            <svg class="star-pin" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 L40 22 L60 24 L45 37 L49 57 L32 47 L15 57 L19 37 L4 24 L24 22 Z" fill="#F4BE37" stroke="#E5A91D" stroke-width="2" stroke-linejoin="round"/></svg>
+            <p>“十三岁儿子在‘小小策展课’里把攒了两年的绿皮火车票编成展线，竟当众流畅讲了七分钟，眼里有藏不住的笃定。”</p>
+            <div class="pq-meta">
+              <img src="/src/assets/images/hengdu_partner_portrait_1797026817497.jpg" alt="何女士头像" referrerpolicy="no-referrer" />
+              <div><strong>何女士</strong><span>家长 · 小小策展演讲</span></div>
+            </div>
+          </article>
+        </div>
+
+        <div class="rating-summary-pill">★★★★★ 4.9 / 5 分家长复购好评 · 超过 200+ 组实录推荐</div>
+      </div>
+    </section>
+
+    <!-- S9 3-Col Plans (Light / Highlighted Deep Forest Popular / Light) -->
+    <section class="plans-band" id="plans">
+      <div class="bp-container">
+        <div class="band-head-row" style="margin-bottom: 36px;">
+          <h2>透明简单的<span class="sage-tilted">月度方案</span></h2>
+          <p class="small-note">按月加入，随时按学期节奏暂停或切换路径。</p>
+        </div>
+
+        <div class="plans-grid">
+          <article class="plan-card">
+            <div class="plan-top">
+              <span class="plan-name">四人微班</span>
+              <div class="plan-price">¥1,280 <span>/ 月</span></div>
+              <p>每两周馆内实勘 + 工坊桌前共创讨论</p>
+            </div>
+            <ul>
+              <li>✓ 至多 4 名同龄同伴围桌</li>
+              <li>✓ 含基础水彩 / 孔版耗材</li>
+              <li>✓ 每月图文版成长观察单</li>
+              <li>✓ 学期末小型亲友桌面展</li>
+            </ul>
+            <button type="button" class="btn-outline-pill plan-select-btn" data-plan="四人微班 · ¥1,280/月">选择此方案</button>
+          </article>
+
+          <article class="plan-card is-dark-popular">
+            <div class="popular-badge">最多选</div>
+            <div class="plan-top">
+              <span class="plan-name">一对一私席伴学</span>
+              <div class="plan-price">¥2,380 <span>/ 月</span></div>
+              <p>专属美院领学导师，贴合孩子节奏定制课题</p>
+            </div>
+            <ul>
+              <li>✓ 导师一对一深耕观察笔记</li>
+              <li>✓ 每月 4 次工坊或馆内走读</li>
+              <li>✓ 独立装帧成册个人图画书</li>
+              <li>✓ 周末时段优先锁定保留席</li>
+            </ul>
+            <button type="button" class="btn-sage-solid plan-select-btn" data-plan="一对一私席伴学 · ¥2,380/月">选择此方案</button>
+          </article>
+
+          <article class="plan-card">
+            <div class="plan-top">
+              <span class="plan-name">出书密集创作营</span>
+              <div class="plan-price">¥3,480 <span>/ 月</span></div>
+              <p>面向个人作品集或完整独立出版冲刺模块</p>
+            </div>
+            <ul>
+              <li>✓ 每周两次双倍工作台实作</li>
+              <li>✓ 含全套 Riso 4 色独立印版</li>
+              <li>✓ 每周结构分镜复盘面谈</li>
+              <li>✓ 成品入驻工坊展架陈列售签</li>
+            </ul>
+            <button type="button" class="btn-outline-pill plan-select-btn" data-plan="出书密集创作营 · ¥3,480/月">选择此方案</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S10 Alternating Pastel Accordion FAQ -->
+    <section class="bp-faq-band" id="faq">
+      <div class="bp-container faq-narrow">
+        <h2 class="center-title" style="margin-bottom: 32px;">家长常问<span class="sage-tilted">解答</span></h2>
+
+        <div class="bp-faq-list">
+          <details class="bg-sky" open>
+            <summary>没有任何美术基础的小朋友适合从哪一条路径入手？</summary>
+            <p>最推荐从「博物美学导览」或「田野自然笔记」开始。我们不考素描透视，而是先带孩子练习“怎么发现展柜里别人没看见的一块小缺口或叶脉纹路”，下笔自信自然就立住了。</p>
+          </details>
+          <details class="bg-lime">
+            <summary>如果孩子近期周末有体育课或出游安排，可以临时调换课时吗？</summary>
+            <p>只要提前 24 小时在家长群里告知班主任，即可顺延或并入周中安福路工坊补做，材料盒都会单独保留贴名。</p>
+          </details>
+          <details class="bg-blush">
+            <summary>线上同步伴学能保证和线下一样的手作装帧体验吗？</summary>
+            <p>是的，每月 2 号我们会把配齐特种纸、无毒蜡线、竹骨折刀和安全孔版印片的礼盒顺丰寄到家，孩子在家开双机位摄像头就能跟工坊同一张桌子同步锁线。</p>
+          </details>
+          <details class="bg-apricot">
+            <summary>博物馆门票与展览预约需要家长额外操心抢票吗？</summary>
+            <p>不用。合作场馆与特展团队票均由拾页博物社统一走公教团体通道提前七天备好，家长只需按时把孩子送到集合咖啡亭门口即可。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- S11 Split Collage Closing CTA with Flying Ring Notebook -->
+    <section class="closing-collage-band">
+      <div class="bp-container closing-stage">
+        <div class="col-side-photo left-photo">
+          <img src="/src/assets/images/xiangtang_playful_studio_desk_1796933057964.jpg" alt="工坊桌面作品展示" referrerpolicy="no-referrer" />
+        </div>
+
+        <div class="closing-center-box">
+          <svg class="flying-notebook-svg" viewBox="0 0 120 110" aria-hidden="true">
+            <path d="M90 100 C60 88, 66 56, 36 42" fill="none" stroke="rgba(21,48,36,0.28)" stroke-width="2" stroke-dasharray="4 4"/>
+            <g transform="translate(8,4) rotate(-18 28 28)">
+              <rect x="4" y="4" width="44" height="52" rx="4" fill="#FFFDF8" stroke="#E86A33" stroke-width="2.5"/>
+              <line x1="14" y1="16" x2="38" y2="16" stroke="#D5DEC9" stroke-width="2"/>
+              <line x1="14" y1="25" x2="38" y2="25" stroke="#D5DEC9" stroke-width="2"/>
+              <line x1="14" y1="34" x2="34" y2="34" stroke="#D5DEC9" stroke-width="2"/>
+            </g>
+          </svg>
+
+          <div class="hero-pill">• 免费初次 40 分钟观察试听</div>
+          <h2>推开第一扇展厅大门<br />收获属于自己的<span class="sage-tilted">小书</span></h2>
+          <p>一节真实看得到孩子眼睛发亮的见面体验课，不推销年包，先带走一本手工小折页。</p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn-coral-pill" id="closingTrialBtn">预约免费试听课</button>
+            <a href="#mentors" class="btn-outline-pill">认识带队导师</a>
+          </div>
+        </div>
+
+        <div class="col-side-photo right-photo">
+          <img src="/src/assets/images/zhijing_study_workbook_1796808175098.jpg" alt="手工笔记与硬壳工程簿" referrerpolicy="no-referrer" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scalloped-Bottom Dark Forest Footer with Paper Airplane Trail -->
+  <footer class="bp-footer">
+    <div class="bp-container footer-cols">
+      <div>
+        <div class="bp-logo" style="margin-bottom: 12px;">
+          <span class="bp-logo-badge">拾</span>
+          <strong style="color:#F7F5EE;">SHIYUE 拾页博物社</strong>
+        </div>
+        <p class="foot-meta">
+          hello@shiyue-atelier.cn<br />
+          周二至周日 09:30–18:30 · 安福路手工书屋 &amp; 线上小班
+        </p>
+      </div>
+      <div>
+        <div class="foot-h">探索板块</div>
+        <ul class="foot-links">
+          <li><a href="#programs">四大兴趣路径</a></li>
+          <li><a href="#mentors">带队导师名录</a></li>
+          <li><a href="#plans">月度伴学方案</a></li>
+          <li><a href="#faq">家长常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-h">合作场馆</div>
+        <p class="foot-meta">上海当代艺术博物馆 / 震旦博物 / 杭州良渚博物院等 16 座公教合作空间</p>
+      </div>
+    </div>
+
+    <svg class="paper-plane-svg" viewBox="0 0 420 120" fill="none" aria-hidden="true">
+      <path d="M12 108 C88 92, 130 34, 164 46 C198 58, 172 88, 146 72 C122 57, 198 18, 294 26" stroke="rgba(247,245,238,0.28)" stroke-width="2" stroke-dasharray="5 5"/>
+      <polygon points="298,26 274,17 282,27 272,37" fill="#D5DEC9"/>
+    </svg>
+    <div class="footer-scallop-edge" aria-hidden="true"></div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div class="bp-modal" id="bpModal" aria-hidden="true">
+    <div class="bp-modal-card" role="dialog" aria-modal="true">
+      <div class="bp-modal-head">
+        <strong>预约拾页博物 · 40 分钟免费试听观察</strong>
+        <button type="button" id="bpCloseBtn">关闭 ✕</button>
+      </div>
+      <form id="bpForm" class="bp-form">
+        <label>
+          <span>意向兴趣路径 / 月度方案</span>
+          <input type="text" id="bpTrackInput" value="博物美学导览 · 7–12岁小班" />
+        </label>
+        <label>
+          <span>小作者年龄与平时最爱看什么 / 画什么</span>
+          <input type="text" required placeholder="例如：9岁 · 喜欢收集落叶与恐龙拼图" />
+        </label>
+        <label>
+          <span>家长称呼与联络方式</span>
+          <input type="text" required placeholder="接收周六美术馆试听集合点位与耗材确认" />
+        </label>
+        <button type="submit" class="btn-coral-pill" style="width:100%;">确认预约观察体验</button>
+      </form>
+      <div id="bpFormStatus" class="bp-form-status"></div>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

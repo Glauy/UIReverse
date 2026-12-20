@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计点 · 真实人手递送棉纸信物证言框 × 两侧 3D 渐小拍立得走廊</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Noto Serif SC", serif; color: #132620; background: #f4eee4; }
+    .hand-wrap { background: #132620; padding: 42px 24px; }
+    .stage { max-width: 780px; margin: 0 auto; position: relative; border: 1px solid rgba(255,255,255,0.2); overflow: hidden; }
+    .stage img { width: 100%; aspect-ratio: 16/9.6; object-fit: cover; display: block; }
+    .card {
+      position: absolute; top: 50%; left: 42%; transform: translate(-50%, -50%); width: min(360px, 70%);
+      background: rgba(244,238,228,0.96); padding: 22px; border: 1px solid #d45d2c; outline: 1px solid rgba(19,38,32,0.2); outline-offset: -6px; text-align: center;
+    }
+    .dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; border: none; background: #b8b0a2; cursor: pointer; }
+    .dot.active { background: #d45d2c; }
+    .corridor { padding: 56px 24px; display: flex; justify-content: center; align-items: center; gap: 20px; overflow: hidden; }
+    .wing { display: flex; align-items: center; }
+    .wing.r { flex-direction: row-reverse; }
+    .tile { width: 130px; aspect-ratio: 1; background: #fff; padding: 5px; box-shadow: 0 10px 20px rgba(0,0,0,0.14); flex-shrink: 0; }
+    .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .wing.l .tile:nth-child(2) { transform: scale(0.84) translateX(-34px); opacity: 0.9; }
+    .wing.l .tile:nth-child(3) { transform: scale(0.68) translateX(-78px); opacity: 0.7; }
+    .wing.r .tile:nth-child(2) { transform: scale(0.84) translateX(34px); opacity: 0.9; }
+    .wing.r .tile:nth-child(3) { transform: scale(0.68) translateX(78px); opacity: 0.7; }
+    @media (max-width: 760px) { .wing { display: none; } .card { position: static; transform: none; width: 100%; } }
+  </style>
+</head>
+<body>
+  <section class="hand-wrap">
+    <div class="stage">
+      <img src="/src/assets/images/wenyu_hand_card_1797420895163.jpg" alt="手持棉纸卡片" referrerpolicy="no-referrer" />
+      <div class="card">
+        <p id="q" style="margin:0 0 12px;font-size:0.95rem;">“第一次，民宿大堂一推开门就有属于自己的性格，客人离店都在问同款线香。”</p>
+        <strong id="au" style="color:#d45d2c;font-size:0.84rem;">顾清晏 · 栖木山房创始人</strong>
+        <div class="dots">
+          <button class="dot active" data-i="0"></button>
+          <button class="dot" data-i="1"></button>
+          <button class="dot" data-i="2"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="corridor">
+    <div class="wing l">
+      <div class="tile"><img src="/src/assets/images/wenyu_director_hero_1797420896987.jpg" referrerpolicy="no-referrer" /></div>
+      <div class="tile"><img src="/src/assets/images/wenyu_atelier_shelf_1797420896915.jpg" referrerpolicy="no-referrer" /></div>
+      <div class="tile"><img src="/src/assets/images/wenyu_amber_bottles_1797420894557.jpg" referrerpolicy="no-referrer" /></div>
+    </div>
+    <div style="text-align:center;min-width:190px;z-index:5;">
+      <h3 style="margin:0 0 6px;font-size:1.8rem;font-weight:500;">来安福路坐坐</h3>
+      <span style="color:#b56c4f;">@atelier.wenyu</span>
+    </div>
+    <div class="wing r">
+      <div class="tile"><img src="/src/assets/images/wenyu_director_hero_1797420896987.jpg" referrerpolicy="no-referrer" /></div>
+      <div class="tile"><img src="/src/assets/images/wenyu_sunbeam_strip_1797420900968.jpg" referrerpolicy="no-referrer" /></div>
+      <div class="tile"><img src="/src/assets/images/wenyu_footer_sunset_1797420918518.jpg" referrerpolicy="no-referrer" /></div>
+    </div>
+  </section>
+  <script>
+    const qs = [
+      { q: "“第一次，民宿大堂一推开门就有属于自己的性格，客人离店都在问同款线香。”", a: "顾清晏 · 栖木山房创始人" },
+      { q: "“换上冷杉与陈皮调和后，买手店试衣驻留时间直接拉长了近一倍。”", a: "林致远 · 素白 SELECT" },
+      { q: "“联名香氛礼盒秋季上架两周全部清仓，已经成为茶室毛利最高的一条线。”", a: "沈安然 · 言几当代茶室" }
+    ];
+    document.querySelectorAll(".dot").forEach((d) => {
+      d.addEventListener("click", () => {
+        const it = qs[Number(d.dataset.i)];
+        document.querySelectorAll(".dot").forEach((x) => x.classList.remove("active"));
+        d.classList.add("active");
+        document.getElementById("q").textContent = it.q;
+        document.getElementById("au").textContent = it.a;
+      });
+    });
+  </script>
+</body>
+</html>

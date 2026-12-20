@@ -1,0 +1,13 @@
+:root {
+  --cm-bg: #ffffff;
+  --cm-ink: #050505;
+  --cm-ink-soft: #4a4a4e;
+  --cm-ink-muted: #76767d;
+  --cm-hairline: #e4e4e7;
+
+  --cm-font-grotesque: "Space Grotesk", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --cm-font-serif: "Instrument Serif", "Noto Serif SC", Georgia, serif;
+  --cm-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --cm-rail-offset: clamp(188px, 16vw, 240px);
+}

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · Progressive Blur-Reveal Statement + Dual-Font Typography</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Noto+Sans+SC:wght@500;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #ffffff;
+      color: #050505;
+      font-family: "Space Grotesk", "Noto Sans SC", sans-serif;
+      padding: 56px 28px;
+      display: grid;
+      place-items: center;
+    }
+    .wrap { max-width: 780px; width: 100%; }
+    h1 {
+      font-size: clamp(1.85rem, 3.6vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 52px;
+    }
+    .blur-tail {
+      filter: blur(var(--blur, 5.5px));
+      opacity: var(--op, 0.45);
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+    .serif {
+      font-family: "Instrument Serif", serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.12rem;
+      display: block;
+      margin-bottom: 14px;
+    }
+    .skills {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+      margin-bottom: 40px;
+    }
+    .skills li {
+      font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+      font-weight: 700;
+      line-height: 1.12;
+    }
+    .ctrl {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-top: 20px;
+      border-top: 1px solid #e4e4e7;
+      font-size: 0.88rem;
+      color: #4a4a4e;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>
+      我是陈默，常驻上海与苏黎世的独立品牌指导。十年来专注构建克制、锐利且<span id="tail" class="blur-tail">兼具高辨识度字体排印与实时工程交付的数字及空间品牌系统。</span>
+    </h1>
+
+    <span class="serif">Experienced in:</span>
+    <ul class="skills">
+      <li>数字体验架构 · WEB EXPERIENCE</li>
+      <li>完整品牌识别 · BRAND IDENTITY</li>
+      <li>零售空间导视 · SPATIAL SYSTEMS</li>
+      <li>中英文定制字形 · TYPOGRAPHY</li>
+    </ul>
+
+    <div class="ctrl">
+      <label for="scrollSim">模拟页面下滚对焦进度：<strong id="pct">0%</strong></label>
+      <input id="scrollSim" type="range" min="0" max="100" value="0" />
+    </div>
+  </div>
+  <script>
+    const s = document.getElementById("scrollSim");
+    const p = document.getElementById("pct");
+    const t = document.getElementById("tail");
+    s.addEventListener("input", () => {
+      const ratio = s.value / 100;
+      t.style.setProperty("--blur", `${(5.5 * (1 - ratio)).toFixed(2)}px`);
+      t.style.setProperty("--op", (0.45 + 0.55 * ratio).toFixed(2));
+      p.textContent = `${s.value}%`;
+    });
+  </script>
+</body>
+</html>

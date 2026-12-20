@@ -1,0 +1,45 @@
+:root {
+  /* Core Cinema Palette */
+  --bg-void: #0a0a0a;
+  --bg-elevated: #121215;
+  --bg-surface: #18181c;
+  --bg-scrim: rgba(10, 10, 10, 0.88);
+
+  /* Ink Hierarchy */
+  --ink-primary: #f4f4f1;
+  --ink-secondary: #9a9aa2;
+  --ink-muted: #66666e;
+  --ink-inverse: #0a0a0a;
+
+  /* Projection Accents */
+  --accent-tally: #e5392a;
+  --accent-tally-soft: rgba(229, 57, 42, 0.16);
+  --accent-tungsten: #e5a93c;
+
+  /* Hairlines & Surfaces */
+  --line-subtle: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.24);
+
+  /* Vector Typography Stack (Explicit Webfonts Loaded in HTML) */
+  --font-display: 'Space Grotesk', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Inter', 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+  /* Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: clamp(1.35rem, 2.2vw, 2.1rem);
+  --text-2xl: clamp(2rem, 3.6vw, 3.3rem);
+  --text-3xl: clamp(2.8rem, 5vw, 4.75rem);
+
+  /* Spatial Rhythm */
+  --gutter: clamp(20px, 2.4vw, 36px);
+  --container-max: 1440px;
+
+  /* Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 180ms;
+  --t-med: 420ms;
+}

@@ -1,0 +1,21 @@
+/* 穹瞳空间光学 QIONGTONG — Variant 03 Design Tokens
+ * Palette: Pure Obsidian Ground + Electric Cobalt Blue (distinct from Variant 01 crimson & Variant 02 tungsten orange)
+ */
+:root {
+  --qt-bg: #0a0a0d;
+  --qt-surface: #111319;
+  --qt-surface-2: #161923;
+  --qt-cobalt: #4f7cff;
+  --qt-cobalt-bright: #7aa0ff;
+  --qt-cobalt-glow: rgba(79, 124, 255, 0.16);
+  --qt-ink: #f4f6fb;
+  --qt-ink-mid: #a0a7b8;
+  --qt-ink-dim: #5d6475;
+  --qt-hairline: rgba(244, 246, 251, 0.12);
+  --qt-hairline-strong: rgba(244, 246, 251, 0.24);
+  --qt-max: 1320px;
+
+  --qt-font-display: "Space Grotesk", "Noto Sans SC", system-ui, sans-serif;
+  --qt-font-sans: "Noto Sans SC", "Inter", system-ui, sans-serif;
+  --qt-font-mono: "JetBrains Mono", ui-monospace, monospace;
+}

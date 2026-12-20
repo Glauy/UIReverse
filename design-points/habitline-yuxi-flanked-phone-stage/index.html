@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · Flanked Interactive Phone Screen + Inline Capsules</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f7f7f7;
+      color: #131515;
+      font-family: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+      padding: 52px 20px;
+      text-align: center;
+    }
+    h2 {
+      max-width: 720px;
+      margin: 0 auto 36px;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      line-height: 1.35;
+    }
+    .cap {
+      display: inline-block; width: 64px; height: 34px; border-radius: 999px; overflow: hidden;
+      vertical-align: -0.2em; margin: 0 6px;
+    }
+    .cap img { width: 100%; height: 100%; object-fit: cover; }
+    .stage { position: relative; max-width: 1120px; margin: 0 auto; overflow: hidden; padding: 12px 0; }
+    .flank {
+      position: absolute; inset: 50% 0 auto; transform: translateY(-50%);
+      display: flex; gap: 16px; justify-content: center; opacity: 0.92;
+    }
+    .tile {
+      width: 120px; height: 120px; border-radius: 22px; background: #fff;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.05); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 8px; font-size: 12px; font-weight: 600; flex-shrink: 0;
+    }
+    .tile.img { padding: 0; overflow: hidden; }
+    .tile.img img { width: 100%; height: 100%; object-fit: cover; }
+    .phone {
+      position: relative; z-index: 3; width: 340px; margin: 0 auto; border-radius: 42px;
+      background: #121315; padding: 12px; box-shadow: 0 28px 64px rgba(0,0,0,0.22); text-align: left;
+    }
+    .screen { background: #f9f9fb; border-radius: 32px; overflow: hidden; }
+    .dark { background: #141517; color: #fff; padding: 18px; }
+    .body { padding: 16px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .tab { border-radius: 14px; padding: 11px; border: 2px solid transparent; cursor: pointer; text-align: left; }
+    .tab.on { border-color: #131515; }
+    .advice { margin-top: 12px; padding: 12px; border-radius: 14px; background: #fff; border: 1px solid rgba(0,0,0,0.08); font-size: 12px; color: #4e5355; }
+    @media (max-width: 780px) { .flank { display: none; } }
+  </style>
+</head>
+<body>
+  <h2>用真正贴合通勤<span class="cap"><img src="/src/assets/images/yuxi_lifestyle_commute_1797176015834.jpg" alt="" referrerpolicy="no-referrer" /></span>与睡前的界面，把跟读变成日常<span class="cap"><img src="/src/assets/images/linqi_acoustic_pod_1796808172748.jpg" alt="" referrerpolicy="no-referrer" /></span>呼吸。</h2>
+  <div class="stage">
+    <div class="flank">
+      <div class="tile" style="color:#f95b16;">● 晨间精听</div>
+      <div class="tile img"><img src="/src/assets/images/yuxi_lifestyle_commute_1797176015834.jpg" alt="" referrerpolicy="no-referrer" /></div>
+      <div class="tile" style="color:#3b82f6;">🎙 影子 5m</div>
+      <div class="tile img"><img src="/src/assets/images/zhijing_study_workbook_1796808175098.jpg" alt="" referrerpolicy="no-referrer" /></div>
+      <div class="tile" style="color:#8b5cf6;">☾ 熄屏慢放</div>
+      <div class="tile img"><img src="/src/assets/images/linqi_study_teahouse_1796808171800.jpg" alt="" referrerpolicy="no-referrer" /></div>
+    </div>
+    <div class="phone">
+      <div class="screen">
+        <div class="dark">
+          <div style="display:flex;justify-content:space-between;font-size:12px;"><strong id="pct">86% 本周专注入耳</strong><span style="opacity:0.65;">Mon–Sun</span></div>
+          <svg viewBox="0 0 280 76" width="100%" style="margin-top:10px;"><path d="M8 58C48 22 84 48 124 42s72-24 148 4" fill="none" stroke="#f95b16" stroke-width="2.5" stroke-linecap="round"/><circle cx="124" cy="42" r="5" fill="#141517" stroke="#fff" stroke-width="2.5"/></svg>
+        </div>
+        <div class="body">
+          <div style="font-size:12.5px;font-weight:700;">点选切入声景组合</div>
+          <div class="tabs">
+            <button type="button" class="tab on" data-mode="m" style="background:#d7f5dc;"><strong style="font-size:12px;display:block;">早班通勤</strong><span style="font-size:11px;color:#4e5355;">拆词跟读 3 句</span></button>
+            <button type="button" class="tab" data-mode="n" style="background:#e4e4fa;"><strong style="font-size:12px;display:block;">睡前盲听</strong><span style="font-size:11px;color:#4e5355;">去屏 10 分钟</span></button>
+          </div>
+          <div class="advice" id="adv">早晨 08:20 对弱读连音的识别准确率高出 24%。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const pct = document.getElementById("pct");
+    const adv = document.getElementById("adv");
+    document.querySelectorAll(".tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((x) => x.classList.remove("on"));
+        t.classList.add("on");
+        if (t.getAttribute("data-mode") === "m") {
+          pct.textContent = "86% 本周专注入耳";
+          adv.textContent = "早晨 08:20 对弱读连音的识别准确率高出 24%。";
+        } else {
+          pct.textContent = "92% 睡前复盘入耳";
+          adv.textContent = "已切至低蓝光熄屏声波队列，温习今日标星句。";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

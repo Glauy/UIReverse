@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · Basalt Coordinate Hero & Accent Wordmark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #080b0f; color: #f2f5f7; font-family: "Space Grotesk", "Noto Sans SC", sans-serif; }
+    .hero { position: relative; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; padding: 24px 36px 34px; overflow: hidden; }
+    .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.75); }
+    .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,11,15,0.58), rgba(8,11,15,0.22) 48%, rgba(8,11,15,0.95)); }
+    .top { position: relative; z-index: 2; display: grid; grid-template-columns: auto 1fr 1fr auto; gap: 20px; align-items: center; font-family: "JetBrains Mono", monospace; font-size: 12px; color: #9ba5b1; }
+    .mid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 440px; }
+    .mid-box { grid-column: 2; }
+    h1 { font-size: clamp(1.8rem, 2.8vw, 2.4rem); line-height: 1.2; }
+    .btn { margin-top: 18px; display: inline-flex; border: 1px solid rgba(255,255,255,0.25); background: rgba(8,11,15,0.7); cursor: pointer; }
+    .btn span:first-child { padding: 10px 18px; font-size: 13.5px; }
+    .btn span:last-child { width: 40px; background: #e85d04; display: grid; place-items: center; font-weight: 700; }
+    .bot { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+    .wm { font-size: clamp(2.8rem, 7vw, 5.8rem); font-weight: 800; line-height: 0.92; letter-spacing: -0.04em; }
+    .wm span { color: #e85d04; }
+    @media (max-width: 820px) { .top, .mid { grid-template-columns: 1fr; } .mid-box { grid-column: 1; } }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <img class="bg" src="/src/assets/images/xuanqiong_basalt_hero_1797176031406.jpg" alt="" referrerpolicy="no-referrer" />
+    <div class="scrim"></div>
+    <header class="top">
+      <strong style="color:#f2f5f7;font-size:15px;">▲ XUANQIONG®</strong>
+      <div>30.0444N — 122.1068E<br /><strong style="color:#f2f5f7;">舟山外海基地</strong></div>
+      <div>GIS / GITHUB / IEEE</div>
+      <div style="border:1px solid rgba(255,255,255,0.25);padding:7px 12px;">[::] MENU</div>
+    </header>
+    <div class="mid">
+      <div class="mid-box">
+        <h1>以亚毫米遥感重塑深远海工程视野</h1>
+        <div style="margin-top:10px;font-family:'JetBrains Mono',monospace;font-size:12px;color:#9ba5b1;">LiDAR / 合成孔径雷达 / USV 声呐 / 数字孪生</div>
+        <button type="button" class="btn" id="pingBtn"><span>预约海工勘测</span><span>→</span></button>
+      </div>
+    </div>
+    <div class="bot">
+      <div class="wm">XU<span>A</span>NQIONG<sup>®</sup></div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#9ba5b1;">EASTSEA · NORD-LiDAR · BOREAS · TAIDIAN</div>
+    </div>
+  </section>
+  <script>
+    document.getElementById("pingBtn").addEventListener("click", (e) => {
+      e.currentTarget.querySelector("span").textContent = "已登记海况评估";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计点 · 递减阶梯 4 栏线框方案表 + 实心砖红帽条</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #f7f5f0; --red: #c83721; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--red); font-family: "Noto Sans SC", sans-serif; }
+    .head { padding: 36px 48px; border-bottom: 1px solid var(--red); display: flex; justify-content: space-between; align-items: center; }
+    .stage { padding: 40px 36px 72px; display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; }
+    .col { border: 1px solid var(--red); background: var(--bg); margin-left: -1px; transition: box-shadow 0.2s ease, transform 0.2s ease; }
+    .col:first-child { margin-left: 0; }
+    .c2 { margin-top: 64px; } .c3 { margin-top: 128px; } .c4 { margin-top: 192px; }
+    .cap { background: var(--red); color: var(--bg); padding: 18px 14px; text-align: center; font-weight: 700; font-size: 18px; }
+    .bd { padding: 22px 18px 26px; }
+    ul { margin: 14px 0 22px; padding: 0; list-style: none; font-size: 13.5px; display: grid; gap: 7px; }
+    .price { font-size: 28px; font-weight: 700; margin-bottom: 18px; }
+    .oval { padding: 11px 26px; border: 1.5px solid var(--red); border-radius: 50%; background: transparent; color: var(--red); font-weight: 600; cursor: pointer; transform: rotate(-3deg); }
+    .col.picked .cap { background: #1c1917; }
+    @media (max-width: 960px) { .stage { grid-template-columns: 1fr; gap: 18px; } .col { margin-top: 0 !important; margin-left: 0; } }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <h2 style="margin:0;font-size:34px;">透明维保分级阶梯方案</h2>
+    <span id="chosenInfo" style="font-size:14px;font-weight:600;">点击任一阶梯档位比较</span>
+  </div>
+  <div class="stage">
+    <div class="col c1"><div class="cap">01 全机芯精洗复原</div><div class="bd"><p style="margin:0;font-size:13.5px;">三至五年例行全面拆解点油。</p><ul><li>- 三道无水超声波</li><li>- 原装防水胶圈换新</li><li>- 365天走时质保</li></ul><div class="price">¥2,400</div><button class="oval" data-plan="01 全机芯精洗复原 · ¥2,400">选择此档</button></div></div>
+    <div class="col c2"><div class="cap">02 退磁校时气密检</div><div class="bd"><p style="margin:0;font-size:13.5px;">走时受磁快走或涉水后检测。</p><ul><li>- 强磁场衰减消磁</li><li>- 五方位摆幅筛查</li><li>- 10 Bar 干式试漏</li></ul><div class="price">¥680</div><button class="oval" data-plan="02 退磁校时气密检 · ¥680">选择此档</button></div></div>
+    <div class="col c3"><div class="cap">03 复杂计时万年历</div><div class="bd"><p style="margin:0;font-size:13.5px;">导柱轮计时与月相模块专修。</p><ul><li>- 离合间隙重校准</li><li>- 针面热蓝复原工艺</li><li>- 24个月溯源保修</li></ul><div class="price">¥5,800</div><button class="oval" data-plan="03 复杂计时万年历 · ¥5,800">选择此档</button></div></div>
+    <div class="col c4"><div class="cap">04 年度藏家托管</div><div class="bd"><p style="margin:0;font-size:13.5px;">古董孤品保险柜年度恒湿巡检。</p><ul><li>- 首席制表师直联</li><li>- 稀缺配件车床配制</li><li>- 书面状态评级档案</li></ul><div class="price">定制 ↗</div><button class="oval" data-plan="04 年度藏家托管 · 定制">选择此档</button></div></div>
+  </div>
+  <script>
+    document.querySelectorAll(".oval").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".col").forEach(c => c.classList.remove("picked"));
+        b.closest(".col").classList.add("picked");
+        document.getElementById("chosenInfo").textContent = "已锁定对比工单：" + b.dataset.plan;
+      });
+    });
+  </script>
+</body>
+</html>

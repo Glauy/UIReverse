@@ -1,0 +1,46 @@
+/* ==========================================================================
+   KEYGRID 键格 — Relational Tokens (Markfolio Variant 02 · Refined Edition)
+   True-black dot-grid void × anodized aluminum bezels × frosted glass Dock
+   ========================================================================== */
+
+:root {
+  --kg-bg: #020203;
+  --kg-bg-bezel: #09090b;
+  --kg-bg-elev: #0c0d10;
+  --kg-bg-surface: #111216;
+  --kg-bg-card: #0b0c0f;
+
+  --kg-ink: #f5f6f8;
+  --kg-ink-muted: #98a0ae;
+  --kg-ink-dim: #6f7684;
+  --kg-ink-subtle: #555b66;
+
+  --kg-hairline: rgba(255, 255, 255, 0.08);
+  --kg-hairline-strong: rgba(255, 255, 255, 0.14);
+
+  --kg-accent: #3f63f6;
+  --kg-accent-bright: #6482ff;
+  --kg-amber: #d97745;
+  --kg-amber-dark: #4f210e;
+  --kg-amber-glow: rgba(217, 119, 69, 0.28);
+  --kg-emerald: #2dd4bf;
+  --kg-coral: #ff5b62;
+  --kg-crimson: #e11d48;
+
+  --kg-font-display: 'Space Grotesk', 'Noto Sans SC', sans-serif;
+  --kg-font-body: 'Inter', 'Noto Sans SC', sans-serif;
+  --kg-font-mono: 'JetBrains Mono', monospace;
+
+  --kg-radius-sm: 10px;
+  --kg-radius-md: 18px;
+  --kg-radius-lg: 22px;
+  --kg-radius-bezel: 24px;
+  --kg-radius-pill: 999px;
+
+  --kg-container: 960px;
+  --kg-container-wide: 1120px;
+  --kg-gutter: clamp(18px, 4vw, 48px);
+
+  --kg-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --kg-ease-spring: cubic-bezier(0.34, 1.38, 0.64, 1);
+}

@@ -1,0 +1,23 @@
+:root {
+  --sy-bg: #fdf7ef;
+  --sy-sand: #f7ece0;
+  --sy-sand-pill: #f5ebdf;
+  --sy-white: #ffffff;
+  --sy-espresso: #5a3d2b;
+  --sy-espresso-deep: #3f281a;
+  --sy-espresso-muted: #846a59;
+  --sy-espresso-soft: rgba(90, 61, 43, 0.14);
+  --sy-espresso-border: rgba(90, 61, 43, 0.16);
+  --sy-frosted-brown: rgba(90, 61, 43, 0.72);
+  --sy-frosted-light: rgba(253, 247, 239, 0.78);
+  --sy-gold: #c9973b;
+
+  --sy-font-serif: "Hedvig Letters Serif", "Noto Serif SC", "Source Han Serif SC", Georgia, serif;
+  --sy-font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --sy-radius-xl: 24px;
+  --sy-radius-lg: 20px;
+  --sy-radius-md: 16px;
+  --sy-radius-pill: 999px;
+  --sy-max: 1240px;
+}

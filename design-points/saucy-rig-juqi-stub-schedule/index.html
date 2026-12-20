@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计点 · 巡游打孔虚线票根排班 + 服务圈散落倾斜标签</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #12151a; color: #fff; font-family: "Noto Sans SC", sans-serif; padding: 36px 24px; }
+    .wrap { max-width: 960px; margin: 0 auto; display: grid; grid-template-columns: 280px 1fr; gap: 28px; }
+    .hotline {
+      position: relative; background: #f6efe2; color: #12151a; border-radius: 10px 10px 0 0; padding: 14px 18px; margin-top: 16px;
+    }
+    .hotline::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -8px; height: 8px;
+      background: radial-gradient(circle at 8px 0, #f6efe2 7px, transparent 8px) repeat-x; background-size: 16px 8px;
+    }
+    .rows { display: grid; gap: 10px; }
+    .row {
+      display: grid; grid-template-columns: 90px 1fr auto; align-items: center; padding: 12px 18px;
+      border-radius: 10px; background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.68);
+      border: 1px solid rgba(255,255,255,0.1); cursor: pointer; text-align: left;
+    }
+    .row.active { background: #d9f144; color: #12151a; }
+    .day { font-weight: 900; font-size: 1.1rem; border-right: 1.5px dashed currentColor; padding-right: 12px; margin-right: 12px; }
+    .hr { background: rgba(0,0,0,0.38); color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; }
+    .zones { max-width: 960px; margin: 28px auto 0; background: #f6efe2; color: #12151a; border-radius: 16px; padding: 24px; display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+    .z { border-radius: 12px; padding: 16px; min-height: 150px; display: flex; flex-direction: column; justify-content: space-between; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    .t { background: #fff; padding: 5px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 900; }
+    @media (max-width: 780px) { .wrap, .zones { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div>
+      <h2 style="margin:0 0 8px;color:#d9f144;font-size:2rem;font-weight:900;">本周坐标</h2>
+      <p style="margin:0;font-size:0.84rem;opacity:0.75;" id="pin">当前选择：西岸滑板广场林荫</p>
+      <div class="hotline"><small style="opacity:0.7;">调度专线</small><div style="font-weight:900;font-size:1.25rem;">400-882-0917</div></div>
+    </div>
+    <div class="rows">
+      <button class="row active" data-p="今日 · 西岸滑板广场西侧树荫"><span class="day">今天</span><span><strong>西岸滑板广场</strong></span><span class="hr">11:00–22:00</span></button>
+      <button class="row" data-p="周四 · 安福路 288 号梧桐树转角"><span class="day">周四</span><span><strong>安福路转角口</strong></span><span class="hr">11:00–21:00</span></button>
+      <button class="row" data-p="周五 · 大宁郁金香园北广场夜市"><span class="day">周五</span><span><strong>北门草坪夜市</strong></span><span class="hr">17:00–01:00</span></button>
+    </div>
+  </div>
+  <div class="zones">
+    <div class="z" style="background:#a9bd9d;"><strong>0–10 km 核心区</strong><div class="tags"><span class="t" style="transform:rotate(-8deg);">安福路</span><span class="t" style="background:#d9f144;transform:rotate(7deg);">西岸梦中心</span></div></div>
+    <div class="z" style="background:#c8b39e;"><strong>10–20 km 活力带</strong><div class="tags"><span class="t" style="transform:rotate(6deg);">上生新所</span><span class="t" style="background:#ff5d38;color:#fff;transform:rotate(-7deg);">前滩太古里</span></div></div>
+    <div class="z" style="background:#f3ce7b;"><strong>20–35 km 露营节</strong><div class="tags"><span class="t" style="transform:rotate(-5deg);">蟠龙天地</span><span class="t" style="background:#146c43;color:#fff;transform:rotate(8deg);">滴水湖草坪</span></div></div>
+  </div>
+  <script>
+    document.querySelectorAll(".row").forEach((r) => {
+      r.addEventListener("click", () => {
+        document.querySelectorAll(".row").forEach((x) => x.classList.remove("active"));
+        r.classList.add("active");
+        document.getElementById("pin").textContent = "✓ 当前停靠：" + r.dataset.p;
+      });
+    });
+  </script>
+</body>
+</html>

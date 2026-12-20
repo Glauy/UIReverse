@@ -6,12 +6,19 @@
 
 ## 1. Mandatory Skill Routing
 
-Whenever the user provides a reference URL, asks to reverse-engineer a website, or requests creating/rebuilding a divergent site under `sites/<slug>/`:
+Whenever the user provides a reference URL, gives a brief product description with aesthetic inspiration, asks to audit/optimize existing sites against references, or requests creating/rebuilding a divergent site under `sites/<slug>/`:
 
-1. **MUST read and follow `/.agents/skills/premium-ui-reverse/SKILL.md`** first (and load its `references/03-dissection.md`, `references/04-recreation.md`, and `references/05-implementation.md` as required).
-2. **Do NOT substitute generic `frontend-design` SaaS/B2B layout rules** over the reference site's authentic visual grammar. Specifically:
-   - Never collapse a reference site's unique top bar, oversized display scale, centered atmospheric hero, scroll/parallax motion, blur/pastel layering, or interaction patterns into a uniform 3-zone header + split hero + `01/02/03` list + bottom contact form template.
-   - Follow `premium-ui-reverse`'s core rule (**Product = Content Carrier**): **Preserve** the reference site's UX/UI Information Architecture, Hero geometry, container boundary rules (borderless vs. carded), type scale ratios, and 3–6 Signature Design Point Regions; **Adapt** only domain semantic mappings & responsive/reduced-motion fallbacks; **Replace** industry, brand, copy, imagery, and palette completely. Silent loss or generic template collapse is a failure.
+1. **MUST read and follow `/.agents/skills/premium-ui-reverse/SKILL.md`** first (and load its composable stage modules: `references/03-dissection.md`, `references/03a-design-point-audit-lens.md`, `references/04-recreation.md`, and `references/05-implementation.md`, plus `01-modes.md` / `06-library.md` as needed).
+2. **Composable 6-Stage Standard Pipeline**: Chain standardized, loosely-coupled stages (**Stage 0 Zero-Nudge Intake → Stage 1 Full-Scroll Design Reverse Engineering → Stage 2 Product-First & Chinese-Native IA → Stage 3 Selective `Adopt / Adapt / Reject` Translation → Stage 4 Relational Tokens & Split Build → Stage 5 Live Desktop/Mobile Inspection & 10-Dim Review**). When optimizing existing products rather than creating from scratch, compose `Stage 1 + Product Diagnosis → Stage 3..5`.
+3. **Reference = Methodological Inspiration, Never Mandatory Blueprint**:
+   - Understand *why* a reference's layout composition, visual hierarchy, spatial rhythm, and interactions work—and explicitly filter out weak, bloated, mobile-broken, or unsuitable parts (`Reject`). Never blindly clone 1:1 sections just to match pixel height when they weaken the target product's IA.
+   - Simultaneously, never collapse authentic regional craft into a generic AI SaaS template (uniform `bg-white rounded-card` grids, redundant nested borders, fake "breathing room" via empty gaps alone, or surface-only color/font swaps).
+   - Diagnose and fix spatial comfort across all 5 actual levers: *content density, module size variation, single clear focal point, typographic measure/scale, and container restraint*.
+4. **Zero-Nudge Minimal Input Execution**: When given only a reference URL plus a short product description, autonomously infer authentic target users, Chinese-native IA, realistic data depth, complete interactive states, and desktop + mobile quality without requiring multi-round user nudging.
+5. **Visual-First Divergence & Anti-Agency Product Archetype Rule**:
+   - When the user does not lock a specific product category, NEVER start divergence solely from the reference's literal business industry (e.g., cloning a portfolio/studio site into another `"XX设计所 / 工作室 / 创意工坊"`).
+   - Apply **70/30 Dual-Axis Synthesis**: first diagnose what **product types** the reference's visual mood, hero tension, and slot anatomy natively serve (**70% Visual-Structural Affordance priority**), then cross-calibrate conversion cadence and trust signals against the reference's functional logic (**30% Domain Calibration**). When reference aesthetics conflict with plain agency copy, **Visual Affordance wins**.
+   - Rotate freely across all legitimate product archetypes (DTC consumer hardware/physical flagship, SaaS/desktop utility, paid media/archive, live events/ticketing pass, directory/marketplace). Same-source siblings (`01 / 02 / 03+`) **must** vary in product archetype—not just swap craft nouns inside an agency skeleton.
 
 ---
 
@@ -21,20 +28,25 @@ Whenever the user provides a reference URL, asks to reverse-engineer a website, 
   - Design system tokens & 3 visual themes (`atelier`, `swiss`, `botanical` × Light/Dark) live in `src/styles/tokens.css` and `src/styles/themes/*.css`.
   - Site catalog index lives in `src/data/sites.json`, mapped to the 4 gallery genres via `CATEGORY_MAP` in `src/App.tsx`.
 - **Isolated Divergent Sites (`sites/<slug>/`)**: Each recreation is 100% physically isolated with 5 files:
-  - `index.html`, `tokens.css`, `styles.css`, `main.js`, and `analysis-report.md` (Chinese report + checklist).
-  - Vite multi-entry build (`vite.config.ts`) auto-discovers every `sites/<slug>/index.html`.
+  - `index.html`, `tokens.css`, `styles.css`, `main.js`, and `analysis-report.md` (Chinese report + `Adopt/Adapt/Reject` matrix + 10-Dim review checklist).
+  - Vite multi-entry build (`vite.config.ts`) auto-discovers every `sites/<slug>/index.html` and copies `analysis-report.md` + `/src/assets/` into `dist/`.
   - Multi-variant divergence rule: Same-source recreations sit as sibling directories (`<prefix>-<variant>/`) sharing identical `referenceUrl` in `src/data/sites.json` with `variantLabel` / `variantLabelEn`.
-- **Reusable Design Points (`design-points/<point-slug>/index.html` + `src/data/design-points.json`)**: For new sites, extract 3–6 reusable regional UX/UI design points as interactive standalone region demos (auto-discovered by `vite.config.ts`) and register them in `src/data/design-points.json` linked by `sourceSiteSlug`.
+- **Reusable Design Points (`design-points/<point-slug>/index.html` + `src/data/design-points.json`)**: For new sites when catalog registration is needed, extract **3–6+ high-reuse regional UX/UI design points** (covering Top, Mid, and Lower zones) as interactive standalone region demos (auto-discovered by `vite.config.ts`) and register them in `src/data/design-points.json` linked by `sourceSiteSlug`.
 - **Assets (`src/assets/images/`)**: All images must live locally under `/src/assets/images/` (no fragile external URLs) with `referrerpolicy="no-referrer"` and `onerror` fallback.
 - **Documentation (`docs/`)**: Read `/docs/README.md` for architecture decisions, multi-variant rules, SOP, site catalog, and design system specs.
 
 ---
 
-## 3. Verification Commands
+## 3. Verification Commands & Browser Loop
 
 Before completing any site or hub change:
 
 ```bash
+# Live desktop + mobile verification (inspect PNGs visually, then remove temp .tmp_* dirs)
+node .agents/skills/premium-ui-reverse/scripts/audit_url.mjs http://localhost:3000/sites/<slug>/index.html --out .tmp_audit/desktop
+node .agents/skills/premium-ui-reverse/scripts/audit_url.mjs http://localhost:3000/sites/<slug>/index.html --width 390 --out .tmp_audit/mobile
+
+# Code & bundle checks
 node --check sites/<slug>/main.js
 npm run lint
 npm run build

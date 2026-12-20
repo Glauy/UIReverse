@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 极微人机 · 3×2 实证 Bento、粘滞堆叠流程卡与地平线页脚</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FBF4E6;
+      --card: #EFE7D6;
+      --obsidian: #141414;
+      --ink: #141414;
+      --muted: #6C6558;
+      --amber: #D8A464;
+      --font-display: "PingFang SC", "Noto Sans SC", -apple-system, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--cream);
+      color: var(--ink);
+      font-family: var(--font-display);
+      overflow-x: clip;
+    }
+    .stage {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px clamp(20px, 4vw, 56px);
+    }
+    .proof-title {
+      text-align: center;
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 32px;
+    }
+    /* Pluto's 3-Column 2-Row Asymmetric Bento Proof Grid */
+    .bento-3x2 {
+      display: grid;
+      grid-template-columns: 0.9fr 1.45fr 1fr;
+      grid-template-rows: 290px 240px;
+      gap: 16px;
+      margin-bottom: 72px;
+    }
+    .stat-photo {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #1C1A17;
+      color: var(--cream);
+    }
+    .stat-photo img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.48;
+    }
+    .stat-photo-in {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .big-num { font-size: 48px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+    .mono-blurb { font-family: var(--font-mono); font-size: 12px; line-height: 1.55; opacity: 0.86; margin-top: 10px; }
+    .stat-foot { font-family: var(--font-mono); font-size: 12px; border-top: 1px solid rgba(251,244,230,0.22); padding-top: 10px; }
+
+    .quote-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stars-head { display: flex; justify-content: space-between; align-items: center; }
+    .q-btn {
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 1px solid rgba(20,20,20,0.2); background: transparent; cursor: pointer;
+    }
+    .q-btn:hover { background: var(--ink); color: var(--cream); }
+    .quote-text { font-size: 17px; font-weight: 500; line-height: 1.52; }
+    .quote-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+    .quote-user { display: flex; align-items: center; gap: 10px; }
+    .quote-user img { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; }
+    .quote-user small { display: block; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+
+    /* Column 3 spanning 2 rows */
+    .tall-satisfaction {
+      grid-column: 3;
+      grid-row: 1 / 3;
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--card);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .tall-satisfaction > img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 68%; object-fit: cover;
+    }
+    .tall-fade {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(239,231,214,0) 32%, #EFE7D6 66%);
+    }
+    .tall-overlay {
+      position: relative;
+      z-index: 2;
+      padding: 24px;
+    }
+    .avatar-stack { display: flex; margin-top: 14px; }
+    .avatar-stack img {
+      width: 34px; height: 34px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--card); margin-left: -8px;
+    }
+    .avatar-stack img:first-child { margin-left: 0; }
+
+    /* Row 2 left cycling brand logo & Row 2 mid horizon still */
+    .logo-cycle-card {
+      background: var(--card);
+      border: none;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .logo-cycle-card:hover { background: #E5DAC2; }
+
+    .bento-plate {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #141414;
+    }
+    .bento-plate img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .bento-plate.is-paused img { transform: scale(1); }
+    .bento-plate:not(.is-paused) img { transform: scale(1.06); }
+    .pause-pill {
+      position: absolute;
+      left: 14px; bottom: 14px;
+      background: rgba(20,20,20,0.68);
+      backdrop-filter: blur(8px);
+      color: var(--cream);
+      border: 1px solid rgba(251,244,230,0.22);
+      border-radius: 99px;
+      padding: 5px 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    /* Sticky-Stacking White -> Black -> Sand Process Step Cards */
+    .sticky-stack {
+      max-width: 820px;
+      margin: 0 auto 72px;
+      display: grid;
+      gap: 24px;
+    }
+    .step-card {
+      position: sticky;
+      top: var(--sticky-top, 24px);
+      border-radius: 20px;
+      padding: 30px 34px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.9fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 22px 46px rgba(20, 20, 20, 0.08);
+    }
+    .step-card.white { background: #FFFFFF; color: var(--ink); border: 1px solid rgba(20,20,20,0.08); }
+    .step-card.black { background: var(--obsidian); color: var(--cream); }
+    .step-card.sand { background: var(--card); color: var(--ink); border: 1px solid rgba(20,20,20,0.08); }
+    .step-head {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 14px;
+      border-bottom: 1px solid currentColor;
+      opacity: 0.9;
+    }
+    .step-head h3 { font-size: 22px; font-weight: 700; }
+    .step-head span { font-family: var(--font-mono); font-size: 12px; opacity: 0.72; }
+    .step-bullets p {
+      font-family: var(--font-mono);
+      font-size: 13px; line-height: 1.6; opacity: 0.82; margin-bottom: 12px;
+    }
+    .step-bullets ul { list-style: none; font-family: var(--font-mono); font-size: 13px; line-height: 1.8; }
+    .step-diagram {
+      background: rgba(251, 244, 230, 0.14);
+      border: 1px solid rgba(128,128,128,0.22);
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      place-items: center;
+      aspect-ratio: 4 / 3;
+    }
+
+    /* Crosshair Horizon Footer */
+    .horizon-footer {
+      position: relative;
+      background: #100F0D;
+      color: var(--cream);
+      overflow: hidden;
+      padding: 44px clamp(20px, 4vw, 56px) 24px;
+    }
+    .horizon-footer > img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.35;
+    }
+    .footer-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid rgba(251,244,230,0.16);
+      padding-bottom: 32px;
+      margin-bottom: 24px;
+      gap: 32px;
+    }
+    .footer-form { display: flex; margin-top: 16px; max-width: 380px; }
+    .footer-form input {
+      flex: 1; background: rgba(20,20,20,0.7); border: 1px solid rgba(251,244,230,0.22);
+      color: var(--cream); padding: 10px 12px; font-family: var(--font-mono); font-size: 12px;
+    }
+    .footer-form button {
+      background: var(--cream); color: #141414; border: none; padding: 10px 16px;
+      font-family: var(--font-mono); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .footer-wordmark {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(54px, 10vw, 136px);
+      font-weight: 800;
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+    }
+    @media (max-width: 920px) {
+      .bento-3x2 { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .tall-satisfaction { grid-column: auto; grid-row: auto; min-height: 300px; }
+      .step-card, .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <h2 class="proof-title">真实交付，主机厂 3×2 实证矩阵</h2>
+
+    <div class="bento-3x2">
+      <div class="stat-photo">
+        <img src="/src/assets/images/jiwei_rotary_knob_1797079144159.jpg" alt="台架实测细节" referrerpolicy="no-referrer" />
+        <div class="stat-photo-in">
+          <div>
+            <div class="big-num">197+</div>
+            <p class="mono-blurb">服务新能源旗舰车型与低空载人飞行器量产人因系统交付</p>
+          </div>
+          <div class="stat-foot">台架定型与量产模块</div>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <div class="stars-head">
+          <div style="letter-spacing:2px;font-size:14px">★★★★★</div>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="q-btn" id="prevQuote" aria-label="上一条">←</button>
+            <button type="button" class="q-btn" id="nextQuote" aria-label="下一条">→</button>
+          </div>
+        </div>
+        <p class="quote-text" id="qText">“极微人机把原本需要四层菜单才能调出的航电备降指引，浓缩成右手拇指盲操一步触发，通过了整队试飞员盲测。”</p>
+        <div class="quote-bottom">
+          <div class="quote-user">
+            <img id="qAvatar" src="/src/assets/images/budao_coach_portrait_1797024075630.jpg" alt="陈秉文" referrerpolicy="no-referrer" />
+            <div>
+              <strong id="qName">陈秉文</strong>
+              <small id="qRole">零界智驾座舱总师 · Lingjie Auto</small>
+            </div>
+          </div>
+          <span aria-hidden="true" style="font-weight:800;opacity:0.6">𝕏</span>
+        </div>
+      </div>
+
+      <div class="tall-satisfaction">
+        <img src="/src/assets/images/jiwei_evtol_console_1797079123078.jpg" alt="低空座舱驾驶席实景" referrerpolicy="no-referrer" />
+        <div class="tall-fade" aria-hidden="true"></div>
+        <div class="tall-overlay">
+          <div class="big-num">84%</div>
+          <p class="mono-blurb" style="color:#433E34">老客户多代电子电气架构续约与满意率</p>
+          <div class="avatar-stack">
+            <img src="/src/assets/images/budao_coach_portrait_1797024075630.jpg" alt="工程师 1" referrerpolicy="no-referrer" />
+            <img src="/src/assets/images/hengdu_partner_portrait_1797026817497.jpg" alt="工程师 2" referrerpolicy="no-referrer" />
+            <img src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="工程师 3" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="logo-cycle-card" id="brandBtn" title="点击切换合作主机厂">
+        <span id="brandMark">◉</span>
+        <span id="brandWord">LINGJIE</span>
+      </button>
+
+      <div class="bento-plate" id="bentoPlate">
+        <img src="/src/assets/images/bathys_titanium_sphere_1796807639498.jpg" alt="航电耐压舱视觉" referrerpolicy="no-referrer" />
+        <button type="button" class="pause-pill" id="bentoPauseBtn">II Pause</button>
+      </div>
+    </div>
+
+    <div class="sticky-stack">
+      <div class="step-card white" style="--sticky-top: 32px">
+        <div class="step-head">
+          <h3>Step-01 · 座舱人因基线定义</h3>
+          <span>Phase 01</span>
+        </div>
+        <div class="step-bullets">
+          <p>在开启任何表层美化前，先跑通强光、夜间与盲操情景下的驾驶注意安全边界。</p>
+          <ul>
+            <li>• 眼动注视区划分</li>
+            <li>• 最高优先级告警树</li>
+            <li>• 单指盲操按键指派</li>
+          </ul>
+        </div>
+        <div class="step-diagram" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="96" height="96" fill="none" stroke="currentColor" stroke-width="4">
+            <circle cx="60" cy="60" r="38" stroke-dasharray="6 4"/>
+            <circle cx="60" cy="60" r="18"/>
+            <line x1="60" y1="10" x2="60" y2="110"/><line x1="10" y1="60" x2="110" y2="60"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="step-card black" style="--sticky-top: 84px">
+        <div class="step-head">
+          <h3>Step-02 · CNC 硬件与像素同步台架</h3>
+          <span>Phase 02</span>
+        </div>
+        <div class="step-bullets">
+          <p>打磨真实铝合金旋钮棘轮力度曲线，并绑定高帧率 Shader 直出屏幕真机调试。</p>
+          <ul>
+            <li>• 磁场编码阻尼采样</li>
+            <li>• Qt / Unreal 实时工程</li>
+            <li>• 低温带手套触碰盲测</li>
+          </ul>
+        </div>
+        <div class="step-diagram" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="96" height="96" fill="none" stroke="#FBF4E6" stroke-width="3">
+            <polygon points="60,16 96,36 96,76 60,96 24,76 24,36"/>
+            <circle cx="60" cy="56" r="18" stroke="#D8A464"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="step-card sand" style="--sticky-top: 136px">
+        <div class="step-head">
+          <h3>Step-03 · 量产护航与发版落地</h3>
+          <span>Phase 03</span>
+        </div>
+        <div class="step-bullets">
+          <p>与车规级座舱域控制器团队逐帧校验像素偏移、多国语种排版及 OTA 热更新包。</p>
+          <ul>
+            <li>• 量产走查与帧率压测</li>
+            <li>• 设计资产版本管线</li>
+            <li>• SOP 长期迭代护航</li>
+          </ul>
+        </div>
+        <div class="step-diagram" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="96" height="96" fill="none" stroke="#141414" stroke-width="3.5">
+            <path d="M26 88 L68 46 M52 46 L68 46 L68 62"/>
+            <circle cx="60" cy="60" r="14"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="horizon-footer">
+    <img src="/src/assets/images/jiwei_cockpit_hero_1797079122123.jpg" alt="夜航座舱底景" referrerpolicy="no-referrer" />
+    <div class="footer-grid">
+      <div>
+        <h3 style="font-size: 24px; font-weight: 500; max-width: 24ch;">订阅季度人因白皮书与工程简讯</h3>
+        <form class="footer-form" id="subForm">
+          <input type="email" required placeholder="输入工作邮箱订阅简讯..." />
+          <button type="submit">订阅内参</button>
+        </form>
+        <p id="subMsg" style="font-family: var(--font-mono); font-size: 11px; color: var(--amber); margin-top: 8px;"></p>
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 13px; line-height: 1.9;">
+        <div>杭州滨江区聚业路人因实验室 · 慕尼黑人机工作室</div>
+        <div>hello@jiwei-hmi.cn · +86 (571) 8809-4210</div>
+      </div>
+    </div>
+    <div class="footer-wordmark">JIWEI 极微</div>
+  </footer>
+
+  <script>
+    const QUOTES = [
+      { text: '“极微人机把原本需要四层菜单才能调出的航电备降指引，浓缩成右手拇指盲操一步触发，通过了整队试飞员盲测。”', name: '陈秉文', role: '零界智驾座舱总师 · Lingjie Auto', img: '/src/assets/images/budao_coach_portrait_1797024075630.jpg' },
+      { text: '“旋钮阻尼棘轮与屏幕动效在车规芯片上实现了 8ms 内同步，暴雨夜高速切道几乎不需低头。”', name: '周闻博', role: '天穹航空航电主任 · Skyloop', img: '/src/assets/images/hengdu_partner_portrait_1797026817497.jpg' }
+    ];
+    let qi = 0;
+    const renderQ = () => {
+      const q = QUOTES[qi];
+      document.getElementById('qText').textContent = q.text;
+      document.getElementById('qName').textContent = q.name;
+      document.getElementById('qRole').textContent = q.role;
+      document.getElementById('qAvatar').src = q.img;
+    };
+    document.getElementById('prevQuote').addEventListener('click', () => { qi = (qi - 1 + QUOTES.length) % QUOTES.length; renderQ(); });
+    document.getElementById('nextQuote').addEventListener('click', () => { qi = (qi + 1) % QUOTES.length; renderQ(); });
+
+    const BRANDS = [['◉', 'LINGJIE'], ['▲', 'SKYLOOP'], ['◆', 'DEEPSEA'], ['■', 'JINGYE']];
+    let bi = 0;
+    document.getElementById('brandBtn').addEventListener('click', () => {
+      bi = (bi + 1) % BRANDS.length;
+      document.getElementById('brandMark').textContent = BRANDS[bi][0];
+      document.getElementById('brandWord').textContent = BRANDS[bi][1];
+    });
+
+    const plate = document.getElementById('bentoPlate');
+    const pBtn = document.getElementById('bentoPauseBtn');
+    pBtn.addEventListener('click', () => {
+      plate.classList.toggle('is-paused');
+      pBtn.textContent = plate.classList.contains('is-paused') ? '▶ Play' : 'II Pause';
+    });
+
+    document.getElementById('subForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('subMsg').textContent = '✓ 已为您加入 2026 极微人机季刊投递名单。';
+    });
+  </script>
+</body>
+</html>

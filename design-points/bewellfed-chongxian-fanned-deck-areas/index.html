@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — 宠鲜集 · 倾角引语卡夹峙视频人像与深绿内框区域核查</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest: #004B1A;
+      --forest-dark: #003512;
+      --lime: #C4FF88;
+      --oat: #F9F2E6;
+      --muted: #526755;
+      --font-serif: "Noto Serif SC", "Songti SC", Georgia, serif;
+      --font-sans: "PingFang SC", -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #FFFFFF;
+      color: var(--forest);
+      font-family: var(--font-sans);
+      overflow-x: clip;
+    }
+    .fan-section {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 48px clamp(20px, 4vw, 56px);
+      text-align: center;
+    }
+    .fan-pill {
+      display: inline-block;
+      background: var(--oat);
+      border-radius: 99px;
+      padding: 5px 14px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+    .fan-section h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4.2vw, 52px);
+      font-weight: 500;
+      margin-bottom: 40px;
+    }
+    /* Tilted Cream Quote Cards flanking Upright Video Portrait */
+    .fan-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 48px;
+    }
+    .tilt-quote {
+      width: 295px;
+      background: var(--oat);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: left;
+      box-shadow: 0 14px 28px rgba(0, 75, 26, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s;
+    }
+    .tilt-quote.left { transform: rotate(-6deg); }
+    .tilt-quote.right { transform: rotate(6deg); }
+    .tilt-quote:hover {
+      transform: rotate(0deg) translateY(-6px);
+      box-shadow: 0 20px 38px rgba(0, 75, 26, 0.14);
+      z-index: 4;
+    }
+    .q-avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; }
+    .stars { color: #F59E0B; font-size: 13px; margin-bottom: 10px; }
+    .q-copy { font-size: 13px; line-height: 1.65; margin-bottom: 14px; }
+    .q-name { font-family: var(--font-serif); font-size: 17px; font-weight: 700; text-decoration: none; }
+    .q-meta { font-size: 11px; color: var(--muted); }
+
+    .video-portrait {
+      position: relative;
+      width: 260px;
+      height: 360px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #102014;
+      box-shadow: 0 24px 44px rgba(0, 75, 26, 0.18);
+      cursor: pointer;
+    }
+    .video-portrait > img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    }
+    .video-portrait::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.08) 55%, rgba(0,0,0,0.35) 100%);
+    }
+    .video-top {
+      position: relative; z-index: 2;
+      display: flex; align-items: center; gap: 10px;
+      padding: 16px; color: #FFFFFF; text-align: left;
+    }
+    .video-top img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+    .video-top strong { display: block; font-size: 13px; }
+    .video-top span { font-size: 11px; opacity: 0.85; }
+    .lime-play {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      z-index: 3; width: 58px; height: 58px; border-radius: 50%; border: none;
+      background: var(--lime); color: var(--forest); font-size: 20px;
+      display: grid; place-items: center; cursor: pointer;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .stats-divided {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      max-width: 720px;
+      margin: 0 auto 12px;
+      border-top: 1px solid rgba(0,75,26,0.12);
+      padding-top: 28px;
+    }
+    .stat-cell { flex: 1; padding: 0 18px; }
+    .lime-rule { width: 1.5px; background: var(--lime); }
+    .stat-num { font-family: var(--font-serif); font-size: clamp(32px, 4vw, 48px); font-weight: 500; color: #3A6B47; }
+    .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* Forest Green Service Area Section w/ Darker Forest Inset Card & Bottom Cropped Bowls */
+    .coverage-band {
+      background: var(--forest);
+      color: #FFFFFF;
+      padding: 56px clamp(20px, 4vw, 56px);
+    }
+    .cov-grid {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .area-dark-card {
+      background: var(--forest-dark);
+      border: 1px solid rgba(196, 255, 136, 0.18);
+      border-radius: 20px;
+      padding: 28px 24px 0;
+      overflow: hidden;
+      text-align: center;
+    }
+    .area-dark-card h3 { font-family: var(--font-serif); font-size: 22px; margin-bottom: 18px; }
+    .zone-pins {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 24px;
+    }
+    .pin-pill {
+      background: rgba(255, 255, 255, 0.1);
+      color: #E3F6DE;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .pin-pill.active, .pin-pill.white-cta {
+      background: #FFFFFF;
+      color: var(--forest);
+      font-weight: 700;
+    }
+    .bottom-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .bottom-strip img {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px 10px 0 0; display: block;
+    }
+    .dispatch-box {
+      margin-top: 22px;
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 3px solid var(--lime);
+      padding: 14px 18px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .story-drawer {
+      display: none;
+      max-width: 540px;
+      margin: 0 auto 24px;
+      background: var(--oat);
+      border: 1px solid rgba(0,75,26,0.16);
+      border-radius: 14px;
+      padding: 16px 20px;
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .story-drawer.open { display: block; }
+    @media (max-width: 900px) {
+      .cov-grid { grid-template-columns: 1fr; }
+      .stats-divided { flex-direction: column; gap: 16px; }
+      .lime-rule { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <section class="fan-section">
+    <div class="fan-pill">• 真实喂养回执 •</div>
+    <h2>毛孩碗底一干二净的真实回馈</h2>
+
+    <div class="fan-row">
+      <div class="tilt-quote left">
+        <img class="q-avatar" src="/src/assets/images/budao_coach_portrait_1797024075630.jpg" alt="沈子昂" referrerpolicy="no-referrer" />
+        <div class="stars">★★★★★</div>
+        <p class="q-copy">“家里七岁边牧换过三家冻干都轻微软便，改吃宠鲜集鸭肉梨泥两周后粪便完全成型，毛色亮泽到邻居天天问。”</p>
+        <div class="q-name">沈子昂</div>
+        <div class="q-meta">7岁边牧家长 · 续订第 11 月</div>
+      </div>
+
+      <div class="video-portrait" id="playStoryBtn">
+        <img src="/src/assets/images/rongjie_fluffy_cushions_bento_1797029929129.jpg" alt="伴侣犬居家照" referrerpolicy="no-referrer" />
+        <div class="video-top">
+          <img src="/src/assets/images/hengdu_partner_portrait_1797026817497.jpg" alt="林雨晨" referrerpolicy="no-referrer" />
+          <div>
+            <strong>林雨晨</strong>
+            <span>三文鱼单一蛋白 · 第 8 个月</span>
+          </div>
+        </div>
+        <button type="button" class="lime-play" aria-label="播放故事">▶</button>
+      </div>
+
+      <div class="tilt-quote right">
+        <img class="q-avatar" src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="许若晴" referrerpolicy="no-referrer" />
+        <div class="stars">★★★★★</div>
+        <p class="q-copy">“很少见到直接把钙磷实测比和克重印在包装正面的低温鲜食。给胰腺恢复期的柯基订控脂火鸡包省心太多。”</p>
+        <div class="q-name">许若晴</div>
+        <div class="q-meta">注册小动物医师 · 临床营养指导</div>
+      </div>
+    </div>
+
+    <div class="story-drawer" id="storyDrawer">
+      <strong>林雨晨 &amp;「年糕」实录日记：</strong> “第 5 周开始红褐色泪痕几乎完全退净，每天隔温水 45 秒直接倒瓷碗，连汤汁都舔干。”
+    </div>
+
+    <div class="stats-divided">
+      <div class="stat-cell">
+        <div class="stat-num">2,400+</div>
+        <div class="stat-label">长期喂养犬猫家庭</div>
+      </div>
+      <div class="lime-rule" aria-hidden="true"></div>
+      <div class="stat-cell">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">首月吃空盘与便态改善率</div>
+      </div>
+      <div class="lime-rule" aria-hidden="true"></div>
+      <div class="stat-cell">
+        <div class="stat-num">6 年</div>
+        <div class="stat-label">中央鲜食厨房零召回记录</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="coverage-band">
+    <div class="cov-grid">
+      <div class="area-dark-card">
+        <h3>冷链覆盖区域</h3>
+        <div class="zone-pins" id="zonePills">
+          <button type="button" class="pin-pill active" data-info="杭州主城冷链圈：当日 16:00 前下单，次晨 07:30–10:30 冰板专送达。">📍 杭州主城</button>
+          <button type="button" class="pin-pill" data-info="上海徐汇及外环内：当夜分装凌晨发车，次日中午前 0–4℃ 送达。">📍 上海徐汇</button>
+          <button type="button" class="pin-pill" data-info="苏州工业园区与姑苏区：顺丰生鲜干线冰袋直达。">📍 苏州园区</button>
+          <button type="button" class="pin-pill" data-info="南京河西与鼓楼区：循环 EPP 箱配双固冰保鲜次日达。">📍 南京河西</button>
+          <button type="button" class="pin-pill white-cta" data-info="宁波 / 无锡 / 常州冷链站点每月持续扩线中。">+ 更多城市即将开通</button>
+        </div>
+        <div class="bottom-strip">
+          <img src="/src/assets/images/chongxian_salmon_bowl_1797079125248.jpg" alt="三文鱼碗" referrerpolicy="no-referrer" />
+          <img src="/src/assets/images/chongxian_beef_bowl_1797079170685.jpg" alt="草饲牛霖" referrerpolicy="no-referrer" />
+          <img src="/src/assets/images/chongxian_duck_bowl_1797079171288.jpg" alt="清润鲜鸭" referrerpolicy="no-referrer" />
+        </div>
+      </div>
+
+      <div>
+        <span class="green-pill" style="border:1px solid rgba(255,255,255,0.28);display:inline-block;padding:4px 14px;border-radius:99px;font-size:12px;">• 自建城市低温冷链专送 •</span>
+        <h2 style="font-family:var(--font-serif);font-size:clamp(32px,4vw,46px);font-weight:500;line-height:1.15;margin:14px 0;">今日现烹入箱，<br />明早鲜达门前</h2>
+        <p style="font-size:14px;color:rgba(255,255,255,0.82);line-height:1.7;">
+          严选人类级肉源当日现烹经真空急速冷却后配备食品级固冰直发，拒绝高温膨化与冻库长期堆放。
+        </p>
+        <div class="dispatch-box" id="covStatus">
+          杭州主城冷链圈：当日 16:00 前下单，次晨 07:30–10:30 冰板专送达。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.getElementById('playStoryBtn').addEventListener('click', () => {
+      document.getElementById('storyDrawer').classList.toggle('open');
+    });
+    const pills = document.querySelectorAll('.pin-pill');
+    const out = document.getElementById('covStatus');
+    pills.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        pills.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        out.textContent = btn.getAttribute('data-info');
+      });
+    });
+  </script>
+</body>
+</html>

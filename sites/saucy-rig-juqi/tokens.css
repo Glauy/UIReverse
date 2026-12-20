@@ -1,0 +1,22 @@
+:root {
+  /* Electric Cobalt Cold-Brew Rig Palette (Rotated away from Saucy Rig Ferrari Red) */
+  --bg-cobalt: #1847c6;
+  --bg-cobalt-deep: #12379d;
+  --bg-cream: #f6efe2;
+  --bg-obsidian: #12151a;
+  --bg-emerald: #146c43;
+  --bg-cocoa: #69493f;
+  --bg-apricot: #f2aa36;
+  --bg-chartreuse: #d9f144;
+  --bg-coral: #ff5d38;
+  --bg-lilac: #7277ec;
+  --bg-frame: #ffffff;
+
+  --ink-dark: #12151a;
+  --ink-light: #f6efe2;
+  --ink-muted: #585249;
+
+  --font-display: "Noto Sans SC", "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Noto Sans SC", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}

@@ -1,0 +1,27 @@
+:root {
+  --bg: #ffffff;
+  --surface: #f5f5f5;
+  --surface-soft: #f7f7f7;
+  --dark: #212121;
+  --dark-card: #292929;
+  --dark-btn: #343434;
+  --obsidian: #161a18;
+  --ink: #212121;
+  --ink-muted: #767676;
+  --ink-subtle: #9a9a9a;
+  --accent-lime: #7eea57;
+  --accent-tint: #e8fcd7;
+  --border-dashed: rgba(33, 33, 33, 0.16);
+  --border-dashed-strong: rgba(33, 33, 33, 0.72);
+  --border-dark-dashed: rgba(255, 255, 255, 0.22);
+
+  --radius-xl: 50px;
+  --radius-lg: 26px;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+  --radius-pill: 999px;
+
+  --font-display: "Instrument Sans", "Noto Sans SC", "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}

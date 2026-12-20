@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point — PLAYWAVE 玩浪 · 月度/季付切换标价与圆角暗黑圆脚盒</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F5F5;
+      --ink: #111113;
+      --muted: #5C5C64;
+      --azure: #529DFF;
+      --marigold: #F9BA3E;
+      --mint: #16A34A;
+      --font-display: "PingFang SC", "Noto Sans SC", -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-display);
+      overflow-x: hidden;
+    }
+    .wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px clamp(20px, 4vw, 48px);
+    }
+    .price-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .price-head h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 900;
+      line-height: 1.1;
+    }
+    .billing-toggle {
+      background: #E2E2E8;
+      border-radius: 99px;
+      padding: 4px;
+      display: inline-flex;
+      gap: 4px;
+    }
+    .bill-btn {
+      border: none;
+      background: transparent;
+      border-radius: 99px;
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .bill-btn.active { background: #FFFFFF; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .save-pill {
+      background: var(--mint);
+      color: #FFFFFF;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 99px;
+      margin-left: 4px;
+    }
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 56px;
+    }
+    .tier {
+      border-radius: 22px;
+      padding: 16px 12px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+    .tier.starter { background: #E3E3E9; }
+    .tier.growth { background: #FFFFFF; border: 2px solid #E2E6EF; }
+    .tier.agency { background: #26262B; color: #FFFFFF; }
+    .tier-cap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 12px 14px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .pop-ear {
+      background: var(--azure);
+      color: #111113;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+    .tier-inner {
+      border-radius: 16px;
+      padding: 22px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tier.starter .tier-inner { background: #FFFFFF; color: var(--ink); }
+    .tier.growth .tier-inner { background: var(--azure); color: #111113; }
+    .tier.agency .tier-inner { background: #FFFFFF; color: var(--ink); }
+    .tier-price { font-size: 38px; font-weight: 900; margin: 12px 0 18px; }
+    .tier-price small { font-size: 13px; font-weight: 500; opacity: 0.75; }
+    .tier-list { list-style: none; font-size: 13px; line-height: 2.1; margin-bottom: 20px; }
+    .tier-cta {
+      width: 100%;
+      background: #141416;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 99px;
+      padding: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    /* Floating Polaroid Ready CTA */
+    .ready-cta {
+      position: relative;
+      background: #EBEBEF;
+      border-radius: 28px;
+      padding: 64px 24px;
+      text-align: center;
+      overflow: hidden;
+      margin-bottom: 36px;
+    }
+    .tilt-thumb {
+      position: absolute;
+      width: 88px; height: 88px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+    }
+    .tilt-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .tl { top: 24px; left: 6%; transform: rotate(-10deg); }
+    .tr { top: 24px; right: 6%; transform: rotate(10deg); }
+    .bl { bottom: 20px; left: 9%; transform: rotate(8deg); }
+    .br { bottom: 20px; right: 9%; transform: rotate(-8deg); }
+    .dark-bento-footer {
+      background: #141416;
+      color: #FFFFFF;
+      border-radius: 28px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 32px;
+    }
+    .page-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .p-pill {
+      background: #232328;
+      border-radius: 99px;
+      padding: 8px 14px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      color: #C7C7D1;
+    }
+    .marigold-btn {
+      width: 100%;
+      background: var(--marigold);
+      color: #111113;
+      border: none;
+      border-radius: 99px;
+      padding: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media (max-width: 860px) {
+      .tiers-grid, .dark-bento-footer { grid-template-columns: 1fr; }
+      .tilt-thumb { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="price-head">
+      <h2>透明陪跑报价，<br />无隐形分账抽成</h2>
+      <div class="billing-toggle">
+        <button type="button" class="bill-btn active" data-mode="month">按月合作</button>
+        <button type="button" class="bill-btn" data-mode="quarter">季包宣发 <span class="save-pill">立省 20%</span></button>
+      </div>
+    </div>
+
+    <div class="tiers-grid">
+      <article class="tier starter">
+        <div class="tier-cap"><span>独立新芽档</span></div>
+        <div class="tier-inner">
+          <div>
+            <p style="font-size:13px; color:var(--muted);">适合首次登陆 Demo / 新品节造势</p>
+            <div class="tier-price" data-m="¥12,800" data-q="¥10,200">¥12,800<small>/月</small></div>
+            <ul class="tier-list">
+              <li>✓ 单平台核心切片策略（8 条）</li>
+              <li>✓ 12 位匹配 UP 主试玩派发</li>
+              <li>✓ 每两周一次完播复盘会</li>
+            </ul>
+          </div>
+          <button type="button" class="tier-cta">咨询独立新芽档</button>
+        </div>
+      </article>
+
+      <article class="tier growth">
+        <div class="tier-cap"><span>新品节冲刺档</span><span class="pop-ear">最受团队欢迎</span></div>
+        <div class="tier-inner">
+          <div>
+            <p style="font-size:13px;">适合希望冲击 Steam 热门榜的小团队</p>
+            <div class="tier-price" data-m="¥24,800" data-q="¥19,800">¥24,800<small>/月</small></div>
+            <ul class="tier-list">
+              <li>✓ 双区跨平台切片矩阵（20 条）</li>
+              <li>✓ 35 位垂直试玩主播深度联播</li>
+              <li>✓ 实机钩子 A/B 每周动态调优</li>
+            </ul>
+          </div>
+          <button type="button" class="tier-cta">预约新品节冲刺</button>
+        </div>
+      </article>
+
+      <article class="tier agency">
+        <div class="tier-cap"><span>全球发行护航档</span></div>
+        <div class="tier-inner">
+          <div>
+            <p style="font-size:13px; color:var(--muted);">面向全平台商业大作正式发售窗口</p>
+            <div class="tier-price" data-m="¥42,000" data-q="¥33,600">¥42,000<small>/月</small></div>
+            <ul class="tier-list">
+              <li>✓ Steam + B站 + Twitch 全栈运营</li>
+              <li>✓ 70 位以上头腰部主播共创排期</li>
+              <li>✓ 专属发行制片人日更驻场支持</li>
+            </ul>
+          </div>
+          <button type="button" class="tier-cta">定制发行方案</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="ready-cta">
+      <div class="tilt-thumb tl"><img src="/src/assets/images/playwave_creator_studio_1797079125563.jpg" alt="实机片段" referrerpolicy="no-referrer" /></div>
+      <div class="tilt-thumb tr"><img src="/src/assets/images/playwave_desk_playtest_1797079126814.jpg" alt="测试桌面" referrerpolicy="no-referrer" /></div>
+      <div class="tilt-thumb bl"><img src="/src/assets/images/playwave_trailer_shoot_1797079145472.jpg" alt="掌机录制" referrerpolicy="no-referrer" /></div>
+      <div class="tilt-thumb br"><img src="/src/assets/images/playwave_podcast_host_1797079171600.jpg" alt="主播共创" referrerpolicy="no-referrer" /></div>
+      <h2 style="font-size:clamp(26px, 3.6vw, 42px); font-weight:900; margin-bottom:12px;">游戏上线从不等空等，<br />让好实机自己留住玩家。</h2>
+      <p style="font-size:13px; color:var(--muted);">提交试玩包或商店链接，24 小时内回传前 5 秒优化清单。</p>
+    </div>
+
+    <footer class="dark-bento-footer">
+      <div>
+        <strong style="font-size:18px;">▶ PLAYWAVE 玩浪发行</strong>
+        <p style="font-size:12px; color:#9A9AA6; margin-top:10px; line-height:1.6;">上海市杨浦区创智天地独立游戏发行工坊 · hello@playwave.cn</p>
+      </div>
+      <div>
+        <div class="page-pills">
+          <span class="p-pill">首页 <span>⌂</span></span>
+          <span class="p-pill">案例战绩 <span>▤</span></span>
+          <span class="p-pill">主播矩阵 <span>★</span></span>
+        </div>
+        <button type="button" class="marigold-btn" id="callBtn">立即预约 20 分钟发行诊断</button>
+        <p id="callMsg" style="font-size:12px; color:var(--marigold); margin-top:8px;"></p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const billBtns = document.querySelectorAll('.bill-btn');
+    const prices = document.querySelectorAll('.tier-price');
+    billBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        billBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const m = btn.getAttribute('data-mode');
+        prices.forEach((p) => {
+          const val = m === 'quarter' ? p.getAttribute('data-q') : p.getAttribute('data-m');
+          p.innerHTML = `${val}<small>${m === 'quarter' ? '/月（按季）' : '/月'}</small>`;
+        });
+      });
+    });
+    document.getElementById('callBtn').addEventListener('click', () => {
+      document.getElementById('callMsg').textContent = '✓ 已预约本周发行诊断通道，稍后将由制片人发来会议室链接。';
+    });
+  </script>
+</body>
+</html>

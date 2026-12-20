@@ -1,0 +1,20 @@
+:root {
+  --yx-hero-bg: #131515;
+  --yx-bg: #f7f7f7;
+  --yx-white: #ffffff;
+  --yx-card-soft: #efefef;
+  --yx-ink: #131515;
+  --yx-ink-mid: #4e5355;
+  --yx-ink-muted: #7a8084;
+  --yx-orange: #f95b16;
+  --yx-orange-glow: rgba(249, 91, 22, 0.34);
+  --yx-amber: #ff8c38;
+  --yx-mint: #d7f5dc;
+  --yx-lavender: #e4e4fa;
+  --yx-lilac: #f2defc;
+  --yx-hairline: rgba(19, 21, 21, 0.09);
+
+  --yx-font-display: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --yx-font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --yx-max: 1220px;
+}

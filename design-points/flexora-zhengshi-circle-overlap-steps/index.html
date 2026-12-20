@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计点 · 6px 红顶线方圆叠加成果舞台 × 01/02/03 细线圆圈流程框</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600&family=Noto+Sans+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg: #f7f5f0; --red: #c83721; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--red); font-family: "Noto Sans SC", sans-serif; }
+    .res { border-top: 6px solid var(--red); border-bottom: 1px solid var(--red); padding: 64px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .stage { position: relative; padding: 0 36px 36px 0; max-width: 440px; width: 100%; justify-self: center; }
+    .sq { width: 78%; aspect-ratio: 1; border: 1px solid var(--red); overflow: hidden; }
+    .cr { position: absolute; right: 0; bottom: 0; width: 64%; aspect-ratio: 1; border-radius: 50%; border: 1.5px solid var(--red); overflow: hidden; }
+    .sq img, .cr img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .how { display: grid; grid-template-columns: 0.9fr 1.1fr; border-bottom: 1px solid var(--red); }
+    .photo { border-right: 1px solid var(--red); overflow: hidden; min-height: 460px; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .step { padding: 30px 40px; border-bottom: 1px solid var(--red); display: grid; grid-template-columns: 74px 1fr; gap: 22px; align-items: center; cursor: pointer; }
+    .step:last-child { border-bottom: none; }
+    .step.active { background: rgba(200,55,33,0.1); }
+    .circle { width: 68px; height: 68px; border-radius: 50%; border: 1.2px solid var(--red); display: grid; place-items: center; font-family: "JetBrains Mono", monospace; font-size: 18px; }
+    @media (max-width: 820px) { .res, .how { grid-template-columns: 1fr; } .photo { border-right: none; border-bottom: 1px solid var(--red); } }
+  </style>
+</head>
+<body>
+  <section class="res">
+    <div>
+      <h2 style="margin:0 0 14px;font-size:36px;line-height:1.15;">经得起校表仪考验的交付标准</h2>
+      <p style="margin:0 0 20px;">每枚完工机芯连经七日六方位模拟运转，附带完整测图报告与换下旧零件封装留存。</p>
+      <div>✓ 4.9 / 5 分藏家评分 · ✓ 13+ 年瑞士制表资历</div>
+    </div>
+    <div class="stage">
+      <div class="sq"><img src="/src/assets/images/zhengshi_case_polish_1797263511398.jpg" alt="表壳零件拆解阵" referrerpolicy="no-referrer" /></div>
+      <div class="cr"><img src="/src/assets/images/zhengshi_loup_craft_1797263511629.jpg" alt="技师戴目镜显微检测" referrerpolicy="no-referrer" /></div>
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="photo"><img src="/src/assets/images/zhengshi_portrait_calm_1797263512056.jpg" alt="制表主管检查怀表机芯" referrerpolicy="no-referrer" /></div>
+    <div>
+      <div class="step active"><div class="circle">01</div><div><h3 style="margin:0 0 4px;">预约工位与开箱录影</h3><p style="margin:0;font-size:14px;">到店或顺丰保价入厂，全程高清监控建档。</p></div></div>
+      <div class="step"><div class="circle">02</div><div><h3 style="margin:0 0 4px;">显微镜图录及工单报价</h3><p style="margin:0;font-size:14px;">24小时发回零件现状比对图，签字后开机清洗。</p></div></div>
+      <div class="step"><div class="circle">03</div><div><h3 style="margin:0 0 4px;">七日实测交付走时证书</h3><p style="margin:0;font-size:14px;">附赠五方位测试单、气密实测条及旧件瓶。</p></div></div>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll(".step").forEach(s => {
+      s.addEventListener("click", () => {
+        document.querySelectorAll(".step").forEach(x => x.classList.remove("active"));
+        s.classList.add("active");
+      });
+    });
+  </script>
+</body>
+</html>

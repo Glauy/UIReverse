@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · 2014-26 Numeral Bar + 0px Borderless 2x2 Case Grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Noto+Sans+SC:wght@500;700&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #ffffff;
+      color: #050505;
+      font-family: "Space Grotesk", "Noto Sans SC", sans-serif;
+      padding: 48px 28px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+    .era {
+      font-size: clamp(3rem, 7vw, 6.2rem);
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+    }
+    .serif { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; font-size: 1.45rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 44px 28px;
+    }
+    .photo {
+      aspect-ratio: 4 / 3;
+      border-radius: 0;
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: #f4f4f5;
+    }
+    .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .item:hover .photo img { transform: scale(1.035); }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .row h3 { font-size: 1.08rem; font-weight: 700; }
+    .row .serif { font-size: 0.98rem; color: #4a4a4e; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <div class="era">2014 - 26</div>
+      <span class="serif">Selected work</span>
+    </div>
+    <div class="grid">
+      <article class="item">
+        <div class="photo"><img src="/src/assets/images/chenmo_stone_object_1797174490259.jpg" alt="" referrerpolicy="no-referrer" /></div>
+        <div class="row"><h3>素屿 SUYU 建筑感箱包线上展厅</h3><span class="serif">Web & Commerce</span></div>
+      </article>
+      <article class="item">
+        <div class="photo"><img src="/src/assets/images/chenmo_prism_flora_1797174492257.jpg" alt="" referrerpolicy="no-referrer" /></div>
+        <div class="row"><h3>棱镜光学 PRISMA 动态色彩与互动册</h3><span class="serif">UI / Motion</span></div>
+      </article>
+      <article class="item">
+        <div class="photo"><img src="/src/assets/images/chenmo_ceramic_forms_1797174492141.jpg" alt="" referrerpolicy="no-referrer" /></div>
+        <div class="row"><h3>止窑器皿馆全渠道包装与字标矩阵</h3><span class="serif">Brand System</span></div>
+      </article>
+      <article class="item">
+        <div class="photo"><img src="/src/assets/images/xunwu_architecture_hall_1797174472959.jpg" alt="" referrerpolicy="no-referrer" /></div>
+        <div class="row"><h3>衡山建筑读物馆空间导视与索引网</h3><span class="serif">Spatial Identity</span></div>
+      </article>
+    </div>
+  </div>
+</body>
+</html>
