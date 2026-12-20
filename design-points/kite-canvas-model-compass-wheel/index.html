@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kite — 同心圆制图罗盘与 AI 模型联动底色轮盘</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background-color: var(--tint, #f8ebe5);
+      background-image: linear-gradient(to right, rgba(15,23,36,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,36,0.045) 1px, transparent 1px);
+      background-size: 32px 32px; transition: background-color 0.45s ease; color: #0f1724; padding: 24px;
+    }
+    .stage { position: relative; width: 100%; max-width: 820px; height: 420px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .rings { position: absolute; inset: 0; pointer-events: none; }
+    .center { position: relative; z-index: 2; display: grid; grid-template-columns: auto 52px 210px; align-items: center; gap: 18px; }
+    .pre { font-size: clamp(20px, 2.5vw, 26px); font-weight: 500; letter-spacing: -0.025em; }
+    .badge {
+      position: relative; width: 52px; height: 52px; border-radius: 9px; border: 1.5px solid var(--c, #dc6b43);
+      background: rgba(255,255,255,0.78); display: flex; align-items: center; justify-content: center; color: var(--c, #dc6b43);
+      transition: color 0.3s ease, border-color 0.3s ease;
+    }
+    .list {
+      display: flex; flex-direction: column; gap: 4px;
+      mask-image: linear-gradient(180deg, transparent, #000 28%, #000 72%, transparent);
+      -webkit-mask-image: linear-gradient(180deg, transparent, #000 28%, #000 72%, transparent);
+      padding: 34px 0;
+    }
+    .opt {
+      border: none; background: transparent; text-align: left; font: inherit;
+      font-size: clamp(19px, 2.4vw, 25px); font-weight: 500; letter-spacing: -0.025em;
+      color: #0f1724; opacity: 0.25; cursor: pointer; padding: 2px 0; transition: opacity 0.2s ease;
+    }
+    .opt.near { opacity: 0.52; } .opt.on { opacity: 1; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <svg class="rings" viewBox="0 0 820 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <circle cx="410" cy="210" r="96" fill="none" stroke="rgba(220,107,67,0.38)" stroke-width="1"/>
+      <circle cx="410" cy="210" r="168" fill="none" stroke="rgba(15,23,36,0.12)" stroke-dasharray="4 4"/>
+      <circle cx="410" cy="210" r="248" fill="none" stroke="rgba(15,23,36,0.08)"/>
+      <line x1="0" y1="210" x2="820" y2="210" stroke="rgba(15,23,36,0.08)"/>
+      <line x1="410" y1="0" x2="410" y2="420" stroke="rgba(15,23,36,0.08)"/>
+    </svg>
+    <div class="center">
+      <span class="pre">Design with</span>
+      <span class="badge" id="bd"><svg id="ic" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"></svg></span>
+      <div class="list" id="list"></div>
+    </div>
+  </main>
+  <script>
+    const M = [
+      { n: 'Gemini', c: '#6366f1', t: '#e9edfd', p: '<path d="M12 2c1 5.5 4.5 9 10 10-5.5 1-9 4.5-10 10-1-5.5-4.5-9-10-10 5.5-1 9-4.5 10-10z"/>' },
+      { n: 'Codex', c: '#0f766e', t: '#e4f4f1', p: '<circle cx="12" cy="12" r="8"/><path d="M9 10l2 2-2 2M13 14h3"/>' },
+      { n: 'Claude Code', c: '#dc6b43', t: '#f9ece6', p: '<rect x="4" y="6" width="16" height="12" rx="3"/><circle cx="9.5" cy="11.5" r="1.2"/><circle cx="14.5" cy="11.5" r="1.2"/>' },
+      { n: 'Claude', c: '#dc6b43', t: '#f8ebe5', p: '<path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>' },
+      { n: 'ChatGPT', c: '#10a37f', t: '#e6f5f0', p: '<circle cx="12" cy="12" r="7"/><path d="M12 5v14M5 12h14"/>' },
+      { n: 'Cursor', c: '#3b76f6', t: '#e7f0ff', p: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/>' },
+      { n: 'Grok', c: '#334155', t: '#eceff3', p: '<path d="M5 19L19 5M6 6h12v12"/>' }
+    ];
+    let idx = 3;
+    const render = () => {
+      document.getElementById('list').innerHTML = M.map((m, i) => `<button type="button" class="opt ${i===idx?'on':(Math.abs(i-idx)===1?'near':'')}" data-i="${i}">${m.n}</button>`).join('');
+      const cur = M[idx];
+      document.body.style.setProperty('--tint', cur.t);
+      document.getElementById('bd').style.setProperty('--c', cur.c);
+      document.getElementById('ic').innerHTML = cur.p;
+      document.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => { idx = Number(b.dataset.i); render(); }));
+    };
+    render();
+  </script>
+</body>
+</html>

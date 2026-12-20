@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>交替微倾海报跑马灯 × 双色票根按钮 — STOKED 蒸屿设计点</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f3efe6;
+      --ink: #1e1b17;
+      --muted: #5b544b;
+      --red: #e84323;
+      --lime: #d1ec4f;
+      --display: "Barlow Condensed", "Noto Sans SC", sans-serif;
+      --serif: "Instrument Serif", "Noto Serif SC", serif;
+      --sans: "Inter", "Noto Sans SC", sans-serif;
+    }
+    body { background: var(--bg); color: var(--ink); font-family: var(--sans); overflow-x: clip; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 36px 0 48px; }
+    .rail { width: 100%; overflow: hidden; padding: 18px 0 34px; }
+    .track { display: flex; width: max-content; animation: scroll 34s linear infinite; }
+    .rail:hover .track { animation-play-state: paused; }
+    .group { display: flex; align-items: center; gap: 20px; padding-right: 20px; }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .p-card { position: relative; width: 236px; height: 210px; border-radius: 20px; overflow: hidden; flex-shrink: 0; transform: rotate(-2.5deg); transition: transform 0.28s cubic-bezier(0.22,1,0.36,1); box-shadow: 0 12px 28px rgba(30,27,23,0.12); }
+    .p-card.r { transform: rotate(2.6deg); }
+    .p-card:hover { transform: rotate(0deg) scale(1.03); z-index: 3; }
+    .p-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .p-card.red { background: var(--red); color: var(--bg); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
+    .p-card.red span { font-family: var(--serif); font-size: 24px; }
+    .p-card.red strong { font-family: var(--display); font-size: 60px; color: var(--lime); line-height: 0.9; text-align: right; }
+    .p-card.dark { background: var(--ink); color: var(--bg); padding: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; }
+    .p-card.dark .badge { background: var(--red); color: #fff; padding: 4px 14px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+    .p-card.dark strong { font-family: var(--display); font-size: 36px; line-height: 1; }
+    .hero-copy { text-align: center; max-width: 780px; margin: 0 auto; padding: 0 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    h1 { font-family: var(--display); font-size: clamp(44px, 7vw, 84px); font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; }
+    h1 span { color: var(--red); }
+    p { font-size: 15px; color: var(--muted); max-width: 42ch; line-height: 1.6; }
+    .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; margin-top: 4px; }
+    .ticket-btn { display: inline-flex; align-items: stretch; gap: 12px; padding: 6px 6px 6px 18px; border-radius: 12px; border: none; background: var(--ink); color: var(--bg); font-size: 13.5px; font-weight: 500; text-align: left; cursor: pointer; transition: transform 0.2s cubic-bezier(0.22,1,0.36,1); }
+    .ticket-btn:hover { transform: translateY(-2px); }
+    .ticket-btn .stub { width: 34px; min-height: 44px; border-radius: 8px; background: #fff; color: var(--ink); display: inline-flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; font-weight: 700; transition: transform 0.2s ease; }
+    .ticket-btn:hover .stub { transform: translate(2px, -2px); }
+    .toggle-btn { padding: 11px 16px; border-radius: 10px; border: 1.5px solid rgba(30,27,23,0.16); background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--lime); padding: 9px 18px; border-radius: 99px; font-size: 12.5px; font-weight: 600; opacity: 0; transition: opacity 0.2s ease; pointer-events: none; }
+    .toast.show { opacity: 1; }
+    @media (max-width: 640px) { .p-card { width: 184px; height: 168px; } }
+  </style>
+</head>
+<body>
+  <div class="rail">
+    <div class="track" id="track">
+      <div class="group">
+        <div class="p-card"><img src="/src/assets/images/sauna_cold_plunge_1796782050671.jpg" alt="湖畔冰浴池" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" /></div>
+        <div class="p-card red r"><span>白桦明火炉温</span><strong>92°C</strong></div>
+        <div class="p-card"><img src="/src/assets/images/sauna_glass_barrel_1796782049403.jpg" alt="全景木桶桑拿" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" /></div>
+        <div class="p-card dark r"><div>周三与周五</div><div class="badge">19:00 – 22:00</div><strong>暮色夜场</strong></div>
+        <div class="p-card"><img src="/src/assets/images/baiya_cedar_soak_deck_1797028648646.jpg" alt="雪松木甲板" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" /></div>
+      </div>
+      <div class="group" aria-hidden="true">
+        <div class="p-card"><img src="/src/assets/images/sauna_cold_plunge_1796782050671.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" /></div>
+        <div class="p-card red r"><span>白桦明火炉温</span><strong>92°C</strong></div>
+        <div class="p-card"><img src="/src/assets/images/sauna_glass_barrel_1796782049403.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" /></div>
+        <div class="p-card dark r"><div>周三与周五</div><div class="badge">19:00 – 22:00</div><strong>暮色夜场</strong></div>
+        <div class="p-card"><img src="/src/assets/images/baiya_cedar_soak_deck_1797028648646.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" /></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-copy">
+    <h1>添柴入炉<br /><span>跃入冰水</span></h1>
+    <p>双轨无缝循环跑马灯交替施加 ±2.5° 倾角并穿插纯排版海报卡，悬停即回正暂停；下方搭配双色票根式行动按钮强化俱乐部门票质感。</p>
+    <div class="actions">
+      <button class="ticket-btn" id="bookBtn"><span style="display:flex;flex-direction:column;justify-content:center;padding-block:4px;"><strong>预约单次热浴票</strong><span style="font-size:11px;opacity:0.72;">¥168 / 90 分钟</span></span><span class="stub">↗</span></button>
+      <button class="toggle-btn" id="pauseBtn">暂停跑马灯</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script>
+    const track = document.getElementById('track');
+    const pauseBtn = document.getElementById('pauseBtn');
+    const toast = document.getElementById('toast');
+    let paused = false;
+    function ping(msg) { toast.textContent = msg; toast.classList.add('show'); clearTimeout(window._t); window._t = setTimeout(() => toast.classList.remove('show'), 2000); }
+    pauseBtn.addEventListener('click', () => {
+      paused = !paused;
+      track.style.animationPlayState = paused ? 'paused' : 'running';
+      pauseBtn.textContent = paused ? '恢复跑马灯' : '暂停跑马灯';
+    });
+    document.getElementById('bookBtn').addEventListener('click', () => ping('票根 CTA 触发预约抽屉 · 示例单次热浴票 ¥168'));
+  </script>
+</body>
+</html>

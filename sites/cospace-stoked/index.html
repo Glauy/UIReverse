@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STOKED 蒸屿 — 杭州木柴桑拿与 4°C 冰浴俱乐部通行证</title>
+  <meta name="description" content="STOKED 蒸屿：位于杭州西溪湿地边缘的户外木柴芬兰桑拿与 4°C 紫铜冰浴社交俱乐部。按次热浴、暮色围炉夜场、私享木桶包场与错峰常驻会籍。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- S0: Rounded-Bottom Espresso Floating Header -->
+  <div class="st-header-wrap">
+    <header class="st-header" aria-label="主导航">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="STOKED 蒸屿首页">
+          <span class="b-lime">stoked</span>
+          <span class="b-serif">蒸屿</span>
+          <span class="b-star" aria-hidden="true">+</span>
+        </a>
+
+        <nav aria-label="站点导览">
+          <ul class="nav-links">
+            <li><a href="#story" data-i18n="navStory">理念</a></li>
+            <li><a href="#passes" data-i18n="navPasses">场次票券</a></li>
+            <li><a href="#how" data-i18n="navHow">三步循环</a></li>
+            <li><a href="#membership" data-i18n="navMember">常驻会籍</a></li>
+            <li><a href="#faq" data-i18n="navFaq">常见问题</a></li>
+          </ul>
+        </nav>
+
+        <div class="header-right">
+          <button type="button" class="lang-chip" id="langToggle" aria-label="切换语言">EN</button>
+          <button type="button" class="ticket-btn light" data-open-booking="single" data-pass-label="单次热浴票" data-pass-price="168">
+            <span class="t-label">
+              <span data-i18n="ctaBookTop1">预约今日</span>
+              <span data-i18n="ctaBookTop2">热浴席位</span>
+            </span>
+            <span class="t-stub" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="menu-toggle" id="menuToggle" aria-label="打开菜单" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <!-- Mobile Dropdown Navigation -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="移动端菜单">
+    <a href="#story" data-i18n="navStory">理念</a>
+    <a href="#passes" data-i18n="navPasses">场次票券</a>
+    <a href="#how" data-i18n="navHow">三步循环</a>
+    <a href="#membership" data-i18n="navMember">常驻会籍</a>
+    <a href="#faq" data-i18n="navFaq">常见问题</a>
+    <button type="button" class="ticket-btn vermilion" data-open-booking="single" data-pass-label="单次热浴票" data-pass-price="168" style="width:100%; justify-content:space-between; margin-top:6px;">
+      <span class="t-label"><span data-i18n="ctaHeroBtn">立即锁定时段</span></span>
+      <span class="t-stub" aria-hidden="true">↗</span>
+    </button>
+  </nav>
+
+  <main id="top">
+    <!-- S1: Alternating-Tilt Poster Marquee + Condensed Hero -->
+    <section class="hero" aria-label="首屏宣言与场景海报">
+      <div class="poster-rail" aria-label="场次与体验海报流">
+        <div class="poster-track">
+          <!-- Primary Poster Group -->
+          <div class="poster-group">
+            <div class="p-card photo-cap">
+              <img src="/src/assets/images/sauna_cold_plunge_1796782050671.jpg" alt="湖畔紫铜冰浴池与木柴桑拿拖车" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+              <div class="pc-overlay">
+                <strong data-i18n="pc1Top">4°C 紫铜冰浴</strong>
+                <em data-i18n="pc1Bot">cold plunge</em>
+              </div>
+            </div>
+
+            <div class="p-card typo-red r">
+              <div class="pt-kicker" data-i18n="pc2Top">白桦明火</div>
+              <div class="pt-big">92°C</div>
+            </div>
+
+            <div class="p-card">
+              <img src="/src/assets/images/sauna_glass_barrel_1796782049403.jpg" alt="林间玻璃全景桶式桑拿屋" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            </div>
+
+            <div class="p-card typo-dark r">
+              <div class="pt-top" data-i18n="pc4Top">周三与周五</div>
+              <div class="pt-band" data-i18n="pc4Band">19:00 – 22:00</div>
+              <div class="pt-bot" data-i18n="pc4Bot">暮色夜场</div>
+            </div>
+
+            <div class="p-card photo-cap">
+              <img src="/src/assets/images/baiya_cedar_soak_deck_1797028648646.jpg" alt="雪松木甲板与户外泡浴休息区" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+              <div class="pc-overlay">
+                <strong data-i18n="pc5Top">热冷三轮</strong>
+                <em data-i18n="pc5Bot">90 min ritual</em>
+              </div>
+            </div>
+
+            <div class="p-card r">
+              <img src="/src/assets/images/liangwu_linen_towels_1797262099592.jpg" alt="手工亚麻浴巾与更衣备品" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            </div>
+          </div>
+
+          <!-- Exact Duplicate Poster Group for Seamless Loop -->
+          <div class="poster-group" aria-hidden="true">
+            <div class="p-card photo-cap">
+              <img src="/src/assets/images/sauna_cold_plunge_1796782050671.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+              <div class="pc-overlay">
+                <strong data-i18n="pc1Top">4°C 紫铜冰浴</strong>
+                <em data-i18n="pc1Bot">cold plunge</em>
+              </div>
+            </div>
+
+            <div class="p-card typo-red r">
+              <div class="pt-kicker" data-i18n="pc2Top">白桦明火</div>
+              <div class="pt-big">92°C</div>
+            </div>
+
+            <div class="p-card">
+              <img src="/src/assets/images/sauna_glass_barrel_1796782049403.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            </div>
+
+            <div class="p-card typo-dark r">
+              <div class="pt-top" data-i18n="pc4Top">周三与周五</div>
+              <div class="pt-band" data-i18n="pc4Band">19:00 – 22:00</div>
+              <div class="pt-bot" data-i18n="pc4Bot">暮色夜场</div>
+            </div>
+
+            <div class="p-card photo-cap">
+              <img src="/src/assets/images/baiya_cedar_soak_deck_1797028648646.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+              <div class="pc-overlay">
+                <strong data-i18n="pc5Top">热冷三轮</strong>
+                <em data-i18n="pc5Bot">90 min ritual</em>
+              </div>
+            </div>
+
+            <div class="p-card r">
+              <img src="/src/assets/images/liangwu_linen_towels_1797262099592.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <h1 class="hero-h1" data-i18n-html="heroH1">
+          添柴入炉<br />
+          <span class="em-red">跃入冰水</span><br />
+          醒透这一刻
+        </h1>
+        <p class="hero-sub" data-i18n="heroSub">
+          隐在杭州西溪湿地边缘的木柴芬兰桑拿与 4°C 紫铜冰浴俱乐部。放下手机，用 90 分钟三轮热冷循环与陌生同频者围炉对谈。
+        </p>
+
+        <button type="button" class="ticket-btn" data-open-booking="single" data-pass-label="单次热浴票" data-pass-price="168">
+          <span class="t-label">
+            <span data-i18n="ctaHeroBtn">预约单次热浴票</span>
+            <span style="font-size:11.5px; opacity:0.72;" data-i18n="ctaHeroSub">¥168 / 90 分钟含亚麻浴巾</span>
+          </span>
+          <span class="t-stub" aria-hidden="true">↗</span>
+        </button>
+
+        <div class="hero-proof">
+          <div class="ava-stack">
+            <img src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" alt="会员头像" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            <img src="/src/assets/images/keygrid_founder_profile_1797614019895.jpg" alt="会员头像" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            <img src="/src/assets/images/liangwu_apron_artisan_1797262100119.jpg" alt="会员头像" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+          </div>
+          <p class="hero-count" data-i18n-html="heroProof">
+            已有 <b>2,480+</b> 位杭城跑者、建筑师与创作者在此完成首次冰浴
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2: Full-Bleed Dark Photo Scroll-Lit Value Stack -->
+    <section class="story-band" id="story" aria-label="为什么来蒸屿">
+      <img class="story-bg" src="/src/assets/images/sauna_birch_steam_1796782049613.jpg" alt="紫铜水勺浇洒滚烫桑拿石升起白桦蒸汽" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+      <div class="story-scrim" aria-hidden="true"></div>
+
+      <div class="container story-inner">
+        <h2 class="story-h2" data-i18n-html="storyH2">
+          不需要又一场应酬<br />
+          只需出透汗的重置
+        </h2>
+
+        <div class="reason-stack" id="reasonStack">
+          <div class="reason-pill lit">
+            <b>01</b>
+            <span data-i18n="r1">明火白桦蒸汽把体温推至 92°C 的真实松弛</span>
+          </div>
+          <div class="reason-pill">
+            <b>02</b>
+            <span data-i18n="r2">90 秒 4°C 紫铜冰浴唤醒深层多巴胺与清醒</span>
+          </div>
+          <div class="reason-pill">
+            <b>03</b>
+            <span data-i18n="r3">炉区零手机约定，与真实的人面对面围炉交谈</span>
+          </div>
+          <div class="reason-pill">
+            <b>04</b>
+            <span data-i18n="r4">西溪沿岸天然草甸与雪松木栈道的季节光影</span>
+          </div>
+          <div class="reason-pill">
+            <b>05</b>
+            <span data-i18n="r5">不推销私教课，按次购票或随时暂停的清爽规则</span>
+          </div>
+        </div>
+
+        <div class="story-payoff">
+          <div class="sp-lime" data-i18n="storyPay1">STOKED 蒸屿把这五件事</div>
+          <div class="sp-serif" data-i18n="storyPay2">收进一张 90 分钟热浴通行证</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: 4-Column Color-Blocked Pass Matrix -->
+    <section class="passes-sec" id="passes" aria-label="四种热浴场次票券">
+      <div class="container">
+        <h2 class="sec-heading" data-i18n="passesHeading">选择你的这一炉节奏</h2>
+
+        <div class="pass-grid">
+          <button type="button" class="pass-card dark" data-open-booking="single" data-pass-label="单次热浴票" data-pass-price="168">
+            <div class="pass-photo">
+              <img src="/src/assets/images/sauna_cold_plunge_1796782050671.jpg" alt="户外紫铜冰浴单次体验" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            </div>
+            <div class="pass-body">
+              <div>
+                <h3 class="pass-title" data-i18n="p1Title">单次热浴票</h3>
+                <p class="pass-desc" data-i18n="p1Desc">90 分钟自由进出主桑拿房、双温冰浴槽与围炉茶歇区。</p>
+              </div>
+              <div class="pass-price" data-i18n="p1Price">¥168 / 次</div>
+            </div>
+          </button>
+
+          <button type="button" class="pass-card lime" data-open-booking="twilight" data-pass-label="暮色围炉夜场" data-pass-price="218">
+            <div class="pass-photo">
+              <img src="/src/assets/images/sauna_festival_twilight_1796782050329.jpg" alt="暮色点灯围炉夜场氛围" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            </div>
+            <div class="pass-body">
+              <div>
+                <h3 class="pass-title" data-i18n="p2Title">暮色围炉夜场</h3>
+                <p class="pass-desc" data-i18n="p2Desc">周三、周五晚间专场，含松针熏香仪式与热红酒果茶。</p>
+              </div>
+              <div class="pass-price" data-i18n="p2Price">¥218 / 晚</div>
+            </div>
+          </button>
+
+          <button type="button" class="pass-card white" data-open-booking="barrel" data-pass-label="私享木桶包场" data-pass-price="680">
+            <div class="pass-photo">
+              <img src="/src/assets/images/sauna_glass_barrel_1796782049403.jpg" alt="全景玻璃桶桑拿包场" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            </div>
+            <div class="pass-body">
+              <div>
+                <h3 class="pass-title" data-i18n="p3Title">私享木桶包场</h3>
+                <p class="pass-desc" data-i18n="p3Desc">最多 6 位好友独享玻璃全景桶屋与专属紫铜冷泉池。</p>
+              </div>
+              <div class="pass-price" data-i18n="p3Price">¥680 / 90分钟</div>
+            </div>
+          </button>
+
+          <button type="button" class="pass-card red" data-open-booking="offpeak" data-pass-label="晨光错峰 5 次卡" data-pass-price="590">
+            <div class="pass-photo">
+              <img src="/src/assets/images/jingbo_stern_deck_soak_1797024076694.jpg" alt="清晨湖畔木栈道浸泡时光" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            </div>
+            <div class="pass-body">
+              <div>
+                <h3 class="pass-title" data-i18n="p4Title">晨光错峰 5 次卡</h3>
+                <p class="pass-desc" data-i18n="p4Desc">工作日 07:30 – 13:00 有效，3 个月内灵活核销不浪费。</p>
+              </div>
+              <div class="pass-price" data-i18n="p4Price">¥590 / 5次</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Rounded Espresso HOW IT WORK + Included Chip Cloud -->
+    <section class="how-band" id="how" aria-label="三步热冷循环流程">
+      <div class="container">
+        <div class="how-mega">
+          <span data-i18n="howWord1">三步</span>
+          <span data-i18n="howWord2">入炉</span>
+        </div>
+
+        <div class="steps-stack">
+          <article class="step-row s1">
+            <div>
+              <div class="step-num">STEP 01</div>
+              <h3 class="step-h" data-i18n="st1H">更衣与净身</h3>
+            </div>
+            <div class="step-img">
+              <img src="/src/assets/images/liangwu_herbal_soap_1797262098470.jpg" alt="手工雪松草本皂与淋浴备品" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            </div>
+            <div class="step-copy">
+              <h3 data-i18n="st1T">把手机锁进雪松柜</h3>
+              <p data-i18n="st1P">领取双条厚磅亚麻浴巾、羊毛桑拿帽与草本洗沐备品，温水冲洗后赤脚走上暖木栈道。</p>
+            </div>
+          </article>
+
+          <article class="step-row s2">
+            <div>
+              <div class="step-num">STEP 02</div>
+              <h3 class="step-h" data-i18n="st2H">热蒸与冰浸</h3>
+            </div>
+            <div class="step-img">
+              <img src="/src/assets/images/baiya_cedar_soak_deck_1797028648646.jpg" alt="户外雪松甲板热蒸冰浸切换" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            </div>
+            <div class="step-copy">
+              <h3 data-i18n="st2T">15 分钟 92°C · 90 秒 4°C</h3>
+              <p data-i18n="st2P">在芬兰白桦炉火前舒展呼吸，再缓慢沉入活水循环紫铜冰池，现场热疗领队全程轻声引导。</p>
+            </div>
+          </article>
+
+          <article class="step-row s3">
+            <div>
+              <div class="step-num">STEP 03</div>
+              <h3 class="step-h" data-i18n="st3H">复温与围炉</h3>
+            </div>
+            <div class="step-img">
+              <img src="/src/assets/images/liangwu_linen_towels_1797262099592.jpg" alt="裹上亚麻浴袍围炉品茶" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            </div>
+            <div class="step-copy">
+              <h3 data-i18n="st3T">在篝火边等心率回落</h3>
+              <p data-i18n="st3P">披上棉麻浴袍喝一杯现煮姜枣海盐饮，让身体在安静微风里自然复温，再开启下一轮循环。</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="included-wrap">
+          <h3 class="included-h" data-i18n-html="incTitle">每张通行证均已含 <span>无需另带</span></h3>
+          <div class="chip-cloud">
+            <span class="inc-chip" data-i18n="inc1">双温活水冰浴池（4°C / 10°C）</span>
+            <span class="inc-chip" data-i18n="inc2">白桦与雪松原木柴火</span>
+            <span class="inc-chip" data-i18n="inc3">厚磅亚麻浴巾 × 2</span>
+            <span class="inc-chip" data-i18n="inc4">隔热羊毛桑拿帽</span>
+            <span class="inc-chip" data-i18n="inc5">现煮海盐电解质草本饮</span>
+            <span class="inc-chip" data-i18n="inc6">独立热水淋浴与吹风机</span>
+            <span class="inc-chip" data-i18n="inc7">户外炭火篝火歇脚席</span>
+            <span class="inc-chip" data-i18n="inc8">热疗领队呼吸引导</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: Full-Bleed Dark Photo Proof & High-Contrast Numbers -->
+    <section class="numbers-band" aria-label="俱乐部实绩与会员证言">
+      <img class="numbers-bg" src="/src/assets/images/sauna_lakeside_hero_1796782047626.jpg" alt="晨雾中的湖畔木柴桑拿小屋" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+      <div class="numbers-scrim" aria-hidden="true"></div>
+
+      <div class="container numbers-grid">
+        <div>
+          <h2 class="num-h2" data-i18n-html="numH2">
+            一座越燃越暖的<br />城市户外热浴据点
+          </h2>
+          <button type="button" class="ticket-btn light" data-open-booking="single" data-pass-label="单次热浴票" data-pass-price="168">
+            <span class="t-label">
+              <span data-i18n="ctaNum1">体验首次</span>
+              <span data-i18n="ctaNum2">热冷循环</span>
+            </span>
+            <span class="t-stub" aria-hidden="true">↗</span>
+          </button>
+
+          <div class="stat-pair">
+            <div class="stat-tile">
+              <div class="stat-lbl" data-i18n="stat1Lbl">累计燃炉场次</div>
+              <div class="stat-val">1,420<span class="u-red">+</span></div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-lbl" data-i18n="stat2Lbl">会员周均复访</div>
+              <div class="stat-val">2.4<span class="u-lime">×</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quote-glass" aria-live="polite">
+          <div class="qg-photo">
+            <img id="qgImg" src="/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg" alt="会员肖像" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+          </div>
+          <div class="qg-body">
+            <p id="qgText">“周五下班把电脑锁进柜子，三轮热蒸加冰浴之后整周的肩颈僵硬全散了。更难得的是池边每个人都在认真听风声、聊真话。”</p>
+            <div class="qg-name" id="qgName">林乔</div>
+            <div class="qg-role" id="qgRole">建筑设计师 · 暮色常驻会员</div>
+            <div class="qg-nav">
+              <button type="button" class="qg-btn" id="qgPrev" aria-label="上一条评价">←</button>
+              <button type="button" class="qg-btn" id="qgNext" aria-label="下一条评价">→</button>
+              <span id="qgIndex" style="font-family:var(--font-mono); font-size:12px; color:rgba(243,239,230,0.72); margin-left:4px;">01 / 03</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: Full-Bleed Vermilion Membership Tier Band -->
+    <section class="member-band" id="membership" aria-label="常驻会籍与定价">
+      <div class="container">
+        <div class="member-head">
+          <h2 data-i18n="memH2">把每周出汗变成固定仪式</h2>
+          <p data-i18n="memSub">所有会籍无绑约年费，随时可按月冻结或顺延一次</p>
+          <div class="bill-toggle" role="tablist" aria-label="计费周期切换">
+            <button type="button" class="bill-btn active" data-billing="monthly" role="tab" aria-selected="true" data-i18n="billMonth">按月付</button>
+            <button type="button" class="bill-btn" data-billing="quarterly" role="tab" aria-selected="false" data-i18n="billQuarter">季付 85 折</button>
+          </div>
+        </div>
+
+        <div class="tier-grid">
+          <div class="tier-col">
+            <div class="tier-card cream">
+              <div class="tier-name" data-i18n="t1Name">晨光卡</div>
+              <div class="tier-price"><span class="tp-num" data-month="¥480" data-quarter="¥408">¥480</span><span data-i18n="perMo">/ 月</span></div>
+              <ul class="tier-specs">
+                <li><span data-i18n="specFreq">每月次数</span><b data-i18n="t1Freq">4 次</b></li>
+                <li><span data-i18n="specTime">适用时段</span><b data-i18n="t1Time">工作日 07:30–14:00</b></li>
+                <li><span data-i18n="specGuest">携友折扣</span><b data-i18n="t1Guest">85 折</b></li>
+                <li><span data-i18n="specLocker">私人储物格</span><b data-i18n="t1Locker">按次提供</b></li>
+              </ul>
+            </div>
+            <button type="button" class="tier-cta" data-open-booking="tier-morning" data-pass-label="晨光卡会籍" data-pass-price="480" data-i18n="tierBtn1">开通晨光卡</button>
+          </div>
+
+          <div class="tier-col">
+            <div class="tier-card lime">
+              <div class="tier-name" data-i18n="t2Name">全时段常驻</div>
+              <div class="tier-price"><span class="tp-num" data-month="¥880" data-quarter="¥748">¥880</span><span data-i18n="perMo">/ 月</span></div>
+              <ul class="tier-specs">
+                <li><span data-i18n="specFreq">每月次数</span><b data-i18n="t2Freq">不限次入场</b></li>
+                <li><span data-i18n="specTime">适用时段</span><b data-i18n="t2Time">全周 07:30–22:00</b></li>
+                <li><span data-i18n="specGuest">携友礼遇</span><b data-i18n="t2Guest">每月 2 张体验券</b></li>
+                <li><span data-i18n="specLocker">私人储物格</span><b data-i18n="t2Locker">专属亚麻挂袋</b></li>
+              </ul>
+            </div>
+            <button type="button" class="tier-cta" data-open-booking="tier-resident" data-pass-label="全时段常驻会籍" data-pass-price="880" data-i18n="tierBtn2">加入全时段常驻</button>
+          </div>
+
+          <div class="tier-col">
+            <div class="tier-card dark">
+              <div class="tier-name" data-i18n="t3Name">围炉主理人</div>
+              <div class="tier-price"><span class="tp-num" data-month="¥1,580" data-quarter="¥1,343">¥1,580</span><span data-i18n="perMo">/ 月</span></div>
+              <ul class="tier-specs">
+                <li><span data-i18n="specFreq">入场权益</span><b data-i18n="t3Freq">全时段 + 1 次包场</b></li>
+                <li><span data-i18n="specTime">适用时段</span><b data-i18n="t3Time">含暮色夜场优先席</b></li>
+                <li><span data-i18n="specGuest">携友礼遇</span><b data-i18n="t3Guest">每月 4 位同行免票</b></li>
+                <li><span data-i18n="specLocker">专属装备</span><b data-i18n="t3Locker">定名羊毛帽 + 独立柜</b></li>
+              </ul>
+            </div>
+            <button type="button" class="tier-cta light" data-open-booking="tier-host" data-pass-label="围炉主理人会籍" data-pass-price="1580" data-i18n="tierBtn3">申请主理人席位</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: Cream FAQ with Detached Chartreuse Square Buttons -->
+    <section class="faq-sec" id="faq" aria-label="常见问题">
+      <div class="container">
+        <h2 class="sec-heading" data-i18n="faqHeading">入炉前，你可能想问</h2>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <div class="faq-box" role="button" tabindex="0" aria-expanded="true">
+              <div class="faq-q" data-i18n="fq1">第一次尝试 4°C 冰浴，会太冷或不适应吗？</div>
+              <div class="faq-a" data-i18n="fa1">不必勉强跳进最冷的一池。现场常备 10°C 过渡冷泉与 4°C 紫铜主池，热疗领队会先带你做 30 秒腹式慢呼吸，从浸到膝盖开始逐步适应。</div>
+            </div>
+            <button type="button" class="faq-btn" aria-label="展开或收起回答">−</button>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-box" role="button" tabindex="0" aria-expanded="false">
+              <div class="faq-q" data-i18n="fq2">需要自己带泳衣、浴巾或拖鞋吗？</div>
+              <div class="faq-a" data-i18n="fa2">只需携带泳衣与换洗贴身衣物。其余包括两条厚磅亚麻浴巾、羊毛桑拿帽、户外防滑拖鞋、草本洗沐备品及吹风机全部免费提供。</div>
+            </div>
+            <button type="button" class="faq-btn" aria-label="展开或收起回答">+</button>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-box" role="button" tabindex="0" aria-expanded="false">
+              <div class="faq-q" data-i18n="fq3">下雨天或冬天，户外桑拿照常开炉吗？</div>
+              <div class="faq-a" data-i18n="fa3">照常开炉。雨雪雾气正是芬兰木柴桑拿最有氛围的时刻——主屋与更衣木屋均有全覆盖雨棚，冰池水温全年恒温过滤，篝火区也设有防风篷顶。</div>
+            </div>
+            <button type="button" class="faq-btn" aria-label="展开或收起回答">+</button>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-box" role="button" tabindex="0" aria-expanded="false">
+              <div class="faq-q" data-i18n="fq4">炉区可以拍照或带手机进去吗？</div>
+              <div class="faq-a" data-i18n="fa4">为保护所有成员的松弛感与隐私，桑拿房与冰浴池区域执行零手机约定。如需留念，每周五暮色夜场前 15 分钟开放公共景观拍摄。</div>
+            </div>
+            <button type="button" class="faq-btn" aria-label="展开或收起回答">+</button>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-box" role="button" tabindex="0" aria-expanded="false">
+              <div class="faq-q" data-i18n="fq5">临时有事可以改期或取消吗？</div>
+              <div class="faq-a" data-i18n="fa5">开炉前 4 小时均可免费改期一次或全额原路退回；常驻会籍如遇出差可随时顺延有效期。</div>
+            </div>
+            <button type="button" class="faq-btn" aria-label="展开或收起回答">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8: Full-Bleed Closing Photo CTA -->
+    <section class="closing-band" aria-label="预约尾屏号召">
+      <img class="closing-bg" src="/src/assets/images/sauna_festival_twilight_1796782050329.jpg" alt="黄昏篝火与湖畔桑拿聚会" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+      <div class="closing-scrim" aria-hidden="true"></div>
+      <div class="container closing-inner">
+        <h2 class="closing-h2" data-i18n-html="closeH2">
+          今晚就<span class="em-red">升火</span><br />来蒸一场透汗
+        </h2>
+        <p class="closing-sub" data-i18n="closeSub">每日 07:30 至 22:00 分时段控流，每炉最多 12 位客人，确保松弛空间。</p>
+        <div class="closing-actions">
+          <button type="button" class="ticket-btn light" data-open-booking="single" data-pass-label="单次热浴票" data-pass-price="168">
+            <span class="t-label">
+              <span data-i18n="ctaClose1">预约今日</span>
+              <span data-i18n="ctaClose2">热浴席位</span>
+            </span>
+            <span class="t-stub" aria-hidden="true">↗</span>
+          </button>
+          <button type="button" class="ticket-btn vermilion" data-open-booking="barrel" data-pass-label="私享木桶包场" data-pass-price="680">
+            <span class="t-label">
+              <span data-i18n="ctaClose3">预订私享</span>
+              <span data-i18n="ctaClose4">木桶包场</span>
+            </span>
+            <span class="t-stub" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div class="closing-phone">0571-8892-4092</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- S9: Rounded-Top Espresso Footer + Giant Wordmark -->
+  <footer class="st-footer" aria-label="页脚信息">
+    <div class="container">
+      <div class="foot-grid">
+        <div class="foot-left">
+          <div class="foot-tagline" data-i18n-html="footTag">杭州西溪湿地北缘<br />每日白桦燃炉与活水冰浴</div>
+          <div style="font-size:13.5px; color:var(--ink-on-dark-muted); line-height:1.7;">
+            <div data-i18n="footAddr">西湖区文二西路西溪北岸水杉栈道 14 号</div>
+            <div data-i18n="footHours">营业时间：周一至周日 07:30 – 22:00（周二早炉维护）</div>
+          </div>
+        </div>
+
+        <div class="foot-cols">
+          <div class="foot-col">
+            <h5 data-i18n="fc1">体验票券</h5>
+            <ul>
+              <li><a href="#passes" data-i18n="p1Title">单次热浴票</a></li>
+              <li><a href="#passes" data-i18n="p2Title">暮色围炉夜场</a></li>
+              <li><a href="#passes" data-i18n="p3Title">私享木桶包场</a></li>
+              <li><a href="#passes" data-i18n="p4Title">晨光错峰 5 次卡</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h5 data-i18n="fc2">俱乐部</h5>
+            <ul>
+              <li><a href="#story" data-i18n="navStory">理念</a></li>
+              <li><a href="#how" data-i18n="navHow">三步循环</a></li>
+              <li><a href="#membership" data-i18n="navMember">常驻会籍</a></li>
+              <li><a href="#faq" data-i18n="navFaq">常见问题</a></li>
+            </ul>
+          </div>
+          <div class="foot-col">
+            <h5 data-i18n="fc3">联系我们</h5>
+            <ul>
+              <li><a href="#booking" data-open-booking="single" data-pass-label="单次热浴票" data-pass-price="168" data-i18n="fcBook">在线预约</a></li>
+              <li><a href="mailto:fire@stokedclub.cn">fire@stokedclub.cn</a></li>
+              <li><span>0571-8892-4092</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-watermark" aria-hidden="true">
+        <span class="w-lime">stoked</span>
+        <span>蒸屿</span>
+        <span class="w-star">+</span>
+      </div>
+
+      <div class="foot-meta">
+        <span>© 2026 STOKED 蒸屿热浴俱乐部 · 杭州</span>
+        <span data-i18n="footNote">原型演示站点 · 全部场次数据仅供体验展示</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Booking Drawer -->
+  <div class="drawer-back" id="bookingDrawer" role="dialog" aria-modal="true" aria-labelledby="drTitle">
+    <div class="drawer">
+      <div class="dr-head">
+        <h3 id="drTitle" data-i18n="drHead">预约热浴席位</h3>
+        <button type="button" class="dr-close" id="drClose" aria-label="关闭预约窗口">×</button>
+      </div>
+
+      <div class="dr-field">
+        <label data-i18n="drPassLbl">已选方案</label>
+        <div id="drPassName" style="font-family:var(--font-serif); font-size:21px; font-weight:600; color:var(--accent-vermilion);">单次热浴票</div>
+      </div>
+
+      <div class="dr-field">
+        <label data-i18n="drDateLbl">选择日期</label>
+        <div class="dr-chips" id="drDates">
+          <button type="button" class="dr-chip active" data-val="今天 · 周五">今天 · 周五</button>
+          <button type="button" class="dr-chip" data-val="明天 · 周六">明天 · 周六</button>
+          <button type="button" class="dr-chip" data-val="周日">周日</button>
+          <button type="button" class="dr-chip" data-val="下周三夜场">下周三夜场</button>
+        </div>
+      </div>
+
+      <div class="dr-field">
+        <label data-i18n="drSlotLbl">选择炉次时段</label>
+        <div class="dr-chips" id="drSlots">
+          <button type="button" class="dr-chip" data-val="08:00 晨光炉">08:00 晨光炉</button>
+          <button type="button" class="dr-chip active" data-val="16:00 落日炉">16:00 落日炉</button>
+          <button type="button" class="dr-chip" data-val="19:30 暮色夜炉">19:30 暮色夜炉</button>
+        </div>
+      </div>
+
+      <div class="dr-field">
+        <label data-i18n="drQtyLbl">同行人数</label>
+        <div class="dr-qty">
+          <button type="button" id="qtyMinus" aria-label="减少人数">−</button>
+          <span id="qtyVal" style="font-weight:700; min-width:24px; text-align:center;">1</span>
+          <button type="button" id="qtyPlus" aria-label="增加人数">+</button>
+        </div>
+      </div>
+
+      <div class="dr-field">
+        <label for="drName" data-i18n="drNameLbl">称呼</label>
+        <input class="dr-input" id="drName" type="text" placeholder="例如：陈屿" autocomplete="name" />
+      </div>
+
+      <div class="dr-field">
+        <label for="drPhone" data-i18n="drPhoneLbl">联系手机号（接收炉次码）</label>
+        <input class="dr-input" id="drPhone" type="tel" placeholder="11 位手机号" autocomplete="tel" />
+      </div>
+
+      <div class="dr-error" id="drError">请填写称呼与有效的 11 位手机号以锁定时段。</div>
+
+      <div class="dr-success" id="drSuccess">
+        <div style="font-family:var(--font-display); font-size:26px; font-weight:800; margin-bottom:6px;">席位已锁定</div>
+        <div id="drSuccessDetail" style="font-size:13.5px; line-height:1.55;"></div>
+      </div>
+
+      <div class="dr-summary">
+        <div class="dr-total-row">
+          <span data-i18n="drTotalLbl">预估合计</span>
+          <strong id="drTotal">¥168</strong>
+        </div>
+        <button type="button" class="dr-confirm" id="drConfirm" data-i18n="drConfirmBtn">确认预约并锁定时段</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+/* ==========================================================================
+   Kite Canvas — Architectural Blueprint Design Tokens (Light / Dark)
+   Same-Domain Faithful Recreation of https://kite.new/ (Variant 02)
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --bg: #fafafa;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f3f3f3;
+  --bg-chrome: #f1f1f2;
+  --bg-footer: #f5f5f5;
+
+  /* Ink Hierarchy */
+  --ink: #0f1724;
+  --ink-strong: rgba(5, 5, 5, 0.92);
+  --ink-body: rgba(5, 5, 5, 0.72);
+  --ink-muted: rgba(5, 5, 5, 0.54);
+  --ink-faint: rgba(5, 5, 5, 0.36);
+
+  /* Architectural Hairlines */
+  --line: rgba(15, 23, 36, 0.085);
+  --line-strong: rgba(15, 23, 36, 0.145);
+  --grid-line: rgba(15, 23, 36, 0.045);
+
+  /* Selection & Drafting Accents */
+  --sel-blue: #3b76f6;
+  --sel-blue-bg: rgba(59, 118, 246, 0.18);
+  --ruler-cross: #e11d48;
+
+  /* Signature Pastel Marker Highlights (Surgical, Zero Pill Soup) */
+  --hl-mint: #c9f2d8;
+  --hl-blue: #d2e4ff;
+  --hl-rose: #ffdbe7;
+  --hl-peach: #ffe3cc;
+  --hl-cyan: #ccf1ea;
+
+  /* Stage Backdrop Tints */
+  --stage-gray: #ececec;
+  --stage-blush: #f7dcd3;
+  --stage-lavender: #ebe4fb;
+  --stage-dot: #efefed;
+  --stage-sky: #d6e9ff;
+  --stage-detail-mint: #d7efe1;
+  --stage-detail-lav: #e9e0fb;
+
+  /* Collaborator / Agent Signature Colors */
+  --agent-claude: #dc6b43;
+  --agent-chatgpt: #10a37f;
+  --agent-cursor: #3b76f6;
+  --agent-gemini: #6366f1;
+  --user-maya: #e04f8b;
+  --user-loukman: #8b5cf6;
+
+  /* Dynamic Detour Design System Variables (Chapter 1 live switcher) */
+  --ds-primary: #3b0a2a;
+  --ds-primary-deep: #240519;
+  --ds-accent: #f9c4ee;
+  --ds-highlight: #f4e35a;
+  --ds-muted: #b8c6a4;
+  --ds-btn-radius: 999px;
+  --ds-card-radius: 20px;
+
+  /* Typography */
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Buttons & Elevation */
+  --btn-bg: #0c0d10;
+  --btn-ink: #ffffff;
+  --btn-soft-bg: #ebebec;
+  --shadow-win: 0 28px 80px rgba(15, 23, 36, 0.095), 0 2px 10px rgba(15, 23, 36, 0.045);
+  --shadow-float: 0 12px 32px rgba(15, 23, 36, 0.12), 0 2px 6px rgba(15, 23, 36, 0.05);
+
+  /* Layout */
+  --container: 1320px;
+  --pad-x: clamp(20px, 4vw, 48px);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme="dark"] {
+  --bg: #0d0f13;
+  --bg-elevated: #161920;
+  --bg-subtle: #1b1f27;
+  --bg-chrome: #13161c;
+  --bg-footer: #090b0e;
+
+  --ink: #f3f5f8;
+  --ink-strong: rgba(255, 255, 255, 0.94);
+  --ink-body: rgba(255, 255, 255, 0.72);
+  --ink-muted: rgba(255, 255, 255, 0.54);
+  --ink-faint: rgba(255, 255, 255, 0.34);
+
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --grid-line: rgba(255, 255, 255, 0.045);
+
+  --sel-blue: #60a5fa;
+  --sel-blue-bg: rgba(96, 165, 250, 0.22);
+
+  --hl-mint: rgba(16, 185, 129, 0.26);
+  --hl-blue: rgba(59, 130, 246, 0.26);
+  --hl-rose: rgba(236, 72, 153, 0.26);
+  --hl-peach: rgba(249, 115, 22, 0.26);
+  --hl-cyan: rgba(20, 184, 166, 0.26);
+
+  --stage-gray: #181c24;
+  --stage-blush: #261b1b;
+  --stage-lavender: #1d1a2c;
+  --stage-dot: #171a20;
+  --stage-sky: #132238;
+  --stage-detail-mint: #12271e;
+  --stage-detail-lav: #1f1a30;
+
+  --btn-bg: #f3f5f8;
+  --btn-ink: #0c0d10;
+  --btn-soft-bg: #222731;
+  --shadow-win: 0 32px 90px rgba(0, 0, 0, 0.58);
+  --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.45);
+}

@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kite — 为 AI 智能体与人类团队打造的协同设计画板</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S0: Morphing Sticky Header -->
+  <header class="kt-header" id="ktHeader">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="#top" class="brand" aria-label="Kite">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M12 2.5L21 10.5L12 21.5L3 10.5L12 2.5Z" fill="currentColor" fill-opacity="0.1" />
+            <path d="M12 2.5V21.5M3 10.5H21" />
+          </svg>
+          <span>Kite</span>
+        </a>
+        <nav aria-label="Primary">
+          <ul class="header-nav">
+            <li><a href="#design-systems" data-i18n="nav_product">产品</a></li>
+            <li><a href="#details" data-i18n="nav_resources">资源</a></li>
+            <li><a href="#platforms" data-i18n="nav_docs">文档</a></li>
+            <li><a href="#closing" data-i18n="nav_blog">博客</a></li>
+            <li><a href="#faq" data-i18n="nav_pricing">定价</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="lang-btn" id="langBtn">EN / 中文</button>
+        <button type="button" class="btn-soft" data-toast="登录窗口预览已就绪" data-i18n="login">登录</button>
+        <button type="button" class="btn-solid header-cta" data-toast="已为你创建空白协同画板" data-i18n="cta_start">开始设计</button>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16M4 15h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="#design-systems" data-i18n="nav_product">产品</a>
+    <a href="#details" data-i18n="nav_resources">资源</a>
+    <a href="#platforms" data-i18n="nav_docs">文档</a>
+    <a href="#faq" data-i18n="nav_pricing">定价</a>
+  </nav>
+
+  <main id="top">
+    <!-- S1: Asymmetric Split Hero + Live Interactive Kite Canvas -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <h1 class="hero-title">
+            <span data-i18n="h1_pre">为</span>
+            <span class="agent-sel" id="agentSel">
+              <span class="agent-sel-word" id="agentWord">ChatGPT</span>
+              <span class="agent-sel-badge" id="agentBadge">
+                <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1l6.5 3.75v6.5L8 15l-6.5-3.75v-6.5L8 1zm0 2.1L3.6 5.65 8 8.2l4.4-2.55L8 3.1z"/></svg>
+                <span id="agentBadgeText">Cursor</span>
+              </span>
+            </span>
+            <span data-i18n="h1_mid">与</span><br />
+            <span data-i18n="h1_post">人类打造的协同画板</span>
+          </h1>
+          <p class="hero-sub" data-i18n="hero_sub">Kite 是面向 AI 智能体与设计团队的共享画板：Claude、ChatGPT 或 Cursor 与你同屏协作，在同一份文件里直接绘稿。</p>
+          <button type="button" class="btn-solid" data-toast="正在进入 Kite 协同演示板…" data-i18n="cta_start">开始设计</button>
+          <div class="watch-bar">
+            <button type="button" class="watch-btn" id="watchBtn">
+              <span>▸</span>
+              <b data-i18n="watch_b">观看</b>
+              <span data-i18n="watch_s">发布演示视频</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Bleed-Right Kite App Window -->
+        <div class="kite-win" aria-label="Kite interactive workspace preview">
+          <div class="kw-top">
+            <span class="traffic"><i></i><i></i><i></i></span>
+            <div class="kw-tabs" id="kwTabs">
+              <button type="button" class="kw-tab active" data-tab="0"><i></i>Caramel</button>
+              <button type="button" class="kw-tab" data-tab="1"><i></i>First Class Jerk</button>
+              <button type="button" class="kw-tab" data-tab="2"><i></i>Kite launch kit</button>
+            </div>
+            <div class="kw-avatars">
+              <span style="background:#a855f7;">L</span>
+              <span style="background:#dc6b43;">C</span>
+              <span style="background:#111827;">G</span>
+            </div>
+          </div>
+
+          <div class="kw-body">
+            <!-- Slim Left Tool Rail -->
+            <aside class="app-rail" aria-hidden="true">
+              <div class="rail-group">
+                <button type="button" class="rail-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 7-8 11L4 10l8-7z"/></svg></button>
+                <button type="button" class="rail-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="16" rx="2"/></svg></button>
+                <button type="button" class="rail-ico active"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="12" r="2.2"/><circle cx="15" cy="12" r="2.2"/></svg></button>
+                <button type="button" class="rail-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg></button>
+                <button type="button" class="rail-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 3 20 8 20 16 12 21 4 16 4 8 12 3"/></svg></button>
+              </div>
+              <div class="rail-group">
+                <button type="button" class="rail-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M12 4v16"/></svg></button>
+              </div>
+            </aside>
+
+            <!-- AI Agent Conversation Pane -->
+            <aside class="agent-pane">
+              <div>
+                <div class="ap-head">
+                  <span id="apProject">Caramel</span>
+                  <span style="opacity:.45;">▯</span>
+                </div>
+                <div class="ap-thread" style="margin-top:10px;">
+                  <div class="ap-sub" id="apTask">‹ Design Caramel's home</div>
+                  <div class="ap-user" id="apPrompt">设计一套 Caramel 影院应用首页，同步完成桌面与手机双端。</div>
+                  <div class="ap-step" id="apStep"><span>✓ 已读取 Kite 规范 · 绘制图层</span><span>4 ›</span></div>
+                  <div class="ap-think"><span class="ap-dot"></span><span id="apThink">Thinking…</span></div>
+                </div>
+              </div>
+              <div class="ap-composer">
+                <div class="ap-input" data-i18n="ap_input">补充说明当前任务…</div>
+                <div class="ap-foot">
+                  <span class="ap-model" id="apModel">● Opus 5.5 ▾</span>
+                  <span style="display:inline-flex;align-items:center;gap:6px;">Auto <span class="ap-stop">■</span></span>
+                </div>
+              </div>
+            </aside>
+
+            <!-- Infinite Dot-Grid Canvas Stage -->
+            <div class="kw-canvas">
+              <div class="ab-desktop">
+                <span class="sel-handle tl"></span><span class="sel-handle tr"></span>
+                <span class="sel-handle bl"></span><span class="sel-handle br"></span>
+                <div class="ab-hero-img">
+                  <img id="heroMainImg" src="/src/assets/images/yingjie_cobalt_still_1797549827854.jpg" alt="Caramel architectural still" referrerpolicy="no-referrer" onerror="this.style.opacity='0.25'" />
+                  <div class="ab-scrim">
+                    <div class="ab-nav">
+                      <b id="heroAppLogo">CARAMEL</b>
+                      <span>⌕ &nbsp; ☰</span>
+                    </div>
+                    <div>
+                      <div class="ab-film-title" id="heroFilmTitle">Cobalt Steps</div>
+                      <div class="ab-film-meta" id="heroFilmMeta">2026 · 4K Dolby · Continuing Ep. 04</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="ab-strip">
+                  <div class="ab-mini">
+                    <img id="heroSubImg1" src="/src/assets/images/sauna_lakeside_hero_1796782047626.jpg" alt="Episode 01 preview" referrerpolicy="no-referrer" />
+                    <span id="heroSubLbl1">Still Water</span>
+                  </div>
+                  <div class="ab-mini">
+                    <img id="heroSubImg2" src="/src/assets/images/yingmu_hero_wide_1797257417400.jpg" alt="Episode 02 preview" referrerpolicy="no-referrer" />
+                    <span id="heroSubLbl2">Quiet Room</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ab-phone">
+                <span class="ab-tag">Phone — Home</span>
+                <div class="phone-skel" style="width:62%;"></div>
+                <div class="phone-skel" style="width:40%;opacity:.6;"></div>
+                <div class="phone-box"></div>
+                <div class="live-cursor" style="top:34%;left:18%;">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="#dc6b43"><path d="M1 1l5 13 2-5 5-2z"/></svg>
+                  <b style="background:#dc6b43;">Claude</b>
+                </div>
+              </div>
+
+              <div class="follow-pill">
+                <span style="color:#dc6b43;">✻</span>
+                <span><b id="followWho">Claude</b> <span data-i18n="follow_txt">正在绘制 Phone — Home · 跟随中</span></span>
+              </div>
+
+              <div class="cad-dock" role="toolbar" aria-label="Canvas tools">
+                <button type="button" class="active" title="Select"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l14 9-6 1.5L10.5 20z"/></svg></button>
+                <button type="button" title="Frame"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9h16M4 15h16M9 4v16M15 4v16"/></svg></button>
+                <button type="button" title="Rectangle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/></svg></button>
+                <button type="button" title="Pen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7-7-7-7 7z"/></svg></button>
+                <button type="button" title="Text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 6h14M12 6v13"/></svg></button>
+                <button type="button" title="Insert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2: Monochrome Ecosystem Marquee (Real SVG Marks) -->
+    <section class="eco-band" aria-label="Works with AI coding tools">
+      <div class="container eco-row">
+        <span class="eco-label" data-i18n="eco_prefix">原生协作</span>
+        <div class="marquee-mask">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zm0 2.3L5.4 8l6.6 3.7L18.6 8 12 4.3z"/></svg>Cursor</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M9 10l2 2-2 2M13 14h3"/></svg>Codex</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="6" width="16" height="12" rx="3"/><circle cx="9.5" cy="11.5" r="1.4" fill="#fff"/><circle cx="14.5" cy="11.5" r="1.4" fill="#fff"/></svg>Claude Code</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 5.5 4.5 9 10 10-5.5 1-9 4.5-10 10-1-5.5-4.5-9-10-10 5.5-1 9-4.5 10-10z"/></svg>Gemini</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3l4 3v12l-4 3-12-9 12-9zM5 12l6-4"/></svg>VS Code</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15a6 6 0 1112 0v3H6v-3z"/><circle cx="9.5" cy="14" r="1"/><circle cx="14.5" cy="14" r="1"/></svg>GitHub Copilot</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>Claude</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zm0 2.3L5.4 8l6.6 3.7L18.6 8 12 4.3z"/></svg>Cursor</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M9 10l2 2-2 2M13 14h3"/></svg>Codex</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="6" width="16" height="12" rx="3"/><circle cx="9.5" cy="11.5" r="1.4" fill="#fff"/><circle cx="14.5" cy="11.5" r="1.4" fill="#fff"/></svg>Claude Code</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 5.5 4.5 9 10 10-5.5 1-9 4.5-10 10-1-5.5-4.5-9-10-10 5.5-1 9-4.5 10-10z"/></svg>Gemini</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3l4 3v12l-4 3-12-9 12-9zM5 12l6-4"/></svg>VS Code</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15a6 6 0 1112 0v3H6v-3z"/><circle cx="9.5" cy="14" r="1"/><circle cx="14.5" cy="14" r="1"/></svg>GitHub Copilot</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>Claude</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zm0 2.3L5.4 8l6.6 3.7L18.6 8 12 4.3z"/></svg>Cursor</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M9 10l2 2-2 2M13 14h3"/></svg>Codex</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="6" width="16" height="12" rx="3"/><circle cx="9.5" cy="11.5" r="1.4" fill="#fff"/><circle cx="14.5" cy="11.5" r="1.4" fill="#fff"/></svg>Claude Code</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 5.5 4.5 9 10 10-5.5 1-9 4.5-10 10-1-5.5-4.5-9-10-10 5.5-1 9-4.5 10-10z"/></svg>Gemini</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3l4 3v12l-4 3-12-9 12-9zM5 12l6-4"/></svg>VS Code</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15a6 6 0 1112 0v3H6v-3z"/><circle cx="9.5" cy="14" r="1"/><circle cx="14.5" cy="14" r="1"/></svg>GitHub Copilot</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>Claude</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5zm0 2.3L5.4 8l6.6 3.7L18.6 8 12 4.3z"/></svg>Cursor</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M9 10l2 2-2 2M13 14h3"/></svg>Codex</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="6" width="16" height="12" rx="3"/><circle cx="9.5" cy="11.5" r="1.4" fill="#fff"/><circle cx="14.5" cy="11.5" r="1.4" fill="#fff"/></svg>Claude Code</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 5.5 4.5 9 10 10-5.5 1-9 4.5-10 10-1-5.5-4.5-9-10-10 5.5-1 9-4.5 10-10z"/></svg>Gemini</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3l4 3v12l-4 3-12-9 12-9zM5 12l6-4"/></svg>VS Code</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15a6 6 0 1112 0v3H6v-3z"/><circle cx="9.5" cy="14" r="1"/><circle cx="14.5" cy="14" r="1"/></svg>GitHub Copilot</span>
+              <span class="eco-item"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>Claude</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3–S7: Sticky Split Chapters -->
+    <div class="container chapters">
+      <!-- Chapter 1: Design Systems (Detour Live Token Inspector) -->
+      <section class="chapter" id="design-systems">
+        <div class="ch-left">
+          <h2><span class="mark mint" data-i18n="c1_m">完整设计系统</span><span data-i18n="c1_h">。变量、组件与规范库，由你的团队与 AI 智能体实时共享。</span></h2>
+          <p data-i18n="c1_p">色彩、字号、圆角与间距全部绑定为变量模式。切换任意主题色或圆角档位，整张页面即时跟随更新。</p>
+        </div>
+        <div class="stage">
+          <div class="ds-grid">
+            <aside class="app-rail" aria-hidden="true">
+              <div class="rail-group">
+                <button type="button" class="rail-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 7-8 11L4 10l8-7z"/></svg></button>
+                <button type="button" class="rail-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="4" width="14" height="16" rx="2"/></svg></button>
+                <button type="button" class="rail-ico active"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/></svg></button>
+              </div>
+              <div class="rail-group">
+                <button type="button" class="rail-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M12 4v16"/></svg></button>
+              </div>
+            </aside>
+            <aside class="ds-inspector">
+              <div class="ds-head"><span>Detour</span><span style="opacity:.45;">Tokens</span></div>
+              <div>
+                <div class="ds-row-head">
+                  <span>Colour</span>
+                  <select class="ds-select" id="dsColorSel" aria-label="Color mode">
+                    <option value="plum">Plum</option>
+                    <option value="navy">Navy</option>
+                    <option value="forest">Forest</option>
+                  </select>
+                </div>
+                <div class="ds-swatch-row"><span class="ds-swatch-name"><span class="ds-swatch-box" id="swPrimary" style="background:#3b0a2a;"></span>primary</span><span class="ds-swatch-hex" id="hxPrimary">#3B0A2A</span></div>
+                <div class="ds-swatch-row"><span class="ds-swatch-name"><span class="ds-swatch-box" id="swAccent" style="background:#f9c4ee;"></span>accent</span><span class="ds-swatch-hex" id="hxAccent">#F9C4EE</span></div>
+                <div class="ds-swatch-row"><span class="ds-swatch-name"><span class="ds-swatch-box" id="swHigh" style="background:#f4e35a;"></span>highlight</span><span class="ds-swatch-hex" id="hxHigh">#F4E35A</span></div>
+              </div>
+              <div>
+                <div class="ds-row-head">
+                  <span>Shape</span>
+                  <select class="ds-select" id="dsShapeSel" aria-label="Shape radius">
+                    <option value="round">Round</option>
+                    <option value="sharp">Sharp</option>
+                  </select>
+                </div>
+                <div class="ds-swatch-row"><span># button</span><span class="ds-swatch-hex" id="hxBtn">999px</span></div>
+                <div class="ds-swatch-row"><span># card</span><span class="ds-swatch-hex" id="hxCard">20px</span></div>
+              </div>
+              <div class="ds-styles">
+                <strong style="font-size:11px;color:var(--ink-muted);">Styles · 4</strong>
+                <span><b>Ag</b> Display</span>
+                <span><b>Ag</b> Heading</span>
+                <span><b>Ag</b> Body</span>
+              </div>
+              <button type="button" class="ds-edit-btn" id="dsCycleBtn" data-i18n="ds_btn">切换下一变量方案</button>
+            </aside>
+            <div class="ds-canvas">
+              <div class="detour-board">
+                <div class="detour-nav">
+                  <span class="detour-brand">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3 3"><circle cx="12" cy="12" r="9"/></svg>
+                    detour
+                  </span>
+                  <span>Product</span><span>Customers</span><span>Pricing</span>
+                </div>
+                <div class="detour-headline" data-i18n="detour_h">每一次取消，都有挽回的路径。</div>
+                <div class="detour-panel">
+                  <span class="detour-live">Live · saves this morning</span>
+                  <div class="detour-chip">“两个人用这套方案价格偏高” <span class="detour-tag">Starter · 已保留</span></div>
+                  <div class="detour-chip dark">“正在对比更轻量工具” <span class="detour-tag">已预约沟通</span></div>
+                  <div class="detour-chip accent">“可以转人工快速确认吗？” <span class="detour-tag" style="background:#fff;">Sam 已回电</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ruler"><span>100</span><i class="x">200</i><span>300</span><span>400</span><i class="x">500</i><span>600</span><span>700</span></div>
+        </div>
+      </section>
+
+      <!-- Chapter 2: Collaboration (Warm Blush Sequel · Shop + 4 Cursors) -->
+      <section class="chapter" id="collaboration">
+        <div class="ch-left">
+          <h2><span class="mark blue" data-i18n="c2_m">多人协同</span><span data-i18n="c2_h">。同一份文件里，你掌舵审美，团队与智能体并肩推进。</span></h2>
+          <p data-i18n="c2_p">无需等待交接，也不必重画别人已经完成的部分。点击下方标签实时筛选器物卡片，四个彩色游标同步标注正在修改的位置。</p>
+        </div>
+        <div class="stage blush">
+          <div class="shop-wrap">
+            <span class="shop-blueprint-label">Sequel · Shop</span>
+            <div class="shop-sheet">
+              <div class="shop-top">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg>
+                <div class="shop-pills"><span>Home</span><span class="active">Shop</span><span>Studios</span><span>Journal</span></div>
+                <span style="font-size:11px;font-weight:600;color:var(--ink-muted);">Bag · 2</span>
+              </div>
+              <div class="shop-main">
+                <ul class="shop-cats">
+                  <li>New in</li><li>Lighting</li><li>Tableware</li><li>Vases</li><li>Seating</li><li>Candles</li><li class="active">Objects</li>
+                </ul>
+                <div>
+                  <div class="shop-title">Objects, one colour at a time.</div>
+                  <div class="shop-desc">24 pieces made in small runs by eight studios. Filter live while agents inspect colour harmony.</div>
+                  <div class="shop-filters" id="shopFilters">
+                    <button type="button" class="sf-btn active" data-f="all">All 10</button>
+                    <button type="button" class="sf-btn" data-f="under">Under $80</button>
+                    <button type="button" class="sf-btn" data-f="stock">In stock</button>
+                    <button type="button" class="sf-btn" data-f="made">Made to order</button>
+                  </div>
+                  <div class="shop-grid" id="shopGrid">
+                    <article class="s-card" data-tag="stock under"><div class="s-thumb" style="--card-tint:#d94f2b;"><span class="s-badge">New</span><img src="/src/assets/images/kiln_ceramic_vessel_1796784102691.jpg" alt="Dome vessel" referrerpolicy="no-referrer"/></div><div class="s-meta"><span>Dome</span><span>$68</span></div><div class="s-sub">Kiln clay</div></article>
+                    <article class="s-card" data-tag="stock under"><div class="s-thumb" style="--card-tint:#65a30d;"><img src="/src/assets/images/liangwu_ceramic_mug_1797262098618.jpg" alt="Ripple mug" referrerpolicy="no-referrer"/></div><div class="s-meta"><span>Ripple</span><span>$54</span></div><div class="s-sub">Stoneware</div></article>
+                    <article class="s-card" data-tag="made"><div class="s-thumb" style="--card-tint:#dc2626;"><img src="/src/assets/images/liangwu_tea_canister_1797262099990.jpg" alt="Tea tin" referrerpolicy="no-referrer"/></div><div class="s-meta"><span>Canister</span><span>$120</span></div><div class="s-sub">Matte ash</div></article>
+                    <article class="s-card" data-tag="stock"><div class="s-thumb" style="--card-tint:#3730a3;"><span class="s-badge">New</span><img src="/src/assets/images/chenmo_stone_object_1797174490259.jpg" alt="Orb bag" referrerpolicy="no-referrer"/></div><div class="s-meta"><span>Carrier</span><span>$220</span></div><div class="s-sub">Calfskin</div></article>
+                    <article class="s-card" data-tag="stock under"><div class="s-thumb" style="--card-tint:#0f766e;"><img src="/src/assets/images/liangwu_glass_carafe_1797262117266.jpg" alt="Glass carafe" referrerpolicy="no-referrer"/></div><div class="s-meta"><span>Carafe</span><span>$48</span></div><div class="s-sub">Borosilicate</div></article>
+                    <article class="s-card" data-tag="made"><div class="s-thumb" style="--card-tint:#0284c7;"><img src="/src/assets/images/zhuoyi_hifi_dac_1797427339892.jpg" alt="Copper DAC" referrerpolicy="no-referrer"/></div><div class="s-meta"><span>Amp 01</span><span>$380</span></div><div class="s-sub">Copper knob</div></article>
+                    <article class="s-card" data-tag="stock"><div class="s-thumb" style="--card-tint:#14532d;"><img src="/src/assets/images/zhuoyi_kettle_cmf_1797427340967.jpg" alt="Pour kettle" referrerpolicy="no-referrer"/></div><div class="s-meta"><span>Kettle</span><span>$145</span></div><div class="s-sub">Anodized</div></article>
+                    <article class="s-card" data-tag="stock under"><div class="s-thumb" style="--card-tint:#be123c;"><img src="/src/assets/images/wenyu_amber_bottles_1797420894557.jpg" alt="Amber flask" referrerpolicy="no-referrer"/></div><div class="s-meta"><span>Flask</span><span>$62</span></div><div class="s-sub">Amber glass</div></article>
+                    <article class="s-card" data-tag="made"><div class="s-thumb" style="--card-tint:#1d4ed8;"><img src="/src/assets/images/mudline_compass_brass_1797614023082.jpg" alt="Field compass" referrerpolicy="no-referrer"/></div><div class="s-meta"><span>Compass</span><span>$165</span></div><div class="s-sub">H62 brass</div></article>
+                    <article class="s-card" data-tag="made"><div class="s-thumb" style="--card-tint:#6b21a8;"><img src="/src/assets/images/shiying_analog_camera_1796924345116.jpg" alt="Twin lens" referrerpolicy="no-referrer"/></div><div class="s-meta"><span>TLR Cam</span><span>$490</span></div><div class="s-sub">Film body</div></article>
+                  </div>
+                </div>
+              </div>
+              <!-- 4 Signature Drifting Multiplayer Cursors -->
+              <span class="live-cursor" style="top:16%;left:52%;animation-delay:0s;"><svg width="13" height="13" viewBox="0 0 16 16" fill="#3b76f6"><path d="M1 1l5 13 2-5 5-2z"/></svg><b style="background:#3b76f6;">Jun</b></span>
+              <span class="live-cursor" style="bottom:28%;left:20%;animation-delay:-1.7s;"><svg width="13" height="13" viewBox="0 0 16 16" fill="#10a37f"><path d="M1 1l5 13 2-5 5-2z"/></svg><b style="background:#10a37f;">ChatGPT</b></span>
+              <span class="live-cursor" style="bottom:18%;left:58%;animation-delay:-3.2s;"><svg width="13" height="13" viewBox="0 0 16 16" fill="#e04f8b"><path d="M1 1l5 13 2-5 5-2z"/></svg><b style="background:#e04f8b;">Maya</b></span>
+              <span class="live-cursor" style="bottom:22%;right:8%;animation-delay:-4.6s;"><svg width="13" height="13" viewBox="0 0 16 16" fill="#dc6b43"><path d="M1 1l5 13 2-5 5-2z"/></svg><b style="background:#dc6b43;">Claude</b></span>
+            </div>
+          </div>
+          <div class="ruler"><span>100</span><i class="x">200</i><span>300</span><span>400</span><span>500</span><i class="x">600</i><span>700</span><span>800</span></div>
+        </div>
+      </section>
+
+      <!-- Chapter 3: Walkthroughs (Lavender Stage + Orange/Blue App Screens) -->
+      <section class="chapter" id="walkthroughs">
+        <div class="ch-left">
+          <h2><span class="mark rose" data-i18n="c3_m">语音走查</span><span data-i18n="c3_h">。像给同事打电话一样，直接向 AI 智能体讲清需求。</span></h2>
+          <p data-i18n="c3_p">一边浏览画板一边指向细节口述意见。你的每句话都会绑定当时所指的画面坐标，点击播放体验实时字幕回放。</p>
+        </div>
+        <div class="stage lavender">
+          <div class="walk-stage">
+            <div class="walk-bar">
+              <div class="wb-top">
+                <span class="wb-who"><span class="wb-ava">L</span> Following Loukman Nacik</span>
+                <span class="wb-ctrl">
+                  <span id="walkTimer">0:00 / 0:17</span>
+                  <span>1×</span>
+                  <button type="button" class="wb-play" id="walkPlay" aria-label="Play walkthrough">▶</button>
+                </span>
+              </div>
+              <div class="wb-quote" id="walkQuote">“Love the morning one. Six words is a lot, keep four.”</div>
+            </div>
+
+            <div class="walk-phones">
+              <div class="w-phone warm">
+                <div>
+                  <div class="wp-tabs"><span>for you</span><b>morning</b><span>discover</span></div>
+                  <div class="wp-title">awake</div>
+                  <div class="wp-sub">quick, sharp breaths to lift a slow start</div>
+                </div>
+                <div class="wp-list">
+                  <span>energise</span><span>focus</span><span>lift</span><span>clear</span>
+                  <span class="fade">steady</span><span class="fade">spark</span>
+                </div>
+                <span class="live-cursor" id="walkCursor" style="top:54%;left:44%;animation-duration:5s;">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="#8b5cf6"><path d="M1 1l5 13 2-5 5-2z"/></svg>
+                  <b style="background:#8b5cf6;">Loukman Nacik</b>
+                </span>
+              </div>
+              <div class="w-phone cool">
+                <div>
+                  <div class="wp-tabs"><span>for you</span><b>discover</b></div>
+                  <div class="wp-title">active</div>
+                  <div class="wp-sub">a natural tranquilizer for the nervous system</div>
+                </div>
+                <div class="wp-list">
+                  <span>alleviate</span><span>anxiety</span><span>awake</span><span>sleep</span>
+                  <span class="fade">balance</span><span class="fade">bliss</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="walk-bubble">
+              <img src="/src/assets/images/keygrid_founder_profile_1797614019895.jpg" alt="Loukman design walkthrough portrait" referrerpolicy="no-referrer" />
+            </div>
+          </div>
+          <div class="ruler"><span>100</span><i class="x">200</i><span>300</span><span>400</span><span>500</span><i class="x">600</i><span>700</span></div>
+        </div>
+      </section>
+
+      <!-- Chapter 4: Working Prototypes (19-Frame Selection Box) -->
+      <section class="chapter" id="prototypes">
+        <div class="ch-left">
+          <h2><span class="mark peach" data-i18n="c4_m">一键可交互原型</span><span data-i18n="c4_h">。直接从你的静态画稿生成真实可点击应用。</span></h2>
+          <p data-i18n="c4_p">框选画板上的全部页面，点击“Create prototype”，智能体立即在旁边构建出完整的页面跳转流。现在就能点开试玩。</p>
+        </div>
+        <div class="stage dotgrid">
+          <div class="proto-wrap">
+            <div class="proto-marquee">
+              <span class="sel-handle tl"></span><span class="sel-handle tr"></span>
+              <span class="sel-handle bl"></span><span class="sel-handle br"></span>
+              <div class="proto-grid" id="protoGrid"></div>
+            </div>
+            <div class="proto-toolbar">
+              <span>19 frames</span>
+              <button type="button" class="btn-solid" id="openProtoBtn" style="padding:6px 13px;font-size:12px;">{ } Create prototype</button>
+            </div>
+          </div>
+          <div class="ruler"><span>100</span><i class="x">200</i><span>300</span><span>400</span><span>500</span><i class="x">600</i><span>700</span><span>800</span></div>
+        </div>
+      </section>
+
+      <!-- Chapter 5: Use Any AI Model (Rotating Concentric Compass Wheel) -->
+      <section class="chapter" id="models">
+        <div class="ch-left">
+          <h2><span class="mark cyan" data-i18n="c5_m">任意 AI 模型</span><span data-i18n="c5_h">。全部汇聚在同一份文件里。</span></h2>
+          <p data-i18n="c5_p">通过 Cursor、Codex 或 Claude Code 一键接入 Claude、ChatGPT、Gemini 与 Grok。无需复制密钥，直接复用你已订阅的套餐。</p>
+        </div>
+        <div class="stage">
+          <div class="orbit-stage" id="orbitStage">
+            <div class="orbit-rings" aria-hidden="true">
+              <svg viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice">
+                <circle cx="400" cy="230" r="95" fill="none" stroke="rgba(220,107,67,0.38)" stroke-width="1"/>
+                <circle cx="400" cy="230" r="165" fill="none" stroke="rgba(15,23,36,0.12)" stroke-dasharray="4 4" stroke-width="1"/>
+                <circle cx="400" cy="230" r="245" fill="none" stroke="rgba(15,23,36,0.08)" stroke-width="1"/>
+                <line x1="0" y1="230" x2="800" y2="230" stroke="rgba(15,23,36,0.07)" stroke-width="1"/>
+                <line x1="400" y1="0" x2="400" y2="460" stroke="rgba(15,23,36,0.07)" stroke-width="1"/>
+                <text x="155" y="110" fill="rgba(220,107,67,0.45)" font-size="14">+</text>
+                <text x="635" y="110" fill="rgba(220,107,67,0.45)" font-size="14">+</text>
+                <text x="155" y="360" fill="rgba(220,107,67,0.45)" font-size="14">+</text>
+                <text x="635" y="360" fill="rgba(220,107,67,0.45)" font-size="14">+</text>
+              </svg>
+            </div>
+            <div class="orbit-center">
+              <span class="orbit-prefix" data-i18n="orb_pre">Design with</span>
+              <span class="orbit-badge" id="orbitBadge">
+                <span class="sel-handle tl" style="border-color:currentColor;width:5px;height:5px;"></span>
+                <span class="sel-handle tr" style="border-color:currentColor;width:5px;height:5px;"></span>
+                <span class="sel-handle bl" style="border-color:currentColor;width:5px;height:5px;"></span>
+                <span class="sel-handle br" style="border-color:currentColor;width:5px;height:5px;"></span>
+                <svg id="orbitIcon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+              </span>
+              <div class="orbit-list" id="orbitList"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- S8: Details Horizontal Carousel -->
+    <section class="details-sec" id="details">
+      <div class="container">
+        <div class="det-eyebrow">Details</div>
+        <div class="det-head-row">
+          <h2 class="det-title" data-i18n="det_title">细节早已就位。<span>从画板内嵌实时网页、光影着色器到全尺寸响应式断点，不必再切回其他软件。</span></h2>
+          <div class="det-nav">
+            <button type="button" class="circle-btn" id="detPrev" aria-label="Previous">←</button>
+            <button type="button" class="circle-btn" id="detNext" aria-label="Next">→</button>
+          </div>
+        </div>
+
+        <div class="det-track" id="detTrack">
+          <!-- Card 1: Live Emerald Film-Grain Glass Shader -->
+          <article class="d-card shader" id="shaderCard">
+            <canvas id="shaderCanvas"></canvas>
+            <div class="d-copy">
+              <h3 data-i18n="dc1_t">Shaders, in the file. Drawn live by Kite.</h3>
+              <p data-i18n="dc1_p">实时光影背景、胶片微颗粒与棱纹玻璃滤镜，直接作为任意图层的可编辑填充。</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Browse Any Website -->
+          <article class="d-card mint">
+            <div class="d-visual-mint">
+              <div class="mini-browser">
+                <div class="mb-url">float.app</div>
+                <div class="mb-body">
+                  <h4>For the quiet parts of your day.</h4>
+                  <div class="mb-note"><b>Rest.</b> Ten spare minutes become a pause that actually lands.</div>
+                  <div class="mb-note"><b>Breathe.</b> A rhythm you can hear without counting.</div>
+                  <div class="mb-note"><b>Focus.</b> A steady bed of sound for deep craft.</div>
+                </div>
+              </div>
+              <div class="topo-ghost">
+                <span class="sel-handle tl"></span><span class="sel-handle tr"></span>
+                <span class="sel-handle bl"></span><span class="sel-handle br"></span>
+              </div>
+            </div>
+            <div class="d-copy">
+              <h3 data-i18n="dc2_t">Browse any website. Right on your board.</h3>
+              <p data-i18n="dc2_p">在 Mac 客户端按下 B 即可把任意真实网页放在画板上，拖拽区块直接转化为图层。</p>
+            </div>
+            <div class="ruler"><span>100</span><i class="x">200</i><span>300</span><span>400</span></div>
+          </article>
+
+          <!-- Card 3: Universal Embed Hub -->
+          <article class="d-card lav">
+            <div class="d-visual-lav">
+              <div class="embed-ring">
+                <span style="color:#ff0000;"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C15.4 5 12 5 12 5s-3.4 0-6.2.1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S3 9.6 3 11.2v1.6C3 14.4 3.2 16 3.2 16s.2 1.4.8 2c.8.8 1.8.8 2.2.9 1.6.1 5.8.1 5.8.1s3.4 0 6.2-.1c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.6C21 9.6 21 8 21 8zM10 14.5v-5l4.8 2.5L10 14.5z"/></svg></span>
+                <span style="color:#dc6b43;"><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></span>
+                <span style="color:#0acf83;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="3" fill="#f24e1e"/><circle cx="15" cy="6" r="3" fill="#ff7262"/><circle cx="9" cy="12" r="3" fill="#a259ff"/><circle cx="15" cy="12" r="3" fill="#1abcfe"/><circle cx="9" cy="18" r="3" fill="#0acf83"/></svg></span>
+                <span style="color:#dc2626;font-weight:800;font-size:10px;">PDF</span>
+              </div>
+              <span class="embed-plus">+</span>
+            </div>
+            <div class="d-copy">
+              <h3 data-i18n="dc3_t">YouTube, Loom, Figma, Notion. One Inbox.</h3>
+              <p data-i18n="dc3_p">粘贴链接或拖入文件，视频、演示、设计稿与文档直接嵌在画布上播放与批注。</p>
+            </div>
+            <div class="ruler"><span>100</span><i class="x">200</i><span>300</span></div>
+          </article>
+
+          <!-- Card 4: Every Screen Size -->
+          <article class="d-card cream">
+            <div class="d-visual-cream" aria-hidden="true">
+              <div class="bp-frame lg"><i></i><i class="blk"></i><i></i></div>
+              <div class="bp-frame md"><i></i><i class="blk"></i></div>
+              <div class="bp-frame sm"><i></i><i class="blk"></i></div>
+            </div>
+            <div class="d-copy">
+              <h3 data-i18n="dc4_t">Desktop, tablet, and phone in sync.</h3>
+              <p data-i18n="dc4_p">同一套响应式变量同步驱动多端画框，调整一次主稿即可实时验收全部尺寸断点。</p>
+            </div>
+            <div class="ruler"><span>390</span><span>768</span><i class="x">1440</i></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S9: Monumental Platform Rows -->
+    <section class="platforms-sec" id="platforms">
+      <div class="container">
+        <div class="plat-head">
+          <h2 data-i18n="plat_h">兼容你现有的全部工具链。<br />Mac、Windows、Chrome 与 Figma。</h2>
+          <p data-i18n="plat_p">原生客户端极速渲染，Chrome 插件一键把网页抓进画板化为可编辑图层，与 Figma 双向无损互通。</p>
+        </div>
+
+        <div class="plat-row">
+          <div class="plat-title">Kite for <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 12.6c0-2.1 1.7-3.1 1.8-3.2-1-1.5-2.6-1.7-3.1-1.7-1.3-.1-2.6.8-3.2.8-.7 0-1.7-.8-2.8-.7-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.5 1 8.6.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.3 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4 0-.1-1.8-.7-1.8-3.1zM14.3 6.2c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z"/></svg> Mac</div>
+          <div class="plat-desc">
+            <p>每个文件独立标签页，后台智能体运行状态实时提示，直连本机 Claude Code 与 Codex。</p>
+            <span class="plat-link" data-toast="Kite for Mac 安装包准备中">Download →</span>
+          </div>
+        </div>
+        <div class="plat-row">
+          <div class="plat-title">Kite for <svg viewBox="0 0 24 24" fill="#00a4ef" aria-hidden="true"><path d="M2 5.4L10.3 4.2v7.2H2V5.4zm9.3-1.4L22 2.5v8.9H11.3V4zM2 12.6h8.3v7.2L2 18.6v-6zm9.3 0H22v8.9l-10.7-1.5v-7.4z"/></svg> Windows</div>
+          <div class="plat-desc">
+            <p>原生适配工作站显卡与多显示器，本机 Codex / Claude Code 任务变更即刻刷新画板。</p>
+            <span class="plat-link" data-toast="Kite for Windows 安装包准备中">Download →</span>
+          </div>
+        </div>
+        <div class="plat-row">
+          <div class="plat-title">Capture from <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fbbc05"/><path d="M12 2a10 10 0 018.66 5H12a5 5 0 00-4.33 2.5L4.3 3.7A9.96 9.96 0 0112 2z" fill="#ea4335"/><path d="M12 22a10 10 0 01-8.66-15l4.33 7.5A5 5 0 0012 17h4.33L12 22z" fill="#34a853"/><circle cx="12" cy="12" r="4.6" fill="#fff"/><circle cx="12" cy="12" r="3.4" fill="#4285f4"/></svg> Chrome</div>
+          <div class="plat-desc">
+            <p>点选任意网页或局部区块，粘贴进 Kite 自动还原为可自由修改的画框、文字与图片图层。</p>
+            <span class="plat-link" data-toast="Kite Chrome 扩展已复制安装链接">Add to Chrome →</span>
+          </div>
+        </div>
+        <div class="plat-row">
+          <div class="plat-title">Import from <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="3" fill="#f24e1e"/><circle cx="15" cy="6" r="3" fill="#ff7262"/><circle cx="9" cy="12" r="3" fill="#a259ff"/><circle cx="15" cy="12" r="3" fill="#1abcfe"/><circle cx="9" cy="18" r="3" fill="#0acf83"/></svg> Figma</div>
+          <div class="plat-desc">
+            <p>从 Figma 直接粘贴可编辑图层；右键任意画框 Copy to Figma，反向拷回依然保留完整结构。</p>
+            <span class="plat-link" data-toast="已打开 Figma 双向同步指南">See how →</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S10: Sky-Blue Closing Canvas -->
+    <section class="closing-sec" id="closing">
+      <div class="container">
+        <div class="closing-box">
+          <svg class="closing-topo" viewBox="0 0 360 180" fill="none" aria-hidden="true">
+            <circle cx="84" cy="90" r="66" stroke="rgba(15,23,36,0.18)" stroke-width="1"/>
+            <circle cx="84" cy="90" r="46" stroke="rgba(15,23,36,0.1)" stroke-dasharray="3 3"/>
+            <rect x="18" y="24" width="132" height="132" stroke="rgba(15,23,36,0.16)" stroke-width="1"/>
+            <path d="M180 156 L180 24 A132 132 0 0 1 312 156 Z" stroke="rgba(15,23,36,0.16)" stroke-width="1" fill="rgba(15,23,36,0.04)"/>
+            <path d="M188 150 C210 68, 250 76, 304 148" stroke="rgba(59,118,246,0.45)" stroke-width="1.3"/>
+          </svg>
+          <div class="closing-inner">
+            <h2 class="closing-h">
+              <span data-i18n="cl_pre">Give your</span>
+              <span class="cl-slot" id="clSlot">
+                <span class="sel-handle tl"></span><span class="sel-handle tr"></span>
+                <span class="sel-handle bl"></span><span class="sel-handle br"></span>
+                <span class="cl-chip" id="clChip">Claude</span>
+                <svg id="clIcon" width="32" height="32" viewBox="0 0 24 24" stroke="#dc6b43" stroke-width="2.2" fill="none"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg>
+              </span><br />
+              <span data-i18n="cl_post">a real design tool.</span>
+            </h2>
+            <div class="closing-right">
+              <p data-i18n="cl_p">免费开始。一键接入你的 AI 智能体，在同一份文件里并肩绘制与交付。</p>
+              <button type="button" class="btn-solid" data-toast="欢迎使用 Kite 协同设计画板" data-i18n="cta_start">开始设计</button>
+            </div>
+          </div>
+          <div class="ruler"><span>100</span><i class="x">200</i><span>400</span><span>600</span><i class="x">800</i><span>1000</span><i class="x">1200</i></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- S11: Architectural Blueprint Drafting Footer -->
+  <footer class="kt-footer" id="faq">
+    <div class="container">
+      <div class="faq-row">
+        <button type="button" class="faq-btn" id="faqBtn" aria-expanded="false">
+          <span data-i18n="faq_q">Questions about Kite</span>
+          <span id="faqPlus">+</span>
+        </button>
+        <div class="faq-panel" id="faqPanel">
+          <div class="faq-item"><h4>是否需要单独购买 API 密钥？</h4><p>不需要。通过 Cursor、Codex 或 Claude Code 直接连接你现有的账号套餐，零额外密钥拷贝。</p></div>
+          <div class="faq-item"><h4>和 Figma 的图层互通吗？</h4><p>支持双向粘贴可编辑图层、矢量路径、自动布局与字体样式，无损融入现有团队工作流。</p></div>
+          <div class="faq-item"><h4>和上一版发散版 PLOTLINE 有什么区别？</h4><p>PLOTLINE 聚焦工业 CMF 材质打样协同；本版 Kite Canvas 严格回到参考站原域，复刻 AI 智能体与人类共用的设计画板体验。</p></div>
+          <div class="faq-item"><h4>支持深色模式吗？</h4><p>点击页脚的 System / Light / Dark 切换按钮，全站背景、画板边框与高亮标记色会同步刷新。</p></div>
+        </div>
+      </div>
+
+      <div class="foot-dim">464</div>
+
+      <div class="foot-grid">
+        <div aria-hidden="true">
+          <svg width="146" height="124" viewBox="0 0 148 124" fill="none">
+            <rect x="8" y="8" width="96" height="96" stroke="rgba(15,23,36,0.22)" stroke-dasharray="3 3"/>
+            <circle cx="56" cy="56" r="46" stroke="rgba(15,23,36,0.16)" stroke-dasharray="2.5 3"/>
+            <path d="M56 10L100 48L56 102L12 48L56 10Z" stroke="rgba(15,23,36,0.48)" stroke-width="1.3" fill="rgba(15,23,36,0.03)"/>
+            <path d="M56 10V102M12 48H100M12 102L100 10" stroke="rgba(15,23,36,0.24)" stroke-width="1"/>
+            <rect x="5" y="5" width="6" height="6" fill="#fafafa" stroke="rgba(15,23,36,0.4)"/>
+            <rect x="101" y="5" width="6" height="6" fill="#fafafa" stroke="rgba(15,23,36,0.4)"/>
+            <rect x="5" y="101" width="6" height="6" fill="#fafafa" stroke="rgba(15,23,36,0.4)"/>
+            <rect x="101" y="101" width="6" height="6" fill="#fafafa" stroke="rgba(15,23,36,0.4)"/>
+            <text x="110" y="60" font-family="monospace" font-size="8.5" fill="rgba(15,23,36,0.48)">r 12.9</text>
+            <text x="38" y="118" font-family="monospace" font-size="8.5" fill="rgba(15,23,36,0.48)">24 × 24</text>
+          </svg>
+        </div>
+        <div class="foot-col"><h5>Product</h5><ul><li><a href="#platforms">Download</a></li><li><a href="#faq">Pricing</a></li><li><a href="#design-systems">Changelog</a></li><li><a href="#details">Benchmark</a></li><li><a href="#platforms">Kite Capture</a></li></ul></div>
+        <div class="foot-col"><h5>Learn</h5><ul><li><a href="#design-systems">Docs</a></li><li><a href="#closing">Blog</a></li><li><a href="#prototypes">Workflows</a></li><li><a href="#models">Compare</a></li><li><a href="#faq">Alternatives</a></li></ul></div>
+        <div class="foot-col"><h5>Company</h5><ul><li><a href="#top">About</a></li><li><a href="#top">Affiliates</a></li><li><a href="#top">Security</a></li><li><a href="#top">Privacy</a></li><li><a href="#top">Terms</a></li></ul></div>
+        <div class="foot-col"><h5>Social</h5><ul><li><a href="#top">X ↗</a></li><li><a href="#top">LinkedIn ↗</a></li><li><a href="#top">YouTube ↗</a></li><li><a href="#top">Instagram ↗</a></li></ul></div>
+      </div>
+
+      <div class="foot-bottom">
+        <span>© Kite 2026</span>
+        <div class="theme-sw" role="group" aria-label="Theme">
+          <button type="button" class="th-btn active" data-theme="system">System</button>
+          <button type="button" class="th-btn" data-theme="light">Light</button>
+          <button type="button" class="th-btn" data-theme="dark">Dark</button>
+        </div>
+        <span class="foot-note">Replica 02 · Same-domain Kite Canvas</span>
+      </div>
+    </div>
+    <div class="foot-ruler"><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>1000</span><span>1200</span></div>
+  </footer>
+
+  <!-- Interactive Working Prototype Preview Modal -->
+  <div class="modal-back" id="protoModal" aria-hidden="true">
+    <div class="proto-modal" role="dialog" aria-label="Interactive Prototype Preview">
+      <div class="pm-top">
+        <span id="pmStepLabel">Frame 01 / 04 · Splash</span>
+        <button type="button" class="pm-close" id="closeProtoBtn" aria-label="Close">×</button>
+      </div>
+      <div class="pm-body">
+        <div>
+          <div class="pm-badge" id="pmBadge">R</div>
+          <h3 id="pmTitle" style="margin-top:16px;">Ribbit Language</h3>
+          <p id="pmDesc">由 Kite 从画板上的 19 个静态线框自动串接生成的可点击原型。</p>
+        </div>
+        <div class="pm-actions">
+          <button type="button" class="btn-soft" id="pmPrev">← 上一页</button>
+          <button type="button" class="btn-solid" id="pmNext">下一页 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./main.js"></script>
+</body>
+</html>

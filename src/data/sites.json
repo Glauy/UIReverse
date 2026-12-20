@@ -2344,6 +2344,105 @@
       "Clickable 4-pillar gradient taxonomy filtering official same-prompt A/B & quad variant comparisons",
       "12-column asymmetric constellation gallery lightbox & amber-to-coral glowing star-flare timeline"
     ]
+  },
+  {
+    "slug": "kite-plotline",
+    "referenceName": "Kite",
+    "referenceUrl": "https://kite.new/",
+    "referenceGenre": "Architectural Blueprint SaaS & Live Multi-Cursor Workspace",
+    "analyzedAt": "2026-12-20",
+    "variantLabel": "发散 01 · PLOTLINE 绘排",
+    "variantLabelEn": "Variant 01 · PLOTLINE",
+    "productName": "PLOTLINE CMF Studio",
+    "productNameZh": "PLOTLINE 绘排 · 硬件 CMF 材质规范、打样审图与展陈协同看板",
+    "vertical": "Industrial CMF Specification, Prototyping Review & Exhibition Layout Board",
+    "verticalZh": "面向工业设计团队、硬件结构工程师与包装展陈主管的材质打样定版、多游标批注与跨厂工艺交付工作台",
+    "summary": "深度逆向 kite.new 全页视觉、动效与排版骨架，以建筑制图美学发散为工业 CMF 材质规范协同平台『PLOTLINE 绘排』：复刻随滚动变形的磨砂顶栏、标题内联轮换协作者光标（修复移动端折行碰撞）、右侧出血三页签样机工作台、五组黏性分栏章节（实时 CMF 色板与圆角切换器、暖粉多人游标筛选墙、浅紫语音走查卡、12 节点点阵流程矩阵、同心圆工具轨道轮盘），并配备鼠标响应的实时翡翠玻璃噪点 Canvas、巨幅平台分发条与真正驱动全局变量的浅/深/系统三态制图页脚。",
+    "summaryEn": "Deeply reverse-engineered from kite.new into PLOTLINE, an industrial CMF specification, prototyping review, and exhibition collaboration board. Preserves the morphing frosted header, zero-collision inline rotating collaborator caret, bleed-right 3-tab app board, 5 sticky split chapters (live CMF surface/radius token switcher, warm blush multi-cursor filter gallery, lavender voice walkthrough bar, 12-node dot-grid flow matrix, concentric orbit tool wheel), mouse-reactive emerald glass & film-grain Canvas, monumental platform rows, sky-blue selection CTA, and genuinely functional Light/Dark/System drafting footer.",
+    "coverImage": "/src/assets/images/keygrid_console_hero_1797614020012.jpg",
+    "previewPath": "/sites/kite-plotline/index.html",
+    "reportPath": "/sites/kite-plotline/analysis-report.md",
+    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "signatureMoments": [
+      "随滚动收缩变形的磨砂顶栏 × 零碰撞标题内联轮换协作者光标徽章与三页签出血样机窗",
+      "黏性分栏五章架构配外科式粉彩荧光标记词、底部建筑刻度尺与品红十字准星",
+      "实时 CMF 色板/圆角令牌切换台、暖粉漂浮多人游标筛选画廊与浅紫语音走查播放条",
+      "实时鼠标偏转翡翠玻璃与胶片颗粒 2D Canvas 卡片 × 巨幅发丝线平台下载列表",
+      "天空蓝地形等高线选框收尾 CTA 与可真实切换浅/深/系统三态变量的制图网格页脚"
+    ],
+    "signatureMomentsEn": [
+      "Morphing frosted header with zero-collision inline cycling collaborator caret & bleed-right 3-tab board",
+      "5 sticky split chapters marked with surgical pastel highlights, ruler strips & magenta crosshairs",
+      "Live CMF token/radius switcher, warm blush drifting multi-cursor gallery & lavender walkthrough bar",
+      "Mouse-reactive emerald glass & film-grain 2D Canvas card over monumental hairline platform rows",
+      "Sky-blue topographic selection closing frame & live Light/Dark/System drafting grid footer"
+    ]
+  },
+  {
+    "slug": "kite-canvas",
+    "referenceName": "Kite",
+    "referenceUrl": "https://kite.new/",
+    "referenceGenre": "AI-Native Collaborative Design Canvas & Live Agent Workspace",
+    "analyzedAt": "2026-12-20",
+    "variantLabel": "复刻 02 · Kite 原域",
+    "variantLabelEn": "Replica 02 · Kite Canvas",
+    "productName": "Kite Collaborative Canvas",
+    "productNameZh": "Kite · 为 AI 智能体与人类团队打造的共享设计画板",
+    "vertical": "AI-Native Design Tool, Live Design Systems, Walkthroughs & 1-Click Prototypes",
+    "verticalZh": "保留跨领域发散版『PLOTLINE 绘排』用于对照；本版严格沿用参考站同一领域与产品目标，完整复刻 AI 智能体（Claude / ChatGPT / Cursor / Gemini）与人类团队同屏绘稿的协同设计画板",
+    "summary": "基于最新一轮 `https://kite.new/` 桌面（1440px）与移动端（390px）逐帧实测，严格以原域产品目标构建 sibling 复刻版『Kite』：还原滚动变形磨砂顶栏、蓝色文本选区智能体光标（ChatGPT | Cursor）、左侧窄工具轨+AI对话流+双画板（Caramel 影院界面 + Phone 实时绘制线框）、单色双轨 SVG 生态跑马灯、Detour 真实变量检查器下拉框（Plum/Navy/Forest & Round/Sharp）、暖粉 Sequel·Shop 十格色彩器物墙配四色漂浮游标、浅紫 Loukman 语音走查双手机屏、可真实点击试玩弹窗的 19 屏原型蓝框、同心圆 AI 模型联动底色罗盘、实时翡翠玻璃微颗粒着色器、巨幅平台分发条以及带 24×24/r12.9 风筝构造图的浅/深/系统三态页脚。",
+    "summaryEn": "Faithful same-domain recreation of https://kite.new/ preserved beside divergent sibling PLOTLINE. Recreates the morphing frosted header, blue text-selection agent caret (ChatGPT | Cursor), slim tool rail + AI thread + dual Caramel/Phone artboards, dual-group SVG ecosystem marquee, live Detour token/radius dropdown inspector, blush Sequel · Shop 10-card colour grid with 4 drifting cursors, lavender Loukman walkthrough player, 19-frame marquee with a real clickable prototype modal, concentric AI model compass wheel with ambient hue tinting, live 2D emerald glass shader canvas, monumental platform rows, sky-blue selection CTA, and blueprint drafting footer with working System/Light/Dark switcher.",
+    "coverImage": "/src/assets/images/kite_canvas_cover_v2.png",
+    "previewPath": "/sites/kite-canvas/index.html",
+    "reportPath": "/sites/kite-canvas/analysis-report.md",
+    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "signatureMoments": [
+      "蓝色文本选区智能体光标徽章 × 含 AI 对话流与 Caramel 双画板的出血式桌面窗口",
+      "真实 Plum/Navy/Forest & Round/Sharp 下拉变量检查器实时驱动整张 Detour 画板",
+      "暖粉 Sequel·Shop 十格色彩器物陈列墙配 Jun / ChatGPT / Maya / Claude 四色漂浮游标",
+      "蓝框 19 屏移动线框阵列 × 真实可翻页试玩的 Create prototype 交互原型弹窗",
+      "同心圆制图罗盘 AI 模型轮盘（联动柔彩底色）与带 24×24 风筝构造线的三态主题页脚"
+    ],
+    "signatureMomentsEn": [
+      "Blue text-selection agent caret badge beside bleed-right AI thread & dual Caramel/Phone artboards",
+      "Live Plum/Navy/Forest & Round/Sharp dropdown inspector mutating the entire Detour frame",
+      "Blush Sequel · Shop 10-card object grid with 4 drifting named cursors & filters",
+      "19-frame prototype marquee box upgraded with a genuine clickable prototype preview modal",
+      "Concentric drafting compass wheel shifting ambient tint per AI model & blueprint theme footer"
+    ]
+  },
+  {
+    "slug": "cospace-stoked",
+    "referenceName": "CoSpace",
+    "referenceUrl": "https://cospace-wbs.framer.website/",
+    "referenceGenre": "Outdoor Wood-Fired Sauna & Cold-Plunge Club Pass",
+    "analyzedAt": "2026-12-20",
+    "variantLabel": "发散 02 · STOKED 蒸屿",
+    "variantLabelEn": "Variant 02 · STOKED Sauna",
+    "productName": "STOKED Sauna & Plunge Club",
+    "productNameZh": "STOKED 蒸屿 · 杭州西溪木柴桑拿与 4°C 冰浴社交俱乐部",
+    "vertical": "Outdoor Wood-Fired Finnish Sauna, Copper Cold Plunge & Social Firepit Club",
+    "verticalZh": "完整保留历史版本『cospace 声学茶舍』；本版完全独立按 70/30 视觉优先原则重新发散为户外热浴俱乐部通行证与月付会籍平台",
+    "summary": "基于 cospace-wbs.framer.website 全页实测重新独立发散为 Archetype D『STOKED 蒸屿』：采用暖亚麻奶油 #f3efe6 × 炭焙深咖 #1e1b17 × 炽热朱砂 #e84323 × 白桦青柠 #d1ec4f 四色大圆角节奏，完整落地双色票根式 CTA、双轨无缝交替微倾海报跑马灯、暗调白桦蒸汽滚动逐行点亮 01–05 价值叠层、四列撞色场次卡矩阵、三步入炉循环与票内芯片云、高对比度数据带配磨砂玻璃证言轮播、支持按月/季付 85 折动态重算的朱砂会籍带、分离式青柠方形 FAQ 手风琴，以及真正可校验锁定时段的右侧预约抽屉与中英双语切换。",
+    "summaryEn": "Independent Archetype D divergence from https://cospace-wbs.framer.website/ (keeping the prior cospace teahouse intact): STOKED Sauna & Plunge Club in Hangzhou. Pairs warm linen #f3efe6, charred cedar #1e1b17, ember vermilion #e84323, and birch chartreuse #d1ec4f across dual-tone ticket-stub CTAs, alternating-tilt seamless poster marquee, dark steam scroll-lit 01–05 stack, 4-col color-blocked pass matrix, rounded espresso 3-step ritual band, high-contrast numbers & frosted testimonial carousel, vermilion membership tiers with live monthly/quarterly toggle, detached chartreuse FAQ switches, bilingual ZH/EN toggle, and a validated slide-out booking drawer.",
+    "coverImage": "/src/assets/images/sauna_cold_plunge_1796782050671.jpg",
+    "previewPath": "/sites/cospace-stoked/index.html",
+    "reportPath": "/sites/cospace-stoked/analysis-report.md",
+    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "signatureMoments": [
+      "交替 ±2.5° 微倾无缝海报跑马灯 × 双色票根式 [文案 | ↗] 行动按钮",
+      "全出血白桦蒸汽摄影 × 随滚动逐行点亮的 01–05 价值叠层",
+      "四列撞色场次票券矩阵（深咖/青柠/纯白/朱砂）配同色 4px 照片相框",
+      "定向渐暗湖畔实拍指标带（>8:1 对比度）× 磨砂玻璃 3 人证言轮播卡",
+      "朱砂会籍带按月/季付 85 折实时重算 × 分离式青柠方形 FAQ 与真实预约抽屉"
+    ],
+    "signatureMomentsEn": [
+      "Alternating ±2.5deg seamless poster marquee paired with dual-tone ticket-stub CTAs",
+      "Full-bleed birch steam photo driving a scroll-lit 01–05 value stack",
+      "4-column color-blocked pass matrix (espresso/lime/white/vermilion) with matching photo borders",
+      "High-contrast (>8:1) lakeside stats band with frosted-glass 3-member testimonial carousel",
+      "Vermilion membership band with live quarterly toggle, detached chartreuse FAQ & booking drawer"
+    ]
   }
 ]
 

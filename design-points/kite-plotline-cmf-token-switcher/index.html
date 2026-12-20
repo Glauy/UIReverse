@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLOTLINE — CMF 色彩与圆角令牌实时切换面板</title>
+  <style>
+    :root {
+      --bg: #f6f6f4;
+      --card: #ffffff;
+      --ink: #111111;
+      --muted: rgba(17, 17, 17, 0.56);
+      --line: rgba(17, 17, 17, 0.1);
+      --accent: #0f766e;
+      --accent-soft: #d2f3e6;
+      --token-radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Inter", sans-serif;
+    }
+    [data-surface="obsidian"] {
+      --bg: #121315;
+      --card: #1b1d21;
+      --ink: #f4f4f2;
+      --muted: rgba(244, 244, 242, 0.58);
+      --line: rgba(244, 244, 242, 0.12);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.18);
+    }
+    [data-surface="ceramic"] {
+      --bg: #efe9e1;
+      --card: #fbf8f4;
+      --ink: #2b241d;
+      --muted: rgba(43, 36, 29, 0.58);
+      --line: rgba(43, 36, 29, 0.12);
+      --accent: #b45309;
+      --accent-soft: #fae4c5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 24px;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+    .shell {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .controls h2 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-top: 6px;
+    }
+    .group-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .chip-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 7px;
+    }
+    .chip {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+    .dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.16);
+    }
+    .radius-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .r-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 8px 0;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .r-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 700;
+    }
+    .readout {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px dashed var(--line);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    /* Spec Sheet + Architectural Ruler */
+    .board {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--token-radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.3s ease, border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .board-grid {
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      flex: 1;
+    }
+    .specimen {
+      border-radius: var(--token-radius);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      min-height: 290px;
+      position: relative;
+      transition: border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .specimen img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .spec-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tile {
+      border: 1px solid var(--line);
+      border-radius: var(--token-radius);
+      padding: 16px;
+      transition: border-radius 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .tile strong {
+      display: block;
+      font-size: 18px;
+      margin: 4px 0 6px;
+      letter-spacing: -0.02em;
+    }
+    .tile p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .mark {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 8px;
+      background: var(--accent-soft);
+      color: var(--ink);
+      border-radius: calc(var(--token-radius) * 0.45);
+    }
+    .ruler {
+      height: 30px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 18px 4px;
+      font-family: var(--mono);
+      font-size: 9px;
+      color: var(--muted);
+      background-image: repeating-linear-gradient(
+        to right,
+        var(--line) 0 1px,
+        transparent 1px 16px
+      );
+      background-size: 100% 8px;
+      background-repeat: no-repeat;
+      background-position: bottom;
+    }
+    .crosshair { color: #e11d48; font-weight: 700; }
+    @media (max-width: 780px) {
+      .shell { grid-template-columns: 1fr; }
+      .board-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body data-surface="paper">
+  <main class="shell">
+    <aside class="controls">
+      <div>
+        <div class="eyebrow">CMF TOKEN SWITCHER</div>
+        <h2>一键同步材质底色与倒角规范</h2>
+      </div>
+
+      <div>
+        <div class="group-label">表面色模式 / SURFACE</div>
+        <div class="chip-row">
+          <button class="chip active" data-mode="paper" type="button"><span>素纸白 · Lab Paper</span><span class="dot" style="background:#f6f6f4"></span></button>
+          <button class="chip" data-mode="obsidian" type="button"><span>曜石黑 · Anodized</span><span class="dot" style="background:#1b1d21"></span></button>
+          <button class="chip" data-mode="ceramic" type="button"><span>陶坯暖 · Unfired Clay</span><span class="dot" style="background:#efe9e1"></span></button>
+        </div>
+      </div>
+
+      <div>
+        <div class="group-label">倒角半径 / RADIUS</div>
+        <div class="radius-row">
+          <button class="r-btn" data-radius="0" type="button">0px</button>
+          <button class="r-btn" data-radius="6" type="button">6px</button>
+          <button class="r-btn active" data-radius="12" type="button">12px</button>
+          <button class="r-btn" data-radius="24" type="button">24px</button>
+        </div>
+      </div>
+
+      <div class="readout" id="tokenReadout">
+        --surface: paper<br />
+        --token-radius: 12px<br />
+        --accent: #0f766e
+      </div>
+    </aside>
+
+    <section class="board">
+      <div class="board-grid">
+        <div class="specimen">
+          <img src="/src/assets/images/chenmo_ceramic_forms_1797174492141.jpg" alt="陶瓷材质打样组" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+        </div>
+        <div class="spec-col">
+          <div class="tile">
+            <div class="eyebrow">SPEC 01 · FORM</div>
+            <strong>哑光素烧器型</strong>
+            <p>所有子容器实时继承同一圆角与线条令牌，用于向模具厂快速核对 R 角视觉重量。</p>
+            <div class="tag-row">
+              <span class="mark" id="radiusTag">R 12 mm</span>
+              <span class="mark" id="modeTag">LAB PAPER</span>
+            </div>
+          </div>
+          <div class="tile" style="margin-top:auto;">
+            <div class="eyebrow">SPEC 02 · REFLECTION</div>
+            <strong>低反射漫射测试</strong>
+            <p>切换黑场与暖陶底色，检查同一釉面在暗光展柜与自然窗光下的对比度与轮廓锐度。</p>
+          </div>
+        </div>
+      </div>
+      <div class="ruler">
+        <span>0</span><span>100</span><span class="crosshair">+</span><span>200</span><span>300</span><span class="crosshair">+</span><span>400</span><span>500 mm</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const body = document.body;
+    const readout = document.getElementById('tokenReadout');
+    const radiusTag = document.getElementById('radiusTag');
+    const modeTag = document.getElementById('modeTag');
+    const meta = {
+      paper: { label: 'LAB PAPER', accent: '#0f766e' },
+      obsidian: { label: 'ANODIZED BLACK', accent: '#38bdf8' },
+      ceramic: { label: 'UNFIRED CLAY', accent: '#b45309' }
+    };
+    let mode = 'paper';
+    let radius = 12;
+    const sync = () => {
+      body.dataset.surface = mode;
+      document.documentElement.style.setProperty('--token-radius', radius + 'px');
+      radiusTag.textContent = `R ${radius} mm`;
+      modeTag.textContent = meta[mode].label;
+      readout.innerHTML = `--surface: ${mode}<br />--token-radius: ${radius}px<br />--accent: ${meta[mode].accent}`;
+    };
+    document.querySelectorAll('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        mode = btn.dataset.mode;
+        sync();
+      });
+    });
+    document.querySelectorAll('.r-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.r-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        radius = Number(btn.dataset.radius);
+        sync();
+      });
+    });
+  </script>
+</body>
+</html>

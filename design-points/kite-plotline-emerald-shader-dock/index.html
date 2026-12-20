@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLOTLINE — 翡翠玻璃胶片噪点着色器与制图选框卡</title>
+  <style>
+    :root {
+      --bg: #f5f5f5;
+      --ink: #0a0a0a;
+      --muted: rgba(10, 10, 10, 0.56);
+      --line: rgba(10, 10, 10, 0.1);
+      --blue: #2d7ff9;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Inter", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background:
+        linear-gradient(to right, rgba(10, 10, 10, 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+        linear-gradient(to bottom, rgba(10, 10, 10, 0.035) 1px, transparent 1px) 0 0 / 28px 28px,
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 24px;
+    }
+    .grid {
+      width: 100%;
+      max-width: 1080px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    .shader-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      min-height: 360px;
+      background: #062b22;
+      box-shadow: 0 24px 60px rgba(6, 43, 34, 0.22);
+    }
+    canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .shader-overlay {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ecfdf5;
+      pointer-events: none;
+    }
+    .kicker {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.78;
+    }
+    .shader-overlay h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      max-width: 16ch;
+    }
+    .sky-card {
+      background: #d6e9ff;
+      border: 1px solid rgba(45, 127, 249, 0.22);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .topo {
+      position: absolute;
+      inset: 0;
+      opacity: 0.34;
+      pointer-events: none;
+    }
+    .selection-box {
+      position: relative;
+      display: inline-block;
+      padding: 8px 16px;
+      border: 1.5px solid var(--blue);
+      background: rgba(255, 255, 255, 0.72);
+      color: #0f3a80;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 18px 0;
+      width: fit-content;
+    }
+    .h {
+      position: absolute;
+      width: 7px; height: 7px;
+      background: #fff;
+      border: 1.5px solid var(--blue);
+    }
+    .h.tl { top: -4px; left: -4px; }
+    .h.tr { top: -4px; right: -4px; }
+    .h.bl { bottom: -4px; left: -4px; }
+    .h.br { bottom: -4px; right: -4px; }
+    .sky-copy {
+      position: relative;
+      z-index: 2;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #163056;
+    }
+    .cycle {
+      position: relative;
+      z-index: 2;
+      margin-top: 22px;
+      border: 1px solid rgba(15, 58, 128, 0.25);
+      background: #0f3a80;
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 8px;
+      width: fit-content;
+      cursor: pointer;
+    }
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: 1fr; }
+      .shader-card { min-height: 280px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="grid">
+    <section class="shader-card" id="shaderCard">
+      <canvas id="emeraldCanvas"></canvas>
+      <div class="shader-overlay">
+        <span class="kicker">LIVE 2D CANVAS · MOVE CURSOR</span>
+        <div>
+          <h2>实时翡翠玻璃折射与胶片颗粒场</h2>
+          <p style="margin-top:10px;font-size:13px;opacity:0.82;max-width:34ch;">无需厚重 WebGL，以轻量化 2D Canvas 叠加径向光晕与动态颗粒，随鼠标指针柔和偏转。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sky-card">
+      <svg class="topo" viewBox="0 0 400 380" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20 80 C 90 40, 180 140, 420 60" fill="none" stroke="#2d7ff9" stroke-width="1"/>
+        <path d="M-20 150 C 120 90, 210 210, 420 130" fill="none" stroke="#2d7ff9" stroke-width="1"/>
+        <path d="M-20 220 C 100 180, 260 280, 420 210" fill="none" stroke="#2d7ff9" stroke-width="1"/>
+        <path d="M-20 300 C 140 250, 250 350, 420 290" fill="none" stroke="#2d7ff9" stroke-width="1"/>
+      </svg>
+      <div style="position:relative;z-index:2;">
+        <div class="kicker" style="color:#1e4a8d;">DRAFTING SELECTION TOKEN</div>
+        <div class="selection-box">
+          <span id="selWord">公差 0.03</span>
+          <i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>
+        </div>
+        <p class="sky-copy">参考站尾屏天空蓝制图选框配四角白底控制点，轮换展示核心交付关键词，在低干扰收尾区形成鲜明记忆点。</p>
+      </div>
+      <button class="cycle" id="swapWord" type="button">轮换选框词条</button>
+    </section>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('emeraldCanvas');
+    const ctx = canvas.getContext('2d');
+    const card = document.getElementById('shaderCard');
+    let px = 0.5, py = 0.45, tx = 0.5, ty = 0.45, t = 0;
+
+    function resize() {
+      const r = card.getBoundingClientRect();
+      canvas.width = Math.max(240, Math.round(r.width * 0.5));
+      canvas.height = Math.max(180, Math.round(r.height * 0.5));
+    }
+    resize();
+    window.addEventListener('resize', resize);
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width;
+      ty = (e.clientY - r.top) / r.height;
+    });
+
+    function draw() {
+      t += 0.012;
+      px += (tx - px) * 0.08;
+      py += (ty - py) * 0.08;
+      const w = canvas.width, h = canvas.height;
+      ctx.fillStyle = '#05271f';
+      ctx.fillRect(0, 0, w, h);
+
+      const g1 = ctx.createRadialGradient(
+        w * (px + Math.sin(t) * 0.08),
+        h * (py + Math.cos(t * 0.7) * 0.08),
+        w * 0.04,
+        w * 0.5, h * 0.5, w * 0.85
+      );
+      g1.addColorStop(0, '#5ef2c0');
+      g1.addColorStop(0.32, '#10b981');
+      g1.addColorStop(0.68, '#065f46');
+      g1.addColorStop(1, '#041f19');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, w, h);
+
+      const g2 = ctx.createRadialGradient(
+        w * (0.25 + Math.cos(t * 0.8) * 0.16),
+        h * (0.72 + Math.sin(t * 0.6) * 0.14),
+        4, w * 0.3, h * 0.7, w * 0.5
+      );
+      g2.addColorStop(0, 'rgba(180, 255, 224, 0.55)');
+      g2.addColorStop(1, 'rgba(16, 185, 129, 0)');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, w, h);
+
+      // Vertical fluted glass ribs
+      ctx.fillStyle = 'rgba(255,255,255,0.045)';
+      for (let x = 0; x < w; x += 14) {
+        ctx.fillRect(x, 0, 2, h);
+      }
+
+      // Subtle film grain
+      const img = ctx.getImageData(0, 0, w, h);
+      const d = img.data;
+      for (let i = 0; i < d.length; i += 16) {
+        const n = (Math.random() - 0.5) * 26;
+        d[i] = Math.min(255, Math.max(0, d[i] + n));
+        d[i + 1] = Math.min(255, Math.max(0, d[i + 1] + n));
+        d[i + 2] = Math.min(255, Math.max(0, d[i + 2] + n));
+      }
+      ctx.putImageData(img, 0, 0);
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    const words = ['公差 0.03', '材质定版', '跨厂审样', '一键归档'];
+    let wi = 0;
+    const el = document.getElementById('selWord');
+    const swap = () => { wi = (wi + 1) % words.length; el.textContent = words[wi]; };
+    document.getElementById('swapWord').addEventListener('click', swap);
+    setInterval(swap, 2500);
+  </script>
+</body>
+</html>

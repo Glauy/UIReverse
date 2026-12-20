@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLOTLINE — 暖粉协同游标画廊与状态筛选墙</title>
+  <style>
+    :root {
+      --blush: #fde7ed;
+      --ink: #1a1114;
+      --muted: rgba(26, 17, 20, 0.56);
+      --line: rgba(26, 17, 20, 0.1);
+      --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Inter", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--blush);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 24px;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 1120px;
+      position: relative;
+    }
+    .head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .filters {
+      display: flex;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--line);
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .f-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .f-btn.active {
+      background: #1a1114;
+      color: #fff;
+    }
+    .canvas-stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(26, 17, 20, 0.08);
+      overflow: hidden;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: opacity 0.25s ease, transform 0.25s ease, filter 0.25s ease;
+    }
+    .card.dimmed {
+      opacity: 0.28;
+      filter: grayscale(0.6);
+      transform: scale(0.97);
+    }
+    .thumb {
+      aspect-ratio: 4/3;
+      overflow: hidden;
+      background: #f1eae6;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .meta {
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .meta strong { font-size: 14px; font-weight: 600; }
+    .status {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 5px;
+      background: #f4f4f2;
+      white-space: nowrap;
+    }
+    .status.pass { background: #d2f3e6; color: #065f46; }
+    .status.rev { background: #ffe5c2; color: #92400e; }
+    .status.todo { background: #dbeafe; color: #1e40af; }
+
+    /* Drifting Named Cursors */
+    .cursor {
+      position: absolute;
+      pointer-events: none;
+      z-index: 5;
+      display: flex;
+      align-items: flex-start;
+      gap: 3px;
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+    .cursor span {
+      margin-top: 12px;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 5px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+      white-space: nowrap;
+    }
+    .c1 { top: 22%; left: 16%; animation-duration: 7.5s; }
+    .c2 { top: 54%; left: 52%; animation-duration: 9.2s; animation-delay: -2s; }
+    .c3 { top: 34%; right: 12%; animation-duration: 8.4s; animation-delay: -4s; }
+    @keyframes drift {
+      0% { transform: translate(0, 0); }
+      35% { transform: translate(26px, -18px); }
+      70% { transform: translate(-18px, 22px); }
+      100% { transform: translate(14px, 10px); }
+    }
+    @media (max-width: 780px) {
+      .canvas-stage { grid-template-columns: 1fr; }
+      .c2, .c3 { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="head">
+      <div>
+        <div class="eyebrow">MULTI-CURSOR COLLAB GALLERY · BLUSH STAGE</div>
+        <h1>多人同步游标审样与状态筛滤</h1>
+      </div>
+      <div class="filters" role="group" aria-label="状态筛选">
+        <button class="f-btn active" data-filter="all" type="button">全部 (3)</button>
+        <button class="f-btn" data-filter="pass" type="button">已定版</button>
+        <button class="f-btn" data-filter="rev" type="button">待复核</button>
+        <button class="f-btn" data-filter="todo" type="button">待打样</button>
+      </div>
+    </header>
+
+    <section class="canvas-stage" aria-label="协同审样画布">
+      <div class="cursor c1">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="#2d7ff9"><path d="M1 1l5 13 2-5 5-2z"/></svg>
+        <span style="background:#2d7ff9">林致 · 确认釉面</span>
+      </div>
+      <div class="cursor c2">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="#e11d48"><path d="M1 1l5 13 2-5 5-2z"/></svg>
+        <span style="background:#e11d48">陈屿 · 标公差</span>
+      </div>
+      <div class="cursor c3">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="#0f766e"><path d="M1 1l5 13 2-5 5-2z"/></svg>
+        <span style="background:#0f766e">周禾 · 已签收</span>
+      </div>
+
+      <article class="card" data-status="pass">
+        <div class="thumb"><img src="/src/assets/images/kiln_ceramic_vessel_1796784102691.jpg" alt="粗陶花器样本" referrerpolicy="no-referrer" /></div>
+        <div class="meta"><strong>粗陶窑变器型</strong><span class="status pass">已定版</span></div>
+      </article>
+      <article class="card" data-status="rev">
+        <div class="thumb"><img src="/src/assets/images/liangwu_ceramic_mug_1797262098618.jpg" alt="釉面杯打样" referrerpolicy="no-referrer" /></div>
+        <div class="meta"><strong>半哑茶杯釉厚</strong><span class="status rev">待复核</span></div>
+      </article>
+      <article class="card" data-status="todo">
+        <div class="thumb"><img src="/src/assets/images/chenmo_stone_object_1797174490259.jpg" alt="石材底座打样" referrerpolicy="no-referrer" /></div>
+        <div class="meta"><strong>原石镇纸底座</strong><span class="status todo">待打样</span></div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const buttons = [...document.querySelectorAll('.f-btn')];
+    const cards = [...document.querySelectorAll('.card')];
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        cards.forEach((c) => {
+          c.classList.toggle('dimmed', f !== 'all' && c.dataset.status !== f);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

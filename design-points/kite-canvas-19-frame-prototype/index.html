@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kite — 19 屏点阵选框与一键可点击原型生成器</title>
+  <style>
+    :root { --bg: #efefed; --blue: #3b76f6; --ink: #0f1724; --muted: rgba(5,5,5,0.54); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      background: radial-gradient(rgba(15,23,36,0.11) 1px, transparent 1px) 0 0 / 16px 16px, var(--bg);
+      color: var(--ink); min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 20px; padding: 32px 20px;
+    }
+    .box {
+      position: relative; width: 100%; max-width: 960px; border: 1.5px solid var(--blue);
+      background: rgba(59,118,246,0.035); padding: 18px 14px 14px;
+    }
+    .h { position: absolute; width: 7px; height: 7px; background: #fff; border: 1.5px solid var(--blue); }
+    .tl { top: -4px; left: -4px; } .tr { top: -4px; right: -4px; }
+    .bl { bottom: -4px; left: -4px; } .br { bottom: -4px; right: -4px; }
+    .grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 10px; }
+    .f { display: flex; flex-direction: column; gap: 4px; cursor: pointer; }
+    .f span { font-size: 8px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .s {
+      aspect-ratio: 9 / 17; border-radius: 6px; background: #fff; border: 1px solid rgba(15,23,36,0.12);
+      padding: 6px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .s.g { background: #58cc02; border-color: #46a302; }
+    .s i { height: 4px; border-radius: 2px; background: #e5e7eb; display: block; }
+    .s .dot { width: 18px; height: 18px; border-radius: 50%; margin: auto; background: #58cc02; }
+    .s.g .dot { background: rgba(255,255,255,0.92); }
+    .f:hover .s, .f.on .s { border-color: var(--blue); transform: translateY(-2px); }
+    .bar {
+      display: inline-flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px; border-radius: 11px;
+      background: #fff; border: 1px solid rgba(15,23,36,0.12); box-shadow: 0 12px 32px rgba(15,23,36,0.12); font-size: 12.5px;
+    }
+    .bar button {
+      border: none; background: #0c0d10; color: #fff; font: inherit; font-weight: 500;
+      padding: 7px 14px; border-radius: 7px; cursor: pointer;
+    }
+    .modal {
+      position: fixed; inset: 0; background: rgba(10,12,16,0.52); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .modal.open { display: flex; }
+    .card {
+      width: min(100%, 340px); border-radius: 20px; background: #fff; padding: 24px; text-align: center;
+      display: flex; flex-direction: column; gap: 14px; box-shadow: 0 28px 80px rgba(0,0,0,0.3);
+    }
+    .badge { width: 52px; height: 52px; border-radius: 15px; background: #58cc02; color: #fff; font-size: 24px; font-weight: 700; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+    .row { display: flex; gap: 8px; justify-content: center; }
+    .row button { padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(15,23,36,0.14); background: #f3f3f3; cursor: pointer; font: inherit; font-size: 13px; }
+    .row button.p { background: #0c0d10; color: #fff; border-color: #0c0d10; }
+    @media (max-width: 720px) { .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div class="bar"><span style="color:var(--muted);">19 frames</span><button id="openBtn" type="button">{ } Create prototype</button></div>
+
+  <div class="modal" id="modal">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);"><span id="st">01 / 04 · Splash</span><span id="cls" style="cursor:pointer;font-size:16px;">×</span></div>
+      <div class="badge" id="bd">R</div>
+      <h3 id="tt">Ribbit Language</h3>
+      <p id="dc" style="font-size:13px;color:var(--muted);line-height:1.5;">从 19 个静态画框一键串联成的可交互原型。</p>
+      <div class="row"><button id="prev" type="button">← Prev</button><button id="next" class="p" type="button">Next →</button></div>
+    </div>
+  </div>
+
+  <script>
+    const names = ['01 Splash','02 Welcome','03 Language','04 Motivation','05 Daily goal','06 Account','07 Home path','08 Pick one','09 Translate','10 Correct','11 Wrong','12 Match','13 Listen','14 Speak','15 Win','17 Ranks','18 Quests','19 Shop','20 Profile'];
+    const steps = [
+      { st:'01 / 04 · Splash', b:'R', c:'#58cc02', t:'Ribbit Language', d:'点击下一页体验由静态线框自动串接的应用流程。' },
+      { st:'02 / 04 · Goal', b:'15m', c:'#3b76f6', t:'Daily rhythm', d:'保留原画稿配色、圆角与层级关系。' },
+      { st:'03 / 04 · Quiz', b:'Aa', c:'#f59e0b', t:'Pick match', d:'支持多步交互验证并直接同步研发团队。' },
+      { st:'04 / 04 · Done', b:'✓', c:'#10b981', t:'Lesson win!', d:'原型已就绪，可随时分享测试链接。' }
+    ];
+    let idx = 0;
+    const grid = document.getElementById('grid');
+    grid.innerHTML = names.map((n, i) => `<div class="f ${i===0?'on':''}" data-i="${i}"><span>${n}</span><div class="s ${i===0?'g':''}"><i style="width:65%"></i><div class="dot" style="${i===10?'background:#ef4444':(i%4===2?'background:#3b76f6':'')}"></div><i></i></div></div>`).join('');
+    const modal = document.getElementById('modal');
+    const sync = () => {
+      const x = steps[idx];
+      document.getElementById('st').textContent = x.st;
+      const bd = document.getElementById('bd'); bd.textContent = x.b; bd.style.background = x.c;
+      document.getElementById('tt').textContent = x.t;
+      document.getElementById('dc').textContent = x.d;
+    };
+    const open = (n) => { idx = n % steps.length; sync(); modal.classList.add('open'); };
+    grid.querySelectorAll('.f').forEach((el) => el.addEventListener('click', () => open(Number(el.dataset.i))));
+    document.getElementById('openBtn').addEventListener('click', () => open(0));
+    document.getElementById('cls').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('prev').addEventListener('click', () => { idx = (idx + 3) % 4; sync(); });
+    document.getElementById('next').addEventListener('click', () => { idx = (idx + 1) % 4; sync(); });
+  </script>
+</body>
+</html>

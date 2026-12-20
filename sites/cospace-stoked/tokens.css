@@ -1,0 +1,45 @@
+/* ==========================================================================
+   STOKED 蒸屿 — Outdoor Wood-Fired Sauna & Cold-Plunge Club
+   Independent Divergence from https://cospace-wbs.framer.website/ (Archetype D)
+   ========================================================================== */
+
+:root {
+  /* Core Palette — Warm Linen × Charred Cedar × Ember Vermilion × Birch Chartreuse */
+  --bg: #f3efe6;
+  --bg-card-white: #ffffff;
+  --bg-espresso: #1e1b17;
+  --bg-espresso-soft: #2a2621;
+  --accent-vermilion: #e84323;
+  --accent-vermilion-deep: #c73418;
+  --accent-lime: #d1ec4f;
+  --accent-lime-dim: #bfd942;
+
+  /* Ink Roles */
+  --ink: #1e1b17;
+  --ink-muted: #5b544b;
+  --ink-faint: #847c71;
+  --ink-on-dark: #f3efe6;
+  --ink-on-dark-muted: rgba(243, 239, 230, 0.72);
+  --ink-on-dark-faint: rgba(243, 239, 230, 0.5);
+
+  /* Hairlines */
+  --line: rgba(30, 27, 23, 0.12);
+  --line-dark: rgba(243, 239, 230, 0.14);
+
+  /* Typography — Crisp Vector Display + Editorial Serif + CJK */
+  --font-display: "Barlow Condensed", "Oswald", "Noto Sans SC", -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", "Noto Serif SC", Georgia, serif;
+  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+
+  /* Radii & Motion */
+  --radius-band: 30px;
+  --radius-card: 22px;
+  --radius-poster: 20px;
+  --radius-btn: 12px;
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Container */
+  --container: 1320px;
+  --pad-x: clamp(20px, 4vw, 48px);
+}

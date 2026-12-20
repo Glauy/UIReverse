@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLOTLINE 绘排 · 工业打样与 CMF 材质协同画板</title>
+  <meta name="description" content="面向硬件工业设计、策展陈列与实体包装团队的多端协同打样、CMF 材质规范与工艺走查画板。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S0: Morphing Minimal Header -->
+  <header class="kt-header" id="ktHeader">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="#top" class="brand" aria-label="PLOTLINE">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 2L21 9.5L12 22L3 9.5L12 2Z" />
+            <path d="M12 2v20M3 9.5h18" />
+          </svg>
+          <span>PLOTLINE</span>
+        </a>
+        <ul class="header-nav">
+          <li><a href="#chapters" data-i18n="nav_features">核心画板</a></li>
+          <li><a href="#details" data-i18n="nav_details">工艺细节</a></li>
+          <li><a href="#platforms" data-i18n="nav_platforms">多端接入</a></li>
+          <li><a href="#faq" data-i18n="nav_faq">常见问题</a></li>
+        </ul>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-soft" id="langToggle">EN / 中文</button>
+        <button type="button" class="btn-solid header-cta" id="headerCta" data-i18n="cta_start">开始建板</button>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16M4 16h16" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+    <a href="#chapters" data-i18n="nav_features">核心画板</a>
+    <a href="#details" data-i18n="nav_details">工艺细节</a>
+    <a href="#platforms" data-i18n="nav_platforms">多端接入</a>
+    <a href="#faq" data-i18n="nav_faq">常见问题</a>
+  </nav>
+
+  <main id="top">
+    <!-- S1: Asymmetric Split Hero + Live Collaborative App Window -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <h1 class="hero-title">
+            <span data-i18n="h1_pre">为</span><span class="caret-slot" id="caretSlot"><span class="caret-word" id="caretWord">CMF 工程</span><span class="caret-chip" id="caretChip">林工</span></span><span data-i18n="h1_mid">打造</span><br />
+            <span data-i18n="h1_post">协同打样画板</span>
+          </h1>
+          <p class="hero-sub" data-i18n="hero_sub">把结构图纸、表面工艺变量、打样实拍与工厂批注收敛在同一块白板上，告别反复导图与邮件错版。</p>
+          <div class="hero-actions">
+            <button type="button" class="btn-solid" data-toast-msg="工作区演示板已就绪" data-i18n="cta_start">开始建板</button>
+          </div>
+          <button type="button" class="watch-chip" id="watchChip">
+            <span>▸</span>
+            <strong data-i18n="watch_b">观看</strong>
+            <span data-i18n="watch_s">3 分钟产线协同实录</span>
+          </button>
+        </div>
+
+        <!-- Interactive macOS-style CAD/CMF App Board -->
+        <div class="app-window" aria-label="PLOTLINE interactive board preview">
+          <div class="win-topbar">
+            <span class="traffic-lights"><i></i><i></i><i></i></span>
+            <div class="win-tabs" id="winTabs">
+              <button type="button" class="win-tab active" data-tab="0">01 · K-6 旋钮控制台</button>
+              <button type="button" class="win-tab" data-tab="1">02 · 测绘黄铜罗盘</button>
+              <button type="button" class="win-tab" data-tab="2">03 · 素胚陶瓷器组</button>
+            </div>
+            <div class="win-avatars">
+              <span style="background:#0284c7;">林</span>
+              <span style="background:#10b981;">陈</span>
+              <span style="background:#ea580c;">苏</span>
+            </div>
+          </div>
+
+          <div class="win-body">
+            <aside class="win-sidebar">
+              <div>
+                <div class="sb-title" id="sbTitle">K-6 · 阳极氧化黑打样</div>
+                <div class="sb-card" id="sbTask">对照 180 目喷砂样板复核顶部倒角反光与旋钮阻尼圈公差。</div>
+                <div class="sb-card muted" id="sbLog">✓ 已同步 STEP V2.4 · 标尺 1:1</div>
+                <div class="sb-card muted"><span class="sb-dot"></span><span id="sbState">实时校对表面色差 ΔE 0.6…</span></div>
+              </div>
+              <div class="sb-meta">
+                <span id="sbCode">REV · B4</span>
+                <span>READY</span>
+              </div>
+            </aside>
+
+            <div class="win-canvas">
+              <div class="artboard">
+                <span class="ab-label" id="abLabel">K-6 — 顶部视图</span>
+                <span class="ab-handle tl"></span>
+                <span class="ab-handle tr"></span>
+                <span class="ab-handle bl"></span>
+                <span class="ab-handle br"></span>
+                <img id="abImg" src="/src/assets/images/keygrid_console_hero_1797614020012.jpg" alt="硬件打样对象" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+                <div class="ab-caption">
+                  <strong id="abTitle">阳极氧化哑黑 · CNC 6063</strong>
+                  <span id="abSpec">180# 喷砂 · 0.3mm 倒角</span>
+                </div>
+              </div>
+
+              <div class="follow-pill">
+                <span class="sb-dot" style="background:#ea580c;"></span>
+                <span><b id="followName">林工</b> <span data-i18n="follow_txt">正在标注倒角公差 · 跟随中</span></span>
+              </div>
+
+              <div class="cad-dock" aria-hidden="true">
+                <button type="button" class="active">↖</button>
+                <button type="button">▢</button>
+                <button type="button">◯</button>
+                <button type="button">T</button>
+                <button type="button">⌘</button>
+                <button type="button">＋</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S2: Ecosystem Monochrome Marquee -->
+    <section class="logos-band" aria-label="Compatible engineering tools">
+      <div class="container logos-row">
+        <span class="logos-prefix" data-i18n="eco_prefix">原生兼容</span>
+        <div class="marquee-mask">
+          <div class="marquee-track">
+            <div class="marquee-group">
+              <span class="eco-item">Rhino 8</span>
+              <span class="eco-item">Blender</span>
+              <span class="eco-item">KeyShot</span>
+              <span class="eco-item">SolidWorks</span>
+              <span class="eco-item">Figma</span>
+              <span class="eco-item">STEP / IGES</span>
+              <span class="eco-item">DXF 刀模</span>
+              <span class="eco-item">Pantone Live</span>
+            </div>
+            <div class="marquee-group" aria-hidden="true">
+              <span class="eco-item">Rhino 8</span>
+              <span class="eco-item">Blender</span>
+              <span class="eco-item">KeyShot</span>
+              <span class="eco-item">SolidWorks</span>
+              <span class="eco-item">Figma</span>
+              <span class="eco-item">STEP / IGES</span>
+              <span class="eco-item">DXF 刀模</span>
+              <span class="eco-item">Pantone Live</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: 5 Sticky Split Chapters -->
+    <div class="container chapters" id="chapters">
+      <!-- Chapter 1: CMF Design Systems -->
+      <section class="chapter">
+        <div class="chapter-left">
+          <h2><em class="mark mint" data-i18n="c1_h">CMF 材质系统</em><span data-i18n="c1_h2">，全链路同步。表面色值、喷砂颗粒与倒角参数全部变量化。</span></h2>
+          <p data-i18n="c1_p">切换一套工艺方案，整张结构包装与说明书样板即刻跟随刷新，确保工厂与视觉团队零误差对齐。</p>
+        </div>
+        <div class="stage-card">
+          <div class="token-stage">
+            <div class="token-panel">
+              <div class="tp-group">
+                <label data-i18n="tp_color">配色与釉面</label>
+                <div class="swatch-btns" id="swatchBtns">
+                  <button type="button" class="tp-btn active" data-mode="plum"><i style="background:#3b0a2a;"></i>梅绛</button>
+                  <button type="button" class="tp-btn" data-mode="slate"><i style="background:#1e293b;"></i>曜石</button>
+                  <button type="button" class="tp-btn" data-mode="moss"><i style="background:#1c3a2f;"></i>苔原</button>
+                </div>
+              </div>
+              <div class="tp-group">
+                <label data-i18n="tp_radius">外框倒角</label>
+                <div class="radius-btns" id="radiusBtns">
+                  <button type="button" class="tp-btn active" data-r="18px">圆润 R18</button>
+                  <button type="button" class="tp-btn" data-r="4px">锐利 R4</button>
+                </div>
+              </div>
+              <div class="token-rows">
+                <div class="token-row"><span>primary</span><strong id="tkPrimary">#3B0A2A</strong></div>
+                <div class="token-row"><span>accent</span><strong id="tkAccent">#F9C4EE</strong></div>
+                <div class="token-row"><span>highlight</span><strong id="tkHl">#F4E35A</strong></div>
+                <div class="token-row"><span>radius</span><strong id="tkRad">18px</strong></div>
+              </div>
+            </div>
+            <div class="token-preview">
+              <div class="spec-sheet" id="specSheet">
+                <div class="spec-sheet-top">
+                  <strong>detour · CMF 规范页</strong>
+                  <span>2026 Q2 量产基准</span>
+                </div>
+                <h3 data-i18n="spec_title">每一次打样变更，都可一键溯源</h3>
+                <div class="spec-swatch-band">
+                  <div class="spec-pill-row">
+                    <span class="spec-chip">180# 哑光喷砂</span>
+                    <span class="spec-chip hi" id="specBadge1">ΔE ≤ 0.6 已核验</span>
+                  </div>
+                  <div class="spec-pill-row">
+                    <span class="spec-chip accent" id="specBadge2">Pantone 7645C 批复</span>
+                    <span class="spec-chip">UV 哑油覆膜</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ruler-strip"><span>100</span><i class="cross">200</i><span>300</span><span>400</span><i class="cross">500</i><span>600</span><span>700</span></div>
+        </div>
+      </section>
+
+      <!-- Chapter 2: Multi-Cursor Collaboration Gallery -->
+      <section class="chapter">
+        <div class="chapter-left">
+          <h2><em class="mark blue" data-i18n="c2_h">多角色同版协作</em><span data-i18n="c2_h2">。你把控审美方向，成员与供应商同步推演。</span></h2>
+          <p data-i18n="c2_p">无需来回打包传输，点击右侧分类标签筛选实拍样件，彩色实时游标精准标出每位成员正在校审的器物细节。</p>
+        </div>
+        <div class="stage-card blush">
+          <div class="collab-inner">
+            <div class="collab-board">
+              <span class="live-cursor c1"><svg width="14" height="14" viewBox="0 0 16 16" fill="#0284c7"><path d="M2 1L14 7L8 9L6 15L2 1Z"/></svg><b>陈策</b></span>
+              <span class="live-cursor c2"><svg width="14" height="14" viewBox="0 0 16 16" fill="#10b981"><path d="M2 1L14 7L8 9L6 15L2 1Z"/></svg><b>苏打样</b></span>
+              <span class="live-cursor c3"><svg width="14" height="14" viewBox="0 0 16 16" fill="#ea580c"><path d="M2 1L14 7L8 9L6 15L2 1Z"/></svg><b>林工</b></span>
+
+              <div class="collab-top">
+                <strong style="font-size:15px;">器物陈列样件 · 6 件</strong>
+                <div class="collab-filters" id="collabFilters">
+                  <button type="button" class="cf-btn active" data-cat="all">全部</button>
+                  <button type="button" class="cf-btn" data-cat="ceramic">器物</button>
+                  <button type="button" class="cf-btn" data-cat="hardware">硬件</button>
+                  <button type="button" class="cf-btn" data-cat="object">影具</button>
+                </div>
+              </div>
+
+              <div class="obj-grid" id="objGrid">
+                <figure class="obj-card" data-cat="ceramic">
+                  <img src="/src/assets/images/chenmo_ceramic_forms_1797174492141.jpg" alt="素胚棱纹陶瓶" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+                  <figcaption class="obj-meta"><strong>素胚棱纹陶瓶</strong><span>C-01</span></figcaption>
+                </figure>
+                <figure class="obj-card" data-cat="ceramic">
+                  <img src="/src/assets/images/kiln_ceramic_vessel_1796784102691.jpg" alt="粗陶叠柱器" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+                  <figcaption class="obj-meta"><strong>粗陶叠柱器</strong><span>C-04</span></figcaption>
+                </figure>
+                <figure class="obj-card" data-cat="ceramic">
+                  <img src="/src/assets/images/liangwu_ceramic_mug_1797262098618.jpg" alt="青瓷釉点杯" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+                  <figcaption class="obj-meta"><strong>青瓷釉点杯</strong><span>C-09</span></figcaption>
+                </figure>
+                <figure class="obj-card" data-cat="hardware">
+                  <img src="/src/assets/images/mudline_compass_brass_1797614023082.jpg" alt="黄铜测绘罗盘" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+                  <figcaption class="obj-meta"><strong>黄铜测绘罗盘</strong><span>H-12</span></figcaption>
+                </figure>
+                <figure class="obj-card" data-cat="hardware">
+                  <img src="/src/assets/images/echogrid_spectral_hardware_1796929662249.jpg" alt="滚花旋钮音箱" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+                  <figcaption class="obj-meta"><strong>滚花旋钮模块</strong><span>H-18</span></figcaption>
+                </figure>
+                <figure class="obj-card" data-cat="object">
+                  <img src="/src/assets/images/shiying_analog_camera_1796924345116.jpg" alt="双反胶片样机" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+                  <figcaption class="obj-meta"><strong>双反结构样机</strong><span>O-03</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <div class="ruler-strip"><span>100</span><i class="cross">200</i><span>300</span><span>400</span><span>500</span><i class="cross">600</i><span>700</span></div>
+        </div>
+      </section>
+
+      <!-- Chapter 3: Voice Walkthroughs -->
+      <section class="chapter">
+        <div class="chapter-left">
+          <h2><em class="mark blush" data-i18n="c3_h">语音走查批注</em><span data-i18n="c3_h2">。像打视频电话一样边指边讲工艺意见。</span></h2>
+          <p data-i18n="c3_p">每句话自动绑定当时的画面坐标与视角。点击右侧播放按钮，感受带字幕同步回放的轻量评审流。</p>
+        </div>
+        <div class="stage-card lavender">
+          <div class="walk-inner">
+            <div class="walk-bar">
+              <button type="button" id="walkPlay" aria-label="Play walkthrough">▶</button>
+              <span class="walk-quote" id="walkQuote">“这组暖橙渐变外盒在冷光下很醒目，标题字数收敛到四个字更干净。”</span>
+              <span class="walk-time" id="walkTime">0:00 / 0:18</span>
+            </div>
+            <div class="walk-cards">
+              <div class="walk-phone warm">
+                <div>
+                  <h4>晨醒 · A01</h4>
+                  <p>哑光微颗粒触感纸 · 烫白压凹</p>
+                </div>
+                <span style="font-family:var(--font-mono);font-size:11px;opacity:0.86;">280g 特种纸 / Pantone 158C</span>
+              </div>
+              <div class="walk-phone cool">
+                <div>
+                  <h4>静谧 · B02</h4>
+                  <p>雾面磨砂亚克力 · 丝印银字</p>
+                </div>
+                <span style="font-family:var(--font-mono);font-size:11px;opacity:0.86;">3mm 透光板 / ΔE 0.4</span>
+              </div>
+            </div>
+            <div class="walk-avatar">
+              <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="主设计师语音走查" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            </div>
+          </div>
+          <div class="ruler-strip"><span>100</span><span>200</span><i class="cross">300</i><span>400</span><span>500</span><span>600</span><i class="cross">700</i></div>
+        </div>
+      </section>
+
+      <!-- Chapter 4: Flow Matrix -->
+      <section class="chapter">
+        <div class="chapter-left">
+          <h2><em class="mark peach" data-i18n="c4_h">打样链路流图</em><span data-i18n="c4_h2">。从草图到封样，12 道工序一眼看清进度。</span></h2>
+          <p data-i18n="c4_p">在点阵画板上直接点击任意工序卡片，下方即刻展开责任方与验收标准，消除跨工厂协作盲区。</p>
+        </div>
+        <div class="stage-card dotgrid">
+          <div class="flow-inner">
+            <div class="flow-head">
+              <strong>&lt; 返回总板 · 2026 春季量产流图</strong>
+              <span>12 节点 · 9 项已封签</span>
+            </div>
+            <div class="flow-grid" id="flowGrid"></div>
+            <div class="flow-detail" id="flowDetail">
+              <span><strong id="fdTitle">01 · 结构草图</strong> — <span id="fdDesc">确认外壳分模线位置与按键行程预留空间</span></span>
+              <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);" id="fdOwner">负责：结构组 · 林工</span>
+            </div>
+          </div>
+          <div class="ruler-strip"><span>100</span><i class="cross">200</i><span>300</span><span>400</span><span>500</span><i class="cross">600</i><span>700</span></div>
+        </div>
+      </section>
+
+      <!-- Chapter 5: Orbit Tool Wheel -->
+      <section class="chapter">
+        <div class="chapter-left">
+          <h2><em class="mark cyan" data-i18n="c5_h">跨软件无损接入</em><span data-i18n="c5_h2">。同一块板，直连所有主流 CAD 与设计工具。</span></h2>
+          <p data-i18n="c5_p">无需繁琐转换或丢失图层命名。点击右侧拨盘切换工具格式，实时查看对应数据保留项。</p>
+        </div>
+        <div class="stage-card orbit">
+          <div class="orbit-inner">
+            <svg class="orbit-rings" viewBox="0 0 640 420" fill="none" stroke="rgba(15,23,42,0.1)" aria-hidden="true">
+              <circle cx="320" cy="210" r="88" stroke="#ea580c" stroke-opacity="0.35" />
+              <circle cx="320" cy="210" r="158" stroke-dasharray="4 6" />
+              <circle cx="320" cy="210" r="228" />
+              <line x1="0" y1="210" x2="640" y2="210" />
+              <line x1="320" y1="0" x2="320" y2="420" />
+            </svg>
+            <div class="orbit-picker">
+              <span class="orbit-prefix" data-i18n="orb_pre">直连</span>
+              <span class="orbit-badge" id="orbitBadge">R8</span>
+              <div class="orbit-list" id="orbitList">
+                <button type="button" class="orbit-opt" data-code="BL">Blender</button>
+                <button type="button" class="orbit-opt active" data-code="R8">Rhino 8</button>
+                <button type="button" class="orbit-opt" data-code="KS">KeyShot</button>
+                <button type="button" class="orbit-opt" data-code="SW">SolidWorks</button>
+                <button type="button" class="orbit-opt" data-code="FG">Figma</button>
+                <button type="button" class="orbit-opt" data-code="DX">DXF / STEP</button>
+              </div>
+            </div>
+          </div>
+          <div class="ruler-strip"><span>100</span><i class="cross">200</i><span>300</span><span>400</span><i class="cross">500</i><span>600</span><span>700</span></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- S4: Details Horizontal Carousel + Live Emerald Shader Canvas -->
+    <section class="details-section" id="details">
+      <div class="container">
+        <div class="details-head">
+          <div>
+            <p class="eyebrow" data-i18n="det_eye">工艺细节</p>
+            <h2><strong data-i18n="det_h1">细节早已就位。</strong><span data-i18n="det_h2">从实时材质光影渲染到内嵌网页核对与多格式文档预览，无需反复切回其他软件。</span></h2>
+          </div>
+          <div class="arrow-pair">
+            <button type="button" class="circle-btn" id="detPrev" aria-label="Previous card">←</button>
+            <button type="button" class="circle-btn" id="detNext" aria-label="Next card">→</button>
+          </div>
+        </div>
+
+        <div class="details-track" id="detailsTrack">
+          <!-- Card 1: Live Procedural Emerald Glass & Grain Shader Canvas -->
+          <article class="detail-card shader">
+            <canvas id="emeraldShader" width="520" height="440" aria-hidden="true"></canvas>
+            <div style="flex:1;"></div>
+            <div class="detail-copy">
+              <h3 data-i18n="dc1_t">实时玻璃与微颗粒材质着色器</h3>
+              <p data-i18n="dc1_p">移动鼠标即可实时牵引光斑与表面颗粒，直接在画板内模拟阳极氧化与磨砂玻璃质感。</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Live Web Frame -->
+          <article class="detail-card mint">
+            <div class="detail-media">
+              <div class="mini-browser">
+                <div class="mini-browser-top">spec.plotline.io / rev-b4</div>
+                <img src="/src/assets/images/chenmo_stone_object_1797174490259.jpg" alt="在线规范样板" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+              </div>
+            </div>
+            <div class="detail-copy">
+              <h3 data-i18n="dc2_t">画板内嵌实时网页与打样报告</h3>
+              <p data-i18n="dc2_p">直接打开线上供应商目录或质检页面，将任一区块拖拽拆解为可批注图层。</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Universal Embeds Dock -->
+          <article class="detail-card lilac">
+            <div class="detail-media">
+              <div class="dock-orbit">
+                <span class="dock-pill">STEP</span>
+                <span class="dock-pill">GLB</span>
+                <span class="dock-pill">PDF</span>
+                <span class="dock-pill">DXF</span>
+                <span class="dock-pill">BOM</span>
+                <span class="dock-pill">＋</span>
+              </div>
+            </div>
+            <div class="detail-copy">
+              <h3 data-i18n="dc3_t">三维模型、图纸与 BOM 统一收件箱</h3>
+              <p data-i18n="dc3_p">粘贴链接即可在白板上直接预览模型、刀模与物料清单，保持上下文永不断裂。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: Oversized Platform Index Rows -->
+    <section class="platform-section" id="platforms">
+      <div class="container">
+        <div class="platform-head">
+          <h2 data-i18n="plat_h">兼容你现有的全部环境。<br />Mac、Windows、Chrome 与 Figma。</h2>
+          <p data-i18n="plat_p">保持原生客户端高速渲染，一键抓取网页参考并双向同步 Figma 图层与刀模结构。</p>
+        </div>
+
+        <div class="platform-row">
+          <div class="platform-title">
+            <span>PLOTLINE for</span>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.36 12.63c0-2.1 1.72-3.11 1.8-3.16-.98-1.44-2.51-1.63-3.05-1.66-1.3-.13-2.53.76-3.19.76-.66 0-1.67-.74-2.75-.72-1.41.02-2.72.82-3.44 2.09-1.47 2.55-.38 6.33 1.06 8.4.7 1.01 1.54 2.15 2.64 2.11 1.06-.04 1.46-.68 2.74-.68 1.28 0 1.64.68 2.76.66 1.14-.02 1.86-1.03 2.55-2.05.81-1.18 1.14-2.32 1.16-2.38-.03-.01-2.28-.87-2.28-3.37zM14.27 6.36c.58-.71.98-1.69.87-2.67-.84.03-1.86.56-2.46 1.26-.54.62-1.01 1.62-.89 2.58.94.07 1.9-.47 2.48-1.17z"/></svg>
+            <span>Mac</span>
+          </div>
+          <div class="platform-meta">
+            <p data-i18n="pl_mac">原生 Metal 加速白板，支持多标签并行打开多份模具总图与 CMF 评审文件。</p>
+            <a href="#top" data-toast-msg="已加入 macOS 客户端下载队列">下载客户端 →</a>
+          </div>
+        </div>
+
+        <div class="platform-row">
+          <div class="platform-title">
+            <span>PLOTLINE for</span>
+            <svg viewBox="0 0 24 24" fill="#0ea5e9" aria-hidden="true"><path d="M3 5.5l7.5-1.1v7.1H3V5.5zm8.6-1.2L21 3v8.5h-9.4V4.3zM3 12.6h7.5v7.1L3 18.6v-6zm8.6 0H21V21l-9.4-1.3v-7.1z"/></svg>
+            <span>Windows</span>
+          </div>
+          <div class="platform-meta">
+            <p data-i18n="pl_win">适配工作站显卡与 SolidWorks 本地热重载，变更保存自动刷新评审白板。</p>
+            <a href="#top" data-toast-msg="已加入 Windows 客户端下载队列">下载客户端 →</a>
+          </div>
+        </div>
+
+        <div class="platform-row">
+          <div class="platform-title">
+            <span>Capture from</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" stroke="#2563eb" stroke-width="2" />
+              <circle cx="12" cy="12" r="4" fill="#10b981" />
+              <path d="M12 8h8.5M8.5 14L4.2 6.5M15.5 14l-4.2 7.4" stroke="#f59e0b" stroke-width="2" />
+            </svg>
+            <span>Chrome</span>
+          </div>
+          <div class="platform-meta">
+            <p data-i18n="pl_chr">点选任意网页产品页或材质参数表，粘贴进白板即可变成可编辑图文图层。</p>
+            <a href="#top" data-toast-msg="已打开浏览器扩展演示">安装扩展 →</a>
+          </div>
+        </div>
+
+        <div class="platform-row">
+          <div class="platform-title">
+            <span>Import from</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="7" y="3" width="5" height="6" rx="2.5" fill="#f24e1e" />
+              <rect x="12" y="3" width="5" height="6" rx="2.5" fill="#ff7262" />
+              <rect x="7" y="9" width="5" height="6" rx="2.5" fill="#a259ff" />
+              <circle cx="14.5" cy="12" r="2.5" fill="#1abcfe" />
+              <path d="M7 17.5A2.5 2.5 0 0 1 9.5 15H12v2.5a2.5 2.5 0 0 1-5 0z" fill="#0acf83" />
+            </svg>
+            <span>Figma</span>
+          </div>
+          <div class="platform-meta">
+            <p data-i18n="pl_fig">直接粘贴包装刀模与说明书画框，右键反向拷贝回 Figma 仍保持完整矢量结构。</p>
+            <a href="#top" data-toast-msg="双向同步说明已打开">查看教程 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: Sky-Blue Selection Closing CTA -->
+    <section class="closing-band">
+      <div class="container">
+        <div class="closing-frame">
+          <svg class="closing-topo" viewBox="0 0 340 200" fill="none" stroke="rgba(11,18,32,0.28)" aria-hidden="true">
+            <circle cx="96" cy="96" r="76" />
+            <circle cx="96" cy="96" r="54" stroke-dasharray="4 4" />
+            <circle cx="96" cy="96" r="30" />
+            <path d="M180 172V20h140v152H180z" />
+            <path d="M180 154c38-86 80-112 140-40" stroke="#2563eb" />
+          </svg>
+          <div class="closing-inner">
+            <h2 class="closing-headline">
+              <span data-i18n="cl_pre">给你的</span><span class="sel-token"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><span class="sel-tag" id="selTag">CMF</span><span id="selGlyph" style="font-size:0.55em;font-weight:700;color:#ea580c;">✦</span></span><br />
+              <span data-i18n="cl_post">一块真正趁手的打样画板。</span>
+            </h2>
+            <div class="closing-cta-col">
+              <p data-i18n="cl_p">免费开始创建首个项目，三秒连接工程图纸与外部协作者。</p>
+              <button type="button" class="btn-solid" data-toast-msg="已为您创建演示项目空间" data-i18n="cta_start">开始建板</button>
+            </div>
+          </div>
+          <div class="ruler-strip"><span>100</span><i class="cross">200</i><span>400</span><span>600</span><i class="cross">800</i><span>1000</span><span>1200</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- S7: Architectural Drafting Footer -->
+  <footer class="kt-footer" id="faq">
+    <div class="container">
+      <div class="faq-bar">
+        <button type="button" class="faq-toggle" id="faqToggle" aria-expanded="false">
+          <span data-i18n="faq_head">关于 PLOTLINE 绘排的常见问题</span>
+          <span id="faqIcon">＋</span>
+        </button>
+        <div class="faq-panel" id="faqPanel">
+          <div class="faq-item">
+            <h4>支持直接导入哪些三维与平面图纸？</h4>
+            <p>支持 STEP、GLB、DXF、PDF 矢量刀模与 Figma 画框双向无损粘贴。</p>
+          </div>
+          <div class="faq-item">
+            <h4>外部打样厂需要注册付费吗？</h4>
+            <p>不需要。供应商通过受控链接即可在浏览器内进行语音批注与色差确认。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-grid">
+        <div>
+          <div class="wireframe-mark" aria-hidden="true">
+            <svg width="110" height="110" viewBox="0 0 110 110" fill="none" stroke="rgba(100,116,139,0.55)">
+              <rect x="14" y="14" width="76" height="76" stroke-dasharray="3 3" />
+              <circle cx="52" cy="52" r="38" stroke-dasharray="2 4" />
+              <path d="M52 14L90 42L52 90L14 42L52 14Z" stroke-width="1.6" />
+              <path d="M52 14V90M14 42H90" stroke-width="1.1" />
+              <rect x="11" y="11" width="6" height="6" fill="#fff" stroke="#64748b" />
+              <rect x="87" y="11" width="6" height="6" fill="#fff" stroke="#64748b" />
+              <rect x="11" y="87" width="6" height="6" fill="#fff" stroke="#64748b" />
+              <rect x="87" y="87" width="6" height="6" fill="#fff" stroke="#64748b" />
+            </svg>
+            <span class="dim-label" style="top:96px;left:16px;">24 × 24</span>
+            <span class="dim-label" style="top:46px;left:98px;">r 12.9</span>
+          </div>
+        </div>
+
+        <div class="foot-col">
+          <h5>产品</h5>
+          <ul>
+            <li><a href="#platforms">客户端下载</a></li>
+            <li><a href="#chapters">CMF 材质变量</a></li>
+            <li><a href="#details">着色器引擎</a></li>
+            <li><a href="#top">更新日志</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>学习</h5>
+          <ul>
+            <li><a href="#top">工艺规范手册</a></li>
+            <li><a href="#top">打样协作指南</a></li>
+            <li><a href="#top">Figma 桥接文档</a></li>
+            <li><a href="#top">色差核验清单</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>关于</h5>
+          <ul>
+            <li><a href="#top">安全与权限</a></li>
+            <li><a href="#top">企业部署</a></li>
+            <li><a href="#top">隐私协议</a></li>
+            <li><a href="#top">服务条款</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h5>社区</h5>
+          <ul>
+            <li><a href="#top">X ↗</a></li>
+            <li><a href="#top">LinkedIn ↗</a></li>
+            <li><a href="#top">YouTube ↗</a></li>
+            <li><a href="#top">Instagram ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="foot-bottom">
+        <span>© 2026 PLOTLINE 绘排</span>
+        <div class="theme-switcher" id="themeSwitcher" role="group" aria-label="Theme switcher">
+          <button type="button" class="theme-btn active" data-t="light">浅色</button>
+          <button type="button" class="theme-btn" data-t="dark">深色</button>
+          <button type="button" class="theme-btn" data-t="system">跟随系统</button>
+        </div>
+        <span>参考源逆向重构演示 · 本地化实拍图库</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./main.js"></script>
+</body>
+</html>

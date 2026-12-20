@@ -101,6 +101,9 @@ const CATEGORY_MAP: Record<string, Exclude<CategoryId, 'all'>> = {
   'oven-chuyin': 'editorial',
   'moremud-mudline': 'editorial',
   'illustrious-celestia': 'saas',
+  'kite-plotline': 'saas',
+  'kite-canvas': 'saas',
+  'cospace-stoked': 'spatial',
 };
 
 const CATEGORIES: {id: CategoryId; zh: string; en: string}[] = [
