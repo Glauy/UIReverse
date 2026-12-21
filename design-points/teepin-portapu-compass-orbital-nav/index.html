@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · PORTAPU 泊铺 · 双联罗盘首屏与双栏精密导航仪</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F6F6F3;
+      --paper-elev: #FFFFFF;
+      --ink: #0B0D10;
+      --ink-muted: #4A4F57;
+      --ink-faint: #777D86;
+      --crimson: #BE2026;
+      --cyan: #2B8AC6;
+      --sage: #1E824C;
+      --hairline: rgba(11, 13, 16, 0.14);
+      --hairline-strong: rgba(11, 13, 16, 0.28);
+      --font-display: "Space Grotesk", "Noto Sans SC", -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(11,13,16,0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .stage {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 64px clamp(20px, 4vw, 48px);
+    }
+    .topbar {
+      position: fixed;
+      top: 18px;
+      left: clamp(16px, 3vw, 32px);
+      right: clamp(16px, 3vw, 32px);
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.94);
+      border: 1px solid var(--hairline);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .dial-trigger {
+      pointer-events: auto;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid var(--hairline-strong);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+    }
+    .dial-trigger:hover { border-color: var(--ink); }
+    .cb { position: absolute; width: 18px; height: 18px; border: 0 solid var(--hairline-strong); pointer-events: none; }
+    .cb-tl { top: 20px; left: 20px; border-top-width: 1px; border-left-width: 1px; }
+    .cb-tr { top: 20px; right: 20px; border-top-width: 1px; border-right-width: 1px; }
+    .cb-bl { bottom: 20px; left: 20px; border-bottom-width: 1px; border-left-width: 1px; }
+    .cb-br { bottom: 20px; right: 20px; border-bottom-width: 1px; border-right-width: 1px; }
+
+    .compass-wrap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(640px, 86vw);
+      aspect-ratio: 1;
+      pointer-events: none;
+    }
+    .compass-wrap svg { width: 100%; height: 100%; animation: spinSlow 70s linear infinite; }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .center { position: relative; z-index: 4; text-align: center; max-width: 720px; }
+    .kicker { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.22em; color: var(--ink-muted); margin-bottom: 14px; }
+    .emblem { width: 96px; height: 42px; margin: 0 auto 16px; }
+    h1 { font-family: var(--font-display); font-size: clamp(32px, 4.6vw, 56px); font-weight: 500; font-style: normal; line-height: 1.09; letter-spacing: -0.02em; }
+    h1 .crimson { color: var(--crimson); }
+    .lead { margin: 16px auto 0; max-width: 44ch; font-size: 14.5px; color: var(--ink-muted); line-height: 1.62; }
+    .cta {
+      margin-top: 24px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 26px;
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    }
+    .cta:hover { background: #a51b20; }
+
+    /* Redesigned Split-Stage Precision Navigation Compass */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      height: 100dvh;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: rgba(246,246,243,0.94);
+      background-image: radial-gradient(rgba(11,13,16,0.11) 1px, transparent 1px);
+      background-size: 22px 22px;
+      backdrop-filter: blur(20px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease), visibility 0.25s var(--ease);
+    }
+    .overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
+
+    .ov-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px clamp(16px, 3vw, 32px);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .ov-meta { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.18em; color: var(--ink-faint); margin-left: 14px; }
+    .close-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--hairline-strong);
+      background: var(--paper-elev);
+      color: var(--ink);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s var(--ease), border-color 0.2s ease;
+    }
+    .close-btn:hover { transform: rotate(90deg); border-color: var(--ink); }
+
+    .ov-stage {
+      flex: 1;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: clamp(20px, 4vw, 40px) clamp(20px, 4vw, 44px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: clamp(28px, 5vw, 68px);
+      align-items: center;
+      min-height: 0;
+      overflow-y: auto;
+    }
+    .dir-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline-strong);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      color: var(--ink-muted);
+    }
+    .dir-count { color: var(--crimson); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    .mobile-bar {
+      display: none;
+      margin: 14px 0 6px;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--crimson);
+    }
+    .mobile-track { height: 2px; background: var(--hairline); overflow: hidden; }
+    .mobile-fill { height: 100%; width: 16.6%; background: var(--crimson); transition: width 0.3s var(--ease); }
+
+    .nav-list { display: flex; flex-direction: column; }
+    .nav-item {
+      position: relative;
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--hairline);
+      padding: 14px 12px 14px 18px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) 22px;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      transition: background 0.2s ease, padding-left 0.22s var(--ease);
+    }
+    .nav-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2.5px;
+      background: var(--crimson);
+      transform: scaleY(0);
+      transition: transform 0.22s var(--ease);
+    }
+    .nav-item .idx { font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+    .nav-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .nav-title-row { display: flex; align-items: center; gap: 8px; }
+    .nav-title-row strong { font-family: var(--font-display); font-size: clamp(19px, 2vw, 24px); font-weight: 500; color: var(--ink-muted); }
+    .cur-badge {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      padding: 2px 6px;
+      border: 1px solid rgba(30,130,76,0.35);
+      color: var(--sage);
+      background: rgba(30,130,76,0.06);
+    }
+    .nav-item.is-current .cur-badge { display: inline-flex; }
+    .nav-sub { font-size: 12.5px; color: var(--ink-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .nav-arrow { font-family: var(--font-mono); font-size: 14px; color: var(--crimson); opacity: 0; transform: translateX(-6px); transition: all 0.2s var(--ease); }
+
+    .nav-item.active, .nav-item:hover { background: rgba(255,255,255,0.78); padding-left: 22px; }
+    .nav-item.active::before, .nav-item:hover::before { transform: scaleY(1); }
+    .nav-item.active .idx, .nav-item:hover .idx { color: var(--crimson); font-weight: 600; }
+    .nav-item.active .nav-title-row strong, .nav-item:hover .nav-title-row strong { color: var(--ink); }
+    .nav-item.active .nav-sub, .nav-item:hover .nav-sub { color: var(--ink-muted); }
+    .nav-item.active .nav-arrow, .nav-item:hover .nav-arrow { opacity: 1; transform: translateX(0); }
+
+    .dial-panel { display: flex; justify-content: center; align-items: center; }
+    .instrument { position: relative; width: min(440px, 42vw); aspect-ratio: 1; }
+    .dial-svg { width: 100%; height: 100%; overflow: visible; }
+    .needle { transform-origin: 240px 240px; transition: transform 0.52s var(--ease); }
+    #progressArc { transition: stroke-dashoffset 0.52s var(--ease); }
+    .cardinal { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; fill: rgba(11,13,16,0.34); }
+    .c-node { cursor: pointer; outline: none; }
+    .c-node .hit { fill: transparent; }
+    .c-node .ring { fill: transparent; stroke: transparent; stroke-width: 1; transition: stroke 0.2s ease; }
+    .c-node .dot { fill: var(--paper-elev); stroke: rgba(11,13,16,0.38); stroke-width: 1.4; transition: all 0.2s ease; }
+    .c-node .lbl { font-family: var(--font-mono); font-size: 10.5px; fill: var(--ink-faint); }
+    .c-node.is-current .dot { stroke: var(--sage); }
+    .c-node:hover .dot { fill: var(--ink); stroke: var(--ink); }
+    .c-node.active .dot { fill: var(--crimson); stroke: var(--crimson); }
+    .c-node.active .ring { stroke: rgba(190,32,38,0.32); }
+    .c-node.active .lbl, .c-node:hover .lbl { fill: var(--ink); font-weight: 600; }
+
+    .hub {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 44%;
+      height: 44%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+    .hub-deg { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; color: var(--crimson); font-variant-numeric: tabular-nums; }
+    .hub-num { margin-top: 6px; font-family: var(--font-display); font-size: clamp(30px, 3.5vw, 42px); font-weight: 500; line-height: 1; }
+    .hub-num span { font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); margin-left: 2px; }
+    .hub-title { margin-top: 8px; font-family: var(--font-display); font-size: 16px; font-weight: 500; }
+    .hub-metric { margin-top: 4px; font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted); }
+
+    .ov-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px clamp(16px, 3vw, 32px);
+      border-top: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+    .ov-hints { display: flex; gap: 12px; }
+    .ov-hints kbd { padding: 1px 6px; border: 1px solid var(--hairline-strong); background: var(--paper-elev); color: var(--ink); margin-right: 4px; }
+
+    @media (max-width: 820px) {
+      .ov-meta, .ov-hints, .dial-panel { display: none; }
+      .ov-stage { grid-template-columns: 1fr; align-content: start; gap: 18px; padding: 18px 20px; }
+      .nav-item { padding: 12px 10px 12px 14px; }
+      .mobile-bar { display: flex; }
+      .ov-foot { justify-content: center; padding: 12px 16px max(14px, env(safe-area-inset-bottom)); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .compass-wrap svg { animation: none; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="pill">
+      <svg width="24" height="13" viewBox="0 0 26 14" fill="none"><rect x="1" y="1" width="9" height="12" rx="3" stroke="#0B0D10" stroke-width="1.4"/><rect x="16" y="1" width="9" height="12" rx="3" stroke="#2B8AC6" stroke-width="1.4"/><line x1="10" y1="7" x2="16" y2="7" stroke="#0B0D10" stroke-width="1.4"/></svg>
+      <span>PORTAPU · 泊铺</span>
+    </div>
+    <button type="button" class="dial-trigger" id="openBtn">打开导航罗盘 ≡</button>
+  </header>
+
+  <main class="stage">
+    <div class="cb cb-tl"></div><div class="cb cb-tr"></div><div class="cb cb-bl"></div><div class="cb cb-br"></div>
+    <div class="compass-wrap">
+      <svg viewBox="0 0 640 640" fill="none">
+        <circle cx="320" cy="320" r="275" stroke="rgba(11,13,16,0.08)" stroke-dasharray="2 8" />
+        <circle cx="320" cy="320" r="240" stroke="rgba(11,13,16,0.11)" />
+        <circle cx="320" cy="320" r="204" stroke="rgba(43,138,198,0.2)" />
+        <circle cx="320" cy="320" r="154" stroke="rgba(11,13,16,0.08)" stroke-dasharray="8 6" />
+        <g id="heroTicks"></g>
+        <circle cx="320" cy="80" r="3.5" fill="#BE2026" />
+      </svg>
+    </div>
+
+    <div class="center">
+      <div class="kicker">PORTAPU · SERIES C-01 · ZERO LOCK-IN</div>
+      <svg class="emblem" viewBox="0 0 108 46" fill="none">
+        <rect x="3" y="4" width="42" height="38" rx="10" stroke="#4A4F57" stroke-width="3.5" />
+        <rect x="63" y="4" width="42" height="38" rx="10" stroke="#4A4F57" stroke-width="3.5" />
+        <path d="M68 4 H95 C100.5 4 105 8.5 105 14" stroke="#2B8AC6" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="45" y1="23" x2="63" y2="23" stroke="#0B0D10" stroke-width="3.5" />
+      </svg>
+      <h1>独立站你很熟。<br /><span class="crimson">只是这次不被抽佣套牢。</span></h1>
+      <p class="lead">左列章节摘要目录与右列完整 360° 刻度罗盘联动：支持直接点击罗盘节点、最短路径指针旋转、进弧进度及键盘上下切换。</p>
+      <button type="button" class="cta" id="ctaBtn">体验双栏精密导航罗盘 →</button>
+    </div>
+  </main>
+
+  <div class="overlay open" id="overlay" aria-hidden="false" role="dialog" aria-modal="true" aria-label="双栏精密导航罗盘">
+    <div class="ov-header">
+      <div style="display:flex;align-items:center;">
+        <div class="pill">
+          <svg width="24" height="13" viewBox="0 0 26 14" fill="none"><rect x="1" y="1" width="9" height="12" rx="3" stroke="#0B0D10" stroke-width="1.4"/><rect x="16" y="1" width="9" height="12" rx="3" stroke="#2B8AC6" stroke-width="1.4"/><line x1="10" y1="7" x2="16" y2="7" stroke="#0B0D10" stroke-width="1.4"/></svg>
+          <span>PORTAPU · 泊铺</span>
+        </div>
+        <span class="ov-meta">NAVIGATION COMPASS · 01—06</span>
+      </div>
+      <button type="button" class="close-btn" id="closeBtn" aria-label="关闭">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><line x1="1" y1="1" x2="13" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="13" y1="1" x2="1" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="ov-stage">
+      <div>
+        <div class="dir-head">
+          <span>CHAPTER INDEX · 全站章节</span>
+          <span class="dir-count" id="dirCount">02 / 06</span>
+        </div>
+        <div class="mobile-bar">
+          <span id="mobileLbl">060° · 零锁宣言</span>
+          <div class="mobile-track"><div class="mobile-fill" id="mobileFill"></div></div>
+        </div>
+        <nav class="nav-list" id="navList"></nav>
+      </div>
+
+      <div class="dial-panel">
+        <div class="instrument">
+          <svg class="dial-svg" viewBox="0 0 480 480" fill="none">
+            <circle cx="240" cy="240" r="218" stroke="rgba(11,13,16,0.08)" stroke-dasharray="2 6" />
+            <circle cx="240" cy="240" r="196" stroke="rgba(11,13,16,0.16)" />
+            <circle cx="240" cy="240" r="160" stroke="rgba(11,13,16,0.10)" />
+            <circle cx="240" cy="240" r="112" stroke="rgba(11,13,16,0.14)" fill="rgba(255,255,255,0.68)" />
+            <line x1="240" y1="22" x2="240" y2="128" stroke="rgba(11,13,16,0.08)" />
+            <line x1="240" y1="352" x2="240" y2="458" stroke="rgba(11,13,16,0.08)" />
+            <line x1="22" y1="240" x2="128" y2="240" stroke="rgba(11,13,16,0.08)" />
+            <line x1="352" y1="240" x2="458" y2="240" stroke="rgba(11,13,16,0.08)" />
+            <g id="dialTicks"></g>
+            <circle id="progressArc" cx="240" cy="240" r="160" stroke="#2B8AC6" stroke-width="2" stroke-linecap="round" transform="rotate(-90 240 240)" stroke-dasharray="1005.31" stroke-dashoffset="1005.31" />
+            <g id="needle" class="needle">
+              <line x1="240" y1="128" x2="240" y2="117" stroke="#BE2026" stroke-width="2" stroke-linecap="round" />
+              <line x1="240" y1="70" x2="240" y2="40" stroke="#BE2026" stroke-width="1.6" />
+              <polygon points="240,34 235,44 245,44" fill="#BE2026" />
+              <circle cx="240" cy="80" r="11" fill="rgba(190,32,38,0.12)" stroke="#BE2026" stroke-width="1.2" />
+            </g>
+            <text class="cardinal" x="240" y="14" text-anchor="middle">000°</text>
+            <text class="cardinal" x="466" y="244" text-anchor="middle">090°</text>
+            <text class="cardinal" x="240" y="474" text-anchor="middle">180°</text>
+            <text class="cardinal" x="16" y="244" text-anchor="middle">270°</text>
+            <g id="nodes"></g>
+          </svg>
+          <div class="hub">
+            <div class="hub-deg" id="hubDeg">060° · S-02</div>
+            <div class="hub-num"><b id="hubIdx" style="font-weight:500;">02</b><span>/06</span></div>
+            <div class="hub-title" id="hubTitle">零锁宣言</div>
+            <div class="hub-metric" id="hubMetric">T+1 直连公户</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ov-foot">
+      <div class="ov-hints">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 切换</span>
+        <span><kbd>↵</kbd> 确认</span>
+        <span><kbd>ESC</kbd> 关闭</span>
+      </div>
+      <div id="statusFoot">ACTIVE // 02 · ZERO LOCK-IN (060°)</div>
+    </div>
+  </div>
+
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    const CHAPTERS = [
+      { idx: '01', deg: 0, title: '架构总览', en: 'OVERVIEW', sub: '零抽成商业中枢与首屏测算入口', metric: '0.0% 流水抽佣' },
+      { idx: '02', deg: 60, title: '零锁宣言', en: 'ZERO LOCK-IN', sub: '为何品牌越卖越好利润却越薄', metric: 'T+1 直连公户' },
+      { idx: '03', deg: 120, title: '四大铁律', en: 'FOUR PROMISES', sub: '写进技术协议的数据主权承诺', metric: 'JSON / CSV 迁出' },
+      { idx: '04', deg: 180, title: '四层底座', en: '4-TIER STACK', sub: '可逐层独立替换的立体商业架构', metric: '4 层独立替换' },
+      { idx: '05', deg: 240, title: '省佣光谱', en: 'FEE RULER', sub: '0.0—1.0 建站方案抽佣对比标尺', metric: '年省最高 88%' },
+      { idx: '06', deg: 300, title: '模组账单', en: 'MODULES', sub: '1+3 核心模块与 ¥790/月透明定价', metric: '¥790 / 月固定费' },
+    ];
+    function buildTicks(el, cx, cy, r, n, every, minL, majL) {
+      for (let i = 0; i < n; i++) {
+        const maj = i % every === 0;
+        const a = (i * (360 / n) - 90) * Math.PI / 180;
+        const l = document.createElementNS(NS, 'line');
+        l.setAttribute('x1', (cx + Math.cos(a) * (r - (maj ? majL : minL))).toFixed(2));
+        l.setAttribute('y1', (cy + Math.sin(a) * (r - (maj ? majL : minL))).toFixed(2));
+        l.setAttribute('x2', (cx + Math.cos(a) * r).toFixed(2));
+        l.setAttribute('y2', (cy + Math.sin(a) * r).toFixed(2));
+        l.setAttribute('stroke', maj ? 'rgba(11,13,16,0.34)' : 'rgba(11,13,16,0.12)');
+        l.setAttribute('stroke-width', maj ? '1.3' : '0.8');
+        el.appendChild(l);
+      }
+    }
+    buildTicks(document.getElementById('dialTicks'), 240, 240, 196, 72, 6, 6, 12);
+    buildTicks(document.getElementById('heroTicks'), 320, 320, 240, 72, 6, 7, 13);
+
+    const overlay = document.getElementById('overlay');
+    const navList = document.getElementById('navList');
+    const nodesEl = document.getElementById('nodes');
+    const needle = document.getElementById('needle');
+    const progressArc = document.getElementById('progressArc');
+    const CIRC = 2 * Math.PI * 160;
+    let activeIdx = 1, visualDeg = 60;
+    const rowEls = [], nodeEls = [];
+
+    CHAPTERS.forEach((ch, i) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nav-item' + (i === 1 ? ' active is-current' : '');
+      btn.innerHTML = `<span class="idx">${ch.idx}</span><span class="nav-copy"><span class="nav-title-row"><strong>${ch.title}</strong><span class="cur-badge">当前</span></span><span class="nav-sub">${ch.sub}</span></span><span class="nav-arrow">→</span>`;
+      btn.addEventListener('mouseenter', () => select(i));
+      btn.addEventListener('click', () => { select(i); setTimeout(() => toggle(false), 260); });
+      navList.appendChild(btn);
+      rowEls.push(btn);
+
+      const rad = (ch.deg - 90) * Math.PI / 180;
+      const nx = 240 + Math.cos(rad) * 160, ny = 240 + Math.sin(rad) * 160;
+      const lx = 240 + Math.cos(rad) * 135, ly = 240 + Math.sin(rad) * 135;
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'c-node' + (i === 1 ? ' active is-current' : ''));
+      g.setAttribute('tabindex', '0');
+      g.innerHTML = `<circle class="hit" cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="20"/><circle class="ring" cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="12"/><circle class="dot" cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="5.5"/><text class="lbl" x="${lx.toFixed(1)}" y="${(ly+4).toFixed(1)}" text-anchor="middle">${ch.idx}</text>`;
+      g.addEventListener('mouseenter', () => select(i));
+      g.addEventListener('click', () => { select(i); setTimeout(() => toggle(false), 260); });
+      nodesEl.appendChild(g);
+      nodeEls.push(g);
+    });
+
+    function select(i) {
+      const idx = (i + CHAPTERS.length) % CHAPTERS.length;
+      const ch = CHAPTERS[idx];
+      activeIdx = idx;
+      const curMod = ((visualDeg % 360) + 360) % 360;
+      let d = ch.deg - curMod;
+      if (d > 180) d -= 360;
+      if (d < -180) d += 360;
+      visualDeg += d;
+      needle.style.transform = `rotate(${visualDeg}deg)`;
+      const ratio = ch.deg === 0 ? 0 : ch.deg / 360;
+      progressArc.style.strokeDashoffset = `${CIRC * (1 - ratio)}`;
+      progressArc.style.opacity = ratio === 0 ? '0' : '1';
+      rowEls.forEach((r, k) => r.classList.toggle('active', k === idx));
+      nodeEls.forEach((n, k) => n.classList.toggle('active', k === idx));
+      const degStr = String(ch.deg).padStart(3, '0');
+      document.getElementById('hubDeg').textContent = `${degStr}° · S-${ch.idx}`;
+      document.getElementById('hubIdx').textContent = ch.idx;
+      document.getElementById('hubTitle').textContent = ch.title;
+      document.getElementById('hubMetric').textContent = ch.metric;
+      document.getElementById('dirCount').textContent = `${ch.idx} / 06`;
+      document.getElementById('mobileLbl').textContent = `${degStr}° · ${ch.title}`;
+      document.getElementById('mobileFill').style.width = `${((idx + 1) / CHAPTERS.length) * 100}%`;
+      document.getElementById('statusFoot').textContent = `ACTIVE // ${ch.idx} · ${ch.en} (${degStr}°)`;
+    }
+    select(1);
+
+    const toggle = (v) => { overlay.classList.toggle('open', v); overlay.setAttribute('aria-hidden', String(!v)); };
+    document.getElementById('openBtn').addEventListener('click', () => toggle(true));
+    document.getElementById('ctaBtn').addEventListener('click', () => toggle(true));
+    document.getElementById('closeBtn').addEventListener('click', () => toggle(false));
+    window.addEventListener('keydown', (e) => {
+      if (!overlay.classList.contains('open')) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); select(activeIdx + 1); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); select(activeIdx - 1); }
+      if (e.key === 'Escape') toggle(false);
+    });
+  </script>
+</body>
+</html>

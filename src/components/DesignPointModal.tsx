@@ -3,12 +3,15 @@ import {
   ArrowLeft,
   ArrowUpRight,
   BookOpen,
+  Check,
+  Copy,
   ExternalLink,
   Layers,
   Monitor,
   Smartphone,
   X,
 } from 'lucide-react';
+import {copyTextToClipboard, loadSiteTokensCss} from '../utils/designSpec';
 
 export type DesignPointRole = 'hero' | 'matrix' | 'discovery' | 'showcase' | 'narrative';
 
@@ -65,10 +68,12 @@ export const DesignPointModal: React.FC<DesignPointModalProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'stage' | 'specs'>('stage');
   const [viewportMode, setViewportMode] = useState<'desktop' | 'mobile'>('desktop');
+  const [tokenCopyState, setTokenCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
 
   useEffect(() => {
     setActiveTab('stage');
     setViewportMode('desktop');
+    setTokenCopyState('idle');
   }, [designPoint?.id]);
 
   // Lock underlying document scroll while full-viewport overlay is open
@@ -190,6 +195,38 @@ export const DesignPointModal: React.FC<DesignPointModalProps> = ({
                 </button>
               </div>
             )}
+
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  const css = await loadSiteTokensCss(designPoint.sourceSiteSlug);
+                  const ok = await copyTextToClipboard(css.trim() + '\n');
+                  setTokenCopyState(ok ? 'copied' : 'error');
+                } catch {
+                  setTokenCopyState('error');
+                }
+                window.setTimeout(() => setTokenCopyState('idle'), 1800);
+              }}
+              className="hidden sm:inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--ds-radius-control)] border border-[var(--ds-border-strong)] px-3 py-1.5 text-xs font-medium text-[var(--ds-ink)] transition-colors hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent)] whitespace-nowrap"
+            >
+              {tokenCopyState === 'copied' ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-[var(--ds-accent)]" />
+                  <span>{isZh ? '已复制变量' : 'Copied'}</span>
+                </>
+              ) : tokenCopyState === 'error' ? (
+                <>
+                  <Copy className="h-3.5 w-3.5 text-[var(--ds-accent)]" />
+                  <span>{isZh ? '读取失败' : 'Failed'}</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" />
+                  <span>{isZh ? '复制风格变量' : 'Copy Tokens'}</span>
+                </>
+              )}
+            </button>
 
             {onOpenSourceSite && (
               <button

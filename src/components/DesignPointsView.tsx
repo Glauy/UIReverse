@@ -144,12 +144,12 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
   }, [designPoints, roleFilter, sourceFilter, query]);
 
   return (
-    <section id="design-points" className="pt-7">
-      {/* Dimension Filter & Search Toolbar — Mirrors Existing Hub Control Grammar */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[var(--ds-border)] pb-5 lg:flex-row lg:items-center">
+    <section id="design-points" className="pt-6">
+      {/* Tier 1: Dedicated Full-Width Dimension Tab Rail */}
+      <div className="border-b border-[var(--ds-border)]">
         <div
-          className="flex flex-wrap items-center gap-x-5 gap-y-2"
-          role="group"
+          className="-mb-px flex items-center gap-1 overflow-x-auto sm:gap-2"
+          role="tablist"
           aria-label={isZh ? '按区域设计维度筛选' : 'Filter by design region dimension'}
         >
           {DESIGN_POINT_ROLES.map((role) => {
@@ -158,45 +158,42 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
               <button
                 key={role.id}
                 type="button"
+                role="tab"
+                aria-selected={active}
                 onClick={() => setRoleFilter(role.id)}
-                className={`cursor-pointer border-b-2 pb-1.5 text-xs transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+                className={`group inline-flex cursor-pointer items-center gap-2 border-b-2 px-3 py-2.5 text-xs transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-[var(--ds-accent)] ${
                   active
-                    ? 'border-[var(--ds-accent)] font-semibold text-[var(--ds-ink)]'
-                    : 'border-transparent font-medium text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]'
+                    ? 'border-[var(--ds-accent)] bg-[var(--ds-surface)]/70 font-semibold text-[var(--ds-ink)]'
+                    : 'border-transparent font-medium text-[var(--ds-ink-muted)] hover:bg-[var(--ds-surface)]/45 hover:text-[var(--ds-ink)]'
                 }`}
               >
-                {isZh ? role.zh : role.en}{' '}
-                <span className="font-code text-[11px] text-[var(--ds-ink-subtle)]">
+                <span>{isZh ? role.zh : role.en}</span>
+                <span
+                  className={`font-code text-[11px] transition-colors ${
+                    active
+                      ? 'text-[var(--ds-accent)]'
+                      : 'text-[var(--ds-ink-subtle)] group-hover:text-[var(--ds-ink-muted)]'
+                  }`}
+                >
                   {roleCounts[role.id]}
                 </span>
               </button>
             );
           })}
         </div>
+      </div>
 
-        <div className="flex flex-wrap items-center gap-3.5">
-          <select
-            aria-label={isZh ? '按来源模板筛选' : 'Filter by source template'}
-            value={sourceFilter}
-            onChange={(e) => setSourceFilter(e.target.value)}
-            className="rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-2.5 py-1.5 text-xs text-[var(--ds-ink)]"
-          >
-            <option value="all">{isZh ? '全部来源模板' : 'All Source Templates'}</option>
-            {sources.map((s) => (
-              <option key={s.slug} value={s.slug}>
-                {s.label}
-              </option>
-            ))}
-          </select>
-
-          <label className="relative flex w-full items-center border-b border-[var(--ds-border-strong)] pb-1.5 focus-within:border-[var(--ds-ink)] sm:w-[250px]">
+      {/* Tier 2: Uncrowded Search, Source Template & Reset Row */}
+      <div className="flex flex-col gap-3 border-b border-[var(--ds-border)] py-3.5 md:flex-row md:items-center md:justify-between">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
+          <label className="relative flex w-full items-center rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3 py-1.5 transition-colors focus-within:border-[var(--ds-border-strong)] sm:max-w-[340px]">
             <Search className="mr-2 h-3.5 w-3.5 shrink-0 text-[var(--ds-ink-subtle)]" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={isZh ? '搜索设计点、语法或来源站…' : 'Search design point or source…'}
-              className="w-full bg-transparent text-xs text-[var(--ds-ink)] outline-none placeholder:text-[var(--ds-ink-subtle)]"
+              className="w-full min-w-0 bg-transparent text-xs text-[var(--ds-ink)] outline-none placeholder:text-[var(--ds-ink-subtle)]"
             />
             {query && (
               <button
@@ -208,7 +205,25 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
               </button>
             )}
           </label>
+
+          <span className="text-xs text-[var(--ds-ink-muted)] tabular-nums whitespace-nowrap">
+            {isZh ? `显示 ${filtered.length} / ${designPoints.length} 项` : `${filtered.length} of ${designPoints.length} shown`}
+          </span>
         </div>
+
+        <select
+          aria-label={isZh ? '按来源模板筛选' : 'Filter by source template'}
+          value={sourceFilter}
+          onChange={(e) => setSourceFilter(e.target.value)}
+          className="w-full rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3 py-1.5 text-xs text-[var(--ds-ink)] sm:w-auto sm:max-w-[280px]"
+        >
+          <option value="all">{isZh ? '全部来源模板' : 'All Source Templates'}</option>
+          {sources.map((s) => (
+            <option key={s.slug} value={s.slug}>
+              {s.label}
+            </option>
+          ))}
+        </select>
       </div>
 
       {/* Dimension Grid */}

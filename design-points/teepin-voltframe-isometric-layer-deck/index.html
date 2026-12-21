@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · VOLTFRAME · 交互式四层等轴测硬件栈与点阵工程规格卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F6F6F3;
+      --paper-elev: #FFFFFF;
+      --ink: #0B0D10;
+      --ink-muted: #4A4F57;
+      --ink-faint: #7A8089;
+      --crimson: #BE2026;
+      --hairline: rgba(11, 13, 16, 0.14);
+      --dot: rgba(11, 13, 16, 0.14);
+      --font-display: "Space Grotesk", "Noto Sans SC", -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --font-sans: "Inter", "Noto Sans SC", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--paper);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      padding: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 48px);
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .cad-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--ink-muted);
+    }
+    .cad-label::before { content: ""; width: 26px; height: 1px; background: rgba(11,13,16,0.3); }
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 4vw, 48px);
+      font-weight: 500;
+      font-style: normal;
+      line-height: 1.12;
+      margin-top: 10px;
+    }
+    h2 span { color: var(--crimson); }
+
+    .bar {
+      margin-top: 30px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      color: var(--ink-faint);
+    }
+    .bar-status { color: var(--crimson); display: inline-flex; align-items: center; gap: 8px; }
+    .bar-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--crimson); }
+
+    .grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(24px, 4vw, 48px);
+      align-items: center;
+    }
+    .iso-svg { width: 100%; max-width: 540px; height: auto; display: block; margin: 0 auto; overflow: visible; }
+    .iso-tier { cursor: pointer; }
+    .tier-top { fill: rgba(255,255,255,0.68); stroke: rgba(11,13,16,0.38); stroke-width: 1.1; transition: fill 0.22s ease, stroke 0.22s ease; }
+    .tier-side { fill: rgba(236,236,231,0.56); stroke: rgba(11,13,16,0.26); stroke-width: 1; transition: fill 0.22s ease; }
+    .iso-tier.active .tier-top { fill: rgba(190,32,38,0.14); stroke: var(--crimson); stroke-width: 1.6; }
+    .iso-tier.active .tier-side { fill: rgba(190,32,38,0.06); stroke: rgba(190,32,38,0.46); }
+    .callout { font-family: var(--font-mono); font-size: 11px; fill: var(--ink-faint); letter-spacing: 0.14em; }
+    .iso-tier.active .callout { fill: var(--ink); font-weight: 600; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab {
+      padding: 6px 12px;
+      border: 1px solid var(--hairline);
+      background: rgba(255,255,255,0.78);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+
+    .card {
+      position: relative;
+      background-color: var(--paper-elev);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 16px 16px;
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--crimson);
+      padding: clamp(22px, 3vw, 32px);
+    }
+    .c-badge { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.2em; color: var(--crimson); margin-bottom: 14px; }
+    .c-num { position: absolute; top: 20px; right: 24px; font-family: var(--font-display); font-size: 60px; font-weight: 500; color: rgba(11,13,16,0.08); line-height: 1; pointer-events: none; }
+    .card h3 { font-family: var(--font-display); font-size: 26px; font-weight: 500; font-style: normal; margin-bottom: 10px; }
+    .c-desc { font-size: 14.5px; color: var(--ink-muted); line-height: 1.64; margin-bottom: 20px; max-width: 36ch; }
+    .rows {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+    }
+    .cell span { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; color: var(--ink-faint); margin-bottom: 4px; }
+    .cell strong { font-family: var(--font-mono); font-size: 13px; font-weight: 600; }
+
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="cad-label">§ 04 · INFRASTRUCTURE</span>
+    <h2>专为可拆解打造的<span>四层叠箱栈</span></h2>
+
+    <div class="bar">
+      <span>SYSTEM STACK // HARDWARE TOPOLOGY · INTERACTIVE ELEVATION</span>
+      <span class="bar-status" id="barStatus">ACTIVE LAYER // 01 · CELL</span>
+    </div>
+
+    <div class="grid">
+      <svg class="iso-svg" viewBox="0 0 560 440" fill="none">
+        <line x1="250" y1="22" x2="250" y2="418" stroke="rgba(11,13,16,0.12)" stroke-dasharray="3 6" />
+        <g class="iso-tier active" data-tier="01" tabindex="0">
+          <polygon class="tier-side" points="80,318 250,396 420,318 420,350 250,428 80,350" />
+          <polygon class="tier-top" points="250,240 420,318 250,396 80,318" />
+          <line x1="420" y1="318" x2="466" y2="318" stroke="rgba(190,32,38,0.55)" />
+          <text class="callout" x="472" y="322">01 CELL · 1.2kWh</text>
+        </g>
+        <g class="iso-tier" data-tier="02" tabindex="0">
+          <polygon class="tier-side" points="106,244 250,310 394,244 394,274 250,340 106,274" />
+          <polygon class="tier-top" points="250,178 394,244 250,310 106,244" />
+          <line x1="394" y1="244" x2="466" y2="244" stroke="rgba(11,13,16,0.3)" />
+          <text class="callout" x="472" y="248">02 INVERTER · 2400W</text>
+        </g>
+        <g class="iso-tier" data-tier="03" tabindex="0">
+          <polygon class="tier-side" points="134,174 250,228 366,174 366,202 250,256 134,202" />
+          <polygon class="tier-top" points="250,120 366,174 250,228 134,174" />
+          <line x1="366" y1="174" x2="466" y2="174" stroke="rgba(11,13,16,0.3)" />
+          <text class="callout" x="472" y="178">03 MPPT · 1200W</text>
+        </g>
+        <g class="iso-tier" data-tier="04" tabindex="0">
+          <polygon class="tier-side" points="164,108 250,148 336,108 336,132 250,172 164,132" />
+          <polygon class="tier-top" points="250,68 336,108 250,148 164,108" />
+          <line x1="336" y1="108" x2="466" y2="108" stroke="rgba(11,13,16,0.3)" />
+          <text class="callout" x="472" y="112">04 CONSOLE · CAN-FD</text>
+        </g>
+      </svg>
+
+      <div>
+        <div class="tabs">
+          <button type="button" class="tab active" data-tier="01">01 CELL</button>
+          <button type="button" class="tab" data-tier="02">02 INVERTER</button>
+          <button type="button" class="tab" data-tier="03">03 MPPT</button>
+          <button type="button" class="tab" data-tier="04">04 CONSOLE</button>
+        </div>
+        <div class="card">
+          <div class="c-badge" id="badge">• 01 · ACTIVE · CELL MODULE</div>
+          <div class="c-num" id="bgNum">01</div>
+          <h3 id="title">半固态 LFP 叠片电池砖</h3>
+          <p class="c-desc" id="desc">单片 48V / 1280Wh 标准化能源模块，内置阻燃凝胶电解质与热失控独立泄压阀，支持零下 25°C 自预热与带电热插拔并联。</p>
+          <div class="rows" id="rows">
+            <div class="cell"><span>CAPACITY</span><strong>1,280 Wh / UNIT</strong></div>
+            <div class="cell"><span>CYCLE LIFE</span><strong>4,500+ @ 80%</strong></div>
+            <div class="cell"><span>PROTECTION</span><strong>IP65 DIE-CAST AL</strong></div>
+            <div class="cell"><span>INTERCONNECT</span><strong>OPEN CAN-FD BLIND</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {
+      '01': { bar: 'CELL', badge: '• 01 · ACTIVE · CELL MODULE', title: '半固态 LFP 叠片电池砖', desc: '单片 48V / 1280Wh 标准化能源模块，内置阻燃凝胶电解质与热失控独立泄压阀，支持零下 25°C 自预热与带电热插拔并联。', rows: [['CAPACITY', '1,280 Wh / UNIT'], ['CYCLE LIFE', '4,500+ @ 80%'], ['PROTECTION', 'IP65 DIE-CAST AL'], ['INTERCONNECT', 'OPEN CAN-FD BLIND']] },
+      '02': { bar: 'INVERTER', badge: '• 02 · ACTIVE · BI-DIRECTIONAL INVERTER', title: '2400W 氮化镓双向微逆核心', desc: '支持纯正弦波 220V 交流输出与市电反向快充，8ms UPS 无缝切换并配有模块化可抽出功率基板。', rows: [['PEAK OUTPUT', '2,400 W CONTINUOUS'], ['SWITCHOVER', '8 ms ZERO-DROP'], ['CONVERSION', '97.4 % PEAK EFF'], ['CHASSIS', 'FANLESS PASSIVE FIN']] },
+      '03': { bar: 'MPPT', badge: '• 03 · ACTIVE · DUAL MPPT CAP', title: '双路 150V 耐压太阳能顶盖', desc: '直接咬合在主控或电池栈顶层，支持任意第三方太阳能折叠板接入，阴天弱光环境维持 98% 跟踪效率。', rows: [['PV INPUT', 'DUAL 12–150V DC'], ['SOLAR POWER', '1,200 W COMBINED'], ['TRACK EFF', '98.6 % REALTIME'], ['TERMINALS', 'MC4 + ANDERSON']] },
+      '04': { bar: 'CONSOLE', badge: '• 04 · ACTIVE · CAN-FD CONSOLE', title: '开放总线与离线规则遥测台', desc: '内置 RISC-V 本地控制器与电子墨水实时母排屏，无需云端服务器即可编排低电量负载卸载脚本。', rows: [['PROTOCOL', 'CAN-FD + MODBUS'], ['LOCAL BRAIN', 'RISC-V OFF-GRID'], ['DISPLAY', 'LOW-GLARE E-INK'], ['TELEMETRY', 'CSV / JSON SERIAL']] },
+    };
+    const tiers = Array.from(document.querySelectorAll('.iso-tier'));
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    function setTier(id) {
+      const d = DATA[id];
+      tiers.forEach((el) => el.classList.toggle('active', el.dataset.tier === id));
+      tabs.forEach((el) => el.classList.toggle('active', el.dataset.tier === id));
+      document.getElementById('barStatus').textContent = `ACTIVE LAYER // ${id} · ${d.bar}`;
+      document.getElementById('badge').textContent = d.badge;
+      document.getElementById('bgNum').textContent = id;
+      document.getElementById('title').textContent = d.title;
+      document.getElementById('desc').textContent = d.desc;
+      document.getElementById('rows').innerHTML = d.rows.map(([k, v]) => `<div class="cell"><span>${k}</span><strong>${v}</strong></div>`).join('');
+    }
+    tiers.forEach((el) => {
+      el.addEventListener('click', () => setTier(el.dataset.tier));
+      el.addEventListener('mouseenter', () => setTier(el.dataset.tier));
+    });
+    tabs.forEach((t) => t.addEventListener('click', () => setTier(t.dataset.tier)));
+  </script>
+</body>
+</html>

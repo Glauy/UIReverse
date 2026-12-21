@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · XIANYING 显影集 · 四道暗房工序等轴测叠栈与点阵品质卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F6F6F3;
+      --paper-elev: #FFFFFF;
+      --ink: #0B0D10;
+      --ink-muted: #4A4F57;
+      --ink-faint: #7A8089;
+      --crimson: #BE2026;
+      --hairline: rgba(11, 13, 16, 0.14);
+      --dot: rgba(11, 13, 16, 0.14);
+      --font-display: "Space Grotesk", "Noto Sans SC", -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --font-sans: "Inter", "Noto Sans SC", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--paper);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      padding: clamp(32px, 5vw, 64px) clamp(20px, 4vw, 48px);
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .cad-label { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.22em; color: var(--ink-muted); }
+    .cad-label::before { content: ""; width: 26px; height: 1px; background: rgba(11,13,16,0.3); }
+    h2 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 48px); font-weight: 500; font-style: normal; line-height: 1.12; margin-top: 10px; }
+    h2 span { color: var(--crimson); }
+
+    .bar {
+      margin-top: 30px; padding-top: 12px; border-top: 1px solid var(--hairline);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.18em; color: var(--ink-faint);
+    }
+    .bar-status { color: var(--crimson); display: inline-flex; align-items: center; gap: 8px; }
+    .bar-status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--crimson); }
+
+    .grid { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
+    .iso-svg { width: 100%; max-width: 600px; height: auto; display: block; margin: 0 auto; overflow: hidden; }
+    .iso-tier { cursor: pointer; }
+    .tier-top { fill: rgba(255,255,255,0.68); stroke: rgba(11,13,16,0.38); stroke-width: 1.1; transition: fill 0.22s ease, stroke 0.22s ease; }
+    .tier-side { fill: rgba(236,236,231,0.56); stroke: rgba(11,13,16,0.26); stroke-width: 1; transition: fill 0.22s ease; }
+    .iso-tier.active .tier-top { fill: rgba(190,32,38,0.14); stroke: var(--crimson); stroke-width: 1.6; }
+    .iso-tier.active .tier-side { fill: rgba(190,32,38,0.06); stroke: rgba(190,32,38,0.46); }
+    .callout { font-family: var(--font-mono); font-size: 11px; fill: var(--ink-faint); letter-spacing: 0.14em; }
+    .iso-tier.active .callout { fill: var(--ink); font-weight: 600; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab { padding: 6px 12px; border: 1px solid var(--hairline); background: rgba(255,255,255,0.78); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.12em; cursor: pointer; }
+    .tab.active { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+
+    .card {
+      position: relative; background-color: var(--paper-elev);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 16px 16px;
+      border: 1px solid var(--hairline); border-left: 3px solid var(--crimson); padding: clamp(22px, 3vw, 32px);
+    }
+    .c-badge { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.2em; color: var(--crimson); margin-bottom: 14px; }
+    .c-num { position: absolute; top: 20px; right: 24px; font-family: var(--font-display); font-size: 60px; font-weight: 500; color: rgba(11,13,16,0.08); line-height: 1; pointer-events: none; }
+    .card h3 { font-family: var(--font-display); font-size: 26px; font-weight: 500; font-style: normal; margin-bottom: 10px; }
+    .c-desc { font-size: 14.5px; color: var(--ink-muted); line-height: 1.64; margin-bottom: 20px; max-width: 36ch; }
+    .rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding-top: 16px; border-top: 1px solid var(--hairline); }
+    .cell span { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; color: var(--ink-faint); margin-bottom: 4px; }
+    .cell strong { font-family: var(--font-mono); font-size: 13px; font-weight: 600; }
+
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="cad-label">§ 04 · DARKROOM WORKFLOW</span>
+    <h2>一张耐看人像背后的<span>四道暗房工序</span></h2>
+    <div class="bar">
+      <span>PRINT ARCHITECTURE // FILM CRAFT · INTERACTIVE STACK</span>
+      <span class="bar-status" id="barStatus">ACTIVE LAYER // 01 · EXPOSURE</span>
+    </div>
+
+    <div class="grid">
+      <svg class="iso-svg" viewBox="0 0 600 440" fill="none">
+        <line x1="210" y1="22" x2="210" y2="418" stroke="rgba(11,13,16,0.12)" stroke-dasharray="3 6" />
+        <g class="iso-tier active" data-tier="01" tabindex="0">
+          <polygon class="tier-side" points="40,318 210,396 380,318 380,350 210,428 40,350" />
+          <polygon class="tier-top" points="210,240 380,318 210,396 40,318" />
+          <line x1="380" y1="318" x2="424" y2="318" stroke="rgba(190,32,38,0.55)" />
+          <text class="callout" x="432" y="322">01 EXPOSURE · 120MM</text>
+        </g>
+        <g class="iso-tier" data-tier="02" tabindex="0">
+          <polygon class="tier-side" points="66,244 210,310 354,244 354,274 210,340 66,274" />
+          <polygon class="tier-top" points="210,178 354,244 210,310 66,244" />
+          <line x1="354" y1="244" x2="424" y2="244" stroke="rgba(11,13,16,0.3)" />
+          <text class="callout" x="432" y="248">02 DEVELOP · C41/B&amp;W</text>
+        </g>
+        <g class="iso-tier" data-tier="03" tabindex="0">
+          <polygon class="tier-side" points="94,174 210,228 326,174 326,202 210,256 94,202" />
+          <polygon class="tier-top" points="210,120 326,174 210,228 94,174" />
+          <line x1="326" y1="174" x2="424" y2="174" stroke="rgba(11,13,16,0.3)" />
+          <text class="callout" x="432" y="178">03 RETOUCH · COLOR</text>
+        </g>
+        <g class="iso-tier" data-tier="04" tabindex="0">
+          <polygon class="tier-side" points="124,108 210,148 296,108 296,132 210,172 124,132" />
+          <polygon class="tier-top" points="210,68 296,108 210,148 124,108" />
+          <line x1="296" y1="108" x2="424" y2="108" stroke="rgba(11,13,16,0.3)" />
+          <text class="callout" x="432" y="112">04 MOUNTING · FRAME</text>
+        </g>
+      </svg>
+
+      <div>
+        <div class="tabs">
+          <button type="button" class="tab active" data-tier="01">01 采光实拍</button>
+          <button type="button" class="tab" data-tier="02">02 手工显影</button>
+          <button type="button" class="tab" data-tier="03">03 肌理微修</button>
+          <button type="button" class="tab" data-tier="04">04 装裱交付</button>
+        </div>
+        <div class="card">
+          <div class="c-badge" id="badge">• 01 · ACTIVE · MEDIUM FORMAT EXPOSURE</div>
+          <div class="c-num" id="bgNum">01</div>
+          <h3 id="title">120 中画幅自然天光实拍</h3>
+          <p class="c-desc" id="desc">哈苏 500C/M 配 Planar 80mm 镜头搭配北向窗光与大面积柔和反光板，不追赶摆拍模板，给被摄者充裕的呼吸与神态进入时间。</p>
+          <div class="rows" id="rows">
+            <div class="cell"><span>CAMERA</span><strong>HASSELBLAD 500C/M</strong></div>
+            <div class="cell"><span>FILM / RAW</span><strong>PORTRA 400 + 16-BIT</strong></div>
+            <div class="cell"><span>LIGHTING</span><strong>NATURAL + SOFT BANK</strong></div>
+            <div class="cell"><span>OWNERSHIP</span><strong>ALL NEGATIVES KEPT</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {
+      '01': { bar: 'EXPOSURE', badge: '• 01 · ACTIVE · MEDIUM FORMAT EXPOSURE', title: '120 中画幅自然天光实拍', desc: '哈苏 500C/M 配 Planar 80mm 镜头搭配北向窗光与大面积柔和反光板，不追赶摆拍模板，给被摄者充裕的呼吸与神态进入时间。', rows: [['CAMERA', 'HASSELBLAD 500C/M'], ['FILM / RAW', 'PORTRA 400 + 16-BIT'], ['LIGHTING', 'NATURAL + SOFT BANK'], ['OWNERSHIP', 'ALL NEGATIVES KEPT']] },
+      '02': { bar: 'DEVELOP', badge: '• 02 · ACTIVE · HAND FILM PROCESSING', title: '恒温小缸手冲与高分辨电分扫', desc: '每日更换新鲜配制 C41 / D76 药液避开交叉污染；风干后由哈苏 Flextight 虚拟滚筒扫描保留暗部颗粒与过渡。', rows: [['CHEMISTRY', 'SINGLE-SHOT FRESH'], ['SCANNER', 'FLEXTIGHT X5 16-BIT'], ['DUST CHECK', 'HAND SPOTTED ARCHIVE'], ['CONTACT', 'RED GREASE PROOF']] },
+      '03': { bar: 'RETOUCH', badge: '• 03 · ACTIVE · TEXTURE CURATION', title: '皮肤肌理保留与暗房灰阶校准', desc: '仅轻柔去除当周临时粉刺与飞散碎发，保留法令纹笑意与真实皮肤颗粒质感，避免塑料感柔光滤镜。', rows: [['DELTA-E', '< 0.8 EIZO CALIBRATED'], ['SMOOTHING', 'ZERO PLASTIC FILTER'], ['BLACK & WHITE', 'ZONE III–VIII BARYTA'], ['REVIEW', 'SIDE-BY-SIDE PROOFING']] },
+      '04': { bar: 'MOUNTING', badge: '• 04 · ACTIVE · ARCHIVAL FRAMING', title: '纯棉微喷装裱与木箱封存交付', desc: '采用哈内姆勒 310gsm 艺术棉纸输出并附白蜡木防紫外线玻璃装框；全部 120 负片装入无酸聚酯袋一并寄送。', rows: [['SUBSTRATE', '310GSM ACID-FREE RAG'], ['LONGEVITY', '120+ YEARS ARCHIVAL'], ['GLAZING', 'UV-99 MUSEUM GLASS'], ['DELIVERY', '10 DAYS HANDPACKED']] },
+    };
+    const tiers = Array.from(document.querySelectorAll('.iso-tier'));
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    function setTier(id) {
+      const d = DATA[id];
+      tiers.forEach((el) => el.classList.toggle('active', el.dataset.tier === id));
+      tabs.forEach((el) => el.classList.toggle('active', el.dataset.tier === id));
+      document.getElementById('barStatus').textContent = `ACTIVE LAYER // ${id} · ${d.bar}`;
+      document.getElementById('badge').textContent = d.badge;
+      document.getElementById('bgNum').textContent = id;
+      document.getElementById('title').textContent = d.title;
+      document.getElementById('desc').textContent = d.desc;
+      document.getElementById('rows').innerHTML = d.rows.map(([k, v]) => `<div class="cell"><span>${k}</span><strong>${v}</strong></div>`).join('');
+    }
+    tiers.forEach((el) => {
+      el.addEventListener('click', () => setTier(el.dataset.tier));
+      el.addEventListener('mouseenter', () => setTier(el.dataset.tier));
+    });
+    tabs.forEach((t) => t.addEventListener('click', () => setTier(t.dataset.tier)));
+  </script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · VOLTFRAME · 0.0-1.0 自由度标尺 × 1+3 非对称硬件矩阵</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F6F6F3;
+      --paper-elev: #FFFFFF;
+      --ink: #0B0D10;
+      --ink-muted: #4A4F57;
+      --ink-faint: #7A8089;
+      --crimson: #BE2026;
+      --cyan: #2B8AC6;
+      --sage: #238A58;
+      --hairline: rgba(11, 13, 16, 0.14);
+      --hairline-strong: rgba(11, 13, 16, 0.28);
+      --font-display: "Space Grotesk", "Noto Sans SC", -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --font-sans: "Inter", "Noto Sans SC", sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(11,13,16,0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      padding: clamp(32px, 5vw, 60px) clamp(20px, 4vw, 48px);
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .cad-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      color: var(--ink-muted);
+    }
+    .cad-label::before { content: ""; width: 24px; height: 1px; background: var(--hairline-strong); }
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3.8vw, 44px);
+      font-weight: 500;
+      font-style: normal;
+      line-height: 1.14;
+      margin-top: 10px;
+    }
+    h2 span { color: var(--crimson); }
+
+    /* Part A: 0.0 -> 1.0 Spectrum Ruler */
+    .spectrum-wrap { margin-top: 38px; position: relative; }
+    .detail-row { position: relative; height: 116px; margin-bottom: 8px; }
+    .detail-card {
+      position: absolute;
+      top: 0;
+      left: 34%;
+      transform: translateX(-50%);
+      width: min(300px, 82vw);
+      background: var(--paper-elev);
+      border: 1px solid var(--ink);
+      padding: 13px 15px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      transition: left 0.24s var(--ease);
+      z-index: 4;
+    }
+    .da-head { display: flex; justify-content: space-between; padding-bottom: 7px; margin-bottom: 7px; border-bottom: 1px solid var(--hairline); }
+    .da-head strong { color: var(--cyan); }
+    .da-list { list-style: none; display: flex; flex-direction: column; gap: 3px; }
+    .pin-line {
+      position: absolute;
+      left: 34%;
+      top: 94px;
+      height: 148px;
+      width: 1.5px;
+      background: var(--ink);
+      transition: left 0.24s var(--ease);
+      pointer-events: none;
+      z-index: 3;
+    }
+    .axes {
+      display: flex; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.18em; color: var(--ink-faint);
+      margin-bottom: 10px;
+    }
+    .bands {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--hairline); border-bottom: 1.5px solid var(--ink);
+      cursor: pointer;
+    }
+    .band { padding: 30px 14px; text-align: center; border-right: 1px dashed var(--hairline); transition: background 0.2s ease; }
+    .band:last-child { border-right: none; }
+    .band.active {
+      background: repeating-linear-gradient(-45deg, rgba(43,138,198,0.12), rgba(43,138,198,0.12) 6px, rgba(43,138,198,0.22) 6px, rgba(43,138,198,0.22) 8px);
+    }
+    .band h4 { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; margin-bottom: 6px; }
+    .band.active h4 { color: var(--cyan); }
+    .band p { font-size: 12px; color: var(--ink-muted); line-height: 1.45; }
+    .slider { width: 100%; margin-top: 12px; accent-color: var(--cyan); cursor: ew-resize; }
+
+    /* Part B: 1 + 3 Matrix */
+    .matrix-section { margin-top: 72px; padding-top: 48px; border-top: 1px solid var(--hairline); }
+    .prod-grid {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(28px, 4vw, 56px);
+      align-items: start;
+    }
+    .term-box {
+      background: var(--paper-elev);
+      border: 1px solid var(--hairline-strong);
+      padding: 20px;
+    }
+    .term-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--hairline);
+    }
+    .term-head .live { color: var(--sage); }
+    .term-code {
+      background: var(--paper); border: 1px solid var(--hairline);
+      padding: 12px; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.75;
+      margin-bottom: 16px;
+    }
+    .term-code .blue { color: var(--cyan); }
+    .bars { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .bar-fill { height: 6px; background: var(--ink); opacity: 0.72; transition: width 0.35s var(--ease); }
+    .term-foot { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; color: var(--crimson); }
+
+    .mod-list { display: flex; flex-direction: column; }
+    .mod-row {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--hairline);
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      cursor: pointer;
+    }
+    .mod-row.selected { border-bottom-color: var(--crimson); }
+    .mod-num { font-family: var(--font-display); font-size: 28px; color: rgba(11,13,16,0.22); }
+    .mod-row.selected .mod-num { color: var(--crimson); }
+    .mod-title { font-family: var(--font-display); font-size: 19px; font-weight: 500; margin-top: 4px; }
+    .mod-desc { font-size: 13px; color: var(--ink-muted); margin-top: 4px; }
+
+    @media (max-width: 880px) {
+      .bands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .prod-grid { grid-template-columns: 1fr; }
+      .detail-row { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="cad-label">§ 05 · SPECTRUM RULER</span>
+    <h2>我们在电力架构光谱上的<span>精准落点</span></h2>
+
+    <div class="spectrum-wrap">
+      <div class="detail-row">
+        <div class="detail-card" id="detailCard">
+          <div class="da-head">
+            <span id="daTitle">DETAIL A · VOLTFRAME</span>
+            <strong id="daPos">POS 0.34</strong>
+          </div>
+          <ul class="da-list" id="daList">
+            <li>• BUS PROTOCOL: OPEN CAN-FD 48V</li>
+            <li>• REPAIRABILITY: ZERO-GLUE MODULAR</li>
+            <li>• INTERCHANGE: TOOL-FREE LATCH</li>
+          </ul>
+        </div>
+        <div class="pin-line" id="pinLine"></div>
+      </div>
+
+      <div class="axes">
+        <span>← 硬件主权 · 100% 开放架构</span>
+        <span>黑盒封装便利性 · 100% 厂商锁定 →</span>
+      </div>
+
+      <div class="bands">
+        <div class="band" data-pos="0.12" data-i="0"><h4>裸电芯散拼</h4><p>需自行焊点片、调保护板</p></div>
+        <div class="band active" data-pos="0.34" data-i="1"><h4>VOLTFRAME 开放叠栈</h4><p>协议公开，开箱即堆叠且全件可换</p></div>
+        <div class="band" data-pos="0.62" data-i="2"><h4>传统移动电源</h4><p>接口完善但电芯焊死难修</p></div>
+        <div class="band" data-pos="0.88" data-i="3"><h4>云端锁区储能</h4><p>离线失能与高溢价官方备件</p></div>
+      </div>
+      <input type="range" class="slider" id="slider" min="0.06" max="0.94" step="0.01" value="0.34" />
+    </div>
+
+    <div class="matrix-section">
+      <span class="cad-label">§ 06 · 1 + 3 HARDWARE MATRIX</span>
+      <div class="prod-grid">
+        <div class="term-box">
+          <div class="term-head">
+            <span id="termName">FLAGSHIP · 01 · VF-CORE 2400</span>
+            <span class="live" id="termBadge">● OPEN CAN-FD ACTIVE</span>
+          </div>
+          <div class="term-code" id="termCode">
+            <div>bus_voltage: <span class="blue">48.20 V</span></div>
+            <div>eff_invert: <span class="blue">97.4 %</span></div>
+            <div>cell_delta: <span class="blue">0.004 V</span></div>
+          </div>
+          <div class="bars" id="bars">
+            <div class="bar-fill" style="width:92%"></div>
+            <div class="bar-fill" style="width:86%"></div>
+            <div class="bar-fill" style="width:96%"></div>
+            <div class="bar-fill" style="width:90%"></div>
+          </div>
+          <div class="term-foot" id="termFoot">97.4% EFFICIENCY · ZERO LOCK-IN</div>
+        </div>
+
+        <div class="mod-list">
+          <div class="mod-row selected" data-key="core">
+            <div>
+              <div class="mod-num">01</div>
+              <div class="mod-title">VF-CORE 双向微逆主控</div>
+              <div class="mod-desc">2400W 氮化镓逆变模块 · 8ms 零感切换</div>
+            </div>
+          </div>
+          <div class="mod-row" data-key="ebrick">
+            <div>
+              <div class="mod-num">02</div>
+              <div class="mod-title">E-BRICK 1280 电池砖</div>
+              <div class="mod-desc">1.28kWh 压铸铝壳固态电芯 · -25°C 自预热</div>
+            </div>
+          </div>
+          <div class="mod-row" data-key="msolar">
+            <div>
+              <div class="mod-num">03</div>
+              <div class="mod-title">M-SOLAR 1200 双路追踪</div>
+              <div class="mod-desc">双路 150V 耐压 MPPT 顶盖 · 98.6% 追踪</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ZONES = [
+      { t: 'DETAIL A · DIY BARE', b: ['• BUS: MANUAL COPPER BAR', '• REPAIR: FULL CUSTOM BUILD', '• RISK: ARC FLASH HAZARD'] },
+      { t: 'DETAIL A · VOLTFRAME', b: ['• BUS PROTOCOL: OPEN CAN-FD 48V', '• REPAIRABILITY: ZERO-GLUE MODULAR', '• INTERCHANGE: TOOL-FREE LATCH'] },
+      { t: 'DETAIL A · BOXED UNIT', b: ['• BUS: ENCRYPTED HANDSHAKE', '• REPAIR: SPOT-WELDED PACK', '• UPGRADE: OFFICIAL ONLY'] },
+      { t: 'DETAIL A · CLOUD LOCK', b: ['• BUS: WALLED CLOUD API', '• REPAIR: EPOXY POTTED BOX', '• ACCESS: ACCOUNT BOUND'] },
+    ];
+    const slider = document.getElementById('slider');
+    const bands = Array.from(document.querySelectorAll('.band'));
+    function setPos(v) {
+      const p = Math.max(0.06, Math.min(0.94, parseFloat(v)));
+      const i = p < 0.25 ? 0 : p < 0.5 ? 1 : p < 0.75 ? 2 : 3;
+      document.getElementById('detailCard').style.left = `${Math.max(18, Math.min(82, p * 100))}%`;
+      document.getElementById('pinLine').style.left = `${p * 100}%`;
+      document.getElementById('daPos').textContent = `POS ${p.toFixed(2)}`;
+      document.getElementById('daTitle').textContent = ZONES[i].t;
+      document.getElementById('daList').innerHTML = ZONES[i].b.map((x) => `<li>${x}</li>`).join('');
+      bands.forEach((b, bi) => b.classList.toggle('active', bi === i));
+    }
+    slider.addEventListener('input', (e) => setPos(e.target.value));
+    bands.forEach((b) => b.addEventListener('click', () => { slider.value = b.dataset.pos; setPos(b.dataset.pos); }));
+
+    const MODS = {
+      core: { name: 'FLAGSHIP · 01 · VF-CORE 2400', code: ['bus_voltage: <span class="blue">48.20 V</span>', 'eff_invert: <span class="blue">97.4 %</span>', 'cell_delta: <span class="blue">0.004 V</span>'], bars: [92, 86, 96, 90], foot: '97.4% EFFICIENCY · ZERO LOCK-IN' },
+      ebrick: { name: 'MODULE · 02 · E-BRICK 1280', code: ['pack_energy: <span class="blue">1,280 Wh</span>', 'cell_temp: <span class="blue">24.6 °C</span>', 'cycles_left: <span class="blue">4,492</span>'], bars: [98, 97, 98, 99], foot: 'IP65 DIE-CAST · HOT-SWAP BLIND BUS' },
+      msolar: { name: 'MODULE · 03 · M-SOLAR 1200', code: ['pv_array_v: <span class="blue">118.4 V</span>', 'mppt_power: <span class="blue">1,142 W</span>', 'track_eff: <span class="blue">98.6 %</span>'], bars: [84, 92, 88, 95], foot: 'DUAL TRACKER · ANY 3RD-PARTY PANEL' },
+    };
+    document.querySelectorAll('.mod-row').forEach((r) => {
+      r.addEventListener('click', () => {
+        document.querySelectorAll('.mod-row').forEach((x) => x.classList.remove('selected'));
+        r.classList.add('selected');
+        const m = MODS[r.dataset.key];
+        document.getElementById('termName').textContent = m.name;
+        document.getElementById('termCode').innerHTML = m.code.map((l) => `<div>${l}</div>`).join('');
+        document.getElementById('bars').innerHTML = m.bars.map((w) => `<div class="bar-fill" style="width:${w}%"></div>`).join('');
+        document.getElementById('termFoot').textContent = m.foot;
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · PORTAPU 泊铺 · 0.0-1.0 抽佣与锁死度光谱尺 × 1+3 模块月账单阵</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F6F6F3;
+      --paper-elev: #FFFFFF;
+      --ink: #0B0D10;
+      --ink-muted: #4A4F57;
+      --ink-faint: #777D86;
+      --crimson: #BE2026;
+      --cyan: #2B8AC6;
+      --sage: #1E824C;
+      --hairline: rgba(11, 13, 16, 0.14);
+      --hairline-strong: rgba(11, 13, 16, 0.28);
+      --font-display: "Space Grotesk", "Noto Sans SC", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(11,13,16,0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 48px);
+    }
+    .container { max-width: 1160px; margin: 0 auto; }
+    .kicker { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; color: var(--ink-muted); }
+    .kicker::before { content: ""; width: 24px; height: 1px; background: var(--hairline-strong); }
+    h2 { font-family: var(--font-display); font-size: clamp(26px, 3.8vw, 44px); font-weight: 500; font-style: normal; line-height: 1.12; margin-top: 10px; }
+    h2 span { color: var(--crimson); }
+
+    .spectrum-wrap { margin-top: 34px; position: relative; }
+    .detail-track { position: relative; height: 120px; margin-bottom: 8px; }
+    .detail-card {
+      position: absolute; top: 0; left: 34%; transform: translateX(-50%);
+      width: min(320px, 84vw); background: var(--paper-elev); border: 1px solid var(--ink);
+      padding: 13px 15px; font-family: var(--font-mono); font-size: 10.5px; transition: left 0.24s var(--ease); z-index: 4;
+    }
+    .da-head { display: flex; justify-content: space-between; padding-bottom: 6px; margin-bottom: 6px; border-bottom: 1px solid var(--hairline); }
+    .da-head strong { color: var(--cyan); }
+    .da-list { list-style: none; display: flex; flex-direction: column; gap: 3px; color: var(--ink-muted); }
+    .pin-line { position: absolute; left: 34%; top: 100px; height: 158px; width: 1.5px; background: var(--ink); transition: left 0.24s var(--ease); z-index: 3; }
+    .axes { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; color: var(--ink-faint); margin-bottom: 8px; }
+    .bands { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--hairline); border-bottom: 1.5px solid var(--ink); cursor: pointer; }
+    .band { padding: 26px 12px; text-align: center; border-right: 1px dashed var(--hairline); }
+    .band:last-child { border-right: none; }
+    .band.active { background: repeating-linear-gradient(-45deg, rgba(43,138,198,0.12), rgba(43,138,198,0.12) 6px, rgba(43,138,198,0.22) 6px, rgba(43,138,198,0.22) 8px); }
+    .band h4 { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; margin-bottom: 6px; }
+    .band.active h4 { color: var(--cyan); }
+    .band p { font-size: 12px; color: var(--ink-muted); line-height: 1.45; }
+    .slider { width: 100%; margin-top: 12px; accent-color: var(--cyan); cursor: ew-resize; }
+
+    .matrix { margin-top: 64px; padding-top: 44px; border-top: 1px solid var(--hairline); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(24px, 4vw, 52px); align-items: start; }
+    .ledger { background: var(--paper-elev); border: 1px solid var(--hairline-strong); padding: 18px; }
+    .l-head { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 11px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--hairline); }
+    .l-head .ok { color: var(--sage); }
+    .l-code { background: var(--paper); border: 1px solid var(--hairline); padding: 12px; font-family: var(--font-mono); font-size: 11.5px; line-height: 1.72; margin-bottom: 14px; }
+    .l-code .blue { color: var(--cyan); } .l-code .red { color: var(--crimson); }
+    .bars { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .bar { height: 5px; background: rgba(11,13,16,0.72); }
+    .l-foot { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; color: var(--crimson); }
+
+    .rows { display: flex; flex-direction: column; }
+    .row { padding: 18px 0; border-bottom: 1px solid var(--hairline); display: flex; justify-content: space-between; align-items: center; gap: 16px; cursor: pointer; }
+    .row.active { border-bottom-color: var(--crimson); }
+    .r-num { font-family: var(--font-display); font-size: 24px; color: rgba(11,13,16,0.24); }
+    .row.active .r-num { color: var(--crimson); }
+    .row h4 { font-family: var(--font-display); font-size: 19px; font-weight: 500; margin-top: 2px; }
+    .row p { font-size: 13px; color: var(--ink-muted); margin-top: 4px; }
+    .r-tag { font-family: var(--font-mono); font-size: 11px; color: var(--sage); white-space: nowrap; }
+
+    @media (max-width: 880px) {
+      .bands { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .matrix { grid-template-columns: 1fr; }
+      .detail-track, .pin-line { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="kicker">§ 05 · LOCK-IN &amp; BILLING BENCHMARK</span>
+    <h2>建站系统抽佣与<span>迁移自由度对比尺</span></h2>
+
+    <div class="spectrum-wrap">
+      <div class="detail-track">
+        <div class="detail-card" id="detailCard">
+          <div class="da-head"><span id="daTitle">DETAIL A · 泊铺 PORTAPU</span><strong id="daPos">POS 0.34</strong></div>
+          <ul class="da-list" id="daList">
+            <li>• 流水抽佣：0%（月度固定 SaaS 订阅）</li>
+            <li>• 收款到账：T+1 直连自有企业账户</li>
+            <li>• 迁出能力：100% 一键导出商品+订单+会员</li>
+          </ul>
+        </div>
+        <div class="pin-line" id="pinLine"></div>
+      </div>
+
+      <div class="axes"><span>← OPEN &amp; SELF-MANAGED</span><span>PROPRIETARY LOCK-IN →</span></div>
+      <div class="bands">
+        <div class="band" data-pos="12"><h4>纯开源自建</h4><p>零抽成但需专职研发运维，部署成本高。</p></div>
+        <div class="band active" data-pos="34"><h4>泊铺 PORTAPU</h4><p>开箱即用，0% 流水抽佣，全量随时导出。</p></div>
+        <div class="band" data-pos="65"><h4>抽佣型独立站</h4><p>2%–5% 流水抽成叠加高价插件年费。</p></div>
+        <div class="band" data-pos="88"><h4>封闭流量平台</h4><p>8%–18% 扣点，停费即锁死会员记录。</p></div>
+      </div>
+      <input type="range" class="slider" id="slider" min="5" max="95" value="34" aria-label="光谱位置滑块" />
+    </div>
+
+    <div class="matrix">
+      <div class="ledger">
+        <div class="l-head"><span id="lEndpoint">POST /v1/checkout/settle</span><span class="ok">0.0% CUT</span></div>
+        <div class="l-code" id="lCode">
+          <div>merchant: <span class="blue">liangwu_craft</span></div>
+          <div>channel: <span class="blue">web + miniapp + pos</span></div>
+          <div>gmv_settled: ¥142,800.00</div>
+          <div>platform_fee: <span class="red">¥0.00</span></div>
+        </div>
+        <div class="bars"><div class="bar" style="width:92%"></div><div class="bar" style="width:74%"></div><div class="bar" style="width:58%"></div></div>
+        <div class="l-foot">ZERO COMMISSION · EXPORTABLE ANYTIME</div>
+      </div>
+
+      <div class="rows">
+        <div class="row active" data-mod="01">
+          <div><span class="r-num">01</span><h4>核心商城与直连收银</h4><p>官网、小程序与对公直连结账台，不限 SKU 与 GMV</p></div>
+          <span class="r-tag">¥790/月起</span>
+        </div>
+        <div class="row" data-mod="02">
+          <div><span class="r-num">02</span><h4>快闪与门店平板 POS</h4><p>线下市集展厅扫码核销，无缝共用线上会员积分库</p></div>
+          <span class="r-tag">● LIVE</span>
+        </div>
+        <div class="row" data-mod="03">
+          <div><span class="r-num">03</span><h4>多仓路由与电子发票</h4><p>智能分仓打单与月度自动分渠道实收对账单</p></div>
+          <span class="r-tag">○ BETA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ZONES = [
+      { max: 25, i: 0, t: 'DETAIL A · 纯开源自建', l: ['• 流水抽佣：0%（需配全职运维）', '• 上线周期：4–8 周研发部署', '• 风险归属：扩容与安全补丁自理'] },
+      { max: 50, i: 1, t: 'DETAIL A · 泊铺 PORTAPU', l: ['• 流水抽佣：0%（月度固定 SaaS 订阅）', '• 收款到账：T+1 直连自有企业账户', '• 迁出能力：100% 一键导出商品+订单+会员'] },
+      { max: 75, i: 2, t: 'DETAIL A · 抽佣型独立站', l: ['• 流水抽佣：2%–5% 叠高额插件税', '• 迁出阻力：积分与规则难无损平移', '• 成本曲线：GMV 翻倍成本同步暴涨'] },
+      { max: 100, i: 3, t: 'DETAIL A · 封闭黑盒平台', l: ['• 综合扣点：8%–18% 佣金与投流费', '• 数据主权：脱敏号码无法带走复用', '• 断续风险：停续费即下线全店数据'] },
+    ];
+    const bands = Array.from(document.querySelectorAll('.band'));
+    const slider = document.getElementById('slider');
+    const setSpec = (val) => {
+      const n = Math.max(5, Math.min(95, Number(val)));
+      document.getElementById('detailCard').style.left = `${Math.max(18, Math.min(82, n))}%`;
+      document.getElementById('pinLine').style.left = `${n}%`;
+      document.getElementById('daPos').textContent = `POS ${(n/100).toFixed(2)}`;
+      const z = ZONES.find((x) => n <= x.max) || ZONES[3];
+      bands.forEach((b, idx) => b.classList.toggle('active', idx === z.i));
+      document.getElementById('daTitle').textContent = z.t;
+      document.getElementById('daList').innerHTML = z.l.map((x) => `<li>${x}</li>`).join('');
+    };
+    slider.addEventListener('input', (e) => setSpec(e.target.value));
+    bands.forEach((b) => b.addEventListener('click', () => { slider.value = b.getAttribute('data-pos'); setSpec(slider.value); }));
+
+    const MODS = {
+      '01': { ep: 'POST /v1/checkout/settle', code: '<div>merchant: <span class="blue">liangwu_craft</span></div><div>channel: <span class="blue">web + miniapp + pos</span></div><div>gmv_settled: ¥142,800.00</div><div>platform_fee: <span class="red">¥0.00</span></div>' },
+      '02': { ep: 'POST /v1/pos/sync-stock', code: '<div>store: <span class="blue">shanghai_anfu_popup</span></div><div>device: <span class="blue">ipad_web_pos_v2</span></div><div>synced_skus: 248 items (32ms)</div><div>commission: <span class="red">¥0.00</span></div>' },
+      '03': { ep: 'GET /v1/ledger/export-csv', code: '<div>warehouse: <span class="blue">hz_main + gz_south</span></div><div>invoices_issued: 1,420 e-pdf</div><div>export_format: <span class="blue">JSON + CSV OPEN</span></div><div>ransom_fee: <span class="red">¥0.00</span></div>' },
+    };
+    const rows = Array.from(document.querySelectorAll('.row'));
+    rows.forEach((r) => r.addEventListener('click', () => {
+      rows.forEach((x) => x.classList.remove('active')); r.classList.add('active');
+      const m = MODS[r.getAttribute('data-mod')];
+      document.getElementById('lEndpoint').textContent = m.ep;
+      document.getElementById('lCode').innerHTML = m.code;
+    }));
+  </script>
+</body>
+</html>

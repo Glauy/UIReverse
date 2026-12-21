@@ -1,0 +1,45 @@
+/* GONGDU · 工度 — Renovation Blueprint Audit & Fixed-Price Execution System */
+:root {
+  /* Architectural Plaster & Blueprint Polarity */
+  --paper: #F5F2EB;
+  --paper-elevated: #FBFAF6;
+  --paper-inset: #EAE5DA;
+  --charcoal-band: #1C1C19;
+  --charcoal-surface: #252521;
+
+  /* Fine Drafting Grid Lines */
+  --grid-minor: rgba(30, 30, 27, 0.042);
+  --grid-major: rgba(30, 30, 27, 0.088);
+
+  /* Ink Hierarchy */
+  --ink: #1E1E1B;
+  --ink-soft: #4A4842;
+  --ink-muted: #706D65;
+  --ink-inverse: #F5F2EB;
+  --ink-inverse-soft: rgba(245, 242, 235, 0.72);
+  --ink-inverse-muted: rgba(245, 242, 235, 0.52);
+
+  /* Structural Rules */
+  --rule: rgba(30, 30, 27, 0.16);
+  --rule-strong: rgba(30, 30, 27, 0.42);
+  --rule-dark: rgba(245, 242, 235, 0.16);
+
+  /* Semantic CAD Layer Accents */
+  --redline: #E0462B;
+  --redline-hover: #C83B22;
+  --redline-soft: rgba(224, 70, 43, 0.11);
+  --verified: #2C5E48;
+  --verified-soft: rgba(44, 94, 72, 0.11);
+  --cad-slate: #3C5062;
+  --cad-slate-soft: rgba(60, 80, 98, 0.11);
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Spatial Rhythm */
+  --container-max: 1360px;
+  --pad-x: clamp(20px, 4vw, 52px);
+  --ease-draft: cubic-bezier(0.22, 1, 0.36, 1);
+}

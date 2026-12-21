@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XIANYING 显影集 — 中画幅银盐人像照相馆与档案级暗房精放工坊</title>
+  <meta name="description" content="120 中画幅胶片与无压缩双机位人像拍摄，手工暗房灰阶校色，原始底片与选片权全归本人。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- S0: Corner Floating Chrome + Right-Rail Orbital Aperture Nav -->
+  <header class="xy-top-shell" aria-label="Primary controls">
+    <a href="#top" class="xy-brand-pill" aria-label="显影集 XIANYING 首页">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" stroke="#0B0D10" stroke-width="1.5" />
+        <circle cx="12" cy="12" r="4.2" stroke="#BE2026" stroke-width="1.5" />
+        <circle cx="17.5" cy="7.5" r="1.4" fill="#2B8AC6" />
+      </svg>
+      <span>XIANYING · 显影集</span>
+    </a>
+
+    <div class="xy-right-controls">
+      <button type="button" class="xy-lang-btn" id="langToggle" aria-label="切换中英文">EN / 中</button>
+      <button type="button" class="xy-dial-toggle" id="dialToggle" aria-expanded="false" aria-controls="apertureNav" aria-label="展开照相馆目录">
+        <span class="ico-bars" aria-hidden="true"><span></span><span></span></span>
+        <span class="ico-close" aria-hidden="true">✕</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="aperture-veil" id="apertureVeil" aria-hidden="true"></div>
+  <nav class="aperture-anchor" id="apertureNav" aria-label="Section Aperture Navigation">
+    <svg class="aperture-dial-svg" viewBox="0 0 440 440" fill="none" aria-hidden="true">
+      <g class="aperture-rotator" id="apertureRotator">
+        <circle cx="220" cy="220" r="206" stroke="rgba(11,13,16,0.12)" stroke-width="1" stroke-dasharray="3 7" />
+        <circle cx="220" cy="220" r="176" stroke="rgba(190,32,38,0.28)" stroke-width="1.2" stroke-dasharray="34 18 6 18" />
+        <circle cx="220" cy="220" r="138" stroke="rgba(11,13,16,0.18)" stroke-width="1" />
+        <circle cx="220" cy="220" r="98" stroke="rgba(43,138,198,0.34)" stroke-width="1" stroke-dasharray="4 6" />
+        <line x1="220" y1="28" x2="220" y2="56" stroke="#BE2026" stroke-width="1.8" />
+        <line x1="28" y1="220" x2="56" y2="220" stroke="#2B8AC6" stroke-width="1.8" />
+        <line x1="220" y1="384" x2="220" y2="412" stroke="rgba(11,13,16,0.35)" stroke-width="1.4" />
+        <line x1="384" y1="220" x2="412" y2="220" stroke="rgba(11,13,16,0.35)" stroke-width="1.4" />
+      </g>
+      <circle cx="220" cy="220" r="62" stroke="rgba(11,13,16,0.15)" stroke-width="1" />
+      <circle cx="54" cy="220" r="4.5" fill="#2B8AC6" />
+    </svg>
+
+    <div class="aperture-links">
+      <button type="button" class="aperture-item active" data-sec="top" data-angle="0">
+        <span class="ri-tag">§ 01 · STUDIO</span>
+        <span class="ri-title" data-i18n="nav_top">影室总览</span>
+      </button>
+      <button type="button" class="aperture-item" data-sec="manifesto" data-angle="-24">
+        <span class="ri-tag">§ 02 · MANIFESTO</span>
+        <span class="ri-title" data-i18n="nav_manifesto">真实人像宣言</span>
+      </button>
+      <button type="button" class="aperture-item" data-sec="principles" data-angle="-48">
+        <span class="ri-tag">§ 03 · PAPERS</span>
+        <span class="ri-title" data-i18n="nav_principles">四款纸基介质</span>
+      </button>
+      <button type="button" class="aperture-item" data-sec="stack" data-angle="-72">
+        <span class="ri-tag">§ 04 · CRAFT</span>
+        <span class="ri-title" data-i18n="nav_stack">四道成像工艺</span>
+      </button>
+      <button type="button" class="aperture-item" data-sec="spectrum" data-angle="-96">
+        <span class="ri-tag">§ 05 · RETOUCH</span>
+        <span class="ri-title" data-i18n="nav_spectrum">修图克制标尺</span>
+      </button>
+      <button type="button" class="aperture-item" data-sec="sessions" data-angle="-120">
+        <span class="ri-tag">§ 06 · SESSIONS</span>
+        <span class="ri-title" data-i18n="nav_sessions">拍摄套系价目</span>
+      </button>
+      <button type="button" class="aperture-item" data-sec="booking" data-angle="-144">
+        <span class="ri-tag">§ 07 · BOOKING</span>
+        <span class="ri-title" data-i18n="nav_booking">预约到店档期</span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- S1: Optical Aperture Scale Hero -->
+    <section class="hero-sec" aria-labelledby="heroTitle">
+      <span class="corner-bracket cb-tl" aria-hidden="true"></span>
+      <span class="corner-bracket cb-tr" aria-hidden="true"></span>
+      <span class="corner-bracket cb-bl" aria-hidden="true"></span>
+      <span class="corner-bracket cb-br" aria-hidden="true"></span>
+
+      <div class="side-axis left" data-i18n="hero_axis_l">f/1.4 · 120MM FILM</div>
+      <div class="side-axis right" data-i18n="hero_axis_r">RAW · YOURS</div>
+
+      <div class="hero-dial-bg" aria-hidden="true">
+        <div class="hero-dial-glow"></div>
+        <svg class="hero-dial-svg" viewBox="0 0 700 700" fill="none">
+          <circle cx="350" cy="350" r="326" stroke="rgba(11,13,16,0.11)" stroke-width="1" stroke-dasharray="3 8" />
+          <circle cx="350" cy="350" r="286" stroke="rgba(43,138,198,0.22)" stroke-width="1" />
+          <circle cx="350" cy="350" r="236" stroke="rgba(11,13,16,0.15)" stroke-width="1" stroke-dasharray="28 16" />
+          <circle cx="350" cy="350" r="184" stroke="rgba(190,32,38,0.22)" stroke-width="1.1" />
+          <circle cx="350" cy="350" r="126" stroke="rgba(11,13,16,0.12)" stroke-width="1" stroke-dasharray="2 6" />
+          <line x1="350" y1="8" x2="350" y2="54" stroke="#BE2026" stroke-width="1.4" />
+          <line x1="350" y1="646" x2="350" y2="692" stroke="rgba(11,13,16,0.3)" stroke-width="1.2" />
+          <line x1="8" y1="350" x2="54" y2="350" stroke="#2B8AC6" stroke-width="1.4" />
+          <line x1="646" y1="350" x2="692" y2="350" stroke="rgba(11,13,16,0.3)" stroke-width="1.2" />
+          <circle cx="350" cy="64" r="3.5" fill="#BE2026" />
+          <circle cx="64" cy="350" r="3.5" fill="#2B8AC6" />
+        </svg>
+
+        <svg class="hero-watermark-emblem" viewBox="0 0 320 320" fill="none">
+          <rect x="44" y="54" width="232" height="212" stroke="#0B0D10" stroke-width="2" />
+          <circle cx="160" cy="160" r="56" stroke="#BE2026" stroke-width="2" />
+          <circle cx="240" cy="88" r="14" stroke="#2B8AC6" stroke-width="2" />
+        </svg>
+      </div>
+
+      <div class="hero-center">
+        <div class="hero-top-tick" data-i18n="hero_tick">PORTRAIT STUDIO · SILVER LAB · XIANYING</div>
+        <h1 class="hero-h1" id="heroTitle" data-i18n-html="hero_h1">
+          值得挂上墙的肖像档案。<br />
+          <span class="em-lock">告别流水线磨皮失真</span>
+        </h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          专为创作者、家庭纪念与个人档案打造的 120 中画幅照相馆与暗房工坊。保留真实肌肤肌理与眼神神采，全套未裁切底片与选片权全归本人。
+        </p>
+        <button type="button" class="btn-chamfer" data-open-modal="booking" data-i18n="hero_cta">
+          预约到店拍摄档期 →
+        </button>
+        <div class="hero-meta-foot" data-i18n="hero_foot">PORTRA 400 · PLANAR 80MM · ARCHIVAL RAG</div>
+      </div>
+    </section>
+
+    <!-- S2: Vertical Spine Split Alternating Manifesto -->
+    <section class="manifesto-sec" id="manifesto">
+      <div class="container">
+        <span class="cad-label" data-i18n="s2_label">§ 02 · MANIFESTO</span>
+        <h2 class="display-h2" data-i18n-html="s2_h2">耐看的人像，从<span class="crimson">拒绝塑料滤镜</span>开始</h2>
+
+        <div class="manifesto-spine">
+          <div class="m-row">
+            <div class="m-claim">
+              <span class="cad-label" data-i18n="m1_tag">I · 现状</span>
+              <h3 data-i18n="m1_title">我们每年拍下几万张照片，却很难挑出一张敢放大装框摆在书桌前。</h3>
+            </div>
+            <div class="m-note">
+              <span>// 01 FACT</span>
+              <p data-i18n="m1_desc">连锁照相馆追求十分钟出片的工业化流水线，同质化的影棚平光和自动美颜抹去了人的神情温度。</p>
+            </div>
+          </div>
+
+          <div class="m-row flip">
+            <div class="m-note">
+              <span>// 02 PROBLEM</span>
+              <p data-i18n="m2_desc">底片按张加价买断、重度液化磨掉真实骨相，过时网红色调一年后就显过气。</p>
+            </div>
+            <div class="m-claim">
+              <span class="cad-label" data-i18n="m2_tag">II · 症结</span>
+              <h3 data-i18n="m2_title">千人一面的修图模板、网红色调与加价赎回底片的隐性消费。</h3>
+            </div>
+          </div>
+
+          <div class="m-row">
+            <div class="m-claim">
+              <span class="cad-label" data-i18n="m3_tag">III · 解法</span>
+              <h3 data-i18n="m3_title">单灯方向塑造 × 手工暗房灰阶校色 × 全部底片随箱交付。</h3>
+            </div>
+            <div class="m-note">
+              <span>// 03 SOLUTION</span>
+              <p data-i18n="m3_desc">在北向自然天光与古典大型散射柔光间安静沟通；每套成片均附红蜡标片小样与 310gsm 棉纸装裱版画。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="cad-subpath">DARKROOM LOG // LOT_042 → PORTRAIT ARCHIVE</div>
+      </div>
+    </section>
+
+    <!-- S3: 2x2 Offset Pastel Archival Paper Swatches -->
+    <section class="principles-sec" id="principles">
+      <div class="container">
+        <span class="cad-label" data-i18n="s3_label">§ 03 · PAPERS</span>
+        <h2 class="display-h2" data-i18n-html="s3_h2">支撑整套印像的<span class="bronze">四款典藏纸基</span></h2>
+        <p class="principles-sub" data-i18n="s3_sub">屏幕发光会失真，唯有落在纯棉纤维与银盐乳剂里的明暗层次能陪人走过几十年。</p>
+
+        <div class="sq-grid">
+          <div class="sq-wrap">
+            <div class="sq-outline" aria-hidden="true"></div>
+            <div class="sq-tile sq-blue">
+              <div class="sq-num">01</div>
+              <h3 data-i18n="p1_title">310gsm 纯棉美术纸</h3>
+              <p data-i18n="p1_desc">哈内姆勒无酸全棉哑光纸基，暗部沉稳无反光，百年存放不泛黄脆裂。</p>
+            </div>
+          </div>
+
+          <div class="sq-wrap offset">
+            <div class="sq-outline" aria-hidden="true"></div>
+            <div class="sq-tile sq-stone">
+              <div class="sq-num">02</div>
+              <h3 data-i18n="p2_title">120 中画幅银盐底片</h3>
+              <p data-i18n="p2_desc">Kodak Portra 400 与 Ilford HP5 6×6 画幅负片冲洗完封袋交由本人永久收藏。</p>
+            </div>
+          </div>
+
+          <div class="sq-wrap">
+            <div class="sq-outline" aria-hidden="true"></div>
+            <div class="sq-tile sq-rose">
+              <div class="sq-num">03</div>
+              <h3 data-i18n="p3_title">暖调钡地纤维相纸</h3>
+              <p data-i18n="p3_desc">手工暗房放大的经典黑白质感纸基，高光略带温润象牙白、肤色衔接自然。</p>
+            </div>
+          </div>
+
+          <div class="sq-wrap offset">
+            <div class="sq-outline" aria-hidden="true"></div>
+            <div class="sq-tile sq-sage">
+              <div class="sq-num">04</div>
+              <h3 data-i18n="p4_title">博物馆无酸装裱盒</h3>
+              <p data-i18n="p4_desc">原木实框配抗紫外线低反光玻璃及无酸卡纸槽窗，开箱即可安心上墙挂放。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: Interactive 4-Layer Optical & Darkroom Craft Stack -->
+    <section class="stack-sec" id="stack">
+      <div class="container">
+        <span class="cad-label" data-i18n="s4_label">§ 04 · CRAFT STACK</span>
+        <h2 class="display-h2" data-i18n-html="s4_h2">一张耐看人像背后的<span class="crimson">四道暗房工序</span></h2>
+
+        <div class="stack-bar">
+          <span>PRINT ARCHITECTURE // FILM WORKFLOW · INTERACTIVE ELEVATION</span>
+          <span class="stack-bar-status" id="stackBarStatus">ACTIVE LAYER // 01 · EXPOSURE</span>
+        </div>
+
+        <div class="stack-grid">
+          <div class="iso-stage">
+            <svg class="iso-svg" viewBox="0 0 600 440" fill="none" role="img" aria-label="4 道人像摄影与暗房精放工艺堆叠图">
+              <line x1="210" y1="22" x2="210" y2="418" stroke="rgba(11,13,16,0.12)" stroke-dasharray="3 6" />
+
+              <g class="iso-tier active" data-tier="01" tabindex="0">
+                <polygon class="tier-side" points="40,318 210,396 380,318 380,350 210,428 40,350" />
+                <polygon class="tier-top" points="210,240 380,318 210,396 40,318" />
+                <line x1="380" y1="318" x2="424" y2="318" stroke="rgba(190,32,38,0.55)" />
+                <text class="iso-callout" x="432" y="322">01 EXPOSURE · 120MM</text>
+              </g>
+
+              <g class="iso-tier" data-tier="02" tabindex="0">
+                <polygon class="tier-side" points="66,244 210,310 354,244 354,274 210,340 66,274" />
+                <polygon class="tier-top" points="210,178 354,244 210,310 66,244" />
+                <line x1="354" y1="244" x2="424" y2="244" stroke="rgba(11,13,16,0.3)" />
+                <text class="iso-callout" x="432" y="248">02 DEVELOP · C41/B&amp;W</text>
+              </g>
+
+              <g class="iso-tier" data-tier="03" tabindex="0">
+                <polygon class="tier-side" points="94,174 210,228 326,174 326,202 210,256 94,202" />
+                <polygon class="tier-top" points="210,120 326,174 210,228 94,174" />
+                <line x1="326" y1="174" x2="424" y2="174" stroke="rgba(11,13,16,0.3)" />
+                <text class="iso-callout" x="432" y="178">03 RETOUCH · COLOR</text>
+              </g>
+
+              <g class="iso-tier" data-tier="04" tabindex="0">
+                <polygon class="tier-side" points="124,108 210,148 296,108 296,132 210,172 124,132" />
+                <polygon class="tier-top" points="210,68 296,108 210,148 124,108" />
+                <line x1="296" y1="108" x2="424" y2="108" stroke="rgba(11,13,16,0.3)" />
+                <text class="iso-callout" x="432" y="112">04 MOUNTING · FRAME</text>
+              </g>
+            </svg>
+          </div>
+
+          <div>
+            <div class="layer-tabs-mobile" id="layerTabs">
+              <button type="button" class="layer-tab active" data-tier="01">01 采光实拍</button>
+              <button type="button" class="layer-tab" data-tier="02">02 手工显影</button>
+              <button type="button" class="layer-tab" data-tier="03">03 肌理微修</button>
+              <button type="button" class="layer-tab" data-tier="04">04 装裱交付</button>
+            </div>
+
+            <div class="spec-blueprint-card">
+              <div class="sbc-top">
+                <span id="sbcBadge">• 01 · ACTIVE · MEDIUM FORMAT EXPOSURE</span>
+              </div>
+              <div class="sbc-bgnum" id="sbcBgNum">01</div>
+              <h3 class="sbc-title" id="sbcTitle">120 中画幅自然天光实拍</h3>
+              <p class="sbc-desc" id="sbcDesc">
+                哈苏 500C/M 配 Planar 80mm 镜头搭配北向窗光与大面积柔和反光板，不追赶摆拍模板，给被摄者充裕的呼吸与神态进入时间。
+              </p>
+              <div class="sbc-rows" id="sbcRows">
+                <div class="sbc-cell"><span>CAMERA</span><strong>HASSELBLAD 500C/M</strong></div>
+                <div class="sbc-cell"><span>FILM / RAW</span><strong>PORTRA 400 + 16-BIT</strong></div>
+                <div class="sbc-cell"><span>LIGHTING</span><strong>NATURAL + SOFT BANK</strong></div>
+                <div class="sbc-cell"><span>OWNERSHIP</span><strong>ALL NEGATIVES KEPT</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: Scrubbable 0.0 -> 1.0 Retouching Authenticity Ruler -->
+    <section class="spectrum-sec" id="spectrum">
+      <div class="container">
+        <span class="cad-label" data-i18n="s5_label">§ 05 · RETOUCH SCALE</span>
+        <h2 class="display-h2" data-i18n-html="s5_h2">我们在修图克制光谱上的<span class="crimson">审美落点</span></h2>
+
+        <div class="spectrum-wrap">
+          <div class="detail-a-row">
+            <div class="detail-a-card" id="detailACard">
+              <div class="da-head">
+                <span id="daTitle">DETAIL A · 显影集标准</span>
+                <strong id="daRatio">POS 0.34</strong>
+              </div>
+              <ul class="da-list" id="daList">
+                <li>• 皮肤处理: 仅去临时痘印，保留毛孔纹路</li>
+                <li>• 色调基准: 胶片感自然高光滚落 (ΔE&lt;0.8)</li>
+                <li>• 成片移交: 精修成图 + 全套原始底片/DNG</li>
+              </ul>
+            </div>
+            <div class="da-pin-line" id="daPinLine" aria-hidden="true"></div>
+          </div>
+
+          <div class="spec-top-axes">
+            <span data-i18n="spec_axis_l">← UNPROCESSED · 100% 原始直出</span>
+            <span data-i18n="spec_axis_r">HEAVY FILTER · 100% 商业重修 →</span>
+          </div>
+
+          <div class="spec-bands">
+            <div class="spec-band" data-pos="0.12" data-band="0">
+              <h4 data-i18n="b0_t">完全零修生图直出</h4>
+              <p data-i18n="b0_d">保留全部瑕疵与杂物，影调偏生硬</p>
+            </div>
+            <div class="spec-band active" data-pos="0.34" data-band="1">
+              <h4 data-i18n="b1_t">XIANYING 肌理精校</h4>
+              <p data-i18n="b1_d">理顺光影色温，留住人像骨骼与毛孔神韵</p>
+            </div>
+            <div class="spec-band" data-pos="0.62" data-band="2">
+              <h4 data-i18n="b2_t">传统影楼磨皮模板</h4>
+              <p data-i18n="b2_d">统一瘦脸提亮与高饱和网红色调滤镜</p>
+            </div>
+            <div class="spec-band" data-pos="0.88" data-band="3">
+              <h4 data-i18n="b3_t">AI 换脸一键精修</h4>
+              <p data-i18n="b3_d">失真塑料质感，多年后连本人都难认出</p>
+            </div>
+          </div>
+
+          <input
+            type="range"
+            class="spec-slider-input"
+            id="spectrumSlider"
+            min="0.06"
+            max="0.94"
+            step="0.01"
+            value="0.34"
+            aria-label="在 0.0 到 1.0 修图真实度标尺上移动定位"
+          />
+          <div class="spec-scale-foot">
+            <span>0.0</span>
+            <span>0.25</span>
+            <span>0.50 · STUDIO LINE</span>
+            <span>0.75</span>
+            <span>1.0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: 1 + 3 Asymmetric Studio Packages Matrix -->
+    <section class="products-sec" id="sessions">
+      <div class="container">
+        <span class="cad-label" data-i18n="s6_label">§ 06 · SESSIONS</span>
+        <h2 class="display-h2" data-i18n-html="s6_h2">公开透明的<span class="crimson">拍摄套系与印像目录</span></h2>
+
+        <div class="prod-grid">
+          <!-- Left: Flagship Proof Card & Booking Workflow -->
+          <div>
+            <div class="flagship-header">
+              <span>SIGNATURE · 01 · 半日单人肖像档案</span>
+              <span class="status-dot" data-i18n="flag_status">本周余 4 档可约 · 明码一口价</span>
+            </div>
+
+            <div class="flagship-split">
+              <div class="crosshair-box">
+                <span class="ch-mark ch-tl" aria-hidden="true">+</span>
+                <span class="ch-mark ch-tr" aria-hidden="true">+</span>
+                <span class="ch-mark ch-bl" aria-hidden="true">+</span>
+                <span class="ch-mark ch-br" aria-hidden="true">+</span>
+
+                <div class="proof-card">
+                  <img
+                    class="proof-photo"
+                    src="/src/assets/images/xianying_darkroom_table_still_1797852517789.jpg"
+                    alt="显影集纯棉艺术微喷实拍样张与红蜡标记笔"
+                    referrerpolicy="no-referrer"
+                    onerror="this.style.display='none'"
+                  />
+                  <div class="tc-top">
+                    <span>PROOF // SESSION_01</span>
+                    <span>¥1,480</span>
+                  </div>
+                  <div class="tc-code">
+                    <div>skin_deltaE: <span class="c-blue">0.62 CIE</span></div>
+                    <div>paper_grade: <span class="c-blue">310gsm RAG</span></div>
+                    <div>negatives: <span class="c-blue">2 ROLLS 120 + ALL RAW</span></div>
+                  </div>
+                  <div class="tc-bars-head" data-i18n="tc_bars_lbl">暗房灰阶校色密度带 · STEP WEDGE</div>
+                  <div class="tc-bars">
+                    <div class="tc-bar" style="width:94%"></div>
+                    <div class="tc-bar" style="width:82%"></div>
+                    <div class="tc-bar" style="width:68%"></div>
+                    <div class="tc-bar" style="width:46%"></div>
+                  </div>
+                  <div class="tc-foot">ZERO EXTRA CHARGE FOR EXTRA ORIGINALS</div>
+                </div>
+              </div>
+
+              <div class="flag-info">
+                <h3 data-i18n="flag_title">经典单人肖像与双机档案</h3>
+                <p data-i18n="flag_desc">
+                  包含两小时静谧摄影棚实拍（2 卷 120 胶片与全画幅数码双机记录）、12 张手工精细校色成片、红蜡标记看样页及 2 张 8×10 寸装裱版画。
+                </p>
+                <ul class="flag-bullets">
+                  <li>
+                    <strong data-i18n="fb1_t">无隐形选片加价</strong>
+                    <span data-i18n="fb1_d">全部原底图档与胶片负片封袋完整交付本人</span>
+                  </li>
+                  <li>
+                    <strong data-i18n="fb2_t">含极简素颜理容沟通</strong>
+                    <span data-i18n="fb2_d">开拍前 30 分钟着装搭配与光线氛围试拍定调</span>
+                  </li>
+                  <li>
+                    <strong data-i18n="fb3_t">终身档案号云端备存</strong>
+                    <span data-i18n="fb3_d">日后如需加印更大尺寸版画可随时调档输出</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="flow-strip">
+              <div class="cad-label" data-i18n="flow_lbl">STUDIO FLOW · 四步到店体验</div>
+              <div class="flow-grid">
+                <div class="flow-cell">
+                  <span>01</span>
+                  <strong data-i18n="fl1_t">试光定调</strong>
+                  <small>TEST POLAROID</small>
+                </div>
+                <div class="flow-cell">
+                  <span>02</span>
+                  <strong data-i18n="fl2_t">双机实拍</strong>
+                  <small>120 + DIGITAL</small>
+                </div>
+                <div class="flow-cell">
+                  <span>03</span>
+                  <strong data-i18n="fl3_t">红笔圈片</strong>
+                  <small>GREASE PENCIL</small>
+                </div>
+                <div class="flow-cell">
+                  <span>04</span>
+                  <strong data-i18n="fl4_t">装裱木箱</strong>
+                  <small>ARCHIVAL BOX</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="kpi-foot">
+              <div>
+                <div class="kpi-big">100%</div>
+              </div>
+              <div class="kpi-cap" data-i18n-html="kpi_cap">
+                ORIGINAL NEGATIVES &amp; RAW FILES<br />HANDED BACK WITHOUT PER-PHOTO RANSOM
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Stacked 02 -> 04 Packages -->
+          <div>
+            <div class="index-head" data-i18n="idx_head">INDEX · 02 → 04 延伸拍摄与印像服务</div>
+            <div class="mod-list">
+              <div class="mod-row" data-pkg="family">
+                <div>
+                  <div class="mod-top">
+                    <span class="mod-num">02</span>
+                    <span class="mod-badge live">¥ 2,480</span>
+                  </div>
+                  <h4 class="mod-title">伴侣与家庭周年纪</h4>
+                  <p class="mod-desc" data-i18n="m02_desc">2.5 小时居家或自然光影棚纪实拍摄，附 18 张精校及无酸装裱组框。</p>
+                  <button type="button" class="mod-spec-link" data-open-pkg="family" data-i18n="view_spec">查看套系详情</button>
+                </div>
+                <div class="mod-thumb">
+                  <svg viewBox="0 0 92 72" fill="none" aria-hidden="true">
+                    <rect x="14" y="14" width="28" height="44" stroke="#0B0D10" stroke-width="1.4" />
+                    <rect x="50" y="14" width="28" height="44" stroke="#BE2026" stroke-width="1.4" />
+                    <circle cx="28" cy="30" r="5" stroke="rgba(11,13,16,0.4)" />
+                    <circle cx="64" cy="30" r="5" stroke="rgba(190,32,38,0.6)" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="mod-row" data-pkg="darkroom">
+                <div>
+                  <div class="mod-top">
+                    <span class="mod-num">03</span>
+                    <span class="mod-badge dev">¥ 1,280</span>
+                  </div>
+                  <h4 class="mod-title">120 银盐暗房手工精放</h4>
+                  <p class="mod-desc" data-i18n="m03_desc">承接自带黑白/彩色负片精洗精扫与 16 寸钡地银盐纯手工放大装裱。</p>
+                  <button type="button" class="mod-spec-link" data-open-pkg="darkroom" data-i18n="view_spec">查看套系详情</button>
+                </div>
+                <div class="mod-thumb">
+                  <svg viewBox="0 0 92 72" fill="none" aria-hidden="true">
+                    <rect x="16" y="12" width="60" height="48" stroke="#0B0D10" stroke-width="1.4" />
+                    <rect x="24" y="20" width="44" height="32" stroke="rgba(11,13,16,0.28)" />
+                    <circle cx="68" cy="54" r="5" stroke="#2B8AC6" stroke-width="1.5" />
+                  </svg>
+                </div>
+              </div>
+
+              <div class="mod-row" data-pkg="portfolio">
+                <div>
+                  <div class="mod-top">
+                    <span class="mod-num">04</span>
+                    <span class="mod-badge dev">¥ 3,200</span>
+                  </div>
+                  <h4 class="mod-title">创作者年度视觉档案</h4>
+                  <p class="mod-desc" data-i18n="m04_desc">为作家、设计师、音乐人与主理人定制跨季度肖像与工作室现场纪录册。</p>
+                  <button type="button" class="mod-spec-link" data-open-pkg="portfolio" data-i18n="view_spec">查看套系详情</button>
+                </div>
+                <div class="mod-thumb">
+                  <svg viewBox="0 0 92 72" fill="none" aria-hidden="true">
+                    <rect x="18" y="16" width="48" height="40" stroke="#0B0D10" stroke-width="1.4" />
+                    <line x1="26" y1="28" x2="58" y2="28" stroke="#BE2026" stroke-width="1.4" />
+                    <line x1="26" y1="38" x2="50" y2="38" stroke="rgba(11,13,16,0.35)" />
+                    <circle cx="72" cy="22" r="4" stroke="#2B8AC6" stroke-width="1.4" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: Closing Statement & Studio Footer -->
+    <section class="closing-sec" id="booking">
+      <div class="container">
+        <span class="cad-label" data-i18n="s7_label">§ 07 · BOOKING</span>
+        <h2 class="closing-h2" data-i18n="s7_h2">每一卷胶片、每一次快门，本来就应该完整归你所有</h2>
+        <p class="closing-sub" data-i18n="s7_sub">
+          显影集日常每日仅接待 3 组客人，保留从容选片与沟通时间。杭州天目里 / 上海愚园路暗房预约中。
+        </p>
+        <div class="closing-word">DARKROOM READY · PORTRA 400 · OPEN SCHEDULE</div>
+        <button type="button" class="btn-chamfer" data-open-modal="booking" data-i18n="s7_cta">
+          立即预约拍摄时间 →
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <div class="xy-footer-rule" aria-hidden="true"></div>
+  <footer class="xy-footer">
+    <div class="container">
+      <div class="foot-main">
+        <div>
+          <div class="foot-brand">XIANYING · 显影集</div>
+          <p class="foot-tag" data-i18n="foot_tag">
+            中画幅银盐人像照相馆与档案级艺术微喷工坊。拒绝模板磨皮与底片二次加价，专心印好每一张上墙肖像。
+          </p>
+        </div>
+
+        <div class="foot-cols">
+          <div>
+            <h5 data-i18n="foot_c1">STUDIO</h5>
+            <ul>
+              <li><a href="#manifesto" data-i18n="nav_manifesto">真实人像宣言</a></li>
+              <li><a href="#stack" data-i18n="nav_stack">四道成像工艺</a></li>
+              <li><a href="#spectrum" data-i18n="nav_spectrum">修图克制标尺</a></li>
+              <li><a href="#sessions" data-i18n="nav_sessions">拍摄套系价目</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5 data-i18n="foot_c2">CONNECT</h5>
+            <ul>
+              <li><a href="mailto:hello@xianying.studio">hello@xianying.studio</a></li>
+              <li><a href="#booking" data-open-modal="booking" data-i18n="foot_cad">预约到店时段 & 服装建议</a></li>
+              <li><span data-i18n="foot_loc">杭州 / 上海自然光人像馆</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="foot-bottom">
+        <span>© 2026 XIANYING PORTRAIT STUDIO · ARCHIVAL SILVER PRESS</span>
+        <span>CRAFTED WITHOUT PLASTIC FILTERS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Package Details & Booking Modal -->
+  <div class="modal-backdrop" id="xyModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-sheet">
+      <div class="ms-head">
+        <div>
+          <div class="cad-label" id="modalEyebrow">XIANYING · SESSION DOSSIER</div>
+          <h3 id="modalTitle">预约照相馆拍摄档期</h3>
+        </div>
+        <button type="button" class="ms-close" id="modalClose" aria-label="关闭窗口">✕</button>
+      </div>
+
+      <div id="modalSpecBody" style="display:none; margin-bottom:18px;"></div>
+
+      <form class="ms-form" id="bookingForm">
+        <div class="ms-field">
+          <label for="fName" data-i18n="f_name">预约人称呼 / 联系方式</label>
+          <input id="fName" name="name" type="text" placeholder="例如：林小姐 / 138-0013-xxxx" required />
+        </div>
+        <div class="ms-field">
+          <label for="fDate" data-i18n="f_date">期望拍摄城市与日期区间</label>
+          <input id="fDate" name="date" type="text" placeholder="杭州周六下午 / 上海下周工作日" required />
+        </div>
+        <div class="ms-field">
+          <label for="fPkg" data-i18n="f_pkg">意向拍摄/冲印套系</label>
+          <select id="fPkg" name="pkg">
+            <option value="portrait">01 · 半日单人肖像档案 (¥1,480 / 含2卷120及全部底片)</option>
+            <option value="family">02 · 伴侣与家庭周年纪 (¥2,480 / 含双框无酸装裱)</option>
+            <option value="darkroom">03 · 120 银盐暗房手工精放 (¥1,280 / 自带负片放大)</option>
+            <option value="portfolio">04 · 创作者年度视觉档案 (¥3,200 / 跨季度记录)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-chamfer" data-i18n="f_submit">提交预约留档 →</button>
+        <div class="ms-msg" id="formMsg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

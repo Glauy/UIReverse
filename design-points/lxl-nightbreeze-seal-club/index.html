@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design Point · Monogram Seal Switcher + Electric Cobalt Split</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@700;800&family=Yellowtail&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body { background: #FAF0B4; color: #27201D; font-family: "Inter", "Noto Sans SC", sans-serif; min-height: 100vh; padding: clamp(40px, 6vw, 72px) clamp(20px, 4vw, 56px); }
+      .wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(44px, 6vw, 72px); }
+      .quote-box { text-align: center; }
+      .seals { display: inline-flex; align-items: center; gap: 18px; margin-bottom: 24px; }
+      .seal { position: relative; border: none; cursor: pointer; width: 58px; height: 58px; border-radius: 50%; background: #27201D; color: #FAF0B4; font-family: "Yellowtail", cursive; font-size: 19px; display: flex; align-items: center; justify-content: center; opacity: 0.8; transition: all 0.28s cubic-bezier(0.22,1,0.36,1); }
+      .seal.active { width: 78px; height: 78px; font-size: 25px; opacity: 1; }
+      .seal svg { position: absolute; inset: -7px; width: calc(100% + 14px); height: calc(100% + 14px); opacity: 0; transition: opacity 0.2s ease; }
+      .seal.active svg { opacity: 1; }
+      blockquote { max-width: 780px; margin: 0 auto; font-family: "Space Grotesk", "Noto Sans SC", sans-serif; font-size: clamp(1.35rem, 2.7vw, 2.2rem); font-weight: 800; line-height: 1.28; letter-spacing: -0.02em; }
+      .author { margin-top: 14px; font-size: 13px; color: rgba(39,32,29,0.7); }
+      .club { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .photo { border-radius: 16px; overflow: hidden; min-height: 400px; background: #d7d2c8; }
+      .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
+      .cobalt { border-radius: 16px; background: #0057FF; color: #F9F2C2; padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+      .kicker { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; opacity: 0.78; margin-bottom: 10px; }
+      h2 { font-family: "Space Grotesk", "Noto Sans SC", sans-serif; font-size: clamp(2rem, 3.8vw, 3.4rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.03em; }
+      .cobalt p { font-size: 14px; line-height: 1.75; opacity: 0.9; max-width: 360px; }
+      .cta { align-self: flex-start; border: none; cursor: pointer; padding: 12px 22px; border-radius: 10px; background: #F9F2C2; color: #27201D; font: 700 13px/1 "Inter", "Noto Sans SC", sans-serif; }
+      @media (max-width: 768px) {
+        .club { grid-template-columns: 1fr; }
+        .photo { min-height: 300px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="quote-box">
+        <div class="seals">
+          <button type="button" class="seal" data-q="0">L.Y<svg viewBox="0 0 100 100" fill="none"><path d="M50 4 A46 46 0 0 1 92 31" stroke="#FF4F2A" stroke-width="3.5" stroke-linecap="round"/></svg></button>
+          <button type="button" class="seal active" data-q="1">Z.M<svg viewBox="0 0 100 100" fill="none"><path d="M50 4 A46 46 0 0 1 92 31" stroke="#FF4F2A" stroke-width="3.5" stroke-linecap="round"/></svg></button>
+          <button type="button" class="seal" data-q="2">C.Q<svg viewBox="0 0 100 100" fill="none"><path d="M50 4 A46 46 0 0 1 92 31" stroke="#FF4F2A" stroke-width="3.5" stroke-linecap="round"/></svg></button>
+        </div>
+        <blockquote id="q">“在上海很少有一家空间愿意把灯光压到这么柔、把声音调到这么厚。每次映后谈结束下楼点一杯烟熏伯爵，总能像翻完一本旧画册那样平静。”</blockquote>
+        <p class="author" id="a">周明远 · 独立纪录片导演</p>
+      </div>
+      <div class="club">
+        <div class="photo"><img src="/src/assets/images/nightbreeze_club_portrait_1797874470864.jpg" alt="晚风会员肖像" referrerpolicy="no-referrer" /></div>
+        <div class="cobalt">
+          <div>
+            <p class="kicker">NIGHTBREEZE CLUB · 限量 120 席</p>
+            <h2>音乐、放映与微醺在此相遇。</h2>
+          </div>
+          <div>
+            <p>每月 ¥380，包含 2 张 35mm 放映券、黑胶优先外借与专属恒温存酒格权益。</p>
+            <button type="button" class="cta" id="btn">了解会员方案 →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const qs = [
+        ['“把黑胶当成家具装饰的店很多，但真正把声学混响压到 0.45 秒、还允许你安静听完一整面 B 面的，全城也就晚风。”', '林砚 · 爵士乐评人与唱片藏家'],
+        ['“在上海很少有一家空间愿意把灯光压到这么柔、把声音调到这么厚。每次映后谈结束下楼点一杯烟熏伯爵，总能像翻完一本旧画册那样平静。”', '周明远 · 独立纪录片导演'],
+        ['“下午带笔记本听黑胶喝手冲，晚上不用换场地直接切换特调与 35mm 放映，像拥有了一间离家很近的私家客厅。”', '陈琪 · 咖啡烘焙师与年度会员'],
+      ];
+      document.querySelectorAll('.seal').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = +btn.dataset.q;
+          document.querySelectorAll('.seal').forEach((b, k) => b.classList.toggle('active', k === i));
+          document.getElementById('q').textContent = qs[i][0];
+          document.getElementById('a').textContent = qs[i][1];
+        });
+      });
+      document.getElementById('btn').addEventListener('click', (e) => {
+        e.currentTarget.textContent = e.currentTarget.textContent.includes('已选') ? '了解会员方案 →' : '已选定月度会籍 ¥380 ✓';
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,770 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PORTAPU · 泊铺 — 零抽成独立站与全渠道商品订单中枢</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Fixed Top Pill Navigation -->
+  <header class="topbar">
+    <a href="#hero" class="brand-pill" aria-label="PORTAPU 泊铺">
+      <svg width="26" height="14" viewBox="0 0 26 14" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="9" height="12" rx="3" stroke="#0B0D10" stroke-width="1.4" />
+        <rect x="16" y="1" width="9" height="12" rx="3" stroke="#2B8AC6" stroke-width="1.4" />
+        <line x1="10" y1="7" x2="16" y2="7" stroke="#0B0D10" stroke-width="1.4" />
+      </svg>
+      <span data-i18n="brand">PORTAPU · 泊铺</span>
+    </a>
+
+    <div class="topbar-right">
+      <button type="button" class="lang-pill" id="langBtn" aria-label="切换语言">EN / 中</button>
+      <button type="button" class="menu-circle" id="orbitalOpen" aria-label="打开章节导航">
+        <svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true">
+          <line x1="0" y1="2" x2="18" y2="2" stroke="#0B0D10" stroke-width="1.5" />
+          <line x1="0" y1="8" x2="18" y2="8" stroke="#0B0D10" stroke-width="1.5" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Full-Screen Precision Navigation Compass Overlay -->
+  <div class="orbital-overlay" id="orbitalOverlay" aria-hidden="true" role="dialog" aria-modal="true" aria-label="章节与架构导航罗盘">
+    <div class="orbital-header">
+      <div class="orbital-brand-group">
+        <a href="#hero" class="brand-pill" id="orbitalBrandLink" aria-label="PORTAPU 泊铺">
+          <svg width="26" height="14" viewBox="0 0 26 14" fill="none" aria-hidden="true">
+            <rect x="1" y="1" width="9" height="12" rx="3" stroke="#0B0D10" stroke-width="1.4" />
+            <rect x="16" y="1" width="9" height="12" rx="3" stroke="#2B8AC6" stroke-width="1.4" />
+            <line x1="10" y1="7" x2="16" y2="7" stroke="#0B0D10" stroke-width="1.4" />
+          </svg>
+          <span data-i18n="brand">PORTAPU · 泊铺</span>
+        </a>
+        <span class="orbital-header-meta">NAVIGATION COMPASS · 01—06</span>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="lang-pill" id="orbitalLangBtn" aria-label="切换语言">EN / 中</button>
+        <button type="button" class="orbital-close" id="orbitalClose" aria-label="关闭导航">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <line x1="1" y1="1" x2="13" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <line x1="13" y1="1" x2="1" y2="13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="orbital-stage">
+      <!-- Left: Structured Chapter Directory -->
+      <div class="orbital-dir">
+        <div class="orbital-dir-head">
+          <span data-i18n="dirLabel">CHAPTER INDEX · 全站章节</span>
+          <span class="orbital-progress-pill" id="orbitalProgressText">01 / 06</span>
+        </div>
+
+        <!-- Mobile-only compact bearing bar -->
+        <div class="mobile-bearing-bar" aria-hidden="true">
+          <span id="mobileBearingLabel">000° · 架构总览</span>
+          <div class="mobile-bearing-track">
+            <div class="mobile-bearing-fill" id="mobileBearingFill"></div>
+          </div>
+        </div>
+
+        <nav class="orbital-links" aria-label="页面章节索引">
+          <button type="button" class="orbital-link active" data-index="0" data-target="hero" data-deg="0">
+            <span class="idx">01</span>
+            <span class="link-copy">
+              <span class="link-title-row">
+                <strong data-i18n="nav1">架构总览</strong>
+                <span class="current-tag" data-i18n="currentTag">当前</span>
+              </span>
+              <span class="link-sub" data-i18n="nav1Sub">零抽成商业中枢与首屏测算入口</span>
+            </span>
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="orbital-link" data-index="1" data-target="manifesto" data-deg="60">
+            <span class="idx">02</span>
+            <span class="link-copy">
+              <span class="link-title-row">
+                <strong data-i18n="nav2">零锁宣言</strong>
+                <span class="current-tag" data-i18n="currentTag">当前</span>
+              </span>
+              <span class="link-sub" data-i18n="nav2Sub">为何品牌越卖越好利润却越薄</span>
+            </span>
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="orbital-link" data-index="2" data-target="promises" data-deg="120">
+            <span class="idx">03</span>
+            <span class="link-copy">
+              <span class="link-title-row">
+                <strong data-i18n="nav3">四大铁律</strong>
+                <span class="current-tag" data-i18n="currentTag">当前</span>
+              </span>
+              <span class="link-sub" data-i18n="nav3Sub">写进技术协议的数据主权承诺</span>
+            </span>
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="orbital-link" data-index="3" data-target="stack" data-deg="180">
+            <span class="idx">04</span>
+            <span class="link-copy">
+              <span class="link-title-row">
+                <strong data-i18n="nav4">四层底座</strong>
+                <span class="current-tag" data-i18n="currentTag">当前</span>
+              </span>
+              <span class="link-sub" data-i18n="nav4Sub">可逐层独立替换的立体商业架构</span>
+            </span>
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="orbital-link" data-index="4" data-target="spectrum" data-deg="240">
+            <span class="idx">05</span>
+            <span class="link-copy">
+              <span class="link-title-row">
+                <strong data-i18n="nav5">省佣光谱</strong>
+                <span class="current-tag" data-i18n="currentTag">当前</span>
+              </span>
+              <span class="link-sub" data-i18n="nav5Sub">0.0—1.0 建站方案抽佣对比标尺</span>
+            </span>
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button type="button" class="orbital-link" data-index="5" data-target="suite" data-deg="300">
+            <span class="idx">06</span>
+            <span class="link-copy">
+              <span class="link-title-row">
+                <strong data-i18n="nav6">模组账单</strong>
+                <span class="current-tag" data-i18n="currentTag">当前</span>
+              </span>
+              <span class="link-sub" data-i18n="nav6Sub">1+3 核心模块与 ¥790/月透明定价</span>
+            </span>
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Right: Unclipped Interactive Precision Compass -->
+      <div class="orbital-dial-panel">
+        <div class="compass-instrument" id="compassInstrument">
+          <svg class="orbital-ring-svg" id="orbitalDialSvg" viewBox="0 0 480 480" fill="none" aria-label="360度交互式章节罗盘">
+            <!-- Outer blueprint bezel & hairline crosshairs -->
+            <circle cx="240" cy="240" r="218" stroke="rgba(11,13,16,0.08)" stroke-dasharray="2 6" />
+            <circle cx="240" cy="240" r="196" stroke="rgba(11,13,16,0.16)" />
+            <circle cx="240" cy="240" r="160" stroke="rgba(11,13,16,0.10)" />
+            <circle cx="240" cy="240" r="112" stroke="rgba(11,13,16,0.14)" fill="rgba(255,255,255,0.68)" />
+
+            <!-- Quadrant axes -->
+            <line x1="240" y1="22" x2="240" y2="128" stroke="rgba(11,13,16,0.08)" />
+            <line x1="240" y1="352" x2="240" y2="458" stroke="rgba(11,13,16,0.08)" />
+            <line x1="22" y1="240" x2="128" y2="240" stroke="rgba(11,13,16,0.08)" />
+            <line x1="352" y1="240" x2="458" y2="240" stroke="rgba(11,13,16,0.08)" />
+
+            <!-- Mathematically generated 72 degree ticks -->
+            <g id="orbitalTicks"></g>
+
+            <!-- Active swept progress arc (starts at 12 o'clock / -90deg) -->
+            <circle
+              id="orbitalProgressArc"
+              cx="240"
+              cy="240"
+              r="160"
+              stroke="#2B8AC6"
+              stroke-width="2"
+              stroke-linecap="round"
+              transform="rotate(-90 240 240)"
+              stroke-dasharray="1005.31"
+              stroke-dashoffset="1005.31"
+            />
+
+            <!-- Shortest-path rotating vernier pointer (clear of r=135 node labels) -->
+            <g id="orbitalNeedle" class="orbital-needle">
+              <!-- Inner hub rim index tick -->
+              <line x1="240" y1="128" x2="240" y2="117" stroke="#BE2026" stroke-width="2" stroke-linecap="round" />
+              <!-- Outer vernier caliper arm from track ring r=160 to bezel r=204 -->
+              <line x1="240" y1="70" x2="240" y2="40" stroke="#BE2026" stroke-width="1.6" />
+              <polygon points="240,34 235,44 245,44" fill="#BE2026" />
+              <circle cx="240" cy="80" r="11" fill="rgba(190,32,38,0.12)" stroke="#BE2026" stroke-width="1.2" />
+            </g>
+
+            <!-- Cardinal degree markers -->
+            <text class="compass-cardinal" x="240" y="14" text-anchor="middle">000°</text>
+            <text class="compass-cardinal" x="466" y="244" text-anchor="middle">090°</text>
+            <text class="compass-cardinal" x="240" y="474" text-anchor="middle">180°</text>
+            <text class="compass-cardinal" x="16" y="244" text-anchor="middle">270°</text>
+
+            <!-- Interactive 6 chapter nodes placed precisely on r=160 -->
+            <g id="orbitalNodes"></g>
+          </svg>
+
+          <!-- Centered Editorial Readout Hub -->
+          <div class="compass-hub" aria-live="polite">
+            <div class="hub-deg" id="hubDeg">000° · S-01</div>
+            <div class="hub-idx">
+              <span id="hubIdxNum">01</span><span class="hub-total">/06</span>
+            </div>
+            <div class="hub-title" id="hubTitle">架构总览</div>
+            <div class="hub-metric" id="hubMetric">0.0% 流水抽佣</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Keyboard Hints & Quick CTA -->
+    <div class="orbital-footer">
+      <div class="orbital-hints">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 切换</span>
+        <span><kbd>↵</kbd> 跳转章节</span>
+        <span><kbd>ESC</kbd> 关闭</span>
+      </div>
+      <div class="orbital-status-text" id="orbitalFoot">ACTIVE // 01 · PORTABLE COMMERCE OS (000°)</div>
+      <button type="button" class="orbital-cta" id="orbitalCalcBtn" data-i18n="orbitalCta">免费测算省佣 →</button>
+    </div>
+  </div>
+
+  <!-- S1 · Precision Compass Hero -->
+  <section class="hero-sec" id="hero">
+    <div class="corner-bracket cb-tl"></div>
+    <div class="corner-bracket cb-tr"></div>
+    <div class="corner-bracket cb-bl"></div>
+    <div class="corner-bracket cb-br"></div>
+
+    <span class="hero-axis hero-axis-left">OPEN COMMERCE · ZERO TAX</span>
+    <span class="hero-axis hero-axis-right">DATA · YOURS</span>
+
+    <div class="compass-backdrop" aria-hidden="true">
+      <svg viewBox="0 0 700 700" fill="none">
+        <circle cx="350" cy="350" r="306" stroke="rgba(11,13,16,0.07)" stroke-dasharray="2 8" />
+        <circle cx="350" cy="350" r="264" stroke="rgba(11,13,16,0.10)" />
+        <circle cx="350" cy="350" r="224" stroke="rgba(43,138,198,0.18)" />
+        <circle cx="350" cy="350" r="168" stroke="rgba(11,13,16,0.07)" stroke-dasharray="8 6" />
+        <line x1="350" y1="28" x2="350" y2="86" stroke="rgba(11,13,16,0.12)" />
+        <line x1="350" y1="614" x2="350" y2="672" stroke="rgba(11,13,16,0.12)" />
+        <line x1="28" y1="350" x2="86" y2="350" stroke="rgba(11,13,16,0.12)" />
+        <line x1="614" y1="350" x2="672" y2="350" stroke="rgba(11,13,16,0.12)" />
+        <g id="heroCompassTicks"></g>
+        <line x1="350" y1="74" x2="350" y2="98" stroke="rgba(190,32,38,0.55)" stroke-width="1.5" />
+        <circle cx="350" cy="86" r="3.5" fill="#BE2026" />
+      </svg>
+    </div>
+
+    <div class="hero-center">
+      <div class="hero-meta-top">PORTAPU · SERIES C-01 · PORTABLE BY DESIGN</div>
+
+      <svg class="hero-emblem" viewBox="0 0 108 46" fill="none" aria-hidden="true">
+        <rect x="3" y="4" width="42" height="38" rx="10" stroke="#4A4F57" stroke-width="3.5" />
+        <rect x="63" y="4" width="42" height="38" rx="10" stroke="#4A4F57" stroke-width="3.5" />
+        <path d="M68 4 H95 C100.5 4 105 8.5 105 14" stroke="#2B8AC6" stroke-width="3.5" stroke-linecap="round" />
+        <line x1="14" y1="16" x2="34" y2="16" stroke="#4A4F57" stroke-width="3" stroke-linecap="round" />
+        <line x1="14" y1="24" x2="34" y2="24" stroke="#4A4F57" stroke-width="3" stroke-linecap="round" />
+        <line x1="14" y1="32" x2="34" y2="32" stroke="#4A4F57" stroke-width="3" stroke-linecap="round" />
+        <line x1="74" y1="16" x2="94" y2="16" stroke="#4A4F57" stroke-width="3" stroke-linecap="round" />
+        <line x1="74" y1="24" x2="94" y2="24" stroke="#4A4F57" stroke-width="3" stroke-linecap="round" />
+        <line x1="74" y1="32" x2="94" y2="32" stroke="#4A4F57" stroke-width="3" stroke-linecap="round" />
+        <line x1="45" y1="23" x2="63" y2="23" stroke="#0B0D10" stroke-width="3.5" />
+      </svg>
+
+      <h1 class="hero-h1">
+        <span data-i18n="heroTitleTop">独立站你很熟。</span><br />
+        <span class="crimson-line" data-i18n="heroTitleAccent">只是这次不被抽佣套牢。</span>
+      </h1>
+
+      <p class="hero-lead" data-i18n="heroLead">
+        专为消费品牌、买手选品店与内容创作者打造的开源式全渠道商业 SaaS。零交易流水抽佣，商品库、会员资产与历史订单支持随时一键完整迁出。
+      </p>
+
+      <div class="hero-actions">
+        <button type="button" class="chamfer-cta" id="openCalcBtn" data-i18n="heroCta">
+          免费测算迁移省佣 →
+        </button>
+        <a href="#suite" class="ghost-link" data-i18n="heroSecondary">查看模块与定价</a>
+      </div>
+
+      <div class="hero-scroll-hint">ZERO LOCK-IN · FLAT MONTHLY BILL · INSTANT EXPORT</div>
+    </div>
+  </section>
+
+  <!-- S2 · Center-Spine Narrative -->
+  <section class="manifesto-sec" id="manifesto">
+    <div class="wrap">
+      <span class="cad-kicker">§ 02 · MANIFESTO</span>
+      <h2 class="display-h2" data-i18n="s2Heading">
+        为什么独立品牌越卖越好，<span class="accent">利润却越薄？</span>
+      </h2>
+
+      <div class="spine-grid">
+        <div class="spine-row">
+          <div class="spine-cell spine-main">
+            <span class="spine-cell-tag">I · THE CLAIM</span>
+            <h3 data-i18n="m1Title">卖出一件好产品很难，但大平台抽走 8% 流水只要一秒。</h3>
+          </div>
+          <div class="spine-note" data-i18n="m1Note">
+            好品牌自己做内容、投社群、打磨供应链；然而每到结账瞬间，流水抽佣、强制加购插件税与提现周期就把现金流切成碎片。
+          </div>
+        </div>
+
+        <div class="spine-row reverse">
+          <div class="spine-cell spine-main">
+            <span class="spine-cell-tag">II · THE PROBLEM</span>
+            <h3 data-i18n="m2Title">老客复购要重新交广告费，想换系统还被锁死会员数据。</h3>
+          </div>
+          <div class="spine-note" data-i18n="m2Note">
+            多数托管建站平台把订单格式与会员积分绑定在黑盒里。你花三年攒下的复购用户，一旦停用服务就被切断连接。
+          </div>
+        </div>
+
+        <div class="spine-row">
+          <div class="spine-cell spine-main">
+            <span class="spine-cell-tag">III · THE ANSWER</span>
+            <h3 data-i18n="m3Title">零流水抽佣。统一多端库存。数据随时完整打包带走。</h3>
+          </div>
+          <div class="spine-note" data-i18n="m3Note">
+            泊铺只收透明的固定软件月费。收款直接进入品牌自有企业户，所有商品图、会员标签与历史流水永久支持标准 JSON/CSV 秒级导出。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 · Four Promises -->
+  <section class="promises-sec" id="promises">
+    <div class="wrap">
+      <span class="cad-kicker">§ 03 · FOUR GUARANTEES</span>
+      <h2 class="display-h2" data-i18n="s3Heading">
+        写进技术协议里的<span class="accent">四条架构承诺</span>
+      </h2>
+      <p class="display-sub" data-i18n="s3Sub">拒绝先免费诱导、做大后锁死接口加价的商业套路。</p>
+
+      <div class="promise-grid">
+        <div class="promise-frame">
+          <div class="promise-tile tile-cyan">
+            <div class="promise-top"><span>01 · PORTABLE</span><span>CSV / JSON</span></div>
+            <h3 data-i18n="p1Title">随时一键完整迁出</h3>
+            <p data-i18n="p1Desc">商品 SKU、会员手机号、积分余额与退换货记录一键导出通用开放格式，随时无痛迁往任何其他系统。</p>
+          </div>
+        </div>
+
+        <div class="promise-frame offset">
+          <div class="promise-tile tile-sand">
+            <div class="promise-top"><span>02 · SOVEREIGN</span><span>DIRECT PAY</span></div>
+            <h3 data-i18n="p2Title">客户与资金全归品牌</h3>
+            <p data-i18n="p2Desc">绑定品牌自有域名与微信/支付宝/银行直连商户号，平台绝不插手资金沉淀，也绝不将买家导流给竞品。</p>
+          </div>
+        </div>
+
+        <div class="promise-frame">
+          <div class="promise-tile tile-rose">
+            <div class="promise-top"><span>03 · UNIFIED</span><span>OMNICHANNEL</span></div>
+            <h3 data-i18n="p3Title">线上线下共用一套库存</h3>
+            <p data-i18n="p3Desc">网页旗舰店、小程序快闪卡与线下买手店平板收银共享实时配额锁定，预售与现货并发下单零超卖。</p>
+          </div>
+        </div>
+
+        <div class="promise-frame offset">
+          <div class="promise-tile tile-sage">
+            <div class="promise-top"><span>04 · HONEST BILL</span><span>0% CUT</span></div>
+            <h3 data-i18n="p4Title">固定月费绝不按 GMV 抽成</h3>
+            <p data-i18n="p4Desc">不论月成交额是一万还是三百万，除支付通道官方基础费率外，泊铺额外再加收一分钱佣金都算违约。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S4 · Interactive 4-Layer Isometric Commerce Stack -->
+  <section class="stack-sec" id="stack">
+    <div class="wrap">
+      <span class="cad-kicker">§ 04 · COMMERCE STACK</span>
+      <h2 class="display-h2" data-i18n="s4Heading">
+        支持逐层独立替换的<span class="accent">四层商业底座</span>
+      </h2>
+      <p class="display-sub" data-i18n="s4Sub">点击左侧立体层级或右侧标签，查看各模块接口规范与导出能力。</p>
+
+      <div class="stack-status-bar">
+        <span>PORTAPU ARCHITECTURE // MODULAR SAAS STACK</span>
+        <span class="stack-status-active" id="stackStatus">ACTIVE LAYER // 01 · CATALOG &amp; STOCK</span>
+      </div>
+
+      <div class="stack-split">
+        <svg class="iso-svg" viewBox="0 0 600 440" fill="none" aria-label="四层商业架构等轴测交互图">
+          <line x1="210" y1="22" x2="210" y2="418" stroke="rgba(11,13,16,0.12)" stroke-dasharray="3 6" />
+          <g class="iso-tier active" data-tier="01" tabindex="0" role="button" aria-label="第01层 商品与库存账本">
+            <polygon class="tier-side" points="40,318 210,396 380,318 380,350 210,428 40,350" />
+            <polygon class="tier-top" points="210,240 380,318 210,396 40,318" />
+            <line x1="380" y1="318" x2="424" y2="318" stroke="rgba(190,32,38,0.55)" />
+            <text class="tier-label" x="432" y="322">01 CATALOG · STOCK</text>
+          </g>
+          <g class="iso-tier" data-tier="02" tabindex="0" role="button" aria-label="第02层 直连收银网关">
+            <polygon class="tier-side" points="66,244 210,310 354,244 354,274 210,340 66,274" />
+            <polygon class="tier-top" points="210,178 354,244 210,310 66,244" />
+            <line x1="354" y1="244" x2="424" y2="244" stroke="rgba(11,13,16,0.3)" />
+            <text class="tier-label" x="432" y="248">02 CHECKOUT · DIRECT PAY</text>
+          </g>
+          <g class="iso-tier" data-tier="03" tabindex="0" role="button" aria-label="第03层 会员标签与复购编排">
+            <polygon class="tier-side" points="94,174 210,228 326,174 326,202 210,256 94,202" />
+            <polygon class="tier-top" points="210,120 326,174 210,228 94,174" />
+            <line x1="326" y1="174" x2="424" y2="174" stroke="rgba(11,13,16,0.3)" />
+            <text class="tier-label" x="432" y="178">03 CRM · RETENTION</text>
+          </g>
+          <g class="iso-tier" data-tier="04" tabindex="0" role="button" aria-label="第04层 旗舰商城与门店端">
+            <polygon class="tier-side" points="122,106 210,146 298,106 298,132 210,172 122,132" />
+            <polygon class="tier-top" points="210,66 298,106 210,146 122,106" />
+            <line x1="298" y1="106" x2="424" y2="106" stroke="rgba(11,13,16,0.3)" />
+            <text class="tier-label" x="432" y="110">04 STOREFRONT · POS</text>
+          </g>
+        </svg>
+
+        <div>
+          <div class="tier-tabs" role="tablist" aria-label="切换架构层">
+            <button type="button" class="tier-tab active" data-tier="01">01 商品库存</button>
+            <button type="button" class="tier-tab" data-tier="02">02 直连收银</button>
+            <button type="button" class="tier-tab" data-tier="03">03 会员复购</button>
+            <button type="button" class="tier-tab" data-tier="04">04 商城门店</button>
+          </div>
+
+          <div class="blueprint-card" id="blueprintCard">
+            <span class="bp-num" id="bpNum">01</span>
+            <div class="bp-tag" id="bpTag">LAYER 01 · CATALOG &amp; REAL-TIME INVENTORY</div>
+            <h3 id="bpTitle">多仓商品目录与毫秒锁库</h3>
+            <p class="bp-desc" id="bpDesc">支持预售配额、礼盒组合 SKU 与门店自提多仓联动。大促并发锁库防超卖，随时导出完整主图与库存流水。</p>
+            <div class="bp-metrics">
+              <div class="bp-cell"><span>SYNC LATENCY</span><strong id="bpM1">&lt; 35ms 多端锁库</strong></div>
+              <div class="bp-cell"><span>EXPORT FORMAT</span><strong id="bpM2">JSON / CSV / Shopify</strong></div>
+              <div class="bp-cell"><span>LOCK-IN TAX</span><strong id="bpM3">¥0 零数据赎回费</strong></div>
+              <div class="bp-cell"><span>API ACCESS</span><strong id="bpM4">REST + Webhook</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5 · 0.0 -> 1.0 Lock-In & Fee Spectrum -->
+  <section class="spectrum-sec" id="spectrum">
+    <div class="wrap">
+      <span class="cad-kicker">§ 05 · FEE &amp; PORTABILITY SPECTRUM</span>
+      <h2 class="display-h2" data-i18n="s5Heading">
+        大部分系统靠锁死商家赚钱。<span class="accent">泊铺不会。</span>
+      </h2>
+      <p class="display-sub" data-i18n="s5Sub">拖动下方光谱标尺，实时对比四类电商建站方案的年化佣金损耗与迁移自由度。</p>
+
+      <div class="spectrum-wrap">
+        <div class="detail-track">
+          <div class="detail-pin-card" id="detailCard">
+            <div class="da-head">
+              <span id="daTitle">DETAIL A · 泊铺 PORTAPU 标准</span>
+              <strong id="daPos">POS 0.34</strong>
+            </div>
+            <ul class="da-list" id="daList">
+              <li>• 流水抽佣：0%（月度固定 SaaS 订阅）</li>
+              <li>• 收款到账：T+1 直连自有企业账户</li>
+              <li>• 迁出能力：100% 一键导出商品+订单+会员</li>
+            </ul>
+          </div>
+          <div class="pin-hairline" id="pinLine"></div>
+        </div>
+
+        <div class="spectrum-axes">
+          <span>← OPEN &amp; SELF-MANAGED</span>
+          <span>PROPRIETARY LOCK-IN →</span>
+        </div>
+
+        <div class="spectrum-bands" id="spectrumBands">
+          <div class="spec-band" data-pos="12">
+            <h4>纯开源自建</h4>
+            <p>自己搭服务器与运维，无抽成但技术团队开销极高。</p>
+          </div>
+          <div class="spec-band active" data-pos="34">
+            <h4>泊铺 PORTAPU 标准</h4>
+            <p>零代码开箱即用，0% 交易抽佣，随时全量导出。</p>
+          </div>
+          <div class="spec-band" data-pos="65">
+            <h4>抽佣型独立站工具</h4>
+            <p>收 2%–5% 流水抽成与高额插件年费，切换成本陡增。</p>
+          </div>
+          <div class="spec-band" data-pos="88">
+            <h4>封闭流量黑盒平台</h4>
+            <p>综合扣点 8%–18%，断续费即关闭接口与会员权益。</p>
+          </div>
+        </div>
+
+        <input type="range" class="spectrum-slider" id="spectrumSlider" min="5" max="95" value="34" aria-label="平台开放度与抽佣光谱调节滑块" />
+
+        <div class="saving-kpi-strip">
+          <div>
+            <div class="kpi-num">88%</div>
+          </div>
+          <div class="kpi-desc" data-i18n="kpiDesc">
+            年成交 300 万规模的独立消费品牌迁移至泊铺后，软件与平台佣金年化综合降幅 · 省下资金可直接回流供应链研发。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6 · 1+3 Modular SaaS Suite -->
+  <section class="suite-sec" id="suite">
+    <div class="wrap">
+      <span class="cad-kicker">§ 06 · MODULES &amp; BILLING</span>
+      <h2 class="display-h2" data-i18n="s6Heading">
+        四个核心模块。<span class="accent">一份透明月账单。</span>
+      </h2>
+      <p class="display-sub" data-i18n="s6Sub">按团队真实经营阶段自由启用，标准版 ¥790/月 起即可享全部主引擎能力。</p>
+
+      <div class="suite-grid">
+        <!-- Left Flagship Live Commerce Card + Merchant Proof -->
+        <div>
+          <div class="col-caption">
+            <span>FLAGSHIP · 01 · 核心云店铺主引擎</span>
+            <span class="live-ok">● ALL CHANNELS LIVE</span>
+          </div>
+
+          <div class="flagship-split">
+            <div class="ledger-card">
+              <div class="ledger-head">
+                <span>POST /v1/checkout/settle</span>
+                <span class="status-dot-text">0.0% CUT</span>
+              </div>
+              <div class="ledger-code">
+                <div>merchant: <span class="blue">liangwu_craft</span></div>
+                <div>channel: <span class="blue">web + miniapp + pos</span></div>
+                <div>gmv_settled: ¥142,800.00</div>
+                <div>platform_fee: <span class="red">¥0.00</span></div>
+              </div>
+
+              <div class="stream-bars-label">OMNICHANNEL THROUGHPUT · 实时并发通路</div>
+              <div class="stream-bars" id="streamBars">
+                <div class="s-bar" style="width: 92%"></div>
+                <div class="s-bar" style="width: 76%"></div>
+                <div class="s-bar" style="width: 64%"></div>
+                <div class="s-bar" style="width: 48%"></div>
+              </div>
+              <div class="ledger-foot">ZERO COMMISSION · EXPORTABLE ANYTIME</div>
+            </div>
+
+            <div class="flagship-info">
+              <h3 data-i18n="f1Title">泊铺核心商城与收银中枢</h3>
+              <p data-i18n="f1Desc">一套后台同时托管品牌官方网站、微信下单卡与企业直连结账台。不限 SKU 数、不限月流水上限。</p>
+              <ul class="bullet-specs">
+                <li><strong>零流水抽佣</strong><span>无论商品售价高低，泊铺永久不收取交易百分比佣金</span></li>
+                <li><strong>高并发防超卖</strong><span>限量新品、设计师联名款秒杀瞬时库存锁零超发</span></li>
+                <li><strong>T+1 直连企业户</strong><span>微信/支付宝/银联清算款次日直达品牌对公账号</span></li>
+                <li><strong>无损迁移导入</strong><span>一键解析现有店铺导出表格，15 分钟还原商品分类与老客积分</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="flow-strip">
+            <div class="flow-step"><span>01</span><strong data-i18n="st1">表格一键导入</strong></div>
+            <div class="flow-step"><span>02</span><strong data-i18n="st2">绑定直连商户</strong></div>
+            <div class="flow-step"><span>03</span><strong data-i18n="st3">全端同库开售</strong></div>
+            <div class="flow-step"><span>04</span><strong data-i18n="st4">全量导出随时走</strong></div>
+          </div>
+
+          <div class="merchant-still-box">
+            <img src="/src/assets/images/portapu_commerce_desk_still_1797854097454.jpg" alt="合作品牌日常理货包装与打样桌实景" referrerpolicy="no-referrer" onerror="this.style.opacity='0.35'" />
+            <div class="merchant-still-cap">
+              <span>CASE // 独立织物与生活器物品牌实体发货台</span>
+              <span>SAVED ¥214,000 / YEAR</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Index 02-04 Companion Modules -->
+        <div>
+          <div class="col-caption">
+            <span>INDEX · 02 → 04 · 可选配套工作台</span>
+            <span>FLAT ADD-ON</span>
+          </div>
+
+          <div class="companion-list">
+            <div class="companion-row">
+              <div>
+                <div class="companion-num-status">
+                  <span class="c-num">02</span>
+                  <span class="c-state live">● LIVE · 已上线</span>
+                </div>
+                <h4 data-i18n="m2Name">快闪与门店平板 POS</h4>
+                <p data-i18n="m2Sub">线下市集与展厅扫码收款、试衣间调货与小票打印，无缝同步线上会员折扣。</p>
+                <button type="button" class="spec-btn" data-spec="02">查看规格 —</button>
+              </div>
+              <svg class="mini-diagram" viewBox="0 0 96 76" fill="none" aria-hidden="true">
+                <rect x="10" y="12" width="76" height="10" rx="1.5" fill="rgba(43,138,198,0.18)" stroke="#2B8AC6" />
+                <rect x="10" y="29" width="54" height="10" rx="1.5" fill="rgba(11,13,16,0.08)" stroke="rgba(11,13,16,0.3)" />
+                <rect x="10" y="46" width="66" height="10" rx="1.5" fill="rgba(11,13,16,0.08)" stroke="rgba(11,13,16,0.3)" />
+              </svg>
+            </div>
+
+            <div class="companion-row">
+              <div>
+                <div class="companion-num-status">
+                  <span class="c-num">03</span>
+                  <span class="c-state live">● LIVE · 已上线</span>
+                </div>
+                <h4 data-i18n="m3Name">会员复购与售后工单</h4>
+                <p data-i18n="m3Sub">按消费频次与客单自动打标分组，内置自助换码退货流程，降低客服重复咨询。</p>
+                <button type="button" class="spec-btn" data-spec="03">查看规格 —</button>
+              </div>
+              <svg class="mini-diagram" viewBox="0 0 96 76" fill="none" aria-hidden="true">
+                <rect x="10" y="20" width="20" height="36" rx="2" stroke="#0B0D10" stroke-width="1.2" />
+                <rect x="38" y="20" width="20" height="36" rx="2" stroke="#0B0D10" stroke-width="1.2" />
+                <rect x="66" y="20" width="20" height="36" rx="2" stroke="#2B8AC6" stroke-width="1.4" />
+                <path d="M30 38 H38 M58 38 H66" stroke="#BE2026" stroke-width="1.4" />
+              </svg>
+            </div>
+
+            <div class="companion-row">
+              <div>
+                <div class="companion-num-status">
+                  <span class="c-num">04</span>
+                  <span class="c-state">○ BETA · 公测中</span>
+                </div>
+                <h4 data-i18n="m4Name">多仓路由与电子发票自动化</h4>
+                <p data-i18n="m4Sub">按收货省份智能匹配最近云仓发货，并按订单完结状态自动触发对账报表与开票。</p>
+                <button type="button" class="spec-btn" data-spec="04">查看规格 —</button>
+              </div>
+              <svg class="mini-diagram" viewBox="0 0 96 76" fill="none" aria-hidden="true">
+                <circle cx="22" cy="38" r="7" stroke="#0B0D10" stroke-width="1.2" />
+                <circle cx="52" cy="20" r="7" stroke="#2B8AC6" stroke-width="1.4" />
+                <circle cx="52" cy="56" r="7" stroke="#0B0D10" stroke-width="1.2" />
+                <circle cx="78" cy="38" r="7" stroke="#BE2026" stroke-width="1.4" />
+                <line x1="28" y1="34" x2="46" y2="23" stroke="rgba(11,13,16,0.38)" />
+                <line x1="28" y1="42" x2="46" y2="53" stroke="rgba(11,13,16,0.38)" />
+                <line x1="58" y1="23" x2="72" y2="34" stroke="#2B8AC6" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7 · Closing & Footer -->
+  <section class="closing-sec">
+    <div class="wrap">
+      <span class="cad-kicker">§ 07 · CLOSING</span>
+      <h2 class="closing-h2" data-i18n="closingTitle">
+        我们不想做把商家套牢的系统。<br />我们要做你随时可以<span class="gold">体面搬走</span>的底层。
+      </h2>
+      <p class="closing-lead" data-i18n="closingLead">
+        如果一个商业软件靠锁死数据才能留住客户，它配不上好的消费品牌。申请 30 天测试店，先导出一次看看再决定。
+      </p>
+      <div class="hero-actions" style="margin-top: 32px;">
+        <button type="button" class="chamfer-cta" id="openCalcClosingBtn" data-i18n="closingCta">
+          立即申请 30 天免佣测试店 →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="xy-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">PORTAPU · 泊铺</div>
+          <p class="footer-desc" data-i18n="footerDesc">
+            独立消费品牌与设计零售商的零抽成全渠道商业基础设施。标准格式随时可导出，月度账单清澈透明。
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>MODULES</h5>
+          <ul>
+            <li><a href="#promises">四大架构铁律</a></li>
+            <li><a href="#stack">四层商业底座</a></li>
+            <li><a href="#spectrum">省佣与开放度标尺</a></li>
+            <li><a href="#suite">1+3 模块定价</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>CONTACT</h5>
+          <ul>
+            <li><a href="mailto:hello@portapu.cloud">hello@portapu.cloud</a></li>
+            <li>API Schema v2.4 · JSON/CSV</li>
+            <li>杭州 / 上海企业迁移支持中心</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 PORTAPU COMMERCE OS · ZERO LOCK-IN</span>
+        <span>BUILT TO STAY OPEN · FREE TO EXPORT</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Spec Detail Modal -->
+  <div class="modal-backdrop" id="specModal" role="dialog" aria-modal="true" aria-labelledby="specModalTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="specModalTitle">模块规格</h3>
+        <button type="button" class="modal-x" id="specModalClose" aria-label="关闭规格弹窗">×</button>
+      </div>
+      <div id="specModalBody" style="font-size: 14.5px; color: var(--ink-muted); line-height: 1.72;"></div>
+      <div style="margin-top: 22px; display: flex; justify-content: flex-end;">
+        <button type="button" class="chamfer-cta" id="specToCalcBtn">带着此模块测算迁移省佣 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Migration Commission Calculator & Test Store Modal -->
+  <div class="modal-backdrop" id="calcModal" role="dialog" aria-modal="true" aria-labelledby="calcModalTitle">
+    <div class="modal-card">
+      <div class="modal-top">
+        <h3 id="calcModalTitle">迁移省佣测算与 30 天测试店开通</h3>
+        <button type="button" class="modal-x" id="calcModalClose" aria-label="关闭测算弹窗">×</button>
+      </div>
+
+      <div class="calc-box">
+        <div class="calc-row">
+          <span>当前月均交易额 (GMV)</span>
+          <strong id="gmvLabel">¥300,000 / 月</strong>
+        </div>
+        <input type="range" id="gmvRange" min="50000" max="2000000" step="50000" value="300000" style="width: 100%; accent-color: var(--cyan); margin-bottom: 14px;" />
+
+        <div class="calc-row">
+          <span>当前平台综合抽佣比例</span>
+          <strong id="rateLabel">6.5%</strong>
+        </div>
+        <input type="range" id="rateRange" min="2" max="15" step="0.5" value="6.5" style="width: 100%; accent-color: var(--crimson); margin-bottom: 12px;" />
+
+        <div class="calc-result">
+          <span style="font-family: var(--font-mono); font-size: 11px; color: var(--ink-muted);">迁入泊铺预计每年多省下：</span>
+          <strong id="annualSave">¥224,520</strong>
+        </div>
+      </div>
+
+      <form id="trialForm" novalidate>
+        <div class="form-field">
+          <label for="brandInput">品牌或店铺名称 *</label>
+          <input type="text" id="brandInput" placeholder="例如：良物司器物店 / 某服饰品牌" required />
+        </div>
+        <div class="form-field">
+          <label for="emailInput">工作邮箱或联系手机 *</label>
+          <input type="text" id="emailInput" placeholder="name@brand.com 或 138xxxx" required />
+        </div>
+        <div class="form-field">
+          <label for="platformSelect">当前所在系统</label>
+          <select id="platformSelect">
+            <option value="youzan">有赞 / 微盟 / 传统saas商城</option>
+            <option value="shopify">Shopify / 跨境独立站</option>
+            <option value="tmall">大型内容或货架电商平台</option>
+            <option value="new">全新品牌冷启动筹备中</option>
+          </select>
+        </div>
+        <button type="submit" class="chamfer-cta" style="width: 100%; justify-content: center;">生成测试店并发送迁移检查单 →</button>
+        <p class="form-msg" id="trialFormMsg"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

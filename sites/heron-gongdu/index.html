@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>工度 GONGDU — 全屋装修审图核验与闭口报价平台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Precision CAD Crosshair Guides (Active inside drafting hero & floor-plan sheet) -->
+  <div class="cross-x" id="crossX" aria-hidden="true"></div>
+  <div class="cross-y" id="crossY" aria-hidden="true"></div>
+  <div class="scale-hud" id="scaleHud" aria-hidden="true">
+    <span class="hud-dot" id="hudDot"></span>
+    <span id="hudCoord">SCALE 1:50 · 108㎡</span>
+    <span class="sep">|</span>
+    <span id="hudFlagCount">5 处待纠错</span>
+  </div>
+
+  <!-- Fixed Architectural Header -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#hero" class="brand" aria-label="工度 GONGDU">
+        <span class="brand-glyph" aria-hidden="true"></span>
+        <span>GONGDU</span>
+        <span class="brand-cn">工度</span>
+      </a>
+
+      <nav class="top-nav" aria-label="主导航">
+        <a href="#auditor" data-i18n="navAudit">户型审图</a>
+        <a href="#workflow" data-i18n="navFlow">分期托管</a>
+        <a href="#archive" data-i18n="navArchive">工艺实拍</a>
+        <a href="#budget" data-i18n="navBudget">闭口报价</a>
+        <a href="#book" data-i18n="navBook">预约量房</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="ghost-action" id="langToggle" aria-label="切换中英文">EN / 中</button>
+        <button type="button" class="ghost-action" id="openSnapBtn" aria-label="打开对比清单">
+          <span data-i18n="snapBtn">对比单</span> [<strong id="snapCount">0</strong>]
+        </button>
+        <button type="button" class="header-cta" id="jumpBookBtn" data-i18n="topCta">免费审图</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- S1 · Full-Bleed Architectural Blueprint Hero -->
+  <section class="hero-sec" id="hero">
+    <div class="hero-bg-layer" aria-hidden="true">
+      <img src="/src/assets/images/gongdu_hero_blueprint_1797870841473.jpg" alt="米白制图桌上的户型平面草图、黄铜比例尺与白橡木小样" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+      <div class="hero-bg-scrim"></div>
+    </div>
+
+    <a href="#auditor" class="hero-pin-float" aria-label="跳转至 108 平户型审图纠错台">
+      <span class="pin-pulse" aria-hidden="true"></span>
+      <span class="hero-pin-copy">
+        <strong id="heroPinTitle">检出 5 处高发施工冲突</strong>
+        <span id="heroPinSub">点击进入 108㎡ 户型图逐项拦截 →</span>
+      </span>
+    </a>
+
+    <div class="wrap">
+      <div class="hero-top-meta">
+        <span>SHEET GD-2026-A01 · 住宅硬装施工图预审系统</span>
+        <span>UNIT: MM · 误差公差 ±2.0 MM</span>
+        <span class="rev">REV 04 · 闭口合同零增项</span>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="hero-content">
+        <div class="hero-kicker" data-i18n="heroKicker">开工之前先审图 · 拒绝拆墙后才加价</div>
+        <h1 class="hero-title" data-i18n="heroTitle">
+          把装修坑留在<br /><mark>图纸阶段</mark>，<br />再动手拆第一面墙。
+        </h1>
+        <p class="hero-lead" data-i18n="heroLead">
+          上传开发商户型图或老房量尺草稿，工度在开工前逐层标红「冰箱撞门、插座被挡、水电漏报」等隐性返工项，经你逐项签核后生成闭口合同并分四期托管验收。
+        </p>
+        <div class="hero-ctas">
+          <a href="#auditor" class="btn-primary" data-i18n="heroCta1">体验户型审图纠错 →</a>
+          <a href="#budget" class="btn-outline" data-i18n="heroCta2">测算闭口报价</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-guarantees">
+      <div class="wrap">
+        <div class="guarantee-row">
+          <div class="g-cell">
+            <strong>0 恶意增项</strong>
+            <span data-i18n="g1">预算超 3% 由工度全额承担</span>
+          </div>
+          <div class="g-cell">
+            <strong>58 验收节点</strong>
+            <span data-i18n="g2">水电木瓦激光公差复核</span>
+          </div>
+          <div class="g-cell">
+            <strong>¥1,680 / ㎡</strong>
+            <span data-i18n="g3">标准全包透明闭口参考基准</span>
+          </div>
+          <div class="g-cell">
+            <strong>10 年质保</strong>
+            <span data-i18n="g4">隐蔽水电与防水终身电子存档</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S2 · Interactive 108㎡ Apartment Floor-Plan CAD Auditor -->
+  <section class="auditor-sec" id="auditor">
+    <div class="wrap">
+      <div class="sec-stamp">
+        <span class="sec-stamp-left"><span class="sec-idx">01</span> <span data-i18n="sec1Stamp">LIVE FLOOR-PLAN AUDIT · 108㎡ 户型红线校核台</span></span>
+        <span>SWITCH LAYERS &amp; APPROVE FIXES IN REAL TIME</span>
+      </div>
+
+      <div class="auditor-head">
+        <h2 class="sec-h2" data-i18n="audH2">点击红标位置，<br />实时改图并锁定省钱清单。</h2>
+        <p class="sec-lead" data-i18n="audLead">
+          以真实「108㎡ 三室两厅 · 老房全改」初稿施工图为例：切换不同 CAD 图层查看隐性冲突，点击「采纳纠错」即可看到门扇、点位与墙体走线的即时修正。
+        </p>
+      </div>
+
+      <div class="cad-toolbar">
+        <div class="layer-tabs" role="tablist" aria-label="切换施工图层">
+          <button type="button" class="layer-btn active" data-layer="all">全部图层 (5)</button>
+          <button type="button" class="layer-btn" data-layer="mep">水电与弱电 (3)</button>
+          <button type="button" class="layer-btn" data-layer="millwork">门扇与木作 (2)</button>
+        </div>
+        <div class="cad-actions-bar">
+          <span class="savings-readout">已拦截隐性返工<strong id="savedTotal">¥0</strong> / ¥18,400</span>
+          <button type="button" class="mini-btn accent" id="approveAllBtn">一键全部采纳</button>
+          <button type="button" class="mini-btn" id="resetPlanBtn">还原原图</button>
+        </div>
+      </div>
+
+      <div class="auditor-frame">
+        <!-- Left Interactive Floor-Plan SVG Stage -->
+        <div class="plan-stage" id="planStage">
+          <div class="plan-meta-bar">
+            <span>DWG: GD-108-A02 · 建筑平面与机电预审叠合图</span>
+            <span class="plan-badge" id="planStatusBadge">5 处待纠错</span>
+          </div>
+
+          <svg class="floorplan-svg" id="floorplanSvg" viewBox="0 0 760 468" role="img" aria-label="108平方米三室两厅互动装修审图平面图">
+            <!-- Outer Architectural Dimension Lines -->
+            <g class="cad-dim">
+              <line x1="56" y1="28" x2="704" y2="28" />
+              <line x1="56" y1="21" x2="56" y2="35" />
+              <line x1="704" y1="21" x2="704" y2="35" />
+              <text x="380" y="21" text-anchor="middle">12,600 mm · 南北通透开间</text>
+
+              <line x1="28" y1="52" x2="28" y2="424" />
+              <line x1="21" y1="52" x2="35" y2="52" />
+              <line x1="21" y1="424" x2="35" y2="424" />
+              <text x="20" y="238" text-anchor="middle" transform="rotate(-90 20 238)">8,600 mm · 进深</text>
+            </g>
+
+            <!-- Structural Outer Walls & Load-Bearing Pillars -->
+            <rect x="56" y="52" width="648" height="372" class="cad-wall" />
+            <rect x="56" y="52" width="16" height="60" class="cad-load" />
+            <rect x="688" y="52" width="16" height="60" class="cad-load" />
+            <rect x="56" y="364" width="16" height="60" class="cad-load" />
+            <rect x="688" y="364" width="16" height="60" class="cad-load" />
+            <rect x="334" y="182" width="14" height="44" class="cad-load" />
+            <rect x="472" y="182" width="14" height="44" class="cad-load" />
+
+            <!-- Interior Partition Walls -->
+            <g class="cad-partition">
+              <!-- Kitchen / Dining divider with doorway gap at y=126..170 -->
+              <line x1="210" y1="52" x2="210" y2="122" />
+              <line x1="210" y1="176" x2="210" y2="190" />
+              <!-- Entry right divider -->
+              <line x1="380" y1="52" x2="380" y2="112" />
+              <line x1="480" y1="52" x2="480" y2="424" />
+              <!-- Public / Private horizontal divider -->
+              <line x1="56" y1="190" x2="210" y2="190" />
+              <line x1="340" y1="190" x2="340" y2="424" />
+              <!-- Balcony sliding glass line -->
+              <line x1="56" y1="374" x2="340" y2="374" stroke-dasharray="10 4" />
+              <!-- Public Bath divider -->
+              <line x1="340" y1="274" x2="480" y2="274" />
+              <!-- Guest Bedroom / Master Bedroom divider -->
+              <line x1="480" y1="210" x2="704" y2="210" />
+              <!-- Master Bath box -->
+              <line x1="564" y1="210" x2="564" y2="310" />
+              <line x1="480" y1="310" x2="564" y2="310" />
+            </g>
+
+            <!-- Entry Door (Top) -->
+            <g stroke="#282828" fill="none" stroke-width="1.2">
+              <line x1="408" y1="52" x2="408" y2="90" />
+              <path d="M 408 90 A 38 38 0 0 0 446 52" stroke-dasharray="3 3" stroke-opacity="0.5" />
+              <rect x="406" y="48" width="42" height="6" fill="#FAF9F4" stroke="none" />
+            </g>
+
+            <!-- Architectural Furniture Outlines -->
+            <g class="cad-furn">
+              <!-- Kitchen L-counter + Stove + Sink -->
+              <path d="M 64 60 H 198 V 96 H 100 V 180 H 64 Z" />
+              <circle cx="82" cy="144" r="9" fill="none" stroke="#6E6B63" />
+              <circle cx="82" cy="118" r="7" fill="none" stroke="#6E6B63" />
+              <rect x="122" y="66" width="38" height="22" rx="1" fill="none" stroke="#6E6B63" />
+              <!-- Fridge Box (tight to kitchen door!) -->
+              <rect x="164" y="132" width="36" height="44" fill="rgba(60,80,98,0.14)" stroke="#3C5062" />
+              <!-- Dining Table + Sideboard -->
+              <rect x="234" y="60" width="104" height="24" />
+              <rect x="248" y="108" width="76" height="48" />
+              <rect x="260" y="96" width="18" height="9" />
+              <rect x="294" y="96" width="18" height="9" />
+              <rect x="260" y="159" width="18" height="9" />
+              <rect x="294" y="159" width="18" height="9" />
+              <!-- Shoe Cabinet -->
+              <rect x="454" y="62" width="20" height="98" />
+              <!-- Living Room Sofa + Coffee Table + TV Console -->
+              <path d="M 74 224 H 124 V 338 H 74 Z" />
+              <rect x="148" y="256" width="66" height="46" />
+              <rect x="296" y="220" width="26" height="122" />
+              <!-- Guest Bed -->
+              <rect x="576" y="64" width="112" height="114" />
+              <rect x="652" y="76" width="24" height="36" />
+              <rect x="652" y="130" width="24" height="36" />
+              <!-- Public Bath vanity & WC -->
+              <rect x="352" y="286" width="46" height="28" />
+              <ellipse cx="448" cy="306" rx="14" ry="18" />
+              <line x1="340" y1="352" x2="480" y2="352" stroke-dasharray="4 3" />
+              <!-- Master Bed (Right Wall!) -->
+              <rect x="596" y="264" width="96" height="120" />
+              <rect x="658" y="276" width="24" height="40" />
+              <rect x="658" y="330" width="24" height="40" />
+              <!-- Master Bath Shower / Vanity -->
+              <rect x="490" y="220" width="38" height="28" />
+              <circle cx="542" cy="240" r="10" fill="none" stroke="#6E6B63" />
+            </g>
+
+            <!-- Room Labels -->
+            <text x="128" y="122" text-anchor="middle" class="cad-room-label">厨房</text>
+            <text x="128" y="136" text-anchor="middle" class="cad-room-area">8.6㎡</text>
+            <text x="286" y="136" text-anchor="middle" class="cad-room-label">餐厅</text>
+            <text x="286" y="150" text-anchor="middle" class="cad-room-area">14.5㎡</text>
+            <text x="424" y="136" text-anchor="middle" class="cad-room-label">玄关</text>
+            <text x="424" y="150" text-anchor="middle" class="cad-room-area">6.2㎡</text>
+            <text x="530" y="128" text-anchor="middle" class="cad-room-label">次卧</text>
+            <text x="530" y="142" text-anchor="middle" class="cad-room-area">13.8㎡</text>
+            <text x="252" y="280" text-anchor="middle" class="cad-room-label">客厅</text>
+            <text x="252" y="294" text-anchor="middle" class="cad-room-area">28.4㎡</text>
+            <text x="198" y="404" text-anchor="middle" class="cad-room-label">南向观景阳台 · 7.4㎡</text>
+            <text x="410" y="236" text-anchor="middle" class="cad-room-label">过道</text>
+            <text x="410" y="388" text-anchor="middle" class="cad-room-label">公卫</text>
+            <text x="410" y="402" text-anchor="middle" class="cad-room-area">4.6㎡</text>
+            <text x="640" y="406" text-anchor="middle" class="cad-room-label">主卧 · 17.6㎡</text>
+            <text x="522" y="282" text-anchor="middle" class="cad-room-label">主卫</text>
+
+            <!-- CAD LAYER 1: MILLWORK & DOORS (Dynamic Geometry Switch!) -->
+            <g class="cad-layer" data-group="millwork" id="layerMillwork">
+              <!-- Clash 02: Kitchen Swing Door vs Fixed Pocket Door -->
+              <g id="kitchenDoorOriginal">
+                <line x1="210" y1="122" x2="176" y2="156" stroke="#E0462B" stroke-width="2" />
+                <path d="M 176 156 A 48 48 0 0 0 210 176" fill="none" stroke="#E0462B" stroke-dasharray="3 3" stroke-width="1.3" />
+              </g>
+              <g id="kitchenDoorFixed" style="display:none;">
+                <rect x="206" y="96" width="8" height="32" fill="#2C5E48" opacity="0.28" stroke="#2C5E48" stroke-width="1" />
+                <line x1="210" y1="122" x2="210" y2="176" stroke="#2C5E48" stroke-width="2.2" stroke-dasharray="6 3" />
+              </g>
+
+              <!-- Clash 03: Master Bath Door Facing Bed vs Shifted Side Pocket Door -->
+              <g id="bathDoorOriginal">
+                <line x1="564" y1="262" x2="600" y2="294" stroke="#E0462B" stroke-width="2" />
+                <path d="M 600 294 A 46 46 0 0 1 564 308" fill="none" stroke="#E0462B" stroke-dasharray="3 3" stroke-width="1.3" />
+              </g>
+              <g id="bathDoorFixed" style="display:none;">
+                <line x1="564" y1="258" x2="564" y2="310" stroke="#2A2A26" stroke-width="2.2" />
+                <rect x="524" y="306" width="34" height="8" fill="#2C5E48" opacity="0.25" stroke="#2C5E48" stroke-width="1" />
+                <line x1="556" y1="310" x2="578" y2="338" stroke="#2C5E48" stroke-width="1.6" stroke-dasharray="4 3" />
+              </g>
+
+              <!-- Highlight Zones -->
+              <ellipse id="ring-kitchen" class="clash-ring" cx="196" cy="148" rx="34" ry="30" />
+              <ellipse id="ring-bath" class="clash-ring" cx="578" cy="284" rx="28" ry="32" />
+
+              <g class="fp-pin" data-id="kitchen" transform="translate(196, 148)" tabindex="0" role="button" aria-label="02 厨房冰箱门打架">
+                <circle class="outer" r="12" fill="#E0462B" stroke="#FAF9F4" stroke-width="2" />
+                <text y="3.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#fff">02</text>
+              </g>
+              <g class="fp-pin" data-id="bath" transform="translate(578, 284)" tabindex="0" role="button" aria-label="03 主卫门直冲床头">
+                <circle class="outer" r="12" fill="#E0462B" stroke="#FAF9F4" stroke-width="2" />
+                <text y="3.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#fff">03</text>
+              </g>
+            </g>
+
+            <!-- CAD LAYER 2: MEP / ELECTRICAL / WI-FI (Dynamic Nodes!) -->
+            <g class="cad-layer" data-group="mep" id="layerMep">
+              <!-- Clash 01: Sideboard socket relocated -->
+              <circle id="socketOriginal" cx="286" cy="64" r="5" fill="#E0462B" />
+              <g id="socketFixed" style="display:none;">
+                <rect x="276" y="80" width="20" height="7" fill="#2C5E48" />
+                <line x1="252" y1="84" x2="320" y2="84" stroke="#2C5E48" stroke-width="1.5" stroke-dasharray="3 2" />
+              </g>
+
+              <!-- Clash 04: Weak-current box ventilation + CAT6 line -->
+              <rect id="panelOriginal" x="457" y="96" width="14" height="22" fill="#E0462B" />
+              <g id="panelFixed" style="display:none;">
+                <rect x="457" y="96" width="14" height="22" fill="#2C5E48" />
+                <path d="M 457 107 L 310 107 L 310 246" fill="none" stroke="#2C5E48" stroke-width="1.4" stroke-dasharray="4 3" />
+              </g>
+
+              <!-- Clash 05: Missing Living Room Outlets -->
+              <g id="outletsFixed" style="display:none;" fill="#2C5E48">
+                <circle cx="308" cy="236" r="3.5" />
+                <circle cx="308" cy="264" r="3.5" />
+                <circle cx="308" cy="292" r="3.5" />
+                <circle cx="308" cy="322" r="3.5" />
+                <circle cx="94" cy="238" r="3.5" />
+                <circle cx="94" cy="320" r="3.5" />
+              </g>
+
+              <ellipse id="ring-sideboard" class="clash-ring" cx="286" cy="72" rx="34" ry="18" />
+              <ellipse id="ring-panel" class="clash-ring" cx="464" cy="107" rx="22" ry="26" />
+              <ellipse id="ring-outlets" class="clash-ring" cx="308" cy="280" rx="22" ry="48" />
+
+              <g class="fp-pin active" data-id="sideboard" transform="translate(286, 72)" tabindex="0" role="button" aria-label="01 餐边柜遮挡插座">
+                <circle class="outer" r="12" fill="#E0462B" stroke="#FAF9F4" stroke-width="2" />
+                <text y="3.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#fff">01</text>
+              </g>
+              <g class="fp-pin" data-id="panel" transform="translate(464, 107)" tabindex="0" role="button" aria-label="04 弱电箱散热受限">
+                <circle class="outer" r="12" fill="#E0462B" stroke="#FAF9F4" stroke-width="2" />
+                <text y="3.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#fff">04</text>
+              </g>
+              <g class="fp-pin" data-id="outlets" transform="translate(308, 280)" tabindex="0" role="button" aria-label="05 水电点位漏报">
+                <circle class="outer" r="12" fill="#E0462B" stroke="#FAF9F4" stroke-width="2" />
+                <text y="3.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#fff">05</text>
+              </g>
+            </g>
+          </svg>
+
+          <div class="plan-note-foot">
+            <span id="planActiveCaption">当前节点：01 餐边柜遮挡插座 — 常规 300mm 高度被定制背板压住</span>
+            <span>TOLERANCE ±2.0 MM</span>
+          </div>
+        </div>
+
+        <!-- Right Issue Checklist Queue -->
+        <aside class="issue-panel" aria-label="施工图纠错列表">
+          <div class="issue-head">
+            <span>CLASH LOG · 待签核冲突</span>
+            <span id="queueStat">0 / 5 已拦截</span>
+          </div>
+          <div class="issue-list" id="issueList"></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 · Dark Charcoal 4-Stage Escrow & Acceptance Loop -->
+  <section class="loop-sec" id="workflow">
+    <div class="wrap">
+      <div class="sec-stamp">
+        <span class="sec-stamp-left"><span class="sec-idx">02</span> <span data-i18n="sec2Stamp">ESCROW WORKFLOW · 四阶段验收与资金托管</span></span>
+        <span>NO PAYMENT RELEASED WITHOUT SIGNED CHECKLIST</span>
+      </div>
+
+      <div class="loop-head">
+        <h2 class="sec-h2" style="color:var(--ink-inverse);" data-i18n="loopH2">工度查 → 你签字 → 再施工 → 节点验。</h2>
+        <p data-i18n="loopLead">打破「先交 80% 工程款再求着返工」的旧规矩：每笔款项均锁在银行共管账户，只有业主签核该阶段激光实测单后才会放款。</p>
+      </div>
+
+      <div class="phase-tabs" role="tablist" aria-label="查看四个施工验收阶段" id="phaseTabs">
+        <button type="button" class="phase-tab active" data-phase="0">
+          <span class="pt-num"><span>PHASE 01</span><span>30%</span></span>
+          <strong>审图锁定闭口价</strong>
+          <span class="pt-sub">DAY 01–07 · 图纸签核</span>
+        </button>
+        <button type="button" class="phase-tab" data-phase="1">
+          <span class="pt-num"><span>PHASE 02</span><span>30%</span></span>
+          <strong>水电隐蔽压测</strong>
+          <span class="pt-sub">DAY 08–22 · 管线存档</span>
+        </button>
+        <button type="button" class="phase-tab" data-phase="2">
+          <span class="pt-num"><span>PHASE 03</span><span>30%</span></span>
+          <strong>木瓦油漆收口</strong>
+          <span class="pt-sub">DAY 23–60 · 公差复检</span>
+        </button>
+        <button type="button" class="phase-tab" data-phase="3">
+          <span class="pt-num"><span>PHASE 04</span><span>10%</span></span>
+          <strong>环保入住托管</strong>
+          <span class="pt-sub">入住 +30 天 · 尾款释放</span>
+        </button>
+      </div>
+
+      <div class="phase-detail" id="phaseDetail"></div>
+    </div>
+  </section>
+
+  <!-- S4 · Asymmetric Material Craft & Real-Site Tolerance Archive -->
+  <section class="archive-sec" id="archive">
+    <div class="wrap">
+      <div class="sec-stamp">
+        <span class="sec-stamp-left"><span class="sec-idx">03</span> <span data-i18n="sec3Stamp">SITE ARCHIVE · 真实工艺收口与完工实拍</span></span>
+        <span>DOCUMENTED TOLERANCE SPECIFICATIONS</span>
+      </div>
+
+      <div class="archive-head">
+        <h2 class="sec-h2" data-i18n="archH2">把看不见的收口，<br />拍成能核对的毫米标准。</h2>
+        <div class="filter-bar" role="tablist" aria-label="按工种筛选实拍">
+          <button type="button" class="arch-tab active" data-cat="all">全部实拍</button>
+          <button type="button" class="arch-tab" data-cat="joinery">木作收口</button>
+          <button type="button" class="arch-tab" data-cat="wet">厨卫防潮</button>
+          <button type="button" class="arch-tab" data-cat="space">完工实景</button>
+        </div>
+      </div>
+
+      <div class="archive-grid" id="archiveGrid">
+        <article class="arch-item arch-feature" data-cat="joinery">
+          <div class="arch-img-box">
+            <img src="/src/assets/images/gongdu_oak_joinery_1797870843764.jpg" alt="定制白橡木柜门与艺术漆墙面的垂直阴影缝及青铜暗拉手" referrerpolicy="no-referrer" onerror="this.style.opacity='0.3'" />
+          </div>
+          <div class="arch-cap">
+            <strong>白橡木通顶柜 × 墙体阴影缝</strong>
+            <code>缝隙公差 ≤ 1.5 mm</code>
+          </div>
+          <p class="arch-desc">激光水平仪先找平墙体再复尺下单，拒绝厚重打胶收边，长期干燥不发霉开裂。</p>
+        </article>
+
+        <div class="arch-stack">
+          <article class="arch-item wide" data-cat="space">
+            <div class="arch-img-box">
+              <img src="/src/assets/images/gongdu_living_space_1797870842900.jpg" alt="自然采光下的石灰基微水泥客厅与浅橡木宽板地板" referrerpolicy="no-referrer" onerror="this.style.opacity='0.3'" />
+            </div>
+            <div class="arch-cap">
+              <strong>南向客餐厅 · 暖白石灰基墙面与宽板实木</strong>
+              <code>平整度 ≤ 2.0 mm / 2m</code>
+            </div>
+            <p class="arch-desc">108㎡ 老房全改交付实景：踢脚线内嵌与墙面齐平，朝南采光无冗余吊顶压层高。</p>
+          </article>
+
+          <div class="arch-sub-grid">
+            <article class="arch-item" data-cat="wet">
+              <div class="arch-img-box">
+                <img src="/src/assets/images/gongdu_kitchen_detail_1797870843310.jpg" alt="哑光洞石感石英石厨房台面与长虹玻璃口袋推拉门" referrerpolicy="no-referrer" onerror="this.style.opacity='0.3'" />
+              </div>
+              <div class="arch-cap">
+                <strong>长虹玻璃口袋门</strong>
+                <code>轨道零地槛</code>
+              </div>
+              <p class="arch-desc">消除平开门与冰箱撞角，吊轨承重 80kg，厨房动线一次顺畅。</p>
+            </article>
+
+            <article class="arch-item" data-cat="wet">
+              <div class="arch-img-box">
+                <img src="/src/assets/images/gongdu_tile_plumbing_1797870843786.jpg" alt="砂岩质感瓷砖45度海棠角拼缝与入墙式拉丝黄铜暗装阀" referrerpolicy="no-referrer" onerror="this.style.opacity='0.3'" />
+              </div>
+              <div class="arch-cap">
+                <strong>45° 海棠角 × 暗装阀</strong>
+                <code>打压 0.8 MPa</code>
+              </div>
+              <p class="arch-desc">主卫淋浴墙预埋双层防渗套管，阳角倒角无缝拼接不崩瓷。</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5 · Interactive Per-㎡ Closed-Price Budget Ledger -->
+  <section class="budget-sec" id="budget">
+    <div class="wrap">
+      <div class="sec-stamp">
+        <span class="sec-stamp-left"><span class="sec-idx">04</span> <span data-i18n="sec4Stamp">FIXED-PRICE LEDGER · 透明平米闭口预算单</span></span>
+        <span>EXACT LINE ITEMS WRITTEN INTO CONTRACT</span>
+      </div>
+
+      <div class="budget-controls">
+        <div>
+          <div class="slider-top">
+            <label for="areaSlider">建筑面积 · FLOOR AREA</label>
+            <span class="area-readout"><span id="areaVal">108</span><small>㎡</small></span>
+          </div>
+          <input type="range" id="areaSlider" class="area-slider" min="55" max="180" value="108" />
+          <div class="area-presets">
+            <button type="button" class="preset-chip" data-area="65">65㎡ 两居</button>
+            <button type="button" class="preset-chip" data-area="90">90㎡ 刚需</button>
+            <button type="button" class="preset-chip active" data-area="108">108㎡ 三居</button>
+            <button type="button" class="preset-chip" data-area="145">145㎡ 改善</button>
+          </div>
+        </div>
+
+        <div class="tier-switch" role="tablist" aria-label="切换施工档次">
+          <button type="button" class="tier-btn" data-tier="lite">
+            <strong>精简翻新</strong>
+            <span>¥1,280 / ㎡</span>
+          </button>
+          <button type="button" class="tier-btn active" data-tier="std">
+            <strong>标准整装</strong>
+            <span>¥1,680 / ㎡</span>
+          </button>
+          <button type="button" class="tier-btn" data-tier="oak">
+            <strong>实木高定</strong>
+            <span>¥2,380 / ㎡</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="budget-ledger" id="budgetLedger"></div>
+      <div class="b-total-bar">
+        <span class="bt-note" id="budgetSavedNote">已联动审图结果：预审阶段预计拦截隐性增项 ¥0（可在上方点选采纳）</span>
+        <span class="bt-sum">闭口合同估算总价<strong id="budgetTotal">¥181,440</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6 · FAQ Accordion & Architectural Title-Block Inspection Sheet -->
+  <section class="faq-book-sec" id="book">
+    <div class="wrap">
+      <div class="faq-wrap">
+        <div class="sec-stamp">
+          <span class="sec-stamp-left"><span class="sec-idx">05</span> <span>FAQ · 业主开工前最常问的四件事</span></span>
+          <span>TRANSPARENT CONTRACT TERMS</span>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item open">
+            <button type="button" class="faq-q"><span>「零增项闭口合同」真的不会在拆墙后临时加钱吗？</span><span class="faq-plus">+</span></button>
+            <div class="faq-a">除非业主主动提出变更方案或增加全新功能（如临时加装新风/地暖），否则原审图范围内出现的漏算水电点位、墙面垂直找平差、门洞修补等隐性成本，凡超出合同总价 3% 的部分全部由工度自行承担。</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><span>老房子有承重墙和老旧铸铁管，审图阶段会直接标出来吗？</span><span class="faq-plus">+</span></button>
+            <div class="faq-a">会。首次免费上门量房时，工程师会携带激光测距仪与金属探测仪核实承重结构、主排污立管位置与强弱电入户负荷，出具红黄双色《结构与管道风险预审单》，绝不先签约再劝拆改。</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><span>如果工期延误，或者某个节点验收不达标怎么办？</span><span class="faq-plus">+</span></button>
+            <div class="faq-a">工期写入正式合同条款，非不可抗力延期每天赔付业主 ¥200（直接从尾款中抵扣）。节点未通过业主签字验收前，托管账户严禁放款，并要求项目经理 48 小时内完成返修与二次复检。</div>
+          </div>
+          <div class="faq-item">
+            <button type="button" class="faq-q"><span>只想先做一次独立付费审图，不一定要在工度施工可以吗？</span><span class="faq-plus">+</span></button>
+            <div class="faq-a">完全可以。我们提供独立的 ¥1,200/套《施工图避坑核验包》，包含水电点位复核、门扇柜体打架排查与 6 大项分项工程量清单，你可拿着审图报告直接找任意施工方比价防坑。</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Architectural Title-Block Inspection Booking Sheet -->
+      <div class="titleblock">
+        <div class="tb-left">
+          <div>
+            <span class="tb-kicker">+ FINAL SIGN-OFF · 免费量房与图纸预审单</span>
+            <h2 class="tb-h2" data-i18n="tbH2">预约上门激光复尺，<br />72 小时出具红线避坑图。</h2>
+            <p class="tb-p">
+              右侧图签栏会自动汇总你上方「户型审图」已拦截的隐性增项与「闭口预算单」测算金额。提交后生成专属单号，并可存入对比单随时调阅。
+            </p>
+          </div>
+
+          <div class="tb-grid">
+            <div class="tb-field">
+              <label for="cfgCity">所在城市 · CITY</label>
+              <select id="cfgCity">
+                <option value="SH">上海 · SHANGHAI</option>
+                <option value="HZ">杭州 · HANGZHOU</option>
+                <option value="SZ">苏州 · SUZHOU</option>
+                <option value="NJ">南京 · NANJING</option>
+                <option value="BJ">北京 · BEIJING</option>
+              </select>
+            </div>
+            <div class="tb-field">
+              <label for="cfgType">房屋类型 · CONDITION</label>
+              <select id="cfgType">
+                <option value="老房全改">老房全改（需拆除翻新）</option>
+                <option value="毛坯新房">毛坯新房（从零规划）</option>
+                <option value="精装微改">精装微改（局改换装）</option>
+              </select>
+            </div>
+            <div class="tb-field">
+              <label for="cfgEstate">小区名称 · RESIDENCE</label>
+              <input id="cfgEstate" type="text" placeholder="例如：翠湖天地 / 静安新城" value="静安新城三期" />
+            </div>
+            <div class="tb-field">
+              <label for="cfgSeason">意向开工 · SCHEDULE</label>
+              <select id="cfgSeason">
+                <option value="2027 Q1">2027 Q1（年后开工）</option>
+                <option value="2027 Q2">2027 Q2（春夏避潮）</option>
+                <option value="近期勘察">本月内先出预审图</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="tb-right">
+          <div class="tb-cells">
+            <div class="tb-cell"><span>SHEET NO.</span><strong id="stSheet">GD-SH-108-S</strong></div>
+            <div class="tb-cell"><span>AREA / TIER</span><strong id="stMeta">108㎡ · 标准整装</strong></div>
+            <div class="tb-cell"><span>AUDIT FLAGS</span><strong id="stAudit" class="warn">0 / 5 已纠错</strong></div>
+            <div class="tb-cell"><span>INTERCEPTED</span><strong id="stSaved" class="saved">¥0</strong></div>
+            <div class="tb-cell"><span>ESCROW SPLIT</span><strong>30 / 30 / 30 / 10</strong></div>
+            <div class="tb-cell"><span>WARRANTY</span><strong>10 年隐蔽工程</strong></div>
+          </div>
+
+          <div class="tb-submit-box">
+            <div class="tb-price-line">
+              <span>闭口合同参考总价</span>
+              <strong id="stPrice">¥181,440</strong>
+            </div>
+            <button type="button" class="tb-submit-btn" id="bookSubmitBtn">生成预审单并加入对比清单 →</button>
+            <div class="tb-receipt" id="bookReceipt"></div>
+            <span class="tb-foot-note">首次激光复尺免费 · 拒绝电话骚扰推销</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Blueprint Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div class="foot-col">
+          <h4>GONGDU · 工度</h4>
+          <p>专注住宅施工图预审、闭口报价与四期资金托管。<br />让普通业主在拆第一面墙前，就看得懂每一笔预算去向。</p>
+        </div>
+        <div class="foot-col">
+          <h4>核心模块</h4>
+          <ul>
+            <li><a href="#auditor">108㎡ 户型审图台</a></li>
+            <li><a href="#workflow">四阶段验收托管</a></li>
+            <li><a href="#archive">工艺收口实拍</a></li>
+            <li><a href="#budget">闭口预算计算器</a></li>
+          </ul>
+        </div>
+        <div class="foot-col">
+          <h4>驻点城市</h4>
+          <p>上海静安 · 杭州滨江 · 苏州园区<br />南京建邺 · 北京朝阳<br />周一至周日 09:30—19:30</p>
+        </div>
+        <div class="foot-col">
+          <h4>监理专线</h4>
+          <p>audit@gongduhome.cn<br />托管热线：400-810-2046<br />延期赔付写入主合同条款</p>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 GONGDU HOME AUDIT · 工度装修审图与闭口监理</span>
+        <span>TOLERANCE ±2.0 MM · FIXED-PRICE CONTRACT</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Audit Comparison Drawer -->
+  <div class="drawer-backdrop" id="snapDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="预审对比清单">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h3>预审对比单 · SNAPSHOTS</h3>
+        <button type="button" class="icon-close" id="closeSnapBtn" aria-label="关闭对比清单">×</button>
+      </div>
+      <div class="drawer-body" id="snapList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./main.js"></script>
+</body>
+</html>

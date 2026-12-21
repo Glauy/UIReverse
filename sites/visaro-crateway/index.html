@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRATEWAY 典藏渡 — 跨国器物、弦乐器与巡展胶片恒温通关平台</title>
+  <meta name="description" content="CRATEWAY 典藏渡：专注国际借展艺术品、古董弦乐器 CITES 准证、未曝光银盐胶片免 X 光手检及 ATA 单证册跨境恒温清关直运。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- S0: Inset Floating Warm Header -->
+  <div class="cw-header-wrap">
+    <header class="cw-header" aria-label="主导航">
+      <a href="#top" class="cw-brand" aria-label="CRATEWAY 典藏渡首页">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+          <path d="M3 10h18M9 4v16M15 4v16"></path>
+        </svg>
+        <span data-i18n="brandName">CRATEWAY · 典藏渡</span>
+      </a>
+
+      <nav aria-label="导航目录">
+        <ul class="cw-nav">
+          <li><a href="#top" class="active" data-i18n="navHome">总览</a></li>
+          <li><a href="#tracks" data-i18n="navTracks">承运品类</a></li>
+          <li><a href="#routes" data-i18n="navRoutes">口岸航线</a></li>
+          <li><a href="#pricing" data-i18n="navPrice">透明资费</a></li>
+          <li><a href="#intake" data-i18n="navIntake">清关申报</a></li>
+        </ul>
+      </nav>
+
+      <div class="cw-actions">
+        <button type="button" class="lang-toggle" id="langBtn">EN</button>
+        <a href="#intake" class="btn btn-dark nav-cta" data-i18n="navCta">预约口岸专员</a>
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="展开菜单" aria-expanded="false">=</button>
+      </div>
+    </header>
+  </div>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="移动端菜单">
+    <a href="#top" data-i18n="navHome">总览</a>
+    <a href="#tracks" data-i18n="navTracks">承运品类</a>
+    <a href="#routes" data-i18n="navRoutes">口岸航线</a>
+    <a href="#pricing" data-i18n="navPrice">透明资费</a>
+    <a href="#intake" data-i18n="navIntake">清关申报</a>
+  </nav>
+
+  <main id="top">
+    <!-- S1: Asymmetric Hero + Live Vertical-Scrolling Perforated Customs Ticket -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="section-pill" data-i18n="heroBadge">ATA 国际商会认证通道 · 覆盖全球 38 座展馆口岸 · Est. 2015</span>
+          <h1 class="hero-h1" data-i18n-html="heroH1">
+            让珍贵器物<span class="em">毫发无损地</span><br />
+            跨越每一道海关
+          </h1>
+          <p class="hero-sub" data-i18n="heroSub">
+            CRATEWAY 典藏渡专为音乐家、独立制表师、电影摄影师与美术馆设计：从 CITES 濒危木料准证、未曝光底片免 X 光手检到博物馆级恒温气垫木箱，一单到底安全抵港。
+          </p>
+          <div class="hero-btns">
+            <a href="#intake" class="btn btn-accent" data-i18n="heroBtn1">预约 30 分钟路线评估</a>
+            <a href="#steps" class="btn btn-sand" data-i18n="heroBtn2">了解清关流程</a>
+          </div>
+
+          <div class="cred-label" data-i18n="credLbl">符合并直连国际清关与馆藏护运协议：</div>
+          <div class="cred-marks">
+            <span class="cred-mark">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M5 8l2 2 4-4"/></svg>
+              ATA CARNET
+            </span>
+            <span class="cred-mark">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2"/><path d="M5 8h6M8 5v6"/></svg>
+              CITES PASS
+            </span>
+            <span class="cred-mark">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polygon points="8,2 14,13 2,13"/></svg>
+              ICEFT MUSEUM SPEC
+            </span>
+            <span class="cred-mark">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M8 2v12"/><circle cx="8" cy="8" r="3"/></svg>
+              NO X-RAY LAB
+            </span>
+          </div>
+        </div>
+
+        <aside class="dispatch-ticket" aria-label="实时通关与放行票据">
+          <div class="dt-top">
+            <img class="dt-top-bg" src="/src/assets/images/qingzhou_hero_skylight_1796928785077.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0'" />
+            <div class="dt-top-tint" aria-hidden="true"></div>
+            <div class="dt-top-inner">
+              <div>
+                <div class="dt-num">99.4%</div>
+                <div class="dt-sub" data-i18n="dtSub">2026 首检零滞留免税放行率</div>
+              </div>
+              <span class="dt-seal" data-i18n="dtSeal">✓ 恒温控湿实录</span>
+            </div>
+          </div>
+          <div class="dt-perf" aria-hidden="true"></div>
+          <div class="dt-body">
+            <div class="dt-head">
+              <span data-i18n="dtHead">各口岸近期放行回执 · 今日同步</span>
+              <span>2026</span>
+            </div>
+            <div class="dt-ticker-viewport">
+              <div class="dt-ticker-track">
+                <!-- Primary Group -->
+                <div class="dt-row">
+                  <div class="dt-user">
+                    <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="林墨" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+                    <div>
+                      <div class="dt-name" data-i18n="t1Name">林墨 · 1742 年老式大提琴</div>
+                      <div class="dt-meta" data-i18n="t1Meta">苏黎世 → 上海浦东 · CITES 免税直放</div>
+                    </div>
+                  </div>
+                  <span class="dt-badge" data-i18n="tDone">已放行</span>
+                </div>
+                <div class="dt-row">
+                  <div class="dt-user">
+                    <img src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="周禾" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+                    <div>
+                      <div class="dt-name" data-i18n="t2Name">周禾 · 柴烧瓷器展品 18 件</div>
+                      <div class="dt-meta" data-i18n="t2Meta">景德镇 → 东京品川 · 气垫箱零破损</div>
+                    </div>
+                  </div>
+                  <span class="dt-badge" data-i18n="tDone">已放行</span>
+                </div>
+                <div class="dt-row">
+                  <div class="dt-user">
+                    <img src="/src/assets/images/crevo_director_portrait_1797174490290.jpg" alt="陈远" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+                    <div>
+                      <div class="dt-name" data-i18n="t3Name">陈远 · 120 未曝光银盐胶片 80 卷</div>
+                      <div class="dt-meta" data-i18n="t3Meta">柏林 → 北京首都 · 免 X 光手检通廊</div>
+                    </div>
+                  </div>
+                  <span class="dt-badge" data-i18n="tDone">已放行</span>
+                </div>
+                <div class="dt-row">
+                  <div class="dt-user">
+                    <img src="/src/assets/images/hengdu_partner_portrait_1797026817497.jpg" alt="沈泊" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+                    <div>
+                      <div class="dt-name" data-i18n="t4Name">沈泊 · 独立制表陀飞轮样本 4 枚</div>
+                      <div class="dt-meta" data-i18n="t4Meta">日内瓦 → 新加坡自由港 · ATA 核销</div>
+                    </div>
+                  </div>
+                  <span class="dt-badge" data-i18n="tDone">已放行</span>
+                </div>
+                <!-- Duplicate Group for Seamless Vertical Loop -->
+                <div class="dt-row" aria-hidden="true">
+                  <div class="dt-user">
+                    <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+                    <div>
+                      <div class="dt-name">林墨 · 1742 年老式大提琴</div>
+                      <div class="dt-meta">苏黎世 → 上海浦东 · CITES 免税直放</div>
+                    </div>
+                  </div>
+                  <span class="dt-badge">已放行</span>
+                </div>
+                <div class="dt-row" aria-hidden="true">
+                  <div class="dt-user">
+                    <img src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+                    <div>
+                      <div class="dt-name">周禾 · 柴烧瓷器展品 18 件</div>
+                      <div class="dt-meta">景德镇 → 东京品川 · 气垫箱零破损</div>
+                    </div>
+                  </div>
+                  <span class="dt-badge">已放行</span>
+                </div>
+                <div class="dt-row" aria-hidden="true">
+                  <div class="dt-user">
+                    <img src="/src/assets/images/crevo_director_portrait_1797174490290.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+                    <div>
+                      <div class="dt-name">陈远 · 120 未曝光银盐胶片 80 卷</div>
+                      <div class="dt-meta">柏林 → 北京首都 · 免 X 光手检通廊</div>
+                    </div>
+                  </div>
+                  <span class="dt-badge">已放行</span>
+                </div>
+                <div class="dt-row" aria-hidden="true">
+                  <div class="dt-user">
+                    <img src="/src/assets/images/hengdu_partner_portrait_1797026817497.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+                    <div>
+                      <div class="dt-name">沈泊 · 独立制表陀飞轮样本 4 枚</div>
+                      <div class="dt-meta">日内瓦 → 新加坡自由港 · ATA 核销</div>
+                    </div>
+                  </div>
+                  <span class="dt-badge">已放行</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- S2: Sticky Scroll-Driven Blur Manifesto -> 7/10 Core & 6 Breakdown Pills -->
+    <section class="diag-corridor" id="diagnosis">
+      <div class="diag-stage">
+        <div class="diag-intro" id="diagIntro">
+          <span class="section-pill" data-i18n="diagTag">我们要化解的通关困局</span>
+          <h2 data-i18n-html="diagHeadline">
+            如果没有专业清关与恒温箱方案，<span class="em">一次口岸误检</span>就可能毁掉整场展览。
+          </h2>
+        </div>
+
+        <div class="diag-orbit">
+          <div class="diag-ring" id="diagRing" title="点击恢复汇总指标">
+            <div class="diag-ring-val" id="diagVal">7<span>/10</span></div>
+            <div class="diag-ring-cap" id="diagCap" data-i18n="diagCore">跨境扣箱事件本可提前规避</div>
+          </div>
+
+          <div class="diag-node dn-1" data-ratio="34%" data-zh="ATA 单证编号、材质说明与箱内实物贴签未逐一对齐" data-en="ATA Carnet serial numbers mismatched against packed crate labels">
+            <span class="diag-ico" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="2" width="10" height="12" rx="1.5"/><path d="M5.5 6h5M5.5 9h3.5"/></svg>
+            </span>
+            <span class="diag-txt" data-i18n="dn1">ATA 单证编码与货号错位</span>
+            <span class="diag-pct">34%</span>
+          </div>
+
+          <div class="diag-node dn-2" data-ratio="28%" data-zh="琴弓象牙、巴西紫檀琴身缺 CITES 濒危物种合法持证" data-en="Missing CITES certificates for aged rosewood, ebony, or ivory inlays">
+            <span class="diag-ico" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2v12M4.5 5.5c2-2 5-2 7 0"/><circle cx="8" cy="11" r="2.2"/></svg>
+            </span>
+            <span class="diag-txt" data-i18n="dn2">CITES 濒危木料准证漏申</span>
+            <span class="diag-pct">28%</span>
+          </div>
+
+          <div class="diag-node dn-3" data-ratio="19%" data-zh="未申请机场安检人工开箱手检，导致 800 度以上高感胶片过 CT 机雾化" data-en="High-ISO unexposed cinema & 120 silver-halide film ruined by airport CT scanners">
+            <span class="diag-ico" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="4" width="11" height="8" rx="1.5"/><circle cx="8" cy="8" r="2"/></svg>
+            </span>
+            <span class="diag-txt" data-i18n="dn3">未曝光胶片误过安检 X 光</span>
+            <span class="diag-pct">19%</span>
+          </div>
+
+          <div class="diag-node dn-4" data-ratio="14%" data-zh="原木承运箱缺国际植物检疫 ISPM-15 热处理烙印，整箱在澳洲或欧美港扣留" data-en="Wooden art crates rejected at Sydney/EU border without valid ISPM-15 stamp">
+            <span class="diag-ico" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5h10v7H3zM3 8h10M7.5 4.5v7"/></svg>
+            </span>
+            <span class="diag-txt" data-i18n="dn4">木箱缺 ISPM-15 熏蒸钢印</span>
+            <span class="diag-pct">14%</span>
+          </div>
+
+          <div class="diag-node dn-5" data-ratio="9%" data-zh="机场保税仓提柜与冷链押运未同步，造成高昂滞港仓租与温湿度骤变" data-en="Bonded warehouse pickup windows missed, causing steep demurrage and humidity swings">
+            <span class="diag-ico" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3.5l2.2 1.2"/></svg>
+            </span>
+            <span class="diag-txt" data-i18n="dn5">保税仓交接超时滞港</span>
+            <span class="diag-pct">9%</span>
+          </div>
+
+          <div class="diag-node dn-6" data-ratio="6%" data-zh="高海拔宽体机压舱与货舱温度曲线未与地勤确认，漆器/木制弦乐产生微小开裂" data-en="Pressurized hold temperature curve omitted from ground captain brief">
+            <span class="diag-ico" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2.5v8.5a2 2 0 1 1-2-2h4"/><circle cx="8" cy="12.5" r="1.5"/></svg>
+            </span>
+            <span class="diag-txt" data-i18n="dn6">高空有氧恒温舱压漏确认</span>
+            <span class="diag-pct">6%</span>
+          </div>
+        </div>
+
+        <div class="diag-bar">
+          <p data-i18n="diagBarCopy">我们在木箱封盖与报关之前，先把全部通关卡点清零。</p>
+          <a href="#intake" class="btn btn-dark" data-i18n="diagBarBtn">预约通关预审</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- S3: 4 Core Specialization Tracks (Documentary Editorial Photography) -->
+    <section class="tracks-sec" id="tracks">
+      <div class="container">
+        <div class="tracks-head">
+          <div>
+            <span class="section-pill" data-i18n="tracksTag">承运专责品类</span>
+            <h2 class="section-h2" style="margin-top:14px;" data-i18n-html="tracksH2">
+              每一类脆弱珍品，<span class="accent">都有对应方案</span>
+            </h2>
+          </div>
+          <p class="tracks-sub" data-i18n="tracksSub">从 18 世纪名琴到高敏卤化银胶片，每一件物品都由对应领域的关务专员与包装技师协同护送。</p>
+        </div>
+
+        <div class="tracks-grid">
+          <article class="track-card">
+            <div class="track-photo">
+              <img src="/src/assets/images/timbre_cello_chamber_1796810327506.jpg" alt="古董大提琴与室内乐巡演琴箱" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            </div>
+            <div class="track-body">
+              <h3 data-i18n="tk1Title">古董弦乐器与巡演琴箱</h3>
+              <p data-i18n="tk1Desc">覆盖大提琴、名贵提琴及管弦乐团成套设备，提前办理 CITES 乐器证、客舱占座或 19℃ 恒温恒湿气垫货舱直运。</p>
+            </div>
+          </article>
+
+          <article class="track-card">
+            <div class="track-photo">
+              <img src="/src/assets/images/kiln_ceramic_vessel_1796784102691.jpg" alt="现当代柴烧陶瓷与美术馆借展器物" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            </div>
+            <div class="track-body">
+              <h3 data-i18n="tk2Title">现当代陶瓷与美术馆借展</h3>
+              <p data-i18n="tk2Desc">配备 3D 扫描高密度惰性内衬、无酸防震外箱及 ISPM-15 认证实木框架，无缝接入全球双年展与画廊暂准免税交割。</p>
+            </div>
+          </article>
+
+          <article class="track-card">
+            <div class="track-photo">
+              <img src="/src/assets/images/shiying_analog_camera_1796924345116.jpg" alt="复古中画幅底片机与未曝光胶片" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            </div>
+            <div class="track-body">
+              <h3 data-i18n="tk3Title">银盐胶片与古董光学设备</h3>
+              <p data-i18n="tk3Desc">预设民航地勤手工擦拭安检豁免函（Bypass X-Ray），保护剧组未冲洗电影底片、铅箔包装及高精光学镜头零损伤。</p>
+            </div>
+          </article>
+
+          <article class="track-card">
+            <div class="track-photo">
+              <img src="/src/assets/images/zhengshi_movement_macro_1797263509348.jpg" alt="独立制表机芯与高精度科学仪器" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            </div>
+            <div class="track-body">
+              <h3 data-i18n="tk4Title">独立制表与精密机械仪</h3>
+              <p data-i18n="tk4Desc">面向日内瓦表展、海外藏家送修与实验室标定设备，提供高保额海关保税闭环专车、反消磁防护与原单回运核销。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S4: HERE -> THERE Transition Bridge + Tilted Serrated Stub + 3 Pillars -->
+    <section class="bridge-sec" id="about">
+      <div class="container">
+        <div class="center-head">
+          <span class="section-pill" data-i18n="bridgeTag">关于 CRATEWAY 典藏渡</span>
+          <h2 class="section-h2" data-i18n-html="bridgeH2">
+            建立在<span class="accent">零损放行</span>之上，而非空口承诺
+          </h2>
+        </div>
+
+        <div class="bridge-wrap">
+          <div class="bridge-card">
+            <div class="bridge-top">
+              <strong>CRATEWAY · 典藏渡</strong>
+              <span>Est. 2015</span>
+            </div>
+            <div class="bridge-middle">
+              <div class="bm-end">
+                <h3 data-i18n="bmHere">国内收箱</h3>
+                <span data-i18n="bmHereSub">工作室 / 乐团 / 窑口</span>
+              </div>
+              <div class="bm-flight">
+                <div class="bm-line">
+                  <span class="bm-circle" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M14.5 7.2L9.2 7.2 6.4 2.2 5.2 2.2 6.7 7.2 3.3 7.2 2.2 5.4 1.3 5.4 2 8l-.7 2.6.9 0 1.1-1.8 3.4 0-1.5 5 1.2 0 2.8-5 5.3 0c.6 0 1-.4 1-.8s-.4-.8-1-.8z"/></svg>
+                  </span>
+                </div>
+                <span data-i18n="bmMidLbl">恒温直运与单证专员</span>
+              </div>
+              <div class="bm-end right">
+                <h3 data-i18n="bmThere">展馆交割</h3>
+                <span data-i18n="bmThereSub">全球 38 座口岸准时抵达</span>
+              </div>
+            </div>
+            <div class="bridge-metrics">
+              <div class="bm-cell">
+                <span data-i18n="m1Lbl">累计安全押运器物</span>
+                <strong>8,400+</strong>
+              </div>
+              <div class="bm-cell">
+                <span data-i18n="m2Lbl">跨境关务与航运实绩</span>
+                <strong data-i18n="m2Val">11 年</strong>
+              </div>
+              <div class="bm-cell">
+                <span data-i18n="m3Lbl">首轮免税无损放行率</span>
+                <strong>99.4%</strong>
+              </div>
+            </div>
+          </div>
+
+          <aside class="tear-stub">
+            <h3 class="ts-head" data-i18n="tsHead">预约 30 分钟路线评估</h3>
+            <ul class="ts-list">
+              <li><span class="ts-check">✓</span><span data-i18n="ts1">30 分钟路线与成本推演，不含隐形杂费</span></li>
+              <li><span class="ts-check">✓</span><span data-i18n="ts2">直查目的地口岸 CITES / X 光 / 熏蒸要求</span></li>
+              <li><span class="ts-check">✓</span><span data-i18n="ts3">明确木箱结构、单证与航期时间表</span></li>
+              <li><span class="ts-check">✓</span><span data-i18n="ts4">独立加密单据归档，不对外泄露藏品明细</span></li>
+            </ul>
+            <a href="#intake" class="btn btn-accent ts-btn" data-i18n="tsBtn">申请免费评估方案</a>
+            <div class="ts-note" data-i18n="tsNote">工作日 12 小时内由口岸关务专员直接回复</div>
+          </aside>
+        </div>
+
+        <div class="pillars-row">
+          <div class="pillar-col">
+            <h4 data-i18n="p1T">控载而非拼货冲量</h4>
+            <p data-i18n="p1D">绝不将博物馆级箱件与普通商业普货混装拼柜，保障全程独立温湿度传感追踪。</p>
+          </div>
+          <div class="pillar-col">
+            <h4 data-i18n="p2T">ATA &amp; CITES 源头直办</h4>
+            <p data-i18n="p2D">自有持证关务团队直连各地商会与林业野生动物主管局，不经过外包货代转手。</p>
+          </div>
+          <div class="pillar-col">
+            <h4 data-i18n="p3T">一位专员，一箱到底</h4>
+            <p data-i18n="p3D">由同一名驻港协调员从国内封箱跟进至海外展柜拆封验货，告别多层客服推诿。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S5: 4-Step Horizontal Arrow-Connected Process -->
+    <section class="steps-sec" id="steps">
+      <div class="container">
+        <div class="center-head">
+          <span class="section-pill" data-i18n="stepsTag">运转方式</span>
+          <h2 class="section-h2" data-i18n-html="stepsH2">
+            精密可靠的运输，理应像艺术品一样<span class="accent">从容无扰</span>
+          </h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div>
+              <div class="step-idx ember">Step - 01</div>
+              <h3 data-i18n="st1T">材质核验与关税判定</h3>
+              <p data-i18n="st1D">30 分钟内确认是否需办 ATA 单证册、CITES 乐器/古木准证或临时展品保税担保。</p>
+            </div>
+            <span class="step-dur" data-i18n="st1Dur">2 小时内反馈</span>
+            <span class="step-arrow" aria-hidden="true">›</span>
+          </article>
+
+          <article class="step-card">
+            <div>
+              <div class="step-idx sage">Step - 02</div>
+              <h3 data-i18n="st2T">定制恒温箱与单证批签</h3>
+              <p data-i18n="st2D">3D 拟合减震内衬雕刻与 ISPM-15 热处理封箱，同时完成报关编码与手检豁免审批。</p>
+            </div>
+            <span class="step-dur" data-i18n="st2Dur">3–5 个工作日</span>
+            <span class="step-arrow" aria-hidden="true">›</span>
+          </article>
+
+          <article class="step-card">
+            <div>
+              <div class="step-idx ember">Step - 03</div>
+              <h3 data-i18n="st3T">有氧控温空运与安检陪伴</h3>
+              <p data-i18n="st3D">专车直入机场保税安检通道，胶片箱全程免 X 光机辐射，配备双重气压温度黑匣子。</p>
+            </div>
+            <span class="step-dur" data-i18n="st3Dur">起飞前 24 小时锁定</span>
+            <span class="step-arrow" aria-hidden="true">›</span>
+          </article>
+
+          <article class="step-card">
+            <div>
+              <div class="step-idx sage">Step - 04</div>
+              <h3 data-i18n="st4T">目的港拆箱挂墙交割</h3>
+              <p data-i18n="st4D">目的口岸优先提柜并由当地白手套团队护送至美术馆/音乐厅现场，核销回运档案。</p>
+            </div>
+            <span class="step-dur" data-i18n="st4Dur">抵港 4 小时直达</span>
+          </article>
+        </div>
+
+        <div class="steps-foot-pill">
+          <span data-i18n="stepsFoot">准备好发起一票安全跨国运送了吗？</span>
+          <a href="#intake" data-i18n="stepsFootLink">立即预约 30 分钟路线评估</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- S6: Dark 4.9 Rating + Wide Spotlight Case Study + 3 Review Cards -->
+    <section class="stories-sec" id="stories">
+      <div class="container">
+        <div class="stories-head">
+          <div>
+            <span class="section-pill" data-i18n="stTag">真实运单反馈</span>
+            <h2 class="section-h2" style="margin-top:14px;" data-i18n-html="stH2">
+              每一次托付，<span class="accent">如期安然抵达</span>
+            </h2>
+          </div>
+          <a href="#intake" class="btn btn-accent" data-i18n="stBtn">提交我的运输路线</a>
+        </div>
+
+        <div class="spotlight-grid">
+          <div class="rating-box">
+            <div class="avatar-stack">
+              <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0'" />
+              <img src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0'" />
+              <img src="/src/assets/images/crevo_director_portrait_1797174490290.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0'" />
+              <img src="/src/assets/images/hengdu_partner_portrait_1797026817497.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0'" />
+            </div>
+            <div class="rating-score">4.9<span>/5.0</span></div>
+            <div class="stars-row" aria-label="五星好评">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><polygon points="8,1 10.2,5.4 15,6.1 11.5,9.5 12.3,14.3 8,12 3.7,14.3 4.5,9.5 1,6.1 5.8,5.4"/></svg>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><polygon points="8,1 10.2,5.4 15,6.1 11.5,9.5 12.3,14.3 8,12 3.7,14.3 4.5,9.5 1,6.1 5.8,5.4"/></svg>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><polygon points="8,1 10.2,5.4 15,6.1 11.5,9.5 12.3,14.3 8,12 3.7,14.3 4.5,9.5 1,6.1 5.8,5.4"/></svg>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><polygon points="8,1 10.2,5.4 15,6.1 11.5,9.5 12.3,14.3 8,12 3.7,14.3 4.5,9.5 1,6.1 5.8,5.4"/></svg>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><polygon points="8,1 10.2,5.4 15,6.1 11.5,9.5 12.3,14.3 8,12 3.7,14.3 4.5,9.5 1,6.1 5.8,5.4"/></svg>
+            </div>
+            <div class="rating-cap" data-i18n="ratCap">来自 1,680+ 位策展人与演奏家实名评分</div>
+          </div>
+
+          <article class="spot-card">
+            <div class="spot-copy">
+              <div>
+                <h3 data-i18n="spTitle">两次被普通货代退单的高古瓷借展，22 小时直交苏黎世展台</h3>
+                <p class="spot-quote" data-i18n="spQuote">“此前两家国际货运因为木箱植物检疫烙印和 ATA 估价清单不合差点错过开幕。CRATEWAY 重新雕刻了恒温惰性海绵箱并全程派人押机，开箱时瓷胎和木架丝毫不差。”</p>
+              </div>
+              <div class="spot-kpis">
+                <div>
+                  <strong data-i18n="spK1">22 小时</strong>
+                  <span data-i18n="spK1Sub">上海封箱至苏黎世布展</span>
+                </div>
+                <div>
+                  <strong>0.2% RH</strong>
+                  <span data-i18n="spK2Sub">箱内全程相对湿度浮动</span>
+                </div>
+              </div>
+            </div>
+            <div class="spot-photo">
+              <img src="/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg" alt="策展登记官周禾在展厅核对画框" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+              <div class="spot-photo-scrim">
+                <strong data-i18n="spName">周禾 · 独立展陈统筹</strong>
+                <span data-i18n="spCity">上海 / 景德镇 → 瑞士苏黎世</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="reviews-3">
+          <article class="rev-card">
+            <div>
+              <div class="rev-top">
+                <span class="rev-route" data-i18n="r1Tag">欧洲弦乐线</span>
+                <span class="rev-ok" data-i18n="rOk">✓ CITES 核销放行</span>
+              </div>
+              <p style="margin-top:12px;" data-i18n="r1Txt">“带一把含旧式巴西玫瑰木指板的百年小提琴赴伦敦独奏，之前总怕海关扣弓。他们三天就把全套乐器通行证和客舱预留安排好。”</p>
+            </div>
+            <div class="rev-author">
+              <img src="/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg" alt="林墨" referrerpolicy="no-referrer" onerror="this.style.opacity='0'" />
+              <div>
+                <strong data-i18n="r1Name">林墨</strong>
+                <span data-i18n="r1Role">独奏大提琴家 · 柏林</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="rev-card">
+            <div>
+              <div class="rev-top">
+                <span class="rev-route" data-i18n="r2Tag">电影底片专线</span>
+                <span class="rev-ok" data-i18n="rOk">✓ 免 X 光辐射放行</span>
+              </div>
+              <p style="margin-top:12px;" data-i18n="r2Txt">“剧组刚在东京拍完 45 盘 Kodak 500T 35mm 底片急着回北京洗印，CRATEWAY 地勤拿好免检函直接在停机坪人工擦拭过检。”</p>
+            </div>
+            <div class="rev-author">
+              <img src="/src/assets/images/crevo_director_portrait_1797174490290.jpg" alt="陈远" referrerpolicy="no-referrer" onerror="this.style.opacity='0'" />
+              <div>
+                <strong data-i18n="r2Name">陈远</strong>
+                <span data-i18n="r2Role">电影摄影指导 · 北京</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="rev-card">
+            <div>
+              <div class="rev-top">
+                <span class="rev-route" data-i18n="r3Tag">日内瓦表展仓</span>
+                <span class="rev-ok" data-i18n="rOk">✓ 暂准免税交割</span>
+              </div>
+              <p style="margin-top:12px;" data-i18n="r3Txt">“独立制表展前送出八枚样表过去巡展，回程免税核销零差错，防磁防震内箱连微调游丝都没受到一丝震荡。”</p>
+            </div>
+            <div class="rev-author">
+              <img src="/src/assets/images/zhengshi_loup_craft_1797263511629.jpg" alt="许匠师" referrerpolicy="no-referrer" onerror="this.style.opacity='0'" />
+              <div>
+                <strong data-i18n="r3Name">许师傅</strong>
+                <span data-i18n="r3Role">独立制表工坊创始人 · 杭州</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S7: Interactive Multi-Tab Global Customs Route Directory -->
+    <section class="routes-sec" id="routes">
+      <div class="container">
+        <div class="center-head">
+          <span class="section-pill" data-i18n="rtTag">全球直通口岸</span>
+          <h2 class="section-h2" data-i18n-html="rtH2">
+            匹配最稳妥的<span class="accent">口岸通关航线</span>
+          </h2>
+        </div>
+
+        <div class="route-tabs" id="routeTabs" role="tablist" aria-label="口岸类别筛选">
+          <button type="button" class="r-tab active" data-filter="all" data-i18n="fAll">全部口岸 (6)</button>
+          <button type="button" class="r-tab" data-filter="instrument" data-i18n="fInst">弦乐与 CITES</button>
+          <button type="button" class="r-tab" data-filter="art" data-i18n="fArt">双年展与瓷雕</button>
+          <button type="button" class="r-tab" data-filter="film" data-i18n="fFilm">底片免 X 光</button>
+          <button type="button" class="r-tab" data-filter="watch" data-i18n="fWatch">制表与保税仓</button>
+        </div>
+
+        <div class="routes-grid" id="routesGrid">
+          <!-- Route Card 1 -->
+          <article class="route-card" data-cat="watch" data-idx="0" tabindex="0">
+            <div>
+              <div class="rc-head">
+                <svg class="rc-flag" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#D52B1E"/><rect x="15" y="8" width="6" height="20" rx="1" fill="#fff"/><rect x="8" y="15" width="20" height="6" rx="1" fill="#fff"/></svg>
+                <span class="rc-cat" data-i18n="cWatch">制表与保税仓</span>
+              </div>
+              <h3 style="margin-top:16px;" data-i18n="rt1T">苏黎世 · 巴塞尔自由区保税线</h3>
+              <p data-i18n="rt1D">专为独立制表样表、精密测绘仪与欧洲巴塞尔画廊预留暂准免税入仓与防磁护运通道。</p>
+            </div>
+            <div class="rc-foot">
+              <div class="rc-stat"><strong data-i18n="rt1Tm">22–36 小时</strong><span data-i18n="lblTime">门到展台时效</span></div>
+              <div class="rc-stat"><strong>99.6%</strong><span data-i18n="lblRate">首检放行率</span></div>
+            </div>
+          </article>
+
+          <!-- Route Card 2 -->
+          <article class="route-card" data-cat="art" data-idx="1" tabindex="0">
+            <div>
+              <div class="rc-head">
+                <svg class="rc-flag" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#FAF8F5"/><circle cx="18" cy="18" r="8" fill="#BC002D"/></svg>
+                <span class="rc-cat" data-i18n="cArt">双年展与瓷雕</span>
+              </div>
+              <h3 style="margin-top:16px;" data-i18n="rt2T">东京品川 · 美术馆温控联运线</h3>
+              <p data-i18n="rt2D">适配景德镇陶瓷、漆器书画及东京书展孤本借展，提供直达品川艺术品专用保税冷库交割。</p>
+            </div>
+            <div class="rc-foot">
+              <div class="rc-stat"><strong data-i18n="rt2Tm">18–28 小时</strong><span data-i18n="lblTime">门到展台时效</span></div>
+              <div class="rc-stat"><strong>99.2%</strong><span data-i18n="lblRate">首检放行率</span></div>
+            </div>
+          </article>
+
+          <!-- Route Card 3 -->
+          <article class="route-card" data-cat="instrument" data-idx="2" tabindex="0">
+            <div>
+              <div class="rc-head">
+                <svg class="rc-flag" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#012169"/><path d="M0 0L36 36M36 0L0 36" stroke="#fff" stroke-width="5"/><path d="M0 0L36 36M36 0L0 36" stroke="#C8102E" stroke-width="2.5"/><path d="M18 0V36M0 18H36" stroke="#fff" stroke-width="7"/><path d="M18 0V36M0 18H36" stroke="#C8102E" stroke-width="4"/></svg>
+                <span class="rc-cat" data-i18n="cInst">弦乐与 CITES</span>
+              </div>
+              <h3 style="margin-top:16px;" data-i18n="rt3T">伦敦希思罗 · 交响巡演 CITES 线</h3>
+              <p data-i18n="rt3D">一站预审百年古董琴弓濒危材质证照及英国边检 ATA 单证册，含客舱琴座与气垫箱双重选项。</p>
+            </div>
+            <div class="rc-foot">
+              <div class="rc-stat"><strong data-i18n="rt3Tm">2–4 工作日</strong><span data-i18n="lblTime">门到展台时效</span></div>
+              <div class="rc-stat"><strong>98.9%</strong><span data-i18n="lblRate">首检放行率</span></div>
+            </div>
+          </article>
+
+          <!-- Route Card 4 -->
+          <article class="route-card" data-cat="film" data-idx="3" tabindex="0">
+            <div>
+              <div class="rc-head">
+                <svg class="rc-flag" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#FFCE00"/><path d="M0 0h36v12H0z" fill="#111"/><path d="M0 12h36v12H0z" fill="#DD0000"/></svg>
+                <span class="rc-cat" data-i18n="cFilm">底片免 X 光</span>
+              </div>
+              <h3 style="margin-top:16px;" data-i18n="rt4T">柏林 / 法兰克福 · 底片免 X 光通道</h3>
+              <p data-i18n="rt4D">针对剧组 35mm 电影片、120 未冲银盐底片及铅衬防晒箱直开航司地勤手工擦拭拭子许可。</p>
+            </div>
+            <div class="rc-foot">
+              <div class="rc-stat"><strong data-i18n="rt4Tm">24 小时</strong><span data-i18n="lblTime">门到展台时效</span></div>
+              <div class="rc-stat"><strong>99.8%</strong><span data-i18n="lblRate">首检放行率</span></div>
+            </div>
+          </article>
+
+          <!-- Route Card 5 -->
+          <article class="route-card" data-cat="art" data-idx="4" tabindex="0">
+            <div>
+              <div class="rc-head">
+                <svg class="rc-flag" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#FAF8F5"/><rect x="0" y="0" width="12" height="36" fill="#009246"/><rect x="24" y="0" width="12" height="36" fill="#CE2B37"/></svg>
+                <span class="rc-cat" data-i18n="cArt">双年展与瓷雕</span>
+              </div>
+              <h3 style="margin-top:16px;" data-i18n="rt5T">威尼斯 / 米兰 · 艺术双年展联运</h3>
+              <p data-i18n="rt5D">精准覆盖水路驳船衔接至威尼斯展馆内厅的末段搬运与回程免税 ATA 单证核销闭环。</p>
+            </div>
+            <div class="rc-foot">
+              <div class="rc-stat"><strong data-i18n="rt5Tm">3–5 工作日</strong><span data-i18n="lblTime">门到展台时效</span></div>
+              <div class="rc-stat"><strong>98.4%</strong><span data-i18n="lblRate">首检放行率</span></div>
+            </div>
+          </article>
+
+          <!-- Route Card 6 -->
+          <article class="route-card" data-cat="instrument" data-idx="5" tabindex="0">
+            <div>
+              <div class="rc-head">
+                <svg class="rc-flag" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#00008B"/><circle cx="25" cy="12" r="2.2" fill="#fff"/><circle cx="21" cy="24" r="2.4" fill="#fff"/><path d="M0 18h18M9 0v18" stroke="#fff" stroke-width="3.5"/><path d="M0 18h18M9 0v18" stroke="#FF0000" stroke-width="1.8"/></svg>
+                <span class="rc-cat" data-i18n="cInst">弦乐与 CITES</span>
+              </div>
+              <h3 style="margin-top:16px;" data-i18n="rt6T">墨尔本 · 高生态检疫净口岸</h3>
+              <p data-i18n="rt6D">严格预制澳洲农林水产部 ISPM-15 热熏蒸木箱及乐器漆面虫蛀清洁证明，零滞留过关。</p>
+            </div>
+            <div class="rc-foot">
+              <div class="rc-stat"><strong data-i18n="rt6Tm">3–6 工作日</strong><span data-i18n="lblTime">门到展台时效</span></div>
+              <div class="rc-stat"><strong>98.1%</strong><span data-i18n="lblRate">首检放行率</span></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- S8: Dark Image Left + Full Structured Customs Application Right -->
+    <section class="intake-sec" id="intake">
+      <div class="container">
+        <div class="center-head">
+          <span class="section-pill" data-i18n="inTag">预约专员对接</span>
+          <h2 class="section-h2" data-i18n-html="inH2">
+            每一趟零损抵达，始于一次<span class="accent">30 分钟路线核查</span>
+          </h2>
+        </div>
+
+        <div class="intake-grid">
+          <aside class="intake-left">
+            <div class="il-photo">
+              <img src="/src/assets/images/guaxu_gallery_hero_wide_1797028667240.jpg" alt="展陈空间与器物清关规划现场" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+              <div class="il-photo-grad">
+                <h3 data-i18n="ilH3">你的跨国运送方案，由口岸持证专员亲手锁定。</h3>
+              </div>
+            </div>
+            <div class="il-info">
+              <div class="il-item">
+                <span class="il-ico" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3.5 2.5h3l1 3-1.8 1.2a8 8 0 0 0 3.6 3.6L10.5 8.5l3 1v3a1.5 1.5 0 0 1-1.6 1.5C6.8 13.7 2.3 9.2 2 4.1A1.5 1.5 0 0 1 3.5 2.5z"/></svg>
+                </span>
+                <div>
+                  <strong>021-6482-3910</strong>
+                  <span data-i18n="ilHours">周一至周六 09:00 – 20:00（紧急停机坪热线）</span>
+                </div>
+              </div>
+              <div class="il-item">
+                <span class="il-ico" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="M2.5 4.5l5.5 4 5.5-4"/></svg>
+                </span>
+                <div>
+                  <strong>dispatch@crateway.cn</strong>
+                  <span data-i18n="ilMailSub">工作日 12 小时内回传海关编码与报价单</span>
+                </div>
+              </div>
+              <div class="il-item">
+                <span class="il-ico" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 14s5-4.3 5-8a5 5 0 1 0-10 0c0 3.7 5 8 5 8z"/><circle cx="8" cy="6" r="1.5"/></svg>
+                </span>
+                <div>
+                  <strong data-i18n="ilAddr">上海徐汇保税艺术仓 · 苏黎世免税中转库</strong>
+                  <span data-i18n="ilAddrSub">支持预约上门测绘装盒与实地监装</span>
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          <form class="intake-right" id="intakeForm" novalidate>
+            <h3 data-i18n="formTitle">提交器物通关预审单</h3>
+
+            <div class="f-field">
+              <label for="fItem" data-i18n="lblItem">物品名称与联络称呼 *</label>
+              <input type="text" id="fItem" placeholder="例如：顾先生 · 1920s 大提琴 + 象牙琴弓" required />
+            </div>
+
+            <div class="f-row2">
+              <div class="f-field">
+                <label for="fEmail" data-i18n="lblEmail">接收清单邮箱 *</label>
+                <input type="email" id="fEmail" placeholder="name@domain.com" required />
+              </div>
+              <div class="f-field">
+                <label for="fPhone" data-i18n="lblPhone">联系电话</label>
+                <input type="tel" id="fPhone" placeholder="138-0000-0000" />
+              </div>
+            </div>
+
+            <div class="f-row2">
+              <div class="f-field">
+                <label for="fOrigin" data-i18n="lblOrigin">起运城市 *</label>
+                <select id="fOrigin">
+                  <option value="上海 / 长三角">上海 / 杭州 / 苏州</option>
+                  <option value="北京">北京</option>
+                  <option value="景德镇">景德镇</option>
+                  <option value="香港">香港</option>
+                </select>
+              </div>
+              <div class="f-field">
+                <label for="fDest" data-i18n="lblDest">目的口岸 *</label>
+                <select id="fDest">
+                  <option value="苏黎世 / 巴塞尔 (CH)">苏黎世 / 巴塞尔 (CH)</option>
+                  <option value="东京品川 (JP)">东京品川 (JP)</option>
+                  <option value="伦敦希思罗 (UK)">伦敦希思罗 (UK)</option>
+                  <option value="柏林 / 法兰克福 (DE)">柏林 / 法兰克福 (DE)</option>
+                  <option value="威尼斯双年展 (IT)">威尼斯 / 米兰 (IT)</option>
+                  <option value="墨尔本 (AU)">墨尔本 (AU)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="f-row2">
+              <div class="f-field">
+                <label for="fTier" data-i18n="lblScope">服务方案层级</label>
+                <select id="fTier">
+                  <option value="ata">单证预审与 ATA 代办 (¥2,400)</option>
+                  <option value="whiteglove" selected>全链路恒温专运 (¥8,800 起)</option>
+                  <option value="biennial">巡回双年展包季护航 (¥26,500)</option>
+                </select>
+              </div>
+              <div class="f-field">
+                <label for="fPack" data-i18n="lblPack">装箱与安检诉求</label>
+                <select id="fPack">
+                  <option value="climate">恒温防震木箱 (19°C / 48%RH)</option>
+                  <option value="noxray">免 X 光机手工拭子擦检</option>
+                  <option value="cabin">随行人员客舱占地乐器箱</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="f-field">
+              <label for="fNotes" data-i18n="lblNotes">补充尺寸、估价或布展日期</label>
+              <textarea id="fNotes" placeholder="例如：箱体 135×52×38cm，需赶在 9 月 12 日前抵达巴塞尔布展，包含回程 ATA 核销..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-accent f-submit" data-i18n="fSubmit">提交通关预审申请</button>
+            <div class="f-msg" id="fStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- S9: 3-Tier Transparent Pricing + Center Serrated Charcoal Tear-Off Stub -->
+    <section class="pricing-sec" id="pricing">
+      <div class="container">
+        <div class="center-head">
+          <span class="section-pill" data-i18n="prTag">透明资费标准</span>
+          <h2 class="section-h2" data-i18n-html="prH2">
+            明码标价，全程<span class="accent">无隐藏滞港增项</span>
+          </h2>
+        </div>
+
+        <div class="tier-grid">
+          <article class="tier-card">
+            <div>
+              <h3 data-i18n="tr1T">单证预审与 ATA 代办</h3>
+              <p class="tier-desc" data-i18n="tr1D">自带琴箱随行出差，委托我们办理合规双语单证与 X 光豁免函。</p>
+              <div class="tier-price"><strong>¥2,400</strong><span data-i18n="trPer1">/ 单票</span></div>
+              <ul class="tier-list">
+                <li data-i18n="tr1a">ATA 暂准免税单证册申报指导</li>
+                <li data-i18n="tr1b">CITES 乐器/珍稀木料持证审核</li>
+                <li data-i18n="tr1c">机场免 X 光手工开箱申请函</li>
+                <li data-i18n="tr1d">3 个工作日加急签发就绪</li>
+              </ul>
+            </div>
+            <a href="#intake" class="btn btn-dark select-tier" data-tier="ata" data-i18n="trBtn">选择该方案</a>
+          </article>
+
+          <article class="tier-card featured">
+            <div class="tier-pad">
+              <h3 data-i18n="tr2T">全链路恒温专运</h3>
+              <p class="tier-desc" data-i18n="tr2D">从上门 3D 雕刻装盒、恒温压舱空运到目的港开箱挂墙全程包办。</p>
+              <div class="tier-price"><strong>¥8,800</strong><span data-i18n="trPer2">/ 单件起</span></div>
+              <ul class="tier-list">
+                <li data-i18n="tr2a">包含全套单证与免税核销办理</li>
+                <li data-i18n="tr2b">定制 ISPM-15 热处理恒温气垫箱</li>
+                <li data-i18n="tr2c">双蓝牙温湿度震动记录仪实时导出</li>
+                <li data-i18n="tr2d">机场保税优先通关与白手套送展厅</li>
+                <li data-i18n="tr2e">回程复核与保税担保金解冻核销</li>
+              </ul>
+            </div>
+            <div class="tier-stub-bottom">
+              <a href="#intake" class="btn btn-accent select-tier" style="width:100%;" data-tier="whiteglove" data-i18n="tr2Btn">预约主力专运服务</a>
+            </div>
+          </article>
+
+          <article class="tier-card">
+            <div>
+              <h3 data-i18n="tr3T">巡回双年展包季护航</h3>
+              <p class="tier-desc" data-i18n="tr3D">面向多站巡回画廊、交响乐团巡演与大型美术馆季度跨洲借展。</p>
+              <div class="tier-price"><strong>¥26,500</strong><span data-i18n="trPer3">/ 多口岸串联</span></div>
+              <ul class="tier-list">
+                <li data-i18n="tr3a">串联至多 3 座海外展馆接力布展</li>
+                <li data-i18n="tr3b">随团跟车技术登记员全程护航</li>
+                <li data-i18n="tr3c">沿途美术馆间免税仓短期寄存衔接</li>
+                <li data-i18n="tr3d">全额珍品零损保险通道优先赔付</li>
+              </ul>
+            </div>
+            <a href="#intake" class="btn btn-dark select-tier" data-tier="biennial" data-i18n="trBtn">选择该方案</a>
+          </article>
+        </div>
+
+        <p class="pricing-foot-note" data-i18n="prNote">以上报价不含目的港海关代垫保税押金（通过 ATA 担保通常免押或可极低比例减免），签箱前出具 100% 明确费用明细。</p>
+      </div>
+    </section>
+
+    <!-- S10: Clean Minimal FAQ Accordion -->
+    <section class="faq-sec">
+      <div class="container">
+        <div class="center-head">
+          <span class="section-pill">FAQ</span>
+          <h2 class="section-h2" data-i18n-html="faqH2">装箱出发前，<span class="accent">常见疑问</span></h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span data-i18n="fq1">还没有确认具体展览日期或回程航班，可以先做单证评估吗？</span>
+              <span class="faq-plus">−</span>
+            </button>
+            <div class="faq-a">
+              <p data-i18n="fa1">建议尽早切入。因为 CITES 古董乐器准证及部分欧美艺术品临时入口批文往往需要提前 14–30 天报备，越早预审越能锁定直飞恒温有氧舱位。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="fq2">未曝光 35mm / 120 银盐胶片真的能做到 100% 免过机场 CT 与 X 光机吗？</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p data-i18n="fa2">是的。我们会在起飞前至少 72 小时向起运与中转机场安保部门提交货品批文及官方摄制组证明，协调由地勤安检员配合拆封做化学试纸手检（Swab Test），完全绕开高能射线通道。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="fq3">如果藏品仅做短期海外展出（不产生交易），是否还要缴纳高额进口关税？</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p data-i18n="fa3">无需缴纳永久性进口税。我们会代办《暂准进口单证册》（ATA Carnet），在瑞士、日本、英国、欧盟、澳洲等缔约口岸享有一年以内零关税快速通关并在原品复运回国后即时核销。</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span data-i18n="fq4">发往澳大利亚、新西兰的木制艺术框或包装箱如何避免因检疫遭烧毁或拒收？</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a">
+              <p data-i18n="fa4">所有发往大洋洲及欧美的承运外箱均严格采用经高温烘干热处理（56℃ 核心维持 30 分钟以上）且具备可追溯 IPPC 钢印的航空胶合板/松木箱体，并附随原产国熏蒸声明随箱贴挂。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- S11: Charcoal Closing Card + Draggable 3D Continent Dot-Matrix Globe -->
+    <section class="globe-cta-band">
+      <div class="container">
+        <div class="globe-card">
+          <div>
+            <h2 data-i18n-html="glH2">下一场重要抵达，从一次<span style="color:var(--accent)">从容评估</span>开始</h2>
+            <p data-i18n="glSub">拖拽右侧 3D 全球航点地球，查看我们在瑞士、日本、英国、澳洲等地直连的恒温保税艺术仓与机场专人接驳口岸。</p>
+
+            <div class="globe-cities" id="globeCities">
+              <button type="button" class="g-city-btn active" data-city="0" data-i18n="gc0">苏黎世 · 巴塞尔自由仓</button>
+              <button type="button" class="g-city-btn" data-city="1" data-i18n="gc1">东京 · 品川艺术冷库</button>
+              <button type="button" class="g-city-btn" data-city="2" data-i18n="gc2">伦敦 · 希思罗乐器通道</button>
+              <button type="button" class="g-city-btn" data-city="3" data-i18n="gc3">墨尔本 · 高检疫净口岸</button>
+            </div>
+
+            <a href="#intake" class="btn btn-accent" data-i18n="glBtn">预约免费口岸评估</a>
+
+            <div class="globe-trust">
+              <span data-i18n="gt1">✓ 无隐形附加费</span>
+              <span data-i18n="gt2">✓ ATA &amp; CITES 认证持证</span>
+              <span data-i18n="gt3">✓ 全程蓝牙温湿追踪</span>
+            </div>
+          </div>
+
+          <div class="globe-stage">
+            <canvas id="globeCanvas" width="330" height="330" aria-label="可拖拽旋转的全球口岸 3D 大陆地球仪"></canvas>
+            <span class="globe-caption" id="globeCaption" data-i18n="glCap">按住鼠标拖动地球旋转 · 当前焦点：苏黎世 / 巴塞尔自由保税仓</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Ruled 3-Column Editorial Footer -->
+  <footer class="cw-footer">
+    <div class="container">
+      <div class="foot-grid">
+        <div>
+          <a href="#top" class="cw-brand">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+              <path d="M3 10h18M9 4v16M15 4v16"></path>
+            </svg>
+            <span data-i18n="brandName">CRATEWAY · 典藏渡</span>
+          </a>
+          <p class="foot-desc" data-i18n="footDesc">面向艺术馆、交响乐团、独立制表与电影剧组的国际珍品恒温直运与单证清关网络。</p>
+          <div class="foot-contact">
+            <span>☎ 021-6482-3910</span>
+            <span>✉ dispatch@crateway.cn</span>
+          </div>
+        </div>
+
+        <div class="foot-col">
+          <h5 data-i18n="fc1T">导航目录</h5>
+          <ul>
+            <li class="ruled"><a href="#top" data-i18n="navHome">总览</a></li>
+            <li class="ruled"><a href="#tracks" data-i18n="navTracks">承运品类</a></li>
+            <li class="ruled"><a href="#steps" data-i18n="ftSteps">运转流程</a></li>
+            <li><a href="#pricing" data-i18n="navPrice">透明资费</a></li>
+          </ul>
+        </div>
+
+        <div class="foot-col">
+          <h5 data-i18n="fc2T">口岸航线</h5>
+          <ul>
+            <li class="ruled"><a href="#routes" data-route-jump="watch" data-i18n="rt1T">苏黎世 · 巴塞尔自由区保税线</a></li>
+            <li class="ruled"><a href="#routes" data-route-jump="art" data-i18n="rt2T">东京品川 · 美术馆温控联运线</a></li>
+            <li class="ruled"><a href="#routes" data-route-jump="instrument" data-i18n="rt3T">伦敦希思罗 · 交响巡演 CITES 线</a></li>
+            <li><a href="#routes" data-route-jump="all" data-i18n="ftAllRoutes">查看全部直通口岸 →</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="foot-bottom">
+        <span>© 2026 CRATEWAY · 典藏渡跨境关务网络</span>
+        <span data-i18n="footNote">原型数据与航线时效仅供参考 · 全链路无外包货代转手</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Route Specification Modal -->
+  <div class="modal-back" id="routeModal" role="dialog" aria-modal="true" aria-labelledby="rmTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <span class="section-pill" id="rmBadge">ATA 专线</span>
+          <h3 id="rmTitle" style="margin-top:10px;">苏黎世 · 巴塞尔自由区保税线</h3>
+        </div>
+        <button type="button" class="modal-close" id="rmClose" aria-label="关闭弹窗">×</button>
+      </div>
+      <p id="rmBody" style="font-size:14.5px;color:var(--ink-muted);line-height:1.68;"></p>
+      <div class="modal-specs">
+        <div><span data-i18n="lblReq">必备清关单证</span><strong id="rmDocs"></strong></div>
+        <div><span data-i18n="lblTemp">控温与包装标准</span><strong id="rmCrate"></strong></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn btn-sand" id="rmDismiss" data-i18n="mClose">关闭</button>
+        <a href="#intake" class="btn btn-accent" id="rmBook" data-i18n="mBook">申请该航线通关</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>

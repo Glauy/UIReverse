@@ -1,0 +1,51 @@
+/* ==========================================================================
+   CRATEWAY 典藏渡 — Independent Divergent Design System Tokens
+   Archetype E: Global Fine-Art, Instrument & Film Exhibition Customs Network
+   Divergent Context from https://visaro-wbs.framer.website/
+   ========================================================================== */
+
+:root {
+  /* Gallery Alabaster & Archival Charcoal Polarity */
+  --bg: #FAF7F2;
+  --bg-sand: #F2EEE8;
+  --bg-sand-deep: #E8E2D9;
+  --bg-white: #FFFFFF;
+  --bg-charcoal: #1E1D1B;
+  --bg-charcoal-2: #292724;
+
+  /* Seal Accents */
+  --accent: #EE682F;
+  --accent-deep: #D2501A;
+  --accent-soft: #FBE6DC;
+  --sage: #6E8E6D;
+  --sage-soft: rgba(110, 142, 109, 0.14);
+
+  /* Ink Hierarchy */
+  --ink: #1E1D1B;
+  --ink-muted: #5C5750;
+  --ink-faint: #8C857B;
+  --ink-on-dark: #FAF7F2;
+  --ink-on-dark-muted: rgba(250, 247, 242, 0.72);
+
+  /* Structural Lines & Tactile Depth */
+  --line: rgba(30, 29, 27, 0.09);
+  --line-dark: rgba(250, 247, 242, 0.14);
+  --shadow-card: 0 18px 46px rgba(30, 29, 27, 0.055);
+  --shadow-stub: 0 26px 64px rgba(30, 29, 27, 0.24);
+
+  /* Explicit Vector Fonts (Zero Faux Italics on CJK) */
+  --font-serif: "Newsreader", "Instrument Serif", "Noto Serif SC", Georgia, serif;
+  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+
+  /* Radii & Motion */
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Measure & Layout Gutters */
+  --container: 1200px;
+  --pad-x: clamp(20px, 4vw, 48px);
+}

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>粘滞核心环 × 五向辐射百分症结绽放 — 沈素一 SUYI 设计点</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #FAF7F2;
+      --sand: #F2EEE8;
+      --white: #FFFFFF;
+      --charcoal: #1E1D1B;
+      --accent: #EE682F;
+      --ink-muted: #5C5750;
+      --line: rgba(30,29,27,0.1);
+      --serif: "Newsreader", "Instrument Serif", "Noto Serif SC", Georgia, serif;
+      --sans: "Inter", "Noto Sans SC", -apple-system, sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--charcoal);
+      font-family: var(--sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px clamp(16px, 4vw, 48px) 42px;
+      overflow-x: clip;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 26px rgba(30,29,27,0.05);
+    }
+    .t-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: var(--sand);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .t-btn.active { background: var(--charcoal); color: var(--bg); }
+    .scrub-range {
+      width: 150px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .stage {
+      position: relative;
+      width: 100%;
+      max-width: 1040px;
+      min-height: 520px;
+      border-radius: 26px;
+      background: radial-gradient(circle at 50% 48%, #FFFFFF 0%, #FAF7F2 68%);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 32px 24px 86px;
+    }
+    .manifesto {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 580px;
+      pointer-events: none;
+      transition: opacity 0.2s linear, transform 0.2s linear;
+    }
+    .manifesto h2 {
+      font-family: var(--serif);
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .manifesto .ac { color: var(--accent); }
+    .manifesto p { font-size: 15px; color: var(--ink-muted); }
+
+    .core {
+      position: absolute;
+      width: 224px;
+      height: 224px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%, #312F2C 0%, #1E1D1B 75%);
+      color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      box-shadow: 0 26px 70px rgba(30,29,27,0.22);
+      border: 10px solid rgba(255,255,255,0.68);
+      z-index: 4;
+      cursor: pointer;
+    }
+    .core-num { font-family: var(--serif); font-size: 60px; line-height: 1; font-weight: 500; }
+    .core-cap { font-size: 13px; color: rgba(250,247,242,0.82); margin-top: 6px; max-width: 14ch; }
+
+    .node {
+      position: absolute;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px 10px 11px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid rgba(30,29,27,0.08);
+      box-shadow: 0 12px 32px rgba(30,29,27,0.08);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+    .node.active { border-color: var(--accent); box-shadow: 0 14px 34px rgba(238,104,47,0.18); }
+    .pct {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--sand);
+      color: var(--accent);
+      font-family: var(--serif);
+      font-size: 17px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .node span { font-size: 13.5px; font-weight: 500; }
+    .n1 { top: 14%; left: 10%; }
+    .n2 { top: 16%; right: 10%; }
+    .n3 { bottom: 26%; left: 8%; }
+    .n4 { bottom: 27%; right: 9%; }
+    .n5 { top: 5%; left: 50%; margin-left: -102px; }
+
+    .bottom-bar {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 10px 8px 18px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 28px rgba(30,29,27,0.06);
+      z-index: 6;
+      white-space: nowrap;
+      font-size: 13px;
+    }
+    .b-cta {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    @media (max-width: 720px) {
+      .stage { min-height: auto; padding: 28px 18px; gap: 16px; }
+      .manifesto { display: none; }
+      .core { position: relative; margin: 12px auto 6px; }
+      .node { position: relative; top: auto; left: auto; right: auto; bottom: auto; margin: 0; width: 100%; transform: none !important; opacity: 1 !important; }
+      .bottom-bar { position: relative; bottom: auto; left: auto; transform: none; flex-wrap: wrap; justify-content: center; border-radius: 16px; padding: 12px; width: 100%; white-space: normal; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button type="button" class="t-btn" data-p="0">0% 开场宣言</button>
+    <button type="button" class="t-btn active" data-p="0.72">72% 辐射绽放</button>
+    <button type="button" class="t-btn" data-p="1">100% 实证锁定</button>
+    <input type="range" min="0" max="100" value="72" class="scrub-range" id="scrub" aria-label="模拟滚动进度" />
+    <span id="pctLabel" style="font-size:12px;font-weight:600;min-width:38px;">72%</span>
+  </div>
+
+  <div class="stage">
+    <div class="manifesto" id="manifesto">
+      <h2>大部分好内容，不是写得不够好，<br /><span class="ac">而是版式没把读者留住</span></h2>
+      <p>在接手出版或品牌重塑之前，我习惯先指出页面和印件正在悄悄流失注意力。</p>
+    </div>
+
+    <div class="core" id="coreRing">
+      <div class="core-num" id="coreNum">7/10</div>
+      <div class="core-cap" id="coreCap">独立品牌在版式与印件上存在明显审美断层</div>
+    </div>
+
+    <div class="node n1" data-ratio="64%" data-cap="封面视觉层级模糊，读者 3 秒内抓不住选题焦点"><span class="pct">64%</span><span>读者首眼抓不住焦点</span></div>
+    <div class="node n2" data-ratio="78%" data-cap="中英混排字偶距与行距失衡，读两页即感疲惫"><span class="pct">78%</span><span>中英字距行距失衡</span></div>
+    <div class="node n3" data-ratio="84%" data-cap="数字屏幕预览饱和，实物纸墨却严重偏色发灰"><span class="pct">84%</span><span>印品偏色质感打折</span></div>
+    <div class="node n4" data-ratio="59%" data-cap="画册摄影优质，装订节奏缺少留白呼吸跨页"><span class="pct">59%</span><span>缺留白导致呼吸急促</span></div>
+    <div class="node n5" data-ratio="72%" data-cap="官网归档沦为网盘截图堆砌，缺乏阅读策展感"><span class="pct">72%</span><span>线上归档零策展叙事</span></div>
+
+    <div class="bottom-bar">
+      <span id="proofText">92% 的合作项目在出版重排后显著提升首印口碑与展场收藏率</span>
+      <a href="#top" class="b-cta" onclick="event.preventDefault(); document.getElementById('scrub').value=100; applyProgress(1);">定格实证状态</a>
+    </div>
+  </div>
+
+  <script>
+    const manifesto = document.getElementById('manifesto');
+    const coreRing = document.getElementById('coreRing');
+    const coreNum = document.getElementById('coreNum');
+    const coreCap = document.getElementById('coreCap');
+    const nodes = Array.from(document.querySelectorAll('.node'));
+    const scrub = document.getElementById('scrub');
+    const pctLabel = document.getElementById('pctLabel');
+    const btns = Array.from(document.querySelectorAll('.t-btn'));
+
+    function applyProgress(p) {
+      pctLabel.textContent = Math.round(p * 100) + '%';
+      const mfFade = Math.max(0, 1 - p * 2.6);
+      manifesto.style.opacity = mfFade.toFixed(3);
+      manifesto.style.transform = `translateY(${(-p * 32).toFixed(1)}px)`;
+
+      const coreIn = Math.min(1, Math.max(0, (p - 0.12) / 0.35));
+      coreRing.style.opacity = coreIn.toFixed(3);
+      coreRing.style.transform = `scale(${(0.76 + coreIn * 0.24).toFixed(3)})`;
+
+      const spread = Math.min(1, Math.max(0, (p - 0.24) / 0.56));
+      nodes.forEach((n, idx) => {
+        const delay = idx * 0.05;
+        const lp = Math.min(1, Math.max(0, (spread - delay) / 0.72));
+        n.style.opacity = lp.toFixed(3);
+        const cx = idx % 2 === 0 ? 44 : -44;
+        const cy = idx < 2 ? 26 : -26;
+        n.style.transform = `translate(${((1 - lp) * cx).toFixed(1)}px, ${((1 - lp) * cy).toFixed(1)}px) scale(${(0.86 + lp * 0.14).toFixed(3)})`;
+      });
+    }
+
+    scrub.addEventListener('input', () => applyProgress(Number(scrub.value) / 100));
+    btns.forEach((b) => {
+      b.addEventListener('click', () => {
+        btns.forEach((x) => x.classList.remove('active'));
+        b.classList.add('active');
+        const p = Number(b.dataset.p);
+        scrub.value = Math.round(p * 100);
+        applyProgress(p);
+      });
+    });
+    nodes.forEach((n) => {
+      n.addEventListener('click', () => {
+        nodes.forEach((x) => x.classList.remove('active'));
+        n.classList.add('active');
+        coreNum.textContent = n.dataset.ratio;
+        coreCap.textContent = n.dataset.cap;
+      });
+    });
+    coreRing.addEventListener('click', () => {
+      nodes.forEach((x) => x.classList.remove('active'));
+      coreNum.textContent = '7/10';
+      coreCap.textContent = '独立品牌在版式与印件上存在明显审美断层';
+    });
+    applyProgress(0.72);
+  </script>
+</body>
+</html>

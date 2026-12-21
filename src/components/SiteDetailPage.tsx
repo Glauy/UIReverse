@@ -4,11 +4,13 @@ import {
   ArrowUpRight,
   BookOpen,
   ExternalLink,
+  FileCode2,
   FolderOpen,
   Layers,
   Monitor,
 } from 'lucide-react';
 import {MarkdownReader} from './MarkdownReader';
+import {DesignSpecPanel} from './DesignSpecPanel';
 import {getDesignPointRoleLabel, type DesignPointEntry} from './DesignPointModal';
 
 export interface SiteEntry {
@@ -60,7 +62,7 @@ export const SiteDetailPage: React.FC<SiteDetailPageProps> = ({
   onFilterByReference,
   onOpenDesignPoint,
 }) => {
-  const [activeTab, setActiveTab] = useState<'overview' | 'report'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'spec' | 'report'>('overview');
   const [reportMarkdown, setReportMarkdown] = useState<string>('');
   const [reportLoading, setReportLoading] = useState(false);
   const [reportError, setReportError] = useState('');
@@ -246,6 +248,21 @@ export const SiteDetailPage: React.FC<SiteDetailPageProps> = ({
                 {String(designPoints.length).padStart(2, '0')}
               </span>
             )}
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === 'spec'}
+            onClick={() => setActiveTab('spec')}
+            className={`inline-flex cursor-pointer items-center gap-2 border-b-2 pb-2 text-sm transition-colors whitespace-nowrap ${
+              activeTab === 'spec'
+                ? 'border-[var(--ds-accent)] font-semibold text-[var(--ds-ink)]'
+                : 'border-transparent font-medium text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]'
+            }`}
+          >
+            <FileCode2 className="h-4 w-4" />
+            <span>{isZh ? '设计规范 · DESIGN.md' : 'Design Spec · DESIGN.md'}</span>
           </button>
 
           <button
@@ -453,6 +470,8 @@ export const SiteDetailPage: React.FC<SiteDetailPageProps> = ({
             </div>
           </aside>
         </div>
+      ) : activeTab === 'spec' ? (
+        <DesignSpecPanel site={site} isZh={isZh} />
       ) : (
         <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-8">

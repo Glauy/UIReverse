@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · PORTAPU 泊铺 · 四层商业架构等轴测交互栈与点阵参数卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F6F6F3;
+      --paper-elev: #FFFFFF;
+      --ink: #0B0D10;
+      --ink-muted: #4A4F57;
+      --ink-faint: #777D86;
+      --crimson: #BE2026;
+      --hairline: rgba(11, 13, 16, 0.14);
+      --dot: rgba(11, 13, 16, 0.14);
+      --font-display: "Space Grotesk", "Noto Sans SC", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --font-sans: "Plus Jakarta Sans", "Noto Sans SC", sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--paper);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 48px);
+    }
+    .container { max-width: 1160px; margin: 0 auto; }
+    .kicker { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.2em; color: var(--ink-muted); }
+    .kicker::before { content: ""; width: 24px; height: 1px; background: rgba(11,13,16,0.28); }
+    h2 { font-family: var(--font-display); font-size: clamp(26px, 3.8vw, 44px); font-weight: 500; font-style: normal; line-height: 1.12; margin-top: 10px; }
+    h2 span { color: var(--crimson); }
+    .bar {
+      margin-top: 24px; padding-top: 12px; border-top: 1px solid var(--hairline);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.16em; color: var(--ink-faint);
+    }
+    .bar .active { color: var(--crimson); }
+
+    .grid { margin-top: 26px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
+    .iso-svg { width: 100%; max-width: 600px; height: auto; display: block; margin: 0 auto; }
+    .iso-tier { cursor: pointer; }
+    .tier-top { fill: rgba(255,255,255,0.72); stroke: rgba(11,13,16,0.36); stroke-width: 1.1; transition: fill 0.2s ease, stroke 0.2s ease; }
+    .tier-side { fill: rgba(235,235,229,0.6); stroke: rgba(11,13,16,0.26); stroke-width: 1; }
+    .iso-tier.active .tier-top { fill: rgba(190,32,38,0.14); stroke: var(--crimson); stroke-width: 1.65; }
+    .iso-tier.active .tier-side { fill: rgba(190,32,38,0.06); stroke: rgba(190,32,38,0.46); }
+    .tier-lbl { font-family: var(--font-mono); font-size: 11px; fill: var(--ink-faint); letter-spacing: 0.14em; }
+    .iso-tier.active .tier-lbl { fill: var(--ink); font-weight: 600; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tab { padding: 6px 12px; border: 1px solid var(--hairline); background: rgba(255,255,255,0.8); font-family: var(--font-mono); font-size: 11px; cursor: pointer; }
+    .tab.active { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+
+    .card {
+      position: relative; background-color: var(--paper-elev);
+      background-image: radial-gradient(var(--dot) 1px, transparent 1px); background-size: 16px 16px;
+      border: 1px solid var(--hairline); border-left: 3px solid var(--crimson); padding: clamp(22px, 3vw, 32px);
+    }
+    .c-tag { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.18em; color: var(--crimson); margin-bottom: 12px; }
+    .c-num { position: absolute; top: 18px; right: 22px; font-family: var(--font-display); font-size: 56px; font-weight: 500; color: rgba(11,13,16,0.08); line-height: 1; }
+    .card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 500; font-style: normal; margin-bottom: 10px; }
+    .c-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.64; margin-bottom: 18px; max-width: 36ch; }
+    .cells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 14px; border-top: 1px solid var(--hairline); }
+    .cell span { display: block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; color: var(--ink-faint); margin-bottom: 3px; }
+    .cell strong { font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; }
+
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="kicker">§ 04 · MODULAR SAAS ARCHITECTURE</span>
+    <h2>支持逐层替换与导出的<span>四层商业底座</span></h2>
+    <div class="bar">
+      <span>PORTAPU STACK // SAAS + COMMERCE OS</span>
+      <span class="active" id="statusBar">ACTIVE LAYER // 01 · CATALOG &amp; STOCK</span>
+    </div>
+
+    <div class="grid">
+      <svg class="iso-svg" viewBox="0 0 600 440" fill="none">
+        <line x1="210" y1="22" x2="210" y2="418" stroke="rgba(11,13,16,0.12)" stroke-dasharray="3 6" />
+        <g class="iso-tier active" data-tier="01"><polygon class="tier-side" points="40,318 210,396 380,318 380,350 210,428 40,350" /><polygon class="tier-top" points="210,240 380,318 210,396 40,318" /><line x1="380" y1="318" x2="424" y2="318" stroke="rgba(190,32,38,0.5)" /><text class="tier-lbl" x="432" y="322">01 CATALOG · STOCK</text></g>
+        <g class="iso-tier" data-tier="02"><polygon class="tier-side" points="66,244 210,310 354,244 354,274 210,340 66,274" /><polygon class="tier-top" points="210,178 354,244 210,310 66,244" /><line x1="354" y1="244" x2="424" y2="244" stroke="rgba(11,13,16,0.3)" /><text class="tier-lbl" x="432" y="248">02 CHECKOUT · PAY</text></g>
+        <g class="iso-tier" data-tier="03"><polygon class="tier-side" points="94,174 210,228 326,174 326,202 210,256 94,202" /><polygon class="tier-top" points="210,120 326,174 210,228 94,174" /><line x1="326" y1="174" x2="424" y2="174" stroke="rgba(11,13,16,0.3)" /><text class="tier-lbl" x="432" y="178">03 CRM · RETENTION</text></g>
+        <g class="iso-tier" data-tier="04"><polygon class="tier-side" points="122,106 210,146 298,106 298,132 210,172 122,132" /><polygon class="tier-top" points="210,66 298,106 210,146 122,106" /><line x1="298" y1="106" x2="424" y2="106" stroke="rgba(11,13,16,0.3)" /><text class="tier-lbl" x="432" y="110">04 STOREFRONT · POS</text></g>
+      </svg>
+
+      <div>
+        <div class="tabs">
+          <button type="button" class="tab active" data-tier="01">01 商品库存</button>
+          <button type="button" class="tab" data-tier="02">02 直连收银</button>
+          <button type="button" class="tab" data-tier="03">03 会员复购</button>
+          <button type="button" class="tab" data-tier="04">04 商城门店</button>
+        </div>
+        <div class="card">
+          <span class="c-num" id="cNum">01</span>
+          <div class="c-tag" id="cTag">LAYER 01 · CATALOG &amp; INVENTORY</div>
+          <h3 id="cTitle">多仓商品目录与毫秒锁库</h3>
+          <p class="c-desc" id="cDesc">支持预售配额、组合礼盒 SKU 与门店自提多仓联动，大促并发锁库防超卖并支持一键导出完整库存流水。</p>
+          <div class="cells">
+            <div class="cell"><span>LATENCY</span><strong id="cM1">&lt; 35ms 并发锁库</strong></div>
+            <div class="cell"><span>EXPORT</span><strong id="cM2">JSON / CSV 开放</strong></div>
+            <div class="cell"><span>LOCK-IN TAX</span><strong id="cM3">¥0 迁移赎回费</strong></div>
+            <div class="cell"><span>API</span><strong id="cM4">REST + Webhook</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DATA = {
+      '01': { s: 'ACTIVE LAYER // 01 · CATALOG & STOCK', tag: 'LAYER 01 · CATALOG & INVENTORY', title: '多仓商品目录与毫秒锁库', desc: '支持预售配额、组合礼盒 SKU 与门店自提多仓联动，大促并发锁库防超卖并支持一键导出完整库存流水。', m1: '< 35ms 并发锁库', m2: 'JSON / CSV 开放', m3: '¥0 迁移赎回费', m4: 'REST + Webhook' },
+      '02': { s: 'ACTIVE LAYER // 02 · CHECKOUT & DIRECT PAY', tag: 'LAYER 02 · DIRECT SETTLEMENT', title: '企业商户直连收银网关', desc: '接入微信、支付宝及银联官方直连通道，资金 T+1 直入品牌对公银行户，免除第三方平台二清抽佣。', m1: '0.0% 平台额外抽成', m2: 'T+1 企业户直清', m3: '多币种自动对照', m4: '合规通道加密' },
+      '03': { s: 'ACTIVE LAYER // 03 · CRM & RETENTION', tag: 'LAYER 03 · CUSTOMER GRAPH', title: '会员档案与自主复购编排', desc: '按购次、偏好尺码及活动核销自动分组，老客新品优先购不依赖站外重复买广告。', m1: '100% 原始手机号导出', m2: '一键换码自助售后', m3: '储值与礼卡互通', m4: '企业微信触达' },
+      '04': { s: 'ACTIVE LAYER // 04 · STOREFRONT & POS', tag: 'LAYER 04 · HEADLESS WEB & POS', title: '品牌独立官网与快闪收银端', desc: '高审美响应图库商城配合线下快闪平板收银端，同一会员积分库即时抵扣并打印电子小票。', m1: '99.98% 全球节点', m2: 'PC + 小程序 + POS', m3: '自定义模板前端', m4: '零强制平台水印' },
+    };
+    const tiers = Array.from(document.querySelectorAll('.iso-tier'));
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    const set = (id) => {
+      const d = DATA[id]; if (!d) return;
+      tiers.forEach((t) => t.classList.toggle('active', t.getAttribute('data-tier') === id));
+      tabs.forEach((t) => t.classList.toggle('active', t.getAttribute('data-tier') === id));
+      document.getElementById('statusBar').textContent = d.s;
+      document.getElementById('cNum').textContent = id;
+      document.getElementById('cTag').textContent = d.tag;
+      document.getElementById('cTitle').textContent = d.title;
+      document.getElementById('cDesc').textContent = d.desc;
+      document.getElementById('cM1').textContent = d.m1;
+      document.getElementById('cM2').textContent = d.m2;
+      document.getElementById('cM3').textContent = d.m3;
+      document.getElementById('cM4').textContent = d.m4;
+    };
+    tiers.forEach((t) => { const id = t.getAttribute('data-tier'); t.addEventListener('mouseenter', () => set(id)); t.addEventListener('click', () => set(id)); });
+    tabs.forEach((t) => t.addEventListener('click', () => set(t.getAttribute('data-tier'))));
+  </script>
+</body>
+</html>

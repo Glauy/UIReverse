@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · FOLIA 刊印 · 错落双列往期索引与单线订阅账本</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --serif: "Cormorant Garamond", "Noto Serif SC", serif; --sans: "Noto Sans SC", sans-serif; --mono: "JetBrains Mono", monospace; --ease: cubic-bezier(0.22,1,0.36,1); }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #F6F5F1; color: #111110; font-family: var(--sans); padding: 48px clamp(20px, 4.5vw, 60px); }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    .top { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid rgba(17,17,16,0.14); }
+    h1 { font-family: var(--serif); font-size: clamp(30px, 3.6vw, 44px); font-weight: 400; }
+    .tabs { display: flex; gap: 20px; }
+    .tab { background: none; border: none; border-bottom: 1.5px solid transparent; padding: 6px 0; cursor: pointer; font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.14em; color: #666; }
+    .tab.active { color: #111; border-color: #111; }
+    .grid { margin-top: 42px; display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(28px, 6vw, 76px); align-items: start; }
+    .card.off { margin-top: 48px; }
+    .card.hide { display: none; }
+    .img { aspect-ratio: 4/3; overflow: hidden; background: rgba(0,0,0,0.06); }
+    .img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.65s var(--ease); }
+    .card:hover .img img { transform: scale(1.04); }
+    .meta { margin-top: 12px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: #666; }
+    .card h2 { margin-top: 6px; font-family: var(--serif); font-size: 25px; font-weight: 400; transition: letter-spacing 0.35s var(--ease); }
+    .card:hover h2 { letter-spacing: 0.06em; }
+    .ledger { margin-top: 64px; border-top: 1px solid #111; }
+    .row { display: grid; grid-template-columns: 1.1fr 1.4fr 130px 128px; gap: 20px; align-items: center; padding: 22px 0; border-bottom: 1px solid rgba(17,17,16,0.14); }
+    .row strong { font-family: var(--serif); font-size: 22px; font-weight: 500; display: block; }
+    .row small { font-family: var(--mono); font-size: 10.5px; color: #B92B38; }
+    .row p { font-size: 13.5px; color: #555; }
+    .price { font-family: var(--serif); font-size: 26px; }
+    .btn { padding: 9px 16px; border: 1px solid #111; background: transparent; cursor: pointer; font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; }
+    .btn.solid, .btn:hover { background: #111; color: #fff; }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+      .card.off { margin-top: 0; }
+      .row { grid-template-columns: 1fr; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div><div style="font-family:var(--mono);font-size:11px;color:#666;letter-spacing:0.16em;">STAGGERED ARCHIVE &amp; HAIRLINE LEDGER</div><h1>往期画册索引</h1></div>
+      <div class="tabs">
+        <button class="tab active" data-f="all">全部</button>
+        <button class="tab" data-f="photo">摄影集</button>
+        <button class="tab" data-f="arch">空间建筑</button>
+      </div>
+    </div>
+    <div class="grid">
+      <article class="card" data-c="photo">
+        <div class="img"><img src="/src/assets/images/folia_archive_darkroom_prints_1797868625970.jpg" alt="暗房接触印相" referrerpolicy="no-referrer" /></div>
+        <div class="meta"><span>NO.11 · 摄影集</span><span>¥158</span></div>
+        <h2>暗房与银盐笔记</h2>
+      </article>
+      <article class="card off" data-c="arch">
+        <div class="img"><img src="/src/assets/images/folia_archive_bookshop_shelf_1797868629388.jpg" alt="独立书店木质陈列架" referrerpolicy="no-referrer" /></div>
+        <div class="meta"><span>NO.12 · 空间建筑</span><span>¥168</span></div>
+        <h2>独立书店的空间语法</h2>
+      </article>
+    </div>
+    <div class="ledger">
+      <div class="row"><div><strong>当期单本精装</strong><small>NO.16 · IN STOCK</small></div><p>含布面精装实体书一册与编号银盐明信片一张。</p><div class="price">¥178</div><button class="btn" id="b1">加入购书袋</button></div>
+      <div class="row"><div><strong>全年四期订阅</strong><small>享 85 折 · 包邮</small></div><p>全年顺丰寄达最新四期正刊，锁定首印前 300 号。</p><div class="price">¥598</div><button class="btn solid" id="b2">订阅全年</button></div>
+    </div>
+  </div>
+  <script>
+    const tabs = [...document.querySelectorAll('.tab')], cards = [...document.querySelectorAll('.card')];
+    tabs.forEach(t => t.onclick = () => {
+      tabs.forEach(x => x.classList.toggle('active', x === t));
+      cards.forEach(c => c.classList.toggle('hide', t.dataset.f !== 'all' && c.dataset.c !== t.dataset.f));
+    });
+    ['b1','b2'].forEach(id => {
+      const btn = document.getElementById(id);
+      btn.onclick = () => { btn.textContent = '已加入 ✓'; setTimeout(() => btn.textContent = id === 'b2' ? '订阅全年' : '加入购书袋', 1600); };
+    });
+  </script>
+</body>
+</html>

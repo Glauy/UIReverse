@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design Point · Full-Bleed Poster Spotlight + Stacked Switcher</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@700;800&family=Yellowtail&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { height: 100%; background: #1D1714; color: #F9F2C2; font-family: "Inter", "Noto Sans SC", sans-serif; overflow: hidden; }
+      .stage { position: relative; height: 100vh; width: 100vw; overflow: hidden; display: flex; align-items: flex-end; }
+      .slide { position: absolute; inset: 0; opacity: 0; transform: scale(1.03); transition: opacity 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.8s cubic-bezier(0.22,1,0.36,1); }
+      .slide.active { opacity: 1; transform: scale(1); }
+      .slide img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+      .slide::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(29,23,20,0.28) 0%, rgba(29,23,20,0.16) 40%, rgba(29,23,20,0.86) 100%); }
+      .title { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; width: 100%; text-align: center; font-family: "Space Grotesk", sans-serif; font-size: clamp(3.4rem, 13vw, 11.4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 0.9; color: #DDA514; text-shadow: 0 18px 50px rgba(0,0,0,0.38); pointer-events: none; }
+      .hud { position: relative; z-index: 4; width: 100%; padding: 0 clamp(20px, 4vw, 56px) clamp(28px, 4vw, 48px); display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+      .kicker { font-family: "Yellowtail", cursive; font-size: clamp(1.9rem, 3vw, 2.5rem); color: #FF4F2A; line-height: 0.95; }
+      .caption { margin-top: 4px; font-family: "Space Grotesk", "Noto Sans SC", sans-serif; font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 700; color: #F9F2C2; }
+      .meta { margin-top: 6px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: rgba(249,242,194,0.78); }
+      .switcher { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
+      .deck { position: relative; padding-bottom: 10px; }
+      .deck::before, .deck::after { content: ""; position: absolute; height: 14px; border-radius: 0 0 14px 14px; background: rgba(255,255,255,0.78); }
+      .deck::before { bottom: 4px; left: 8px; right: 8px; }
+      .deck::after { bottom: 0; left: 18px; right: 18px; background: rgba(255,255,255,0.45); }
+      .mini { position: relative; z-index: 2; border: none; cursor: pointer; display: flex; align-items: center; gap: 14px; width: min(310px, 84vw); padding: 10px 16px 10px 10px; border-radius: 14px; background: #fffdf7; color: #27201D; box-shadow: 0 18px 40px rgba(0,0,0,0.28); text-align: left; transition: transform 0.2s ease; }
+      .mini:hover { transform: translateY(-2px); }
+      .mini img { width: 58px; height: 58px; border-radius: 10px; object-fit: cover; }
+      .mini strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 14px; font-weight: 800; }
+      .mini span { display: block; margin-top: 2px; font-family: "JetBrains Mono", monospace; font-size: 10px; color: rgba(39,32,29,0.52); }
+      .arrow { margin-left: auto; color: #FF4F2A; font-size: 18px; }
+      .dots { display: flex; gap: 6px; }
+      .dot { border: none; cursor: pointer; width: 24px; height: 4px; border-radius: 999px; background: rgba(249,242,194,0.34); transition: all 0.25s ease; }
+      .dot.active { width: 44px; background: #FF4F2A; }
+      @media (max-width: 768px) {
+        .hud { flex-direction: column; align-items: stretch; }
+        .switcher { align-items: stretch; }
+        .mini { width: 100%; }
+        .title { top: 32%; font-size: clamp(2.8rem, 16vw, 4.6rem); }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="stage">
+      <div class="slide active"><img src="/src/assets/images/nightbreeze_spotlight_jazz_1797874444582.jpg" alt="蓝调之夜" referrerpolicy="no-referrer" /></div>
+      <div class="slide"><img src="/src/assets/images/nightbreeze_spotlight_citypop_1797874468218.jpg" alt="午夜东京" referrerpolicy="no-referrer" /></div>
+      <div class="slide"><img src="/src/assets/images/nightbreeze_spotlight_reel_1797874466898.jpg" alt="35mm 修复" referrerpolicy="no-referrer" /></div>
+      <div class="title" id="t">BLUE NOTE</div>
+      <div class="hud">
+        <div>
+          <p class="kicker">Featured</p>
+          <h2 class="caption" id="c">1959 蓝调经典无扩声三重奏之夜</h2>
+          <p class="meta" id="m">周五 21:00 · B1 现场厅 · 仅剩 7 席</p>
+        </div>
+        <div class="switcher">
+          <div class="deck">
+            <button type="button" class="mini" id="nextBtn">
+              <img id="nt" src="/src/assets/images/nightbreeze_spotlight_citypop_1797874468218.jpg" alt="下一场" referrerpolicy="no-referrer" />
+              <div>
+                <strong id="nl">MIDNIGHT</strong>
+                <span id="nm">点击切换下一场</span>
+              </div>
+              <span class="arrow">→</span>
+            </button>
+          </div>
+          <div class="dots">
+            <button type="button" class="dot active" data-i="0" aria-label="1"></button>
+            <button type="button" class="dot" data-i="1" aria-label="2"></button>
+            <button type="button" class="dot" data-i="2" aria-label="3"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <script>
+      const items = [
+        { t: 'BLUE NOTE', c: '1959 蓝调经典无扩声三重奏之夜', m: '周五 21:00 · B1 现场厅 · 仅剩 7 席', thumb: '/src/assets/images/nightbreeze_spotlight_jazz_1797874444582.jpg' },
+        { t: 'MIDNIGHT', c: '雨夜东京 City Pop 黑胶接力专场', m: '周六 20:30 · 1F 听音厅 · 开放预约', thumb: '/src/assets/images/nightbreeze_spotlight_citypop_1797874468218.jpg' },
+        { t: 'REEL 35', c: '独立胶片修复展映与导演映后谈', m: '周日 19:30 · 2F 放映室 · 28 席限额', thumb: '/src/assets/images/nightbreeze_spotlight_reel_1797874466898.jpg' },
+      ];
+      let cur = 0;
+      const slides = [...document.querySelectorAll('.slide')];
+      const dots = [...document.querySelectorAll('.dot')];
+      function go(i) {
+        cur = (i + items.length) % items.length;
+        const a = items[cur], n = items[(cur + 1) % items.length];
+        slides.forEach((s, k) => s.classList.toggle('active', k === cur));
+        dots.forEach((d, k) => d.classList.toggle('active', k === cur));
+        document.getElementById('t').textContent = a.t;
+        document.getElementById('c').textContent = a.c;
+        document.getElementById('m').textContent = a.m;
+        document.getElementById('nt').src = n.thumb;
+        document.getElementById('nl').textContent = n.t;
+      }
+      document.getElementById('nextBtn').addEventListener('click', () => go(cur + 1));
+      dots.forEach((d) => d.addEventListener('click', () => go(+d.dataset.i)));
+    </script>
+  </body>
+</html>

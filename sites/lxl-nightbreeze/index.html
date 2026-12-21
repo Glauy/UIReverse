@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>晚风留声 NIGHTBREEZE · 城市黑胶听音酒馆与 35mm 私享放映会所</title>
+    <meta name="description" content="上海复兴中路 148 号黑胶听音酒馆、28 席 35mm 私享放映室与深夜驻场现场空间。12,000+ 张头版黑胶、按唱片调制的特调酒单与会员寄酒权益。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&family=Yellowtail&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Adaptive Contrast Top Bar -->
+    <header class="site-header is-dark" id="siteHeader">
+      <a href="#top" class="brand-mark" aria-label="晚风留声首页">
+        <svg viewBox="0 0 64 48" fill="none" aria-hidden="true">
+          <path d="M8 40 C12 22, 19 6, 23 8 C26 10, 18 35, 22 36 C27 37, 36 16, 41 18 C46 20, 39 36, 45 36 C51 36, 56 14, 58 8" stroke="#FF4F2A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>nightbreeze</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="主导航">
+        <a href="#experiences" data-i18n="nav_exp">夜场体验</a>
+        <a href="#origin" data-i18n="nav_origin">关于晚风</a>
+        <a href="#spotlight" data-i18n="nav_program">本周放映</a>
+        <a href="#pillars" data-i18n="nav_rules">空间公约</a>
+        <a href="#club" data-i18n="nav_club">黑胶会员</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="lang-toggle" id="langToggle" aria-label="切换语言">EN</button>
+        <button type="button" class="nav-cta-mini" data-open-drawer="booking" data-i18n="nav_book">预约今晚</button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="打开菜单" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="8" x2="20" y2="8"></line>
+            <line x1="4" y1="16" x2="20" y2="16"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Fullscreen Nav -->
+    <div class="mobile-nav-overlay" id="mobileNav" aria-hidden="true">
+      <div class="mobile-nav-links">
+        <a href="#experiences" data-i18n="nav_exp">夜场体验</a>
+        <a href="#origin" data-i18n="nav_origin">关于晚风</a>
+        <a href="#spotlight" data-i18n="nav_program">本周放映</a>
+        <a href="#pillars" data-i18n="nav_rules">空间公约</a>
+        <a href="#club" data-i18n="nav_club">黑胶会员</a>
+      </div>
+      <div>
+        <button type="button" class="btn-coral" data-open-drawer="booking" data-i18n="hero_cta">预约今晚席位</button>
+        <p style="margin-top: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--cream-subtle);">
+          上海市徐汇区复兴中路 148 号 · 14:00–02:00
+        </p>
+      </div>
+    </div>
+
+    <main id="top">
+      <!-- S1 · Split-Bleed Darkroom Hero + Seam-Crossing Wordmark -->
+      <section class="hero-section" data-header-theme="dark">
+        <div class="hero-media-frame">
+          <img
+            src="/src/assets/images/nightbreeze_hero_lounge_1797874444573.jpg"
+            alt="晚风留声黑胶听音酒馆丝绒雅座与唱片墙实景"
+            referrerpolicy="no-referrer"
+            onerror="this.style.opacity='0.2'"
+          />
+        </div>
+
+        <div class="hero-right-stage">
+          <p class="hero-meta-line" data-i18n="hero_meta">SHANGHAI · 复兴中路 148 号 · 14:00–02:00</p>
+          <h1 class="hero-motto">
+            <span data-i18n="hero_l1">真实声场。</span>
+            <span class="motto-script" data-i18n="hero_l2">Live tonight.</span>
+            <span data-i18n="hero_l3">尽兴微醺。</span>
+          </h1>
+          <p class="hero-subnote" data-i18n="hero_sub">
+            12,000+ 张头版爵士与城市流行黑胶，28 席 35mm 丝绒放映室，每晚严格限流 65 人。
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-coral" data-open-drawer="booking">
+              <span data-i18n="hero_cta">预约今晚席位</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <a href="#spotlight" class="hero-text-link" data-i18n="hero_prog">本周片单 →</a>
+          </div>
+        </div>
+
+        <div class="hero-wordmark" aria-hidden="true">
+          <svg class="hero-wordmark-monogram" viewBox="0 0 220 150" fill="none">
+            <path d="M16 130 C32 82, 54 14, 68 18 C78 21, 52 108, 64 114 C78 121, 108 42, 126 48 C142 54, 114 116, 134 118 C158 121, 182 32, 198 16 C206 8, 212 30, 192 80 C178 114, 188 126, 206 116" stroke="#FF4F2A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="hero-wordmark-text">nightbreeze</span>
+        </div>
+      </section>
+
+      <!-- S2 · Scroll-Expanding Venue Reel & Manifesto Curtain -->
+      <section class="reel-section" id="reel" data-header-theme="dark">
+        <div class="reel-sticky">
+          <div class="reel-frame" id="reelFrame">
+            <img
+              src="/src/assets/images/nightbreeze_reel_turntable_1797874444957.jpg"
+              alt="黄铜唱臂与黑胶唱片在暖琥珀灯光下转动"
+              referrerpolicy="no-referrer"
+              onerror="this.style.opacity='0.2'"
+            />
+            <div class="reel-scrim" id="reelScrim"></div>
+            <div class="reel-manifesto">
+              <h2 id="reelManifesto">
+                <span data-i18n="reel_p1">从头版黑胶、季节特调到 35mm 修复放映，每一晚的声压与灯光都被认真调校，留给想</span>
+                <span class="script-accent" data-i18n="reel_script">slow down</span>
+                <span data-i18n="reel_p2">完整听完一张唱片的人。</span>
+              </h2>
+            </div>
+
+            <button type="button" class="reel-sound-bar" id="soundToggle" aria-pressed="false">
+              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="soundLabel" data-i18n="sound_btn">环境黑胶</span>
+              <span class="sound-switch" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- S3 · Sticky Left Anchor × Right Tilted Cumulative Card Stack -->
+      <section class="stack-section" id="experiences" data-header-theme="dark">
+        <svg class="stack-ribbon-svg" viewBox="0 0 220 500" fill="none" aria-hidden="true">
+          <path
+            class="scroll-draw-path"
+            d="M190 10 C120 40, 140 120, 75 155 C15 188, 120 265, 165 305 C215 350, 90 420, 130 490"
+            stroke="#FF4F2A"
+            stroke-width="11"
+            stroke-linecap="round"
+          />
+        </svg>
+
+        <div class="container stack-layout">
+          <div class="stack-left-sticky">
+            <span class="stack-kicker" data-i18n="stack_kicker">Tonight</span>
+            <h2 class="stack-title" data-i18n="stack_title">四大夜场体验</h2>
+            <p class="stack-desc" data-i18n="stack_desc">
+              从下午两点的日间黑胶试听与手冲咖啡，到凌晨两点的爵士黑胶接力。三层独立声学动线，互不干扰。
+            </p>
+            <div class="stack-action">
+              <button type="button" class="btn-coral" data-open-drawer="booking">
+                <span data-i18n="stack_cta">查看今晚余位</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+
+            <div class="stack-meta-hours">
+              <div>
+                <span data-i18n="meta_hours_l">营业时间</span>
+                <strong>14:00 — 02:00</strong>
+              </div>
+              <div>
+                <span data-i18n="meta_cap_l">单场限流</span>
+                <strong data-i18n="meta_cap_v">65 席 · 预约优先</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="stack-deck">
+            <article class="stack-card" data-open-drawer="booking" data-space="黑胶听音厅">
+              <img src="/src/assets/images/nightbreeze_card_vinyl_1797874466986.jpg" alt="胡桃木黑胶唱片墙与号角音箱" referrerpolicy="no-referrer" />
+              <span class="stack-card-index">01 / 1F VINYL LOUNGE</span>
+              <div class="stack-card-body">
+                <div>
+                  <h3 class="stack-card-title" data-i18n="c1_t">黑胶听音厅</h3>
+                  <p class="stack-card-sub" data-i18n="c1_d">12,000+ 张头版实体唱片，经典号角音箱与电子管后级直推，支持整张点播。</p>
+                </div>
+                <span class="stack-card-arrow" aria-hidden="true">→</span>
+              </div>
+            </article>
+
+            <article class="stack-card" data-open-drawer="booking" data-space="35mm 放映室">
+              <img src="/src/assets/images/nightbreeze_card_screening_1797874445700.jpg" alt="28 席丝绒阶梯 35mm 私享放映室" referrerpolicy="no-referrer" />
+              <span class="stack-card-index">02 / 2F SCREENING ROOM</span>
+              <div class="stack-card-body">
+                <div>
+                  <h3 class="stack-card-title" data-i18n="c2_t">35mm 私享放映</h3>
+                  <p class="stack-card-sub" data-i18n="c2_d">28 席弧形丝绒阶梯座，每晚 20:30 独立修复电影与导演映后对谈。</p>
+                </div>
+                <span class="stack-card-arrow" aria-hidden="true">→</span>
+              </div>
+            </article>
+
+            <article class="stack-card" data-open-drawer="booking" data-space="吧台单人位">
+              <img src="/src/assets/images/nightbreeze_card_cocktail_1797874444576.jpg" alt="手工晶球琥珀尼格罗尼特调鸡尾酒" referrerpolicy="no-referrer" />
+              <span class="stack-card-index">03 / 1F ANALOG BAR</span>
+              <div class="stack-card-body">
+                <div>
+                  <h3 class="stack-card-title" data-i18n="c3_t">情绪特调酒单</h3>
+                  <p class="stack-card-sub" data-i18n="c3_d">随当晚唱片调性与季节柑橘、焙茶、泥煤威士忌调制的 12 款限定饮品。</p>
+                </div>
+                <span class="stack-card-arrow" aria-hidden="true">→</span>
+              </div>
+            </article>
+
+            <article class="stack-card" data-open-drawer="booking" data-space="黑胶听音厅">
+              <img src="/src/assets/images/nightbreeze_card_live_1797874469855.jpg" alt="黑胶 DJ 在暖色灯影下更换唱片" referrerpolicy="no-referrer" />
+              <span class="stack-card-index">04 / B1 LIVE SESSIONS</span>
+              <div class="stack-card-body">
+                <div>
+                  <h3 class="stack-card-title" data-i18n="c4_t">深夜驻场现场</h3>
+                  <p class="stack-card-sub" data-i18n="c4_d">周五至周日无扩声爵士三重奏与双黑胶 B2B，零距离聆听原声共振。</p>
+                </div>
+                <span class="stack-card-arrow" aria-hidden="true">→</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- S4 · Origin Story Split + Scroll-Drawn Ribbon -->
+      <section class="origin-section" id="origin" data-header-theme="dark">
+        <svg class="origin-ribbon-svg" viewBox="0 0 180 540" fill="none" aria-hidden="true">
+          <path
+            class="scroll-draw-path"
+            d="M150 -10 C40 40, 20 140, 110 210 C190 272, 130 410, 50 475 C10 508, 70 538, 120 550"
+            stroke="#FF4F2A"
+            stroke-width="10"
+            stroke-linecap="round"
+          />
+        </svg>
+
+        <div class="container origin-grid">
+          <div class="origin-photo">
+            <img
+              src="/src/assets/images/nightbreeze_founders_brick_1797874446663.jpg"
+              alt="晚风留声三位主理人在红砖唱片墙前合影"
+              referrerpolicy="no-referrer"
+            />
+          </div>
+
+          <div class="origin-copy">
+            <h2>
+              <span data-i18n="origin_h1">从弄堂里 38 平米的私人唱片房，到复兴路拥有三层声学空间的</span>
+              <span class="script-accent">360°</span>
+              <span data-i18n="origin_h2">城市听音聚落。</span>
+            </h2>
+            <p data-i18n="origin_p">
+              2019 年，三位热爱胶片与黑胶的老友把自藏的 1,800 张唱片搬进老洋房。六年过去，我们依然坚持不用算法歌单、不设大屏电视，让每一次相聚回归声音与面对面交谈。
+            </p>
+            <div class="origin-stats">
+              <div class="origin-stat">
+                <strong>12,400+</strong>
+                <span data-i18n="stat_lp">实体黑胶馆藏</span>
+              </div>
+              <div class="origin-stat">
+                <strong>28 席</strong>
+                <span data-i18n="stat_seat">私享放映定座</span>
+              </div>
+              <div class="origin-stat">
+                <strong>360+</strong>
+                <span data-i18n="stat_show">年度驻场之夜</span>
+              </div>
+            </div>
+            <div style="margin-top: 28px;">
+              <button type="button" class="btn-coral" data-open-drawer="club">
+                <span data-i18n="origin_cta">认识黑胶会员</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S5 · Full-Bleed Spotlight Program Carousel -->
+      <section class="spotlight-section" id="spotlight" data-header-theme="dark">
+        <div class="spotlight-slides" id="spotlightSlides">
+          <div class="spotlight-slide is-active">
+            <img src="/src/assets/images/nightbreeze_spotlight_jazz_1797874444582.jpg" alt="蓝调三重奏深夜现场" referrerpolicy="no-referrer" />
+          </div>
+          <div class="spotlight-slide">
+            <img src="/src/assets/images/nightbreeze_spotlight_citypop_1797874468218.jpg" alt="雨夜都会窗景与唱片架" referrerpolicy="no-referrer" />
+          </div>
+          <div class="spotlight-slide">
+            <img src="/src/assets/images/nightbreeze_spotlight_reel_1797874466898.jpg" alt="35mm 复古电影放映机光束" referrerpolicy="no-referrer" />
+          </div>
+        </div>
+
+        <div class="spotlight-center-title" id="spotlightTitle">BLUE NOTE</div>
+
+        <div class="spotlight-hud">
+          <div class="spotlight-left">
+            <p class="spotlight-kicker" data-i18n="spot_kicker">Featured</p>
+            <h2 class="spotlight-caption" id="spotlightCaption">1959 蓝调经典无扩声三重奏之夜</h2>
+            <p class="spotlight-meta" id="spotlightMeta">周五 21:00 · B1 现场厅 · 仅剩 7 席</p>
+            <button type="button" class="btn-coral" data-open-drawer="booking" data-space="黑胶听音厅">
+              <span data-i18n="spot_cta">锁订本场席位</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <div class="spotlight-switcher-wrap">
+            <div class="spotlight-card-deck">
+              <button type="button" class="spotlight-mini-card" id="spotlightNextBtn" aria-label="切换下一场重点演出">
+                <div class="spotlight-mini-thumb">
+                  <img id="spotlightNextThumb" src="/src/assets/images/nightbreeze_spotlight_citypop_1797874468218.jpg" alt="下一场预览" referrerpolicy="no-referrer" />
+                </div>
+                <div class="spotlight-mini-info">
+                  <strong id="spotlightNextTitle">MIDNIGHT</strong>
+                  <span id="spotlightNextMeta">下一场 · 周六黑胶专场</span>
+                </div>
+                <span class="spotlight-mini-arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+            <div class="spotlight-dots" id="spotlightDots" role="tablist" aria-label="切换放映与演出">
+              <button type="button" class="spotlight-dot is-active" data-slide="0" aria-label="第 1 场"></button>
+              <button type="button" class="spotlight-dot" data-slide="1" aria-label="第 2 场"></button>
+              <button type="button" class="spotlight-dot" data-slide="2" aria-label="第 3 场"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT II · Sunlit Butter-Cream Polarity Flip (#FAF0B4) -->
+      <div class="act-butter" data-header-theme="light">
+        <!-- S6 · Expandable Venue Pillars + 35mm Analog Contact Sheet -->
+        <section class="pillars-section" id="pillars">
+          <div class="container pillars-grid">
+            <div class="accordion-stack" id="pillarsAccordion">
+              <div class="pillar-item is-open">
+                <button type="button" class="pillar-trigger" aria-expanded="true">
+                  <span data-i18n="p1_q">为什么来晚风听唱片</span>
+                  <span class="pillar-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="pillar-panel">
+                  <div class="pillar-panel-inner">
+                    <p data-i18n="p1_a">全场由建筑声学团队按混响 0.45s 标准装修，低频不轰耳、交谈不费力。你能真正听清低音提琴指腹摩擦琴弦的细节。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pillar-item">
+                <button type="button" class="pillar-trigger" aria-expanded="false">
+                  <span data-i18n="p2_q">严格控流 · 拒绝站挤吵闹</span>
+                  <span class="pillar-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="pillar-panel">
+                  <div class="pillar-panel-inner">
+                    <p data-i18n="p2_a">我们永不出售超额站票，每个时段听音厅最多接待 65 位客人，保证每张扶手椅之间拥有宽敞的呼吸距离与清晰声场定位。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pillar-item">
+                <button type="button" class="pillar-trigger" aria-expanded="false">
+                  <span data-i18n="p3_q">支持整张专辑点播与借阅</span>
+                  <span class="pillar-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="pillar-panel">
+                  <div class="pillar-panel-inner">
+                    <p data-i18n="p3_a">馆藏唱片按年代、厂牌与情绪编目，预约时即可备注心仪专辑；黑胶会员更享有每月 2 张头版唱片外借与寄酒服务。</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pillar-item">
+                <button type="button" class="pillar-trigger" aria-expanded="false">
+                  <span data-i18n="p4_q">日间咖啡自习 · 夜间微醺放映</span>
+                  <span class="pillar-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="pillar-panel">
+                  <div class="pillar-panel-inner">
+                    <p data-i18n="p4_a">每天 14:00–18:00 开放手冲咖啡、复古耳机试听角与唱片寄卖市集；18:30 后切换暖琥珀灯光，进入夜场酒单与放映时段。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-sheet-wrap">
+              <span class="contact-script-title">Why<br />Nightbreeze</span>
+              <div class="contact-sheet" style="padding: 0; overflow: hidden; background: #14110f;">
+                <img
+                  src="/src/assets/images/nightbreeze_contact_daytime_1797874496054.jpg"
+                  alt="晚风留声日间唱片浏览与手冲咖啡 35mm 胶片印相表"
+                  referrerpolicy="no-referrer"
+                  style="width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; transform: scale(1.065);"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- S7 · Circular Monogram Seal Switcher Testimonials -->
+        <section class="testimonials-section">
+          <div class="container">
+            <div class="seal-switcher" id="sealSwitcher" role="tablist" aria-label="常客评价">
+              <button type="button" class="seal-btn" data-quote="0" role="tab" aria-selected="false" aria-label="林砚">
+                <span>L.Y</span>
+                <svg class="seal-ring-svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                  <path d="M50 4 A46 46 0 0 1 92 31" stroke="#FF4F2A" stroke-width="3.5" stroke-linecap="round" />
+                </svg>
+              </button>
+              <button type="button" class="seal-btn is-active" data-quote="1" role="tab" aria-selected="true" aria-label="周明远">
+                <span>Z.M</span>
+                <svg class="seal-ring-svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                  <path d="M50 4 A46 46 0 0 1 92 31" stroke="#FF4F2A" stroke-width="3.5" stroke-linecap="round" />
+                </svg>
+              </button>
+              <button type="button" class="seal-btn" data-quote="2" role="tab" aria-selected="false" aria-label="陈琪">
+                <span>C.Q</span>
+                <svg class="seal-ring-svg" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                  <path d="M50 4 A46 46 0 0 1 92 31" stroke="#FF4F2A" stroke-width="3.5" stroke-linecap="round" />
+                </svg>
+              </button>
+            </div>
+
+            <blockquote class="testimonial-quote" id="testimonialQuote">
+              “在上海很少有一家空间愿意把灯光压到这么柔、把声音调到这么厚。每次映后谈结束下楼点一杯烟熏伯爵，总能像翻完一本旧画册那样平静。”
+            </blockquote>
+            <p class="testimonial-author" id="testimonialAuthor">周明远 · 独立纪录片导演</p>
+          </div>
+        </section>
+
+        <!-- S8 · Electric Cobalt Membership Split -->
+        <section class="club-section" id="club">
+          <div class="container club-grid">
+            <div class="club-photo-card">
+              <img
+                src="/src/assets/images/nightbreeze_club_portrait_1797874470864.jpg"
+                alt="晚风黑胶会员佩戴银色头戴式耳机肖像"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+
+            <div class="club-cobalt-card">
+              <div>
+                <p class="club-kicker" data-i18n="club_kicker">NIGHTBREEZE CLUB · 限量 120 席</p>
+                <h2 class="club-title" data-i18n="club_title">音乐、放映与微醺在此相遇。</h2>
+              </div>
+
+              <div class="club-bottom">
+                <p data-i18n="club_desc">
+                  每月 ¥380，给忙碌的城市生活留出固定两晚慢下来的理由。会员卡号直接绑定黑胶外借与独立恒温存酒格。
+                </p>
+                <ul class="club-perks">
+                  <li data-i18n="club_p1">每月 2 张 35mm 放映室正价通用券</li>
+                  <li data-i18n="club_p2">12,000+ 张馆藏黑胶优先外借与整盘点播</li>
+                  <li data-i18n="club_p3">免开瓶费、专属存酒格及周末驻场提前 48h 锁座</li>
+                </ul>
+                <button type="button" class="btn-cream" data-open-drawer="club">
+                  <span data-i18n="club_cta">申请黑胶会员</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ACT III · Espresso Finale Footer -->
+    <footer class="site-footer" data-header-theme="dark">
+      <svg class="footer-ribbon-svg" viewBox="0 0 360 180" fill="none" aria-hidden="true">
+        <path
+          class="scroll-draw-path"
+          d="M-20 40 C40 -20, 80 150, 165 130 C240 112, 275 18, 345 145"
+          stroke="#FF4F2A"
+          stroke-width="14"
+          stroke-linecap="round"
+        />
+      </svg>
+
+      <button type="button" class="footer-reel-thumb" id="openPreviewBtn" aria-label="预览晚风实景与声场">
+        <img
+          src="/src/assets/images/nightbreeze_reel_turntable_1797874444957.jpg"
+          alt="晚风留声放映与黑胶声场预览"
+          referrerpolicy="no-referrer"
+        />
+        <span class="footer-play-btn" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        </span>
+      </button>
+
+      <h2 class="footer-headline">
+        <span data-i18n="foot_l1">这周末想听什么？</span><br />
+        <span data-i18n="foot_l2">来晚风坐到</span>
+        <span class="script-accent" data-i18n="foot_script">last call</span>
+        <span data-i18n="foot_l3">。</span>
+      </h2>
+
+      <div class="footer-cta-wrap">
+        <button type="button" class="btn-coral" data-open-drawer="booking">
+          <span data-i18n="foot_cta">立即预约今晚</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <p class="footer-address">上海市徐汇区复兴中路 148 号 · 周二至周日 14:00–02:00 · 021-6431-0928</p>
+
+      <div class="footer-bottom">
+        <span>© 2026 晚风留声 NIGHTBREEZE. 保留所有权利</span>
+        <div class="footer-links">
+          <a href="#experiences" data-i18n="nav_exp">夜场体验</a>
+          <a href="#spotlight" data-i18n="nav_program">本周放映</a>
+          <a href="#club" data-i18n="nav_club">黑胶会员</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Reservation & Club Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="booking-drawer" id="bookingDrawer" aria-hidden="true" aria-label="订座与会员申请">
+      <div class="drawer-head">
+        <h3 id="drawerTitle">预约与会员</h3>
+        <button type="button" class="icon-close-btn" id="closeDrawerBtn" aria-label="关闭抽屉">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer-tabs" role="tablist">
+        <button type="button" class="drawer-tab is-active" data-drawer-tab="booking" role="tab" aria-selected="true">预约今晚席位</button>
+        <button type="button" class="drawer-tab" data-drawer-tab="club" role="tab" aria-selected="false">开通黑胶会员</button>
+      </div>
+
+      <div class="drawer-body">
+        <form id="bookingForm">
+          <div id="bookingFields">
+            <div class="field">
+              <label>选择空间</label>
+              <div class="choice-row" id="spaceChoices">
+                <button type="button" class="choice-chip is-active" data-value="黑胶听音厅">黑胶听音厅</button>
+                <button type="button" class="choice-chip" data-value="35mm 放映室">35mm 放映室</button>
+                <button type="button" class="choice-chip" data-value="吧台单人位">吧台单人位</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="bookDate">到店日期与时段</label>
+              <select id="bookDate">
+                <option value="今晚 19:30（听音黄金档）">今晚 19:30（听音黄金档）</option>
+                <option value="今晚 21:00（驻场/放映场）">今晚 21:00（驻场/放映场）</option>
+                <option value="明天 15:00（日间咖啡与试听）">明天 15:00（日间咖啡与试听）</option>
+                <option value="本周末 20:30（35mm 修复展映）">本周末 20:30（35mm 修复展映）</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="bookGuests">同行人数</label>
+              <select id="bookGuests">
+                <option value="1 位">1 位（独饮推荐吧台）</option>
+                <option value="2 位" selected>2 位（双人丝绒座）</option>
+                <option value="3–4 位">3–4 位（唱片墙卡座）</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="bookAlbum">想听的黑胶 / 备注（选填）</label>
+              <input id="bookAlbum" type="text" placeholder="例如：Miles Davis - Kind of Blue" />
+            </div>
+          </div>
+
+          <div id="clubFields" hidden>
+            <div class="field">
+              <label>会籍方案</label>
+              <div class="choice-row" id="planChoices" style="grid-template-columns: repeat(2, 1fr);">
+                <button type="button" class="choice-chip is-active" data-value="月度会籍 · ¥380/月">月度 · ¥380</button>
+                <button type="button" class="choice-chip" data-value="年度黑胶 · ¥3,980/年">年度 · ¥3,980</button>
+              </div>
+            </div>
+            <p style="font-size: 13px; line-height: 1.75; color: var(--cream-muted); margin-bottom: 18px;">
+              提交登记后，店长将在 24 小时内致电确认专属存酒格编号及首月两张 35mm 放映兑换券。
+            </p>
+          </div>
+
+          <div class="field">
+            <label for="guestName">您的称呼 *</label>
+            <input id="guestName" type="text" placeholder="例如：陈先生 / Lin" />
+          </div>
+
+          <div class="field">
+            <label for="guestPhone">联系电话 *</label>
+            <input id="guestPhone" type="tel" placeholder="138 0000 0000" />
+          </div>
+
+          <p class="form-error" id="formError" role="alert"></p>
+
+          <button type="submit" class="btn-coral" style="width: 100%; justify-content: center;" id="submitDrawerBtn">
+            <span>确认提交预约</span>
+          </button>
+        </form>
+
+        <div class="ticket-receipt" id="ticketReceipt" hidden>
+          <p class="ticket-id" id="receiptId">NB-2026-0842</p>
+          <h4 id="receiptHeading">席位已为您保留</h4>
+          <dl id="receiptDetails"></dl>
+          <button type="button" class="btn-coral" id="resetDrawerBtn" style="width: 100%; justify-content: center; margin-top: 20px;">
+            返回继续浏览
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Venue Preview Modal -->
+    <div class="preview-modal" id="previewModal" aria-hidden="true" aria-label="晚风实景与声场预览">
+      <div class="preview-dialog">
+        <img
+          src="/src/assets/images/nightbreeze_spotlight_jazz_1797874444582.jpg"
+          alt="晚风留声现场演奏实景"
+          referrerpolicy="no-referrer"
+        />
+        <div class="preview-dialog-bar">
+          <div>
+            <strong style="display: block; font-size: 14px;">晚风留声 · 声场实景与氛围试听</strong>
+            <p>开启右上角或第二屏「环境黑胶」即可聆听暖色黑胶底噪与电钢琴循环。</p>
+          </div>
+          <button type="button" class="icon-close-btn" id="closePreviewBtn" aria-label="关闭预览">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

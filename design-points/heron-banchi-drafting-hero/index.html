@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · BANCHI 版尺 · 制图格纸首屏与实时十字坐标标尺</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --paper:#F4F2EC; --sheet:#FAF9F5; --ink:#282828; --soft:#4F4D47; --muted:#76736B; --red:#F15534; --rule:rgba(40,40,40,0.16); }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; background-color: var(--paper); color: var(--ink);
+      font-family: "Inter", "Noto Sans SC", sans-serif;
+      background-image:
+        linear-gradient(to right, rgba(40,40,40,0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(40,40,40,0.045) 1px, transparent 1px),
+        linear-gradient(to right, rgba(40,40,40,0.1) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(40,40,40,0.1) 1px, transparent 1px);
+      background-size: 32px 32px, 32px 32px, 160px 160px, 160px 160px;
+      display: flex; align-items: center; padding: 48px clamp(20px, 4vw, 56px);
+      overflow-x: clip;
+    }
+    .cx, .cy { position: fixed; pointer-events: none; background: rgba(241,85,52,0.28); z-index: 5; opacity: 0; transition: opacity 0.2s ease; }
+    .cx { left: 0; right: 0; height: 1px; } .cy { top: 0; bottom: 0; width: 1px; }
+    body.on .cx, body.on .cy { opacity: 1; }
+    .hud { position: fixed; left: clamp(20px, 4vw, 56px); bottom: 20px; padding: 6px 10px; background: rgba(244,242,236,0.92); border: 1px solid var(--rule); font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--soft); display: inline-flex; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+    .hud i { width: 6px; height: 6px; background: var(--red); display: inline-block; }
+    .wrap { width: 100%; max-width: 1260px; margin: 0 auto; }
+    .bar { display: flex; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid var(--rule); font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--muted); }
+    .grid { margin-top: 40px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(28px, 5vw, 68px); align-items: center; }
+    .eye { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--red); margin-bottom: 16px; }
+    h1 { font-family: "Space Grotesk", "Noto Sans SC", sans-serif; font-size: clamp(34px, 4.8vw, 64px); font-weight: 500; line-height: 1.08; letter-spacing: -0.02em; }
+    h1 em { font-style: normal; color: var(--red); border-bottom: 2px solid var(--red); }
+    p { margin-top: 22px; font-size: 15.5px; color: var(--soft); line-height: 1.7; max-width: 34ch; }
+    .frame { position: relative; border: 1px solid var(--ink); background: var(--sheet); padding: 10px; }
+    .frame img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+    .tick { position: absolute; width: 12px; height: 12px; }
+    .tl { top:-6px; left:-6px; border-top:1.5px solid var(--red); border-left:1.5px solid var(--red); }
+    .tr { top:-6px; right:-6px; border-top:1.5px solid var(--ink); border-right:1.5px solid var(--ink); }
+    .bl { bottom:-6px; left:-6px; border-bottom:1.5px solid var(--ink); border-left:1.5px solid var(--ink); }
+    .br { bottom:-6px; right:-6px; border-bottom:1.5px solid var(--red); border-right:1.5px solid var(--red); }
+    .cap { margin-top: 10px; display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: var(--muted); }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .hud { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="cx" id="cx"></div><div class="cy" id="cy"></div>
+  <div class="hud"><i></i><span id="xy">X 0412 · Y 0186 mm</span><span>|</span><span>SCALE 1:2</span></div>
+  <main class="wrap">
+    <div class="bar"><span>SHEET NO. BC-2026-01 · 移动鼠标体验实时十字标尺</span><span style="color:var(--red);">TOLERANCE ±1.5 MM</span></div>
+    <div class="grid">
+      <div>
+        <div class="eye">+ 制图格纸首屏 · 套准角标语言</div>
+        <h1>像建筑审图一样，<br /><em>逐毫米校准</em>你的<br />合身衬衫。</h1>
+        <p>将普通 SaaS 首屏转化为带有双层坐标网格、四角套准刻度与实时光标准线的制图工作台，直观建立精准、克制的品牌信赖。</p>
+      </div>
+      <div class="frame">
+        <span class="tick tl"></span><span class="tick tr"></span><span class="tick bl"></span><span class="tick br"></span>
+        <img src="/src/assets/images/banchi_hero_pattern_table_1797869767954.jpg" alt="米白纸样格纸上的精纺白衬衫裁片" referrerpolicy="no-referrer" />
+        <div class="cap"><span>FIG 01 · FRONT BODICE</span><span>120S POPLIN</span></div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const cx = document.getElementById('cx'), cy = document.getElementById('cy'), xy = document.getElementById('xy');
+    window.addEventListener('pointermove', e => {
+      document.body.classList.add('on');
+      cx.style.top = e.clientY + 'px'; cy.style.left = e.clientX + 'px';
+      xy.textContent = `X ${String(Math.round(e.clientX*0.5)).padStart(4,'0')} · Y ${String(Math.round(e.clientY*0.5)).padStart(4,'0')} mm`;
+    });
+  </script>
+</body>
+</html>

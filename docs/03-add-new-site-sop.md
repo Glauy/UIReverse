@@ -70,11 +70,14 @@
 
 ### 2. 在 `/src/App.tsx` 中绑定所属设计谱系
 
-打开 `src/App.tsx` 顶部的 `CATEGORY_MAP`，为新 `slug` 分配四大谱系之一（未显式配置的会默认归入 `editorial`）：
-- `'editorial'`：编辑与出版
-- `'spatial'`：空间与品牌
-- `'saas'`：SaaS 与工具
-- `'hardware'`：硬件与科学
+打开 `src/App.tsx` 顶部的 `CATEGORY_MAP`，为新 `slug` 分配以下常见门类之一（未显式配置的会默认归入 `editorial`，新增项目优先选择前六类，已有 `hardware` 作品照常保留）：
+- `'ecommerce'`：电商与零售
+- `'photo'`：摄影与影像
+- `'spatial'`：空间与文旅
+- `'saas'`：SaaS 与 AI
+- `'service'`：教育与服务
+- `'editorial'`：品牌与出版
+- `'hardware'`：硬件与科学（仅显式指定时使用）
 
 ---
 

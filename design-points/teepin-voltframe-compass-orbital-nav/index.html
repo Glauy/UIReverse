@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · VOLTFRAME · 精密分度罗盘首屏与右侧反应堆旋转抽屉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F6F6F3;
+      --ink: #0B0D10;
+      --ink-muted: #4A4F57;
+      --ink-faint: #7A8089;
+      --crimson: #BE2026;
+      --cyan: #2B8AC6;
+      --hairline: rgba(11, 13, 16, 0.14);
+      --hairline-strong: rgba(11, 13, 16, 0.28);
+      --font-display: "Space Grotesk", "Noto Sans SC", -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --font-sans: "Inter", "Noto Sans SC", sans-serif;
+      --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(11,13,16,0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+
+    .stage {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 88px clamp(20px, 4vw, 48px) 64px;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 20px;
+      left: clamp(16px, 3vw, 32px);
+      right: clamp(16px, 3vw, 32px);
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .brand-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--hairline);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    .dial-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid var(--hairline-strong);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s var(--ease-expo);
+    }
+    .dial-btn:hover { border-color: var(--crimson); transform: translateY(-1px); }
+    .dial-btn .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--crimson); }
+
+    /* Hero Corners & Side Coordinates */
+    .cb { position: absolute; width: 18px; height: 18px; border: 0 solid var(--hairline-strong); pointer-events: none; }
+    .cb-tl { top: 22px; left: 22px; border-top-width: 1px; border-left-width: 1px; }
+    .cb-tr { top: 22px; right: 22px; border-top-width: 1px; border-right-width: 1px; }
+    .cb-bl { bottom: 22px; left: 22px; border-bottom-width: 1px; border-left-width: 1px; }
+    .cb-br { bottom: 22px; right: 22px; border-bottom-width: 1px; border-right-width: 1px; }
+
+    .axis {
+      position: absolute;
+      top: 50%;
+      writing-mode: vertical-rl;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.26em;
+      color: var(--ink-faint);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .axis.left { left: 24px; transform: translateY(-50%) rotate(180deg); }
+    .axis.right { right: 24px; transform: translateY(-50%); }
+    .axis::before, .axis::after { content: ""; width: 1px; height: 24px; background: var(--hairline); }
+
+    .compass-wrap {
+      position: absolute;
+      width: min(680px, 90vw);
+      height: min(680px, 90vw);
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+    .compass-glow {
+      position: absolute;
+      width: 56%;
+      height: 56%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(43,138,198,0.16) 0%, rgba(43,138,198,0.03) 60%, transparent 74%);
+    }
+    .compass-svg {
+      width: 100%;
+      height: 100%;
+      animation: spinSlow 60s linear infinite;
+    }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .hero-center {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .top-tick {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.26em;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .top-tick::before, .top-tick::after { content: ""; width: 20px; height: 1px; background: var(--hairline-strong); }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.8vw, 60px);
+      font-weight: 500;
+      font-style: normal;
+      line-height: 1.09;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+    .em-lock { color: var(--crimson); position: relative; display: inline-block; }
+    .em-lock::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2.5px; background: var(--cyan); }
+    .sub {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      max-width: 46ch;
+      line-height: 1.65;
+      margin-bottom: 26px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn-chamfer {
+      padding: 13px 26px;
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    }
+    .btn-chamfer:hover { background: #99181D; }
+
+    /* Orbital Reactor Right-Rail Drawer */
+    .veil {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      background: rgba(246, 246, 243, 0.72);
+      backdrop-filter: blur(13px);
+      -webkit-backdrop-filter: blur(13px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .veil.open { opacity: 1; pointer-events: auto; }
+
+    .reactor-drawer {
+      position: fixed;
+      top: 50%;
+      right: 0;
+      transform: translate(28%, -50%) scale(0.94);
+      width: min(490px, 92vw);
+      height: min(490px, 92vw);
+      z-index: 32;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease-expo), transform 0.34s var(--ease-expo);
+    }
+    .reactor-drawer.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(0, -50%) scale(1);
+    }
+    .reactor-svg {
+      position: absolute;
+      right: -210px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 440px;
+      height: 440px;
+      pointer-events: none;
+    }
+    #dialRotator {
+      transition: transform 0.52s var(--ease-expo);
+      transform-origin: 220px 220px;
+    }
+    .links {
+      position: absolute;
+      right: 222px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+      width: 260px;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      text-align: right;
+      cursor: pointer;
+      opacity: 0.45;
+      transition: opacity 0.2s ease, transform 0.24s var(--ease-expo);
+    }
+    .nav-btn:hover { opacity: 0.85; transform: translateX(-4px); }
+    .nav-btn.active { opacity: 1; transform: translateX(-8px); }
+    .nav-btn .tag {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+    .nav-btn.active .tag { display: block; }
+    .nav-btn .name {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+    }
+    .nav-btn.active .name {
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      border-bottom: 1.5px solid var(--hairline-strong);
+      padding-bottom: 4px;
+    }
+    .status-readout {
+      margin-top: 28px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      color: var(--cyan);
+    }
+
+    @media (max-width: 640px) {
+      .axis { display: none; }
+      .links { right: 86px; width: 200px; }
+      .reactor-svg { right: -256px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-pill">VOLTFRAME · 伏框</div>
+    <button type="button" class="dial-btn" id="toggleOrbital" aria-expanded="false">
+      <span class="dot"></span>
+      <span id="toggleTxt">打开反应堆刻度导航</span>
+    </button>
+  </header>
+
+  <div class="veil" id="veil"></div>
+  <aside class="reactor-drawer" id="drawer" aria-label="Orbital Navigation Demo">
+    <svg class="reactor-svg" viewBox="0 0 440 440" fill="none">
+      <g id="dialRotator">
+        <circle cx="220" cy="220" r="204" stroke="rgba(11,13,16,0.12)" stroke-dasharray="3 7" />
+        <circle cx="220" cy="220" r="172" stroke="rgba(190,32,38,0.34)" stroke-width="1.2" stroke-dasharray="30 16 6 16" />
+        <circle cx="220" cy="220" r="134" stroke="rgba(11,13,16,0.22)" />
+        <circle cx="220" cy="220" r="92" stroke="rgba(43,138,198,0.4)" stroke-dasharray="4 6" />
+        <line x1="220" y1="28" x2="220" y2="56" stroke="#BE2026" stroke-width="2" />
+        <line x1="28" y1="220" x2="56" y2="220" stroke="#2B8AC6" stroke-width="2" />
+      </g>
+      <circle cx="220" cy="220" r="60" stroke="rgba(11,13,16,0.15)" />
+      <circle cx="52" cy="220" r="4.5" fill="#2B8AC6" />
+    </svg>
+    <div class="links" id="navLinks">
+      <button type="button" class="nav-btn active" data-sec="架构总览 · ARCH" data-angle="0">
+        <span class="tag">§ 01 · 000°</span>
+        <span class="name">架构总览</span>
+      </button>
+      <button type="button" class="nav-btn" data-sec="电力宣言 · THESIS" data-angle="-28">
+        <span class="tag">§ 02 · 028°</span>
+        <span class="name">电力宣言</span>
+      </button>
+      <button type="button" class="nav-btn" data-sec="四层叠栈 · STACK" data-angle="-56">
+        <span class="tag">§ 03 · 056°</span>
+        <span class="name">四层叠栈</span>
+      </button>
+      <button type="button" class="nav-btn" data-sec="主权标尺 · RULER" data-angle="-84">
+        <span class="tag">§ 04 · 084°</span>
+        <span class="name">主权标尺</span>
+      </button>
+      <button type="button" class="nav-btn" data-sec="阵列规格 · MATRIX" data-angle="-112">
+        <span class="tag">§ 05 · 112°</span>
+        <span class="name">阵列规格</span>
+      </button>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <span class="cb cb-tl"></span>
+    <span class="cb cb-tr"></span>
+    <span class="cb cb-bl"></span>
+    <span class="cb cb-br"></span>
+
+    <div class="axis left">48V · 开放总线</div>
+    <div class="axis right">电芯 · 全权自主</div>
+
+    <div class="compass-wrap" aria-hidden="true">
+      <div class="compass-glow"></div>
+      <svg class="compass-svg" viewBox="0 0 700 700" fill="none">
+        <circle cx="350" cy="350" r="320" stroke="rgba(11,13,16,0.12)" stroke-dasharray="3 8" />
+        <circle cx="350" cy="350" r="274" stroke="rgba(43,138,198,0.24)" />
+        <circle cx="350" cy="350" r="224" stroke="rgba(11,13,16,0.16)" stroke-dasharray="28 16" />
+        <circle cx="350" cy="350" r="172" stroke="rgba(190,32,38,0.24)" />
+        <line x1="350" y1="10" x2="350" y2="54" stroke="#BE2026" stroke-width="1.5" />
+        <line x1="10" y1="350" x2="54" y2="350" stroke="#2B8AC6" stroke-width="1.5" />
+      </svg>
+    </div>
+
+    <div class="hero-center">
+      <div class="top-tick">OPEN BUS · REV 4.2 · 伏框能源架构</div>
+      <h1>真正可拆解的户外电力。<br /><span class="em-lock">告别专有电芯锁死</span></h1>
+      <p class="sub">精密工程图纸点阵网格搭配缓旋同心分度罗盘与斜切朱红主按钮；点击右上角按钮即可唤出右侧反应堆式旋转刻度导航抽屉。</p>
+      <div class="cta-row">
+        <button type="button" class="btn-chamfer" id="heroActionBtn">体验旋转刻度抽屉 →</button>
+      </div>
+      <div class="status-readout" id="activeReadout">LOCKED TARGET // 架构总览 · ARCH (000°)</div>
+    </div>
+  </main>
+
+  <script>
+    const btn = document.getElementById('toggleOrbital');
+    const heroActionBtn = document.getElementById('heroActionBtn');
+    const txt = document.getElementById('toggleTxt');
+    const veil = document.getElementById('veil');
+    const drawer = document.getElementById('drawer');
+    const rotator = document.getElementById('dialRotator');
+    const items = Array.from(document.querySelectorAll('.nav-btn'));
+    const readout = document.getElementById('activeReadout');
+
+    function setOpen(next) {
+      drawer.classList.toggle('open', next);
+      veil.classList.toggle('open', next);
+      btn.setAttribute('aria-expanded', String(next));
+      txt.textContent = next ? '收起刻度抽屉 ✕' : '打开反应堆刻度导航';
+    }
+
+    btn.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
+    heroActionBtn.addEventListener('click', () => setOpen(true));
+    veil.addEventListener('click', () => setOpen(false));
+
+    items.forEach((item) => {
+      item.addEventListener('mouseenter', () => {
+        rotator.style.transform = `rotate(${item.dataset.angle}deg)`;
+      });
+      item.addEventListener('click', () => {
+        items.forEach((i) => i.classList.remove('active'));
+        item.classList.add('active');
+        rotator.style.transform = `rotate(${item.dataset.angle}deg)`;
+        readout.textContent = `LOCKED TARGET // ${item.dataset.sec} (${Math.abs(item.dataset.angle)}°)`;
+        setOpen(false);
+      });
+    });
+  </script>
+</body>
+</html>

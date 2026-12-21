@@ -10,19 +10,22 @@ Read this after Stage 0–1. Never force a target product into an alien template
 Whether conceiving a new Zone-2 divergent product from a brief OR auditing an existing product:
 
 1. **Two-Axis Weighted Synthesis (`70% 视觉气质与结构承载 + 30% 原站产品逻辑校准`)**:
-   - **Primary Axis (~70% Weight — Visual-First Affordance)**: Start from Stage 1A's *desensitized* visual read, NOT the reference's literal business label. Diagnose which product forms genuinely match its emotional atmosphere, hero energy, typographic tension, and module anatomy (e.g., high-contrast 16:9 reel + spec ledger + marquee fits a flagship consumer hardware launch, desktop creative SaaS, or live cultural pass far better than a cozy neighborhood studio).
+   - **Primary Axis (~70% Weight — Visual-First Affordance)**: Start from Stage 1A's *desensitized* visual read, NOT the reference's literal business label. Diagnose which high-reuse commercial product forms genuinely match its emotional atmosphere, hero energy, typographic tension, and module anatomy (e.g., high-contrast 16:9 reel + spec ledger + marquee fits a boutique DTC retail flagship, portrait photography studio, creative SaaS, or live cultural pass far better than a generic agency or obscure industrial device).
    - **Secondary Axis (~30% Weight — Domain & Conversion Calibration)**: Cross-check against Stage 1B's underlying functional flow (trust hierarchy, ticket size, decision proof, CTA cadence) so the chosen product legitimately utilizes the layout's conversion mechanics rather than fighting them.
-   - **Mismatch Arbitration (`气质与原站行业冲突时的裁决`)**: When a reference's visual mood feels nothing like its stated industry (e.g., brutalist flagship spectacle paired with ordinary agency quote copy), **Visual Atmosphere & Structural Affordance take priority**—pivot into the product category the UI naturally elevates.
-2. **5 Valid Product Archetype Buckets (`全形态开放矩阵 · 严禁默认退化为工作室/工坊`)**:
-   All commercial web/product forms are valid and encouraged (nothing non-agency is restricted):
-   - **A. DTC 实体品牌 / 消费级硬件旗舰站** (Hardware / Audio / Optics / Apparel / Home Goods — SKU showcase, material specs, release drops, direct add-to-cart or pre-order)
-   - **B. SaaS / 桌面端软件 / 开发者工具** (Productivity, AI/Creative Engine, Data/Dev Tool — workflow preview, plan/seat toggle, changelog, download/trial CTA)
-   - **C. 独立媒体 / 付费知识库 / 垂直内容档案** (Editorial Magazine, Paid Research Hub, Audio-Visual Archive — issue catalog, membership pass, interactive reader/player)
-   - **D. 线下演出 / 展览场馆 / 票务通行证** (Festival, Museum Exhibition, Cinema Screening, Venue Membership — schedule filter, seat/pass tiers, booking drawer)
-   - **E. 双边目录 / 精选榜单 / 交易市集** (Curated Index, Rental/Supply Network, Multi-Brand Directory — live search/filter tags, entry detail drawer, supply onboarding)
-   - **Anti-Agency Red Line**: Unless the user's brief explicitly asks for an agency/studio/consultancy, **DO NOT default showcase, portfolio, or minimalist references into `"XX设计所 / XX工作室 / XX创意工坊 / XX定制实验室"` B2B custom-quote websites.**
+   - **Mismatch Arbitration (`气质与原站行业冲突时的裁决`)**: When a reference's visual mood feels nothing like its stated industry (e.g., editorial spectacle paired with ordinary agency quote copy), **Visual Atmosphere & Structural Affordance take priority**—pivot into the commercial category the UI naturally elevates.
+2. **6 Common High-Reuse Categories (`后续发散优先六大常见高复用分类 · 避免偏向硬件与科学`)**:
+   Prioritize repeatable commercial categories whose layouts and modules transfer cleanly across real projects (while preserving any existing `hardware` works normally in the archive):
+   - **A. 电商与零售 (`ecommerce`)** — Specialty food/tea/pantry, skincare/fragrance, home goods, apparel capsule drops, asset & typeface storefronts (SKU swatches, bundle builder, variant drawer, cart/order flow).
+   - **B. 摄影与影像 (`photo`)** — Medium-format portrait studios, darkroom labs, film/stage production, visual/cinema festivals (portrait series, tonal comparison, session format/paper tiers, booking).
+   - **C. 空间与文旅 (`spatial`)** — Cafes/teahouses, saunas, boutique cabins/stays, exhibitions, field trips, interior showrooms (atmosphere gallery, seasonal rates, pass schedule, booking drawer).
+   - **D. SaaS 与 AI (`saas`)** — AI/creative workbenches, design systems, workflow apps, language & productivity tools (interactive live sandbox, plan comparison, install/trial CTA).
+   - **E. 教育与服务 (`service`)** — 1-on-1 mentoring, specialty repair/restoration, pet/home care services, financial/health coaching & logistics platforms (transparent tiering, workflow steps, consultation intake).
+   - **F. 品牌与出版 (`editorial`)** — Independent magazines, art books/monographs, printmakers, personal creative portfolios (issue catalog, reader view, membership/archive subscription).
+   - **Dual Red Lines**:
+     - **No Hardware/Science Default (`避免偏向硬件与科学`)**: Unless explicitly requested, do NOT steer new divergences into electronic devices, batteries, industrial sensors, or scientific equipment.
+     - **Anti-Agency Red Line (`拒绝默认工坊化`)**: Unless the user's brief explicitly asks for an agency/consultancy, **DO NOT collapse references into generic `"XX设计所 / XX工作室 / XX创意工坊"` quote sites.**
 3. **Same-Source Variant & Multi-Product Rotation (`同源与批量强制跨形态分化`)**:
-   - Sibling variants derived from the same reference URL (`01 / 02 / 03+`) and multi-product runs **must occupy distinct Product Archetype Buckets (`A–E`)** with visibly different navigation, conversion actions, density, and surface polarity—never swap craft nouns (`工业设计` → `出版装帧`) inside one shared agency skeleton.
+   - Sibling variants derived from the same reference URL (`01 / 02 / 03+`) and multi-product runs **must occupy distinct Product Archetype Buckets (`A–F`)** with visibly different navigation, conversion actions, density, and surface polarity—never swap craft nouns inside a shared skeleton.
 
 ### 2.2 True Chinese User Localization (`产品级中文化，而非字面翻译`)
 Chinese adaptation shapes IA, density, and visual rhythm before copywriting:
@@ -61,6 +64,7 @@ Derive a concise, meaningful CSS token architecture (`tokens.css` or CSS `:root`
 1. **Surface Hierarchy & Color Purpose (`色彩用途与层级`)**:
    - Define primary canvas, elevated surface, inset muted surface, hairline divider (`rgba`), ink primary/secondary/muted, and strict interactive accent roles.
    - Do **not** slap shadows/borders on every block when a subtle surface shift or open margin suffices.
+   - **Export-Ready `tokens.css` Hygiene**: Place core semantic custom properties inside `:root { ... }` grouped by short `/* Group */` comments (colors, fonts, layout/radius, motion) so the Hub **`设计规范 · DESIGN.md`** tab and design-point token copy button automatically parse them into `DESIGN.md`, `Tailwind v4`, `CSS Variables`, and W3C `Design Tokens` JSON.
 2. **Typographic Scale, Weight & CJK Vector Mandate (`字阶、字重与矢量字库强校验`)**:
    - Isolated HTML pages (`sites/<slug>/index.html` and standalone design-point demos) **MUST explicitly load crisp vector fonts** (`Noto Sans SC` / `Noto Serif SC` + `Space Grotesk` / `Inter` / `JetBrains Mono`) via Google Fonts `<link>` in `<head>`—never relying on unimported local names that fall back to pixelated bitmap fonts (`Unifont`) in Linux headless browsers, and never inserting `@import "tailwindcss";` into plain CSS files loaded via `<link>`.
    - Match the reference's weight discipline: if the reference relies on poised `400/500` Swiss grotesque display numerals and giant titles, do **not** muddy them with cramped `700/800` heavy weights.

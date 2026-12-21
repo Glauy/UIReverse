@@ -1,0 +1,46 @@
+/* ==========================================================================
+   VOLTFRAME 伏框 — Design Tokens
+   Architectural Vellum × Drafting Crimson × Blueprint Cyan
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces */
+  --paper: #F6F6F3;
+  --paper-elev: #FFFFFF;
+  --paper-inset: #ECECE7;
+  --dot-ink: rgba(11, 13, 16, 0.14);
+
+  /* Ink & Rules */
+  --ink: #0B0D10;
+  --ink-muted: #4A4F57;
+  --ink-faint: #7A8089;
+  --hairline: rgba(11, 13, 16, 0.14);
+  --hairline-strong: rgba(11, 13, 16, 0.28);
+
+  /* Drafting Accents */
+  --crimson: #BE2026;
+  --crimson-deep: #99181D;
+  --crimson-tint: rgba(190, 32, 38, 0.08);
+  --cyan: #2B8AC6;
+  --cyan-wash: rgba(43, 138, 198, 0.13);
+  --cyan-border: rgba(43, 138, 198, 0.42);
+  --bronze: #8A6B21;
+  --sage-live: #238A58;
+  --sage-bg: rgba(35, 138, 88, 0.10);
+
+  /* §03 Squircle Pastel Tokens */
+  --sq-blue: #D3E3EC;
+  --sq-stone: #E9E5D8;
+  --sq-rose: #EED8D8;
+  --sq-sage: #D8E6DE;
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout & Motion */
+  --container: 1240px;
+  --pad-x: clamp(20px, 4vw, 52px);
+  --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}

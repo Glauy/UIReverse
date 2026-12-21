@@ -12,12 +12,13 @@ Read this before dissecting any reference site (or auditing an existing product)
 - **Accepts**:
   1. *(Creation mode)* Reference URL + brief domain idea (even 1 phrase like *"面向中文独立书店的线上选书俱乐部"*).
   2. *(Optimization / Audit mode)* Reference URL(s) + existing target product URL/codebase.
+  3. *(Style-Spec Fast-Track mode)* External `DESIGN.md` / Tailwind v4 `@theme` / CSS `:root` tokens + optional product brief (e.g., exported from style reference libraries).
 - **Auto-Infers & Locks Before Building** *(without starting blindly from the reference's literal industry)*:
   1. **Visual-First Affordance Signal**: When no fixed product domain is prescribed by the user, hold product archetype open until Stage 1A assesses what real product types the reference's visual atmosphere, dramatic tension, and slot anatomy actually belong to.
   2. **Real Target User & Job-to-be-Done**: Who actually pays or converts, their budget/trust threshold, and their first 10-second question.
-  3. **Content & Data Density Profile**: Should this product feel *high-craft sparse editorial*, *structured decision workbench*, *consumer hardware flagship*, or *kinetic cultural ticketing*? (Never force one density or studio archetype on every domain.)
+  3. **Content & Data Density Profile**: Should this product feel *high-craft sparse editorial*, *structured decision workbench*, *boutique DTC flagship store*, *portrait photography & darkroom booking*, or *kinetic cultural ticketing*? (Never force one density, hardware spec sheet, or generic studio archetype on every domain.)
   4. **Chinese Localization Frame**: Natural CJK information flow, decision proof Chinese users trust, and scannable copy length.
-  5. **Stage Composition Plan**: Pick `Stage 0 → 1 → 2 → 3 → 4 → 5` for fresh builds, or `Stage 0 → 1 (Ref + Current Product Audit) → 2 → 3 → 4 → 5` for existing-app deep optimization.
+  5. **Stage Composition Plan**: Pick `Stage 0 → 1 → 2 → 3 → 4 → 5` for fresh builds, `Stage 0 → 1 (Ref + Current Product Audit) → 2 → 3 → 4 → 5` for existing-app deep optimization, or **`Stage 0 → 1 (Spec Parse only, no crawl) → 2 → 3 → 4 → 5`** when given an external `DESIGN.md` / token spec without a live URL.
 
 ---
 
@@ -40,9 +41,9 @@ Read this before dissecting any reference site (or auditing an existing product)
 ## The 5 Reverse-Engineering Analysis Dimensions (`不仅看长什么样，更理解为什么`)
 
 ### 1. Visual Affordance Read & Product/IA Logic (`视觉承载优先研判与产品架构`)
-- **Step 1A — Decoupled Visual & Structural Affordance Read (`脱敏视觉与结构承载研判`)**: Temporarily mask out the reference's brand names and literal industry copy. Ask strictly from aesthetics, hero proportion, contrast energy, and component slots: *What commercial product archetypes (hardware launch, desktop software, paid archive, ticketing pass, consumer flagship) does this UI natively feel designed for?*
+- **Step 1A — Decoupled Visual & Structural Affordance Read (`脱敏视觉与结构承载研判`)**: Temporarily mask out the reference's brand names and literal industry copy. Ask strictly from aesthetics, hero proportion, contrast energy, and component slots: *What high-reuse commercial product archetypes (boutique DTC retail, portrait photography studio, SaaS/creator tool, hospitality venue, paid archive, ticketing pass) does this UI natively feel designed for?* (Never classify references into electronic/industrial hardware specs.)
 - **Step 1B — Declared Domain & Conversion Logic (`原站字面行业与转化逻辑`)**: Now inspect what problem the reference actually solves, who pays, and how its scroll steps move from orientation → comprehension → proof → CTA.
-- **Step 1C — Aesthetic-vs-Industry Alignment Check (`视觉气质与行业背景是否错位`)**: Explicitly flag mismatches (e.g., an ordinary B2B agency or freelancer page dressed in cinema/hardware-flagship visual tension). Record this flag so Stage 2 resolves the divergence in favor of **Visual Affordance Priority (`70%`) + Domain Calibration (`30%`)**.
+- **Step 1C — Aesthetic-vs-Industry Alignment Check (`视觉气质与行业背景是否错位`)**: Explicitly flag mismatches (e.g., an ordinary B2B agency or freelancer page dressed in luxury retail or exhibition spectacle). Record this flag so Stage 2 resolves the divergence in favor of **Visual Affordance Priority (`70%`) + Domain Calibration (`30%`)**.
 
 ### 2. Layout Composition & Spatial Engineering (`布局构成与空间节奏` — Focus)
 - **Overall Structure**: Container widths, asymmetrical splits vs. balanced grids, sidebar/toc proportions, full-bleed bands vs. inset modules.

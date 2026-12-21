@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · FOLIA 刊印 · 色相漫变典藏展台与悬空数据栏</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --serif: "Cormorant Garamond", "Noto Serif SC", serif; --sans: "Noto Sans SC", sans-serif; --mono: "JetBrains Mono", monospace; --ease: cubic-bezier(0.22,1,0.36,1); }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #F5E0E7; color: #111110; font-family: var(--sans); min-height: 100vh; display: flex; flex-direction: column; justify-content: center; transition: background-color 0.8s var(--ease); padding: 36px clamp(20px, 4.5vw, 60px); }
+    .head { max-width: 1120px; width: 100%; margin: 0 auto 38px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(17,17,16,0.14); }
+    .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; color: #555; }
+    .swatches { display: flex; gap: 16px; }
+    .sw { background: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: #666; }
+    .sw i { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(17,17,16,0.28); display: block; transition: transform 0.25s ease; }
+    .sw.active { color: #111; font-weight: 600; }
+    .sw.active i { border-color: #111; transform: scale(1.22); }
+    .plate { max-width: 1120px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: 64px minmax(0, 0.96fr) minmax(0, 0.72fr) 170px; gap: clamp(20px, 3.4vw, 46px); align-items: center; }
+    .counter { writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; justify-self: center; }
+    .counter b { width: 1px; height: 34px; background: rgba(17,17,16,0.36); display: block; }
+    .media { aspect-ratio: 3/4; max-height: 68vh; width: 100%; overflow: hidden; background: rgba(0,0,0,0.05); }
+    .media img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.35s ease, transform 0.8s var(--ease); }
+    .series { font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; color: #666; }
+    h1 { margin-top: 10px; font-family: var(--serif); font-size: clamp(32px, 3.8vw, 50px); font-weight: 400; font-style: normal; line-height: 1.12; }
+    p { margin-top: 14px; font-size: 14.5px; line-height: 1.72; color: #4A4A46; max-width: 28ch; }
+    .price { margin-top: 18px; font-family: var(--mono); font-size: 13px; }
+    .cta { margin-top: 22px; background: none; border: none; border-bottom: 1px solid #111; padding: 6px 0; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; font-size: 14px; transition: letter-spacing 0.4s var(--ease); }
+    .cta:hover { letter-spacing: 0.14em; }
+    .metrics { border-left: 1px solid rgba(17,17,16,0.14); padding-left: 22px; display: flex; flex-direction: column; gap: 24px; }
+    .m strong { display: block; font-family: var(--serif); font-size: 28px; font-weight: 400; }
+    .m span { display: block; margin-top: 3px; font-size: 12.5px; color: #555; }
+    @media (max-width: 860px) {
+      .plate { grid-template-columns: 1fr; }
+      .counter { writing-mode: horizontal-tb; transform: none; justify-self: start; }
+      .counter b { width: 28px; height: 1px; }
+      .metrics { border-left: none; border-top: 1px solid rgba(17,17,16,0.14); padding-left: 0; padding-top: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="head">
+    <span class="kicker">CHROMATIC MONOGRAPH EXHIBITION · 点击切换画册色相</span>
+    <div class="swatches">
+      <button class="sw active" data-i="0"><i style="background:#F5E0E7"></i>No.14 粉釉</button>
+      <button class="sw" data-i="1"><i style="background:#DCE8F4"></i>No.15 晴雾</button>
+      <button class="sw" data-i="2"><i style="background:#F3ECE2"></i>No.16 宣纸</button>
+    </div>
+  </div>
+  <section class="plate">
+    <div class="counter"><span id="cIdx">01</span><b></b><span>03</span></div>
+    <div class="media"><img id="pImg" src="/src/assets/images/folia_issue_blush_linen_1797868601741.jpg" alt="画册实拍" referrerpolicy="no-referrer" /></div>
+    <div>
+      <div class="series" id="pSer">ISSUE NO.14 · TEXTILE & PAPER</div>
+      <h1 id="pTitle">织物与光</h1>
+      <p id="pDesc">走访四处手工织坊与植物染室，以柔雾胶片记录生丝、毛边棉纸与晨光交汇的细腻肌理。</p>
+      <div class="price" id="pPrice">¥168 · 现货在售</div>
+      <button class="cta" id="nextBtn">切换下一期画册 →</button>
+    </div>
+    <div class="metrics" id="pMetrics"></div>
+  </section>
+  <script>
+    const ITEMS = [
+      { bg: '#F5E0E7', idx: '01', ser: 'ISSUE NO.14 · TEXTILE & PAPER', title: '织物与光', desc: '走访四处手工织坊与植物染室，以柔雾胶片记录生丝、毛边棉纸与晨光交汇的细腻肌理。', price: '¥168 · 现货在售', img: '/src/assets/images/folia_issue_blush_linen_1797868601741.jpg', m: [['248 页', '裸脊锁线可平摊'], ['140g', '蒙肯无涂布棉纸'], ['剩 184 册', '绝版不重刷']] },
+      { bg: '#DCE8F4', idx: '02', ser: 'ISSUE NO.15 · ARCHITECTURE', title: '建筑的安静时刻', desc: '在人群尚未进入之前，以 35mm 镜头凝视清水混凝土天井、回旋梯道与阴天冷调几何光影。', price: '¥188 · 现货在售', img: '/src/assets/images/folia_issue_glacier_arch_1797868601682.jpg', m: [['272 页', '含 4 张手绘剖面'], ['8 座', '京都/苏黎世/杭州'], ['双语', '中英对译访谈']] },
+      { bg: '#F3ECE2', idx: '03', ser: 'ISSUE NO.16 · NEW RELEASE', title: '器物年轮', desc: '聚焦粗陶、石灰岩与自然植物干燥过程中的时间质感，收录十二位器物作者的工作台长谈。', price: '¥178 · 本季新刊', img: '/src/assets/images/folia_issue_cream_ceramic_1797868603650.jpg', m: [['256 页', '亚麻布压凹精装'], ['12 位', '器物作者访谈'], ['随书附', '编号银盐明信片']] },
+    ];
+    let cur = 0;
+    const btns = [...document.querySelectorAll('.sw')];
+    function render(i) {
+      cur = (i + ITEMS.length) % ITEMS.length;
+      const d = ITEMS[cur];
+      document.body.style.backgroundColor = d.bg;
+      document.getElementById('cIdx').textContent = d.idx;
+      document.getElementById('pSer').textContent = d.ser;
+      document.getElementById('pTitle').textContent = d.title;
+      document.getElementById('pDesc').textContent = d.desc;
+      document.getElementById('pPrice').textContent = d.price;
+      document.getElementById('pImg').src = d.img;
+      document.getElementById('pMetrics').innerHTML = d.m.map(([k, v]) => `<div class="m"><strong>${k}</strong><span>${v}</span></div>`).join('');
+      btns.forEach((b, k) => b.classList.toggle('active', k === cur));
+    }
+    btns.forEach(b => b.onclick = () => render(Number(b.dataset.i)));
+    document.getElementById('nextBtn').onclick = () => render(cur + 1);
+    render(0);
+  </script>
+</body>
+</html>

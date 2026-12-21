@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · BANCHI 版尺 · 红笔批注与一键采纳实时变形校核台</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --paper:#F4F2EC; --sheet:#FAF9F5; --ink:#282828; --soft:#4F4D47; --muted:#76736B; --red:#F15534; --ok:#2E5A47; --rule:rgba(40,40,40,0.16); }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--paper); color: var(--ink); font-family: "Inter", "Noto Sans SC", sans-serif; min-height: 100vh; display: flex; align-items: center; padding: 40px clamp(16px, 4vw, 48px); }
+    .wrap { width: 100%; max-width: 1180px; margin: 0 auto; }
+    .head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    h1 { font-family: "Space Grotesk", "Noto Sans SC", sans-serif; font-size: clamp(24px, 3vw, 34px); font-weight: 500; }
+    .chip { font-family: "JetBrains Mono", monospace; font-size: 11px; padding: 4px 10px; border: 1px solid var(--red); color: var(--red); background: rgba(241,85,52,0.08); }
+    .chip.ok { border-color: var(--ok); color: var(--ok); background: rgba(46,90,71,0.1); }
+    .wb { display: grid; grid-template-columns: 1.2fr 0.8fr; border: 1px solid var(--ink); background: var(--sheet); }
+    .stage { padding: 28px; border-right: 1px solid var(--rule); background-image: linear-gradient(to right, rgba(40,40,40,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(40,40,40,0.045) 1px, transparent 1px); background-size: 24px 24px; display: flex; align-items: center; justify-content: center; }
+    svg { width: 100%; max-height: 360px; }
+    .seam { stroke: var(--ink); stroke-width: 1.6; fill: none; transition: d 0.4s cubic-bezier(0.22,1,0.36,1); }
+    .zone { fill: rgba(241,85,52,0.15); stroke: var(--red); stroke-width: 1.4; stroke-dasharray: 4 3; transition: all 0.3s ease; }
+    .zone.ok { fill: rgba(46,90,71,0.12); stroke: var(--ok); stroke-dasharray: none; }
+    .list { display: flex; flex-direction: column; }
+    .item { padding: 20px 22px; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 6px; }
+    .item:last-child { border-bottom: none; }
+    .row { display: flex; justify-content: space-between; align-items: center; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--red); }
+    .item.ok .row { color: var(--ok); }
+    .title { font-family: "Space Grotesk", "Noto Sans SC", sans-serif; font-size: 16.5px; font-weight: 500; }
+    .desc { font-size: 13px; color: var(--soft); }
+    button { align-self: flex-start; margin-top: 6px; padding: 6px 12px; border: 1px solid var(--ink); background: var(--ink); color: #fff; font-family: "JetBrains Mono", monospace; font-size: 11px; cursor: pointer; }
+    button:hover { background: var(--red); border-color: var(--red); }
+    button.done { background: transparent; color: var(--ok); border-color: var(--ok); }
+    @media (max-width: 820px) { .wb { grid-template-columns: 1fr; } .stage { border-right: none; border-bottom: 1px solid var(--rule); } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="head">
+      <h1>红笔批注与一键采纳校核台</h1>
+      <span class="chip" id="chip">3 处待核对</span>
+    </div>
+    <div class="wb">
+      <div class="stage">
+        <svg viewBox="0 0 500 380" role="img" aria-label="互动纸样校核图">
+          <line x1="250" y1="16" x2="250" y2="360" stroke="rgba(40,40,40,0.22)" stroke-dasharray="5 4" />
+          <path id="body" class="seam" d="M 204 54 Q 250 100 296 54 L 392 84 Q 376 142 394 174 L 378 340 Q 250 360 122 340 L 106 174 Q 124 142 108 84 Z" />
+          <ellipse id="z-collar" class="zone" cx="250" cy="78" rx="54" ry="20" />
+          <ellipse id="z-shoulder" class="zone" cx="354" cy="72" rx="44" ry="17" transform="rotate(17 354 72)" />
+          <ellipse id="z-chest" class="zone" cx="380" cy="180" rx="26" ry="34" />
+          <g transform="translate(250,78)"><circle id="p-collar" r="12" fill="#F15534" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#fff">01</text></g>
+          <g transform="translate(362,70)"><circle id="p-shoulder" r="12" fill="#F15534" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#fff">02</text></g>
+          <g transform="translate(390,180)"><circle id="p-chest" r="12" fill="#F15534" stroke="#fff" stroke-width="2"/><text y="4" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#fff">03</text></g>
+        </svg>
+      </div>
+      <div class="list" id="list"></div>
+    </div>
+  </main>
+  <script>
+    const items = [
+      { id:'collar', code:'FLAG-01', t:'领窝外翻余量偏紧', d:'解开首扣前领口微张，建议加深前领窝 +0.6 cm。' },
+      { id:'shoulder', code:'FLAG-02', t:'右肩斜度偏平', d:'标准平肩易起斜褶，建议下压肩斜 +0.8 cm。' },
+      { id:'chest', code:'FLAG-03', t:'胸围劈门动态张力', d:'抬臂打字门襟微绷，建议前胸放宽 +1.2 cm。' },
+    ];
+    const done = new Set();
+    function sync() {
+      const col = done.has('collar') ? 116 : 100;
+      const sh = done.has('shoulder') ? 96 : 84;
+      const cw = done.has('chest') ? 408 : 394;
+      const cwl = done.has('chest') ? 92 : 106;
+      document.getElementById('body').setAttribute('d', `M 204 54 Q 250 ${col} 296 54 L 392 ${sh} Q 376 142 ${cw} 174 L 378 340 Q 250 360 122 340 L ${cwl} 174 Q 124 142 108 ${sh} Z`);
+      items.forEach(it => {
+        const ok = done.has(it.id);
+        document.getElementById('z-'+it.id).classList.toggle('ok', ok);
+        document.getElementById('p-'+it.id).setAttribute('fill', ok ? '#2E5A47' : '#F15534');
+      });
+      const r = items.length - done.size;
+      const chip = document.getElementById('chip');
+      chip.textContent = r === 0 ? '全部 3 处已校准 ✓' : `${r} 处待核对`;
+      chip.classList.toggle('ok', r === 0);
+      document.getElementById('list').innerHTML = items.map(it => {
+        const ok = done.has(it.id);
+        return `<div class="item ${ok?'ok':''}"><div class="row"><span>${it.code}</span><span>${ok?'已修正 ✓':'待核对'}</span></div><div class="title">${it.t}</div><div class="desc">${it.d}</div><button data-id="${it.id}" class="${ok?'done':''}">${ok?'撤销修正':'采纳修正'}</button></div>`;
+      }).join('');
+      document.querySelectorAll('button[data-id]').forEach(b => b.onclick = () => {
+        const id = b.dataset.id; done.has(id) ? done.delete(id) : done.add(id); sync();
+      });
+    }
+    sync();
+  </script>
+</body>
+</html>

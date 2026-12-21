@@ -1,0 +1,36 @@
+/* BANCHI · 版尺 — Pattern-Drafting Cream Canvas, Charcoal Structural Ink & Surgical Vermilion Markup */
+:root {
+  /* Palette (anchored in Heron AI's stark cream / #282828 / #F15534 discipline) */
+  --canvas-paper: #F4F2EC;
+  --canvas-inset: #ECE9E0;
+  --canvas-sheet: #FAF9F5;
+  --canvas-dark: #1F1F1D;
+  --ink: #282828;
+  --ink-soft: #4F4D47;
+  --ink-muted: #76736B;
+  --ink-inverse: #F4F2EC;
+  --ink-inverse-muted: rgba(244, 242, 236, 0.58);
+
+  /* Surgical Single Accent (Tailor's Vermilion Red-Pen) */
+  --vermilion: #F15534;
+  --vermilion-soft: rgba(241, 85, 52, 0.1);
+  --vermilion-line: rgba(241, 85, 52, 0.45);
+  --verified: #2E5A47;
+  --verified-soft: rgba(46, 90, 71, 0.1);
+
+  /* Architectural Drafting Hairlines */
+  --grid-minor: rgba(40, 40, 40, 0.042);
+  --grid-major: rgba(40, 40, 40, 0.095);
+  --rule: rgba(40, 40, 40, 0.16);
+  --rule-strong: #282828;
+
+  /* Vector Typography */
+  --font-display: "Space Grotesk", "Noto Sans SC", -apple-system, sans-serif;
+  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans SC", ui-monospace, monospace;
+
+  /* Layout Rhythm */
+  --container-max: 1320px;
+  --pad-x: clamp(20px, 4vw, 52px);
+  --ease-draft: cubic-bezier(0.22, 1, 0.36, 1);
+}

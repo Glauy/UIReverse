@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · FOLIA 刊印 · 巨幅镂空衬线字标首屏与双扉幕帘导航</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root { --serif: "Cormorant Garamond", "Noto Serif SC", serif; --mono: "JetBrains Mono", monospace; --ease: cubic-bezier(0.76,0,0.24,1); }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #141714; color: #fff; font-family: var(--serif); height: 100vh; overflow: hidden; }
+    .grain { position: fixed; inset: -40%; width: 180%; height: 180%; pointer-events: none; opacity: 0.035; background-image: radial-gradient(rgba(0,0,0,0.9) 0.7px, transparent 0.7px); background-size: 4px 4px; z-index: 40; }
+    .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; padding: 24px clamp(20px, 3.6vw, 44px); }
+    .brand { font-size: 20px; letter-spacing: 0.16em; }
+    .menu-btn { background: none; border: none; color: #fff; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.18em; }
+    .lines { width: 24px; display: flex; flex-direction: column; gap: 5px; }
+    .lines span { height: 1px; background: #fff; display: block; transition: width 0.3s ease; }
+    .menu-btn:hover .lines span:last-child { width: 65%; }
+    .hero { position: relative; height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.74) contrast(1.04); }
+    .scrim { position: absolute; inset: 0; background: radial-gradient(circle at 50% 48%, rgba(16,18,15,0.16), rgba(10,12,10,0.56)); }
+    .center { position: relative; z-index: 5; width: min(1000px, 86vw); text-align: center; }
+    .stencil { width: 100%; height: auto; display: block; }
+    .cap { margin-top: 20px; display: inline-flex; align-items: center; gap: 14px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; color: rgba(255,255,255,0.88); }
+    .cap::before, .cap::after { content: ""; width: 28px; height: 1px; background: rgba(255,255,255,0.45); }
+    .rail-l { position: fixed; left: clamp(18px,3vw,40px); bottom: 32px; z-index: 6; display: flex; flex-direction: column; gap: 14px; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; }
+    .rail-l span { writing-mode: vertical-rl; transform: rotate(180deg); opacity: 0.8; }
+    .rail-r { position: fixed; right: clamp(18px,3vw,40px); bottom: 32px; z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 12px; writing-mode: vertical-rl; font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; }
+    .rail-r i { width: 1px; height: 32px; background: rgba(255,255,255,0.55); display: block; }
+    .scroll-cue { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); width: 1px; height: 42px; background: rgba(255,255,255,0.34); overflow: hidden; z-index: 6; }
+    .scroll-cue::after { content: ""; position: absolute; inset: 0 0 auto; height: 45%; background: #fff; animation: drop 2.1s ease infinite; }
+    @keyframes drop { 0% { transform: translateY(-100%); } 65%,100% { transform: translateY(230%); } }
+    .curtain { position: fixed; inset: 0; z-index: 50; visibility: hidden; pointer-events: none; transition: visibility 0.55s ease; }
+    .curtain.open { visibility: visible; pointer-events: auto; }
+    .half { position: absolute; top: 0; bottom: 0; width: 50.2%; background: #0A110D; transition: transform 0.6s var(--ease); }
+    .left { left: 0; transform: translateX(-101%); }
+    .right { right: 0; transform: translateX(101%); }
+    .curtain.open .left, .curtain.open .right { transform: translateX(0); }
+    .inner { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 28px clamp(20px, 4vw, 52px); opacity: 0; transition: opacity 0.35s ease 0.2s; }
+    .curtain.open .inner { opacity: 1; }
+    .wm { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: clamp(120px, 24vw, 320px); letter-spacing: 0.14em; color: rgba(255,255,255,0.032); pointer-events: none; }
+    .links { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: auto 0; }
+    .links a { color: #F5F4F0; text-decoration: none; font-size: clamp(28px, 4.4vw, 52px); letter-spacing: 0.05em; transition: letter-spacing 0.4s ease; }
+    .links a:hover { letter-spacing: 0.16em; }
+    .dash { width: 26px; height: 1px; background: rgba(255,255,255,0.24); }
+    .foot { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: rgba(245,244,240,0.55); }
+    @media (max-width: 640px) { .rail-l { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .scroll-cue::after { animation: none; } * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <div class="brand">FOLIA <span style="font-size:13px;opacity:0.76;letter-spacing:0.2em;">刊印</span></div>
+    <button class="menu-btn" id="openBtn"><span class="lines"><span></span><span></span></span><span>目录</span></button>
+  </header>
+  <main class="hero">
+    <img class="bg" src="/src/assets/images/folia_hero_monograph_film_1797868601588.jpg" alt="阳光下的亚麻手工画册" referrerpolicy="no-referrer" />
+    <div class="scrim"></div>
+    <div class="center">
+      <svg class="stencil" viewBox="0 0 1120 220" fill="none" role="img" aria-label="FOLIA">
+        <g fill="#FFFFFF">
+          <path d="M52 24H188L178 44H86V102H154L148 118H86V196H52V24Z" />
+          <polygon points="186,24 206,24 188,52" />
+          <path d="M332 18C270 18 228 58 228 110C228 162 270 202 332 202C394 202 436 162 436 110C436 58 394 18 332 18ZM332 34C376 34 398 66 398 110C398 154 376 186 332 186C288 186 266 154 266 110C266 66 288 34 332 34Z" />
+          <rect x="492" y="24" width="34" height="172" />
+          <polygon points="536,196 638,196 638,172 546,172" />
+          <rect x="706" y="24" width="34" height="172" />
+          <polygon points="758,24 780,24 758,50" />
+          <path d="M944 20L838 196H876L944 76L1012 196H1054L944 20Z" />
+          <polygon points="908,142 982,142 976,156 914,156" />
+        </g>
+      </svg>
+      <div class="cap">独立艺术出版 · 点击右上打开双扉墨黑幕帘导航</div>
+    </div>
+    <div class="rail-l"><span>ARCHIVE</span><span>SHOPS</span></div>
+    <div class="rail-r">订阅 — 季刊<i></i></div>
+    <div class="scroll-cue"></div>
+  </main>
+  <div class="curtain" id="curtain">
+    <div class="half left"></div><div class="half right"></div>
+    <div class="inner">
+      <div class="wm">FOLIA</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:20px;letter-spacing:0.14em;">FOLIA · 刊印</span>
+        <button id="closeBtn" style="background:none;border:none;color:#fff;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:0.18em;">CLOSE ×</button>
+      </div>
+      <nav class="links">
+        <a href="#">当期封面</a><div class="dash"></div>
+        <a href="#">典藏特辑</a><div class="dash"></div>
+        <a href="#">往期索引</a><div class="dash"></div>
+        <a href="#">季刊订阅</a>
+      </nav>
+      <div class="foot"><span>SHANGHAI · TOKYO · TAIPEI</span><span>ORDERS@FOLIAPRESS.CN</span></div>
+    </div>
+  </div>
+  <script>
+    const c = document.getElementById('curtain');
+    document.getElementById('openBtn').onclick = () => c.classList.add('open');
+    document.getElementById('closeBtn').onclick = () => c.classList.remove('open');
+    c.querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); c.classList.remove('open'); });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape') c.classList.remove('open'); });
+  </script>
+</body>
+</html>

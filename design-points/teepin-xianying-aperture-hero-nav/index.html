@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · XIANYING 显影集 · 光圈罗盘取景首屏与旋转轨道导航</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #F6F6F3;
+      --ink: #0B0D10;
+      --ink-muted: #4A4F57;
+      --ink-faint: #7A8089;
+      --crimson: #BE2026;
+      --cyan: #2B8AC6;
+      --hairline: rgba(11, 13, 16, 0.14);
+      --hairline-strong: rgba(11, 13, 16, 0.28);
+      --font-display: "Space Grotesk", "Noto Sans SC", -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --font-sans: "Inter", "Noto Sans SC", sans-serif;
+      --ease-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(11,13,16,0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+
+    .stage {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 88px clamp(20px, 4vw, 48px) 64px;
+      overflow: hidden;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 20px;
+      left: clamp(16px, 3vw, 32px);
+      right: clamp(16px, 3vw, 32px);
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .brand-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--hairline);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    .dial-btn {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 44px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.95);
+      border: 1px solid var(--hairline-strong);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      cursor: pointer;
+    }
+    .dial-btn .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--crimson); }
+
+    .cb { position: absolute; width: 18px; height: 18px; border: 0 solid var(--hairline-strong); pointer-events: none; }
+    .cb-tl { top: 22px; left: 22px; border-top-width: 1px; border-left-width: 1px; }
+    .cb-tr { top: 22px; right: 22px; border-top-width: 1px; border-right-width: 1px; }
+    .cb-bl { bottom: 22px; left: 22px; border-bottom-width: 1px; border-left-width: 1px; }
+    .cb-br { bottom: 22px; right: 22px; border-bottom-width: 1px; border-right-width: 1px; }
+
+    .axis {
+      position: absolute;
+      top: 50%;
+      writing-mode: vertical-rl;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.26em;
+      color: var(--ink-faint);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .axis.left { left: 24px; transform: translateY(-50%) rotate(180deg); }
+    .axis.right { right: 24px; transform: translateY(-50%); }
+    .axis::before, .axis::after { content: ""; width: 1px; height: 24px; background: var(--hairline); }
+
+    .compass-wrap {
+      position: absolute;
+      width: min(680px, 90vw);
+      height: min(680px, 90vw);
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+    .compass-glow {
+      position: absolute;
+      width: 56%;
+      height: 56%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(43,138,198,0.16) 0%, rgba(43,138,198,0.03) 60%, transparent 74%);
+    }
+    .compass-svg { width: 100%; height: 100%; animation: spinSlow 60s linear infinite; }
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .hero-center {
+      position: relative;
+      z-index: 4;
+      text-align: center;
+      max-width: 740px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .top-tick {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.26em;
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .top-tick::before, .top-tick::after { content: ""; width: 20px; height: 1px; background: var(--hairline-strong); }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.8vw, 60px);
+      font-weight: 500;
+      font-style: normal;
+      line-height: 1.09;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+    .em-lock { color: var(--crimson); position: relative; display: inline-block; }
+    .em-lock::after { content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 2.5px; background: var(--cyan); }
+    .sub { font-size: 15.5px; color: var(--ink-muted); max-width: 46ch; line-height: 1.65; margin-bottom: 26px; }
+    .btn-chamfer {
+      padding: 13px 26px;
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      cursor: pointer;
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    }
+
+    .veil {
+      position: fixed;
+      inset: 0;
+      z-index: 25;
+      background: rgba(246, 246, 243, 0.72);
+      backdrop-filter: blur(13px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .veil.open { opacity: 1; pointer-events: auto; }
+    .reactor-drawer {
+      position: fixed;
+      top: 50%;
+      right: 0;
+      transform: translate(28%, -50%) scale(0.94);
+      width: min(500px, 92vw);
+      height: min(500px, 92vw);
+      z-index: 32;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s var(--ease-expo), transform 0.34s var(--ease-expo);
+    }
+    .reactor-drawer.open { opacity: 1; pointer-events: auto; transform: translate(0, -50%) scale(1); }
+    .reactor-svg { position: absolute; right: -210px; top: 50%; transform: translateY(-50%); width: 440px; height: 440px; pointer-events: none; }
+    #dialRotator { transition: transform 0.52s var(--ease-expo); transform-origin: 220px 220px; }
+    .links { position: absolute; right: 242px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-end; gap: 14px; width: 260px; }
+    .nav-btn { background: none; border: none; text-align: right; cursor: pointer; opacity: 0.45; transition: opacity 0.2s ease, transform 0.24s var(--ease-expo); }
+    .nav-btn:hover { opacity: 0.85; transform: translateX(-4px); }
+    .nav-btn.active { opacity: 1; transform: translateX(-8px); }
+    .nav-btn .tag { display: none; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.22em; color: var(--ink-muted); margin-bottom: 3px; }
+    .nav-btn.active .tag { display: block; }
+    .nav-btn .name { font-family: var(--font-display); font-size: 14px; font-weight: 500; letter-spacing: 0.14em; }
+    .nav-btn.active .name { font-size: 30px; font-weight: 600; border-bottom: 1.5px solid var(--hairline-strong); padding-bottom: 4px; }
+    .status-readout { margin-top: 26px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.2em; color: var(--cyan); }
+
+    @media (max-width: 640px) {
+      .axis { display: none; }
+      .links { right: 86px; width: 200px; }
+      .reactor-svg { right: -256px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand-pill">XIANYING · 显影集</div>
+    <button type="button" class="dial-btn" id="toggleDial" aria-expanded="false">
+      <span class="dot"></span>
+      <span id="toggleTxt">展开光圈目录抽屉</span>
+    </button>
+  </header>
+
+  <div class="veil" id="veil"></div>
+  <aside class="reactor-drawer" id="drawer" aria-label="Aperture Dial Nav">
+    <svg class="reactor-svg" viewBox="0 0 440 440" fill="none">
+      <g id="dialRotator">
+        <circle cx="220" cy="220" r="204" stroke="rgba(11,13,16,0.12)" stroke-dasharray="3 7" />
+        <circle cx="220" cy="220" r="172" stroke="rgba(190,32,38,0.34)" stroke-width="1.2" stroke-dasharray="30 16 6 16" />
+        <circle cx="220" cy="220" r="134" stroke="rgba(11,13,16,0.22)" />
+        <circle cx="220" cy="220" r="92" stroke="rgba(43,138,198,0.4)" stroke-dasharray="4 6" />
+        <line x1="220" y1="28" x2="220" y2="56" stroke="#BE2026" stroke-width="2" />
+        <line x1="28" y1="220" x2="56" y2="220" stroke="#2B8AC6" stroke-width="2" />
+      </g>
+      <circle cx="220" cy="220" r="60" stroke="rgba(11,13,16,0.15)" />
+      <circle cx="54" cy="220" r="4.5" fill="#2B8AC6" />
+    </svg>
+    <div class="links">
+      <button type="button" class="nav-btn active" data-sec="影室总览 · STUDIO" data-angle="0"><span class="tag">§ 01 · f/1.4</span><span class="name">影室总览</span></button>
+      <button type="button" class="nav-btn" data-sec="真实人像宣言 · MANIFESTO" data-angle="-28"><span class="tag">§ 02 · f/2.0</span><span class="name">真实人像宣言</span></button>
+      <button type="button" class="nav-btn" data-sec="四款典藏纸基 · PAPERS" data-angle="-56"><span class="tag">§ 03 · f/2.8</span><span class="name">四款典藏纸基</span></button>
+      <button type="button" class="nav-btn" data-sec="修图克制标尺 · RETOUCH" data-angle="-84"><span class="tag">§ 04 · f/4.0</span><span class="name">修图克制标尺</span></button>
+      <button type="button" class="nav-btn" data-sec="拍摄套系价目 · SESSIONS" data-angle="-112"><span class="tag">§ 05 · f/5.6</span><span class="name">拍摄套系价目</span></button>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <span class="cb cb-tl"></span><span class="cb cb-tr"></span><span class="cb cb-bl"></span><span class="cb cb-br"></span>
+    <div class="axis left">f/1.4 · 120MM FILM</div>
+    <div class="axis right">RAW · YOURS</div>
+
+    <div class="compass-wrap" aria-hidden="true">
+      <div class="compass-glow"></div>
+      <svg class="compass-svg" viewBox="0 0 700 700" fill="none">
+        <circle cx="350" cy="350" r="320" stroke="rgba(11,13,16,0.12)" stroke-dasharray="3 8" />
+        <circle cx="350" cy="350" r="274" stroke="rgba(43,138,198,0.24)" />
+        <circle cx="350" cy="350" r="224" stroke="rgba(11,13,16,0.16)" stroke-dasharray="28 16" />
+        <circle cx="350" cy="350" r="172" stroke="rgba(190,32,38,0.24)" />
+        <line x1="350" y1="10" x2="350" y2="54" stroke="#BE2026" stroke-width="1.5" />
+        <line x1="10" y1="350" x2="54" y2="350" stroke="#2B8AC6" stroke-width="1.5" />
+      </svg>
+    </div>
+
+    <div class="hero-center">
+      <div class="top-tick">PORTRAIT STUDIO · SILVER LAB · XIANYING</div>
+      <h1>值得挂上墙的肖像档案。<br /><span class="em-lock">告别流水线磨皮失真</span></h1>
+      <p class="sub">精密镜头光圈环分度设计语言承载中画幅肖像摄影与暗房预约，斜切红蜡标记笔主钮配合右侧光圈刻度旋转导航，直接转译于品牌主页与零售活动首屏。</p>
+      <button type="button" class="btn-chamfer" id="heroActionBtn">体验光圈目录抽屉 →</button>
+      <div class="status-readout" id="readout">ACTIVE APERTURE RING // 影室总览 · STUDIO (000°)</div>
+    </div>
+  </main>
+
+  <script>
+    const btn = document.getElementById('toggleDial');
+    const heroBtn = document.getElementById('heroActionBtn');
+    const txt = document.getElementById('toggleTxt');
+    const veil = document.getElementById('veil');
+    const drawer = document.getElementById('drawer');
+    const rot = document.getElementById('dialRotator');
+    const items = Array.from(document.querySelectorAll('.nav-btn'));
+    const readout = document.getElementById('readout');
+    function setOpen(next) {
+      drawer.classList.toggle('open', next);
+      veil.classList.toggle('open', next);
+      btn.setAttribute('aria-expanded', String(next));
+      txt.textContent = next ? '收起光圈抽屉 ✕' : '展开光圈目录抽屉';
+    }
+    btn.addEventListener('click', () => setOpen(!drawer.classList.contains('open')));
+    heroBtn.addEventListener('click', () => setOpen(true));
+    veil.addEventListener('click', () => setOpen(false));
+    items.forEach((it) => {
+      it.addEventListener('mouseenter', () => { rot.style.transform = `rotate(${it.dataset.angle}deg)`; });
+      it.addEventListener('click', () => {
+        items.forEach((x) => x.classList.remove('active'));
+        it.classList.add('active');
+        rot.style.transform = `rotate(${it.dataset.angle}deg)`;
+        readout.textContent = `ACTIVE APERTURE RING // ${it.dataset.sec} (${Math.abs(it.dataset.angle)}°)`;
+        setOpen(false);
+      });
+    });
+  </script>
+</body>
+</html>

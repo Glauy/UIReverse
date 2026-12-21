@@ -1,0 +1,48 @@
+/* NIGHTBREEZE · 晚风留声 — Espresso Darkroom, Butter-Cream Intermission & Electric Cobalt Club */
+:root {
+  /* Act I & III · Espresso Darkroom Surfaces */
+  --espresso: #27201D;
+  --espresso-deep: #1D1714;
+  --espresso-soft: #332A26;
+  --espresso-scrim: rgba(29, 23, 20, 0.72);
+
+  /* Act II · Sunlit Butter-Cream & Electric Cobalt */
+  --butter: #FAF0B4;
+  --butter-soft: #EFE4A1;
+  --butter-pill: #EAE09E;
+  --cobalt: #0057FF;
+  --cobalt-deep: #0045CC;
+
+  /* Ink & Polarity Hierarchy */
+  --cream-ink: #F9F2C2;
+  --cream-muted: rgba(249, 242, 194, 0.68);
+  --cream-subtle: rgba(249, 242, 194, 0.44);
+  --ink-dark: #27201D;
+  --ink-dark-muted: rgba(39, 32, 29, 0.72);
+  --ink-dark-subtle: rgba(39, 32, 29, 0.48);
+
+  /* Surgical Coral-Vermilion Accent */
+  --coral: #FF4F2A;
+  --coral-hover: #E6421F;
+  --coral-soft: rgba(255, 79, 42, 0.14);
+  --ochre: #DDA514;
+
+  /* Structural Rules */
+  --rule-dark: rgba(249, 242, 194, 0.14);
+  --rule-light: rgba(39, 32, 29, 0.16);
+  --rule-strong: rgba(39, 32, 29, 0.36);
+
+  /* Typography */
+  --font-display: "Space Grotesk", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-script: "Yellowtail", cursive;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Geometry & Motion */
+  --container-max: 1380px;
+  --pad-x: clamp(20px, 4vw, 56px);
+  --radius-frame: 14px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+}

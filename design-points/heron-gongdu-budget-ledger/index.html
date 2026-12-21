@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>设计点 · 透明平米闭口预算滑块账本</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #F5F2EB; color: #1E1E1B;
+      font-family: "Inter", "Noto Sans SC", sans-serif;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 28px;
+    }
+    .sheet { width: 100%; max-width: 980px; }
+    .ctrl {
+      padding: 22px 24px; background: #FBFAF6; border: 1px solid rgba(30,30,27,0.42);
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: center;
+    }
+    .top { display: flex; justify-content: space-between; align-items: baseline; }
+    label { font-family: "JetBrains Mono", monospace; font-size: 11px; color: #706D65; letter-spacing: 0.08em; }
+    .num { font-family: "Space Grotesk", sans-serif; font-size: 28px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    input[type=range] { width: 100%; margin-top: 12px; accent-color: #E0462B; cursor: pointer; }
+    .tiers { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid rgba(30,30,27,0.42); }
+    .tbtn {
+      padding: 12px 8px; background: transparent; border: none; border-right: 1px solid rgba(30,30,27,0.16);
+      cursor: pointer; text-align: center;
+    }
+    .tbtn:last-child { border-right: none; }
+    .tbtn strong { display: block; font-size: 13px; font-weight: 500; }
+    .tbtn span { display: block; font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: #706D65; margin-top: 2px; }
+    .tbtn.active { background: #1E1E1B; color: #F5F2EB; }
+    .tbtn.active span { color: rgba(245,242,235,0.72); }
+    .ledger { margin-top: 22px; border-top: 1.5px solid #1E1E1B; }
+    .row {
+      display: grid; grid-template-columns: 80px 1fr 1.3fr 130px; gap: 14px; align-items: center;
+      padding: 15px 0; border-bottom: 1px solid rgba(30,30,27,0.16);
+    }
+    .code { font-family: "JetBrains Mono", monospace; font-size: 11px; color: #3C5062; }
+    .name { font-family: "Space Grotesk", "Noto Sans SC", sans-serif; font-size: 16px; font-weight: 500; }
+    .spec { font-size: 13px; color: #4A4842; }
+    .amt { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 14.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
+    .total {
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px;
+      padding: 20px 0; border-bottom: 1.5px solid #1E1E1B;
+    }
+    .note { font-family: "JetBrains Mono", monospace; font-size: 11px; color: #2C5E48; }
+    .total strong { font-family: "Space Grotesk", sans-serif; font-size: 32px; font-weight: 500; font-variant-numeric: tabular-nums; margin-left: 10px; }
+    @media (max-width: 720px) {
+      .ctrl { grid-template-columns: 1fr; }
+      .row { grid-template-columns: 1fr auto; gap: 4px 12px; }
+      .code, .spec { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="ctrl">
+      <div>
+        <div class="top"><label for="sl">建筑面积 · FLOOR AREA</label><span class="num"><span id="av">108</span> ㎡</span></div>
+        <input type="range" id="sl" min="55" max="180" value="108" />
+      </div>
+      <div class="tiers">
+        <button type="button" class="tbtn" data-t="lite"><strong>精简翻新</strong><span>¥1,280/㎡</span></button>
+        <button type="button" class="tbtn active" data-t="std"><strong>标准整装</strong><span>¥1,680/㎡</span></button>
+        <button type="button" class="tbtn" data-t="oak"><strong>实木高定</strong><span>¥2,380/㎡</span></button>
+      </div>
+    </div>
+    <div class="ledger" id="ledger"></div>
+    <div class="total">
+      <span class="note">写入闭口合同 · 非业主主动变更超 3% 全额承担</span>
+      <span>预估闭口总价<strong id="tot">¥181,440</strong></span>
+    </div>
+  </div>
+  <script>
+    const T = {
+      lite: [1280, [['CT-01','拆除保护与清运','老旧墙地砖敲除',110],['CT-02','水电局部升级','新增 36 个高密电位',220],['CT-03','防水瓦工找平','标砖正铺双层防水',310],['CT-04','轻质木作与墙漆','基础平顶与立邦漆',530],['CT-05','验收保洁监理','58 节点打卡建档',110]]],
+      std: [1680, [['CT-01','拆除保护与清运','全屋拆改公区全包保护',130],['CT-02','全屋水电重新布线','锁死 68 个实需电位',290],['CT-03','防水与 45° 海棠角','48h 闭水与精工碰角',380],['CT-04','定制木作与口袋门','ENF 柜体 + 吊轨门',470],['CT-05','净味漆与 CMA 检测','托管验收四期放款',410]]],
+      oak: [2380, [['CT-01','全拆改结构校准','门洞钢构水平找平',170],['CT-02','智能水电与暗装阀','万兆网线循环热水',390],['CT-03','岩板薄贴与彩砂','1mm 极窄对纹铺贴',520],['CT-04','北美白橡木定制','墙体 ≤1.5mm 阴影缝',760],['CT-05','微水泥与专案监理','10 年隐蔽双倍质保',540]]],
+    };
+    let area = 108, tier = 'std';
+    const fmt = (n) => '¥' + Math.round(n).toLocaleString('zh-CN');
+    function draw() {
+      const [rate, rows] = T[tier];
+      document.getElementById('av').textContent = area;
+      document.getElementById('ledger').innerHTML = rows.map(([c,n,s,r]) => `<div class="row"><span class="code">${c}</span><strong class="name">${n}</strong><span class="spec">${s}</span><span class="amt">${fmt(r*area)}</span></div>`).join('');
+      document.getElementById('tot').textContent = fmt(rate * area);
+    }
+    document.getElementById('sl').addEventListener('input', (e) => { area = Number(e.target.value); draw(); });
+    document.querySelectorAll('.tbtn').forEach(b => b.addEventListener('click', () => {
+      tier = b.dataset.t;
+      document.querySelectorAll('.tbtn').forEach(x => x.classList.toggle('active', x === b));
+      draw();
+    }));
+    draw();
+  </script>
+</body>
+</html>

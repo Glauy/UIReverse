@@ -14,7 +14,13 @@
     "coverImage": "/src/assets/images/ferment_jar_amber_1796781204150.jpg",
     "previewPath": "/sites/studioloop/index.html",
     "reportPath": "/sites/studioloop/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "13 枚实物对角线循环流 + 闪烁窑灯",
       "错落 12 列视口中心聚光灯索引 (01)–(05)",
@@ -45,7 +51,13 @@
     "coverImage": "/src/assets/images/sauna_lakeside_hero_1796782047626.jpg",
     "previewPath": "/sites/pizza-amici/index.html",
     "reportPath": "/sites/pizza-amici/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "动量物理冲击悬停卡（扭矩旋转 + 速度矢量回弹）",
       "可拖拽变速错落双排相片跑马灯",
@@ -76,7 +88,13 @@
     "coverImage": "/src/assets/images/kura_glacier_hero_1796782424535.jpg",
     "previewPath": "/sites/trevornoah/index.html",
     "reportPath": "/sites/trevornoah/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "SVG 动态纸张卷角折页卡（几何剪裁 + 渐变卷曲高光 + 内置声景播放器）",
       "主舞台轮播 + 6 秒 SVG 倒计时箭头环 + 倾角绕行贴纸标签",
@@ -109,7 +127,13 @@
     "coverImage": "/src/assets/images/gritwork_hero_gravel_1796783046689.jpg",
     "previewPath": "/sites/moremud/index.html",
     "reportPath": "/sites/moremud/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "32px 黑条免邮门槛公告 + 实时增减步进侧滑装备袋",
       "黑底双轨媒体金句跑马灯 + 电光价格蓝 #0695f9 焦点色",
@@ -142,7 +166,13 @@
     "coverImage": "/src/assets/images/solarium_sunlit_desk_1796783047691.jpg",
     "previewPath": "/sites/daylight/index.html",
     "reportPath": "/sites/daylight/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "宣言干扰词红点微爆发彩蛋（悬停/点击弹出随即散去）",
       "日光纸感至 2100K 纯篝火琥珀实时调光与 60Hz 扫秒模拟盘",
@@ -173,7 +203,13 @@
     "coverImage": "/src/assets/images/vestige_monocular_stone_1796784103109.jpg",
     "previewPath": "/sites/vonder/index.html",
     "reportPath": "/sites/vonder/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "正文中双层悬停显微视窗（光学轮廓图 + 材质色片）",
       "24 小时环形时间轨道拨盘与骨传导私语对话流",
@@ -204,7 +240,13 @@
     "coverImage": "/src/assets/images/kiln_ceramic_vessel_1796784102691.jpg",
     "previewPath": "/sites/generaladmission/index.html",
     "reportPath": "/sites/generaladmission/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "三维透视可拖拽展品云 + 中轴建筑十字准线",
       "壁面隐形水印宣言 + 反差混合左下巨字锁位",
@@ -235,7 +277,13 @@
     "coverImage": "/src/assets/images/syntax_lidar_canopy_1796784102587.jpg",
     "previewPath": "/sites/niceunderground/index.html",
     "reportPath": "/sites/niceunderground/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "双重差值混合模式光标准星（7px 实心点 + 34px 扩散环）",
       "后台实时运行四套指针扰动生态粒子算法 Canvas",
@@ -266,7 +314,13 @@
     "coverImage": "/src/assets/images/petal_curled_monstera_1796785749377.jpg",
     "previewPath": "/sites/muralofthoughts/index.html",
     "reportPath": "/sites/muralofthoughts/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "四角粉彩水彩晕染底纸 + 四色低饱和薄荷/雾蓝/薰衣草/柔粉卡片",
       "5px 漫画黑边 + 内高光阴刻斜角立体按压物理反馈",
@@ -297,7 +351,13 @@
     "coverImage": "/src/assets/images/calce_trowel_hands_1796785750525.jpg",
     "previewPath": "/sites/dirtyhands/index.html",
     "reportPath": "/sites/dirtyhands/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "全局 mix-blend-difference 法线光照抹刀实时高度场雕刻画布",
       "精准对齐行高的纸质笔记本横线排印衬底（.rules）",
@@ -328,7 +388,13 @@
     "coverImage": "/src/assets/images/terrametrics_soil_cores_1796806403079.jpg",
     "previewPath": "/sites/myhealthprac/index.html",
     "reportPath": "/sites/myhealthprac/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "石灰岩中性无焦虑配色（#f1f1f1 / #d4d2cf / #c5b197）",
       "双箭错位斜向滑入胶囊按钮（.button_link + .circle_link）",
@@ -359,7 +425,13 @@
     "coverImage": "/src/assets/images/sparkswap_metal_pass_1796806403446.jpg",
     "previewPath": "/sites/super/index.html",
     "reportPath": "/sites/super/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "极黑底色 #0b0b0d × 高穿透电光粉 #ff2d87 视觉脉冲",
       "全屏视线跟随伴游矢量小精灵 Sparky",
@@ -390,7 +462,13 @@
     "coverImage": "/src/assets/images/folio_riso_prints_1796806404831.jpg",
     "previewPath": "/sites/portrait/index.html",
     "reportPath": "/sites/portrait/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "素净纯白 × 灰调便当格 + 古典人文斜体衬线视觉定锚",
       "Hero 即时域名短链抢注校验栏（folio.press/<handle>）",
@@ -421,7 +499,13 @@
     "coverImage": "/src/assets/images/mintpress_spec_plate_1796806890301.jpg",
     "previewPath": "/sites/bannerbear/index.html",
     "reportPath": "/sites/bannerbear/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "日照暖黄 #fff6d1 + 硬阴影按压薄荷绿 #69cf95 动作系统",
       "层叠画板卡片 + 悬浮 Dracula API 请求徽章（.v5x-layer）",
@@ -452,7 +536,13 @@
     "coverImage": "/src/assets/images/loamworks_rail_yard_1796806891431.jpg",
     "previewPath": "/sites/clay/index.html",
     "reportPath": "/sites/clay/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "手作温润纸底 #f1efea × 虚线边界（dashed）× 松绿/柑橘黄便当格",
       "悬停微倾 -2deg + 硬黑偏移阴影（-5px 5px 0）按压物理反馈",
@@ -483,7 +573,13 @@
     "coverImage": "/src/assets/images/cadence_museum_rotunda_1796806893141.jpg",
     "previewPath": "/sites/synthesia/index.html",
     "reportPath": "/sites/synthesia/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "深海夜蓝 #090b22 舞台首屏 × 极净白编辑区 × 钴蓝 #3e57da 焦点体系",
       "首屏画框内嵌四语种切换 + 真实 Web Audio 柔和导览提示音与均衡器",
@@ -514,7 +610,13 @@
     "coverImage": "/src/assets/images/bathys_submersible_hero_1796807639591.jpg",
     "previewPath": "/sites/zentry/index.html",
     "reportPath": "/sites/zentry/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "纯黑 #000000 × 冰紫白 #dfdff2 × 青柠 #edff66 强反差剧场感",
       "首屏悬浮四角传送门切换器（4 大深渊海域经纬度与耐压同步更新）",
@@ -545,7 +647,13 @@
     "coverImage": "/src/assets/images/roastcrumb_green_beans_1796807640900.jpg",
     "previewPath": "/sites/theneuron/index.html",
     "reportPath": "/sites/theneuron/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "提取自线上真实色系：深橄榄绿 #353a1e × 活力橘橙 #f57227",
       "首屏即输即校周报订阅框与实时期数确认回馈",
@@ -576,7 +684,13 @@
     "coverImage": "/src/assets/images/heliostat_dc_substation_1796807640841.jpg",
     "previewPath": "/sites/radiant/index.html",
     "reportPath": "/sites/radiant/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "石墨黑 #0a0b10 × 电光钴蓝 #4d65ff 工业工程精准秩序体系",
       "双份文案 1.5em 垂直翻牌滚动悬停反馈（.rad-dup-trigger）",
@@ -607,7 +721,13 @@
     "coverImage": "/src/assets/images/yinqi_archival_seals_1796808171743.jpg",
     "previewPath": "/sites/statehouse/index.html",
     "reportPath": "/sites/statehouse/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "暖宣纸 #eeece6 × 朱砂印泥 #b92b27 涉外法律卷宗与石印秩序语言",
       "四类跨境契约事项折叠清单（全球版权存证 / 海牙附加证明 / 海外主体备案）",
@@ -638,7 +758,13 @@
     "coverImage": "/src/assets/images/linqi_study_teahouse_1796808171800.jpg",
     "previewPath": "/sites/cospace/index.html",
     "reportPath": "/sites/cospace/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "暖砂纸 #f3efe4 × 朱红 #e64626 × 柠绿 #cfe84d 高能量建筑色彩体系",
       "「选一张合心意的书桌」四分区实时余位、降噪分贝（34 dB）与桌宽交互探针",
@@ -671,7 +797,13 @@
     "coverImage": "/src/assets/images/zhijing_mentor_session_1796808172117.jpg",
     "previewPath": "/sites/brightpath/index.html",
     "reportPath": "/sites/brightpath/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "羊皮纸 #f4f0e5 × 深松墨 #14261d × 柿橙 #e8722c 沉稳工坊视觉基调",
       "标志性天蓝/蜜桃/嫩绿/柔粉四色路径卡点击联动 6 周大纲与作品集交付物面板",
@@ -704,7 +836,13 @@
     "coverImage": "/src/assets/images/timbre_music_studio_1796810326541.jpg",
     "previewPath": "/sites/brightpath-timbre/index.html",
     "reportPath": "/sites/brightpath-timbre/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "严格提取原站暖羊皮纸 #f4f0e5 × 森绿 #497e64 双色衬线斜体标题语义",
       "深靛/梅紫/松绿/琥珀四门声部色卡 + 内置 Web Audio API 实时示范和弦试听器",
@@ -735,7 +873,13 @@
     "coverImage": "/src/assets/images/pulsepath_medtech_lab_1796816353739.jpg",
     "previewPath": "/sites/visaro/index.html",
     "reportPath": "/sites/visaro/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "mm-pulse 合规认证脉冲光环与首屏模糊遮罩实时获批卷宗跑马灯",
       "交互式 7/10 发补归因（34%/28%/19%...）联动工程堵漏处方卡",
@@ -766,7 +910,13 @@
     "coverImage": "/src/assets/images/meridian_kyoto_timber_1796816354176.jpg",
     "previewPath": "/sites/travelio/index.html",
     "reportPath": "/sites/travelio/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "天际云雾视差与底部白渐变融接 Hero + 居中实时考察关键词搜索",
       "双层垂直翻牌胶囊按钮（文本与对角箭头悬停同步滑移互换）",
@@ -799,7 +949,13 @@
     "coverImage": "/src/assets/images/shiying_courtyard_portrait_a_1796924344404.jpg",
     "previewPath": "/sites/goodgarms/index.html",
     "reportPath": "/sites/goodgarms/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "Hero 右侧双向反向 3:4 东亚肖像竖向循迹（move-up / move-down）",
       "深梅紫 #3e012f 空心描边字（.is-outline）+ 有机手绘波浪下划线",
@@ -832,7 +988,13 @@
     "coverImage": "/src/assets/images/qingzhou_hero_skylight_1796928785077.jpg",
     "previewPath": "/sites/daylight-qingzhou/index.html",
     "reportPath": "/sites/daylight-qingzhou/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "对角悬浮月光胶囊顶栏 + 内缩 24px 圆角全出血摄影首屏（含右下琥珀描边实景预告窗）",
       "暖白大字哲学宣言 + 句内可点击消除的红色「1 · 6500K 眩光警报」干扰徽章",
@@ -865,7 +1027,13 @@
     "coverImage": "/src/assets/images/mozhi_timber_dougong_1796929643553.jpg",
     "previewPath": "/sites/notion/index.html",
     "reportPath": "/sites/notion/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "纯白 #ffffff × 暖石膏 #f6f5f4 纸面极性与学术钴蓝 #1759e8 单焦色引导",
       "紧排大字标题直插 16px 圆角可交互工程窗口（侧栏切页 + 现场查验实时勾选）",
@@ -898,7 +1066,13 @@
     "coverImage": "/src/assets/images/cineboard_film_crew_set_1796931444877.jpg",
     "previewPath": "/sites/notion-cineboard/index.html",
     "reportPath": "/sites/notion-cineboard/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "纯白 #ffffff × 暖石膏 #f6f5f4 纸面秩序 + 唯一钴蓝 #2557d6 焦点",
       "首屏嵌入可交互《仲夏短片》剧组制片窗（分镜 / 定妆色板 / 通告表实点复选）",
@@ -931,7 +1105,13 @@
     "coverImage": "/src/assets/images/echogrid_foley_bench_1796929643399.jpg",
     "previewPath": "/sites/ui8/index.html",
     "reportPath": "/sites/ui8/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "暗夜曜石 #0d0e11 × #15171c 细腻 1px 描边极性与薄荷青 #2de09f 焦点体系",
       "左文右错落 2×2 4:3 暗调摄影拼贴舞台（点击直达对应声学分类）",
@@ -964,7 +1144,13 @@
     "coverImage": "/src/assets/images/ziyun_packaging_mockup_3d_1796931427442.jpg",
     "previewPath": "/sites/ui8-typepress/index.html",
     "reportPath": "/sites/ui8-typepress/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "暗夜曜石 #0d0e11 × #15171c 极简设计市集极性与钴紫蓝 #5e7cff 定焦",
       "左文右错落 2×2 4:3 包装 3D 样机与中文字体海报拼贴舞台",
@@ -995,7 +1181,13 @@
     "coverImage": "/src/assets/images/yunwei_tomato_pantry_cans_1796933056197.jpg",
     "previewPath": "/sites/northeasttomato/index.html",
     "reportPath": "/sites/northeasttomato/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "暖奶白 #FAF6F1 × 深橄榄 #2D472C × 成熟番茄红 #E34226 饮食制造色谱",
       "顶栏双层字符垂直翻转悬停微交互（.yw-flip-inner）",
@@ -1026,7 +1218,13 @@
     "coverImage": "/src/assets/images/xiangtang_brand_mascot_pack_1796933056364.jpg",
     "previewPath": "/sites/ysabella/index.html",
     "reportPath": "/sites/ysabella/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "Zero Top Navbar 全屏三层倾斜拼贴舞台（-6deg 肖像贴纸 +2deg 钴蓝宣言 + 折角便利贴）",
       "悬停触发的立体聊天气泡 + 电光钴蓝 #3B61FF 内嵌柠檬绿 #BFFF00 翻转高亮词",
@@ -1057,7 +1255,13 @@
     "coverImage": "/src/assets/images/shuxi_timber_kitchen_hero_1796933073780.jpg",
     "previewPath": "/sites/provence/index.html",
     "reportPath": "/sites/provence/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "温润象牙瓷白 #FBF9F0 × 深咖青铜 #342715 宁静衬线美学体系",
       "居中呼吸感宣言 + 16:9 自然采光白橡木中岛全宽摄影首屏",
@@ -1244,7 +1448,13 @@
     "coverImage": "/src/assets/images/baiya_cliff_airstream_hero_1797028648318.jpg",
     "previewPath": "/sites/cabino-baiya/index.html",
     "reportPath": "/sites/cabino-baiya/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "左粘性文本 + 右双列交错图柱首屏（北崖银壳 × 弧形海窗 × 雪松泡池 × 暮色双车）",
       "随滚动画布逐词渐亮透明度的主理人海岸手记（Word Opacity Scrub）",
@@ -1277,7 +1487,13 @@
     "coverImage": "/src/assets/images/xiangshan_alder_cabin_hero_1797022804255.jpg",
     "previewPath": "/sites/cabino-moshang/index.html",
     "reportPath": "/sites/cabino-moshang/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "非对称双栏「左粘性叙事 + 右双列交错竹海摄影柱」首屏",
       "随视口滚动的字句淡入渲染（Word Opacity Scrub）山居手记",
@@ -1308,7 +1524,13 @@
     "coverImage": "/src/assets/images/xitai_aquascape_hero_vertical_1797029928701.jpg",
     "previewPath": "/sites/leafline/index.html",
     "reportPath": "/sites/leafline/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "暖麻米外框包夹 44px 固体深松绿首屏（顶部居中胶囊与两行大字 + 中心框图叠虚线圆形「免费补足」印章）",
       "连续横向服务跑马灯（水草造景 ✺ 双周换水 ✺ 损耗包补）+ 持证水景师实景修剪图",
@@ -1341,7 +1563,13 @@
     "coverImage": "/src/assets/images/xitai_aquascape_hero_vertical_1797029928701.jpg",
     "previewPath": "/sites/leafline-muyu/index.html",
     "reportPath": "/sites/leafline-muyu/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "暖麻米外框包夹 44px 固体深松绿首屏（顶部居中胶囊与两行大字 + 中心框图叠虚线圆形「湿度自动恒定」印章）",
       "连续无缝横向跑马灯（桌面雨林 ✺ 白发藓与蕨类 ✺ 智能微喷雾 ✺ 季度巡检）",
@@ -1372,7 +1600,13 @@
     "coverImage": "/src/assets/images/rongjie_sunlit_textiles_hero_wide_1797029929979.jpg",
     "previewPath": "/sites/freshfold/index.html",
     "reportPath": "/sites/freshfold/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "日光大圆角首屏 + 右上三头像黄卡/16 瓣 6h 花边徽章 + 底缘满幅肥皂泡沫云浪 SVG",
       "6 张带 4:3 实景顶图的服务卡片，右下角配悬停旋转的丁香紫 16 瓣花边箭头钮",
@@ -1405,7 +1639,13 @@
     "coverImage": "/src/assets/images/shuxi_tea_living_atelier_1796933074245.jpg",
     "previewPath": "/sites/cabino-qingmo/index.html",
     "reportPath": "/sites/cabino-qingmo/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "左粘性叙事 + 右双列 6 枚微倾白框拍立得卡片首屏 + 句内嵌微缩切图逐词点亮宣言",
       "50/50 满幅棋盘格双院撞色分栏（深墨松绿 × 暖宣纸配底部圆点视图切换）",
@@ -1438,7 +1678,13 @@
     "coverImage": "/src/assets/images/shiying_analog_camera_1796924345116.jpg",
     "previewPath": "/sites/statehouse-shixia/index.html",
     "reportPath": "/sites/statehouse-shixia/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "冷调棉纸 + 树影暗斑 + 纵贯虚线边距尺；打孔活页相片叠压火漆章与点击可选报价条",
       "带锯齿撕裂纸边的深藏青宣言无缝过渡至暗红 5 枚打孔活页折叠服务卷宗",
@@ -1471,7 +1717,13 @@
     "coverImage": "/src/assets/images/cadence_museum_rotunda_1796806893141.jpg",
     "previewPath": "/sites/brightpath-shiyue/index.html",
     "reportPath": "/sites/brightpath-shiyue/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "S 形鼠尾草绿文字带托起笑脸与云朵贴纸三斜卡首屏 + 微倾珊瑚双划线大标题",
       "满幅扇贝云浪过渡切入天蓝/青柠/绯粉/杏黄四色路径卡，点击即时切换底部大纲条",
@@ -1504,7 +1756,13 @@
     "coverImage": "/src/assets/images/jiwei_cockpit_hero_1797079122123.jpg",
     "previewPath": "/sites/pluto-jiwei/index.html",
     "reportPath": "/sites/pluto-jiwei/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "100vh 2×2 发丝十字准线分割暗夜座舱首屏 + 左下 [II 暂停] + 右下磨砂精选案例卡",
       "Works (6) 2 列非对称错落比例摄影格（含量产中胶囊与左题右等宽交付条目）",
@@ -1537,7 +1795,13 @@
     "coverImage": "/src/assets/images/chongxian_hero_prep_1797079124342.jpg",
     "previewPath": "/sites/bewellfed-chongxian/index.html",
     "reportPath": "/sites/bewellfed-chongxian/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "三段顶栏 + 半圆贴边厨房出菜实拍叠旋转「零添」绿金密封印章",
       "深松绿错落双图后厨拼贴舞台 + 01 青柠 / 02 燕麦 / 03 纯白双框三步卡",
@@ -1570,7 +1834,13 @@
     "coverImage": "/src/assets/images/playwave_creator_studio_1797079125563.jpg",
     "previewPath": "/sites/ugency-playwave/index.html",
     "reportPath": "/sites/ugency-playwave/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "顶部正中外凸黑舌 `::: 菜单导览` + 电光紫囊 H1 与含 `1,250+` 天蓝卡的四联倾斜扇区",
       "内嵌高光胶囊与翅膀图标的痛点宣言 + 带倾斜 `12M / 82万+` 互动药丸的双图使命台",
@@ -1603,7 +1873,13 @@
     "coverImage": "/src/assets/images/mozhu_editorial_desk_1797170436994.jpg",
     "previewPath": "/sites/draftr-mozhu/index.html",
     "reportPath": "/sites/draftr-mozhu/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "垂直紫雾洗底 + `1.78fr / 0.92fr` 非对称桌面编辑器与居中浮动对齐工具坞首屏",
       "三色粉彩舞台卡（粉紫拖拽工具箱 / 象牙金珊瑚紫流图节点 / 冰蓝三环协作头像雷达）",
@@ -1636,7 +1912,13 @@
     "coverImage": "/src/assets/images/senhuo_pavilion_hero_1797170438316.jpg",
     "previewPath": "/sites/mivora-senhuo/index.html",
     "reportPath": "/sites/mivora-senhuo/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "下切建筑级导航标签条 + 全景展亭首屏右下角左右反凹弧线 (`radial-gradient`) 双 KPI 卡",
       "5 列底对齐 (`flex-end`) 错落天际线材质实拍拼图 + `01/02/03` 极简能力条",
@@ -1669,7 +1951,13 @@
     "coverImage": "/src/assets/images/xunwu_hero_mist_1797174472449.jpg",
     "previewPath": "/sites/blogger-xunwu/index.html",
     "reportPath": "/sites/blogger-xunwu/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "上下镜像柔彩极光边界晕（Top/Bottom Edge Aurora Wash）+ 径向融白低透明 Hero 底图",
       "4 联 `2:3` 暗角压暗衬线特稿竖卡 + 点击唤起单页长文沉浸阅读抽屉",
@@ -1702,7 +1990,13 @@
     "coverImage": "/src/assets/images/crevo_auto_cgi_1797174474715.jpg",
     "previewPath": "/sites/crevo-jizhen/index.html",
     "reportPath": "/sites/crevo-jizhen/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "黑曜石山脊迷雾首屏 + 坐标社媒散列顶栏与朱红标点超巨字标",
       "`14-26` 水印背景数字 + 双色调渐隐宣言 + `2×3` 纯朱红线框技术图标",
@@ -1735,7 +2029,13 @@
     "coverImage": "/src/assets/images/chenmo_motion_portrait_1797174492547.jpg",
     "previewPath": "/sites/hazel-chenmo/index.html",
     "reportPath": "/sites/hazel-chenmo/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "左上固定 `C——M` 条形码导览轨 + 安全左边距零碰撞优化 + 右上固定 `START PROJECT`",
       "0px 直角黑白双曝光动感肖像底边无缝焊死 36px 黑底滚动职衔条",
@@ -1768,7 +2068,13 @@
     "coverImage": "/src/assets/images/suyou_hero_conservator_1797176014538.jpg",
     "previewPath": "/sites/dermato-suyou/index.html",
     "reportPath": "/sites/dermato-suyou/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "8 枚放射弧线倾斜胶囊写真 + 居中半圆白拱穹顶首屏与底部预约长囊",
       "四角器物实拍簇围合居中宣言（行内嵌入手绘细线陶瓷符号与斜体衬线标）",
@@ -1801,7 +2107,13 @@
     "coverImage": "/src/assets/images/yuxi_hero_silhouette_1797176015493.jpg",
     "previewPath": "/sites/habitline-yuxi/index.html",
     "reportPath": "/sites/habitline-yuxi/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "三岛分离白色漂浮胶囊顶栏 + 黑炭暖橙轮廓剪影与 3 枚半透实时移动端微件",
       "左右发光圆角琥珀图标与实拍写真对称护航的居中可切换 iPhone 真机舞台",
@@ -1834,7 +2146,13 @@
     "coverImage": "/src/assets/images/xuanqiong_basalt_hero_1797176031406.jpg",
     "previewPath": "/sites/crevo-xuanqiong/index.html",
     "reportPath": "/sites/crevo-xuanqiong/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "舟山深海玄武岩巨幕 + 四段分散经纬度极简顶栏与钨橙标点 XU[A]NQIONG®",
       "`// ABOUT US //` 搭配 `18-26` 水印巨字、双色调阅读阶梯与 2×3 1.5px 钨橙线框符号",
@@ -1867,7 +2185,13 @@
     "coverImage": "/src/assets/images/yingmu_hero_wide_1797257417400.jpg",
     "previewPath": "/sites/dermato-yingmu/index.html",
     "reportPath": "/sites/dermato-yingmu/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "8 枚放射弧线玻璃胶囊环绕浅银盐拱形穹顶 CTA，支持点击切换实时焦段读数",
       "185px 独立外翼四联肖像围合内嵌相机与底片微标的中心宣言，零文字遮挡",
@@ -1900,7 +2224,13 @@
     "coverImage": "/src/assets/images/liangwu_ceramic_mug_1797262098618.jpg",
     "previewPath": "/sites/goodgarms-liangwu/index.html",
     "reportPath": "/sites/goodgarms-liangwu/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "74px 轻字重衬线首屏 + 窑青手绘 SVG 波浪划线 + 浅杏托盘 4 列对向无限巡展陈列",
       "深栗 #3b1810 全幅分类舞台：左齐高直角实物缩略图 + 右奶油金计数方块纯白名片",
@@ -1933,7 +2263,13 @@
     "coverImage": "/src/assets/images/qiongtong_hero_observatory_1797263445452.jpg",
     "previewPath": "/sites/crevo-qiongtong/index.html",
     "reportPath": "/sites/crevo-qiongtong/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "冷湖 4200m 高原黑曜石圆顶巨幕 + 四分遥测坐标顶栏 + 滑动合作台站与 QIONG[T]ONG®",
       "`// ABOUT US //` 左侧实景小卡 + `16-26` 巨字水印可点亮双色调宣言与 2×3 电钴线框",
@@ -1966,7 +2302,13 @@
     "coverImage": "/src/assets/images/chaosheng_hero_ocean_1797263465240.jpg",
     "previewPath": "/sites/ecomission-chaosheng/index.html",
     "reportPath": "/sites/ecomission-chaosheng/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "50/50 深海潜青分屏首屏 + 嵌合海岸红树剪影的荧光薄荷连续滚动生态条",
       "156px 充沛喘息空间后的涉水调研双栏 + 浅海盐灰 3 栏长柄箭头可滑方案卡片集",
@@ -1999,7 +2341,13 @@
     "coverImage": "/src/assets/images/zhengshi_hero_bench_1797263511377.jpg",
     "previewPath": "/sites/flexora-zhengshi/index.html",
     "reportPath": "/sites/flexora-zhengshi/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "固定 80px 顶栏 + 左 84px 旋转竖排送修侧栏构成的全身单像素 L 形建筑蓝图框",
       "`-3deg` 逆时针微倾大椭圆描边按钮（悬停归零并填满砖红）贯穿全站转化位",
@@ -2032,7 +2380,13 @@
     "coverImage": "/src/assets/images/yeshi_curator_hero_1797420875791.jpg",
     "previewPath": "/sites/growth-haus-yeshi/index.html",
     "reportPath": "/sites/growth-haus-yeshi/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "抹茶青柠方格首屏：巨型汉字铺底 + 圆拱头像叠丝带词条 + 环绕倾斜硬阴影数据气泡",
       "黑色 S 形波浪 SVG textPath 连续滚动标语桥与奶油纸三栏高对比指标",
@@ -2065,7 +2419,13 @@
     "coverImage": "/src/assets/images/juqi_van_hero_1797420876365.jpg",
     "previewPath": "/sites/saucy-rig-juqi/index.html",
     "reportPath": "/sites/saucy-rig-juqi/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "10px 白框裁边色块架构 + 底部挂出连续半圆扇贝雨篷剪影的纯黑导栏",
       "暗纹壁纸首屏：三词重描边大字叠压钴蓝冷萃车与锯齿绿星爆贴纸",
@@ -2098,7 +2458,13 @@
     "coverImage": "/src/assets/images/wenyu_director_hero_1797420896987.jpg",
     "previewPath": "/sites/margaux-hart-wenyu/index.html",
     "reportPath": "/sites/margaux-hart-wenyu/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "松石黑绿巨幅宋楷首屏合压拍立得肖像与倾斜番红花赭毛笔署名叠字",
       "超大留白呼吸宣言衔接长条胶片人像，配贴纸胶带倾角拍立得档案卡",
@@ -2131,7 +2497,13 @@
     "coverImage": "/src/assets/images/zhuoyi_cnc_bench_1797427340671.jpg",
     "previewPath": "/sites/oven-zhuoyi/index.html",
     "reportPath": "/sites/oven-zhuoyi/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "去除易截断角标、以防撞车工控顶栏承托 16:9 试制片花与巨幅底缘 `ZHUOYI™`",
       "可点击按门类筛选的 `22+` 1px 隔线硬件案卷矩阵（含公差/试模周期详档弹窗）",
@@ -2164,7 +2536,13 @@
     "coverImage": "/src/assets/images/yanzhi_cockpit_ui_1797427339813.jpg",
     "previewPath": "/sites/markfolio-yanzhi/index.html",
     "reportPath": "/sites/markfolio-yanzhi/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "句内嵌真实工作台 UI 胶囊首屏 + 正反微倾双角色标签 + 安全适配移动端的毛玻璃悬浮 Dock",
       "严格保护 `overflow-x: clip` 的多层 `position: sticky` 堆叠案例窗（点击打开研发架构详档）",
@@ -2197,7 +2575,13 @@
     "coverImage": "/src/assets/images/chuyin_press_hero_1797547373902.jpg",
     "previewPath": "/sites/oven-chuyin/index.html",
     "reportPath": "/sites/oven-chuyin/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "去除右上裁切跑马灯角标，以无撞车三栏顶栏托起 16:9 驻厂套印实录框与底部压边 `CHUYIN™` 宋体巨标",
       "中央保护安全区四角纸样云，彻底杜绝参考站浮动图片遮挡主标题的视觉撞车缺陷",
@@ -2230,7 +2614,13 @@
     "coverImage": "/src/assets/images/yingjie_projection_reel_1797549807760.jpg",
     "previewPath": "/sites/oven-yingjie/index.html",
     "reportPath": "/sites/oven-yingjie/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "零裁切信号灯购票顶栏 + 紧凑 16:9 35mm 先导预告框与实时 2026.12 倒计时 + 贴底巨标 YINGJIE 07",
       "显式 3×3 中央保护安全区四象限电影剧照云，杜绝参考站浮动图片遮盖中文标题",
@@ -2263,7 +2653,13 @@
     "coverImage": "/src/assets/images/keygrid_console_hero_1797614020012.jpg",
     "previewPath": "/sites/markfolio-keygrid/index.html",
     "reportPath": "/sites/markfolio-keygrid/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "点阵渐隐背景 + 句内 134×68 控制台微距胶囊 + 珊瑚红发光 `+` 连接对向斜倾胶囊",
       "连续粘滞推屏缩放退隐叠卡（scale 1 → 0.38 / opacity 1 → 0.14）与指针跟随圆形 `↗` 瞄准环",
@@ -2296,7 +2692,13 @@
     "coverImage": "/src/assets/images/mudline_monograph_hero_1797614022054.jpg",
     "previewPath": "/sites/moremud-mudline/index.html",
     "reportPath": "/sites/moremud-mudline/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "修复原站天气条撞车缺陷的零碰撞三栏顶栏（含可点击切换实时林道站气象）配黑墨重压 16:9 荒野双月刊首屏",
       "可按住整区水平拖拽（cursor: grab）的刊物器物滑轨 + 悬停交叉显影第二机位与钴蓝锯齿贴纸",
@@ -2329,7 +2731,13 @@
     "coverImage": "/src/assets/images/celestia_art_09.jpg",
     "previewPath": "/sites/illustrious-celestia/index.html",
     "reportPath": "/sites/illustrious-celestia/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "去弹窗纯黑星幕 × 7 格无水印本地高分插画拼版首屏与星芒呼吸动效",
       "扫掠钴蓝弧光背景 × 修复破图的 5 组配方轮播与三层玻璃参数一键复制台",
@@ -2362,7 +2770,13 @@
     "coverImage": "/src/assets/images/keygrid_console_hero_1797614020012.jpg",
     "previewPath": "/sites/kite-plotline/index.html",
     "reportPath": "/sites/kite-plotline/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "随滚动收缩变形的磨砂顶栏 × 零碰撞标题内联轮换协作者光标徽章与三页签出血样机窗",
       "黏性分栏五章架构配外科式粉彩荧光标记词、底部建筑刻度尺与品红十字准星",
@@ -2395,7 +2809,13 @@
     "coverImage": "/src/assets/images/kite_canvas_cover_v2.png",
     "previewPath": "/sites/kite-canvas/index.html",
     "reportPath": "/sites/kite-canvas/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "蓝色文本选区智能体光标徽章 × 含 AI 对话流与 Caramel 双画板的出血式桌面窗口",
       "真实 Plum/Navy/Forest & Round/Sharp 下拉变量检查器实时驱动整张 Detour 画板",
@@ -2428,7 +2848,13 @@
     "coverImage": "/src/assets/images/sauna_cold_plunge_1796782050671.jpg",
     "previewPath": "/sites/cospace-stoked/index.html",
     "reportPath": "/sites/cospace-stoked/analysis-report.md",
-    "files": ["index.html", "tokens.css", "styles.css", "main.js", "analysis-report.md"],
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
     "signatureMoments": [
       "交替 ±2.5° 微倾无缝海报跑马灯 × 双色票根式 [文案 | ↗] 行动按钮",
       "全出血白桦蒸汽摄影 × 随滚动逐行点亮的 01–05 价值叠层",
@@ -2443,12 +2869,356 @@
       "High-contrast (>8:1) lakeside stats band with frosted-glass 3-member testimonial carousel",
       "Vermilion membership band with live quarterly toggle, detached chartreuse FAQ & booking drawer"
     ]
+  },
+  {
+    "slug": "visaro-suyi",
+    "referenceName": "Visaro",
+    "referenceUrl": "https://visaro-wbs.framer.website/",
+    "referenceGenre": "Editorial Alabaster Portfolio, Diagnostic Scroll & Commission Booking",
+    "analyzedAt": "2026-12-20",
+    "variantLabel": "发散 02 · 沈素一 SUYI",
+    "variantLabelEn": "Variant 02 · SHEN SUYI",
+    "productName": "SHEN SUYI Art Direction & Monograph Archive",
+    "productNameZh": "沈素一 SHEN SUYI · 独立视觉总监、书籍装帧与出版档案",
+    "vertical": "Independent Editorial Art Direction, Monograph Design & Bespoke CJK Type Systems",
+    "verticalZh": "完整保留此前『PULSEPATH 脉准』医疗注册所版本；本版彻底独立以个人设计师 Portfolio 为载体重构，呈现实体出版装帧、中文定制衬线字库及 2026 档期预约单",
+    "summary": "遵循『参考视觉优先 (70%) + 个人作品集真实转化心智 (30%)』从 https://visaro-wbs.framer.website/ 全新发散构建：保留雪花石膏暖白 #FAF7F2 × 暖沙 #F2EEE8 × 炭黑 #1E1D1B × 赭橙 #EE682F 克制编辑器质感与纯矢量中英直立衬线系统；完整复刻浮动圆角暖沙顶栏、左宣言右锯齿打孔完稿交付存根首屏、共享单阶段滚动联动（文字渐隐让位中心炭黑 7/10 圆环与五向百分症结绽放）、四柱全出血摄影卡片衔接 HERE → THERE 横跨标尺桥接带与 -2.4° 微倾锯齿工艺清单存根、按书籍/字型/展览分类过滤的 6 项归档与正文可读细节弹窗、真实可勾选方向且零淡入迟滞的档期预约表单、三档直白透明委约方案、手风琴问答以及内置可拖拽 320 点斐波那契 3D 点阵地球仪的炭黑收尾卡。",
+    "summaryEn": "Independent personal portfolio divergence from https://visaro-wbs.framer.website/ (keeping the prior PULSEPATH site untouched): SHEN SUYI Art Direction & Monograph Archive. Pairs warm alabaster #FAF7F2, sand #F2EEE8, charcoal #1E1D1B, and terracotta ember #EE682F across a floating inset nav, perforated live print-dispatch ticket hero, scroll-driven sticky radial 7/10 diagnosis bloom, 4-pillar photography medium grid bridged by a HERE→THERE ruler card & -2.4deg tilted serrated checklist stub, filterable 6-work monograph archive with reader modal, instant-visible commission intake form, 3-tier transparent scope cards, FAQ accordion, and a closing dark card housing a draggable 320-point 3D dotted city globe canvas.",
+    "coverImage": "/src/assets/images/folio_bindery_desk_1796806406036.jpg",
+    "previewPath": "/sites/visaro-suyi/index.html",
+    "reportPath": "/sites/visaro-suyi/analysis-report.md",
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
+    "signatureMoments": [
+      "浮动圆角暖沙顶栏 × 左宣言右锯齿打孔完稿签收存根首屏",
+      "共享单舞台随滚动淡出宣言，中心缩放 7/10 圆环与 5 项百分症结绽放",
+      "四柱人像摄影方向卡 × HERE→THERE 跨界桥接带叠 -2.4° 锯齿工艺存根",
+      "可按书籍/字型/展览筛选的 6 项出版归档 + 双语详情阅览弹窗",
+      "零淡入迟滞预约表单 × 320 点斐波那契可拖拽 3D 城市地球仪收尾卡"
+    ],
+    "signatureMomentsEn": [
+      "Floating rounded sand navbar × perforated live press-dispatch ticket hero",
+      "Sticky single-stage scroll bloom trading manifesto for 7/10 ring & 5 breakdown nodes",
+      "4-pillar photography medium grid above HERE→THERE bridge & tilted -2.4deg serrated checklist stub",
+      "Filterable 6-item monograph archive paired with monograph reader modal & ZH/EN switch",
+      "Zero-fade instant commission intake form & closing 320-point draggable 3D city globe card"
+    ]
+  },
+  {
+    "slug": "visaro-crateway",
+    "referenceName": "Visaro",
+    "referenceUrl": "https://visaro-wbs.framer.website/",
+    "referenceGenre": "Cross-Border Museum & Rare-Object Climate Customs Transit",
+    "analyzedAt": "2026-12-20",
+    "variantLabel": "发散 03 · CRATEWAY 典藏渡",
+    "variantLabelEn": "Variant 03 · CRATEWAY Transit",
+    "productName": "CRATEWAY Fine-Art & Instrument Customs Transit",
+    "productNameZh": "CRATEWAY 典藏渡 · 跨国器物、弦乐器 CITES 与胶片免 X 光恒温通关平台",
+    "vertical": "Museum Fine-Art Loan, CITES Antique Strings, Horology ATA Carnet & Film Swab Transit",
+    "verticalZh": "完整保留此前 PULSEPATH 与 沈素一 SUYI 版本；本版完全独立从头重构 Archetype E 跨境实物流动网络：专注古董弦乐 CITES 证、独立制表 ATA 单证册与未冲胶片免 X 光恒温直运",
+    "summary": "完全独立于前两版发散（PULSEPATH / 沈素一 SUYI）之外，依据 https://visaro-wbs.framer.website/ 全滚实机结构重塑 Archetype E 跨境馆藏通关网络『CRATEWAY 典藏渡』：严格保真雪花石膏暖白 #FAF7F2 × 暖沙 #F2EEE8 × 炭黑 #1E1D1B × 赭橙 #EE682F × 鼠尾草绿 #6E8E6D；首屏搭载带暗景天窗顶盖、左右半圆打孔虚线撕边及竖向无缝无限滚动回执流的实体票据卡；中段复刻黏滞共享舞台随滚动模糊渐变至 7/10 核心圆环并向六方位绽放可点击症结胶囊；下接四类实景摄影承运通道、HERE→THERE 标尺桥接与 -2.4° 微倾锯齿检查存根、圆形暗钮连接的四步流程卡、4.9/5.0 馆长实名口碑区、5 类口岸航线页签与细节弹窗、零延迟清关申报单、中档隆起带锯齿底边的三档透明资费以及可按住拖转的 3D 真实大陆轮廓点阵地球仪。",
+    "summaryEn": "Independent Archetype E divergence from https://visaro-wbs.framer.website/ (leaving prior PULSEPATH & SHEN SUYI siblings intact): CRATEWAY, a cross-border fine-art loan, CITES antique string instrument, horology ATA Carnet & no-X-ray silver-halide film transit network. Preserves alabaster #FAF7F2, sand #F2EEE8, charcoal #1E1D1B, terracotta #EE682F, and sage #6E8E6D across a live vertically scrolling perforated customs dispatch ticket, sticky blur-to-radial 7/10 corridor bloom, 4 photographic tracks, HERE→THERE bridge & -2.4deg tilted serrated stub, circular arrow-linked 4-step cards, 5-tab customs route directory modal, instant intake form, tiered serrated center pricing, FAQ accordion, and an interactive draggable 3D continental-landmass dotted globe.",
+    "coverImage": "/src/assets/images/kiln_ceramic_vessel_1796784102691.jpg",
+    "previewPath": "/sites/visaro-crateway/index.html",
+    "reportPath": "/sites/visaro-crateway/analysis-report.md",
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
+    "signatureMoments": [
+      "暗景天窗压边 × 左右半圆打孔锯齿 × 竖向无缝无限滚动放行存根首屏票据",
+      "黏滞单阶段随滚动光学模糊渐隐宣言，中心缩放 7/10 圆环并向六方位绽放百分胶囊",
+      "HERE→THERE 跨界桥接卡 × -2.4° 微倾暗黑锯齿存根 × 圆形暗钮串联 Step-01..04 卡",
+      "5 类口岸航线目录（瑞士保税 / 东京美术馆 / 英国 CITES / 德国免 X 光）与明细弹窗",
+      "基于经纬度真实采样欧亚美澳大陆轮廓的可拖拽惯性 3D 点阵地球仪收尾卡"
+    ],
+    "signatureMomentsEn": [
+      "Dusk skylight header, perforated tear seam & vertical live-scrolling customs ticket hero",
+      "Sticky blur-to-radial 7/10 corridor bloom with clickable 6-node hold breakdown",
+      "HERE→THERE transit bridge, -2.4deg tilted serrated stub & circular arrow-linked 4 steps",
+      "5-tab port customs directory cards & detail modal with ATA/CITES turnaround rates",
+      "True latitude/longitude continental landmass 3D dotted globe canvas with drag inertia"
+    ]
+  },
+  {
+    "slug": "teepin-voltframe",
+    "referenceName": "Teepin",
+    "referenceUrl": "https://www.teepin.com/",
+    "referenceGenre": "Architectural Blueprint & Modular Hardware Stack",
+    "analyzedAt": "2026-12-21",
+    "variantLabel": "发散 01 · VOLTFRAME 伏框",
+    "variantLabelEn": "Variant 01 · VOLTFRAME",
+    "productName": "VOLTFRAME Open-Bus Modular Storage",
+    "productNameZh": "VOLTFRAME 伏框 · 模块化固态离网储能与 48V 开放总线架构",
+    "vertical": "Modular Solid-State LFP Power Stack & Open-Bus Micro-Inverter",
+    "verticalZh": "野外科考站与改装房车专用模块化固态 LFP 电池堆叠与 48V 开放总线微逆系统",
+    "summary": "基于 https://www.teepin.com/ 的结构语法与物理层级拓扑，独立重构为 Archetype A 模块化离网能源硬件旗舰『VOLTFRAME 伏框』：忠实保留建筑图纸点阵底色 #F6F6F3 × 朱红 #BE2026 × 蓝图青 #2B8AC6；首屏去除了阻塞性蒙层，以慢速同心分度圆盘、四角画幅框线与斜切红钮立现全权自主电力宣言；中段展开 50% 中线三段论辩与四块微倾淡彩工程铁律方砖；下方构建可点击/悬停交互的四层等轴测金属堆叠金字塔与实时点阵蓝图规格卡、支持实时拖动的 0.0→1.0 自由度标尺与对角青线选中带、以及 1+3 非对称遥测终端与右侧发丝线模组规格弹窗。",
+    "summaryEn": "Reimagines Teepin's architectural blueprint grammar as an Archetype A DTC hardware flagship: VOLTFRAME — a modular solid-state LFP field storage and 48V open-bus micro-inverter architecture. Preserves the warm drafting vellum dot-grid (#F6F6F3), crimson (#BE2026), and blueprint cyan (#2B8AC6) across a spinning precision compass hero with rotating right-rail Orbital Reactor drawer, 50% vertical spine manifesto split, 2×2 offset pastel principle tiles, interactive 4-tier isometric hardware stack paired with a live dot-grid inspection card, scrubbable 0.0→1.0 ownership ruler with sliding DETAIL A callout, and 1+3 flagship CAN-FD terminal matrix.",
+    "coverImage": "/src/assets/images/voltframe_hardware_stack_1797851292336.jpg",
+    "previewPath": "/sites/teepin-voltframe/index.html",
+    "reportPath": "/sites/teepin-voltframe/analysis-report.md",
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
+    "signatureMoments": [
+      "右上角丸钮唤出全屏毛玻璃遮罩 × 右侧旋转同心反应堆章节导航",
+      "50% 发丝中轴左右交错三段论辩 × 2×2 微倾淡彩工程铁律方砖",
+      "四层可点击交互等轴测硬件堆叠图 × 右侧点阵蓝图规格检验卡",
+      "实时滑块调节 0.0→1.0 自由度标尺 × 青色斜线填充与 DETAIL A 浮标",
+      "1+3 非对称结构：CAN-FD 遥测终端与四步流程 × 右侧 02–04 工程图纸弹窗"
+    ],
+    "signatureMomentsEn": [
+      "Right-rail rotating Orbital Reactor nav inside soft blur veil + concentric compass hero",
+      "50% center hairline manifesto split & 2×2 offset pastel principle tiles",
+      "Interactive 4-tier isometric hardware pyramid synced with dot-grid blueprint readout",
+      "Scrubbable 0.0→1.0 ownership spectrum ruler with cyan-hatched band & floating DETAIL A pin",
+      "1+3 asymmetric hardware layout pairing CAN-FD terminal KPIs with spec modal matrix"
+    ]
+  },
+  {
+    "slug": "teepin-xianying",
+    "referenceName": "Teepin",
+    "referenceUrl": "https://www.teepin.com/",
+    "referenceGenre": "Editorial Dial Grid & Precision Layer Cadence",
+    "analyzedAt": "2026-12-21",
+    "variantLabel": "发散 02 · 显影集 XIANYING（照相馆）",
+    "variantLabelEn": "Variant 02 · XIANYING Studio",
+    "productName": "XIANYING Medium-Format Darkroom Studio",
+    "productNameZh": "XIANYING 显影集 · 中画幅银盐人像照相馆与档案级暗房精放工坊",
+    "vertical": "Medium-Format Silver-Gelatin Portrait Studio & Archival Darkroom Press",
+    "verticalZh": "专注真实人像神态、310gsm 纯棉无酸相纸手工暗房精放与 100% 原始底片全量移交照相馆",
+    "summary": "基于 https://www.teepin.com/ 的建筑图纸网格与精密分度语法，按「禁用硬件载体 × 优先高复用摄影照相馆门类」标准彻底重塑为 Archetype B 中画幅银盐照相馆『显影集 XIANYING』：保留米白相纸底色 #F6F6F3 × 红蜡笔批注 #BE2026 × 校色青 #2B8AC6；首屏以缓慢公转的光圈景深环、L 形取景框角标与斜切红钮立现「真实人物档案」主张；中段 50% 中线三段论直击传统影楼流水线重修与买底片痛点，下接四色无酸纸基介质色卡；下方构建可点击交互的四道暗房工序等轴测堆叠栈与实时品控参数卡、可拖动 `0.0→1.0` 修图克制光谱尺与浮标对比，以及嵌入棚拍实景桌照与明码标价套系（含单人肖像、伴侣家庭、银盐精放及年度视觉档案）的 `1+3` 预约体验矩阵。",
+    "summaryEn": "Reimagines Teepin's precision dial grid and layered blueprint anatomy as an Archetype B photography & portrait studio: XIANYING — a medium-format silver-gelatin darkroom and archival print workshop. Preserves paper #F6F6F3, wax-pencil crimson #BE2026, and calibration cyan #2B8AC6 across a rotating aperture dial hero with right-rail rotating lens ring navigation, 50% hairline critique of assembly-line retouching, 2×2 acid-free paper sample tiles, interactive 4-tier isometric craft stack, scrubbable 0.0→1.0 retouch authenticity ruler, and a 1+3 studio booking matrix pairing live darkroom proof photography with transparent session pricing and 100% raw negative handover.",
+    "coverImage": "/src/assets/images/xianying_darkroom_table_still_1797852517789.jpg",
+    "previewPath": "/sites/teepin-xianying/index.html",
+    "reportPath": "/sites/teepin-xianying/analysis-report.md",
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
+    "signatureMoments": [
+      "右上角光圈丸钮唤出全屏毛玻璃遮罩 × 右侧避让文字旋转镜头环导航",
+      "50% 发丝中轴痛点论辩 × 2×2 四色无酸纯棉/钡地纤维纸基介质卡",
+      "四道暗房工序等轴测堆叠图 × 右侧点阵胶片显影与装裱规格卡",
+      "实时滑块拖动 0.0→1.0 修图克制光谱尺 × 校色青斜线带与 DETAIL A 浮标",
+      "1+3 照相馆套系矩阵：实拍桌照灰阶校色卡与四步流程 × 右侧明码套餐与预约弹窗"
+    ],
+    "signatureMomentsEn": [
+      "Right-rail rotating lens-aperture nav over soft blur veil + framing corner ticks",
+      "50% center hairline critique of over-retouching + 2×2 archival paper stock swatches",
+      "Interactive 4-tier isometric darkroom workflow stack synced with dot-grid spec readout",
+      "Scrubbable 0.0→1.0 retouch authenticity ruler with cyan hatch band & DETAIL A pin",
+      "1+3 transparent portrait session matrix pairing live darkroom proof card with booking modal"
+    ]
+  },
+  {
+    "slug": "teepin-portapu",
+    "referenceName": "Teepin",
+    "referenceUrl": "https://www.teepin.com/",
+    "referenceGenre": "Precision Blueprint Architecture & Modular SaaS",
+    "analyzedAt": "2026-12-21",
+    "variantLabel": "发散 03 · 泊铺 PORTAPU（零抽成独立站 SaaS）",
+    "variantLabelEn": "Variant 03 · PORTAPU Commerce OS",
+    "productName": "PORTAPU Zero-Lock-In Commerce OS",
+    "productNameZh": "PORTAPU 泊铺 · 零抽成独立站与全渠道商品订单 SaaS 中枢",
+    "vertical": "Zero-Commission Omnichannel Storefront, Direct Settlement & Portable Data OS",
+    "verticalZh": "专为独立消费品牌与选品零售商打造的 0% 流水抽佣独立站系统、企业直连收银与一键迁出商用平台",
+    "summary": "完整保留前两版同源发散（VOLTFRAME / 显影集 XIANYING），本版回归 Teepin 原站最原生契合的「反平台锁死 × 四层软件解耦 × 实时账单流水」结构语法，重构为高复用商业 SaaS 底座『PORTAPU · 泊铺』：保真建筑图纸点阵纸面 #F6F6F3 × 朱红 #BE2026 × 蓝图青 #2B8AC6；首屏去除了挡屏过渡动画，以双联互通徽标、缓慢公转同心罗盘与斜切行动钮立现零抽佣独立站主张；中段展开 50% 中轴痛点三段论与四块直出可视的圆角架构铁律；下接默认展开第 01 层的多仓/收银/CRM/门店四层等轴测交互架构栈、实时拖动计算 `0.0→1.0` 抽佣与数据迁出自由度光谱尺及 `88%` 降幅指标，以及嵌入 `platform_fee: ¥0.00` 实时结算流、独立品牌理货台实拍图与 `1+3` 模块月账单和 GMV 省佣测算弹窗。",
+    "summaryEn": "Completes Variant 03 alongside the prior VOLTFRAME and XIANYING siblings by matching Teepin's native zero-lock-in architectural grammar to its highest-reuse commercial fit: PORTAPU, a zero-commission omnichannel storefront and portable data SaaS for independent retail brands. Preserves drafting paper #F6F6F3, crimson #BE2026, and blueprint cyan #2B8AC6 across a dual-node emblem compass hero with offset rotating orbital chapter drawer, 50% hairline manifesto split, 2×2 always-visible rounded guarantee tiles, 4-tier interactive isometric SaaS stack (Catalog / Direct Pay / CRM / POS), scrubbable 0.0→1.0 commission vs. portability ruler paired with 88% savings KPI, live ¥0.00 fee ledger + 1+3 add-on suite, and an interactive GMV migration savings calculator modal.",
+    "coverImage": "/src/assets/images/portapu_commerce_desk_still_1797854097454.jpg",
+    "previewPath": "/sites/teepin-portapu/index.html",
+    "reportPath": "/sites/teepin-portapu/analysis-report.md",
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
+    "signatureMoments": [
+      "右上丸钮唤出全屏毛玻璃遮罩 × 右偏安全文字旋转轨道章程导航",
+      "双联互通徽标同心罗盘首屏 × 50% 中轴品牌抽佣痛点三段论辩",
+      "直出可视的 2×2 淡彩圆角铁律卡片 × 默认展开第 01 层四层 SaaS 等轴测架构栈",
+      "实时滑块 0.0→1.0 建站抽佣与迁移自由度光谱尺 × DETAIL A 浮标",
+      "¥0.00 流水抽佣实时结账卡片 × 1+3 配套工作台与 GMV 省佣计算器弹窗"
+    ],
+    "signatureMomentsEn": [
+      "Right-rail collision-free rotating orbital chapter drawer over translucent veil",
+      "Dual-node emblem compass hero + 50% center-spine commerce fee manifesto",
+      "Always-visible 2×2 rounded architecture promises + 4-tier interactive isometric SaaS stack",
+      "Scrubbable 0.0→1.0 fee & lock-in spectrum ruler synced with sliding DETAIL A callout",
+      "Live ¥0.00 commission settlement ledger + 1+3 add-on index & GMV savings modal"
+    ]
+  },
+  {
+    "slug": "cult-folia",
+    "referenceName": "Cult",
+    "referenceUrl": "https://cult.bizarro.dev/",
+    "referenceGenre": "Monumental Stencil Editorial & Chromatic Exhibition",
+    "analyzedAt": "2026-12-21",
+    "variantLabel": "发散 01 · FOLIA 刊印（独立艺术出版）",
+    "variantLabelEn": "Variant 01 · FOLIA Press",
+    "productName": "FOLIA Independent Art Monograph Press",
+    "productNameZh": "FOLIA 刊印 · 独立艺术出版与限量画册订阅档案馆",
+    "vertical": "Independent Art Monograph Publishing, Numbered Quarterly Print Editions & Bookshop Archive",
+    "verticalZh": "专注摄影集、空间建筑与材质工艺的限量纸本画册出版、年度订阅及全球实体独立书店发行网络",
+    "summary": "完全独立剖析 `cult.bizarro.dev` 的视觉与空间语法：去除原站 B2B 代理商文案与锁死滚动的虚拟滚轮弊端，将其天生具备的「巨幅镂空衬线刊头 × 胶片颗粒 × 全屏粉/蓝/米色相漫变展台 × -90° 竖排计数与无框数据栏」完整转译至高契合的独立出版类目『FOLIA · 刊印』。保留双扉墨黑幕帘导航（#0A110D）、极简四周竖排边栏与字距舒展微交互；将无转化的静态 Logo 墙替换为可按主题筛选的错落往期画册索引、单线透明年度订阅账本与六城实体发行书店名录，并内置画册规格阅读弹窗与实时增减数量的购书袋抽屉。",
+    "summaryEn": "Independently translates cult.bizarro.dev's signature editorial grammar—monumental stencil serif wordmark, analog film grain, split-curtain dark menu (#0A110D), ambient blush/glacier/cream canvas morphing, -90° rotated counters, and borderless hanging margin specs—into a domain-native independent art monograph press: FOLIA. Replaces scroll hijacking and redundant agency logo walls with native smooth scrolling, a filterable staggered back-issue archive, a hairline subscription ledger, a global stockist index, a sample-spec reader modal, and a live shopping bag drawer.",
+    "coverImage": "/src/assets/images/folia_hero_monograph_film_1797868601588.jpg",
+    "previewPath": "/sites/cult-folia/index.html",
+    "reportPath": "/sites/cult-folia/analysis-report.md",
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
+    "signatureMoments": [
+      "全屏胶片实拍底图 × 巨幅定制 SVG 镂空衬线刊头与四周极简竖排边栏",
+      "双扉墨黑幕帘全屏导航（#0A110D）× 悬停字距拉开微交互与巨幅水印",
+      "原生滚动驱动粉釉/晴雾/宣纸三期全屏色相漫变典藏展台 × -90° 竖排编号",
+      "悬空无边框画册印数/用纸指标栏（移动端自动折叠为三列细线带）",
+      "错落双列往期主题筛选索引 × 单线订阅账本与实时购书袋抽屉"
+    ],
+    "signatureMomentsEn": [
+      "Full-bleed analog film hero + custom stencil serif SVG masthead & vertical side rails",
+      "Split-curtain obsidian fullscreen menu (#0A110D) with widening letter-spacing links",
+      "Native scroll-driven blush/glacier/cream canvas morphing exhibition + rotated -90° counters",
+      "Borderless hanging margin edition metrics (gracefully stacked as 3-col strip on mobile)",
+      "Staggered filterable back-issue archive + hairline subscription ledger & live bag drawer"
+    ]
+  },
+  {
+    "slug": "heron-banchi",
+    "referenceName": "Heron AI",
+    "referenceUrl": "https://heronaiapp.com/",
+    "referenceGenre": "Architectural Drafting Grid & Red-Pen Annotation Workbench",
+    "analyzedAt": "2026-12-21",
+    "variantLabel": "发散 01 · BANCHI 版尺（线上量体定制成衣）",
+    "variantLabelEn": "Variant 01 · BANCHI Pattern Commerce",
+    "productName": "BANCHI Made-to-Measure Pattern Commerce",
+    "productNameZh": "BANCHI 版尺 · 线上量体定制与成衣纸样直购",
+    "vertical": "DTC Made-to-Measure Tailoring, Live Pattern Audit & Fabric-First Apparel E-Commerce",
+    "verticalZh": "融合纸样制图网格、红线合身校核与透明克重面料直购的线上量体定制衬衫与风衣平台",
+    "summary": "独立逆向拆解 `heronaiapp.com` 的设计系统（米白制图格纸 #F4F2EC、深炭结构线 #282828、朱红粉印批注 #F15534、实时光标十字准线、红线校核→一键修正与图签栏式 CTA）。遵循 70/30 双轴发散原则，跳出建筑 AI 与工坊模板，将其转译为高复用的电商直购品牌『BANCHI · 版尺』：首屏采用四角套准刻度图框与公差指标条；中段提供可交互衬衫前片与袖口 SVG 纸样校核台，点击红标即可实时修改裁片走线与尺寸标注；下接深炭反白剪裁流程带、可筛选克重面料图册、单线透明定价账本，并以工程图签式「裁床派工单」收口直连裁单袋。",
+    "summaryEn": "Independently translates heronaiapp.com's drafting-table design grammar—cream ruled graph paper (#F4F2EC), charcoal linework (#282828), surgical vermilion markups (#F15534), live crosshair coordinates, red-flag approval flow, and title-block CTA—into a high-reuse DTC tailored apparel flagship: BANCHI. Replaces software plugins with an interactive shirt-pattern SVG fit inspector (live seam updates on approval), a dark blueprint workflow band, a filterable fabric GSM archive, a hairline pricing ledger, and a live title-block cutting order stamp connected to the shopping bag drawer.",
+    "coverImage": "/src/assets/images/banchi_hero_pattern_table_1797869767954.jpg",
+    "previewPath": "/sites/heron-banchi/index.html",
+    "reportPath": "/sites/heron-banchi/analysis-report.md",
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
+    "signatureMoments": [
+      "米白双层制图格纸 × 桌面端实时 mm 光标十字准线坐标 HUD",
+      "四角套准刻度首屏图框 × 4 格服装裁剪公差指标条",
+      "可交互衬衫前片/袖口 SVG 红线校核台（采纳后裁片路径实时变形）",
+      "深炭反白三步剪裁流程带 × 左竖右网格可筛选克重面料图册",
+      "工程图签式「裁床派工单」CTA（联动校核状态、编号与裁单袋）"
+    ],
+    "signatureMomentsEn": [
+      "Warm cream drafting grid + live desktop mm crosshair coordinate HUD",
+      "Corner registration-tick hero plate + 4-cell cutting tolerance strip",
+      "Interactive shirt-pattern SVG red-pen audit (live seam shift on approval)",
+      "Dark charcoal 3-step workflow band + filterable fabric GSM archive",
+      "Architectural title-block cutting order CTA synced to live bag drawer"
+    ]
+  },
+  {
+    "slug": "heron-gongdu",
+    "referenceName": "Heron AI",
+    "referenceUrl": "https://heronaiapp.com/",
+    "referenceGenre": "Architectural Drafting Grid & Red-Pen Annotation Workbench",
+    "analyzedAt": "2026-12-21",
+    "variantLabel": "发散 02 · 工度 GONGDU（装修审图与闭口监理）",
+    "variantLabelEn": "Variant 02 · GONGDU Renovation Audit",
+    "productName": "GONGDU Renovation Blueprint Audit & Fixed-Price Execution",
+    "productNameZh": "工度 GONGDU · 全屋装修审图核验与闭口报价平台",
+    "vertical": "Homeowner Renovation Blueprint Audit, Fixed-Price Contract & 4-Stage Escrow Service",
+    "verticalZh": "面向住宅装修业主的施工图红线预审、平米闭口清单报价与四期银行共管验收服务平台",
+    "summary": "完全独立上下文重访 `heronaiapp.com` 的设计语法（暖米白制图格纸、深炭结构线、工程红笔批注、光标十字准线与图签栏式 CTA），跳出成衣与工坊模板，将其深度转译为高复用的装修服务平台『工度 GONGDU』：首屏采用满幅实拍蓝图桌左向融纸渐变与浮动红标预警；中段内置可切换 CAD 图层的 108㎡ 三室两厅 SVG 户型红线校核台（支持实时改门扇、位移电位与累计拦截隐性增项 ¥18,400）；下接深炭四阶段共管验收切换带、工艺收口实拍图册、滑块式平米闭口预算账本、FAQ 手风琴，并以联动预审数据的工程图签栏与「对比单」抽屉收口。",
+    "summaryEn": "Independently revisits heronaiapp.com's blueprint grammar (warm drafting paper, charcoal linework, red-pen markups, cursor crosshairs, and title-block CTA) to conceive a distinct service-category sibling: GONGDU—a homeowner renovation blueprint audit and fixed-price escrow platform. Features a full-bleed blended drafting-desk hero with a live alert float, a multi-layer 108 sqm apartment SVG clash auditor (live pocket-door & MEP geometry fixes + savings tracker), a dark 4-stage escrow acceptance tab bar, a tolerance-annotated craft photo archive, an interactive per-sqm fixed-price ledger slider, FAQ accordion, and a synced title-block inspection sheet connected to a comparison snapshot drawer.",
+    "coverImage": "/src/assets/images/gongdu_hero_blueprint_1797870841473.jpg",
+    "previewPath": "/sites/heron-gongdu/index.html",
+    "reportPath": "/sites/heron-gongdu/analysis-report.md",
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
+    "signatureMoments": [
+      "满幅融纸蓝图桌首屏 × 浮动红标预警卡与 4 格闭口保障条",
+      "多图层 108㎡ 三室两厅 SVG 户型红线校核台（实时改门扇与电位并算省钱）",
+      "深炭反白「四阶段资金共管验收」交互切换带（30/30/30/10 放款清单）",
+      "非对称实拍工艺图册（阴影缝/海棠角/口袋门精确毫米公差标注）",
+      "面积滑块平米闭口预算账本 × 联动预审数据的工程图签预约单"
+    ],
+    "signatureMomentsEn": [
+      "Full-bleed paper-blended blueprint hero + floating red-flag alert + 4-cell guarantee strip",
+      "Multi-layer 108 sqm apartment SVG clash auditor with live geometry fixes & savings counter",
+      "Dark charcoal 4-stage escrow acceptance tab matrix (30/30/30/10 milestone checklists)",
+      "Asymmetric editorial craft archive annotated with physical mm/MPa tolerances",
+      "Interactive area-slider fixed-price budget ledger synced to title-block booking & drawer"
+    ]
+  },
+  {
+    "slug": "lxl-nightbreeze",
+    "referenceName": "LxL Creative",
+    "referenceUrl": "https://www.lxlcreative.co.uk/",
+    "referenceGenre": "Three-Act Espresso Darkroom, Butter-Cream Intermission & Electric Cobalt Venue",
+    "analyzedAt": "2026-12-21",
+    "variantLabel": "发散 01 · 晚风留声（黑胶听音酒馆与私享放映）",
+    "variantLabelEn": "Variant 01 · NIGHTBREEZE Listening Bar",
+    "productName": "NIGHTBREEZE Vinyl Listening Bar & 35mm Screening Club",
+    "productNameZh": "晚风留声 NIGHTBREEZE · 城市黑胶听音酒馆与 35mm 私享放映会所",
+    "vertical": "Acoustic Vinyl Listening Bar, 28-Seat 35mm Screening Room & Membership Club",
+    "verticalZh": "面向城市音乐与电影爱好者的黑胶听音酒馆、28 席 35mm 私享放映室与深夜驻场会所",
+    "summary": "独立上下文重访 lxlcreative.co.uk 的三幕式戏剧色彩架构（暖意浓缩咖啡褐暗房 #27201D → 奶油黄日间幕间 #FAF0B4 → 电钴蓝爆发块 #0057FF），严格避开影视代理/工坊模板，将其深度转译为高复用的线下文旅消费空间『晚风留声 NIGHTBREEZE』：首屏采用分屏出血人像与跨缝手写珊瑚红字标；中段通过滚动放大影片窗（内置真实 Web Audio API 环境黑胶循环）、倾斜累积吸顶空间叠层、主理人红砖合影与滚动绘线飘带、全出血焦点演出海报切换器构建沉浸节奏；下半场突然切入奶油黄日间幕间，呈现 35mm 胶片印相表、圆角手风琴公约、圆形火漆印章常客评价与电钴蓝会员权益双拼，并以联动空间预约与电子票根回执的抽屉完成闭环。",
+    "summaryEn": "Independently adapts lxlcreative.co.uk’s three-act chromatic polarity (espresso darkroom #27201D → sunlit butter-cream intermission #FAF0B4 → electric cobalt #0057FF burst) into a hospitality-first venue: NIGHTBREEZE vinyl listening bar and 28-seat 35mm screening room. Features a split-bleed portrait hero with seam-crossing wordmark, scroll-expanding reel with a live Web Audio ambient vinyl synthesizer, tilted cumulative sticky space deck, scroll-drawn coral ribbons, full-bleed spotlight program carousel with stacked white card switcher, analog contact-sheet accordion, circular monogram testimonial seals, electric cobalt membership split, and a booking drawer issuing instant ticket receipts.",
+    "coverImage": "/src/assets/images/nightbreeze_hero_lounge_1797874444573.jpg",
+    "previewPath": "/sites/lxl-nightbreeze/index.html",
+    "reportPath": "/sites/lxl-nightbreeze/analysis-report.md",
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
+    "signatureMoments": [
+      "三幕式戏剧极性转场（暖褐暗房 #27201D → 奶油黄 #FAF0B4 → 电钴蓝 #0057FF）与自适应防撞色顶栏",
+      "分屏出血暗房人像 × 跨接缝珊瑚红手写字标 Hero",
+      "滚动放大黑胶影片窗 × 真实 Web Audio API「环境黑胶」电钢琴循环试听开关",
+      "共享父容器倾斜累积叠层卡片（4 大声学空间）× 滚动绘线珊瑚红飘带 SVG",
+      "全出血焦点海报轮播 × 右下白卡叠层切换器、印相表手风琴与圆形火漆印章评价"
+    ],
+    "signatureMomentsEn": [
+      "Three-act polarity shift (espresso #27201D → butter cream #FAF0B4 → electric cobalt #0057FF) with adaptive header",
+      "Split-bleed portrait hero with seam-crossing two-tone vermilion script wordmark",
+      "Scroll-expanding reel curtain paired with a real Web Audio ambient vinyl synthesizer",
+      "Shared-parent tilted cumulative sticky deck (4 acoustic spaces) with scroll-drawn SVG ribbons",
+      "Full-bleed spotlight carousel with stacked white switcher, analog contact-sheet accordion & monogram seal quotes"
+    ]
   }
 ]
-
-
-
-
-
-
-

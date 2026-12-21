@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · CRATEWAY 典藏渡 · 非对称首屏与竖向滚动锯齿海关票据</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-alabaster: #FAF7F2;
+      --bg-sand: #F2EEE8;
+      --bg-card: #FFFFFF;
+      --ink-charcoal: #1E1D1B;
+      --ink-muted: #5C5852;
+      --ink-soft: #8A847C;
+      --accent-ember: #EE682F;
+      --accent-sage: #6E8E6D;
+      --border-hairline: rgba(30, 29, 27, 0.10);
+      --font-serif: "Instrument Serif", "Newsreader", "Noto Serif SC", Georgia, serif;
+      --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg-alabaster);
+      color: var(--ink-charcoal);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .stage {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 40px);
+    }
+
+    .demo-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 34px; padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .demo-meta {
+      font-size: 13px; color: var(--ink-muted); letter-spacing: 0.02em;
+    }
+    .demo-meta strong { color: var(--ink-charcoal); }
+    .filter-group {
+      display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+    }
+    .filter-btn {
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-sand); color: var(--ink-muted);
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: all 0.2s ease; font-family: var(--font-sans);
+    }
+    .filter-btn:hover { color: var(--ink-charcoal); border-color: rgba(30,29,27,0.28); }
+    .filter-btn.active {
+      background: var(--ink-charcoal); color: #FAF7F2; border-color: var(--ink-charcoal);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(320px, 0.94fr);
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+    }
+
+    .section-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--bg-sand); color: var(--ink-muted);
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 500; margin-bottom: 20px;
+    }
+    .hero-h1 {
+      font-family: var(--font-serif);
+      font-weight: 400; font-style: normal;
+      font-size: clamp(2.4rem, 4.3vw, 3.85rem);
+      line-height: 1.08; letter-spacing: -0.02em;
+      margin: 0 0 18px;
+    }
+    .hero-h1 .em { color: var(--accent-ember); font-style: normal; }
+    .hero-sub {
+      font-size: 17px; line-height: 1.65; color: var(--ink-muted);
+      max-width: 52ch; margin: 0 0 28px;
+    }
+    .stat-strip {
+      display: flex; flex-wrap: wrap; gap: 28px;
+      padding-top: 22px; border-top: 1px solid var(--border-hairline);
+    }
+    .stat-cell strong {
+      display: block; font-family: var(--font-serif); font-size: 32px;
+      font-weight: 400; line-height: 1.05; color: var(--ink-charcoal);
+    }
+    .stat-cell span {
+      font-size: 13px; color: var(--ink-soft);
+    }
+
+    /* Perforated Customs Dispatch Ticket */
+    .dispatch-ticket {
+      position: relative;
+      background: var(--bg-card);
+      border-radius: 26px;
+      box-shadow: 0 26px 60px rgba(30, 29, 27, 0.11);
+      overflow: hidden;
+      border: 1px solid rgba(30, 29, 27, 0.08);
+      max-width: 480px;
+      width: 100%;
+      margin-left: auto;
+    }
+    .dt-top {
+      position: relative; min-height: 158px;
+      display: flex; align-items: flex-end; padding: 24px 26px;
+      background: #1A1917; color: #FFFFFF; overflow: hidden;
+    }
+    .dt-top-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: 0.44;
+    }
+    .dt-top-tint {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(22,21,19,0.38) 0%, rgba(22,21,19,0.88) 100%);
+    }
+    .dt-top-inner {
+      position: relative; z-index: 2; width: 100%;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;
+    }
+    .dt-num {
+      font-family: var(--font-serif); font-size: clamp(2.4rem, 3.6vw, 3.1rem);
+      line-height: 1; font-weight: 400; letter-spacing: -0.02em;
+    }
+    .dt-sub { font-size: 13px; color: rgba(255,255,255,0.78); margin-top: 6px; }
+    .dt-seal {
+      background: rgba(110, 142, 109, 0.25);
+      border: 1px solid rgba(110, 142, 109, 0.55);
+      color: #E8F2E7; padding: 6px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; white-space: nowrap;
+    }
+
+    .dt-perf {
+      position: relative; height: 22px; background: var(--bg-card);
+      display: flex; align-items: center;
+    }
+    .dt-perf::before {
+      content: ""; position: absolute; left: -12px; right: -12px; top: 50%; height: 2px;
+      transform: translateY(-50%);
+      background: repeating-linear-gradient(90deg, rgba(30,29,27,0.16) 0 8px, transparent 8px 16px);
+    }
+    .dt-perf::after {
+      content: ""; position: absolute; left: -11px; top: 50%; width: 22px; height: 22px;
+      transform: translateY(-50%); border-radius: 50%;
+      background: var(--bg-alabaster);
+      box-shadow: calc(100% + 480px) 0 0 var(--bg-alabaster);
+    }
+    .dt-notch-l, .dt-notch-r {
+      position: absolute; top: 50%; width: 22px; height: 22px;
+      transform: translateY(-50%); border-radius: 50%;
+      background: var(--bg-alabaster); z-index: 3;
+      border: 1px solid rgba(30,29,27,0.08);
+    }
+    .dt-notch-l { left: -11px; }
+    .dt-notch-r { right: -11px; }
+
+    .dt-body { padding: 14px 24px 24px; }
+    .dt-head {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--ink-soft); font-weight: 600;
+      letter-spacing: 0.03em; margin-bottom: 12px;
+    }
+
+    .dt-ticker-viewport {
+      position: relative; height: 268px; overflow: hidden;
+      mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 84%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 84%, transparent 100%);
+    }
+    .dt-ticker-track {
+      display: flex; flex-direction: column;
+      animation: ticketScroll 20s linear infinite;
+    }
+    .dispatch-ticket:hover .dt-ticker-track,
+    .dispatch-ticket.paused .dt-ticker-track {
+      animation-play-state: paused;
+    }
+    @keyframes ticketScroll {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-50%); }
+    }
+    .dt-ticker-track.static-mode {
+      animation: none; transform: none;
+    }
+
+    .dt-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 13px 0; border-bottom: 1px solid var(--border-hairline);
+    }
+    .dt-user { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .dt-user img {
+      width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+    }
+    .dt-name { font-size: 14px; font-weight: 600; color: var(--ink-charcoal); }
+    .dt-meta { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+    .dt-badge {
+      padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+      background: rgba(110, 142, 109, 0.14); color: #395538; white-space: nowrap;
+    }
+    .dt-badge.ember {
+      background: rgba(238, 104, 47, 0.12); color: #B44110;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .dispatch-ticket { margin-left: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="demo-bar">
+      <div class="demo-meta"><strong>CRATEWAY 典藏渡 · Design Point 01</strong> — 非对称衬线首屏 × 竖向无限循环锯齿海关票据</div>
+      <div class="filter-group" id="filters">
+        <button type="button" class="filter-btn active" data-cat="all">全部口岸流 (Loop)</button>
+        <button type="button" class="filter-btn" data-cat="cites">弦乐器 CITES</button>
+        <button type="button" class="filter-btn" data-cat="film">底片免 X 光</button>
+        <button type="button" class="filter-btn" data-cat="ata">独立制表 ATA</button>
+        <button type="button" class="filter-btn" id="pauseBtn">暂停滚动</button>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <span class="section-pill">ATA 国际商会认证通道 · 覆盖 38 座展馆口岸 · Est. 2015</span>
+        <h1 class="hero-h1">
+          让珍贵器物<span class="em">毫发无损地</span><br />
+          跨越每一道海关
+        </h1>
+        <p class="hero-sub">
+          将右栏转化为实体「机场海关停机坪放行回执存根」：上缘采用微暗天窗实景照片压住 99.4% 首检零滞留率，中段由左右半圆切口与虚线撕边分隔，下窗内嵌双份无缝拼接的垂直回执流，悬停自动停顿以便细查每一箱放行时间。
+        </p>
+        <div class="stat-strip">
+          <div class="stat-cell"><strong id="kpiRate">99.4%</strong><span id="kpiLabel">全年综合零滞留免税放行率</span></div>
+          <div class="stat-cell"><strong>19±1°C</strong><span>恒温硅胶双向控湿指标</span></div>
+          <div class="stat-cell"><strong>0 Gy</strong><span>未冲银盐胶片停机坪手检通道</span></div>
+        </div>
+      </div>
+
+      <aside class="dispatch-ticket" id="ticket" aria-label="实时通关放行存根">
+        <div class="dt-top">
+          <img class="dt-top-bg" src="/src/assets/images/qingzhou_hero_skylight_1796928785077.jpg" alt="" referrerpolicy="no-referrer" onerror="this.style.opacity='0'" />
+          <div class="dt-top-tint" aria-hidden="true"></div>
+          <div class="dt-top-inner">
+            <div>
+              <div class="dt-num" id="ticketNum">99.4%</div>
+              <div class="dt-sub" id="ticketSub">2026 首检零滞留免税放行率</div>
+            </div>
+            <span class="dt-seal">✓ 恒温控湿实录</span>
+          </div>
+        </div>
+
+        <div class="dt-perf" aria-hidden="true">
+          <span class="dt-notch-l"></span>
+          <span class="dt-notch-r"></span>
+        </div>
+
+        <div class="dt-body">
+          <div class="dt-head">
+            <span id="ticketHead">各口岸近期放行回执 · 悬停暂停细读</span>
+            <span>LIVE</span>
+          </div>
+          <div class="dt-ticker-viewport">
+            <div class="dt-ticker-track" id="tickerTrack"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const rowsData = [
+      { cat: 'cites', img: '/src/assets/images/shiying_studio_portrait_b_1796924344868.jpg', name: '林墨 · 1742 年老式大提琴', meta: '苏黎世 → 上海浦东 · CITES MIC 核验', badge: '14h 直放', ember: false },
+      { cat: 'film', img: '/src/assets/images/crevo_director_portrait_1797174490290.jpg', name: '剧组 68 卷 35mm 柯达底片', meta: '柏林泰格尔 → 北京首都 · 免 X 光手检', badge: '0 照射', ember: true },
+      { cat: 'ata', img: '/src/assets/images/hengdu_partner_portrait_1797026817497.jpg', name: '钟表工坊 12 枚陀飞轮样表', meta: '日内瓦 → 东京银座 · ATA Carnet 押金豁免', badge: '22h 签发', ember: false },
+      { cat: 'cites', img: '/src/assets/images/guaxu_curator_hanging_portrait_1797028667669.jpg', name: '景德镇薄胎青花借展组瓷', meta: '上海 → 东京品川保税仓 · 48%RH 硅胶箱', badge: '零破损入馆', ember: false },
+      { cat: 'ata', img: '/src/assets/images/zhengshi_loup_craft_1797263511629.jpg', name: '伦敦巡演 6 把玫瑰木提琴弓', meta: '希思罗 T5 → 维也纳 · 19°C 客舱伴随', badge: '免拆箱放行', ember: true }
+    ];
+
+    const categoryStats = {
+      all: { num: '99.4%', sub: '2026 首检零滞留免税放行率', label: '全年综合零滞留免税放行率' },
+      cites: { num: '100%', sub: 'CITES 濒危木料乐器证 100% 核销', label: '弦乐木料专项一次过检率' },
+      film: { num: '0 Gy', sub: '德国 / 日本停机坪化学擦拭免 X 光手检', label: '未曝光银盐胶片辐射暴露量' },
+      ata: { num: '18h', sub: '日内瓦与东京独立制表 ATA 单证均值耗时', label: '高精度样表 ATA 平均通关时效' }
+    };
+
+    const track = document.getElementById('tickerTrack');
+    const ticket = document.getElementById('ticket');
+    const pauseBtn = document.getElementById('pauseBtn');
+    let currentCat = 'all';
+    let manualPaused = false;
+
+    function rowMarkup(item) {
+      return `
+        <div class="dt-row">
+          <div class="dt-user">
+            <img src="${item.img}" alt="${item.name}" referrerpolicy="no-referrer" onerror="this.style.opacity='0.2'" />
+            <div>
+              <div class="dt-name">${item.name}</div>
+              <div class="dt-meta">${item.meta}</div>
+            </div>
+          </div>
+          <span class="dt-badge ${item.ember ? 'ember' : ''}">${item.badge}</span>
+        </div>
+      `;
+    }
+
+    function renderTicket(cat) {
+      currentCat = cat;
+      const filtered = cat === 'all' ? rowsData : rowsData.filter((r) => r.cat === cat);
+      const stat = categoryStats[cat];
+      document.getElementById('ticketNum').textContent = stat.num;
+      document.getElementById('ticketSub').textContent = stat.sub;
+      document.getElementById('kpiRate').textContent = stat.num;
+      document.getElementById('kpiLabel').textContent = stat.label;
+
+      if (cat === 'all') {
+        track.classList.remove('static-mode');
+        const html = filtered.map(rowMarkup).join('');
+        track.innerHTML = html + html;
+      } else {
+        track.classList.add('static-mode');
+        track.innerHTML = filtered.map(rowMarkup).join('');
+      }
+    }
+
+    document.getElementById('filters').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      if (btn.id === 'pauseBtn') {
+        manualPaused = !manualPaused;
+        ticket.classList.toggle('paused', manualPaused);
+        pauseBtn.textContent = manualPaused ? '恢复滚动' : '暂停滚动';
+        return;
+      }
+      document.querySelectorAll('.filter-btn[data-cat]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTicket(btn.dataset.cat);
+    });
+
+    renderTicket('all');
+  </script>
+</body>
+</html>

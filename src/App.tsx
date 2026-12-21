@@ -18,7 +18,15 @@ import {SitePreviewThumbnail} from './components/SitePreviewThumbnail';
 import {DesignPointsView} from './components/DesignPointsView';
 import {DesignPointModal, type DesignPointEntry} from './components/DesignPointModal';
 
-type CategoryId = 'all' | 'editorial' | 'spatial' | 'saas' | 'hardware';
+type CategoryId =
+  | 'all'
+  | 'ecommerce'
+  | 'photo'
+  | 'spatial'
+  | 'saas'
+  | 'service'
+  | 'editorial'
+  | 'hardware';
 type ThemeId = 'atelier' | 'swiss' | 'botanical';
 type ColorMode = 'light' | 'dark';
 
@@ -32,31 +40,31 @@ const THEMES: {id: ThemeId; zh: string; en: string}[] = [
 ];
 
 const CATEGORY_MAP: Record<string, Exclude<CategoryId, 'all'>> = {
-  studioloop: 'editorial',
-  trevornoah: 'editorial',
-  muralofthoughts: 'editorial',
-  dirtyhands: 'editorial',
+  studioloop: 'ecommerce',
+  trevornoah: 'photo',
+  muralofthoughts: 'service',
+  dirtyhands: 'spatial',
   portrait: 'editorial',
-  theneuron: 'editorial',
-  statehouse: 'editorial',
+  theneuron: 'ecommerce',
+  statehouse: 'saas',
   'pizza-amici': 'spatial',
-  moremud: 'spatial',
+  moremud: 'ecommerce',
   generaladmission: 'spatial',
   cospace: 'spatial',
-  brightpath: 'spatial',
-  'brightpath-timbre': 'spatial',
+  brightpath: 'service',
+  'brightpath-timbre': 'service',
   travelio: 'spatial',
-  goodgarms: 'spatial',
-  'goodgarms-liangwu': 'spatial',
+  goodgarms: 'photo',
+  'goodgarms-liangwu': 'ecommerce',
   super: 'saas',
   bannerbear: 'saas',
   clay: 'saas',
   synthesia: 'saas',
-  zentry: 'saas',
+  zentry: 'hardware',
   notion: 'saas',
-  'notion-cineboard': 'saas',
-  ui8: 'saas',
-  'ui8-typepress': 'saas',
+  'notion-cineboard': 'photo',
+  ui8: 'ecommerce',
+  'ui8-typepress': 'ecommerce',
   daylight: 'hardware',
   'daylight-qingzhou': 'hardware',
   vonder: 'hardware',
@@ -64,54 +72,69 @@ const CATEGORY_MAP: Record<string, Exclude<CategoryId, 'all'>> = {
   myhealthprac: 'hardware',
   radiant: 'hardware',
   visaro: 'hardware',
-  northeasttomato: 'spatial',
+  northeasttomato: 'ecommerce',
   ysabella: 'editorial',
   provence: 'spatial',
-  longeva: 'hardware',
-  'longeva-hengdu': 'hardware',
+  longeva: 'service',
+  'longeva-hengdu': 'service',
   cabino: 'spatial',
   'cabino-baiya': 'spatial',
+  'cabino-moshang': 'spatial',
   leafline: 'spatial',
-  freshfold: 'spatial',
-  wrapped: 'editorial',
-  'oven-yingjie': 'spatial',
-  'statehouse-shixia': 'editorial',
-  'brightpath-shiyue': 'spatial',
+  'leafline-muyu': 'spatial',
+  wrapped: 'ecommerce',
+  freshfold: 'service',
+  'cabino-qingmo': 'spatial',
+  'oven-yingjie': 'photo',
+  'statehouse-shixia': 'service',
+  'brightpath-shiyue': 'service',
   'pluto-jiwei': 'hardware',
-  'bewellfed-chongxian': 'spatial',
+  'bewellfed-chongxian': 'ecommerce',
   'ugency-playwave': 'saas',
   'draftr-mozhu': 'saas',
   'mivora-senhuo': 'spatial',
   'blogger-xunwu': 'editorial',
-  'crevo-jizhen': 'spatial',
+  'crevo-jizhen': 'photo',
   'hazel-chenmo': 'editorial',
-  'dermato-suyou': 'spatial',
+  'dermato-suyou': 'service',
   'habitline-yuxi': 'saas',
   'crevo-xuanqiong': 'hardware',
-  'dermato-yingmu': 'editorial',
+  'dermato-yingmu': 'photo',
   'crevo-qiongtong': 'hardware',
-  'ecomission-chaosheng': 'spatial',
-  'flexora-zhengshi': 'hardware',
-  'growth-haus-yeshi': 'spatial',
-  'saucy-rig-juqi': 'spatial',
-  'margaux-hart-wenyu': 'editorial',
+  'ecomission-chaosheng': 'saas',
+  'flexora-zhengshi': 'service',
+  'growth-haus-yeshi': 'service',
+  'saucy-rig-juqi': 'ecommerce',
+  'margaux-hart-wenyu': 'spatial',
   'oven-zhuoyi': 'hardware',
   'markfolio-yanzhi': 'saas',
   'markfolio-keygrid': 'saas',
   'oven-chuyin': 'editorial',
-  'moremud-mudline': 'editorial',
+  'moremud-mudline': 'spatial',
   'illustrious-celestia': 'saas',
   'kite-plotline': 'saas',
   'kite-canvas': 'saas',
   'cospace-stoked': 'spatial',
+  'visaro-suyi': 'editorial',
+  'visaro-crateway': 'service',
+  'teepin-voltframe': 'hardware',
+  'teepin-xianying': 'photo',
+  'teepin-portapu': 'saas',
+  'cult-folia': 'editorial',
+  'heron-banchi': 'ecommerce',
+  'heron-gongdu': 'service',
+  'lxl-nightbreeze': 'spatial',
 };
 
 const CATEGORIES: {id: CategoryId; zh: string; en: string}[] = [
   {id: 'all', zh: '全部', en: 'All'},
-  {id: 'editorial', zh: '编辑与出版', en: 'Editorial & Zine'},
-  {id: 'spatial', zh: '空间与品牌', en: 'Brand & Spatial'},
-  {id: 'saas', zh: 'SaaS 与工具', en: 'SaaS & AI'},
-  {id: 'hardware', zh: '硬件与科学', en: 'Hardware & Lab'},
+  {id: 'ecommerce', zh: '电商与零售', en: 'E-Commerce'},
+  {id: 'photo', zh: '摄影与影像', en: 'Photo & Film'},
+  {id: 'spatial', zh: '空间与文旅', en: 'Space & Travel'},
+  {id: 'saas', zh: 'SaaS 与 AI', en: 'SaaS & AI'},
+  {id: 'service', zh: '教育与服务', en: 'Services & Edu'},
+  {id: 'editorial', zh: '品牌与出版', en: 'Brand & Zine'},
+  {id: 'hardware', zh: '硬件与科学', en: 'Hardware & Sci'},
 ];
 
 function getSiteCategory(slug: string): Exclude<CategoryId, 'all'> {
@@ -180,9 +203,12 @@ export default function App() {
   const categoryCounts = useMemo(() => {
     const counts: Record<CategoryId, number> = {
       all: SITES.length,
-      editorial: 0,
+      ecommerce: 0,
+      photo: 0,
       spatial: 0,
       saas: 0,
+      service: 0,
+      editorial: 0,
       hardware: 0,
     };
     SITES.forEach((site) => {
@@ -555,8 +581,10 @@ export default function App() {
               </span>
               <span aria-hidden="true">·</span>
               <span>
-                <strong className="font-code text-lg font-semibold text-[var(--ds-ink)]">04</strong>{' '}
-                {isZh ? '大设计谱系' : 'Design Genres'}
+                <strong className="font-code text-lg font-semibold text-[var(--ds-ink)]">
+                  {String(CATEGORIES.length - 1).padStart(2, '0')}
+                </strong>{' '}
+                {isZh ? '个行业门类' : 'Categories'}
               </span>
               <span aria-hidden="true">·</span>
               <button
@@ -585,14 +613,14 @@ export default function App() {
             }}
           />
         ) : (
-        /* Scalable Discovery & View Controls */
-        <section id="archive" className="pt-7">
-          <div className="flex flex-col justify-between gap-4 border-b border-[var(--ds-border)] pb-5 lg:flex-row lg:items-center">
-            {/* Clean Unboxed Typographic Category Tabs */}
+        /* Scalable Two-Tier Discovery & View Controls */
+        <section id="archive" className="pt-6">
+          {/* Tier 1: Dedicated Full-Width Category Tab Rail */}
+          <div className="border-b border-[var(--ds-border)]">
             <div
-              className="flex flex-wrap items-center gap-x-5 gap-y-2"
-              role="group"
-              aria-label={isZh ? '按设计谱系筛选' : 'Filter by genre'}
+              className="-mb-px flex items-center gap-1 overflow-x-auto sm:gap-2"
+              role="tablist"
+              aria-label={isZh ? '按行业分类筛选' : 'Filter by category'}
             >
               {CATEGORIES.map((cat) => {
                 const active = category === cat.id;
@@ -600,47 +628,84 @@ export default function App() {
                   <button
                     key={cat.id}
                     type="button"
+                    role="tab"
+                    aria-selected={active}
                     onClick={() => setCategory(cat.id)}
-                    className={`cursor-pointer border-b-2 pb-1.5 text-xs transition-colors whitespace-nowrap shrink-0 tabular-nums ${
+                    className={`group inline-flex cursor-pointer items-center gap-2 border-b-2 px-3 py-2.5 text-xs transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-[var(--ds-accent)] ${
                       active
-                        ? 'border-[var(--ds-accent)] font-semibold text-[var(--ds-ink)]'
-                        : 'border-transparent font-medium text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]'
+                        ? 'border-[var(--ds-accent)] bg-[var(--ds-surface)]/70 font-semibold text-[var(--ds-ink)]'
+                        : 'border-transparent font-medium text-[var(--ds-ink-muted)] hover:bg-[var(--ds-surface)]/45 hover:text-[var(--ds-ink)]'
                     }`}
                   >
-                    {isZh ? cat.zh : cat.en}{' '}
-                    <span className="font-code text-[11px] text-[var(--ds-ink-subtle)]">
+                    <span>{isZh ? cat.zh : cat.en}</span>
+                    <span
+                      className={`font-code text-[11px] transition-colors ${
+                        active
+                          ? 'text-[var(--ds-accent)]'
+                          : 'text-[var(--ds-ink-subtle)] group-hover:text-[var(--ds-ink-muted)]'
+                      }`}
+                    >
                       {categoryCounts[cat.id]}
                     </span>
                   </button>
                 );
               })}
             </div>
+          </div>
 
-            {/* Right Controls: Search + Thumbnail Mode + View Switcher */}
-            <div className="flex flex-wrap items-center gap-3.5">
-              <label className="relative flex w-full items-center border-b border-[var(--ds-border-strong)] pb-1.5 focus-within:border-[var(--ds-ink)] sm:w-[290px]">
+          {/* Tier 2: Uncrowded Search, Active Count & Display Controls */}
+          <div className="flex flex-col gap-3 border-b border-[var(--ds-border)] py-3.5 md:flex-row md:items-center md:justify-between">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
+              <label className="relative flex w-full items-center rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3 py-1.5 transition-colors focus-within:border-[var(--ds-border-strong)] sm:max-w-[360px]">
                 <Search className="mr-2 h-3.5 w-3.5 shrink-0 text-[var(--ds-ink-subtle)]" />
                 <input
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder={isZh ? '搜索原站网址、参考名或产品…' : 'Search source URL, reference, or product…'}
-                  className="w-full bg-transparent text-xs text-[var(--ds-ink)] outline-none placeholder:text-[var(--ds-ink-subtle)]"
+                  className="w-full min-w-0 bg-transparent text-xs text-[var(--ds-ink)] outline-none placeholder:text-[var(--ds-ink-subtle)]"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery('')}
-                    className="ml-2 cursor-pointer text-[11px] text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]"
+                    aria-label={isZh ? '清除搜索词' : 'Clear search'}
+                    className="ml-2 flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full text-[var(--ds-ink-muted)] hover:bg-[var(--ds-canvas)] hover:text-[var(--ds-ink)]"
                   >
-                    {isZh ? '清除' : 'Clear'}
+                    <X className="h-3 w-3" />
                   </button>
                 )}
               </label>
 
+              <div className="flex items-center gap-2.5 text-xs text-[var(--ds-ink-muted)] tabular-nums whitespace-nowrap">
+                <span>
+                  {category !== 'all' || query.trim() !== ''
+                    ? isZh
+                      ? `匹配 ${filteredSites.length} / ${SITES.length} 项`
+                      : `${filteredSites.length} of ${SITES.length} shown`
+                    : isZh
+                      ? `共 ${SITES.length} 个作品`
+                      : `${SITES.length} works`}
+                </span>
+                {(category !== 'all' || query.trim() !== '') && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCategory('all');
+                      setQuery('');
+                    }}
+                    className="cursor-pointer font-medium text-[var(--ds-accent)] hover:underline underline-offset-4"
+                  >
+                    {isZh ? '重置筛选' : 'Reset'}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            <div className="flex shrink-0 flex-wrap items-center gap-2.5">
               {viewMode === 'gallery' && (
                 <div
-                  className="inline-flex rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] p-0.5 shrink-0"
+                  className="inline-flex rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-canvas)] p-0.5 shrink-0"
                   role="group"
                   aria-label={isZh ? '缩略图模式' : 'Thumbnail mode'}
                 >
@@ -669,7 +734,7 @@ export default function App() {
                 </div>
               )}
 
-              <div className="inline-flex rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] p-0.5 shrink-0">
+              <div className="inline-flex rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-canvas)] p-0.5 shrink-0">
                 <button
                   type="button"
                   onClick={() => setViewMode('gallery')}

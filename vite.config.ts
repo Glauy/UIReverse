@@ -62,6 +62,11 @@ export default defineConfig(() => {
                 fs.mkdirSync(siteDistDir, {recursive: true});
                 fs.copyFileSync(reportSrc, path.join(siteDistDir, 'analysis-report.md'));
               }
+              const tokensSrc = path.join(siteSrcDir, 'tokens.css');
+              if (fs.existsSync(tokensSrc)) {
+                fs.mkdirSync(siteDistDir, {recursive: true});
+                fs.copyFileSync(tokensSrc, path.join(siteDistDir, 'tokens.css'));
+              }
             }
           }
         },

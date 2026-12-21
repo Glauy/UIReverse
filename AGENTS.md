@@ -15,10 +15,11 @@ Whenever the user provides a reference URL, gives a brief product description wi
    - Simultaneously, never collapse authentic regional craft into a generic AI SaaS template (uniform `bg-white rounded-card` grids, redundant nested borders, fake "breathing room" via empty gaps alone, or surface-only color/font swaps).
    - Diagnose and fix spatial comfort across all 5 actual levers: *content density, module size variation, single clear focal point, typographic measure/scale, and container restraint*.
 4. **Zero-Nudge Minimal Input Execution**: When given only a reference URL plus a short product description, autonomously infer authentic target users, Chinese-native IA, realistic data depth, complete interactive states, and desktop + mobile quality without requiring multi-round user nudging.
-5. **Visual-First Divergence & Anti-Agency Product Archetype Rule**:
+5. **Visual-First Divergence, Anti-Agency & Anti-Hardware Archetype Rule**:
    - When the user does not lock a specific product category, NEVER start divergence solely from the reference's literal business industry (e.g., cloning a portfolio/studio site into another `"XX设计所 / 工作室 / 创意工坊"`).
+    - **Avoid Hardware & Science Bias for Future Generations (`后续生成不再偏向硬件与科学`)**: Do NOT default new divergences to consumer electronics, batteries, industrial sensors, or scientific equipment unless explicitly requested by the user (previously created `硬件与科学` entries remain normal, active catalog items without archival/hiding treatment). Prioritize the 6 common, high-reuse commercial categories: **① `ecommerce` (电商与零售)**, **② `photo` (摄影与影像)**, **③ `spatial` (空间与文旅)**, **④ `saas` (SaaS 与 AI)**, **⑤ `service` (教育与服务)**, and **⑥ `editorial` (品牌与出版)**.
    - Apply **70/30 Dual-Axis Synthesis**: first diagnose what **product types** the reference's visual mood, hero tension, and slot anatomy natively serve (**70% Visual-Structural Affordance priority**), then cross-calibrate conversion cadence and trust signals against the reference's functional logic (**30% Domain Calibration**). When reference aesthetics conflict with plain agency copy, **Visual Affordance wins**.
-   - Rotate freely across all legitimate product archetypes (DTC consumer hardware/physical flagship, SaaS/desktop utility, paid media/archive, live events/ticketing pass, directory/marketplace). Same-source siblings (`01 / 02 / 03+`) **must** vary in product archetype—not just swap craft nouns inside an agency skeleton.
+   - Rotate across legitimate non-hardware product archetypes (DTC retail/pantry/apparel storefront, portrait/photography studio & visual lab, SaaS/desktop utility, hospitality/venue booking, education/local services, independent media/publications). Same-source siblings (`01 / 02 / 03+`) **must** vary in product archetype.
 
 ---
 
@@ -26,7 +27,7 @@ Whenever the user provides a reference URL, gives a brief product description wi
 
 - **Hub Application (`src/`)**: React + Vite + Tailwind v4 curation index.
   - Design system tokens & 3 visual themes (`atelier`, `swiss`, `botanical` × Light/Dark) live in `src/styles/tokens.css` and `src/styles/themes/*.css`.
-  - Site catalog index lives in `src/data/sites.json`, mapped to the 4 gallery genres via `CATEGORY_MAP` in `src/App.tsx`.
+  - Site catalog index lives in `src/data/sites.json`, mapped to the 7 common gallery categories (`ecommerce`, `photo`, `spatial`, `saas`, `service`, `editorial`, `hardware`) via `CATEGORY_MAP` in `src/App.tsx`.
 - **Isolated Divergent Sites (`sites/<slug>/`)**: Each recreation is 100% physically isolated with 5 files:
   - `index.html`, `tokens.css`, `styles.css`, `main.js`, and `analysis-report.md` (Chinese report + `Adopt/Adapt/Reject` matrix + 10-Dim review checklist).
   - Vite multi-entry build (`vite.config.ts`) auto-discovers every `sites/<slug>/index.html` and copies `analysis-report.md` + `/src/assets/` into `dist/`.

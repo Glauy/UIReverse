@@ -1,0 +1,40 @@
+/* FOLIA · 刊印 — Editorial Monograph & Chromatic Exhibition Tokens */
+:root {
+  /* Base & Chapter Chromatic Canvas Polarities */
+  --canvas-gallery: #E9E9E6;
+  --canvas-paper: #F6F5F1;
+  --canvas-white: #FFFFFF;
+  --canvas-blush: #F5E0E7;
+  --canvas-glacier: #DCE8F4;
+  --canvas-cream: #F3ECE2;
+  --canvas-curtain: #0A110D;
+
+  /* Ink & Hierarchy */
+  --ink: #111110;
+  --ink-soft: #4A4A46;
+  --ink-muted: #767670;
+  --ink-inverse: #F5F4F0;
+  --ink-inverse-muted: rgba(245, 244, 240, 0.56);
+
+  /* Hairlines & Surfaces */
+  --hairline: rgba(17, 17, 16, 0.14);
+  --hairline-strong: rgba(17, 17, 16, 0.34);
+  --hairline-light: rgba(255, 255, 255, 0.24);
+
+  /* Editorial Accent (Used with extreme restraint) */
+  --accent-seal: #B92B38;
+  --accent-sage: #2E5A47;
+
+  /* Vector Typography Stack */
+  --font-serif: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Motion Curves */
+  --ease-curtain: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Layout Rhythm */
+  --container-max: 1180px;
+  --pad-x: clamp(20px, 4.5vw, 60px);
+}

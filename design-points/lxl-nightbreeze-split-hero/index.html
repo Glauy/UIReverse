@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Design Point · Split-Bleed Darkroom Hero + Seam-Crossing Wordmark</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&family=Space+Grotesk:wght@600;700&family=Yellowtail&display=swap" rel="stylesheet" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { height: 100%; background: #27201D; color: #F9F2C2; font-family: "Inter", "Noto Sans SC", sans-serif; overflow: hidden; }
+      .stage { position: relative; height: 100vh; width: 100vw; display: grid; grid-template-columns: 49% 51%; padding: 16px clamp(20px, 4vw, 52px) 20px 16px; }
+      .photo { position: relative; border-radius: 14px; overflow: hidden; background: #1D1714; }
+      .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 24%; }
+      .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(29,23,20,0.06) 50%, rgba(29,23,20,0.72) 100%); }
+      .right { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 40px clamp(20px, 4vw, 48px) 150px; }
+      .meta { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.14em; color: rgba(249,242,194,0.48); margin-bottom: 20px; }
+      h1 { font-family: "Space Grotesk", "Noto Sans SC", sans-serif; font-size: clamp(2rem, 3.2vw, 3rem); font-weight: 800; line-height: 1.04; letter-spacing: -0.025em; }
+      .script { display: block; font-family: "Yellowtail", cursive; font-weight: 400; font-size: clamp(2.5rem, 4.1vw, 3.8rem); color: #FF4F2A; line-height: 0.92; transform: rotate(-2deg); margin-block: -4px 0; }
+      p.sub { margin-top: 18px; max-width: 290px; font-size: 13px; line-height: 1.7; color: rgba(249,242,194,0.68); }
+      .cta { margin-top: 24px; border: none; cursor: pointer; padding: 12px 22px; border-radius: 10px; background: #FF4F2A; color: #fff; font: 600 13px/1 "Inter", "Noto Sans SC", sans-serif; transition: transform 0.2s ease, background 0.2s ease; }
+      .cta:hover { background: #E6421F; transform: translateY(-2px); }
+      .wordmark { position: absolute; left: 0; right: 0; bottom: clamp(8px, 1.8vw, 22px); z-index: 4; display: flex; align-items: baseline; justify-content: center; padding-inline: clamp(16px, 3vw, 40px); pointer-events: none; user-select: none; }
+      .wordmark svg { width: clamp(110px, 18vw, 260px); margin-right: clamp(-12px, -1vw, -4px); transform: translateY(8%); }
+      .wordmark span { font-family: "Space Grotesk", sans-serif; font-size: clamp(3.6rem, 11vw, 10rem); font-weight: 600; letter-spacing: -0.055em; line-height: 0.84; color: #F9F2C2; white-space: nowrap; }
+      .hint { position: fixed; right: 16px; top: 16px; z-index: 10; font-family: "JetBrains Mono", monospace; font-size: 10px; color: rgba(249,242,194,0.6); }
+      @media (max-width: 768px) {
+        html, body { overflow-y: auto; }
+        .stage { height: auto; min-height: 100vh; grid-template-columns: 1fr; padding: 20px; gap: 20px; }
+        .photo { aspect-ratio: 4 / 5; }
+        .right { padding: 0 0 12px; }
+        .wordmark { position: relative; bottom: auto; padding: 0; }
+        .wordmark svg { width: 68px; }
+        .wordmark span { font-size: clamp(2.4rem, 12vw, 3.8rem); }
+      }
+    </style>
+  </head>
+  <body>
+    <span class="hint" id="modeBadge">SPLIT 49 / 51</span>
+    <section class="stage" id="stage">
+      <div class="photo">
+        <img src="/src/assets/images/nightbreeze_hero_lounge_1797874444573.jpg" alt="暖暗房分屏主图" referrerpolicy="no-referrer" />
+      </div>
+      <div class="right">
+        <p class="meta">SHANGHAI · 148 FUXING RD · 14:00–02:00</p>
+        <h1>
+          真实声场。
+          <span class="script">Live tonight.</span>
+          尽兴微醺。
+        </h1>
+        <p class="sub">12,000+ 张头版爵士与城市流行黑胶，28 席 35mm 丝绒放映室，每晚严格限流 65 人。</p>
+        <button type="button" class="cta" id="flipBtn">切换配色极性 →</button>
+      </div>
+      <div class="wordmark" aria-hidden="true">
+        <svg viewBox="0 0 220 150" fill="none">
+          <path d="M16 130 C32 82, 54 14, 68 18 C78 21, 52 108, 64 114 C78 121, 108 42, 126 48 C142 54, 114 116, 134 118 C158 121, 182 32, 198 16 C206 8, 212 30, 192 80 C178 114, 188 126, 206 116" stroke="#FF4F2A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span id="wmText">nightbreeze</span>
+      </div>
+    </section>
+    <script>
+      let flipped = false;
+      document.getElementById('flipBtn').addEventListener('click', () => {
+        flipped = !flipped;
+        document.body.style.background = flipped ? '#1B2A4A' : '#27201D';
+        document.getElementById('wmText').style.color = flipped ? '#FAF0B4' : '#F9F2C2';
+        document.getElementById('modeBadge').textContent = flipped ? 'MIDNIGHT COBALT' : 'SPLIT 49 / 51';
+      });
+    </script>
+  </body>
+</html>

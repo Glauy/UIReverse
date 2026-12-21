@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Point · CRATEWAY 典藏渡 · HERE→THERE 锯齿清单存根 × 圆形暗钮串联四步卡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-alabaster: #FAF7F2;
+      --bg-sand: #F2EEE8;
+      --bg-card: #FFFFFF;
+      --ink-charcoal: #1E1D1B;
+      --ink-muted: #5C5852;
+      --ink-soft: #8A847C;
+      --accent-ember: #EE682F;
+      --accent-sage: #6E8E6D;
+      --border-hairline: rgba(30, 29, 27, 0.10);
+      --font-serif: "Instrument Serif", "Newsreader", "Noto Serif SC", Georgia, serif;
+      --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg-alabaster);
+      color: var(--ink-charcoal);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .stage {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 52px) clamp(20px, 4vw, 40px);
+    }
+    .hdr {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 14px; margin-bottom: 32px;
+    }
+    .hdr-title {
+      font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 400; margin: 0; letter-spacing: -0.015em;
+    }
+    .hdr-meta { font-size: 13px; color: var(--ink-soft); }
+
+    /* S4: HERE -> THERE Bridge + Tilted Dark Serrated Stub */
+    .bridge-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(290px, 0.75fr);
+      gap: 28px;
+      align-items: center;
+      margin-bottom: 48px;
+    }
+    .bridge-card {
+      background: var(--bg-sand);
+      border: 1px solid var(--border-hairline);
+      border-radius: 26px;
+      padding: clamp(26px, 4vw, 44px);
+    }
+    .bridge-eyebrow {
+      font-size: 12px; font-weight: 600; color: var(--accent-ember);
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px;
+    }
+    .bridge-route {
+      display: flex; align-items: center; gap: 18px;
+      margin-bottom: 18px; flex-wrap: wrap;
+    }
+    .bridge-city {
+      font-family: var(--font-serif); font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 400; line-height: 1;
+    }
+    .bridge-arrow {
+      flex: 1; min-width: 90px; height: 2px; position: relative;
+      background: repeating-linear-gradient(90deg, var(--ink-charcoal) 0 6px, transparent 6px 12px);
+    }
+    .bridge-arrow::after {
+      content: "→"; position: absolute; right: -4px; top: 50%; transform: translateY(-54%);
+      background: var(--bg-sand); padding-left: 6px; font-size: 20px; color: var(--accent-ember);
+    }
+    .bridge-desc {
+      margin: 0; font-size: 15px; line-height: 1.65; color: var(--ink-muted); max-width: 48ch;
+    }
+
+    .dark-stub {
+      position: relative;
+      background: var(--ink-charcoal);
+      color: #FAF7F2;
+      border-radius: 22px 22px 0 0;
+      padding: 26px 26px 34px;
+      transform: rotate(-2.4deg);
+      box-shadow: 0 26px 50px rgba(30, 29, 27, 0.22);
+      transition: transform 0.28s ease;
+    }
+    .dark-stub:hover { transform: rotate(0deg); }
+    .dark-stub::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -10px; height: 10px;
+      background: linear-gradient(135deg, var(--ink-charcoal) 50%, transparent 50%),
+                  linear-gradient(225deg, var(--ink-charcoal) 50%, transparent 50%);
+      background-size: 16px 10px;
+    }
+    .stub-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 14px; margin-bottom: 14px;
+      border-bottom: 1px dashed rgba(250, 247, 242, 0.22);
+    }
+    .stub-head span { font-size: 12px; color: rgba(250, 247, 242, 0.65); }
+    .stub-score {
+      font-family: var(--font-serif); font-size: 22px; color: var(--accent-ember);
+    }
+    .stub-list { display: grid; gap: 10px; }
+    .stub-item {
+      display: flex; align-items: center; gap: 10px; width: 100%;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+      color: #FAF7F2; border-radius: 12px; padding: 10px 12px;
+      cursor: pointer; text-align: left; font-family: var(--font-sans); font-size: 13px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .stub-item.checked {
+      background: rgba(110, 142, 109, 0.24); border-color: rgba(110, 142, 109, 0.65);
+    }
+    .stub-box {
+      width: 18px; height: 18px; border-radius: 5px;
+      border: 1.5px solid rgba(250, 247, 242, 0.45);
+      display: grid; place-items: center; flex-shrink: 0; font-size: 11px;
+    }
+    .stub-item.checked .stub-box {
+      background: var(--accent-sage); border-color: var(--accent-sage); color: #fff;
+    }
+
+    /* S5: 4-Step Cards Connected by Circular Dark '>' Buttons */
+    .steps-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 22px;
+      position: relative;
+    }
+    .step-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 22px;
+      padding: 26px 24px 28px;
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+      cursor: pointer;
+    }
+    .step-card.active {
+      border-color: var(--accent-ember);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px rgba(30, 29, 27, 0.08);
+    }
+    .step-kicker {
+      display: inline-block; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.06em; padding: 4px 10px; border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .step-kicker.ember { background: rgba(238, 104, 47, 0.14); color: #C24815; }
+    .step-kicker.sage { background: rgba(110, 142, 109, 0.16); color: #365235; }
+    .step-kicker.charcoal { background: var(--bg-sand); color: var(--ink-charcoal); }
+    .step-card h3 {
+      font-family: var(--font-serif); font-size: 23px; font-weight: 400;
+      margin: 0 0 10px; line-height: 1.2;
+    }
+    .step-card p {
+      font-size: 14px; line-height: 1.6; color: var(--ink-muted); margin: 0;
+    }
+
+    .step-connector {
+      position: absolute; right: -23px; top: 50%; transform: translateY(-50%);
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--ink-charcoal); color: #FAF7F2;
+      display: grid; place-items: center; font-size: 13px; font-weight: 700;
+      z-index: 3; border: 2px solid var(--bg-alabaster);
+      cursor: pointer; transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .step-connector:hover {
+      background: var(--accent-ember); transform: translateY(-50%) scale(1.14);
+    }
+
+    @media (max-width: 960px) {
+      .bridge-wrap { grid-template-columns: 1fr; }
+      .dark-stub { transform: rotate(0deg); }
+      .steps-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .step-connector { display: none; }
+    }
+    @media (max-width: 560px) {
+      .steps-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <div class="hdr">
+      <h1 class="hdr-title">HERE → THERE 清关桥接存根 × 四步实体连接卡</h1>
+      <span class="hdr-meta">CRATEWAY 典藏渡 · Design Point 02 · 点击勾选检查单或点击圆钮步进</span>
+    </div>
+
+    <section class="bridge-wrap" aria-label="起运与目的口岸桥接">
+      <div class="bridge-card">
+        <div class="bridge-eyebrow">Customs &amp; Climate Bridge · 无扣箱起运核验</div>
+        <div class="bridge-route">
+          <span class="bridge-city">起运工坊 · SHANGHAI</span>
+          <span class="bridge-arrow" aria-hidden="true"></span>
+          <span class="bridge-city">展馆口岸 · BASEL</span>
+        </div>
+        <p class="bridge-desc">
+          将抽象跨国手续具象为左方暖沙路径桥接卡与右侧 <strong>-2.4° 微倾暗黑锯齿检查存根</strong>，随装箱进度实时点亮 ISPM-15 热处理木印与 ATA 单证复核率。
+        </p>
+      </div>
+
+      <aside class="dark-stub" aria-label="起运检查存根">
+        <div class="stub-head">
+          <span>PRE-FLIGHT CRATE STUB #CW-04</span>
+          <strong class="stub-score" id="stubScore">3/4 就绪</strong>
+        </div>
+        <div class="stub-list" id="stubList">
+          <button type="button" class="stub-item checked" data-item>
+            <span class="stub-box">✓</span>
+            <span>ISPM-15 热处理熏蒸木章已压印</span>
+          </button>
+          <button type="button" class="stub-item checked" data-item>
+            <span class="stub-box">✓</span>
+            <span>双向 48%RH 硅胶缓冲层已校准</span>
+          </button>
+          <button type="button" class="stub-item checked" data-item>
+            <span class="stub-box">✓</span>
+            <span>CITES 历史玫瑰木产地证明双签</span>
+          </button>
+          <button type="button" class="stub-item" data-item>
+            <span class="stub-box"></span>
+            <span>停机坪手检免 X 光特批函传真机场</span>
+          </button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="steps-row" id="stepsRow" aria-label="四步护运流程">
+      <article class="step-card active" data-step="0">
+        <span class="step-kicker ember">Step-01</span>
+        <h3>工坊测绘与 3D 凹模开箱</h3>
+        <p>光学扫描器物重心与脆弱釉面，72 小时内定制零晃动气垫防磁航空箱。</p>
+        <button type="button" class="step-connector" data-next="1" aria-label="查看第二步">&gt;</button>
+      </article>
+      <article class="step-card" data-step="1">
+        <span class="step-kicker sage">Step-02</span>
+        <h3>预审 ATA 与 CITES 单证册</h3>
+        <p>专职关务核查序列号、木料年限及借展协议，出发前消除 98% 退关隐患。</p>
+        <button type="button" class="step-connector" data-next="2" aria-label="查看第三步">&gt;</button>
+      </article>
+      <article class="step-card" data-step="2">
+        <span class="step-kicker charcoal">Step-03</span>
+        <h3>停机坪直交与免 X 光手检</h3>
+        <p>地勤协调官陪同木箱免走常规行李履带，直接签收化学擦拭手检放行。</p>
+        <button type="button" class="step-connector" data-next="3" aria-label="查看第四步">&gt;</button>
+      </article>
+      <article class="step-card" data-step="3">
+        <span class="step-kicker sage">Step-04</span>
+        <h3>展厅拆封恒温回传核销</h3>
+        <p>抵达布展台后 24 小时静置平衡温湿度，展毕自动办理免税复出境闭环。</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    const stubItems = document.querySelectorAll('[data-item]');
+    const stubScore = document.getElementById('stubScore');
+    function updateStub() {
+      const checked = document.querySelectorAll('[data-item].checked').length;
+      stubScore.textContent = `${checked}/4 就绪`;
+    }
+    stubItems.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('checked');
+        const box = btn.querySelector('.stub-box');
+        box.textContent = btn.classList.contains('checked') ? '✓' : '';
+        updateStub();
+      });
+    });
+
+    const cards = document.querySelectorAll('.step-card');
+    function activateStep(idx) {
+      cards.forEach((c, i) => c.classList.toggle('active', i === idx));
+    }
+    cards.forEach((card, i) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('.step-connector')) return;
+        activateStep(i);
+      });
+    });
+    document.querySelectorAll('.step-connector').forEach((conn) => {
+      conn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        activateStep(Number(conn.dataset.next));
+      });
+    });
+  </script>
+</body>
+</html>
