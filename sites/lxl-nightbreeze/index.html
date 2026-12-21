@@ -24,23 +24,25 @@
         <span>nightbreeze</span>
       </a>
 
-      <nav class="nav-desktop" aria-label="主导航">
-        <a href="#experiences" data-i18n="nav_exp">夜场体验</a>
-        <a href="#origin" data-i18n="nav_origin">关于晚风</a>
-        <a href="#spotlight" data-i18n="nav_program">本周放映</a>
-        <a href="#pillars" data-i18n="nav_rules">空间公约</a>
-        <a href="#club" data-i18n="nav_club">黑胶会员</a>
-      </nav>
+      <div class="header-right">
+        <nav class="nav-desktop" aria-label="主导航">
+          <a href="#experiences" data-i18n="nav_exp">夜场体验</a>
+          <a href="#origin" data-i18n="nav_origin">关于晚风</a>
+          <a href="#spotlight" data-i18n="nav_program">本周放映</a>
+          <a href="#pillars" data-i18n="nav_rules">空间公约</a>
+          <a href="#club" data-i18n="nav_club">黑胶会员</a>
+        </nav>
 
-      <div class="nav-actions">
-        <button type="button" class="lang-toggle" id="langToggle" aria-label="切换语言">EN</button>
-        <button type="button" class="nav-cta-mini" data-open-drawer="booking" data-i18n="nav_book">预约今晚</button>
-        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="打开菜单" aria-expanded="false">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <line x1="4" y1="8" x2="20" y2="8"></line>
-            <line x1="4" y1="16" x2="20" y2="16"></line>
-          </svg>
-        </button>
+        <div class="nav-actions">
+          <button type="button" class="lang-toggle" id="langToggle" aria-label="切换语言">EN</button>
+          <button type="button" class="nav-cta-mini" data-open-drawer="booking" data-i18n="nav_book">预约今晚</button>
+          <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="打开菜单" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <line x1="4" y1="8" x2="20" y2="8"></line>
+              <line x1="4" y1="16" x2="20" y2="16"></line>
+            </svg>
+          </button>
+        </div>
       </div>
     </header>
 
@@ -470,16 +472,100 @@
         />
       </svg>
 
-      <button type="button" class="footer-reel-thumb" id="openPreviewBtn" aria-label="预览晚风实景与声场">
-        <img
-          src="/src/assets/images/nightbreeze_reel_turntable_1797874444957.jpg"
-          alt="晚风留声放映与黑胶声场预览"
-          referrerpolicy="no-referrer"
-        />
-        <span class="footer-play-btn" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-        </span>
-      </button>
+      <div class="footer-reel-stage">
+        <div
+          class="footer-reel-deck"
+          id="footerReelDeck"
+          tabindex="0"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="晚风实景视频卡片堆栈，可左右拖拽切换"
+        >
+          <div class="footer-reel-card" data-reel-index="0">
+            <img
+              src="/src/assets/images/nightbreeze_reel_turntable_1797874444957.jpg"
+              alt="黄铜唱臂与黑胶声场"
+              draggable="false"
+              referrerpolicy="no-referrer"
+            />
+            <div class="footer-reel-card-shade"></div>
+            <div class="footer-reel-card-meta">
+              <span class="footer-reel-tag">01 / 1F VINYL · 01:42</span>
+              <strong class="footer-reel-title">黄铜唱臂与黑胶声场</strong>
+            </div>
+            <button type="button" class="footer-play-btn" data-reel-play="0" aria-label="预览黄铜唱臂与黑胶声场">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
+          </div>
+
+          <div class="footer-reel-card" data-reel-index="1">
+            <img
+              src="/src/assets/images/nightbreeze_spotlight_jazz_1797874444582.jpg"
+              alt="周五蓝调无扩声三重奏"
+              draggable="false"
+              referrerpolicy="no-referrer"
+            />
+            <div class="footer-reel-card-shade"></div>
+            <div class="footer-reel-card-meta">
+              <span class="footer-reel-tag">02 / B1 LIVE · 02:18</span>
+              <strong class="footer-reel-title">周五蓝调无扩声三重奏</strong>
+            </div>
+            <button type="button" class="footer-play-btn" data-reel-play="1" aria-label="预览周五蓝调无扩声三重奏">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
+          </div>
+
+          <div class="footer-reel-card" data-reel-index="2">
+            <img
+              src="/src/assets/images/nightbreeze_card_screening_1797874445700.jpg"
+              alt="28 席 35mm 私享放映室"
+              draggable="false"
+              referrerpolicy="no-referrer"
+            />
+            <div class="footer-reel-card-shade"></div>
+            <div class="footer-reel-card-meta">
+              <span class="footer-reel-tag">03 / 2F CINEMA · 01:55</span>
+              <strong class="footer-reel-title">28 席 35mm 私享放映室</strong>
+            </div>
+            <button type="button" class="footer-play-btn" data-reel-play="2" aria-label="预览28 席 35mm 私享放映室">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
+          </div>
+
+          <div class="footer-reel-card" data-reel-index="3">
+            <img
+              src="/src/assets/images/nightbreeze_card_cocktail_1797874444576.jpg"
+              alt="按唱片调制的特调酒单"
+              draggable="false"
+              referrerpolicy="no-referrer"
+            />
+            <div class="footer-reel-card-shade"></div>
+            <div class="footer-reel-card-meta">
+              <span class="footer-reel-tag">04 / 1F BAR · 00:58</span>
+              <strong class="footer-reel-title">按唱片调制的特调酒单</strong>
+            </div>
+            <button type="button" class="footer-play-btn" data-reel-play="3" aria-label="预览按唱片调制的特调酒单">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="footer-reel-controls">
+          <button type="button" class="reel-nav-btn" id="reelPrevBtn" aria-label="上一张视频卡片">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <div class="reel-dots" id="footerReelDots" role="tablist" aria-label="选择实景视频卡片">
+            <button type="button" class="reel-dot is-active" data-reel-dot="0" aria-label="第 1 段"></button>
+            <button type="button" class="reel-dot" data-reel-dot="1" aria-label="第 2 段"></button>
+            <button type="button" class="reel-dot" data-reel-dot="2" aria-label="第 3 段"></button>
+            <button type="button" class="reel-dot" data-reel-dot="3" aria-label="第 4 段"></button>
+          </div>
+          <button type="button" class="reel-nav-btn" id="reelNextBtn" aria-label="下一张视频卡片">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <p class="footer-reel-hint" data-i18n="reel_hint">左右拖动切换 · 点击卡片放大预览</p>
+      </div>
 
       <h2 class="footer-headline">
         <span data-i18n="foot_l1">这周末想听什么？</span><br />
@@ -604,14 +690,15 @@
     <div class="preview-modal" id="previewModal" aria-hidden="true" aria-label="晚风实景与声场预览">
       <div class="preview-dialog">
         <img
-          src="/src/assets/images/nightbreeze_spotlight_jazz_1797874444582.jpg"
+          id="previewModalImg"
+          src="/src/assets/images/nightbreeze_reel_turntable_1797874444957.jpg"
           alt="晚风留声现场演奏实景"
           referrerpolicy="no-referrer"
         />
         <div class="preview-dialog-bar">
           <div>
-            <strong style="display: block; font-size: 14px;">晚风留声 · 声场实景与氛围试听</strong>
-            <p>开启右上角或第二屏「环境黑胶」即可聆听暖色黑胶底噪与电钢琴循环。</p>
+            <strong id="previewModalTitle" style="display: block; font-size: 14px;">晚风留声 · 黄铜唱臂与黑胶声场</strong>
+            <p id="previewModalDesc">开启右上角或第二屏「环境黑胶」即可聆听暖色黑胶底噪与电钢琴循环。</p>
           </div>
           <button type="button" class="icon-close-btn" id="closePreviewBtn" aria-label="关闭预览">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>

@@ -43,8 +43,15 @@
   const receiptDetails = document.getElementById('receiptDetails');
   const resetDrawerBtn = document.getElementById('resetDrawerBtn');
 
-  const openPreviewBtn = document.getElementById('openPreviewBtn');
+  const footerReelDeck = document.getElementById('footerReelDeck');
+  const footerReelCards = Array.from(document.querySelectorAll('.footer-reel-card'));
+  const footerReelDots = Array.from(document.querySelectorAll('.reel-dot'));
+  const reelPrevBtn = document.getElementById('reelPrevBtn');
+  const reelNextBtn = document.getElementById('reelNextBtn');
   const previewModal = document.getElementById('previewModal');
+  const previewModalImg = document.getElementById('previewModalImg');
+  const previewModalTitle = document.getElementById('previewModalTitle');
+  const previewModalDesc = document.getElementById('previewModalDesc');
   const closePreviewBtn = document.getElementById('closePreviewBtn');
 
   let currentLang = 'zh';
@@ -171,8 +178,48 @@
       foot_script: 'last call',
       foot_l3: '.',
       foot_cta: 'Reserve Now',
+      reel_hint: 'Drag to flip · Click card to preview',
     },
   };
+
+  const FOOTER_REELS = [
+    {
+      img: '/src/assets/images/nightbreeze_reel_turntable_1797874444957.jpg',
+      zhTag: '01 / 1F VINYL · 01:42',
+      zhTitle: '黄铜唱臂与黑胶声场',
+      zhDesc: '12,000+ 张头版实体唱片，电子管后级与号角音箱直推。开启「环境黑胶」可同步试听。',
+      enTag: '01 / 1F VINYL · 01:42',
+      enTitle: 'Brass Tonearm & Analog Stage',
+      enDesc: '12,000+ first-press LPs driven by tube amps and horn speakers. Toggle Ambient Vinyl for live warmth.',
+    },
+    {
+      img: '/src/assets/images/nightbreeze_spotlight_jazz_1797874444582.jpg',
+      zhTag: '02 / B1 LIVE · 02:18',
+      zhTitle: '周五蓝调无扩声三重奏',
+      zhDesc: '周五至周日 B1 原声现场厅，混响控制在 0.45s，零距离听见指尖拨弦与呼吸。',
+      enTag: '02 / B1 LIVE · 02:18',
+      enTitle: 'Friday Unamplified Jazz Trio',
+      enDesc: 'Intimate acoustic sessions Fri–Sun in our B1 room tuned to 0.45s decay.',
+    },
+    {
+      img: '/src/assets/images/nightbreeze_card_screening_1797874445700.jpg',
+      zhTag: '03 / 2F CINEMA · 01:55',
+      zhTitle: '28 席 35mm 私享放映室',
+      zhDesc: '弧形丝绒阶梯座，每晚 20:30 独立修复电影放映，周末附导演映后对谈。',
+      enTag: '03 / 2F CINEMA · 01:55',
+      enTitle: '28-Seat 35mm Velvet Cinema',
+      enDesc: 'Tiered velvet seating screening restored indie prints nightly at 20:30 with guest Q&As.',
+    },
+    {
+      img: '/src/assets/images/nightbreeze_card_cocktail_1797874444576.jpg',
+      zhTag: '04 / 1F BAR · 00:58',
+      zhTitle: '按唱片调制的特调酒单',
+      zhDesc: '随当晚播放调性与季节柑橘、焙茶、泥煤威士忌打造的 12 款限定风味。',
+      enTag: '04 / 1F BAR · 00:58',
+      enTitle: 'Record-Paired Cocktails',
+      enDesc: 'Twelve signature pours tuned to tonight’s vinyl mood with seasonal citrus and peated whisky.',
+    },
+  ];
 
   const zhOriginals = new Map();
   document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -197,11 +244,12 @@
     // Header scrolled state & light/dark polarity tracking
     if (header) {
       header.classList.toggle('is-scrolled', scrollY > 40);
+      const probeY = Math.max(24, Math.round((header.offsetHeight || 64) * 0.5));
       let activeTheme = 'dark';
       for (let i = themeBands.length - 1; i >= 0; i--) {
         const band = themeBands[i];
         const rect = band.getBoundingClientRect();
-        if (rect.top <= 36 && rect.bottom > 36) {
+        if (rect.top <= probeY && rect.bottom > probeY) {
           activeTheme = band.dataset.headerTheme || 'dark';
           break;
         }
@@ -375,7 +423,56 @@
   }
 
   if (spotlightNextBtn) {
-    spotlightNextBtn.addEventListener('click', () => renderSpotlight(currentSlide + 1));
+    let spotDrag = null;
+    let spotJustDragged = false;
+
+    spotlightNextBtn.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      spotDrag = {
+        id: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        dx: 0,
+        moved: 0,
+      };
+      spotlightNextBtn.classList.add('is-dragging');
+      spotlightNextBtn.setPointerCapture(e.pointerId);
+    });
+
+    spotlightNextBtn.addEventListener('pointermove', (e) => {
+      if (!spotDrag || e.pointerId !== spotDrag.id) return;
+      spotDrag.dx = e.clientX - spotDrag.startX;
+      spotDrag.moved = Math.max(spotDrag.moved, Math.hypot(spotDrag.dx, e.clientY - spotDrag.startY));
+      const clampedX = Math.max(-46, Math.min(46, spotDrag.dx * 0.55));
+      const rot = clampedX * 0.036;
+      spotlightNextBtn.style.transform = `translate3d(${clampedX.toFixed(1)}px, 0, 0) rotate(${rot.toFixed(2)}deg)`;
+    });
+
+    const endSpotDrag = (e) => {
+      if (!spotDrag || e.pointerId !== spotDrag.id) return;
+      const {dx, moved} = spotDrag;
+      spotDrag = null;
+      spotlightNextBtn.classList.remove('is-dragging');
+      spotlightNextBtn.style.transform = '';
+      if (moved >= 7) {
+        spotJustDragged = true;
+        if (dx < -38) renderSpotlight(currentSlide + 1);
+        else if (dx > 38) renderSpotlight(currentSlide - 1);
+        window.setTimeout(() => {
+          spotJustDragged = false;
+        }, 60);
+      }
+    };
+
+    spotlightNextBtn.addEventListener('pointerup', endSpotDrag);
+    spotlightNextBtn.addEventListener('pointercancel', endSpotDrag);
+    spotlightNextBtn.addEventListener('click', (e) => {
+      if (spotJustDragged) {
+        e.preventDefault();
+        return;
+      }
+      renderSpotlight(currentSlide + 1);
+    });
   }
   spotlightDots.forEach((dot) => {
     dot.addEventListener('click', () => renderSpotlight(Number(dot.dataset.slide || 0)));
@@ -433,6 +530,7 @@
       });
 
       renderSpotlight(currentSlide);
+      syncFooterReelLanguage();
       const activeSeal = sealBtns.findIndex((b) => b.classList.contains('is-active'));
       renderQuote(activeSeal >= 0 ? activeSeal : 1);
       if (isPlaying && soundLabel) {
@@ -550,15 +648,285 @@
     if (ticketReceipt) ticketReceipt.hidden = false;
   });
 
-  /* ---------- 8. Preview Modal & Mobile Nav ---------- */
+  /* ---------- 8. Draggable Footer Reel Card Stack & Preview Modal ---------- */
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SLOT_POSES = [
+    {x: 0, y: 0, s: 1, r: 0, o: 1, f: 1, z: 40},
+    {x: 20, y: 7, s: 0.942, r: 3.8, o: 0.92, f: 0.86, z: 30},
+    {x: -18, y: 13, s: 0.892, r: -3.4, o: 0.78, f: 0.72, z: 20},
+    {x: 9, y: 18, s: 0.844, r: 1.8, o: 0.56, f: 0.58, z: 10},
+  ];
+  let reelOrder = footerReelCards.map((_, i) => i);
+  let reelAnimating = false;
+  let reelDrag = null;
+
+  function applyPose(card, pose) {
+    card.style.zIndex = String(pose.z);
+    card.style.opacity = pose.o.toFixed(3);
+    card.style.filter = `brightness(${pose.f.toFixed(3)})`;
+    card.style.transform = `translate3d(${pose.x.toFixed(1)}px, ${pose.y.toFixed(1)}px, 0) scale(${pose.s.toFixed(4)}) rotate(${pose.r.toFixed(2)}deg)`;
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function syncFooterReelLanguage() {
+    footerReelCards.forEach((card, idx) => {
+      const data = FOOTER_REELS[idx];
+      if (!data) return;
+      const tagEl = card.querySelector('.footer-reel-tag');
+      const titleEl = card.querySelector('.footer-reel-title');
+      if (tagEl) tagEl.textContent = currentLang === 'zh' ? data.zhTag : data.enTag;
+      if (titleEl) titleEl.textContent = currentLang === 'zh' ? data.zhTitle : data.enTitle;
+    });
+  }
+
+  function renderReelStack(stateClass = '') {
+    const activeIdx = reelOrder[0] ?? 0;
+    reelOrder.forEach((cardIdx, slot) => {
+      const card = footerReelCards[cardIdx];
+      if (!card) return;
+      card.classList.remove('is-dragging', 'is-settling', 'is-flinging');
+      if (stateClass) card.classList.add(stateClass);
+      const pose = SLOT_POSES[Math.min(slot, SLOT_POSES.length - 1)];
+      applyPose(card, pose);
+      card.setAttribute('aria-hidden', slot === 0 ? 'false' : 'true');
+      const playBtn = card.querySelector('.footer-play-btn');
+      if (playBtn) playBtn.tabIndex = slot === 0 ? 0 : -1;
+    });
+    footerReelDots.forEach((dot, idx) => {
+      const active = idx === activeIdx;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-selected', String(active));
+    });
+  }
+
+  function openPreviewFor(idx) {
+    const item = FOOTER_REELS[idx] || FOOTER_REELS[0];
+    if (!item || !previewModal) return;
+    if (previewModalImg) {
+      previewModalImg.src = item.img;
+      previewModalImg.alt = currentLang === 'zh' ? item.zhTitle : item.enTitle;
+    }
+    if (previewModalTitle) {
+      previewModalTitle.textContent = currentLang === 'zh' ? `晚风留声 · ${item.zhTitle}` : `NIGHTBREEZE · ${item.enTitle}`;
+    }
+    if (previewModalDesc) {
+      previewModalDesc.textContent = currentLang === 'zh' ? item.zhDesc : item.enDesc;
+    }
+    previewModal.classList.add('is-open');
+    previewModal.setAttribute('aria-hidden', 'false');
+  }
+
   function closePreview() {
     previewModal?.classList.remove('is-open');
     previewModal?.setAttribute('aria-hidden', 'true');
   }
-  openPreviewBtn?.addEventListener('click', () => {
-    previewModal?.classList.add('is-open');
-    previewModal?.setAttribute('aria-hidden', 'false');
-  });
+
+  function advanceReelNext(dir = 1) {
+    if (reelAnimating || footerReelCards.length < 2) return;
+    const frontCard = footerReelCards[reelOrder[0]];
+    if (prefersReducedMotion || !frontCard) {
+      reelOrder.push(reelOrder.shift());
+      renderReelStack();
+      return;
+    }
+
+    reelAnimating = true;
+    const flingX = dir * Math.max(300, Math.min(440, window.innerWidth * 0.65));
+    const flingRot = dir * 16;
+
+    // Fling front card outward while background cards rise smoothly forward
+    frontCard.classList.remove('is-dragging', 'is-settling');
+    frontCard.classList.add('is-flinging');
+    frontCard.style.zIndex = '50';
+    frontCard.style.opacity = '0';
+    frontCard.style.transform = `translate3d(${flingX}px, 24px, 0) scale(0.95) rotate(${flingRot}deg)`;
+
+    for (let slot = 1; slot < reelOrder.length; slot++) {
+      const card = footerReelCards[reelOrder[slot]];
+      const target = SLOT_POSES[Math.max(0, slot - 1)];
+      card.classList.remove('is-dragging', 'is-flinging');
+      card.classList.add('is-settling');
+      applyPose(card, target);
+    }
+
+    const nextActiveIdx = reelOrder[1];
+    footerReelDots.forEach((dot, idx) => {
+      const active = idx === nextActiveIdx;
+      dot.classList.toggle('is-active', active);
+      dot.setAttribute('aria-selected', String(active));
+    });
+
+    window.setTimeout(() => {
+      reelOrder.push(reelOrder.shift());
+      // Silently place recycled card behind the stack with zero jump
+      frontCard.classList.remove('is-flinging', 'is-settling');
+      frontCard.style.transition = 'none';
+      const backPose = SLOT_POSES[SLOT_POSES.length - 1];
+      applyPose(frontCard, {...backPose, y: backPose.y + 8, s: backPose.s * 0.96, o: 0});
+      void frontCard.offsetHeight;
+      frontCard.style.transition = '';
+      renderReelStack();
+      reelAnimating = false;
+    }, 310);
+  }
+
+  function stepReelPrev() {
+    if (reelAnimating || footerReelCards.length < 2) return;
+    if (prefersReducedMotion) {
+      reelOrder.unshift(reelOrder.pop());
+      renderReelStack();
+      return;
+    }
+
+    reelAnimating = true;
+    const incomingIdx = reelOrder.pop();
+    reelOrder.unshift(incomingIdx);
+    const incomingCard = footerReelCards[incomingIdx];
+
+    // Stage incoming card slightly off left before springing smoothly onto front
+    incomingCard.classList.remove('is-dragging', 'is-settling', 'is-flinging');
+    incomingCard.style.transition = 'none';
+    incomingCard.style.zIndex = '50';
+    incomingCard.style.opacity = '0';
+    incomingCard.style.transform = 'translate3d(-240px, 16px, 0) scale(0.94) rotate(-11deg)';
+    void incomingCard.offsetHeight;
+    incomingCard.style.transition = '';
+
+    renderReelStack('is-settling');
+    window.setTimeout(() => {
+      reelAnimating = false;
+    }, 380);
+  }
+
+  function jumpToReel(targetIdx) {
+    if (reelAnimating || targetIdx === reelOrder[0]) return;
+    const pos = reelOrder.indexOf(targetIdx);
+    if (pos <= 0) return;
+    reelOrder = reelOrder.slice(pos).concat(reelOrder.slice(0, pos));
+    renderReelStack('is-settling');
+  }
+
+  if (footerReelDeck && footerReelCards.length > 0) {
+    renderReelStack();
+
+    footerReelDeck.addEventListener('pointerdown', (e) => {
+      if (reelAnimating) return;
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      if (e.target.closest('.footer-play-btn')) return;
+
+      const frontCard = footerReelCards[reelOrder[0]];
+      if (!frontCard) return;
+
+      reelDrag = {
+        id: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        lastX: e.clientX,
+        lastT: performance.now(),
+        dx: 0,
+        dy: 0,
+        vx: 0,
+        moved: 0,
+      };
+      footerReelDeck.classList.add('is-dragging');
+      footerReelCards.forEach((c) => c.classList.add('is-dragging'));
+      footerReelDeck.setPointerCapture(e.pointerId);
+    });
+
+    footerReelDeck.addEventListener('pointermove', (e) => {
+      if (!reelDrag || e.pointerId !== reelDrag.id) return;
+      const now = performance.now();
+      const dt = Math.max(1, now - reelDrag.lastT);
+      const rawDx = e.clientX - reelDrag.startX;
+      const rawDy = e.clientY - reelDrag.startY;
+      reelDrag.vx = (e.clientX - reelDrag.lastX) / dt;
+      reelDrag.lastX = e.clientX;
+      reelDrag.lastT = now;
+      reelDrag.dx = rawDx;
+      reelDrag.dy = rawDy;
+      reelDrag.moved = Math.max(reelDrag.moved, Math.hypot(rawDx, rawDy));
+
+      const frontCard = footerReelCards[reelOrder[0]];
+      if (frontCard) {
+        const tilt = Math.max(-16, Math.min(16, rawDx * 0.048));
+        const dampedY = Math.max(-36, Math.min(36, rawDy * 0.22));
+        frontCard.style.transform = `translate3d(${rawDx.toFixed(1)}px, ${dampedY.toFixed(1)}px, 0) scale(1.015) rotate(${tilt.toFixed(2)}deg)`;
+        frontCard.style.opacity = '1';
+      }
+
+      // Real-time background card promotion while peeling front card
+      const p = Math.min(1, Math.abs(rawDx) / 145);
+      for (let slot = 1; slot < reelOrder.length; slot++) {
+        const card = footerReelCards[reelOrder[slot]];
+        const cur = SLOT_POSES[Math.min(slot, SLOT_POSES.length - 1)];
+        const nxt = SLOT_POSES[Math.max(0, slot - 1)];
+        applyPose(card, {
+          x: lerp(cur.x, nxt.x, p),
+          y: lerp(cur.y, nxt.y, p),
+          s: lerp(cur.s, nxt.s, p),
+          r: lerp(cur.r, nxt.r, p),
+          o: lerp(cur.o, nxt.o, p),
+          f: lerp(cur.f, nxt.f, p),
+          z: cur.z,
+        });
+      }
+    });
+
+    const releaseReelDrag = (e) => {
+      if (!reelDrag || e.pointerId !== reelDrag.id) return;
+      const {dx, vx, moved} = reelDrag;
+      reelDrag = null;
+      footerReelDeck.classList.remove('is-dragging');
+      footerReelCards.forEach((c) => c.classList.remove('is-dragging'));
+
+      if (moved < 7) {
+        renderReelStack('is-settling');
+        openPreviewFor(reelOrder[0]);
+        return;
+      }
+
+      if (Math.abs(dx) > 64 || Math.abs(vx) > 0.36) {
+        const dir = Math.abs(vx) > 0.36 ? (vx >= 0 ? 1 : -1) : (dx >= 0 ? 1 : -1);
+        advanceReelNext(dir);
+      } else {
+        renderReelStack('is-settling');
+      }
+    };
+
+    footerReelDeck.addEventListener('pointerup', releaseReelDrag);
+    footerReelDeck.addEventListener('pointercancel', releaseReelDrag);
+
+    footerReelDeck.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        advanceReelNext(-1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepReelPrev();
+      } else if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openPreviewFor(reelOrder[0]);
+      }
+    });
+
+    footerReelCards.forEach((card) => {
+      const btn = card.querySelector('.footer-play-btn');
+      btn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openPreviewFor(reelOrder[0]);
+      });
+    });
+
+    reelPrevBtn?.addEventListener('click', stepReelPrev);
+    reelNextBtn?.addEventListener('click', () => advanceReelNext(-1));
+    footerReelDots.forEach((dot) => {
+      dot.addEventListener('click', () => jumpToReel(Number(dot.dataset.reelDot || 0)));
+    });
+  }
+
   closePreviewBtn?.addEventListener('click', closePreview);
   previewModal?.addEventListener('click', (e) => {
     if (e.target === previewModal) closePreview();
