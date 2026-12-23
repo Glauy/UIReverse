@@ -52,6 +52,8 @@ export interface DesignPointEntry {
   promptEn?: string;
   demoPath: string;
   analyzedAt: string;
+  featured?: boolean;
+  featuredOrder?: number;
 }
 
 export const DESIGN_POINT_ROLES = DESIGN_POINT_DIMENSION_TABS;

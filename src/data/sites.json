@@ -2244,7 +2244,10 @@
       "Three tilted +/-1.2deg continuous typography ribbons & dual-image hover shelf sliders",
       "Apricot-framed miniature interactive UI inspection cards inside How It Works",
       "Deep lacquer CTA card with scroll-reactive -10deg 2x2 photo grid & live shopping bag"
-    ]
+    ],
+    "featured": true,
+    "featuredSlot": "showcase",
+    "featuredOrder": 6
   },
   {
     "slug": "crevo-qiongtong",
@@ -2673,7 +2676,10 @@
       "Breathing multi-corner aura 1+3 Bento embedding a live 3-layer QMK keymap & app focus switcher",
       "Vignette engineer portrait + scroll-lit word manifesto + glowing VS badge + horizontal Z-stack 3D step fan",
       "4-bar story-scrubber testimonials + hardware switch pricing + mobile-safe beveled glass Dock"
-    ]
+    ],
+    "featured": true,
+    "featuredSlot": "showcase",
+    "featuredOrder": 5
   },
   {
     "slug": "moremud-mudline",
@@ -2946,7 +2952,10 @@
       "HERE→THERE transit bridge, -2.4deg tilted serrated stub & circular arrow-linked 4 steps",
       "5-tab port customs directory cards & detail modal with ATA/CITES turnaround rates",
       "True latitude/longitude continental landmass 3D dotted globe canvas with drag inertia"
-    ]
+    ],
+    "featured": true,
+    "featuredSlot": "showcase",
+    "featuredOrder": 4
   },
   {
     "slug": "teepin-voltframe",
@@ -2985,7 +2994,10 @@
       "Interactive 4-tier isometric hardware pyramid synced with dot-grid blueprint readout",
       "Scrubbable 0.0→1.0 ownership spectrum ruler with cyan-hatched band & floating DETAIL A pin",
       "1+3 asymmetric hardware layout pairing CAN-FD terminal KPIs with spec modal matrix"
-    ]
+    ],
+    "featured": true,
+    "featuredSlot": "hero",
+    "featuredOrder": 4
   },
   {
     "slug": "teepin-xianying",
@@ -3024,7 +3036,10 @@
       "Interactive 4-tier isometric darkroom workflow stack synced with dot-grid spec readout",
       "Scrubbable 0.0→1.0 retouch authenticity ruler with cyan hatch band & DETAIL A pin",
       "1+3 transparent portrait session matrix pairing live darkroom proof card with booking modal"
-    ]
+    ],
+    "featured": true,
+    "featuredSlot": "showcase",
+    "featuredOrder": 1
   },
   {
     "slug": "teepin-portapu",
@@ -3063,7 +3078,10 @@
       "Always-visible 2×2 rounded architecture promises + 4-tier interactive isometric SaaS stack",
       "Scrubbable 0.0→1.0 fee & lock-in spectrum ruler synced with sliding DETAIL A callout",
       "Live ¥0.00 commission settlement ledger + 1+3 add-on index & GMV savings modal"
-    ]
+    ],
+    "featured": true,
+    "featuredSlot": "showcase",
+    "featuredOrder": 3
   },
   {
     "slug": "cult-folia",
@@ -3102,7 +3120,10 @@
       "Native scroll-driven blush/glacier/cream canvas morphing exhibition + rotated -90° counters",
       "Borderless hanging margin edition metrics (gracefully stacked as 3-col strip on mobile)",
       "Staggered filterable back-issue archive + hairline subscription ledger & live bag drawer"
-    ]
+    ],
+    "featured": true,
+    "featuredSlot": "hero",
+    "featuredOrder": 2
   },
   {
     "slug": "heron-banchi",
@@ -3141,7 +3162,10 @@
       "Interactive shirt-pattern SVG red-pen audit (live seam shift on approval)",
       "Dark charcoal 3-step workflow band + filterable fabric GSM archive",
       "Architectural title-block cutting order CTA synced to live bag drawer"
-    ]
+    ],
+    "featured": true,
+    "featuredSlot": "showcase",
+    "featuredOrder": 2
   },
   {
     "slug": "heron-gongdu",
@@ -3180,7 +3204,10 @@
       "Dark charcoal 4-stage escrow acceptance tab matrix (30/30/30/10 milestone checklists)",
       "Asymmetric editorial craft archive annotated with physical mm/MPa tolerances",
       "Interactive area-slider fixed-price budget ledger synced to title-block booking & drawer"
-    ]
+    ],
+    "featured": true,
+    "featuredSlot": "hero",
+    "featuredOrder": 3
   },
   {
     "slug": "lxl-nightbreeze",
@@ -3219,6 +3246,9 @@
       "Scroll-expanding reel curtain paired with a real Web Audio ambient vinyl synthesizer",
       "Shared-parent tilted cumulative sticky deck (4 acoustic spaces) with scroll-drawn SVG ribbons",
       "Full-bleed spotlight carousel with stacked white switcher, analog contact-sheet accordion & monogram seal quotes"
-    ]
+    ],
+    "featured": true,
+    "featuredSlot": "hero",
+    "featuredOrder": 1
   }
 ]

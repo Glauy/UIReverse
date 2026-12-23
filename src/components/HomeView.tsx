@@ -53,31 +53,6 @@ interface HomeViewProps {
   onToggleBundle: (dp: DesignPointEntry) => void;
 }
 
-const DECK_PREFERRED_SLUGS = [
-  'lxl-nightbreeze',
-  'cult-folia',
-  'heron-gongdu',
-  'teepin-voltframe',
-];
-
-const FEATURED_WORK_SLUGS = [
-  'teepin-xianying',
-  'heron-banchi',
-  'teepin-portapu',
-  'visaro-crateway',
-  'markfolio-keygrid',
-  'goodgarms-liangwu',
-];
-
-const FEATURED_DP_IDS = [
-  'goodgarms-centered-opposing-hero',
-  'leafline-pastel-service-grid',
-  'trevornoah-curled-paper-card',
-  'goodgarms-borderless-value-matrix',
-  'heron-banchi-pattern-audit',
-  'daylight-interrupted-manifesto',
-];
-
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const DP_VIRTUAL_WIDTH = 1200;
 const DECK_AUTOPLAY_MS = 4800;
@@ -198,59 +173,49 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const deckParallaxY = useTransform(scrollYProgress, [0, 1], [0, -48]);
   const copyParallaxY = useTransform(scrollYProgress, [0, 1], [0, 24]);
 
-  const siteBySlug = useMemo(() => {
-    const map = new Map<string, SiteEntry>();
-    sites.forEach((s) => map.set(s.slug, s));
-    return map;
-  }, [sites]);
+  const byFeaturedOrder = (
+    a: {featuredOrder?: number},
+    b: {featuredOrder?: number}
+  ) => (a.featuredOrder ?? 999) - (b.featuredOrder ?? 999);
 
   const deckSites = useMemo(() => {
-    const picked = DECK_PREFERRED_SLUGS.map((slug) => siteBySlug.get(slug)).filter(
-      (s): s is SiteEntry => s !== undefined
-    );
-    if (picked.length >= 4) return picked;
-    const seen = new Set(picked.map((s) => s.slug));
-    for (let i = sites.length - 1; i >= 0 && picked.length < 4; i -= 1) {
-      if (!seen.has(sites[i].slug)) {
-        picked.push(sites[i]);
-        seen.add(sites[i].slug);
-      }
+    const heroPicked = sites
+      .filter((s) => s.featured && s.featuredSlot === 'hero')
+      .sort(byFeaturedOrder);
+    if (heroPicked.length > 0) {
+      if (heroPicked.length >= 4) return heroPicked.slice(0, 4);
+      const seen = new Set(heroPicked.map((s) => s.slug));
+      const extraFeatured = sites
+        .filter((s) => s.featured && !seen.has(s.slug))
+        .sort(byFeaturedOrder);
+      return [...heroPicked, ...extraFeatured].slice(0, 4);
     }
-    return picked;
-  }, [sites, siteBySlug]);
+    const anyFeatured = sites.filter((s) => s.featured).sort(byFeaturedOrder);
+    if (anyFeatured.length > 0) return anyFeatured.slice(0, 4);
+    return sites.slice(0, 4);
+  }, [sites]);
 
   const featuredWorks = useMemo(() => {
     const deckSet = new Set(deckSites.map((s) => s.slug));
-    const picked = FEATURED_WORK_SLUGS.map((slug) => siteBySlug.get(slug)).filter(
-      (s): s is SiteEntry => s !== undefined && !deckSet.has(s.slug)
-    );
-    if (picked.length < 6) {
-      const seen = new Set([...deckSet, ...picked.map((s) => s.slug)]);
-      for (let i = sites.length - 1; i >= 0 && picked.length < 6; i -= 1) {
-        if (!seen.has(sites[i].slug)) {
-          picked.push(sites[i]);
-          seen.add(sites[i].slug);
-        }
-      }
-    }
-    return picked.slice(0, 6);
-  }, [sites, siteBySlug, deckSites]);
+    const curated = sites
+      .filter((s) => s.featured && s.featuredSlot !== 'hero' && !deckSet.has(s.slug))
+      .sort(byFeaturedOrder);
+    if (curated.length > 0) return curated.slice(0, 6);
+    const hasAnyFeatured = sites.some((s) => s.featured);
+    if (hasAnyFeatured) return [];
+    return sites.filter((s) => !deckSet.has(s.slug)).slice(0, 6);
+  }, [sites, deckSites]);
 
   const featuredDps = useMemo(() => {
-    const byId = new Map<string, DesignPointEntry>();
-    designPoints.forEach((dp) => byId.set(dp.id, dp));
-    const picked = FEATURED_DP_IDS.map((id) => byId.get(id)).filter(
-      (dp): dp is DesignPointEntry => dp !== undefined
-    );
-    if (picked.length >= 6) return picked;
-    const seenRoles = new Set<NormalizedDesignPointRole>(
-      picked.map((p) => normalizeDesignPointRole(p.regionRole))
-    );
-    const seenIds = new Set(picked.map((p) => p.id));
+    const curated = designPoints.filter((dp) => dp.featured).sort(byFeaturedOrder);
+    if (curated.length > 0) return curated.slice(0, 6);
+    const picked: DesignPointEntry[] = [];
+    const seenRoles = new Set<NormalizedDesignPointRole>();
+    const seenIds = new Set<string>();
     for (const dp of designPoints) {
       if (picked.length >= 6) break;
       const role = normalizeDesignPointRole(dp.regionRole);
-      if (!seenIds.has(dp.id) && !seenRoles.has(role)) {
+      if (!seenRoles.has(role)) {
         picked.push(dp);
         seenIds.add(dp.id);
         seenRoles.add(role);

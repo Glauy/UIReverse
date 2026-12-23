@@ -30,7 +30,9 @@
     "antiRegressionZh": "严禁在主标题上方加圆角小药丸标签；严禁将 4 列长廊塞进右侧窄圆角盒子里。",
     "antiRegressionEn": "Never inject top pill badges above the display title or trap the 4-column strip inside a narrow right-hand split box.",
     "demoPath": "/design-points/goodgarms-centered-opposing-hero/index.html",
-    "analyzedAt": "2026-12-10"
+    "analyzedAt": "2026-12-10",
+    "featured": true,
+    "featuredOrder": 1
   },
   {
     "id": "goodgarms-borderless-value-matrix",
@@ -63,7 +65,9 @@
     "antiRegressionZh": "严禁给三栏中的每一栏套上 1px 描边圆角盒子或填充渐变卡片底色。",
     "antiRegressionEn": "Never wrap the three open columns in bordered rounded card boxes.",
     "demoPath": "/design-points/goodgarms-borderless-value-matrix/index.html",
-    "analyzedAt": "2026-12-10"
+    "analyzedAt": "2026-12-10",
+    "featured": true,
+    "featuredOrder": 4
   },
   {
     "id": "goodgarms-typographic-cloud",
@@ -162,7 +166,9 @@
     "antiRegressionZh": "严禁用普通 border-radius 卡片加 hover translateY 替代几何折角裁切。",
     "antiRegressionEn": "Never substitute plain border-radius hover-lift cards for the geometric dog-ear paper fold.",
     "demoPath": "/design-points/trevornoah-curled-paper-card/index.html",
-    "analyzedAt": "2026-12-08"
+    "analyzedAt": "2026-12-08",
+    "featured": true,
+    "featuredOrder": 3
   },
   {
     "id": "daylight-inset-amber-hero",
@@ -228,7 +234,9 @@
     "antiRegressionZh": "严禁在标题上方追加小圆角标签；严禁把单句哲学宣言改写成带图标的三段式列表。",
     "antiRegressionEn": "Never add eyebrow pills above the statement or convert the single interrupted sentence into an icon list.",
     "demoPath": "/design-points/daylight-interrupted-manifesto/index.html",
-    "analyzedAt": "2026-12-10"
+    "analyzedAt": "2026-12-10",
+    "featured": true,
+    "featuredOrder": 6
   },
   {
     "id": "daylight-glare-wipe-comparator",
@@ -1548,7 +1556,9 @@
     "antiRegressionZh": "严禁将四色生动色块压扁为单调纯白边框卡片。",
     "antiRegressionEn": "Do not bleach the 4 distinct pastel & citron surfaces into plain uniform white boxes.",
     "demoPath": "/design-points/leafline-pastel-service-grid/index.html",
-    "analyzedAt": "2026-12-11"
+    "analyzedAt": "2026-12-11",
+    "featured": true,
+    "featuredOrder": 2
   },
   {
     "id": "leafline-plans-areas-quote",
@@ -5607,7 +5617,9 @@
     "antiRegressionZh": "严禁把交互缩水为纯静态图片或移除采纳后的几何变化反馈。",
     "antiRegressionEn": "Never downgrade the audit workbench to static screenshots or omit visual geometry changes upon approval.",
     "demoPath": "/design-points/heron-banchi-pattern-audit/index.html",
-    "analyzedAt": "2026-12-21"
+    "analyzedAt": "2026-12-21",
+    "featured": true,
+    "featuredOrder": 5
   },
   {
     "id": "heron-banchi-titleblock-cta",

@@ -37,6 +37,9 @@ export interface SiteEntry {
   variantLabel?: string;
   variantLabelEn?: string;
   seriesKey?: string;
+  featured?: boolean;
+  featuredSlot?: 'hero' | 'showcase';
+  featuredOrder?: number;
 }
 
 interface SiteDetailPageProps {
