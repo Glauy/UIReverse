@@ -1,20 +1,34 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
-import {ArrowUpRight, Layers, Monitor, Search} from 'lucide-react';
+import {motion} from 'motion/react';
+import {Check, Copy, Download, Plus, Search, Sparkles, X} from 'lucide-react';
 import {
   DESIGN_POINT_ROLES,
   getDesignPointRoleLabel,
   type DesignPointEntry,
-  type DesignPointRole,
 } from './DesignPointModal';
+import {copyTextToClipboard, downloadTextFile} from '../utils/designSpec';
+import {
+  buildCombinedPrompt,
+  buildDesignPointPrompt,
+  cleanUxUiTags,
+  cleanUxUiText,
+  cleanUxUiTitle,
+  normalizeDesignPointRole,
+  type NormalizedDesignPointRole,
+} from '../utils/designPointPrompt';
 
 interface DesignPointsViewProps {
   designPoints: DesignPointEntry[];
   isZh: boolean;
+  initialRole?: 'all' | NormalizedDesignPointRole;
+  bundledIds: string[];
+  onToggleBundle: (dp: DesignPointEntry) => void;
+  onClearBundle: () => void;
   onSelectDesignPoint: (dp: DesignPointEntry) => void;
-  onOpenSourceSite: (siteSlug: string) => void;
 }
 
 const VIRTUAL_WIDTH = 1200;
+const DP_PAGE_SIZE = 18;
 
 const DesignPointThumbnail: React.FC<{dp: DesignPointEntry; title: string}> = ({dp, title}) => {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -56,7 +70,7 @@ const DesignPointThumbnail: React.FC<{dp: DesignPointEntry; title: string}> = ({
       className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--ds-surface)]"
     >
       <div className="flex h-full w-full flex-col justify-between p-5 text-left text-xs text-[var(--ds-ink-subtle)]">
-        <span className="font-code">{dp.sourceSiteName}</span>
+        <span className="font-code">{dp.regionRole}</span>
         <span className="line-clamp-2 text-sm font-semibold text-[var(--ds-ink-muted)]">{title}</span>
       </div>
       {near && scale > 0 && (
@@ -85,57 +99,81 @@ const DesignPointThumbnail: React.FC<{dp: DesignPointEntry; title: string}> = ({
 export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
   designPoints,
   isZh,
+  initialRole = 'all',
+  bundledIds,
+  onToggleBundle,
+  onClearBundle,
   onSelectDesignPoint,
-  onOpenSourceSite,
 }) => {
-  const [roleFilter, setRoleFilter] = useState<'all' | DesignPointRole>('all');
+  const [roleFilter, setRoleFilter] = useState<'all' | NormalizedDesignPointRole>(initialRole);
+  useEffect(() => {
+    setRoleFilter(initialRole);
+  }, [initialRole]);
   const [sourceFilter, setSourceFilter] = useState<string>('all');
   const [query, setQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(DP_PAGE_SIZE);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [bundleModalOpen, setBundleModalOpen] = useState(false);
+  const [bundleMode, setBundleMode] = useState<'compact' | 'extended'>('extended');
+  const [bundleTarget, setBundleTarget] = useState('');
+  const [bundleCopied, setBundleCopied] = useState(false);
+
+  const bundledSet = useMemo(() => new Set(bundledIds), [bundledIds]);
+  const bundledPoints = useMemo(
+    () => designPoints.filter((dp) => bundledSet.has(dp.id)),
+    [designPoints, bundledSet]
+  );
 
   const roleCounts = useMemo(() => {
-    const counts: Record<'all' | DesignPointRole, number> = {
+    const counts: Record<'all' | NormalizedDesignPointRole, number> = {
       all: designPoints.length,
       hero: 0,
-      matrix: 0,
-      discovery: 0,
+      nav: 0,
       showcase: 0,
+      matrix: 0,
+      interactive: 0,
       narrative: 0,
     };
     designPoints.forEach((dp) => {
-      counts[dp.regionRole] = (counts[dp.regionRole] ?? 0) + 1;
+      const norm = normalizeDesignPointRole(dp.regionRole);
+      counts[norm] += 1;
     });
     return counts;
   }, [designPoints]);
 
   const sources = useMemo(() => {
+    if (!__SHOW_REFERENCE_SOURCES__) return [];
     const map = new Map<string, {slug: string; label: string}>();
     designPoints.forEach((dp) => {
+      if (!dp.sourceSiteName) return;
       if (!map.has(dp.sourceSiteSlug)) {
         map.set(dp.sourceSiteSlug, {
           slug: dp.sourceSiteSlug,
-          label: `${dp.sourceProductNameZh} · ${dp.sourceSiteName}`,
+          label: `${dp.sourceSiteName}`,
         });
       }
     });
-    return Array.from(map.values());
+    return Array.from(map.values()).sort((a, b) => a.label.localeCompare(b.label));
   }, [designPoints]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return designPoints.filter((dp) => {
-      if (roleFilter !== 'all' && dp.regionRole !== roleFilter) return false;
-      if (sourceFilter !== 'all' && dp.sourceSiteSlug !== sourceFilter) return false;
+      const normRole = normalizeDesignPointRole(dp.regionRole);
+      if (roleFilter !== 'all' && normRole !== roleFilter) return false;
+      if (__SHOW_REFERENCE_SOURCES__ && sourceFilter !== 'all' && dp.sourceSiteSlug !== sourceFilter) {
+        return false;
+      }
       if (!q) return true;
       const hay = [
-        dp.titleZh,
-        dp.titleEn,
-        dp.summaryZh,
-        dp.summaryEn,
-        dp.sourceSiteName,
-        dp.sourceProductNameZh,
-        dp.sourceSiteSlug,
-        ...dp.grammarTagsZh,
-        ...dp.grammarTagsEn,
+        cleanUxUiTitle(dp.titleZh, true),
+        cleanUxUiTitle(dp.titleEn, false),
+        cleanUxUiText(dp.summaryZh, true),
+        cleanUxUiText(dp.summaryEn, false),
+        ...(__SHOW_REFERENCE_SOURCES__ ? [dp.sourceSiteName] : []),
+        ...cleanUxUiTags(dp.grammarTagsZh, true),
+        ...cleanUxUiTags(dp.grammarTagsEn, false),
       ]
         .join(' ')
         .toLowerCase();
@@ -143,14 +181,96 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
     });
   }, [designPoints, roleFilter, sourceFilter, query]);
 
+  // Reset pagination when filters change
+  useEffect(() => {
+    setVisibleCount(DP_PAGE_SIZE);
+  }, [roleFilter, sourceFilter, query]);
+
+  const visibleItems = useMemo(
+    () => filtered.slice(0, visibleCount),
+    [filtered, visibleCount]
+  );
+  const hasMore = visibleCount < filtered.length;
+  const remainingCount = Math.max(0, filtered.length - visibleCount);
+
+  // Smooth auto-load on scroll (paired with explicit fallback button)
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el || !hasMore) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((prev) => Math.min(filtered.length, prev + DP_PAGE_SIZE));
+        }
+      },
+      {rootMargin: '320px 0px', threshold: 0}
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [hasMore, filtered.length]);
+
+  const combinedPrompt = useMemo(() => {
+    if (bundledPoints.length === 0) return '';
+    return buildCombinedPrompt(bundledPoints, {
+      isZh,
+      mode: bundleMode,
+      targetProduct: bundleTarget,
+    });
+  }, [bundledPoints, isZh, bundleMode, bundleTarget]);
+
+  const handleCopySinglePrompt = async (dp: DesignPointEntry) => {
+    const text = buildDesignPointPrompt(dp, {
+      isZh,
+      mode: 'extended',
+    });
+    const ok = await copyTextToClipboard(text);
+    if (!ok) return;
+    setCopiedId(dp.id);
+    window.setTimeout(() => {
+      setCopiedId((curr) => (curr === dp.id ? null : curr));
+    }, 1800);
+  };
+
+  const handleCopyBundle = async () => {
+    if (!combinedPrompt) return;
+    const ok = await copyTextToClipboard(combinedPrompt);
+    if (!ok) return;
+    setBundleCopied(true);
+    window.setTimeout(() => setBundleCopied(false), 1800);
+  };
+
   return (
-    <section id="design-points" className="pt-6">
-      {/* Tier 1: Dedicated Full-Width Dimension Tab Rail */}
-      <div className="border-b border-[var(--ds-border)]">
+    <section id="design-points" className="pb-20">
+      {/* Minimal Focused Page Header */}
+      <div className="border-b border-[var(--ds-border)] pb-5 pt-2">
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <h1 className="text-[clamp(1.75rem,2.8vw,2.4rem)] font-bold tracking-[-0.03em] text-[var(--ds-ink)]">
+              {isZh ? '通用 UX/UI 设计点' : 'UX/UI Design Points'}
+            </h1>
+            <p className="mt-1.5 text-xs text-[var(--ds-ink-muted)] sm:text-sm">
+              {isZh
+                ? '无关业务与技术栈 · 预览手感，点击查看完整提示词并一键复用'
+                : 'Business- & stack-agnostic · Inspect feel, click for full reusable prompts'}
+            </p>
+          </div>
+          <div className="shrink-0 text-left sm:text-right">
+            <span className="font-code text-xl font-semibold text-[var(--ds-ink)] tabular-nums">
+              {String(designPoints.length).padStart(2, '0')}
+            </span>
+            <span className="ml-1.5 text-xs text-[var(--ds-ink-subtle)]">
+              {isZh ? '项' : 'patterns'}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      {/* Tier 1: Unified 6-Dimension Tab Rail with Shared-Element Indicator */}
+      <div className="border-b border-[var(--ds-border)] pt-2">
         <div
           className="-mb-px flex items-center gap-1 overflow-x-auto sm:gap-2"
           role="tablist"
-          aria-label={isZh ? '按区域设计维度筛选' : 'Filter by design region dimension'}
+          aria-label={isZh ? '按 UX/UI 区域维度筛选' : 'Filter by UX/UI dimension'}
         >
           {DESIGN_POINT_ROLES.map((role) => {
             const active = roleFilter === role.id;
@@ -161,10 +281,10 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setRoleFilter(role.id)}
-                className={`group inline-flex cursor-pointer items-center gap-2 border-b-2 px-3 py-2.5 text-xs transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-[var(--ds-accent)] ${
+                className={`relative group inline-flex cursor-pointer items-center gap-2 px-3 py-3 text-xs transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-[var(--ds-accent)] ${
                   active
-                    ? 'border-[var(--ds-accent)] bg-[var(--ds-surface)]/70 font-semibold text-[var(--ds-ink)]'
-                    : 'border-transparent font-medium text-[var(--ds-ink-muted)] hover:bg-[var(--ds-surface)]/45 hover:text-[var(--ds-ink)]'
+                    ? 'font-semibold text-[var(--ds-ink)]'
+                    : 'font-medium text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]'
                 }`}
               >
                 <span>{isZh ? role.zh : role.en}</span>
@@ -177,22 +297,29 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
                 >
                   {roleCounts[role.id]}
                 </span>
+                {active && (
+                  <motion.span
+                    layoutId="dp-role-indicator"
+                    transition={{type: 'spring', stiffness: 420, damping: 34}}
+                    className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--ds-accent)]"
+                  />
+                )}
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Tier 2: Uncrowded Search, Source Template & Reset Row */}
+      {/* Tier 2: Uncrowded Search & Optional Source Filter */}
       <div className="flex flex-col gap-3 border-b border-[var(--ds-border)] py-3.5 md:flex-row md:items-center md:justify-between">
         <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
-          <label className="relative flex w-full items-center rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3 py-1.5 transition-colors focus-within:border-[var(--ds-border-strong)] sm:max-w-[340px]">
+          <label className="relative flex w-full items-center rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3 py-1.5 transition-colors focus-within:border-[var(--ds-border-strong)] sm:max-w-[360px]">
             <Search className="mr-2 h-3.5 w-3.5 shrink-0 text-[var(--ds-ink-subtle)]" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={isZh ? '搜索设计点、语法或来源站…' : 'Search design point or source…'}
+              placeholder={isZh ? '搜索交互手感、布局特征或关键词…' : 'Search layout, motion feel, or trait…'}
               className="w-full min-w-0 bg-transparent text-xs text-[var(--ds-ink)] outline-none placeholder:text-[var(--ds-ink-subtle)]"
             />
             {query && (
@@ -207,106 +334,381 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
           </label>
 
           <span className="text-xs text-[var(--ds-ink-muted)] tabular-nums whitespace-nowrap">
-            {isZh ? `显示 ${filtered.length} / ${designPoints.length} 项` : `${filtered.length} of ${designPoints.length} shown`}
+            {isZh
+              ? `显示 ${filtered.length} / ${designPoints.length} 项`
+              : `${filtered.length} of ${designPoints.length} shown`}
           </span>
         </div>
 
-        <select
-          aria-label={isZh ? '按来源模板筛选' : 'Filter by source template'}
-          value={sourceFilter}
-          onChange={(e) => setSourceFilter(e.target.value)}
-          className="w-full rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3 py-1.5 text-xs text-[var(--ds-ink)] sm:w-auto sm:max-w-[280px]"
-        >
-          <option value="all">{isZh ? '全部来源模板' : 'All Source Templates'}</option>
-          {sources.map((s) => (
-            <option key={s.slug} value={s.slug}>
-              {s.label}
-            </option>
-          ))}
-        </select>
+        {__SHOW_REFERENCE_SOURCES__ && sources.length > 0 && (
+          <select
+            aria-label={isZh ? '按灵感来源筛选' : 'Filter by origin reference'}
+            value={sourceFilter}
+            onChange={(e) => setSourceFilter(e.target.value)}
+            className="w-full rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3 py-1.5 text-xs text-[var(--ds-ink)] sm:w-auto sm:max-w-[240px]"
+          >
+            <option value="all">{isZh ? '全部灵感来源' : 'All Origin References'}</option>
+            {sources.map((s) => (
+              <option key={s.slug} value={s.slug}>
+                {s.label}
+              </option>
+            ))}
+          </select>
+        )}
       </div>
 
-      {/* Dimension Grid */}
+      {/* Visual-First Grid (Progressive Disclosure — details & prompt live inside modal) */}
       {filtered.length === 0 ? (
         <div className="mt-10 rounded-[var(--ds-radius-panel)] border border-dashed border-[var(--ds-border-strong)] py-20 text-center text-sm text-[var(--ds-ink-muted)]">
-          {isZh ? '当前筛选条件下暂无可复用设计点。' : 'No design points match the current filters.'}
+          {isZh ? '当前筛选条件下暂无匹配的 UX/UI 设计点。' : 'No design points match the current filters.'}
         </div>
       ) : (
-        <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((dp, idx) => {
-            const title = isZh ? dp.titleZh : dp.titleEn;
-            const summary = isZh ? dp.summaryZh : dp.summaryEn;
-            const tags = (isZh ? dp.grammarTagsZh : dp.grammarTagsEn).slice(0, 3);
+        <>
+          <div className="mt-8 grid grid-cols-1 gap-x-7 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+            {visibleItems.map((dp) => {
+              const title = cleanUxUiTitle(isZh ? dp.titleZh : dp.titleEn, isZh);
+              const isCopied = copiedId === dp.id;
+              const isBundled = bundledSet.has(dp.id);
 
-            return (
-              <article key={dp.id} className="group flex flex-col">
+              return (
+                <article key={dp.id} className="group flex flex-col">
+                  {/* Visual Anchor with Hover/Focus Overlay Actions */}
+                  <div className="gallery-frame relative overflow-hidden rounded-[var(--ds-radius-frame)] border border-[var(--ds-border)] bg-[var(--ds-surface)] transition-colors duration-200 group-hover:border-[var(--ds-border-strong)]">
+                    <button
+                      type="button"
+                      onClick={() => onSelectDesignPoint(dp)}
+                      aria-label={isZh ? `预览 ${title}` : `Preview ${title}`}
+                      className="block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ds-accent)]"
+                    >
+                      <DesignPointThumbnail dp={dp} title={title} />
+                    </button>
+
+                    {/* Persistent subtle saved indicator only when bundled */}
+                    {isBundled && (
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute right-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-[var(--ds-accent)] px-2 py-0.5 text-[10px] font-semibold text-[var(--ds-accent-ink)] shadow-sm transition-opacity duration-200 group-hover:opacity-0"
+                      >
+                        <Check className="h-2.5 w-2.5" />
+                        <span>{isZh ? '已选' : 'Saved'}</span>
+                      </span>
+                    )}
+
+                    {/* Hover-only bottom action scrim */}
+                    <div
+                      className={`pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/72 via-black/26 to-transparent p-3 pt-10 transition-opacity duration-200 ${
+                        isCopied
+                          ? 'opacity-100'
+                          : 'opacity-0 group-hover:opacity-100 group-focus-within:opacity-100'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onToggleBundle(dp);
+                        }}
+                        className={`pointer-events-auto inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border px-2.5 text-[11px] font-medium backdrop-blur-md transition-colors ${
+                          isBundled
+                            ? 'border-[var(--ds-accent)] bg-[var(--ds-accent)] text-[var(--ds-accent-ink)]'
+                            : 'border-white/25 bg-black/50 text-white hover:bg-white hover:text-neutral-950'
+                        }`}
+                      >
+                        {isBundled ? (
+                          <>
+                            <Check className="h-3 w-3" />
+                            <span>{isZh ? '已加入' : 'Added'}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Plus className="h-3 w-3" />
+                            <span>{isZh ? '组合' : 'Bundle'}</span>
+                          </>
+                        )}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleCopySinglePrompt(dp);
+                        }}
+                        className="pointer-events-auto inline-flex h-7 cursor-pointer items-center gap-1 rounded-full bg-white px-2.5 text-[11px] font-semibold text-neutral-950 transition-colors hover:bg-[var(--ds-accent)] hover:text-white"
+                      >
+                        {isCopied ? (
+                          <>
+                            <Check className="h-3 w-3" />
+                            <span>{isZh ? '已复制' : 'Copied'}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3 w-3" />
+                            <span>{isZh ? '复制提示词' : 'Copy'}</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Single Clean Caption Line */}
+                  <div className="mt-2.5 flex items-baseline justify-between gap-3">
+                    <h2 className="min-w-0 flex-1 text-[14px] font-semibold tracking-tight text-[var(--ds-ink)]">
+                      <button
+                        type="button"
+                        onClick={() => onSelectDesignPoint(dp)}
+                        title={title}
+                        className="block w-full cursor-pointer truncate text-left transition-colors group-hover:text-[var(--ds-accent)]"
+                      >
+                        {title}
+                      </button>
+                    </h2>
+                    <span className="shrink-0 text-[11px] text-[var(--ds-ink-subtle)]">
+                      {getDesignPointRoleLabel(dp.regionRole, isZh)}
+                    </span>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Progressive Scroll Sentinel + Thin Progress Bar + Explicit Fallback Button */}
+          <div ref={sentinelRef} className="mt-14 flex flex-col items-center gap-4 border-t border-[var(--ds-border)] pt-8">
+            <div className="flex w-full max-w-[320px] flex-col items-center gap-2">
+              <div className="h-[2px] w-full overflow-hidden rounded-full bg-[var(--ds-border)]">
+                <div
+                  className="h-full bg-[var(--ds-accent)] transition-all duration-300"
+                  style={{width: `${Math.min(100, (visibleItems.length / filtered.length) * 100)}%`}}
+                />
+              </div>
+              <span className="font-code text-[11px] text-[var(--ds-ink-subtle)] tabular-nums">
+                {isZh
+                  ? `已展示 ${visibleItems.length} / ${filtered.length} 项`
+                  : `Showing ${visibleItems.length} of ${filtered.length}`}
+              </span>
+            </div>
+
+            {hasMore && (
+              <button
+                type="button"
+                onClick={() =>
+                  setVisibleCount((prev) => Math.min(filtered.length, prev + DP_PAGE_SIZE))
+                }
+                className="cursor-pointer rounded-[var(--ds-radius-control)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)]/70 px-5 py-2 text-xs font-medium text-[var(--ds-ink)] transition-colors hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent)]"
+              >
+                {isZh
+                  ? `加载更多（剩余 ${remainingCount} 项）`
+                  : `Load more (${remainingCount} remaining)`}
+              </button>
+            )}
+          </div>
+        </>
+      )}
+
+      {/* Floating Prompt Composer Bar (Visible only when 1+ design points bundled) */}
+      {bundledPoints.length > 0 && (
+        <div className="fixed bottom-5 left-1/2 z-40 flex w-[calc(100%-2rem)] max-w-[680px] -translate-x-1/2 flex-wrap items-center justify-between gap-3 rounded-[var(--ds-radius-panel)] border border-[var(--ds-border-strong)] bg-[var(--ds-ink)] px-4 py-3 text-[var(--ds-canvas)] shadow-2xl">
+          <div className="flex min-w-0 items-center gap-2.5 text-xs">
+            <Sparkles className="h-4 w-4 shrink-0 text-[var(--ds-accent)]" />
+            <span className="font-semibold tabular-nums whitespace-nowrap">
+              {isZh
+                ? `已组合 ${bundledPoints.length} 个设计点`
+                : `${bundledPoints.length} Pattern${bundledPoints.length > 1 ? 's' : ''} Bundled`}
+            </span>
+            <span className="hidden truncate opacity-65 sm:inline">
+              {bundledPoints
+                .slice(0, 3)
+                .map((p) => getDesignPointRoleLabel(p.regionRole, isZh))
+                .join(' → ')}
+              {bundledPoints.length > 3 ? ' …' : ''}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setBundleModalOpen(true)}
+              className="cursor-pointer rounded-[var(--ds-radius-control)] border border-white/25 px-2.5 py-1.5 text-xs font-medium transition-colors hover:bg-white/10 whitespace-nowrap"
+            >
+              {isZh ? '查看组合' : 'Review'}
+            </button>
+            <button
+              type="button"
+              onClick={handleCopyBundle}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--ds-radius-control)] bg-[var(--ds-accent)] px-3 py-1.5 text-xs font-semibold text-[var(--ds-accent-ink)] hover:bg-[var(--ds-accent-hover)] whitespace-nowrap"
+            >
+              {bundleCopied ? (
+                <>
+                  <Check className="h-3.5 w-3.5" />
+                  <span>{isZh ? '已复制' : 'Copied'}</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" />
+                  <span>{isZh ? '复制组合提示词' : 'Copy Combined'}</span>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={onClearBundle}
+              aria-label={isZh ? '清空组合' : 'Clear bundle'}
+              className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[var(--ds-radius-control)] text-white/70 hover:bg-white/10 hover:text-white"
+            >
+              <X className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Combined Prompt Review Modal */}
+      {bundleModalOpen && bundledPoints.length > 0 && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={isZh ? '组合 UX/UI 提示词' : 'Combined UX/UI Prompt'}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-xs"
+          onClick={() => setBundleModalOpen(false)}
+        >
+          <div
+            className="flex max-h-[88vh] w-full max-w-[820px] flex-col overflow-hidden rounded-[var(--ds-radius-panel)] border border-[var(--ds-border-strong)] bg-[var(--ds-canvas)] text-[var(--ds-ink)] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-[var(--ds-border)] px-6 py-4">
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--ds-accent)]">
+                  {isZh ? '整页 UX/UI 提示词组合器' : 'Combined UX/UI Blueprint'}
+                </p>
+                <h3 className="mt-1 text-lg font-bold tracking-tight">
+                  {isZh
+                    ? `已按阅读动线串联 ${bundledPoints.length} 个设计点`
+                    : `${bundledPoints.length} Patterns Ordered Top-to-Bottom`}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setBundleModalOpen(false)}
+                aria-label={isZh ? '关闭弹窗' : 'Close dialog'}
+                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--ds-radius-control)] border border-[var(--ds-border-strong)] hover:bg-[var(--ds-ink)] hover:text-[var(--ds-canvas)]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="space-y-4 overflow-y-auto px-6 py-5">
+              {/* Removable Item List */}
+              <div className="flex flex-wrap gap-2">
+                {bundledPoints.map((dp) => (
+                  <span
+                    key={dp.id}
+                    className="inline-flex items-center gap-1.5 rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-2.5 py-1 text-xs"
+                  >
+                    <span className="font-code text-[10px] text-[var(--ds-accent)]">
+                      {getDesignPointRoleLabel(dp.regionRole, isZh)}
+                    </span>
+                    <span className="max-w-[200px] truncate">
+                      {cleanUxUiTitle(isZh ? dp.titleZh : dp.titleEn, isZh)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => onToggleBundle(dp)}
+                      aria-label={isZh ? '移除此设计点' : 'Remove pattern'}
+                      className="cursor-pointer text-[var(--ds-ink-subtle)] hover:text-[var(--ds-accent)]"
+                    >
+                      <X className="h-3 w-3" />
+                    </button>
+                  </span>
+                ))}
+              </div>
+
+              {/* Target Product Input + Mode Switch */}
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+                <label className="flex-1">
+                  <span className="block text-[11px] font-semibold text-[var(--ds-ink-muted)]">
+                    {isZh ? '套用到你的产品/项目（选填）' : 'Target product / project (optional)'}
+                  </span>
+                  <input
+                    type="text"
+                    value={bundleTarget}
+                    onChange={(e) => setBundleTarget(e.target.value)}
+                    placeholder={isZh ? '例如：独立设计师作品集 / 在线课程平台' : 'e.g. SaaS onboarding flow / Portfolio site'}
+                    className="mt-1.5 w-full rounded-[var(--ds-radius-control)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] px-3 py-2 text-xs text-[var(--ds-ink)] outline-none placeholder:text-[var(--ds-ink-subtle)] focus:border-[var(--ds-accent)]"
+                  />
+                </label>
+
+                <div className="flex items-center gap-4 pb-1">
+                  <button
+                    type="button"
+                    onClick={() => setBundleMode('compact')}
+                    className={`cursor-pointer border-b pb-0.5 text-xs ${
+                      bundleMode === 'compact'
+                        ? 'border-[var(--ds-ink)] font-semibold text-[var(--ds-ink)]'
+                        : 'border-transparent text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]'
+                    }`}
+                  >
+                    {isZh ? '精简版' : 'Compact'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setBundleMode('extended')}
+                    className={`cursor-pointer border-b pb-0.5 text-xs ${
+                      bundleMode === 'extended'
+                        ? 'border-[var(--ds-ink)] font-semibold text-[var(--ds-ink)]'
+                        : 'border-transparent text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]'
+                    }`}
+                  >
+                    {isZh ? '完整版' : 'Full Spec'}
+                  </button>
+                </div>
+              </div>
+
+              <pre className="max-h-[42vh] overflow-y-auto whitespace-pre-wrap break-words rounded-[var(--ds-radius-panel)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-5 text-[12px] leading-[1.8] text-[var(--ds-ink)]">
+                {combinedPrompt}
+              </pre>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ds-border)] px-6 py-3.5">
+              <button
+                type="button"
+                onClick={() => {
+                  onClearBundle();
+                  setBundleModalOpen(false);
+                }}
+                className="cursor-pointer text-xs text-[var(--ds-ink-muted)] hover:text-[var(--ds-accent)]"
+              >
+                {isZh ? '清空已选' : 'Clear all'}
+              </button>
+
+              <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => onSelectDesignPoint(dp)}
-                  className="block w-full cursor-pointer overflow-hidden rounded-[var(--ds-radius-frame)] border border-[var(--ds-border)] bg-[var(--ds-surface)] text-left transition-colors duration-200 group-hover:border-[var(--ds-border-strong)] focus-visible:outline-2 focus-visible:outline-[var(--ds-accent)]"
+                  onClick={() =>
+                    downloadTextFile('ux-ui-blueprint.prompt.md', combinedPrompt + '\n', 'text/markdown')
+                  }
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--ds-radius-control)] border border-[var(--ds-border-strong)] px-3 py-1.5 text-xs font-medium text-[var(--ds-ink)] hover:border-[var(--ds-ink)]"
                 >
-                  <DesignPointThumbnail dp={dp} title={title} />
+                  <Download className="h-3.5 w-3.5" />
+                  <span>.md</span>
                 </button>
-
-                <div className="mt-3.5 flex items-center gap-2 text-xs text-[var(--ds-ink-subtle)] tabular-nums">
-                  <span className="font-code font-medium text-[var(--ds-accent)]">
-                    DP.{String(idx + 1).padStart(2, '0')}
-                  </span>
-                  <span aria-hidden="true">·</span>
-                  <span>{getDesignPointRoleLabel(dp.regionRole, isZh)}</span>
-                  <span aria-hidden="true">·</span>
-                  <button
-                    type="button"
-                    onClick={() => onOpenSourceSite(dp.sourceSiteSlug)}
-                    className="cursor-pointer truncate hover:text-[var(--ds-accent)] hover:underline underline-offset-4"
-                  >
-                    {dp.sourceSiteName}
-                  </button>
-                </div>
-
-                <h2 className="mt-1.5 text-lg font-bold tracking-tight text-[var(--ds-ink)]">
-                  <button
-                    type="button"
-                    onClick={() => onSelectDesignPoint(dp)}
-                    className="cursor-pointer text-left transition-colors group-hover:text-[var(--ds-accent)] line-clamp-1"
-                  >
-                    {title}
-                  </button>
-                </h2>
-
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--ds-ink-muted)] line-clamp-2">
-                  {summary}
-                </p>
-
-                <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 font-code text-[11px] text-[var(--ds-ink-subtle)]">
-                  {tags.map((tag) => (
-                    <span key={tag}># {tag}</span>
-                  ))}
-                </div>
-
-                <div className="mt-3.5 flex items-center justify-between border-t border-[var(--ds-border)] pt-3 text-xs">
-                  <button
-                    type="button"
-                    onClick={() => onSelectDesignPoint(dp)}
-                    className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-[var(--ds-ink)] hover:text-[var(--ds-accent)]"
-                  >
-                    <Monitor className="h-3.5 w-3.5 text-[var(--ds-accent)]" />
-                    <span>{isZh ? '查看区域效果与语法 →' : 'Inspect Live Region →'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onOpenSourceSite(dp.sourceSiteSlug)}
-                    title={isZh ? '查看所属整站模板' : 'Open parent template'}
-                    className="inline-flex cursor-pointer items-center gap-1 text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]"
-                  >
-                    <Layers className="h-3.5 w-3.5" />
-                    <span>{dp.sourceProductNameZh.split(' ')[0]}</span>
-                    <ArrowUpRight className="h-3 w-3" />
-                  </button>
-                </div>
-              </article>
-            );
-          })}
+                <button
+                  type="button"
+                  onClick={handleCopyBundle}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--ds-radius-control)] bg-[var(--ds-accent)] px-4 py-1.5 text-xs font-semibold text-[var(--ds-accent-ink)] hover:bg-[var(--ds-accent-hover)]"
+                >
+                  {bundleCopied ? (
+                    <>
+                      <Check className="h-3.5 w-3.5" />
+                      <span>{isZh ? '已复制组合提示词' : 'Copied'}</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-3.5 w-3.5" />
+                      <span>{isZh ? '复制组合提示词' : 'Copy Combined Prompt'}</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
       )}
     </section>

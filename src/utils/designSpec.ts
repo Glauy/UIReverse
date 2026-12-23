@@ -359,7 +359,9 @@ export function generateDesignMd(
     `> ${parsed.headerComment || (isZh ? site.verticalZh : site.vertical)}`,
     '',
     `**Theme:** ${polarityLabel}`,
-    `**Source:** ${site.referenceName} (${site.referenceUrl})`,
+    ...(__SHOW_REFERENCE_SOURCES__ && site.referenceUrl
+      ? [`**Source:** ${site.referenceName} (${site.referenceUrl})`]
+      : []),
     `**Isolated Path:** \`sites/${site.slug}/tokens.css\``,
     '',
   ];
@@ -526,7 +528,9 @@ export function generateDesignTokensJson(site: SiteEntry, parsed: ParsedDesignTo
     $metadata: {
       name: `${site.productNameZh} · ${site.productName}`,
       slug: site.slug,
-      referenceUrl: site.referenceUrl,
+      ...(__SHOW_REFERENCE_SOURCES__ && site.referenceUrl
+        ? {referenceUrl: site.referenceUrl}
+        : {}),
       polarity: parsed.polarity,
       source: `sites/${site.slug}/tokens.css`,
     },

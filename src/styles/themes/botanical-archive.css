@@ -24,31 +24,44 @@
   --ds-code-bg: #122119;
   --ds-code-ink: #fafbf9;
 
+  /* Ambient Atmosphere (Morning Botanical Wash) */
+  --ds-aura-1: rgba(31, 107, 76, 0.095);
+  --ds-aura-2: rgba(180, 83, 9, 0.085);
+  --ds-grid-line: rgba(18, 33, 25, 0.036);
+  --ds-grain-opacity: 0.034;
+
   /* Humanist Fraunces Display + Tactile Rounded Bookbinding Radii */
   --ds-font-display: "Fraunces", "Noto Serif SC", Georgia, serif;
   --ds-display-style: italic;
-  --ds-radius-frame: 12px;
-  --ds-radius-panel: 14px;
+  --ds-radius-frame: 14px;
+  --ds-radius-panel: 18px;
   --ds-radius-control: 8px;
 }
 
 :root[data-theme="botanical"].dark {
-  --ds-canvas: #0a110e;
-  --ds-header-bg: rgba(10, 17, 14, 0.92);
-  --ds-surface: #111c17;
+  --ds-canvas: #080f0c;
+  --ds-header-bg: rgba(8, 15, 12, 0.78);
+  --ds-surface: #101b16;
   --ds-surface-raised: #17261f;
   --ds-ink: #ecf2ed;
   --ds-ink-muted: rgba(236, 242, 237, 0.72);
-  --ds-ink-subtle: rgba(236, 242, 237, 0.50);
+  --ds-ink-subtle: rgba(236, 242, 237, 0.48);
   --ds-border: rgba(236, 242, 237, 0.10);
   --ds-border-strong: rgba(236, 242, 237, 0.24);
 
   --ds-accent: #43a87d;
   --ds-accent-hover: #62c298;
   --ds-accent-soft: rgba(67, 168, 125, 0.14);
-  --ds-accent-ink: #0a110e;
+  --ds-accent-ink: #080f0c;
   --ds-accent-secondary: #e59338;
 
-  --ds-code-bg: #050a08;
+  --ds-aura-1: rgba(67, 168, 125, 0.14);
+  --ds-aura-2: rgba(229, 147, 56, 0.09);
+  --ds-grid-line: rgba(236, 242, 237, 0.045);
+  --ds-grain-opacity: 0.045;
+
+  --ds-code-bg: #040806;
   --ds-code-ink: #ecf2ed;
+  --ds-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 36px -18px rgba(0, 0, 0, 0.55);
+  --ds-shadow-card-hover: 0 2px 8px rgba(0, 0, 0, 0.45), 0 26px 56px -18px rgba(0, 0, 0, 0.75);
 }

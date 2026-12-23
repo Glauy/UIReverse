@@ -1,17 +1,20 @@
 import React, {useEffect, useState} from 'react';
+import {motion} from 'motion/react';
 import {
   ArrowLeft,
   ArrowUpRight,
-  BookOpen,
+  Check,
+  ChevronDown,
+  Copy,
   ExternalLink,
-  FileCode2,
   FolderOpen,
-  Layers,
   Monitor,
 } from 'lucide-react';
 import {MarkdownReader} from './MarkdownReader';
 import {DesignSpecPanel} from './DesignSpecPanel';
 import {getDesignPointRoleLabel, type DesignPointEntry} from './DesignPointModal';
+import {copyTextToClipboard} from '../utils/designSpec';
+import {buildDesignPointPrompt, cleanUxUiTitle} from '../utils/designPointPrompt';
 
 export interface SiteEntry {
   slug: string;
@@ -33,6 +36,7 @@ export interface SiteEntry {
   signatureMomentsEn: string[];
   variantLabel?: string;
   variantLabelEn?: string;
+  seriesKey?: string;
 }
 
 interface SiteDetailPageProps {
@@ -48,6 +52,8 @@ interface SiteDetailPageProps {
   onFilterByReference?: (referenceUrl: string) => void;
   onOpenDesignPoint?: (dp: DesignPointEntry) => void;
 }
+
+const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export const SiteDetailPage: React.FC<SiteDetailPageProps> = ({
   site,
@@ -67,16 +73,21 @@ export const SiteDetailPage: React.FC<SiteDetailPageProps> = ({
   const [reportLoading, setReportLoading] = useState(false);
   const [reportError, setReportError] = useState('');
   const [imgFailed, setImgFailed] = useState(false);
+  const [copiedDpId, setCopiedDpId] = useState<string | null>(null);
+  const [showAllMoments, setShowAllMoments] = useState(false);
 
   useEffect(() => {
     setActiveTab('overview');
     setReportMarkdown('');
     setReportError('');
     setImgFailed(false);
+    setShowAllMoments(false);
   }, [site.slug]);
 
   useEffect(() => {
-    if (activeTab !== 'report' || reportMarkdown) return;
+    if (!__SHOW_REFERENCE_SOURCES__ || activeTab !== 'report' || reportMarkdown || !site.reportPath) {
+      return;
+    }
     let cancelled = false;
     setReportLoading(true);
     setReportError('');
@@ -112,369 +123,422 @@ export const SiteDetailPage: React.FC<SiteDetailPageProps> = ({
   const vertical = isZh ? site.verticalZh : site.vertical;
   const summary = isZh ? site.summary : site.summaryEn;
   const moments = isZh ? site.signatureMoments : site.signatureMomentsEn;
+  const visibleMoments = showAllMoments ? moments : moments.slice(0, 3);
+
+  const tabs: Array<{id: 'overview' | 'spec' | 'report'; label: string; count?: number}> = [
+    {
+      id: 'overview',
+      label: isZh ? '作品概览' : 'Overview',
+      count: designPoints.length > 0 ? designPoints.length : undefined,
+    },
+    {
+      id: 'spec',
+      label: isZh ? '设计规范' : 'DESIGN.md',
+    },
+    ...(__SHOW_REFERENCE_SOURCES__
+      ? [
+          {
+            id: 'report' as const,
+            label: isZh ? '分析报告' : 'Report',
+          },
+        ]
+      : []),
+  ];
 
   return (
-    <article className="pb-16">
-      {/* 01 · Editorial Detail Masthead */}
-      <header className="border-b border-[var(--ds-border)] pb-7">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={onBack}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--ds-radius-control)] border border-[var(--ds-border-strong)] px-3 py-1.5 text-xs font-medium text-[var(--ds-ink)] transition-colors hover:bg-[var(--ds-surface)]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>{isZh ? '返回列表' : 'Back'}</span>
-            </button>
-
-            <div className="flex flex-wrap items-center gap-2 font-code text-xs text-[var(--ds-ink-subtle)]">
-              <span className="font-semibold text-[var(--ds-accent)]">
-                NO.{String(siteIndex + 1).padStart(2, '0')}
-              </span>
-              {(isZh ? site.variantLabel : site.variantLabelEn) && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span className="font-medium text-[var(--ds-ink)]">
-                    {isZh ? site.variantLabel : site.variantLabelEn}
-                  </span>
-                </>
-              )}
-              <span aria-hidden="true">·</span>
-              <span>{categoryLabel}</span>
-              <span aria-hidden="true">·</span>
-              <span>{site.analyzedAt}</span>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => onOpenPreview(site)}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--ds-radius-control)] bg-[var(--ds-accent)] px-4 py-2 text-xs font-semibold text-[var(--ds-accent-ink)] transition-colors hover:bg-[var(--ds-accent-hover)] whitespace-nowrap"
-            >
-              <Monitor className="h-3.5 w-3.5" />
-              <span>{isZh ? '全屏舞台预览' : 'Stage Preview'}</span>
-            </button>
-            <a
-              href={site.previewPath}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-[var(--ds-radius-control)] border border-[var(--ds-border-strong)] px-3.5 py-2 text-xs font-medium text-[var(--ds-ink)] transition-colors hover:border-[var(--ds-ink)] whitespace-nowrap"
-            >
-              <ExternalLink className="h-3.5 w-3.5" />
-              <span>{isZh ? '新标签打开' : 'Open Standalone'}</span>
-            </a>
-          </div>
+    <article className="pb-20">
+      {/* Compact Utility Bar (single quiet line) */}
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div className="flex min-w-0 items-center gap-3 text-xs text-[var(--ds-ink-subtle)]">
+          <button
+            type="button"
+            onClick={onBack}
+            className="group inline-flex shrink-0 cursor-pointer items-center gap-1.5 font-medium text-[var(--ds-ink-muted)] transition-colors hover:text-[var(--ds-ink)] whitespace-nowrap"
+          >
+            <ArrowLeft className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-0.5" />
+            <span>{isZh ? '返回作品库' : 'Works'}</span>
+          </button>
+          <span className="h-3 w-px shrink-0 bg-[var(--ds-border-strong)]" aria-hidden="true" />
+          <span className="font-code font-semibold text-[var(--ds-accent)] tabular-nums shrink-0">
+            NO.{String(siteIndex + 1).padStart(2, '0')}
+          </span>
+          <span className="hidden sm:inline truncate">{categoryLabel}</span>
+          <span className="hidden md:inline font-code tabular-nums shrink-0">
+            · {site.analyzedAt}
+          </span>
         </div>
 
-        <h1 className="mt-5 max-w-[980px] text-[clamp(1.75rem,3.4vw,2.75rem)] font-bold leading-[1.12] tracking-[-0.025em] text-[var(--ds-ink)]">
+        <div className="flex shrink-0 items-center gap-2">
+          <a
+            href={site.previewPath}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex h-8 items-center gap-1 rounded-[var(--ds-radius-control)] px-2.5 text-xs font-medium text-[var(--ds-ink-muted)] transition-colors hover:bg-[var(--ds-surface)] hover:text-[var(--ds-ink)] whitespace-nowrap"
+          >
+            <ExternalLink className="h-3.5 w-3.5" />
+            <span>{isZh ? '新窗口' : 'Pop out'}</span>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => onOpenPreview(site)}
+            className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[var(--ds-radius-control)] bg-[var(--ds-accent)] px-3.5 text-xs font-semibold text-[var(--ds-accent-ink)] transition-colors hover:bg-[var(--ds-accent-hover)] whitespace-nowrap"
+          >
+            <Monitor className="h-3.5 w-3.5" />
+            <span>{isZh ? '全屏交互预览' : 'Live Preview'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Focused Editorial Masthead */}
+      <header className="mt-6 border-b border-[var(--ds-border)]">
+        <h1 className="headline-balance max-w-[920px] text-[clamp(1.65rem,3vw,2.45rem)] font-bold leading-[1.18] tracking-[-0.025em] text-[var(--ds-ink)]">
           {title}
         </h1>
 
-        <div className="mt-2.5 flex flex-wrap items-center gap-3 text-xs text-[var(--ds-ink-muted)]">
-          <span>
-            {isZh ? '参考源站：' : 'Reference: '}
-            <a
-              href={site.referenceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-[var(--ds-ink)] underline underline-offset-4 hover:text-[var(--ds-accent)]"
-            >
-              {site.referenceName}
-              <ArrowUpRight className="h-3 w-3" />
-            </a>
-          </span>
-          {onFilterByReference && (
+        <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--ds-ink-muted)]">
+          <span>{vertical}</span>
+
+          {__SHOW_REFERENCE_SOURCES__ && site.referenceUrl && (
             <>
-              <span aria-hidden="true">·</span>
-              <button
-                type="button"
-                onClick={() => onFilterByReference(site.referenceUrl)}
-                className="cursor-pointer font-medium text-[var(--ds-accent)] hover:underline underline-offset-4"
-              >
-                {isZh ? '在首页筛选同源站' : 'Filter by this source URL'}
-              </button>
+              <span className="h-3 w-px bg-[var(--ds-border)]" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 text-[var(--ds-ink-subtle)]">
+                <span>{isZh ? '参考源站' : 'Ref'}</span>
+                <a
+                  href={site.referenceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-0.5 font-medium text-[var(--ds-ink-muted)] underline underline-offset-4 transition-colors hover:text-[var(--ds-accent)]"
+                >
+                  <span>{site.referenceName}</span>
+                  <ArrowUpRight className="h-3 w-3" />
+                </a>
+                {onFilterByReference && (
+                  <button
+                    type="button"
+                    onClick={() => onFilterByReference(site.referenceUrl)}
+                    className="ml-1 cursor-pointer text-[var(--ds-ink-subtle)] transition-colors hover:text-[var(--ds-accent)]"
+                  >
+                    {isZh ? '筛选同源' : 'Filter'}
+                  </button>
+                )}
+              </span>
             </>
           )}
         </div>
 
-        {/* Source Variants Switcher */}
-        {siblings.length > 1 && onSelectSite && (
-          <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-[var(--ds-border)] pt-4">
-            <span className="mr-1 text-xs font-semibold text-[var(--ds-ink-subtle)]">
-              {isZh ? `同源发散 (${siblings.length})` : `Source Variants (${siblings.length})`}
-            </span>
-            {siblings.map((sibling, i) => {
-              const isCurrent = sibling.slug === site.slug;
-              const label =
-                (isZh ? sibling.variantLabel : sibling.variantLabelEn) ||
-                (isZh ? sibling.productNameZh : sibling.productName);
+        {/* Bottom Tab Rail + Quiet Series Variant Switcher */}
+        <div className="mt-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="-mb-px flex items-center gap-6" role="tablist">
+            {tabs.map((tab) => {
+              const active = activeTab === tab.id;
               return (
                 <button
-                  key={sibling.slug}
+                  key={tab.id}
                   type="button"
-                  onClick={() => onSelectSite(sibling)}
-                  className={`cursor-pointer rounded-[var(--ds-radius-control)] px-3 py-1.5 text-xs font-medium transition-colors ${
-                    isCurrent
-                      ? 'bg-[var(--ds-ink)] text-[var(--ds-canvas)]'
-                      : 'border border-[var(--ds-border)] bg-[var(--ds-surface)] text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]'
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`relative inline-flex cursor-pointer items-center gap-1.5 pb-3 text-[13px] transition-colors whitespace-nowrap ${
+                    active
+                      ? 'font-semibold text-[var(--ds-ink)]'
+                      : 'font-medium text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]'
                   }`}
                 >
-                  {String(i + 1).padStart(2, '0')} · {label}
+                  <span>{tab.label}</span>
+                  {tab.count !== undefined && (
+                    <span
+                      className={`font-code text-[11px] tabular-nums ${
+                        active ? 'text-[var(--ds-accent)]' : 'text-[var(--ds-ink-subtle)]'
+                      }`}
+                    >
+                      {String(tab.count).padStart(2, '0')}
+                    </span>
+                  )}
+                  {active && (
+                    <motion.span
+                      layoutId="detail-page-tab"
+                      transition={{type: 'spring', stiffness: 460, damping: 36}}
+                      className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--ds-accent)]"
+                    />
+                  )}
                 </button>
               );
             })}
           </div>
-        )}
 
-        {/* Unboxed Page-Level Section Tabs */}
-        <div className="mt-6 flex items-center gap-6" role="tablist">
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'overview'}
-            onClick={() => setActiveTab('overview')}
-            className={`inline-flex cursor-pointer items-center gap-2 border-b-2 pb-2 text-sm transition-colors whitespace-nowrap ${
-              activeTab === 'overview'
-                ? 'border-[var(--ds-accent)] font-semibold text-[var(--ds-ink)]'
-                : 'border-transparent font-medium text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]'
-            }`}
-          >
-            <Layers className="h-4 w-4" />
-            <span>{isZh ? '构图拆解与可复用设计点' : 'Overview & Design Points'}</span>
-            {designPoints.length > 0 && (
-              <span className="font-code text-xs text-[var(--ds-accent)]">
-                {String(designPoints.length).padStart(2, '0')}
+          {siblings.length > 1 && onSelectSite && (
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pb-3 text-xs">
+              <span className="text-[var(--ds-ink-subtle)] whitespace-nowrap">
+                {__SHOW_REFERENCE_SOURCES__
+                  ? isZh
+                    ? '同源发散'
+                    : 'Variants'
+                  : isZh
+                    ? '系列变体'
+                    : 'Series'}
               </span>
-            )}
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'spec'}
-            onClick={() => setActiveTab('spec')}
-            className={`inline-flex cursor-pointer items-center gap-2 border-b-2 pb-2 text-sm transition-colors whitespace-nowrap ${
-              activeTab === 'spec'
-                ? 'border-[var(--ds-accent)] font-semibold text-[var(--ds-ink)]'
-                : 'border-transparent font-medium text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]'
-            }`}
-          >
-            <FileCode2 className="h-4 w-4" />
-            <span>{isZh ? '设计规范 · DESIGN.md' : 'Design Spec · DESIGN.md'}</span>
-          </button>
-
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'report'}
-            onClick={() => setActiveTab('report')}
-            className={`inline-flex cursor-pointer items-center gap-2 border-b-2 pb-2 text-sm transition-colors whitespace-nowrap ${
-              activeTab === 'report'
-                ? 'border-[var(--ds-accent)] font-semibold text-[var(--ds-ink)]'
-                : 'border-transparent font-medium text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]'
-            }`}
-          >
-            <BookOpen className="h-4 w-4" />
-            <span>{isZh ? '完整逆向分析报告' : 'Full Analysis Report'}</span>
-          </button>
+              {siblings.map((sibling, i) => {
+                const isCurrent = sibling.slug === site.slug;
+                const label =
+                  (isZh ? sibling.variantLabel : sibling.variantLabelEn) ||
+                  (isZh ? sibling.productNameZh : sibling.productName);
+                return (
+                  <button
+                    key={sibling.slug}
+                    type="button"
+                    onClick={() => onSelectSite(sibling)}
+                    className={`cursor-pointer border-b pb-0.5 text-xs transition-colors whitespace-nowrap ${
+                      isCurrent
+                        ? 'border-[var(--ds-ink)] font-semibold text-[var(--ds-ink)]'
+                        : 'border-transparent text-[var(--ds-ink-muted)] hover:text-[var(--ds-accent)]'
+                    }`}
+                  >
+                    {String(i + 1).padStart(2, '0')} · {label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </header>
 
-      {/* 02 · Full-Page Content Area (Zero Nested Scrollbars) */}
+      {/* Main Content Area */}
       {activeTab === 'overview' ? (
-        <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-start">
-          {/* Left Primary Content (8 Cols) */}
-          <div className="space-y-10 lg:col-span-8">
-            {/* Hero Visual Frame */}
-            <div className="group relative aspect-[16/9] w-full overflow-hidden rounded-[var(--ds-radius-frame)] border border-[var(--ds-border)] bg-[var(--ds-surface)]">
+        <motion.div
+          key={`overview-${site.slug}`}
+          initial={{opacity: 0, y: 10}}
+          animate={{opacity: 1, y: 0}}
+          transition={{duration: 0.32, ease: EASE_OUT}}
+          className="mt-8 space-y-14"
+        >
+          {/* 1. Unobstructed Full-Width Hero Preview Frame */}
+          <button
+            type="button"
+            onClick={() => onOpenPreview(site)}
+            aria-label={isZh ? `全屏预览 ${title}` : `Launch interactive preview of ${title}`}
+            className="gallery-frame group relative block w-full cursor-pointer overflow-hidden rounded-[var(--ds-radius-frame)] border border-[var(--ds-border)] bg-[var(--ds-surface)] text-left transition-colors duration-200 hover:border-[var(--ds-border-strong)]"
+          >
+            <div className="aspect-[16/9] max-h-[600px] w-full overflow-hidden">
               {!imgFailed ? (
                 <img
                   src={site.coverImage}
                   alt={title}
                   referrerPolicy="no-referrer"
                   onError={() => setImgFailed(true)}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.018]"
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center p-6 text-sm text-[var(--ds-ink-muted)]">
                   {title}
                 </div>
               )}
-              <button
-                type="button"
-                onClick={() => onOpenPreview(site)}
-                className="absolute bottom-4 right-4 inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--ds-radius-control)] border border-white/25 bg-black/75 px-3.5 py-2 text-xs font-semibold text-white backdrop-blur-sm transition-colors hover:bg-[var(--ds-accent)]"
-              >
-                <Monitor className="h-3.5 w-3.5" />
-                <span>{isZh ? '进入交互舞台' : 'Launch Interactive Stage'}</span>
-              </button>
             </div>
 
-            {/* Carrier Positioning & Recreation Narrative */}
-            <section className="border-b border-[var(--ds-border)] pb-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--ds-accent)]">
-                {vertical}
+            <span className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-neutral-950/65 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md transition-all duration-200 group-hover:bg-[var(--ds-accent)] group-hover:border-transparent">
+              <Monitor className="h-3.5 w-3.5" />
+              <span>{isZh ? '进入交互舞台' : 'Interactive Stage'}</span>
+            </span>
+          </button>
+
+          {/* 2. Calm Editorial Summary + Clean Hairline Facts (Zero Boxed Cards) */}
+          <section className="grid grid-cols-1 gap-8 border-b border-[var(--ds-border)] pb-12 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-8">
+              <p className="max-w-[64ch] text-[15px] leading-[1.85] text-[var(--ds-ink-muted)] sm:text-base">
+                {summary}
               </p>
-              <p className="mt-3 text-base leading-[1.85] text-[var(--ds-ink-muted)]">{summary}</p>
-            </section>
+            </div>
 
-            {/* Linked Reusable Design Points Grid (2-Column Regional Cards) */}
-            {designPoints.length > 0 && onOpenDesignPoint && (
-              <section className="border-b border-[var(--ds-border)] pb-8">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="text-sm font-bold tracking-tight text-[var(--ds-ink)]">
-                    {isZh ? '提炼的可复用设计点（点开直接体验区域效果）' : 'Extracted Reusable Design Points'}
-                  </h2>
-                  <span className="font-code text-xs text-[var(--ds-accent)]">
-                    {String(designPoints.length).padStart(2, '0')}{' '}
-                    {isZh ? '个区域模块' : 'Regions'}
-                  </span>
-                </div>
+            <dl className="divide-y divide-[var(--ds-border)] border-t border-[var(--ds-border)] text-xs lg:col-span-4 lg:border-t-0 lg:pt-0">
+              <div className="flex items-baseline justify-between gap-6 py-2.5 lg:pt-0">
+                <dt className="shrink-0 text-[var(--ds-ink-subtle)] whitespace-nowrap">
+                  {isZh ? '视觉流派' : 'Genre'}
+                </dt>
+                <dd className="text-right font-medium text-[var(--ds-ink)]">
+                  {site.referenceGenre}
+                </dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-6 py-2.5">
+                <dt className="shrink-0 text-[var(--ds-ink-subtle)] whitespace-nowrap">
+                  {isZh ? '所属门类' : 'Category'}
+                </dt>
+                <dd className="text-right font-medium text-[var(--ds-ink)]">{categoryLabel}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-6 py-2.5">
+                <dt className="shrink-0 text-[var(--ds-ink-subtle)] whitespace-nowrap">
+                  {isZh ? '收录日期' : 'Date'}
+                </dt>
+                <dd className="font-code text-[var(--ds-ink)] tabular-nums">{site.analyzedAt}</dd>
+              </div>
+              <div className="flex items-baseline justify-between gap-6 py-2.5">
+                <dt className="shrink-0 text-[var(--ds-ink-subtle)] whitespace-nowrap">
+                  {isZh ? '提炼设计点' : 'Patterns'}
+                </dt>
+                <dd className="font-code font-semibold text-[var(--ds-accent)] tabular-nums">
+                  {String(designPoints.length).padStart(2, '0')}
+                </dd>
+              </div>
+            </dl>
+          </section>
 
-                <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                  {designPoints.map((dp, idx) => (
+          {/* 3. Open Hairline Design Points (Progressive Disclosure — click for live demo & full prompt) */}
+          {designPoints.length > 0 && onOpenDesignPoint && (
+            <section className="border-b border-[var(--ds-border)] pb-12">
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 className="text-lg font-bold tracking-[-0.02em] text-[var(--ds-ink)] sm:text-xl">
+                  {isZh ? '可复用设计点' : 'Reusable Design Points'}
+                </h2>
+                <span className="font-code text-xs text-[var(--ds-ink-subtle)] tabular-nums">
+                  {String(designPoints.length).padStart(2, '0')} {isZh ? '项' : 'items'}
+                </span>
+              </div>
+
+              <div className="mt-6 grid grid-cols-1 gap-x-10 gap-y-2 md:grid-cols-2">
+                {designPoints.map((dp, idx) => {
+                  const dpTitle = cleanUxUiTitle(isZh ? dp.titleZh : dp.titleEn, isZh);
+                  const isCopied = copiedDpId === dp.id;
+
+                  return (
                     <article
                       key={dp.id}
-                      className="flex flex-col justify-between gap-4 rounded-[var(--ds-radius-panel)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-5 transition-colors hover:border-[var(--ds-border-strong)]"
+                      className="group flex flex-col justify-between gap-3 border-t border-[var(--ds-border)] py-5"
                     >
                       <div>
-                        <div className="flex items-center justify-between gap-2 font-code text-[11px] text-[var(--ds-accent)]">
-                          <span>{getDesignPointRoleLabel(dp.regionRole, isZh)}</span>
-                          <span className="text-[var(--ds-ink-subtle)]">
-                            DP.{String(idx + 1).padStart(2, '0')}
+                        <div className="flex items-center gap-2 text-[11px] text-[var(--ds-ink-subtle)]">
+                          <span className="font-code text-[var(--ds-accent)] tabular-nums">
+                            {String(idx + 1).padStart(2, '0')}
                           </span>
+                          <span aria-hidden="true">·</span>
+                          <span>{getDesignPointRoleLabel(dp.regionRole, isZh)}</span>
                         </div>
-                        <h3 className="mt-2 text-base font-bold leading-snug text-[var(--ds-ink)]">
-                          {isZh ? dp.titleZh : dp.titleEn}
+                        <h3 className="mt-1.5 text-[15px] font-semibold leading-snug tracking-tight text-[var(--ds-ink)]">
+                          <button
+                            type="button"
+                            onClick={() => onOpenDesignPoint(dp)}
+                            className="cursor-pointer text-left transition-colors group-hover:text-[var(--ds-accent)]"
+                          >
+                            {dpTitle}
+                          </button>
                         </h3>
-                        <p className="mt-2 text-xs leading-relaxed text-[var(--ds-ink-muted)] line-clamp-3">
-                          {isZh ? dp.summaryZh : dp.summaryEn}
-                        </p>
-                        <div className="mt-3 flex flex-wrap gap-x-2.5 gap-y-1 font-code text-[11px] text-[var(--ds-ink-subtle)]">
-                          {(isZh ? dp.grammarTagsZh : dp.grammarTagsEn).slice(0, 3).map((tag) => (
-                            <span key={tag}># {tag}</span>
-                          ))}
-                        </div>
                       </div>
 
-                      <div className="border-t border-[var(--ds-border)] pt-3">
+                      <div className="flex items-center justify-between gap-4 text-xs">
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            const prompt = buildDesignPointPrompt(dp, {isZh, mode: 'extended'});
+                            const ok = await copyTextToClipboard(prompt);
+                            if (!ok) return;
+                            setCopiedDpId(dp.id);
+                            window.setTimeout(() => {
+                              setCopiedDpId((curr) => (curr === dp.id ? null : curr));
+                            }, 1800);
+                          }}
+                          className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-[var(--ds-ink-muted)] transition-colors hover:text-[var(--ds-accent)]"
+                        >
+                          {isCopied ? (
+                            <>
+                              <Check className="h-3.5 w-3.5 text-[var(--ds-accent)]" />
+                              <span className="text-[var(--ds-accent)]">
+                                {isZh ? '已复制提示词' : 'Copied'}
+                              </span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3.5 w-3.5" />
+                              <span>{isZh ? '复制提示词' : 'Copy Prompt'}</span>
+                            </>
+                          )}
+                        </button>
+
                         <button
                           type="button"
                           onClick={() => onOpenDesignPoint(dp)}
-                          className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[var(--ds-ink)] hover:text-[var(--ds-accent)]"
+                          className="cursor-pointer font-medium text-[var(--ds-ink-subtle)] transition-colors hover:text-[var(--ds-ink)]"
                         >
-                          <Monitor className="h-3.5 w-3.5 text-[var(--ds-accent)]" />
-                          <span>{isZh ? '打开区域效果与规范 →' : 'Inspect Live Region →'}</span>
+                          {isZh ? '预览手感 →' : 'Preview →'}
                         </button>
                       </div>
                     </article>
-                  ))}
-                </div>
-              </section>
-            )}
+                  );
+                })}
+              </div>
+            </section>
+          )}
 
-            {/* Preserved Signature Mechanics */}
-            <section>
-              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ds-ink-subtle)]">
-                {isZh ? '保留的标志性体验机制' : 'Preserved Signature Mechanics'}
+          {/* 4. Signature Mechanics (Clean Numbered Ledger with Progressive Expand) */}
+          {moments.length > 0 && (
+            <section className="max-w-[820px]">
+              <h2 className="text-lg font-bold tracking-[-0.02em] text-[var(--ds-ink)] sm:text-xl">
+                {isZh ? '核心体验机制' : 'Signature Mechanics'}
               </h2>
-              <ol className="mt-4 divide-y divide-[var(--ds-border)] border-y border-[var(--ds-border)]">
-                {moments.map((m, idx) => (
+              <ol className="mt-5 divide-y divide-[var(--ds-border)] border-y border-[var(--ds-border)]">
+                {visibleMoments.map((m, idx) => (
                   <li
                     key={idx}
-                    className="flex gap-4 py-3.5 text-sm leading-relaxed text-[var(--ds-ink-muted)]"
+                    className="flex gap-4 py-4 text-sm leading-[1.75] text-[var(--ds-ink-muted)]"
                   >
-                    <span className="pt-0.5 font-code text-xs font-semibold text-[var(--ds-accent)]">
+                    <span className="pt-0.5 font-code text-xs font-semibold text-[var(--ds-accent)] tabular-nums">
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                     <span className="text-[var(--ds-ink)]">{m}</span>
                   </li>
                 ))}
               </ol>
+
+              {moments.length > 3 && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllMoments((prev) => !prev)}
+                  className="mt-4 inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[var(--ds-ink-muted)] transition-colors hover:text-[var(--ds-accent)]"
+                >
+                  <span>
+                    {showAllMoments
+                      ? isZh
+                        ? '收起部分机制'
+                        : 'Show fewer'
+                      : isZh
+                        ? `展开全部 ${moments.length} 项机制`
+                        : `Show all ${moments.length} mechanics`}
+                  </span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                      showAllMoments ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+              )}
             </section>
-          </div>
+          )}
 
-          {/* Right Sticky Engineering & Archive Ledger (4 Cols) */}
-          <aside className="space-y-6 lg:sticky lg:top-24 lg:col-span-4">
-            <div className="rounded-[var(--ds-radius-panel)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-5">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ds-ink-subtle)]">
-                {isZh ? '归档元数据' : 'Archive Metadata'}
-              </h2>
-              <dl className="mt-4 space-y-3 text-xs">
-                <div className="flex justify-between gap-4 border-b border-[var(--ds-border)] pb-2.5">
-                  <dt className="text-[var(--ds-ink-subtle)]">
-                    {isZh ? '参考设计流派' : 'Reference Genre'}
-                  </dt>
-                  <dd className="text-right font-medium text-[var(--ds-ink)]">
-                    {site.referenceGenre}
-                  </dd>
-                </div>
-                <div className="flex justify-between gap-4 border-b border-[var(--ds-border)] pb-2.5">
-                  <dt className="text-[var(--ds-ink-subtle)]">
-                    {isZh ? '隔离目录' : 'Directory'}
-                  </dt>
-                  <dd className="font-code text-[var(--ds-ink)]">sites/{site.slug}/</dd>
-                </div>
-                <div className="flex justify-between gap-4 border-b border-[var(--ds-border)] pb-2.5">
-                  <dt className="text-[var(--ds-ink-subtle)]">
-                    {isZh ? '收录日期' : 'Analyzed'}
-                  </dt>
-                  <dd className="font-code text-[var(--ds-ink)]">{site.analyzedAt}</dd>
-                </div>
-                <div className="flex justify-between gap-4">
-                  <dt className="text-[var(--ds-ink-subtle)]">
-                    {isZh ? '关联设计点数' : 'Design Points'}
-                  </dt>
-                  <dd className="font-code text-[var(--ds-accent)]">
-                    {String(designPoints.length).padStart(2, '0')}
-                  </dd>
-                </div>
-              </dl>
-            </div>
-
-            <div className="rounded-[var(--ds-radius-panel)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-5">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--ds-ink-subtle)]">
-                {isZh ? '独立交付文件清单' : 'Isolated File Manifest'}
-              </h2>
-              <ul className="mt-4 space-y-2 font-code text-xs text-[var(--ds-ink-muted)]">
-                {site.files.map((file) => (
-                  <li key={file} className="flex items-center gap-2">
-                    <FolderOpen className="h-3.5 w-3.5 shrink-0 text-[var(--ds-accent)]" />
-                    <span className="truncate">
-                      sites/{site.slug}/{file}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="rounded-[var(--ds-radius-panel)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)] p-5">
-              <p className="text-xs leading-relaxed text-[var(--ds-ink-muted)]">
+          {/* 5. Progressive Disclosure: Collapsed Technical File Manifest */}
+          <details className="group border-t border-[var(--ds-border)] pt-5">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xs font-medium text-[var(--ds-ink-subtle)] transition-colors hover:text-[var(--ds-ink)] [&::-webkit-details-marker]:hidden">
+              <span>
                 {isZh
-                  ? '查看完整的 8 维 UX/UI 拆解、IA 构图约束、发散载体映射与 Token 系统推导过程。'
-                  : 'Read the full 8-dimension UX/UI dissection, IA locks, carrier mapping, and token derivations.'}
-              </p>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('report');
-                  window.scrollTo({top: 0, behavior: 'smooth'});
-                }}
-                className="mt-3 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[var(--ds-radius-control)] border border-[var(--ds-border-strong)] bg-[var(--ds-canvas)] px-4 py-2.5 text-xs font-semibold text-[var(--ds-ink)] transition-colors hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent)]"
-              >
-                <BookOpen className="h-3.5 w-3.5" />
-                <span>{isZh ? '阅读完整分析报告 →' : 'Read Full Analysis Report →'}</span>
-              </button>
-            </div>
-          </aside>
-        </div>
-      ) : activeTab === 'spec' ? (
+                  ? `工程交付清单（sites/${site.slug}/ · ${site.files.length} 个文件）`
+                  : `Technical Manifest (sites/${site.slug}/ · ${site.files.length} files)`}
+              </span>
+              <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-open:rotate-180" />
+            </summary>
+
+            <ul className="mt-4 grid grid-cols-1 gap-2 font-code text-xs text-[var(--ds-ink-muted)] sm:grid-cols-2 lg:grid-cols-3">
+              {site.files.map((file) => (
+                <li key={file} className="flex items-center gap-2 py-1">
+                  <FolderOpen className="h-3.5 w-3.5 shrink-0 text-[var(--ds-accent)]" />
+                  <span className="truncate">
+                    sites/{site.slug}/{file}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </motion.div>
+      ) : activeTab === 'spec' || !__SHOW_REFERENCE_SOURCES__ ? (
         <DesignSpecPanel site={site} isZh={isZh} />
       ) : (
         <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-9">
             {reportLoading && (
               <p className="text-sm text-[var(--ds-ink-muted)]">
                 {isZh ? '正在读取 analysis-report.md…' : 'Loading analysis-report.md…'}
@@ -484,24 +548,21 @@ export const SiteDetailPage: React.FC<SiteDetailPageProps> = ({
             {!reportLoading && !reportError && <MarkdownReader markdown={reportMarkdown} />}
           </div>
 
-          <aside className="space-y-4 lg:sticky lg:top-24 lg:col-span-4">
-            <div className="rounded-[var(--ds-radius-panel)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-5 text-xs">
-              <h2 className="font-semibold uppercase tracking-[0.14em] text-[var(--ds-ink-subtle)]">
-                {isZh ? '报告源文件' : 'Report Source'}
-              </h2>
-              <p className="mt-2 font-code text-[var(--ds-ink)]">{site.reportPath}</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setActiveTab('overview');
-                  window.scrollTo({top: 0, behavior: 'smooth'});
-                }}
-                className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[var(--ds-radius-control)] border border-[var(--ds-border-strong)] bg-[var(--ds-canvas)] px-3 py-2 font-semibold text-[var(--ds-ink)] hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent)]"
-              >
-                <Layers className="h-3.5 w-3.5" />
-                <span>{isZh ? '← 返回构图拆解与设计点' : '← Back to Overview'}</span>
-              </button>
-            </div>
+          <aside className="space-y-3 border-t border-[var(--ds-border)] pt-4 text-xs lg:sticky lg:top-24 lg:col-span-3 lg:border-t-0 lg:pt-0">
+            <p className="font-semibold text-[var(--ds-ink-subtle)]">
+              {isZh ? '报告源文件' : 'Report File'}
+            </p>
+            <p className="font-code text-[var(--ds-ink-muted)] break-all">{site.reportPath}</p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab('overview');
+                window.scrollTo({top: 0, behavior: 'smooth'});
+              }}
+              className="mt-2 inline-flex cursor-pointer items-center gap-1 font-medium text-[var(--ds-accent)] hover:underline underline-offset-4"
+            >
+              <span>{isZh ? '← 返回作品概览' : '← Back to Overview'}</span>
+            </button>
           </aside>
         </div>
       )}

@@ -27,31 +27,44 @@
   --ds-code-bg: #21150f;
   --ds-code-ink: #fcfbf8;
 
+  /* Ambient Atmosphere (Warm Gallery Wash + Fine Print Grain) */
+  --ds-aura-1: rgba(217, 56, 30, 0.095);
+  --ds-aura-2: rgba(168, 129, 74, 0.115);
+  --ds-grid-line: rgba(33, 21, 15, 0.036);
+  --ds-grain-opacity: 0.036;
+
   /* Theme Typography & Radii */
   --ds-font-display: "Cormorant Garamond", "Noto Serif SC", Georgia, serif;
   --ds-display-style: italic;
-  --ds-radius-frame: 2px;
-  --ds-radius-panel: 2px;
-  --ds-radius-control: 2px;
+  --ds-radius-frame: 10px;
+  --ds-radius-panel: 14px;
+  --ds-radius-control: 6px;
 }
 
 :root[data-theme="atelier"].dark {
-  --ds-canvas: #0e0c0b;
-  --ds-header-bg: rgba(14, 12, 11, 0.92);
-  --ds-surface: #161311;
-  --ds-surface-raised: #1e1a17;
-  --ds-ink: #f3efe9;
-  --ds-ink-muted: rgba(243, 239, 233, 0.72);
-  --ds-ink-subtle: rgba(243, 239, 233, 0.50);
-  --ds-border: rgba(243, 239, 233, 0.10);
-  --ds-border-strong: rgba(243, 239, 233, 0.24);
+  --ds-canvas: #0c0a09;
+  --ds-header-bg: rgba(12, 10, 9, 0.78);
+  --ds-surface: #151210;
+  --ds-surface-raised: #1d1815;
+  --ds-ink: #f4efe8;
+  --ds-ink-muted: rgba(244, 239, 232, 0.72);
+  --ds-ink-subtle: rgba(244, 239, 232, 0.48);
+  --ds-border: rgba(244, 239, 232, 0.09);
+  --ds-border-strong: rgba(244, 239, 232, 0.22);
 
   --ds-accent: #ff5d38;
   --ds-accent-hover: #ff7a5c;
   --ds-accent-soft: rgba(255, 93, 56, 0.14);
-  --ds-accent-ink: #0e0c0b;
+  --ds-accent-ink: #0c0a09;
   --ds-accent-secondary: #c9a87c;
 
-  --ds-code-bg: #080706;
-  --ds-code-ink: #f3efe9;
+  --ds-aura-1: rgba(255, 93, 56, 0.13);
+  --ds-aura-2: rgba(201, 168, 124, 0.10);
+  --ds-grid-line: rgba(244, 239, 232, 0.045);
+  --ds-grain-opacity: 0.048;
+
+  --ds-code-bg: #070605;
+  --ds-code-ink: #f4efe8;
+  --ds-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 36px -18px rgba(0, 0, 0, 0.55);
+  --ds-shadow-card-hover: 0 2px 8px rgba(0, 0, 0, 0.45), 0 26px 56px -18px rgba(0, 0, 0, 0.75);
 }

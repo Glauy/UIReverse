@@ -1,5 +1,12 @@
 import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+  useScroll,
+  useSpring,
+} from 'motion/react';
+import {
   ArrowUpRight,
   ExternalLink,
   LayoutGrid,
@@ -17,6 +24,8 @@ import {SiteDetailPage, type SiteEntry} from './components/SiteDetailPage';
 import {SitePreviewThumbnail} from './components/SitePreviewThumbnail';
 import {DesignPointsView} from './components/DesignPointsView';
 import {DesignPointModal, type DesignPointEntry} from './components/DesignPointModal';
+import {HomeView} from './components/HomeView';
+import type {NormalizedDesignPointRole} from './utils/designPointPrompt';
 
 type CategoryId =
   | 'all'
@@ -29,6 +38,15 @@ type CategoryId =
   | 'hardware';
 type ThemeId = 'atelier' | 'swiss' | 'botanical';
 type ColorMode = 'light' | 'dark';
+type PageId = 'home' | 'works' | 'design-points';
+
+function readInitialPageFromHash(): PageId {
+  if (typeof window === 'undefined') return 'home';
+  const h = window.location.hash;
+  if (h === '#works' || h === '#archive') return 'works';
+  if (h === '#design-points') return 'design-points';
+  return 'home';
+}
 
 const SITES = sitesData as SiteEntry[];
 const DESIGN_POINTS = designPointsData as DesignPointEntry[];
@@ -170,7 +188,11 @@ export default function App() {
 
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryId>('all');
-  const [viewMode, setViewMode] = useState<'gallery' | 'index' | 'design-points'>('gallery');
+  const [activePage, setActivePage] = useState<PageId>(() => readInitialPageFromHash());
+  const [worksDisplay, setWorksDisplay] = useState<'gallery' | 'index'>('gallery');
+  const [visibleWorksCount, setVisibleWorksCount] = useState(18);
+  const worksSentinelRef = useRef<HTMLDivElement | null>(null);
+  const [dpInitialRole, setDpInitialRole] = useState<'all' | NormalizedDesignPointRole>('all');
   const [thumbMode, setThumbMode] = useState<'hero' | 'cover'>('hero');
   const [activeDetailSite, setActiveDetailSite] = useState<SiteEntry | null>(() => {
     if (typeof window === 'undefined') return null;
@@ -181,6 +203,16 @@ export default function App() {
   });
   const [activePreview, setActivePreview] = useState<SiteEntry | null>(null);
   const [activeDesignPoint, setActiveDesignPoint] = useState<DesignPointEntry | null>(null);
+  const [bundledDesignPointIds, setBundledDesignPointIds] = useState<string[]>(() => {
+    if (typeof window === 'undefined') return [];
+    try {
+      const saved = window.localStorage.getItem('ui-reverse-dp-bundle');
+      const parsed = saved ? JSON.parse(saved) : [];
+      return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : [];
+    } catch {
+      return [];
+    }
+  });
   const [viewportMode, setViewportMode] = useState<'desktop' | 'mobile'>('desktop');
   const [showGuide, setShowGuide] = useState(false);
   const [highlightedSlug, setHighlightedSlug] = useState<string | null>(null);
@@ -190,6 +222,12 @@ export default function App() {
   const pendingRestoreRef = useRef<{scrollY: number | null; slug: string | null} | null>(null);
 
   const isZh = lang === 'zh';
+  const {scrollYProgress} = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 240,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   // Sync visual theme & dark class cleanly to root <html>
   useEffect(() => {
@@ -199,6 +237,20 @@ export default function App() {
     window.localStorage.setItem('ui-reverse-theme', theme);
     window.localStorage.setItem('ui-reverse-mode', colorMode);
   }, [theme, colorMode]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('ui-reverse-dp-bundle', JSON.stringify(bundledDesignPointIds));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [bundledDesignPointIds]);
+
+  const toggleBundleDesignPoint = (dp: DesignPointEntry) => {
+    setBundledDesignPointIds((prev) =>
+      prev.includes(dp.id) ? prev.filter((id) => id !== dp.id) : [...prev, dp.id]
+    );
+  };
 
   const categoryCounts = useMemo(() => {
     const counts: Record<CategoryId, number> = {
@@ -226,7 +278,9 @@ export default function App() {
   const siblingsMap = useMemo(() => {
     const map = new Map<string, SiteEntry[]>();
     SITES.forEach((s) => {
-      const key = normalizeRefUrl(s.referenceUrl);
+      const key = __SHOW_REFERENCE_SOURCES__
+        ? normalizeRefUrl(s.referenceUrl)
+        : s.seriesKey || s.slug;
       const list = map.get(key) ?? [];
       list.push(s);
       map.set(key, list);
@@ -243,9 +297,9 @@ export default function App() {
       if (!rawQ) return true;
       const haystack = [
         site.slug,
-        site.referenceName,
-        site.referenceUrl,
-        normalizeRefUrl(site.referenceUrl),
+        ...(__SHOW_REFERENCE_SOURCES__
+          ? [site.referenceName, site.referenceUrl, normalizeRefUrl(site.referenceUrl)]
+          : []),
         site.referenceGenre,
         site.productName,
         site.productNameZh,
@@ -259,6 +313,34 @@ export default function App() {
       return haystack.includes(rawQ) || (normalizedQ.length > 0 && haystack.includes(normalizedQ));
     });
   }, [query, category]);
+
+  const worksBatchSize = worksDisplay === 'index' ? 24 : 18;
+
+  useEffect(() => {
+    setVisibleWorksCount(worksDisplay === 'index' ? 24 : 18);
+  }, [category, query, worksDisplay]);
+
+  const visibleSites = useMemo(
+    () => filteredSites.slice(0, visibleWorksCount),
+    [filteredSites, visibleWorksCount]
+  );
+  const hasMoreWorks = visibleWorksCount < filteredSites.length;
+  const remainingWorksCount = Math.max(0, filteredSites.length - visibleWorksCount);
+
+  useEffect(() => {
+    const el = worksSentinelRef.current;
+    if (!el || !hasMoreWorks || activePage !== 'works' || activeDetailSite !== null) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleWorksCount((prev) => Math.min(filteredSites.length, prev + worksBatchSize));
+        }
+      },
+      {rootMargin: '320px 0px', threshold: 0}
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [hasMoreWorks, filteredSites.length, worksBatchSize, activePage, activeDetailSite]);
 
   const designPointsBySite = useMemo(() => {
     const map = new Map<string, DesignPointEntry[]>();
@@ -294,6 +376,12 @@ export default function App() {
   const closeSiteDetail = (restoreScroll = true, fromPopState = false) => {
     const slug = activeDetailSite?.slug ?? returnAnchorSlugRef.current;
     if (restoreScroll) {
+      if (slug) {
+        const targetPos = filteredSites.findIndex((s) => s.slug === slug);
+        if (targetPos >= 0 && targetPos >= visibleWorksCount) {
+          setVisibleWorksCount(Math.min(filteredSites.length, targetPos + 6));
+        }
+      }
       pendingRestoreRef.current = {
         scrollY: savedScrollYRef.current,
         slug,
@@ -305,7 +393,8 @@ export default function App() {
     setActiveDetailSite(null);
 
     if (!fromPopState && window.location.hash.startsWith('#site-')) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      const fallbackHash = activePage === 'home' ? '#home' : activePage === 'works' ? '#works' : '#design-points';
+      window.history.replaceState(null, '', window.location.pathname + window.location.search + fallbackHash);
     }
   };
 
@@ -339,10 +428,11 @@ export default function App() {
     return () => window.clearTimeout(timer);
   }, [activeDetailSite]);
 
-  // Sync browser native Back / Forward buttons cleanly with detail page & anchor restoration
+  // Sync browser native Back / Forward buttons cleanly with pages & detail anchors
   useEffect(() => {
     const onPopState = () => {
-      const match = window.location.hash.match(/^#site-(.+)$/);
+      const h = window.location.hash;
+      const match = h.match(/^#site-(.+)$/);
       if (match) {
         const slug = decodeURIComponent(match[1]);
         const found = siteBySlug.get(slug);
@@ -357,6 +447,13 @@ export default function App() {
       }
       if (activeDetailSite) {
         closeSiteDetail(true, true);
+      }
+      if (h === '#works' || h === '#archive') {
+        setActivePage('works');
+      } else if (h === '#design-points') {
+        setActivePage('design-points');
+      } else {
+        setActivePage('home');
       }
     };
     window.addEventListener('popstate', onPopState);
@@ -381,71 +478,106 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [activePreview, activeDesignPoint, showGuide, activeDetailSite]);
 
-  const jumpToArchive = (mode: 'gallery' | 'index' | 'design-points') => {
-    closeSiteDetail(false);
-    setViewMode(mode);
-    const targetId = mode === 'design-points' ? 'design-points' : 'archive';
-    setTimeout(() => {
-      document.getElementById(targetId)?.scrollIntoView({behavior: 'smooth'});
-    }, 0);
+  const navigateToPage = (
+    page: PageId,
+    options?: {category?: CategoryId; dpRole?: 'all' | NormalizedDesignPointRole}
+  ) => {
+    if (activeDetailSite) {
+      closeSiteDetail(false);
+    }
+    if (options?.category) {
+      setCategory(options.category);
+    }
+    if (options?.dpRole) {
+      setDpInitialRole(options.dpRole);
+    }
+    setActivePage(page);
+
+    const targetHash =
+      page === 'home' ? '#home' : page === 'works' ? '#works' : '#design-points';
+    if (window.location.hash !== targetHash) {
+      window.history.pushState({page}, '', targetHash);
+    }
+    window.scrollTo({top: 0, behavior: 'smooth'});
   };
 
+  const navItems: {id: PageId; zh: string; en: string}[] = [
+    {id: 'home', zh: '首页', en: 'Home'},
+    {id: 'works', zh: '作品库', en: 'Works'},
+    {id: 'design-points', zh: '设计点库', en: 'Design Points'},
+  ];
+
+  const homeCategories = useMemo(
+    () =>
+      CATEGORIES.filter((c) => c.id !== 'all').map((c) => ({
+        id: c.id,
+        zh: c.zh,
+        en: c.en,
+        count: categoryCounts[c.id],
+      })),
+    [categoryCounts]
+  );
+
   return (
-    <div id="top" className="min-h-screen bg-[var(--ds-canvas)] text-[var(--ds-ink)]">
-      {/* Strict 3-Zone Top Bar with Visual Theme & Dark Mode Switchers */}
-      <header className="sticky top-0 z-30 border-b border-[var(--ds-border)] bg-[var(--ds-header-bg)] backdrop-blur-md">
+    <MotionConfig reducedMotion="user">
+    <div id="top" className="relative min-h-screen bg-[var(--ds-canvas)] text-[var(--ds-ink)]">
+      {/* Living Ambient Atmospheric Canvas (Gradual drift aura + drafting grid + analog grain) */}
+      <div className="atelier-backdrop" aria-hidden="true">
+        <div className="atelier-aura atelier-aura-primary" />
+        <div className="atelier-aura atelier-aura-secondary" />
+        <div className="atelier-aura atelier-aura-tertiary" />
+        <div className="atelier-grid" />
+        <div className="atelier-grain" />
+      </div>
+
+      {/* Strict 3-Zone Frosted Top Bar */}
+      <header className="sticky top-0 z-30 border-b border-[var(--ds-border)] bg-[var(--ds-header-bg)] backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1380px] items-center justify-between gap-6 px-5 lg:px-10">
           {/* Zone 1: Single-line Wordmark */}
           <a
-            href="#top"
+            href="#home"
             onClick={(e) => {
               e.preventDefault();
-              closeSiteDetail(false);
-              window.scrollTo({top: 0, behavior: 'smooth'});
+              navigateToPage('home');
             }}
             className="text-lg font-bold tracking-tight text-[var(--ds-ink)] lowercase whitespace-nowrap shrink-0"
           >
             ui-reverse
           </a>
 
-          {/* Zone 2: Clean Single-line Navigation */}
+          {/* Zone 2: Clean Converged Navigation with Shared-Element Underline */}
           <nav
             className="hidden items-center gap-7 text-sm font-medium text-[var(--ds-ink-muted)] lg:flex"
             aria-label="Primary"
           >
-            <button
-              type="button"
-              onClick={() => jumpToArchive('gallery')}
-              className={`cursor-pointer hover:text-[var(--ds-ink)] hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
-                !activeDetailSite && viewMode === 'gallery' ? 'text-[var(--ds-ink)] underline' : ''
-              }`}
-            >
-              {isZh ? '作品画廊' : 'Gallery'}
-            </button>
-            <button
-              type="button"
-              onClick={() => jumpToArchive('index')}
-              className={`cursor-pointer hover:text-[var(--ds-ink)] hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
-                !activeDetailSite && viewMode === 'index' ? 'text-[var(--ds-ink)] underline' : ''
-              }`}
-            >
-              {isZh ? '索引目录' : 'Index Ledger'}
-            </button>
-            <button
-              type="button"
-              onClick={() => jumpToArchive('design-points')}
-              className={`cursor-pointer hover:text-[var(--ds-ink)] hover:underline underline-offset-4 whitespace-nowrap shrink-0 ${
-                !activeDetailSite && viewMode === 'design-points' ? 'text-[var(--ds-ink)] underline' : ''
-              }`}
-            >
-              {isZh ? '设计点' : 'Design Points'}
-            </button>
+            {navItems.map((item) => {
+              const active = !activeDetailSite && activePage === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => navigateToPage(item.id)}
+                  className={`relative cursor-pointer py-1.5 transition-colors hover:text-[var(--ds-ink)] whitespace-nowrap shrink-0 ${
+                    active ? 'font-semibold text-[var(--ds-ink)]' : ''
+                  }`}
+                >
+                  <span>{isZh ? item.zh : item.en}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="nav-active-rule"
+                      transition={{type: 'spring', stiffness: 420, damping: 34}}
+                      className="absolute inset-x-0 -bottom-[2px] h-[2px] bg-[var(--ds-accent)]"
+                    />
+                  )}
+                </button>
+              );
+            })}
             <button
               type="button"
               onClick={() => setShowGuide(true)}
-              className="cursor-pointer hover:text-[var(--ds-ink)] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+              className="cursor-pointer py-1.5 transition-colors hover:text-[var(--ds-ink)] whitespace-nowrap shrink-0"
             >
-              {isZh ? '目录架构' : 'Architecture'}
+              {isZh ? '架构说明' : 'Architecture'}
             </button>
           </nav>
 
@@ -453,7 +585,7 @@ export default function App() {
           <div className="flex items-center gap-2.5 shrink-0">
             {/* 3 Visual Directions */}
             <div
-              className="hidden sm:inline-flex items-center rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] p-0.5"
+              className="hidden sm:inline-flex items-center rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)]/55 p-0.5 backdrop-blur-sm"
               role="group"
               aria-label={isZh ? '切换视觉风格' : 'Visual Theme'}
             >
@@ -464,13 +596,20 @@ export default function App() {
                     key={t.id}
                     type="button"
                     onClick={() => setTheme(t.id)}
-                    className={`cursor-pointer rounded-[var(--ds-radius-control)] px-2.5 py-1 text-xs transition-colors whitespace-nowrap shrink-0 ${
+                    className={`relative cursor-pointer rounded-[var(--ds-radius-control)] px-2.5 py-1 text-xs transition-colors whitespace-nowrap shrink-0 ${
                       active
-                        ? 'bg-[var(--ds-surface)] font-semibold text-[var(--ds-ink)]'
+                        ? 'font-semibold text-[var(--ds-ink)]'
                         : 'font-medium text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]'
                     }`}
                   >
-                    {isZh ? t.zh : t.en}
+                    {active && (
+                      <motion.span
+                        layoutId="theme-pill-indicator"
+                        transition={{type: 'spring', stiffness: 450, damping: 34}}
+                        className="absolute inset-0 rounded-[var(--ds-radius-control)] bg-[var(--ds-surface-raised)] shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">{isZh ? t.zh : t.en}</span>
                   </button>
                 );
               })}
@@ -504,7 +643,7 @@ export default function App() {
                     : 'Switch to light mode'
               }
               title={colorMode === 'light' ? (isZh ? '夜间模式' : 'Dark Mode') : isZh ? '日间模式' : 'Light Mode'}
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] text-[var(--ds-ink)] transition-colors hover:bg-[var(--ds-surface)] hover:border-[var(--ds-border-strong)] shrink-0"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)]/55 text-[var(--ds-ink)] backdrop-blur-sm transition-colors hover:bg-[var(--ds-surface)] hover:border-[var(--ds-border-strong)] shrink-0"
             >
               {colorMode === 'light' ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
             </button>
@@ -519,109 +658,175 @@ export default function App() {
             </button>
           </div>
         </div>
+
+        {/* Mobile Compact Sub-Nav Row (Keeps total sticky height well under mobile cap) */}
+        <div className="flex items-center gap-6 overflow-x-auto border-t border-[var(--ds-border)] px-5 py-2 text-xs lg:hidden">
+          {navItems.map((item) => {
+            const active = !activeDetailSite && activePage === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => navigateToPage(item.id)}
+                className={`cursor-pointer whitespace-nowrap shrink-0 ${
+                  active ? 'font-semibold text-[var(--ds-accent)]' : 'text-[var(--ds-ink-muted)]'
+                }`}
+              >
+                {isZh ? item.zh : item.en}
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setShowGuide(true)}
+            className="cursor-pointer whitespace-nowrap shrink-0 text-[var(--ds-ink-muted)]"
+          >
+            {isZh ? '架构说明' : 'Guide'}
+          </button>
+        </div>
+
+        {/* Ultra-thin Scroll Reading Progress Hairline */}
+        <motion.div
+          style={{scaleX: smoothProgress, transformOrigin: '0% 50%'}}
+          className="pointer-events-none h-[2px] w-full bg-[var(--ds-accent)]/85"
+        />
       </header>
 
-      <main className="mx-auto max-w-[1380px] px-5 pb-24 pt-10 lg:px-10 lg:pt-14">
-        {activeDetailSite ? (
-          <SiteDetailPage
-            site={activeDetailSite}
-            siteIndex={siteOrderMap.get(activeDetailSite.slug) ?? 0}
-            categoryLabel={getCategoryLabel(getSiteCategory(activeDetailSite.slug), isZh)}
-            isZh={isZh}
-            siblings={siblingsMap.get(normalizeRefUrl(activeDetailSite.referenceUrl)) ?? []}
-            designPoints={designPointsBySite.get(activeDetailSite.slug) ?? []}
-            onBack={() => closeSiteDetail(true)}
-            onOpenPreview={(site) => {
-              setViewportMode('desktop');
-              setActivePreview(site);
-            }}
-            onSelectSite={(site) => openSiteDetail(site)}
-            onFilterByReference={(refUrl) => {
-              setViewMode('gallery');
-              setCategory('all');
-              setQuery(normalizeRefUrl(refUrl));
-              closeSiteDetail(false);
-              setTimeout(() => {
-                document.getElementById('archive')?.scrollIntoView({behavior: 'smooth'});
-              }, 0);
-            }}
-            onOpenDesignPoint={(dp) => setActiveDesignPoint(dp)}
-          />
-        ) : (
-          <>
-        {/* Clean Editorial Masthead */}
-        <section className="border-b border-[var(--ds-border)] pb-9">
-          <p className="text-xs font-semibold tracking-wider text-[var(--ds-accent)]">
-            {isZh ? '逆向设计档案与再创作工坊' : 'Curated Reverse Design Archive'}
-          </p>
-
-          <div className="mt-3 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-            <h1 className="headline-balance max-w-[740px] text-[clamp(2.1rem,4.5vw,3.75rem)] font-bold leading-[1.06] tracking-[-0.03em]">
-              {isZh ? (
-                <>
-                  高端站点逆向与{' '}
-                  <span className="font-editorial font-normal text-[var(--ds-accent)]">灵魂</span>{' '}
-                  作品索引
-                </>
-              ) : (
-                <>
-                  Curated UI{' '}
-                  <span className="font-editorial font-normal text-[var(--ds-accent)]">Reverse</span>{' '}
-                  Atelier
-                </>
-              )}
-            </h1>
-
-            <div className="flex flex-wrap items-baseline gap-6 text-xs text-[var(--ds-ink-muted)]">
-              <span>
-                <strong className="font-code text-lg font-semibold text-[var(--ds-ink)]">
-                  {String(SITES.length).padStart(2, '0')}
-                </strong>{' '}
-                {isZh ? '个独立归档站点' : 'Isolated Sites'}
-              </span>
-              <span aria-hidden="true">·</span>
-              <span>
-                <strong className="font-code text-lg font-semibold text-[var(--ds-ink)]">
-                  {String(CATEGORIES.length - 1).padStart(2, '0')}
-                </strong>{' '}
-                {isZh ? '个行业门类' : 'Categories'}
-              </span>
-              <span aria-hidden="true">·</span>
-              <button
-                type="button"
-                onClick={() => jumpToArchive('design-points')}
-                className="cursor-pointer hover:text-[var(--ds-accent)]"
-              >
-                <strong className="font-code text-lg font-semibold text-[var(--ds-ink)]">
-                  {String(DESIGN_POINTS.length).padStart(2, '0')}
-                </strong>{' '}
-                {isZh ? '个可复用设计点' : 'Design Points'}
-              </button>
-            </div>
-          </div>
-        </section>
-
-        {/* Conditional Design Points Dimension View vs Existing Sites Gallery/Index */}
-        {viewMode === 'design-points' ? (
-          <DesignPointsView
-            designPoints={DESIGN_POINTS}
-            isZh={isZh}
-            onSelectDesignPoint={(dp) => setActiveDesignPoint(dp)}
-            onOpenSourceSite={(slug) => {
-              const target = siteBySlug.get(slug);
-              if (target) openSiteDetail(target);
-            }}
-          />
-        ) : (
-        /* Scalable Two-Tier Discovery & View Controls */
-        <section id="archive" className="pt-6">
-          {/* Tier 1: Dedicated Full-Width Category Tab Rail */}
-          <div className="border-b border-[var(--ds-border)]">
-            <div
-              className="-mb-px flex items-center gap-1 overflow-x-auto sm:gap-2"
-              role="tablist"
-              aria-label={isZh ? '按行业分类筛选' : 'Filter by category'}
+      <main className="relative z-10 mx-auto max-w-[1380px] px-5 pb-20 pt-8 lg:px-10 lg:pt-12">
+        <AnimatePresence mode="wait">
+          {activeDetailSite ? (
+            <motion.div
+              key={`detail-${activeDetailSite.slug}`}
+              initial={{opacity: 0, y: 12}}
+              animate={{opacity: 1, y: 0}}
+              exit={{opacity: 0, y: -8}}
+              transition={{duration: 0.25, ease: [0.16, 1, 0.3, 1]}}
             >
+              <SiteDetailPage
+                site={activeDetailSite}
+                siteIndex={siteOrderMap.get(activeDetailSite.slug) ?? 0}
+                categoryLabel={getCategoryLabel(getSiteCategory(activeDetailSite.slug), isZh)}
+                isZh={isZh}
+                siblings={
+                  siblingsMap.get(
+                    __SHOW_REFERENCE_SOURCES__
+                      ? normalizeRefUrl(activeDetailSite.referenceUrl)
+                      : activeDetailSite.seriesKey || activeDetailSite.slug
+                  ) ?? []
+                }
+                designPoints={designPointsBySite.get(activeDetailSite.slug) ?? []}
+                onBack={() => closeSiteDetail(true)}
+                onOpenPreview={(site) => {
+                  setViewportMode('desktop');
+                  setActivePreview(site);
+                }}
+                onSelectSite={(site) => openSiteDetail(site)}
+                onFilterByReference={
+                  __SHOW_REFERENCE_SOURCES__
+                    ? (refUrl) => {
+                        setWorksDisplay('gallery');
+                        setCategory('all');
+                        setQuery(normalizeRefUrl(refUrl));
+                        navigateToPage('works', {category: 'all'});
+                      }
+                    : undefined
+                }
+                onOpenDesignPoint={(dp) => setActiveDesignPoint(dp)}
+              />
+            </motion.div>
+          ) : activePage === 'home' ? (
+            <motion.div
+              key="page-home"
+              initial={{opacity: 0, y: 12}}
+              animate={{opacity: 1, y: 0}}
+              exit={{opacity: 0, y: -8}}
+              transition={{duration: 0.28, ease: [0.16, 1, 0.3, 1]}}
+            >
+              <HomeView
+                sites={SITES}
+                designPoints={DESIGN_POINTS}
+                categories={homeCategories}
+                isZh={isZh}
+                bundledIds={bundledDesignPointIds}
+                getSiteCategoryLabel={(slug) => getCategoryLabel(getSiteCategory(slug), isZh)}
+                onNavigateWorks={(catId) =>
+                  navigateToPage('works', {category: (catId as CategoryId) ?? 'all'})
+                }
+                onNavigateDesignPoints={(role) =>
+                  navigateToPage('design-points', {dpRole: role ?? 'all'})
+                }
+                onOpenSiteDetail={(site) => openSiteDetail(site)}
+                onOpenPreview={(site) => {
+                  setViewportMode('desktop');
+                  setActivePreview(site);
+                }}
+                onOpenDesignPoint={(dp) => setActiveDesignPoint(dp)}
+                onToggleBundle={toggleBundleDesignPoint}
+              />
+            </motion.div>
+          ) : activePage === 'design-points' ? (
+            <motion.div
+              key="page-design-points"
+              initial={{opacity: 0, y: 12}}
+              animate={{opacity: 1, y: 0}}
+              exit={{opacity: 0, y: -8}}
+              transition={{duration: 0.26, ease: [0.16, 1, 0.3, 1]}}
+            >
+              <DesignPointsView
+                designPoints={DESIGN_POINTS}
+                isZh={isZh}
+                initialRole={dpInitialRole}
+                bundledIds={bundledDesignPointIds}
+                onToggleBundle={toggleBundleDesignPoint}
+                onClearBundle={() => setBundledDesignPointIds([])}
+                onSelectDesignPoint={(dp) => setActiveDesignPoint(dp)}
+              />
+            </motion.div>
+          ) : (
+            <motion.div
+              key="page-works"
+              initial={{opacity: 0, y: 12}}
+              animate={{opacity: 1, y: 0}}
+              exit={{opacity: 0, y: -8}}
+              transition={{duration: 0.26, ease: [0.16, 1, 0.3, 1]}}
+            >
+              {/* Minimal Focused Works Library Header */}
+              <section className="border-b border-[var(--ds-border)] pb-5 pt-2">
+                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                  <div>
+                    <h1 className="text-[clamp(1.75rem,2.8vw,2.4rem)] font-bold tracking-[-0.03em] text-[var(--ds-ink)]">
+                      {isZh ? '整站作品库' : 'Works Library'}
+                    </h1>
+                    <p className="mt-1.5 text-xs text-[var(--ds-ink-muted)] sm:text-sm">
+                      {__SHOW_REFERENCE_SOURCES__
+                        ? isZh
+                          ? '点击卡片查看分析报告与交互预览，或切换高密度索引'
+                          : 'Click any work for full analysis & live preview, or switch to index'
+                        : isZh
+                          ? '点击卡片查看设计规范与交互预览，或切换高密度索引'
+                          : 'Click any work for design spec & live preview, or switch to index'}
+                    </p>
+                  </div>
+                  <div className="shrink-0 text-left sm:text-right">
+                    <span className="font-code text-xl font-semibold text-[var(--ds-ink)] tabular-nums">
+                      {String(SITES.length).padStart(2, '0')}
+                    </span>
+                    <span className="ml-1.5 text-xs text-[var(--ds-ink-subtle)]">
+                      {isZh ? '项' : 'sites'}
+                    </span>
+                  </div>
+                </div>
+              </section>
+
+              {/* Scalable Two-Tier Discovery & View Controls */}
+              <section id="archive" className="pt-2">
+                {/* Tier 1: Dedicated Full-Width Category Tab Rail with Shared-Element Indicator */}
+                <div className="border-b border-[var(--ds-border)]">
+                  <div
+                    className="-mb-px flex items-center gap-1 overflow-x-auto sm:gap-2"
+                    role="tablist"
+                    aria-label={isZh ? '按行业分类筛选' : 'Filter by category'}
+                  >
               {CATEGORIES.map((cat) => {
                 const active = category === cat.id;
                 return (
@@ -631,10 +836,10 @@ export default function App() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setCategory(cat.id)}
-                    className={`group inline-flex cursor-pointer items-center gap-2 border-b-2 px-3 py-2.5 text-xs transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-[var(--ds-accent)] ${
+                    className={`relative group inline-flex cursor-pointer items-center gap-2 px-3 py-3 text-xs transition-colors whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-[var(--ds-accent)] ${
                       active
-                        ? 'border-[var(--ds-accent)] bg-[var(--ds-surface)]/70 font-semibold text-[var(--ds-ink)]'
-                        : 'border-transparent font-medium text-[var(--ds-ink-muted)] hover:bg-[var(--ds-surface)]/45 hover:text-[var(--ds-ink)]'
+                        ? 'font-semibold text-[var(--ds-ink)]'
+                        : 'font-medium text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]'
                     }`}
                   >
                     <span>{isZh ? cat.zh : cat.en}</span>
@@ -647,6 +852,13 @@ export default function App() {
                     >
                       {categoryCounts[cat.id]}
                     </span>
+                    {active && (
+                      <motion.span
+                        layoutId="works-cat-indicator"
+                        transition={{type: 'spring', stiffness: 420, damping: 34}}
+                        className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--ds-accent)]"
+                      />
+                    )}
                   </button>
                 );
               })}
@@ -662,7 +874,15 @@ export default function App() {
                   type="text"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder={isZh ? '搜索原站网址、参考名或产品…' : 'Search source URL, reference, or product…'}
+                  placeholder={
+                    __SHOW_REFERENCE_SOURCES__
+                      ? isZh
+                        ? '搜索原站网址、参考名或产品…'
+                        : 'Search source URL, reference, or product…'
+                      : isZh
+                        ? '搜索产品名称、行业或视觉流派…'
+                        : 'Search product, vertical, or design genre…'
+                  }
                   className="w-full min-w-0 bg-transparent text-xs text-[var(--ds-ink)] outline-none placeholder:text-[var(--ds-ink-subtle)]"
                 />
                 {query && (
@@ -703,9 +923,9 @@ export default function App() {
             </div>
 
             <div className="flex shrink-0 flex-wrap items-center gap-2.5">
-              {viewMode === 'gallery' && (
+              {worksDisplay === 'gallery' && (
                 <div
-                  className="inline-flex rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-canvas)] p-0.5 shrink-0"
+                  className="inline-flex rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)]/55 p-0.5 shrink-0"
                   role="group"
                   aria-label={isZh ? '缩略图模式' : 'Thumbnail mode'}
                 >
@@ -714,7 +934,7 @@ export default function App() {
                     onClick={() => setThumbMode('hero')}
                     className={`cursor-pointer rounded-[var(--ds-radius-control)] px-2.5 py-1 text-xs transition-colors whitespace-nowrap ${
                       thumbMode === 'hero'
-                        ? 'bg-[var(--ds-surface)] font-semibold text-[var(--ds-ink)]'
+                        ? 'bg-[var(--ds-surface-raised)] font-semibold text-[var(--ds-ink)] shadow-xs'
                         : 'font-medium text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]'
                     }`}
                   >
@@ -725,7 +945,7 @@ export default function App() {
                     onClick={() => setThumbMode('cover')}
                     className={`cursor-pointer rounded-[var(--ds-radius-control)] px-2.5 py-1 text-xs transition-colors whitespace-nowrap ${
                       thumbMode === 'cover'
-                        ? 'bg-[var(--ds-surface)] font-semibold text-[var(--ds-ink)]'
+                        ? 'bg-[var(--ds-surface-raised)] font-semibold text-[var(--ds-ink)] shadow-xs'
                         : 'font-medium text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]'
                     }`}
                   >
@@ -734,14 +954,14 @@ export default function App() {
                 </div>
               )}
 
-              <div className="inline-flex rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-canvas)] p-0.5 shrink-0">
+              <div className="inline-flex rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)]/55 p-0.5 shrink-0">
                 <button
                   type="button"
-                  onClick={() => setViewMode('gallery')}
+                  onClick={() => setWorksDisplay('gallery')}
                   aria-label={isZh ? '画廊视图' : 'Gallery view'}
                   className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--ds-radius-control)] px-2.5 py-1 text-xs transition-colors whitespace-nowrap ${
-                    viewMode === 'gallery'
-                      ? 'bg-[var(--ds-surface)] font-semibold text-[var(--ds-ink)]'
+                    worksDisplay === 'gallery'
+                      ? 'bg-[var(--ds-surface-raised)] font-semibold text-[var(--ds-ink)] shadow-xs'
                       : 'font-medium text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]'
                   }`}
                 >
@@ -750,11 +970,11 @@ export default function App() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setViewMode('index')}
+                  onClick={() => setWorksDisplay('index')}
                   aria-label={isZh ? '索引列表视图' : 'Index list view'}
                   className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[var(--ds-radius-control)] px-2.5 py-1 text-xs transition-colors whitespace-nowrap ${
-                    viewMode === 'index'
-                      ? 'bg-[var(--ds-surface)] font-semibold text-[var(--ds-ink)]'
+                    worksDisplay === 'index'
+                      ? 'bg-[var(--ds-surface-raised)] font-semibold text-[var(--ds-ink)] shadow-xs'
                       : 'font-medium text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]'
                   }`}
                 >
@@ -770,200 +990,318 @@ export default function App() {
             <div className="mt-10 rounded-[var(--ds-radius-panel)] border border-dashed border-[var(--ds-border-strong)] py-20 text-center text-sm text-[var(--ds-ink-muted)]">
               {isZh ? '当前筛选条件下暂无匹配的站点档案。' : 'No matching site records found.'}
             </div>
-          ) : viewMode === 'gallery' ? (
-            /* Clean Progressive-Disclosure 3-Column Gallery Grid */
-            <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {filteredSites.map((site) => {
-                const idx = siteOrderMap.get(site.slug) ?? 0;
-                const title = isZh ? site.productNameZh : site.productName;
-                const vertical = isZh ? site.verticalZh : site.vertical;
+          ) : worksDisplay === 'gallery' ? (
+            /* Visual-First Gallery Grid (Progressive Disclosure — 18/batch) */
+            <>
+              <div className="mt-8 grid grid-cols-1 gap-x-7 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+                {visibleSites.map((site) => {
+                  const title = isZh ? site.productNameZh : site.productName;
 
-                return (
-                  <article
-                    key={site.slug}
-                    id={`site-item-${site.slug}`}
-                    className={`group flex scroll-mt-24 flex-col rounded-[var(--ds-radius-frame)] transition-shadow duration-500 ${
-                      highlightedSlug === site.slug
-                        ? 'ring-2 ring-[var(--ds-accent)] ring-offset-8 ring-offset-[var(--ds-canvas)]'
-                        : ''
-                    }`}
-                  >
-                    {/* First-Screen Desktop Viewport / Poster Frame */}
-                    <button
-                      type="button"
-                      onClick={() => openSiteDetail(site)}
-                      className="block w-full cursor-pointer overflow-hidden rounded-[var(--ds-radius-frame)] border border-[var(--ds-border)] bg-[var(--ds-surface)] text-left transition-colors duration-200 group-hover:border-[var(--ds-border-strong)] focus-visible:outline-2 focus-visible:outline-[var(--ds-accent)]"
+                  return (
+                    <article
+                      key={site.slug}
+                      id={`site-item-${site.slug}`}
+                      className={`group flex scroll-mt-24 flex-col rounded-[var(--ds-radius-frame)] transition-shadow duration-500 ${
+                        highlightedSlug === site.slug
+                          ? 'ring-2 ring-[var(--ds-accent)] ring-offset-8 ring-offset-[var(--ds-canvas)]'
+                          : ''
+                      }`}
                     >
-                      <SitePreviewThumbnail site={site} title={title} mode={thumbMode} />
-                    </button>
+                      {/* Image Frame with Hover/Focus Overlay Actions */}
+                      <div className="gallery-frame relative overflow-hidden rounded-[var(--ds-radius-frame)] border border-[var(--ds-border)] bg-[var(--ds-surface)] transition-colors duration-200 group-hover:border-[var(--ds-border-strong)]">
+                        <button
+                          type="button"
+                          onClick={() => openSiteDetail(site)}
+                          aria-label={isZh ? `查看 ${title} 详情` : `Open ${title} details`}
+                          className="block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ds-accent)]"
+                        >
+                          <SitePreviewThumbnail site={site} title={title} mode={thumbMode} />
+                        </button>
 
-                    {/* Minimal Unboxed Metadata Line */}
-                    <div className="mt-3.5 flex items-center gap-2 text-xs text-[var(--ds-ink-subtle)] tabular-nums">
-                      <span className="font-code font-medium text-[var(--ds-accent)]">
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setCategory('all');
-                          setQuery(normalizeRefUrl(site.referenceUrl));
-                        }}
-                        title={site.referenceUrl}
-                        className="cursor-pointer truncate hover:text-[var(--ds-accent)] hover:underline underline-offset-4"
-                      >
-                        {isZh ? '参考 ' : 'Ref: '}
-                        {site.referenceName}
-                      </button>
-                      {(isZh ? site.variantLabel : site.variantLabelEn) && (
-                        <>
-                          <span aria-hidden="true">·</span>
-                          <span className="truncate text-[var(--ds-ink-muted)]">
-                            {isZh ? site.variantLabel : site.variantLabelEn}
+                        {/* Hover-only bottom action scrim (zero vertical footprint at rest) */}
+                        <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/68 via-black/22 to-transparent p-3 pt-10 opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-within:opacity-100">
+                          <span className="text-[11px] font-medium text-white/92">
+                            {isZh ? '查看详情 →' : 'Details →'}
                           </span>
-                        </>
-                      )}
-                    </div>
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setViewportMode('desktop');
+                              setActivePreview(site);
+                            }}
+                            className="pointer-events-auto inline-flex h-7 cursor-pointer items-center gap-1 rounded-full border border-white/25 bg-black/55 px-2.5 text-[11px] font-medium text-white backdrop-blur-md transition-colors hover:bg-white hover:text-neutral-950"
+                          >
+                            <Monitor className="h-3 w-3" />
+                            <span>{isZh ? '预览' : 'Live'}</span>
+                          </button>
+                        </div>
+                      </div>
 
-                    {/* Title & Single-Line Vertical Descriptor */}
-                    <h2 className="mt-1.5 text-lg font-bold tracking-tight text-[var(--ds-ink)]">
-                      <button
-                        type="button"
-                        onClick={() => openSiteDetail(site)}
-                        className="cursor-pointer text-left transition-colors group-hover:text-[var(--ds-accent)] line-clamp-1"
-                      >
-                        {title}
-                      </button>
-                    </h2>
-                    <p className="mt-1 text-xs leading-relaxed text-[var(--ds-ink-muted)] line-clamp-1">
-                      {vertical}
-                    </p>
-
-                    {/* Subtle Footer Action Row */}
-                    <div className="mt-3.5 flex items-center justify-between border-t border-[var(--ds-border)] pt-3 text-xs">
-                      <button
-                        type="button"
-                        onClick={() => openSiteDetail(site)}
-                        className="cursor-pointer font-medium text-[var(--ds-ink)] hover:text-[var(--ds-accent)]"
-                      >
-                        {isZh ? '详情与分析报告 →' : 'Details & Report →'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setViewportMode('desktop');
-                          setActivePreview(site);
-                        }}
-                        className="inline-flex cursor-pointer items-center gap-1 text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]"
-                      >
-                        <Monitor className="h-3.5 w-3.5" />
-                        <span>{isZh ? '预览' : 'Preview'}</span>
-                      </button>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-          ) : (
-            /* High-Density Editorial Index Ledger */
-            <div className="mt-8 overflow-x-auto border-t border-[var(--ds-border-strong)]">
-              <table className="w-full border-collapse text-left text-sm">
-                <thead>
-                  <tr className="border-b border-[var(--ds-border)] text-xs font-semibold text-[var(--ds-ink-subtle)]">
-                    <th className="py-3 pr-4 font-code">#</th>
-                    <th className="py-3 pr-6">{isZh ? '再创作站点' : 'Recreated Product'}</th>
-                    <th className="py-3 pr-6">{isZh ? '参考源站' : 'Reference'}</th>
-                    <th className="hidden py-3 pr-6 md:table-cell">{isZh ? '设计谱系' : 'Category'}</th>
-                    <th className="py-3 text-right">{isZh ? '操作' : 'Actions'}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[var(--ds-border)]">
-                  {filteredSites.map((site) => {
-                    const idx = siteOrderMap.get(site.slug) ?? 0;
-                    const title = isZh ? site.productNameZh : site.productName;
-                    const cat = getCategoryLabel(getSiteCategory(site.slug), isZh);
-
-                    return (
-                      <tr
-                        key={site.slug}
-                        id={`site-item-${site.slug}`}
-                        className={`scroll-mt-24 transition-colors hover:bg-[var(--ds-surface)] ${
-                          highlightedSlug === site.slug ? 'bg-[var(--ds-surface)]' : ''
-                        }`}
-                      >
-                        <td className="py-3.5 pr-4 font-code text-xs text-[var(--ds-accent)] tabular-nums">
-                          {String(idx + 1).padStart(2, '0')}
-                        </td>
-                        <td className="py-3.5 pr-6 font-semibold text-[var(--ds-ink)]">
+                      {/* Single Clean Caption Line */}
+                      <div className="mt-2.5 flex items-baseline justify-between gap-3">
+                        <h2 className="min-w-0 flex-1 text-[14px] font-semibold tracking-tight text-[var(--ds-ink)]">
                           <button
                             type="button"
                             onClick={() => openSiteDetail(site)}
-                            className="cursor-pointer text-left hover:text-[var(--ds-accent)]"
+                            title={title}
+                            className="block w-full cursor-pointer truncate text-left transition-colors group-hover:text-[var(--ds-accent)]"
                           >
                             {title}
                           </button>
-                        </td>
-                        <td className="py-3.5 pr-6 text-xs text-[var(--ds-ink-muted)]">
-                          <a
-                            href={site.referenceUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 hover:text-[var(--ds-accent)] hover:underline underline-offset-4"
+                        </h2>
+                        {__SHOW_REFERENCE_SOURCES__ && site.referenceName ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setCategory('all');
+                              setQuery(normalizeRefUrl(site.referenceUrl));
+                            }}
+                            title={site.referenceUrl}
+                            className="max-w-[116px] shrink-0 cursor-pointer truncate text-[11px] text-[var(--ds-ink-subtle)] hover:text-[var(--ds-accent)]"
                           >
-                            <span>{site.referenceName}</span>
-                            <ArrowUpRight className="h-3 w-3" />
-                          </a>
-                        </td>
-                        <td className="hidden py-3.5 pr-6 text-xs text-[var(--ds-ink-subtle)] md:table-cell">
-                          {cat}
-                        </td>
-                        <td className="py-3.5 text-right whitespace-nowrap">
-                          <div className="inline-flex items-center gap-4 text-xs">
+                            {site.referenceName}
+                          </button>
+                        ) : (
+                          <span className="max-w-[116px] shrink-0 truncate text-[11px] text-[var(--ds-ink-subtle)]">
+                            {getCategoryLabel(getSiteCategory(site.slug), isZh)}
+                          </span>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {/* Progressive Scroll Sentinel + Thin Progress Bar + Explicit Load More */}
+              <div
+                ref={worksSentinelRef}
+                className="mt-14 flex flex-col items-center gap-4 border-t border-[var(--ds-border)] pt-8"
+              >
+                <div className="flex w-full max-w-[320px] flex-col items-center gap-2">
+                  <div className="h-[2px] w-full overflow-hidden rounded-full bg-[var(--ds-border)]">
+                    <div
+                      className="h-full bg-[var(--ds-accent)] transition-all duration-300"
+                      style={{
+                        width: `${Math.min(100, (visibleSites.length / filteredSites.length) * 100)}%`,
+                      }}
+                    />
+                  </div>
+                  <span className="font-code text-[11px] text-[var(--ds-ink-subtle)] tabular-nums">
+                    {isZh
+                      ? `已展示 ${visibleSites.length} / ${filteredSites.length} 项`
+                      : `Showing ${visibleSites.length} of ${filteredSites.length}`}
+                  </span>
+                </div>
+
+                {hasMoreWorks && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVisibleWorksCount((prev) =>
+                        Math.min(filteredSites.length, prev + worksBatchSize)
+                      )
+                    }
+                    className="cursor-pointer rounded-[var(--ds-radius-control)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)]/70 px-5 py-2 text-xs font-medium text-[var(--ds-ink)] transition-colors hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent)]"
+                  >
+                    {isZh
+                      ? `加载更多（剩余 ${remainingWorksCount} 项）`
+                      : `Load more (${remainingWorksCount} remaining)`}
+                  </button>
+                )}
+              </div>
+            </>
+          ) : (
+            /* High-Density Editorial Index Ledger (24/batch) */
+            <>
+              <div className="mt-8 overflow-x-auto border-t border-[var(--ds-border-strong)]">
+                <table className="w-full border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-[var(--ds-border)] text-xs font-semibold text-[var(--ds-ink-subtle)]">
+                      <th className="py-3 pr-4 font-code">#</th>
+                      <th className="py-3 pr-6">{isZh ? '再创作站点' : 'Recreated Product'}</th>
+                      {__SHOW_REFERENCE_SOURCES__ && (
+                        <th className="py-3 pr-6">{isZh ? '参考源站' : 'Reference'}</th>
+                      )}
+                      <th className="hidden py-3 pr-6 md:table-cell">{isZh ? '设计谱系' : 'Category'}</th>
+                      <th className="py-3 text-right">{isZh ? '操作' : 'Actions'}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--ds-border)]">
+                    {visibleSites.map((site) => {
+                      const idx = siteOrderMap.get(site.slug) ?? 0;
+                      const title = isZh ? site.productNameZh : site.productName;
+                      const cat = getCategoryLabel(getSiteCategory(site.slug), isZh);
+
+                      return (
+                        <tr
+                          key={site.slug}
+                          id={`site-item-${site.slug}`}
+                          className={`scroll-mt-24 transition-colors hover:bg-[var(--ds-surface)] ${
+                            highlightedSlug === site.slug ? 'bg-[var(--ds-surface)]' : ''
+                          }`}
+                        >
+                          <td className="py-3.5 pr-4 font-code text-xs text-[var(--ds-accent)] tabular-nums">
+                            {String(idx + 1).padStart(2, '0')}
+                          </td>
+                          <td className="py-3.5 pr-6 font-semibold text-[var(--ds-ink)]">
                             <button
                               type="button"
                               onClick={() => openSiteDetail(site)}
-                              className="cursor-pointer font-medium text-[var(--ds-ink)] hover:text-[var(--ds-accent)]"
+                              className="cursor-pointer text-left hover:text-[var(--ds-accent)]"
                             >
-                              {isZh ? '详情' : 'Details'}
+                              {title}
                             </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setViewportMode('desktop');
-                                setActivePreview(site);
-                              }}
-                              className="cursor-pointer text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]"
-                            >
-                              {isZh ? '预览' : 'Preview'}
-                            </button>
-                            <a
-                              href={site.previewPath}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-[var(--ds-ink-subtle)] hover:text-[var(--ds-accent)]"
-                              aria-label={isZh ? '新标签打开' : 'Open standalone'}
-                            >
-                              <ExternalLink className="inline h-3.5 w-3.5" />
-                            </a>
-                          </div>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+                          </td>
+                          {__SHOW_REFERENCE_SOURCES__ && (
+                            <td className="py-3.5 pr-6 text-xs text-[var(--ds-ink-muted)]">
+                              <a
+                                href={site.referenceUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 hover:text-[var(--ds-accent)] hover:underline underline-offset-4"
+                              >
+                                <span>{site.referenceName}</span>
+                                <ArrowUpRight className="h-3 w-3" />
+                              </a>
+                            </td>
+                          )}
+                          <td className="hidden py-3.5 pr-6 text-xs text-[var(--ds-ink-subtle)] md:table-cell">
+                            {cat}
+                          </td>
+                          <td className="py-3.5 text-right whitespace-nowrap">
+                            <div className="inline-flex items-center gap-4 text-xs">
+                              <button
+                                type="button"
+                                onClick={() => openSiteDetail(site)}
+                                className="cursor-pointer font-medium text-[var(--ds-ink)] hover:text-[var(--ds-accent)]"
+                              >
+                                {isZh ? '详情' : 'Details'}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setViewportMode('desktop');
+                                  setActivePreview(site);
+                                }}
+                                className="cursor-pointer text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]"
+                              >
+                                {isZh ? '预览' : 'Preview'}
+                              </button>
+                              <a
+                                href={site.previewPath}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-[var(--ds-ink-subtle)] hover:text-[var(--ds-accent)]"
+                                aria-label={isZh ? '新标签打开' : 'Open standalone'}
+                              >
+                                <ExternalLink className="inline h-3.5 w-3.5" />
+                              </a>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+
+              <div
+                ref={worksSentinelRef}
+                className="mt-10 flex flex-col items-center gap-4 pt-6"
+              >
+                <div className="flex w-full max-w-[320px] flex-col items-center gap-2">
+                  <div className="h-[2px] w-full overflow-hidden rounded-full bg-[var(--ds-border)]">
+                    <div
+                      className="h-full bg-[var(--ds-accent)] transition-all duration-300"
+                      style={{
+                        width: `${Math.min(100, (visibleSites.length / filteredSites.length) * 100)}%`,
+                      }}
+                    />
+                  </div>
+                  <span className="font-code text-[11px] text-[var(--ds-ink-subtle)] tabular-nums">
+                    {isZh
+                      ? `已展示 ${visibleSites.length} / ${filteredSites.length} 项`
+                      : `Showing ${visibleSites.length} of ${filteredSites.length}`}
+                  </span>
+                </div>
+
+                {hasMoreWorks && (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVisibleWorksCount((prev) =>
+                        Math.min(filteredSites.length, prev + worksBatchSize)
+                      )
+                    }
+                    className="cursor-pointer rounded-[var(--ds-radius-control)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)]/70 px-5 py-2 text-xs font-medium text-[var(--ds-ink)] transition-colors hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent)]"
+                  >
+                    {isZh
+                      ? `加载更多（剩余 ${remainingWorksCount} 项）`
+                      : `Load more (${remainingWorksCount} remaining)`}
+                  </button>
+                )}
+              </div>
+            </>
           )}
         </section>
-        )}
-          </>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </main>
+
+      {/* Quiet Minimal Editorial Footer */}
+      <footer className="relative z-10 border-t border-[var(--ds-border)]">
+        <div className="mx-auto flex max-w-[1380px] flex-col items-start justify-between gap-4 px-5 py-8 text-xs text-[var(--ds-ink-subtle)] sm:flex-row sm:items-center lg:px-10">
+          <div className="flex items-center gap-3">
+            <span className="font-bold lowercase text-[var(--ds-ink)]">ui-reverse</span>
+            <span aria-hidden="true">·</span>
+            <span>
+              {isZh
+                ? '逆向设计档案与通用 UX/UI 提示词库'
+                : 'Reverse design archive & prompt-first UX/UI library'}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5">
+            <button
+              type="button"
+              onClick={() => navigateToPage('home')}
+              className="cursor-pointer transition-colors hover:text-[var(--ds-ink)]"
+            >
+              {isZh ? '首页' : 'Home'}
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateToPage('works')}
+              className="cursor-pointer transition-colors hover:text-[var(--ds-ink)]"
+            >
+              {isZh ? `作品库 (${SITES.length})` : `Works (${SITES.length})`}
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateToPage('design-points')}
+              className="cursor-pointer transition-colors hover:text-[var(--ds-ink)]"
+            >
+              {isZh ? `设计点库 (${DESIGN_POINTS.length})` : `Design Points (${DESIGN_POINTS.length})`}
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowGuide(true)}
+              className="cursor-pointer transition-colors hover:text-[var(--ds-ink)]"
+            >
+              {isZh ? '架构说明' : 'Architecture'}
+            </button>
+          </div>
+        </div>
+      </footer>
 
       {/* Interactive Design Point Region Modal */}
       <DesignPointModal
         designPoint={activeDesignPoint}
         isZh={isZh}
+        isBundled={activeDesignPoint ? bundledDesignPointIds.includes(activeDesignPoint.id) : false}
+        onToggleBundle={toggleBundleDesignPoint}
         onClose={() => setActiveDesignPoint(null)}
         onOpenSourceSite={(slug) => {
           const target = siteBySlug.get(slug);
@@ -1008,9 +1346,13 @@ export default function App() {
             <div className="mt-5 grid gap-6 md:grid-cols-2 md:items-center">
               <div className="space-y-3 text-sm leading-relaxed text-[var(--ds-ink-muted)]">
                 <p>
-                  {isZh
-                    ? '首页基于 src/styles/themes/ 下 3 套视觉方向与日夜间模式自由切换；卡片实时渲染 1440×900 视口虚拟化首屏，支持通过原站网址筛选同源发散。'
-                    : 'The hub swaps seamlessly across 3 visual themes in src/styles/themes/ and light/dark modes, with virtualized 1440×900 first-screen cards and source-URL filtering.'}
+                  {__SHOW_REFERENCE_SOURCES__
+                    ? isZh
+                      ? '首页基于 src/styles/themes/ 下 3 套视觉方向与日夜间模式自由切换；卡片实时渲染 1440×900 视口虚拟化首屏，支持通过原站网址筛选同源发散。'
+                      : 'The hub swaps seamlessly across 3 visual themes in src/styles/themes/ and light/dark modes, with virtualized 1440×900 first-screen cards and source-URL filtering.'
+                    : isZh
+                      ? '首页基于 src/styles/themes/ 下 3 套视觉方向与日夜间模式自由切换；卡片实时渲染 1440×900 视口虚拟化首屏，并按设计流派与系列变体组织。'
+                      : 'The hub swaps seamlessly across 3 visual themes in src/styles/themes/ and light/dark modes, with virtualized 1440×900 first-screen cards organized by discipline and series.'}
                 </p>
                 <p>
                   {isZh
@@ -1108,5 +1450,6 @@ export default function App() {
         </div>
       )}
     </div>
+    </MotionConfig>
   );
 }

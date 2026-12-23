@@ -24,31 +24,44 @@
   --ds-code-bg: #0d1117;
   --ds-code-ink: #f1f5f9;
 
-  /* Geometric Sans Display + Strict 0px Swiss Grid */
+  /* Ambient Atmosphere (Precision Cool Architectural Wash) */
+  --ds-aura-1: rgba(29, 78, 216, 0.085);
+  --ds-aura-2: rgba(15, 118, 110, 0.08);
+  --ds-grid-line: rgba(13, 17, 23, 0.042);
+  --ds-grain-opacity: 0.022;
+
+  /* Geometric Sans Display + Crisp Architectural Grid */
   --ds-font-display: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, sans-serif;
   --ds-display-style: normal;
-  --ds-radius-frame: 0px;
-  --ds-radius-panel: 0px;
-  --ds-radius-control: 0px;
+  --ds-radius-frame: 2px;
+  --ds-radius-panel: 2px;
+  --ds-radius-control: 2px;
 }
 
 :root[data-theme="swiss"].dark {
-  --ds-canvas: #080b10;
-  --ds-header-bg: rgba(8, 11, 16, 0.92);
-  --ds-surface: #10151f;
-  --ds-surface-raised: #171e2c;
+  --ds-canvas: #070a0f;
+  --ds-header-bg: rgba(7, 10, 15, 0.78);
+  --ds-surface: #0f141e;
+  --ds-surface-raised: #161d2b;
   --ds-ink: #f1f5f9;
   --ds-ink-muted: rgba(241, 245, 249, 0.72);
-  --ds-ink-subtle: rgba(241, 245, 249, 0.50);
+  --ds-ink-subtle: rgba(241, 245, 249, 0.48);
   --ds-border: rgba(241, 245, 249, 0.10);
   --ds-border-strong: rgba(241, 245, 249, 0.24);
 
   --ds-accent: #3b82f6;
   --ds-accent-hover: #60a5fa;
   --ds-accent-soft: rgba(59, 130, 246, 0.14);
-  --ds-accent-ink: #080b10;
+  --ds-accent-ink: #070a0f;
   --ds-accent-secondary: #2dd4bf;
+
+  --ds-aura-1: rgba(59, 130, 246, 0.14);
+  --ds-aura-2: rgba(45, 212, 191, 0.09);
+  --ds-grid-line: rgba(241, 245, 249, 0.05);
+  --ds-grain-opacity: 0.035;
 
   --ds-code-bg: #040609;
   --ds-code-ink: #e2e8f0;
+  --ds-shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 36px -18px rgba(0, 0, 0, 0.55);
+  --ds-shadow-card-hover: 0 2px 8px rgba(0, 0, 0, 0.45), 0 26px 56px -18px rgba(0, 0, 0, 0.75);
 }

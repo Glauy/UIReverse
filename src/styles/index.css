@@ -20,8 +20,114 @@
     min-height: 100vh;
     background-color: var(--ds-canvas);
     color: var(--ds-ink);
-    transition: background-color 200ms var(--ds-ease), color 200ms var(--ds-ease);
+    overflow-x: clip;
+    transition: background-color 280ms var(--ds-ease), color 280ms var(--ds-ease);
   }
+}
+
+/* Tactile Analog Atmosphere Layer (Adapts cleanly across all 3 themes x Light/Dark) */
+.atelier-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.atelier-aura {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(110px);
+  will-change: transform;
+  opacity: 0.9;
+  transition: background-color 600ms var(--ds-ease), opacity 600ms var(--ds-ease);
+}
+
+.atelier-aura-primary {
+  top: -18vh;
+  right: -8vw;
+  width: 58vw;
+  height: 58vw;
+  max-width: 780px;
+  max-height: 780px;
+  background: radial-gradient(circle, var(--ds-aura-1) 0%, transparent 68%);
+  animation: aura-drift-a 26s ease-in-out infinite alternate;
+}
+
+.atelier-aura-secondary {
+  top: 28vh;
+  left: -14vw;
+  width: 52vw;
+  height: 52vw;
+  max-width: 680px;
+  max-height: 680px;
+  background: radial-gradient(circle, var(--ds-aura-2) 0%, transparent 70%);
+  animation: aura-drift-b 32s ease-in-out infinite alternate;
+}
+
+.atelier-aura-tertiary {
+  bottom: -24vh;
+  right: 12vw;
+  width: 46vw;
+  height: 46vw;
+  max-width: 620px;
+  max-height: 620px;
+  background: radial-gradient(circle, var(--ds-aura-1) 0%, transparent 72%);
+  opacity: 0.45;
+  animation: aura-drift-a 38s ease-in-out infinite alternate-reverse;
+}
+
+/* Whisper-thin Architectural Drafting Grid masked radially from upper center */
+.atelier-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--ds-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ds-grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 86% 62% at 50% 0%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.25) 56%, transparent 92%);
+  -webkit-mask-image: radial-gradient(ellipse 86% 62% at 50% 0%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.25) 56%, transparent 92%);
+}
+
+/* Ultra-fine Archival Paper / Film Grain */
+.atelier-grain {
+  position: absolute;
+  inset: 0;
+  opacity: var(--ds-grain-opacity, 0.032);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px 200px;
+}
+
+@keyframes aura-drift-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-4%, 6%, 0) scale(1.08);
+  }
+}
+
+@keyframes aura-drift-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(5%, -5%, 0) scale(1.06);
+  }
+}
+
+/* Refined Modern Gallery Card Frame */
+.gallery-frame {
+  box-shadow: var(--ds-shadow-card);
+  transition:
+    border-color 220ms var(--ds-ease),
+    box-shadow 280ms var(--ds-ease),
+    transform 280ms var(--ds-ease);
+}
+
+.group:hover .gallery-frame {
+  box-shadow: var(--ds-shadow-card-hover);
 }
 
 .font-editorial {
@@ -47,6 +153,12 @@
     scroll-behavior: auto;
   }
   body {
+    transition: none;
+  }
+  .atelier-aura {
+    animation: none !important;
+  }
+  .gallery-frame {
     transition: none;
   }
 }

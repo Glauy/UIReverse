@@ -46,7 +46,12 @@ Use `templates/design-point-card.md` (or `templates/pattern-card.md` alias). It 
 - **Problem / Intent**: what user or aesthetic problem this region solves; where to use / not use
 - **Spatial & Container Grammar**: exact column count, aspect ratio, borderless vs. carded rules, slot budget
 - **Interaction Spec**: trigger, feedback, timing/easing, states, constraints, input methods
-- **Implementation**: concise notes pointing to `demo/` HTML/CSS/JS and dependencies
+- **Reusable UX/UI Prompt (`promptZh` / `promptEn` — Prompt-First Standard)**:
+  - Every Design Point MUST be reusable **independent of any business industry, brand copy, or code framework**.
+  - Write `promptZh` and `promptEn` in **pure UX/UI experience language** (composition proportion, visual focus, surface restraint, motion feel/timing, state feedback, mobile adaptation, and what NOT to do). Use `{{target}}` as the replaceable product placeholder.
+  - **Strictly exclude implementation/tech terms**: no CSS properties, no hex codes, no `px`/`vw`/`rem`/`fr`, no HTML/SVG/Canvas/WebGL/React/Tailwind mentions, no reference site names, and no domain-specific business nouns.
+  - Normalize `regionRole` to the 6 canonical UX/UI dimensions: `hero`, `nav`, `showcase`, `matrix`, `interactive`, `narrative`.
+- **Implementation**: concise notes pointing to `demo/` HTML/CSS/JS and dependencies *(kept strictly in `demo/` — never leaked into the reusable prompt)*
 - **Adaptation**: mobile/touch, reduced-motion, performance, accessibility
 - **Use Cases**: suitable verticals, variations, related Design Points
 
@@ -58,8 +63,8 @@ Every Design Point card should ship `library/design-points/<point-slug>/demo/ind
   - **Zero Duplicate Chrome**: Do not put a synthetic top meta/toolbar bar inside the demo HTML (the outer viewer/modal already displays title, viewport switch, and pop-out controls). If the region needs runtime controls (e.g. Play/Pause or Speed), float a minimal capsule in the bottom-right corner (`position: fixed` or `absolute`, unobtrusive).
   - **Zero Nested Scrollbars on Stage Roles**: `hero` and full-bleed kinetic stages (`diagonal conveyor`, `3D/canvas hero`) must fill `height: 100vh` (`min-height: 100vh`) with `overflow: hidden` so the live viewer never stacks nested vertical scrollbars. Non-stage regions (`matrix`, `discovery`, `showcase`, `narrative`) should use natural fluid vertical padding (`min-height: 100vh` flex centering or clean scrollable height) without inner fixed-height scroll traps.
   - **Reliable Media & Reduced Motion**: Never depend on fragile external image hotlinks (use local project assets or inline SVG/Canvas with `referrerpolicy="no-referrer"` + `onerror` fallback), and always handle `@media (prefers-reduced-motion: reduce)`.
-- A Design Point without a clickable live preview is just prose; **seeing and interacting with the isolated region** is what makes it immediately reusable across projects.
-- Keep long code out of `card.md`; keep the real component in `demo/` and concise design/implementation notes in `card.md`.
+- A Design Point without a clickable live preview is just prose; **seeing and interacting with the isolated region** paired with a **zero-tech, copy-ready UX/UI prompt** is what makes it immediately reusable across any project.
+- Keep long code out of `card.md`; keep the real component in `demo/` and the business-agnostic prompt + design intent in `card.md`.
 
 ---
 
