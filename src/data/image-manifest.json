@@ -10,7 +10,7 @@
   },
   "countsByFlag": {
     "missingOnDisk": 0,
-    "clutteredBenchOrPosedTeam": 12,
+    "clutteredBenchOrPosedTeam": 10,
     "humanPortrait": 23,
     "crossSiteShared": 64
   },
@@ -571,8 +571,8 @@
       "status": "keep_as_is"
     },
     {
-      "filename": "hengdu_atelier_hero_1797026816972.jpg",
-      "path": "/src/assets/images/hengdu_atelier_hero_1797026816972.jpg",
+      "filename": "hengdu_atelier_hero_1798167533144.jpg",
+      "path": "/src/assets/images/hengdu_atelier_hero_1798167533144.jpg",
       "priority": "P0-cover",
       "format": "JPG",
       "dimensions": "1376x768",
@@ -602,12 +602,13 @@
         "客户家庭规划会谈",
         "提前还房贷还是留现金"
       ],
-      "aiAuditFlags": [
-        "high-ai-cliche-risk:cluttered-bench-or-posed-team"
-      ],
+      "aiAuditFlags": [],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of atelier for Fee-Only Independent Personal Balance-Sheet Audit & Family CFP Planning, stripping away background props. Shot on Phase One XF IQ4 120mm Macro lens with soft overhead studio scrim. controlled softbox wrap light, deep true matte blacks, restrained brushed aluminum sheen without neon reflections. isolated single precision object or subtle close-up macro curve resting on raw stone or dark matte surface. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "verified_editorial",
+      "previousFilename": "hengdu_atelier_hero_1797026816972.jpg",
+      "replacedAt": "2026-12-24",
+      "backupPath": "/backups/original-images/hengdu_atelier_hero_1797026816972.jpg"
     },
     {
       "filename": "jingbo_reed_prow_portrait_1797025157998.jpg",
@@ -782,7 +783,8 @@
       "aiAuditFlags": [],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of glacier for Cinema Foley & Field Recording Archive, stripping away background props. Shot on Mamiya 7 II 65mm f/4 medium-format film camera with Kodak Portra 400. soft overcast window daylight, natural matte shadow roll-off, understated film grain, restrained color saturation. asymmetric single-subject framing with 40% calm uncluttered negative space. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "keep_as_is",
+      "auditedAt": "2026-12-24"
     },
     {
       "filename": "liangwu_ceramic_mug_1797262098618.jpg",
@@ -2624,7 +2626,8 @@
       ],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of docent studio for Multilingual Museum Audio Guide & Hall Acoustic Platform, stripping away background props. Shot on Leica M6 Summicron 35mm f/2 with Ilford HP5 or muted Fuji Pro 400H. even skylight illumination over quiet studio concrete and linen, natural contrast without HDR highlight clip. minimal physical metaphor (architectural light, paper artifact, acoustic instrument, or hardware dial) with generous negative space. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "keep_as_is",
+      "auditedAt": "2026-12-24"
     },
     {
       "filename": "calce_dining_fresco_1796785750894.jpg",
@@ -2682,7 +2685,8 @@
       ],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of pigment slabs for Architectural Lime Plaster & Scagliola Wall Reliefs, stripping away background props. Shot on Mamiya 7 II 65mm f/4 medium-format film camera with Kodak Portra 400. soft overcast window daylight, natural matte shadow roll-off, understated film grain, restrained color saturation. asymmetric single-subject framing with 40% calm uncluttered negative space. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "keep_as_is",
+      "auditedAt": "2026-12-24"
     },
     {
       "filename": "chaosheng_article_solar_1797263465091.jpg",
@@ -3038,7 +3042,8 @@
       ],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of atelier for Fine-Art Monographs, Smyth-Sewn Bindery & Risograph Print Studio, stripping away background props. Shot on Mamiya 7 II 65mm f/4 medium-format film camera with Kodak Portra 400. soft overcast window daylight, natural matte shadow roll-off, understated film grain, restrained color saturation. asymmetric single-subject framing with 40% calm uncluttered negative space. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "keep_as_is",
+      "auditedAt": "2026-12-24"
     },
     {
       "filename": "chuyin_exposed_spine_1797547371612.jpg",
@@ -3121,7 +3126,8 @@
       ],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of wardrobe moodboard for Film & Commercial Crew Production Desk, Shot Lists & Call Sheets, stripping away background props. Shot on Leica M6 Summicron 35mm f/2 with Ilford HP5 or muted Fuji Pro 400H. even skylight illumination over quiet studio concrete and linen, natural contrast without HDR highlight clip. minimal physical metaphor (architectural light, paper artifact, acoustic instrument, or hardware dial) with generous negative space. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "keep_as_is",
+      "auditedAt": "2026-12-24"
     },
     {
       "filename": "crevo_director_portrait_1797174490290.jpg",
@@ -3560,8 +3566,8 @@
       "status": "keep_as_is"
     },
     {
-      "filename": "gritwork_chain_lab_1796783047186.jpg",
-      "path": "/src/assets/images/gritwork_chain_lab_1796783047186.jpg",
+      "filename": "gritwork_chain_lab_1798167532721.jpg",
+      "path": "/src/assets/images/gritwork_chain_lab_1798167532721.jpg",
       "priority": "P1-primary",
       "format": "JPG",
       "dimensions": "1200x896",
@@ -3579,12 +3585,13 @@
         "Ultrasonic brushed steel bicycle cassette and brass brush",
         "Dry waxed cassette brushing after winter commute"
       ],
-      "aiAuditFlags": [
-        "high-ai-cliche-risk:cluttered-bench-or-posed-team"
-      ],
+      "aiAuditFlags": [],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of chain lab for All-Weather Bike Drivetrain & Membrane Care, stripping away background props. Shot on Hasselblad 500C/M Carl Zeiss Planar 80mm f/2.8 with Kodak Portra 160. quiet directional natural daylight across raw architectural surfaces, muted slate and earth tones, zero artificial rim light. restrained architectural geometry focusing on one tactile material surface or quiet room corner, zero crowded shelf props. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "verified_editorial",
+      "previousFilename": "gritwork_chain_lab_1796783047186.jpg",
+      "replacedAt": "2026-12-24",
+      "backupPath": "/backups/original-images/gritwork_chain_lab_1796783047186.jpg"
     },
     {
       "filename": "gritwork_wax_bottle_1796783045868.jpg",
@@ -4863,7 +4870,8 @@
       ],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of film atelier for Glare-Free Prismatic Architectural Skylight & Circadian Light Diffuser, stripping away background props. Shot on Phase One XF IQ4 120mm Macro lens with soft overhead studio scrim. controlled softbox wrap light, deep true matte blacks, restrained brushed aluminum sheen without neon reflections. isolated single precision object or subtle close-up macro curve resting on raw stone or dark matte surface. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "keep_as_is",
+      "auditedAt": "2026-12-24"
     },
     {
       "filename": "qingzhou_night_amber_1796928785927.jpg",
@@ -5248,7 +5256,8 @@
       ],
       "promptEn": "Museum-grade documentary photograph: clean quiet tactile detail and atmospheric architectural corner representing Wood-Fired Sauna & Cold-Plunge Fleet (zero monitors, zero people pointing, pure material study: milled metal, uncoated heavy paper, natural stone, soft shadow). Shot on Hasselblad 500C/M Carl Zeiss Planar 80mm f/2.8 with Kodak Portra 160. quiet directional natural daylight across raw architectural surfaces, muted slate and earth tones, zero artificial rim light. restrained architectural geometry focusing on one tactile material surface or quiet room corner, zero crowded shelf props. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "keep_as_is",
+      "auditedAt": "2026-12-24"
     },
     {
       "filename": "sauna_cold_plunge_1796782050671.jpg",
@@ -5637,8 +5646,8 @@
       "status": "keep_as_is"
     },
     {
-      "filename": "solarium_chime_craft_1796783047447.jpg",
-      "path": "/src/assets/images/solarium_chime_craft_1796783047447.jpg",
+      "filename": "solarium_chime_craft_1798167531089.jpg",
+      "path": "/src/assets/images/solarium_chime_craft_1798167531089.jpg",
       "priority": "P1-primary",
       "format": "JPG",
       "dimensions": "1200x896",
@@ -5658,7 +5667,10 @@
       "aiAuditFlags": [],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of chime craft for Zero-Blue Paper-Dial Desk Chronometer, stripping away background props. Shot on Phase One XF IQ4 120mm Macro lens with soft overhead studio scrim. controlled softbox wrap light, deep true matte blacks, restrained brushed aluminum sheen without neon reflections. isolated single precision object or subtle close-up macro curve resting on raw stone or dark matte surface. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "verified_editorial",
+      "previousFilename": "solarium_chime_craft_1796783047447.jpg",
+      "replacedAt": "2026-12-24",
+      "backupPath": "/backups/original-images/solarium_chime_craft_1796783047447.jpg"
     },
     {
       "filename": "sparkswap_tool_roll_1798167058889.jpg",
@@ -5806,7 +5818,8 @@
       ],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of specialist lab for Fine Porcelain Kintsugi, Invisible Cold-Glaze Restoration & Material Diagnosis, stripping away background props. Shot on Hasselblad 500C/M Carl Zeiss Planar 80mm f/2.8 with Kodak Portra 160. quiet directional natural daylight across raw architectural surfaces, muted slate and earth tones, zero artificial rim light. restrained architectural geometry focusing on one tactile material surface or quiet room corner, zero crowded shelf props. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "keep_as_is",
+      "auditedAt": "2026-12-24"
     },
     {
       "filename": "syntax_sensor_matrix_1796784102612.jpg",
@@ -6491,7 +6504,8 @@
       ],
       "promptEn": "Museum-grade documentary photograph: unposed documentary environmental portrait silhouette or three-quarter candid of craftsperson in quiet real-world space related to Independent Craft Fieldwork, City Alleys & Slow Audio Essays, natural skin texture, looking away from camera. Shot on Mamiya 7 II 65mm f/4 medium-format film camera with Kodak Portra 400. soft overcast window daylight, natural matte shadow roll-off, understated film grain, restrained color saturation. asymmetric single-subject framing with 40% calm uncluttered negative space. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "keep_as_is",
+      "auditedAt": "2026-12-24"
     },
     {
       "filename": "xunwu_fieldwork_tea_1797174472901.jpg",
@@ -7209,8 +7223,8 @@
       "status": "keep_as_is"
     },
     {
-      "filename": "zhengshi_loup_craft_1797263511629.jpg",
-      "path": "/src/assets/images/zhengshi_loup_craft_1797263511629.jpg",
+      "filename": "zhengshi_loup_craft_1798167533525.jpg",
+      "path": "/src/assets/images/zhengshi_loup_craft_1798167533525.jpg",
       "priority": "P1-primary",
       "format": "JPG",
       "dimensions": "1024x1024",
@@ -7233,7 +7247,10 @@
       "aiAuditFlags": [],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of loup craft for Mechanical Watch Caliber Overhaul, Hair-Spring Poising & Collector Vault Care, stripping away background props. Shot on Phase One XF IQ4 120mm Macro lens with soft overhead studio scrim. controlled softbox wrap light, deep true matte blacks, restrained brushed aluminum sheen without neon reflections. isolated single precision object or subtle close-up macro curve resting on raw stone or dark matte surface. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "verified_editorial",
+      "previousFilename": "zhengshi_loup_craft_1797263511629.jpg",
+      "replacedAt": "2026-12-24",
+      "backupPath": "/backups/original-images/zhengshi_loup_craft_1797263511629.jpg"
     },
     {
       "filename": "zhengshi_movement_macro_1797263509348.jpg",
@@ -7465,7 +7482,8 @@
       ],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of workshop monochrome for Hardware Industrial Design, PCB Stacking Engineering & CNC Tooling Verification, stripping away background props. Shot on Phase One XF IQ4 120mm Macro lens with soft overhead studio scrim. controlled softbox wrap light, deep true matte blacks, restrained brushed aluminum sheen without neon reflections. isolated single precision object or subtle close-up macro curve resting on raw stone or dark matte surface. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "keep_as_is",
+      "auditedAt": "2026-12-24"
     },
     {
       "filename": "ziyun_beverage_can_mockup_1796931427420.jpg",

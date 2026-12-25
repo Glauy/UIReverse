@@ -114,7 +114,7 @@
   const SLIDES = [
     {
       tag: 'CASE 01 / 03 · 上海徐汇',
-      img: '/src/assets/images/hengdu_atelier_hero_1797026816972.jpg',
+      img: '/src/assets/images/hengdu_atelier_hero_1798167533144.jpg',
       quote: '“之前两口子加起来买了七家公司的理财、基金和分红险，行情一震荡就睡不好。在衡度把账面合并理清之后，单每年少交的冗余保费和申购费就远超咨询费本身。”',
       author: '林先生夫妇（34 岁科技行业 · 90 天配置重塑客户）',
       m1: '¥4.6 万',
