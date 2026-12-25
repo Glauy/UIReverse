@@ -113,7 +113,7 @@
     {
       title: "艺术双年展与美术馆临展墙体",
       desc: "摆脱传统木工石膏板双面腻子粉刷的笨重与甲醛气味，标准 1200mm 模数化生物基声学展墙进馆即可悬画。",
-      img: "/src/assets/images/senhuo_exhibition_crew_1797170453348.jpg",
+      img: "/src/assets/images/senhuo_exhibition_detail_1798167058628.jpg",
       checks: [
         "内部预埋铝合金灯轨与隐藏强弱电走线槽",
         "单点反复承重 80kg 悬画，孔位由磁吸木塞无痕复位",

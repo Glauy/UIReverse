@@ -9,10 +9,10 @@
     "P2-demo-or-unused": 7
   },
   "countsByFlag": {
-    "missingOnDisk": 3,
-    "clutteredBenchOrPosedTeam": 22,
-    "humanPortrait": 24,
-    "crossSiteShared": 65
+    "missingOnDisk": 0,
+    "clutteredBenchOrPosedTeam": 12,
+    "humanPortrait": 23,
+    "crossSiteShared": 64
   },
   "items": [
     {
@@ -1000,8 +1000,8 @@
       "backupPath": "/backups/original-images/mozhi_timber_dougong_1796929643553.jpg"
     },
     {
-      "filename": "mozhu_editorial_desk_1797170436994.jpg",
-      "path": "/src/assets/images/mozhu_editorial_desk_1797170436994.jpg",
+      "filename": "mozhu_editorial_desk_1798166657577.jpg",
+      "path": "/src/assets/images/mozhu_editorial_desk_1798166657577.jpg",
       "priority": "P0-cover",
       "format": "JPG",
       "dimensions": "1376x768",
@@ -1037,7 +1037,10 @@
       ],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of editorial desk for CJK Book Typography, Grid Engineering & PDF/X-4 Prepress Collaboration, stripping away background props. Shot on Leica M6 Summicron 35mm f/2 with Ilford HP5 or muted Fuji Pro 400H. even skylight illumination over quiet studio concrete and linen, natural contrast without HDR highlight clip. minimal physical metaphor (architectural light, paper artifact, acoustic instrument, or hardware dial) with generous negative space. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "verified_editorial",
+      "previousFilename": "mozhu_editorial_desk_1797170436994.jpg",
+      "replacedAt": "2026-12-24",
+      "backupPath": "/backups/original-images/mozhu_editorial_desk_1797170436994.jpg"
     },
     {
       "filename": "petal_curled_monstera_1796785749377.jpg",
@@ -1075,8 +1078,8 @@
       "status": "keep_as_is"
     },
     {
-      "filename": "playwave_creator_studio_1797079125563.jpg",
-      "path": "/src/assets/images/playwave_creator_studio_1797079125563.jpg",
+      "filename": "playwave_creator_studio_1798166659002.jpg",
+      "path": "/src/assets/images/playwave_creator_studio_1798166659002.jpg",
       "priority": "P0-cover",
       "format": "JPG",
       "dimensions": "896x1200",
@@ -1108,7 +1111,10 @@
       "aiAuditFlags": [],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of creator studio for Indie Game Next Fest Reels, Creator Seeding & Steam Wishlist Scaling, stripping away background props. Shot on Leica M6 Summicron 35mm f/2 with Ilford HP5 or muted Fuji Pro 400H. even skylight illumination over quiet studio concrete and linen, natural contrast without HDR highlight clip. minimal physical metaphor (architectural light, paper artifact, acoustic instrument, or hardware dial) with generous negative space. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "verified_editorial",
+      "previousFilename": "playwave_creator_studio_1797079125563.jpg",
+      "replacedAt": "2026-12-24",
+      "backupPath": "/backups/original-images/playwave_creator_studio_1797079125563.jpg"
     },
     {
       "filename": "pulsepath_medtech_lab_1796816353739.jpg",
@@ -2261,8 +2267,8 @@
       "backupPath": "/backups/original-images/zhengshi_hero_bench_1797263511377.jpg"
     },
     {
-      "filename": "zhijing_mentor_session_1796808172117.jpg",
-      "path": "/src/assets/images/zhijing_mentor_session_1796808172117.jpg",
+      "filename": "zhijing_mentor_studio_1798166657347.jpg",
+      "path": "/src/assets/images/zhijing_mentor_studio_1798166657347.jpg",
       "priority": "P0-cover",
       "format": "JPG",
       "dimensions": "1376x768",
@@ -2291,12 +2297,14 @@
         "导师与学员一起讨论构图与文字"
       ],
       "aiAuditFlags": [
-        "human-portrait:enforce-candid-35mm-grain",
         "shared-across-2-sites"
       ],
       "promptEn": "Museum-grade documentary photograph: unposed documentary environmental portrait silhouette or three-quarter candid of craftsperson in quiet real-world space related to 1-on-1 Live Code Review, Open-Source Pairing & Defense Mentoring, natural skin texture, looking away from camera. Shot on Hasselblad 500C/M Carl Zeiss Planar 80mm f/2.8 with Kodak Portra 160. quiet directional natural daylight across raw architectural surfaces, muted slate and earth tones, zero artificial rim light. restrained architectural geometry focusing on one tactile material surface or quiet room corner, zero crowded shelf props. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "verified_editorial",
+      "previousFilename": "zhijing_mentor_session_1796808172117.jpg",
+      "replacedAt": "2026-12-24",
+      "backupPath": "/backups/original-images/zhijing_mentor_session_1796808172117.jpg"
     },
     {
       "filename": "zhuoyi_cnc_bench_1797427340671.jpg",
@@ -4636,8 +4644,8 @@
       "status": "keep_as_is"
     },
     {
-      "filename": "mozhu_type_workbench_1797170455785.jpg",
-      "path": "/src/assets/images/mozhu_type_workbench_1797170455785.jpg",
+      "filename": "mozhu_type_workbench_1798167055212.jpg",
+      "path": "/src/assets/images/mozhu_type_workbench_1798167055212.jpg",
       "priority": "P1-primary",
       "format": "JPG",
       "dimensions": "1200x896",
@@ -4659,12 +4667,13 @@
         "版心图框预览",
         "开本样本3"
       ],
-      "aiAuditFlags": [
-        "high-ai-cliche-risk:cluttered-bench-or-posed-team"
-      ],
+      "aiAuditFlags": [],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of type workbench for CJK Book Typography, Grid Engineering & PDF/X-4 Prepress Collaboration, stripping away background props. Shot on Leica M6 Summicron 35mm f/2 with Ilford HP5 or muted Fuji Pro 400H. even skylight illumination over quiet studio concrete and linen, natural contrast without HDR highlight clip. minimal physical metaphor (architectural light, paper artifact, acoustic instrument, or hardware dial) with generous negative space. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "verified_editorial",
+      "previousFilename": "mozhu_type_workbench_1797170455785.jpg",
+      "replacedAt": "2026-12-24",
+      "backupPath": "/backups/original-images/mozhu_type_workbench_1797170455785.jpg"
     },
     {
       "filename": "petal_root_detective_1796785749696.jpg",
@@ -4711,8 +4720,8 @@
       "status": "keep_as_is"
     },
     {
-      "filename": "playwave_desk_playtest_1797079126814.jpg",
-      "path": "/src/assets/images/playwave_desk_playtest_1797079126814.jpg",
+      "filename": "playwave_desk_playtest_1798167057378.jpg",
+      "path": "/src/assets/images/playwave_desk_playtest_1798167057378.jpg",
       "priority": "P1-primary",
       "format": "JPG",
       "dimensions": "1376x768",
@@ -4738,7 +4747,10 @@
       "aiAuditFlags": [],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of desk playtest for Indie Game Next Fest Reels, Creator Seeding & Steam Wishlist Scaling, stripping away background props. Shot on Leica M6 Summicron 35mm f/2 with Ilford HP5 or muted Fuji Pro 400H. even skylight illumination over quiet studio concrete and linen, natural contrast without HDR highlight clip. minimal physical metaphor (architectural light, paper artifact, acoustic instrument, or hardware dial) with generous negative space. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "verified_editorial",
+      "previousFilename": "playwave_desk_playtest_1797079126814.jpg",
+      "replacedAt": "2026-12-24",
+      "backupPath": "/backups/original-images/playwave_desk_playtest_1797079126814.jpg"
     },
     {
       "filename": "playwave_podcast_host_1797079171600.jpg",
@@ -5071,11 +5083,11 @@
       "status": "keep_as_is"
     },
     {
-      "filename": "rongjie_cattree_plush_care_1797031560644.jpg",
-      "path": "/src/assets/images/rongjie_cattree_plush_care_1797031560644.jpg",
+      "filename": "rongjie_cattree_plush_1798166653826.jpg",
+      "path": "/src/assets/images/rongjie_cattree_plush_1798166653826.jpg",
       "priority": "P1-primary",
       "format": "JPG",
-      "dimensions": null,
+      "dimensions": "1200x896",
       "aspectRatio": "4:3",
       "genre": "spatial",
       "artDirectionProfile": "建筑与当代空间画册（Cereal / Aesop 材质建筑风）",
@@ -5091,12 +5103,12 @@
       "observedAlts": [
         "洗净整齐叠放的猫爬架绒垫与软窝"
       ],
-      "aiAuditFlags": [
-        "missing-on-disk"
-      ],
+      "aiAuditFlags": [],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of cattree plush care for On-Demand Doorstep Pet Bedding, Stroller Fabric & Bulky Household Textile Wash, stripping away background props. Shot on Hasselblad 500C/M Carl Zeiss Planar 80mm f/2.8 with Kodak Portra 160. quiet directional natural daylight across raw architectural surfaces, muted slate and earth tones, zero artificial rim light. restrained architectural geometry focusing on one tactile material surface or quiet room corner, zero crowded shelf props. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "missing_on_disk"
+      "status": "verified_editorial",
+      "previousFilename": "rongjie_cattree_plush_care_1797031560644.jpg",
+      "replacedAt": "2026-12-24"
     },
     {
       "filename": "rongjie_clean_bags_cta_1797029928868.jpg",
@@ -5159,11 +5171,11 @@
       "status": "keep_as_is"
     },
     {
-      "filename": "rongjie_sleepingbag_doorstep_bag_1797031561603.jpg",
-      "path": "/src/assets/images/rongjie_sleepingbag_doorstep_bag_1797031561603.jpg",
+      "filename": "rongjie_sleepingbag_doorstep_1798166655641.jpg",
+      "path": "/src/assets/images/rongjie_sleepingbag_doorstep_1798166655641.jpg",
       "priority": "P1-primary",
       "format": "JPG",
-      "dimensions": null,
+      "dimensions": "1200x896",
       "aspectRatio": "4:3",
       "genre": "spatial",
       "artDirectionProfile": "建筑与当代空间画册（Cereal / Aesop 材质建筑风）",
@@ -5177,19 +5189,19 @@
       "observedAlts": [
         "门口玄关石凳上的洗净睡袋与可循环帆布取送袋"
       ],
-      "aiAuditFlags": [
-        "missing-on-disk"
-      ],
+      "aiAuditFlags": [],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of sleepingbag doorstep bag for On-Demand Doorstep Pet Bedding, Stroller Fabric & Bulky Household Textile Wash, stripping away background props. Shot on Hasselblad 500C/M Carl Zeiss Planar 80mm f/2.8 with Kodak Portra 160. quiet directional natural daylight across raw architectural surfaces, muted slate and earth tones, zero artificial rim light. restrained architectural geometry focusing on one tactile material surface or quiet room corner, zero crowded shelf props. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "missing_on_disk"
+      "status": "verified_editorial",
+      "previousFilename": "rongjie_sleepingbag_doorstep_bag_1797031561603.jpg",
+      "replacedAt": "2026-12-24"
     },
     {
-      "filename": "rongjie_stroller_nursery_bay_1797031560877.jpg",
-      "path": "/src/assets/images/rongjie_stroller_nursery_bay_1797031560877.jpg",
+      "filename": "rongjie_stroller_bay_1798166655953.jpg",
+      "path": "/src/assets/images/rongjie_stroller_bay_1798166655953.jpg",
       "priority": "P1-primary",
       "format": "JPG",
-      "dimensions": null,
+      "dimensions": "1200x896",
       "aspectRatio": "4:3",
       "genre": "spatial",
       "artDirectionProfile": "建筑与当代空间画册（Cereal / Aesop 材质建筑风）",
@@ -5205,12 +5217,12 @@
       "observedAlts": [
         "母婴童车拆洗无香独立工坊实景"
       ],
-      "aiAuditFlags": [
-        "missing-on-disk"
-      ],
+      "aiAuditFlags": [],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of stroller nursery bay for On-Demand Doorstep Pet Bedding, Stroller Fabric & Bulky Household Textile Wash, stripping away background props. Shot on Hasselblad 500C/M Carl Zeiss Planar 80mm f/2.8 with Kodak Portra 160. quiet directional natural daylight across raw architectural surfaces, muted slate and earth tones, zero artificial rim light. restrained architectural geometry focusing on one tactile material surface or quiet room corner, zero crowded shelf props. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "missing_on_disk"
+      "status": "verified_editorial",
+      "previousFilename": "rongjie_stroller_nursery_bay_1797031560877.jpg",
+      "replacedAt": "2026-12-24"
     },
     {
       "filename": "sauna_birch_steam_1796782049613.jpg",
@@ -5336,8 +5348,8 @@
       "status": "keep_as_is"
     },
     {
-      "filename": "senhuo_exhibition_crew_1797170453348.jpg",
-      "path": "/src/assets/images/senhuo_exhibition_crew_1797170453348.jpg",
+      "filename": "senhuo_exhibition_detail_1798167058628.jpg",
+      "path": "/src/assets/images/senhuo_exhibition_detail_1798167058628.jpg",
       "priority": "P1-primary",
       "format": "JPG",
       "dimensions": "1376x768",
@@ -5359,12 +5371,13 @@
         "结构工程师团队现场拼装",
         "长三角仓配网络"
       ],
-      "aiAuditFlags": [
-        "high-ai-cliche-risk:cluttered-bench-or-posed-team"
-      ],
+      "aiAuditFlags": [],
       "promptEn": "Museum-grade documentary photograph: clean quiet tactile detail and atmospheric architectural corner representing Zero-Waste Modular Exhibition Architecture & Circular Material Dispatch (zero monitors, zero people pointing, pure material study: milled metal, uncoated heavy paper, natural stone, soft shadow). Shot on Hasselblad 500C/M Carl Zeiss Planar 80mm f/2.8 with Kodak Portra 160. quiet directional natural daylight across raw architectural surfaces, muted slate and earth tones, zero artificial rim light. restrained architectural geometry focusing on one tactile material surface or quiet room corner, zero crowded shelf props. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "verified_editorial",
+      "previousFilename": "senhuo_exhibition_crew_1797170453348.jpg",
+      "replacedAt": "2026-12-24",
+      "backupPath": "/backups/original-images/senhuo_exhibition_crew_1797170453348.jpg"
     },
     {
       "filename": "senhuo_festival_stage_1797170455366.jpg",
@@ -5648,8 +5661,8 @@
       "status": "deferred_optional"
     },
     {
-      "filename": "sparkswap_tool_bench_1796806406003.jpg",
-      "path": "/src/assets/images/sparkswap_tool_bench_1796806406003.jpg",
+      "filename": "sparkswap_tool_roll_1798167058889.jpg",
+      "path": "/src/assets/images/sparkswap_tool_roll_1798167058889.jpg",
       "priority": "P1-primary",
       "format": "JPG",
       "dimensions": "1376x768",
@@ -5671,12 +5684,14 @@
         "台架显微比对工具与精密卡尺"
       ],
       "aiAuditFlags": [
-        "high-ai-cliche-risk:cluttered-bench-or-posed-team",
         "shared-across-2-sites"
       ],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of tool bench for Neighborhood Tool Locker, Repair Rebates & Cargo Pass, stripping away background props. Shot on Leica M6 Summicron 35mm f/2 with Ilford HP5 or muted Fuji Pro 400H. even skylight illumination over quiet studio concrete and linen, natural contrast without HDR highlight clip. minimal physical metaphor (architectural light, paper artifact, acoustic instrument, or hardware dial) with generous negative space. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "verified_editorial",
+      "previousFilename": "sparkswap_tool_bench_1796806406003.jpg",
+      "replacedAt": "2026-12-24",
+      "backupPath": "/backups/original-images/sparkswap_tool_bench_1796806406003.jpg"
     },
     {
       "filename": "suyou_before_after_bowl_1797176014405.jpg",
@@ -5982,8 +5997,8 @@
       "status": "keep_as_is"
     },
     {
-      "filename": "wenyu_atelier_shelf_1797420896915.jpg",
-      "path": "/src/assets/images/wenyu_atelier_shelf_1797420896915.jpg",
+      "filename": "wenyu_atelier_shelf_1798167060737.jpg",
+      "path": "/src/assets/images/wenyu_atelier_shelf_1798167060737.jpg",
       "priority": "P1-primary",
       "format": "JPG",
       "dimensions": "1200x896",
@@ -6005,12 +6020,13 @@
         "空间气味定义日",
         "栖木松阳民宿"
       ],
-      "aiAuditFlags": [
-        "high-ai-cliche-risk:cluttered-bench-or-posed-team"
-      ],
+      "aiAuditFlags": [],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of atelier shelf for Spatial Olfactory Identity, Bespoke Botanical Diffusion & Art Showrooms, stripping away background props. Shot on Mamiya 7 II 65mm f/4 medium-format film camera with Kodak Portra 400. soft overcast window daylight, natural matte shadow roll-off, understated film grain, restrained color saturation. asymmetric single-subject framing with 40% calm uncluttered negative space. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "verified_editorial",
+      "previousFilename": "wenyu_atelier_shelf_1797420896915.jpg",
+      "replacedAt": "2026-12-24",
+      "backupPath": "/backups/original-images/wenyu_atelier_shelf_1797420896915.jpg"
     },
     {
       "filename": "wenyu_footer_sunset_1797420918518.jpg",
@@ -6202,8 +6218,8 @@
       "status": "keep_as_is"
     },
     {
-      "filename": "xiangtang_playful_studio_desk_1796933057964.jpg",
-      "path": "/src/assets/images/xiangtang_playful_studio_desk_1796933057964.jpg",
+      "filename": "xiangtang_studio_desk_1798167056742.jpg",
+      "path": "/src/assets/images/xiangtang_studio_desk_1798167056742.jpg",
       "priority": "P1-primary",
       "format": "JPG",
       "dimensions": "896x1200",
@@ -6228,12 +6244,14 @@
         "工坊桌面作品展示"
       ],
       "aiAuditFlags": [
-        "high-ai-cliche-risk:cluttered-bench-or-posed-team",
         "shared-across-2-sites"
       ],
       "promptEn": "Museum-grade documentary photograph: focused tactile close-up or calm architectural composition of playful studio desk for Playful Brand IP, Risograph Stickers & Expressive Web Studio, stripping away background props. Shot on Mamiya 7 II 65mm f/4 medium-format film camera with Kodak Portra 400. soft overcast window daylight, natural matte shadow roll-off, understated film grain, restrained color saturation. asymmetric single-subject framing with 40% calm uncluttered negative space. Subtle natural optical softness, authentic analog tonal depth, zero digital polish.",
       "negativeRules": "no people pointing at screens or smiling for camera, no cluttered symmetrical tools arranged across a wooden table, no legible gibberish text or UI screenshots, no glowing laser lines, no teal-orange neon rim lighting, no HDR clarity or plastic skin, no CGI 3D render look, no theatrical fog clouds",
-      "status": "deferred_optional"
+      "status": "verified_editorial",
+      "previousFilename": "xiangtang_playful_studio_desk_1796933057964.jpg",
+      "replacedAt": "2026-12-24",
+      "backupPath": "/backups/original-images/xiangtang_playful_studio_desk_1796933057964.jpg"
     },
     {
       "filename": "xitai_aquascaper_trimming_studio_1797029926652.jpg",

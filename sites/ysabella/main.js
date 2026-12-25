@@ -62,7 +62,7 @@ const PROJECTS = [
     titleEn: 'Print Club Zine · Risograph Illustrated Digest',
     summaryZh: '用四色豆油孔版印刷收录设计师们的“深夜废稿故事”，每一本附带可撕下的手绘表情贴纸页。',
     summaryEn: 'A four-color risograph quarterly celebrating late-night creative detours, packaged with perforated peelable mascot stickers.',
-    img: '/src/assets/images/xiangtang_playful_studio_desk_1796933057964.jpg',
+    img: '/src/assets/images/xiangtang_studio_desk_1798167056742.jpg',
     year: '2025 · 出版实验',
   },
   {

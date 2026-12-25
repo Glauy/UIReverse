@@ -192,14 +192,14 @@
       crumb: "A5 开本画册",
       tag: "P112 封面网线",
       title: "欢迎回到画册审校台",
-      img: "/src/assets/images/mozhu_editorial_desk_1797170436994.jpg",
+      img: "/src/assets/images/mozhu_editorial_desk_1798166657577.jpg",
       x: "X 148", y: "Y 210", w: "W 148", h: "H 210", ink: "280%"
     },
     {
       crumb: "16 开双语混排",
       tag: "避头尾 +0.02em",
       title: "中西混排字偶微调与基准锁",
-      img: "/src/assets/images/mozhu_type_workbench_1797170455785.jpg",
+      img: "/src/assets/images/mozhu_type_workbench_1798167055212.jpg",
       x: "X 185", y: "Y 260", w: "W 185", h: "H 260", ink: "265%"
     },
     {

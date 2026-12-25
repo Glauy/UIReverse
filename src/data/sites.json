@@ -794,7 +794,7 @@
     "verticalZh": "面向中国工程转岗者、产品构建者与在读硕博的 1 对 1 代码架构评审、开源 PR 结对与答辩辅导工坊",
     "summary": "将在线辅导模板面向中国技术人反录播、重实战的痛点重构为「知径学社 ZHIJING LAB」：精准复刻羊皮纸底色（#f4f0e5）、深松墨（#14261d）、柿子橙主按钮（#e8722c）及标志性的天蓝/蜜桃/嫩绿/柔粉四色路径卡；交互端打造四色路径大纲与手账作品集切换器、方向+晚间/周末时段双维导师筛选器及一键回填的 1 对 1 技术诊断预约表。",
     "summaryEn": "Adapts BrightPath into ZHIJING LAB—a live 1-on-1 engineering & research mentorship workshop for Chinese learners tired of pre-recorded courses: preserving the parchment (#f4f0e5), deep pine (#14261d), persimmon (#e8722c), and signature 4 pastel track tiles alongside live syllabus switching, track/slot mentor filtering, and trial booking.",
-    "coverImage": "/src/assets/images/zhijing_mentor_session_1796808172117.jpg",
+    "coverImage": "/src/assets/images/zhijing_mentor_studio_1798166657347.jpg",
     "previewPath": "/sites/brightpath/index.html",
     "reportPath": "/sites/brightpath/analysis-report.md",
     "files": [
@@ -1831,7 +1831,7 @@
     "verticalZh": "面向中文与全球独立游戏工作室的实机短视频切片、1,250+ 垂类游戏主播定向试玩联播与 Steamworks UTM 愿望单归因放量机构",
     "summary": "基于全分段实景审计逐区还原 Ugency 多巴胺撞色与粘滞层叠语法，构建「PLAYWAVE 玩浪发行」：顶部正中央吸顶黑舌导览条 `::: 菜单导览` 配禁行斜标 `⊘` + 电光紫囊斜角四联扇区（含天空蓝 `1,250+` 主播库）、内嵌琥珀/粉红/紫蓝描边高光胶囊的痛点宣言与带倾斜社交互动药丸（`♥ 12M / 💬 82万+ / 👁 18.8M`）的双图使命区、巨幅 `HOW WE GROW YOU` 下 4 张高饱和 `position: sticky` 堆叠大卡（蓝 `1,200+` / 粉 `120+` / 绿 `4.8X` / 黄 `80M+`）、深黑对比阵、伴随渐隐粘滞大标题的 4 列带顶部外凸标签（`S/1–S/4`）功能柱、`1,200+` 配三行水平分割指标的实绩 Bento，及季付省 20% 价格表与万寿菊深黑页脚。",
     "summaryEn": "Full-scroll parity rebuild of Ugency translated into PLAYWAVE—an indie game Steam Next Fest & creator seeding network: featuring the sticky top-center protruding black menu notch, 4-card slanted creator showcase fan, inline pain manifesto chips & reaction-pinned dual mission collage, sticky-stacking full-width colored HOW WE GROW YOU folders, dark comparison matrix, scroll-blurring sticky heading over 4 top-tabbed S/1–S/4 columns, 1,200+ horizontal stat Bento + feature marquee, azure-tabbed toggle pricing, and dark marigold footer.",
-    "coverImage": "/src/assets/images/playwave_creator_studio_1797079125563.jpg",
+    "coverImage": "/src/assets/images/playwave_creator_studio_1798166659002.jpg",
     "previewPath": "/sites/ugency-playwave/index.html",
     "reportPath": "/sites/ugency-playwave/analysis-report.md",
     "files": [
@@ -1870,7 +1870,7 @@
     "verticalZh": "面向中文独立出版人、书籍装帧师与品牌编辑部的光学字距、避头尾规范与多人印前批注协同桌面工作台",
     "summary": "基于实机 Chromium 逐屏视觉审计全面重塑「墨筑排印 MOZHU」：取消平庸三图卡片，严格还原无框纯白三列顶栏、垂直紫雾洗底领衔的 `1.78fr / 0.92fr` 非对称双桌面/伴随样张工作台（含实时协作光标与居中对齐工具坞）、三色粉彩（粉紫工具框/象牙流图/冰蓝协同雷达）交互卡、左去框 `01/02/03` 配右 `#eef1f7` 实时属性检视器、左 `2×5` 矩阵经贝塞尔连线汇入发光紫晶枢纽、`#0d0d0f` 点阵云图与闪电绿盾展示带、斜倾方圆角头像叠放口碑区、白芯套灰删线阶梯方案及压接暗黑页脚的完整图层变体桌面窗。",
     "summaryEn": "Live Chromium-audited parity rebuild of Draftr into MOZHU Press—a collaborative CJK typesetting & prepress workbench: preserving the unboxed flat header, atmospheric lavender wash over dual asymmetric 1.78fr/0.92fr desktop+alignment-dock editors, 3 pastel canvas stages (toolbar dropzone / Bezier node flow / orbital radar), unboxed 01–03 inspector stage, 2x5 Bezier connector hub, #0d0d0f dot-map cloud & bolt-to-shield cards, tilted avatar strip, inner-white pricing cards, swatch-popover role showcase, and full desktop editor resting flush atop the obsidian footer.",
-    "coverImage": "/src/assets/images/mozhu_editorial_desk_1797170436994.jpg",
+    "coverImage": "/src/assets/images/mozhu_editorial_desk_1798166657577.jpg",
     "previewPath": "/sites/draftr-mozhu/index.html",
     "reportPath": "/sites/draftr-mozhu/analysis-report.md",
     "files": [
