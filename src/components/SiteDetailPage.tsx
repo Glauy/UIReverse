@@ -15,6 +15,15 @@ import {DesignSpecPanel} from './DesignSpecPanel';
 import {getDesignPointRoleLabel, type DesignPointEntry} from './DesignPointModal';
 import {copyTextToClipboard} from '../utils/designSpec';
 import {buildDesignPointPrompt, cleanUxUiTitle} from '../utils/designPointPrompt';
+import {
+  hydrateDesignPointEntry,
+  hydrateSiteEntry,
+  loadDesignPointDetail,
+  loadSiteDetail,
+  type DesignPointLiteEntry,
+  type SiteDetailPayload,
+  type SiteLiteEntry,
+} from '../utils/catalogLoader';
 
 export interface SiteEntry {
   slug: string;
@@ -43,17 +52,17 @@ export interface SiteEntry {
 }
 
 interface SiteDetailPageProps {
-  site: SiteEntry;
+  site: SiteLiteEntry;
   siteIndex: number;
   categoryLabel: string;
   isZh: boolean;
-  siblings?: SiteEntry[];
-  designPoints?: DesignPointEntry[];
+  siblings?: SiteLiteEntry[];
+  designPoints?: DesignPointLiteEntry[];
   onBack: () => void;
-  onOpenPreview: (site: SiteEntry) => void;
-  onSelectSite?: (site: SiteEntry) => void;
+  onOpenPreview: (site: SiteLiteEntry) => void;
+  onSelectSite?: (site: SiteLiteEntry) => void;
   onFilterByReference?: (referenceUrl: string) => void;
-  onOpenDesignPoint?: (dp: DesignPointEntry) => void;
+  onOpenDesignPoint?: (dp: DesignPointLiteEntry) => void;
 }
 
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -72,6 +81,8 @@ export const SiteDetailPage: React.FC<SiteDetailPageProps> = ({
   onOpenDesignPoint,
 }) => {
   const [activeTab, setActiveTab] = useState<'overview' | 'spec' | 'report'>('overview');
+  const [detail, setDetail] = useState<SiteDetailPayload | null>(null);
+  const [detailLoading, setDetailLoading] = useState(true);
   const [reportMarkdown, setReportMarkdown] = useState<string>('');
   const [reportLoading, setReportLoading] = useState(false);
   const [reportError, setReportError] = useState('');
@@ -79,23 +90,48 @@ export const SiteDetailPage: React.FC<SiteDetailPageProps> = ({
   const [copiedDpId, setCopiedDpId] = useState<string | null>(null);
   const [showAllMoments, setShowAllMoments] = useState(false);
 
+  // Lazy-load heavy site detail fields strictly for the active slug
   useEffect(() => {
+    let cancelled = false;
     setActiveTab('overview');
+    setDetail(null);
+    setDetailLoading(true);
     setReportMarkdown('');
     setReportError('');
     setImgFailed(false);
     setShowAllMoments(false);
+
+    loadSiteDetail(site.slug)
+      .then((payload) => {
+        if (!cancelled) {
+          setDetail(payload);
+          setDetailLoading(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setDetailLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+      setReportMarkdown('');
+      setDetail(null);
+    };
   }, [site.slug]);
 
+  const fullSite: SiteEntry = hydrateSiteEntry(site, detail);
+
   useEffect(() => {
-    if (!__SHOW_REFERENCE_SOURCES__ || activeTab !== 'report' || reportMarkdown || !site.reportPath) {
+    if (!__SHOW_REFERENCE_SOURCES__ || activeTab !== 'report' || reportMarkdown || !fullSite.reportPath) {
       return;
     }
     let cancelled = false;
     setReportLoading(true);
     setReportError('');
 
-    fetch(site.reportPath)
+    fetch(fullSite.reportPath)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return res.text();
@@ -120,12 +156,12 @@ export const SiteDetailPage: React.FC<SiteDetailPageProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [site.reportPath, activeTab, reportMarkdown, isZh]);
+  }, [fullSite.reportPath, activeTab, reportMarkdown, isZh]);
 
-  const title = isZh ? site.productNameZh : site.productName;
-  const vertical = isZh ? site.verticalZh : site.vertical;
-  const summary = isZh ? site.summary : site.summaryEn;
-  const moments = isZh ? site.signatureMoments : site.signatureMomentsEn;
+  const title = isZh ? fullSite.productNameZh : fullSite.productName;
+  const vertical = isZh ? fullSite.verticalZh : fullSite.vertical;
+  const summary = isZh ? fullSite.summary : fullSite.summaryEn;
+  const moments = isZh ? fullSite.signatureMoments : fullSite.signatureMomentsEn;
   const visibleMoments = showAllMoments ? moments : moments.slice(0, 3);
 
   const tabs: Array<{id: 'overview' | 'spec' | 'report'; label: string; count?: number}> = [
@@ -325,8 +361,10 @@ export const SiteDetailPage: React.FC<SiteDetailPageProps> = ({
             <div className="aspect-[16/9] max-h-[600px] w-full overflow-hidden">
               {!imgFailed ? (
                 <img
-                  src={site.coverImage}
+                  src={fullSite.coverImage}
                   alt={title}
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   onError={() => setImgFailed(true)}
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.018]"
@@ -348,7 +386,7 @@ export const SiteDetailPage: React.FC<SiteDetailPageProps> = ({
           <section className="grid grid-cols-1 gap-8 border-b border-[var(--ds-border)] pb-12 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-8">
               <p className="max-w-[64ch] text-[15px] leading-[1.85] text-[var(--ds-ink-muted)] sm:text-base">
-                {summary}
+                {detailLoading && !summary ? (isZh ? '正在读取档案摘要…' : 'Loading summary…') : summary}
               </p>
             </div>
 
@@ -429,7 +467,9 @@ export const SiteDetailPage: React.FC<SiteDetailPageProps> = ({
                         <button
                           type="button"
                           onClick={async () => {
-                            const prompt = buildDesignPointPrompt(dp, {isZh, mode: 'extended'});
+                            const dpDetail = await loadDesignPointDetail(dp.id);
+                            const fullDp = hydrateDesignPointEntry(dp, dpDetail);
+                            const prompt = buildDesignPointPrompt(fullDp, {isZh, mode: 'extended'});
                             const ok = await copyTextToClipboard(prompt);
                             if (!ok) return;
                             setCopiedDpId(dp.id);
@@ -519,18 +559,18 @@ export const SiteDetailPage: React.FC<SiteDetailPageProps> = ({
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xs font-medium text-[var(--ds-ink-subtle)] transition-colors hover:text-[var(--ds-ink)] [&::-webkit-details-marker]:hidden">
               <span>
                 {isZh
-                  ? `工程交付清单（sites/${site.slug}/ · ${site.files.length} 个文件）`
-                  : `Technical Manifest (sites/${site.slug}/ · ${site.files.length} files)`}
+                  ? `工程交付清单（sites/${fullSite.slug}/ · ${fullSite.files.length} 个文件）`
+                  : `Technical Manifest (sites/${fullSite.slug}/ · ${fullSite.files.length} files)`}
               </span>
               <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-open:rotate-180" />
             </summary>
 
             <ul className="mt-4 grid grid-cols-1 gap-2 font-code text-xs text-[var(--ds-ink-muted)] sm:grid-cols-2 lg:grid-cols-3">
-              {site.files.map((file) => (
+              {fullSite.files.map((file) => (
                 <li key={file} className="flex items-center gap-2 py-1">
                   <FolderOpen className="h-3.5 w-3.5 shrink-0 text-[var(--ds-accent)]" />
                   <span className="truncate">
-                    sites/{site.slug}/{file}
+                    sites/{fullSite.slug}/{file}
                   </span>
                 </li>
               ))}
@@ -538,7 +578,7 @@ export const SiteDetailPage: React.FC<SiteDetailPageProps> = ({
           </details>
         </motion.div>
       ) : activeTab === 'spec' || !__SHOW_REFERENCE_SOURCES__ ? (
-        <DesignSpecPanel site={site} isZh={isZh} />
+        <DesignSpecPanel site={fullSite} isZh={isZh} />
       ) : (
         <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-9">

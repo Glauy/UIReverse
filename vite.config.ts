@@ -336,6 +336,204 @@ function stripReferenceSourcesPlugin(rootDir: string): Plugin {
   };
 }
 
+function splitCatalogDataPlugin(rootDir: string, isDev: boolean): Plugin {
+  const VIRTUAL_IDS = new Map<string, string>([
+    ['virtual:sites-lite', '\0virtual:sites-lite'],
+    ['virtual:sites-details', '\0virtual:sites-details'],
+    ['virtual:dp-lite', '\0virtual:dp-lite'],
+    ['virtual:dp-details', '\0virtual:dp-details'],
+  ]);
+  const REVERSE_IDS = new Map<string, string>(
+    Array.from(VIRTUAL_IDS.entries()).map(([k, v]) => [v, k])
+  );
+
+  const sitesPath = path.join(rootDir, 'src/data/sites.json');
+  const dpPath = path.join(rootDir, 'src/data/design-points.json');
+
+  const readJson = (filePath: string): Array<Record<string, unknown>> =>
+    fs.existsSync(filePath) ? JSON.parse(fs.readFileSync(filePath, 'utf8')) : [];
+
+  const getSanitizedSite = (
+    site: Record<string, unknown>,
+    dict: RefDictionary
+  ): Record<string, unknown> => {
+    if (isDev) return site;
+    const refUrl = typeof site.referenceUrl === 'string' ? site.referenceUrl : '';
+    const refName = typeof site.referenceName === 'string' ? site.referenceName : '';
+    const norm = normalizeRefUrl(refUrl);
+    const seriesKey = norm ? dict.seriesKeyByNormUrl.get(norm) || String(site.slug) : String(site.slug);
+    const extras = refName ? [refName] : [];
+    const cleanField = (val: unknown) =>
+      typeof val === 'string' ? scrubRefText(val, dict, extras, true) : val;
+    const cleanArr = (val: unknown) =>
+      Array.isArray(val) ? val.map((item) => cleanField(item)) : val;
+
+    return {
+      ...site,
+      referenceName: '',
+      referenceUrl: '',
+      reportPath: '',
+      seriesKey,
+      summary: cleanField(site.summary),
+      summaryEn: cleanField(site.summaryEn),
+      vertical: cleanField(site.vertical),
+      verticalZh: cleanField(site.verticalZh),
+      signatureMoments: cleanArr(site.signatureMoments),
+      signatureMomentsEn: cleanArr(site.signatureMomentsEn),
+      files: Array.isArray(site.files)
+        ? site.files.filter((f) => f !== 'analysis-report.md')
+        : site.files,
+    };
+  };
+
+  const getSanitizedDp = (
+    dp: Record<string, unknown>,
+    dict: RefDictionary
+  ): Record<string, unknown> => {
+    if (isDev) return dp;
+    const srcName = typeof dp.sourceSiteName === 'string' ? dp.sourceSiteName : '';
+    const extras = srcName ? [srcName] : [];
+    const cleanField = (val: unknown) =>
+      typeof val === 'string' ? scrubRefText(val, dict, extras, true) : val;
+
+    return {
+      ...dp,
+      sourceSiteName: '',
+      sourceUrl: '',
+      titleZh: cleanField(dp.titleZh),
+      titleEn: cleanField(dp.titleEn),
+      summaryZh: cleanField(dp.summaryZh),
+      summaryEn: cleanField(dp.summaryEn),
+      spatialSpecZh: cleanField(dp.spatialSpecZh),
+      spatialSpecEn: cleanField(dp.spatialSpecEn),
+      interactionSpecZh: cleanField(dp.interactionSpecZh),
+      interactionSpecEn: cleanField(dp.interactionSpecEn),
+      antiRegressionZh: cleanField(dp.antiRegressionZh),
+      antiRegressionEn: cleanField(dp.antiRegressionEn),
+      ...(dp.promptZh !== undefined ? {promptZh: cleanField(dp.promptZh)} : {}),
+      ...(dp.promptEn !== undefined ? {promptEn: cleanField(dp.promptEn)} : {}),
+    };
+  };
+
+  return {
+    name: 'split-catalog-data',
+    resolveId(id: string) {
+      return VIRTUAL_IDS.get(id) ?? null;
+    },
+    load(id: string) {
+      const name = REVERSE_IDS.get(id);
+      if (!name) return null;
+
+      const dict = buildRefDictionary(rootDir);
+
+      if (name === 'virtual:sites-lite') {
+        const sites = readJson(sitesPath);
+        const dps = readJson(dpPath);
+        const dpCountBySlug = new Map<string, number>();
+        for (const dp of dps) {
+          const slug = typeof dp.sourceSiteSlug === 'string' ? dp.sourceSiteSlug : '';
+          if (slug) dpCountBySlug.set(slug, (dpCountBySlug.get(slug) ?? 0) + 1);
+        }
+        const lite = sites.map((raw) => {
+          const s = getSanitizedSite(raw, dict);
+          const slug = String(s.slug || '');
+          return {
+            slug,
+            referenceName: s.referenceName,
+            referenceUrl: s.referenceUrl,
+            referenceGenre: s.referenceGenre,
+            analyzedAt: s.analyzedAt,
+            productName: s.productName,
+            productNameZh: s.productNameZh,
+            vertical: s.vertical,
+            verticalZh: s.verticalZh,
+            coverImage: s.coverImage,
+            previewPath: s.previewPath,
+            reportPath: s.reportPath,
+            ...(s.variantLabel !== undefined ? {variantLabel: s.variantLabel} : {}),
+            ...(s.variantLabelEn !== undefined ? {variantLabelEn: s.variantLabelEn} : {}),
+            ...(s.seriesKey !== undefined ? {seriesKey: s.seriesKey} : {}),
+            ...(s.featured !== undefined ? {featured: s.featured} : {}),
+            ...(s.featuredSlot !== undefined ? {featuredSlot: s.featuredSlot} : {}),
+            ...(s.featuredOrder !== undefined ? {featuredOrder: s.featuredOrder} : {}),
+            designPointCount: dpCountBySlug.get(slug) ?? 0,
+          };
+        });
+        return `export default ${JSON.stringify(lite)};`;
+      }
+
+      if (name === 'virtual:sites-details') {
+        const sites = readJson(sitesPath);
+        const map: Record<string, unknown> = {};
+        for (const raw of sites) {
+          const s = getSanitizedSite(raw, dict);
+          const slug = String(s.slug || '');
+          if (!slug) continue;
+          map[slug] = {
+            summary: s.summary ?? '',
+            summaryEn: s.summaryEn ?? '',
+            files: s.files ?? [],
+            signatureMoments: s.signatureMoments ?? [],
+            signatureMomentsEn: s.signatureMomentsEn ?? [],
+            reportPath: s.reportPath ?? '',
+          };
+        }
+        return `export default ${JSON.stringify(map)};`;
+      }
+
+      if (name === 'virtual:dp-lite') {
+        const dps = readJson(dpPath);
+        const lite = dps.map((raw) => {
+          const d = getSanitizedDp(raw, dict);
+          return {
+            id: d.id,
+            slug: d.slug,
+            sourceSiteSlug: d.sourceSiteSlug,
+            sourceSiteName: d.sourceSiteName,
+            sourceProductNameZh: d.sourceProductNameZh,
+            sourceUrl: d.sourceUrl,
+            regionRole: d.regionRole,
+            titleZh: d.titleZh,
+            titleEn: d.titleEn,
+            grammarTagsZh: d.grammarTagsZh ?? [],
+            grammarTagsEn: d.grammarTagsEn ?? [],
+            demoPath: d.demoPath,
+            analyzedAt: d.analyzedAt,
+            ...(d.featured !== undefined ? {featured: d.featured} : {}),
+            ...(d.featuredOrder !== undefined ? {featuredOrder: d.featuredOrder} : {}),
+          };
+        });
+        return `export default ${JSON.stringify(lite)};`;
+      }
+
+      if (name === 'virtual:dp-details') {
+        const dps = readJson(dpPath);
+        const map: Record<string, unknown> = {};
+        for (const raw of dps) {
+          const d = getSanitizedDp(raw, dict);
+          const dpId = String(d.id || '');
+          if (!dpId) continue;
+          map[dpId] = {
+            summaryZh: d.summaryZh ?? '',
+            summaryEn: d.summaryEn ?? '',
+            spatialSpecZh: d.spatialSpecZh ?? '',
+            spatialSpecEn: d.spatialSpecEn ?? '',
+            interactionSpecZh: d.interactionSpecZh ?? '',
+            interactionSpecEn: d.interactionSpecEn ?? '',
+            antiRegressionZh: d.antiRegressionZh ?? '',
+            antiRegressionEn: d.antiRegressionEn ?? '',
+            ...(d.promptZh !== undefined ? {promptZh: d.promptZh} : {}),
+            ...(d.promptEn !== undefined ? {promptEn: d.promptEn} : {}),
+          };
+        }
+        return `export default ${JSON.stringify(map)};`;
+      }
+
+      return null;
+    },
+  };
+}
+
 function discoverSiteInputs(): Record<string, string> {
   const inputs: Record<string, string> = {
     main: path.resolve(__dirname, 'index.html'),
@@ -371,6 +569,7 @@ export default defineConfig(({command}) => {
       __SHOW_REFERENCE_SOURCES__: JSON.stringify(isDev),
     },
     plugins: [
+      splitCatalogDataPlugin(__dirname, isDev),
       stripReferenceSourcesPlugin(__dirname),
       react(),
       tailwindcss(),

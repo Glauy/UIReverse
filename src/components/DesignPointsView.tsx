@@ -1,31 +1,36 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {motion} from 'motion/react';
-import {ArrowUpDown, Check, Copy, Download, Plus, Search, Sparkles, Star, X} from 'lucide-react';
+import {ArrowUpDown, Check, Copy, Download, Eye, Plus, Search, Sparkles, Star, X} from 'lucide-react';
 import {
   DESIGN_POINT_ROLES,
   getDesignPointRoleLabel,
-  type DesignPointEntry,
 } from './DesignPointModal';
 import {Pagination} from './Pagination';
 import {copyTextToClipboard, downloadTextFile} from '../utils/designSpec';
+import {disposeIframe, useLiveIframeSlot} from '../utils/iframeLifecycle';
+import {
+  hydrateDesignPointEntry,
+  loadDesignPointDetail,
+  loadDesignPointDetailsBatch,
+  type DesignPointLiteEntry,
+} from '../utils/catalogLoader';
 import {
   buildCombinedPrompt,
   buildDesignPointPrompt,
   cleanUxUiTags,
-  cleanUxUiText,
   cleanUxUiTitle,
   normalizeDesignPointRole,
   type NormalizedDesignPointRole,
 } from '../utils/designPointPrompt';
 
 interface DesignPointsViewProps {
-  designPoints: DesignPointEntry[];
+  designPoints: DesignPointLiteEntry[];
   isZh: boolean;
   initialRole?: 'all' | NormalizedDesignPointRole;
   bundledIds: string[];
-  onToggleBundle: (dp: DesignPointEntry) => void;
+  onToggleBundle: (dp: DesignPointLiteEntry) => void;
   onClearBundle: () => void;
-  onSelectDesignPoint: (dp: DesignPointEntry) => void;
+  onSelectDesignPoint: (dp: DesignPointLiteEntry) => void;
 }
 
 type DpSortId = 'newest' | 'featured' | 'oldest' | 'name';
@@ -34,29 +39,24 @@ const VIRTUAL_WIDTH = 1200;
 const DP_PAGE_SIZE_OPTIONS = [12, 24, 48];
 const DP_SORT_OPTIONS: DpSortId[] = ['newest', 'featured', 'oldest', 'name'];
 
-const DesignPointThumbnail: React.FC<{dp: DesignPointEntry; title: string}> = ({dp, title}) => {
+const DesignPointThumbnailInner: React.FC<{
+  dp: DesignPointLiteEntry;
+  title: string;
+  isZh: boolean;
+}> = ({dp, title, isZh}) => {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [near, setNear] = useState(false);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const [hovered, setHovered] = useState(false);
   const [scale, setScale] = useState(0);
   const [loaded, setLoaded] = useState(false);
 
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (!entry) return;
-        setNear(entry.isIntersecting);
-        if (!entry.isIntersecting) setLoaded(false);
-      },
-      {rootMargin: '120px 0px', threshold: 0}
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [dp.id]);
+  const slotGranted = useLiveIframeSlot(`dp-thumb:${dp.id}`, hovered, 10);
 
   useEffect(() => {
+    if (!slotGranted) {
+      setLoaded(false);
+      return;
+    }
     const el = ref.current;
     if (!el) return;
     const update = () => {
@@ -66,29 +66,76 @@ const DesignPointThumbnail: React.FC<{dp: DesignPointEntry; title: string}> = ({
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [slotGranted]);
+
+  // Force browsing context teardown immediately before DOM removal
+  useEffect(() => {
+    const node = iframeRef.current;
+    return () => {
+      disposeIframe(node);
+    };
+  }, [slotGranted, dp.demoPath]);
+
+  const roleLabel = getDesignPointRoleLabel(dp.regionRole, isZh);
+  const tags = cleanUxUiTags(isZh ? dp.grammarTagsZh : dp.grammarTagsEn, isZh).slice(0, 2);
 
   return (
     <div
       ref={ref}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
       className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--ds-surface)]"
     >
-      <div className="flex h-full w-full flex-col justify-between p-5 text-left text-xs text-[var(--ds-ink-subtle)]">
-        <span className="font-code">{dp.regionRole}</span>
-        <span className="line-clamp-2 text-sm font-semibold text-[var(--ds-ink-muted)]">{title}</span>
+      {/* Zero-iframe architectural blueprint poster at rest */}
+      <div
+        className="flex h-full w-full flex-col justify-between p-5 text-left"
+        style={{
+          backgroundImage:
+            'radial-gradient(color-mix(in srgb, var(--ds-border-strong) 45%, transparent) 1px, transparent 1px)',
+          backgroundSize: '18px 18px',
+        }}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <span className="font-code text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-accent)]">
+            {roleLabel}
+          </span>
+          <span className="inline-flex items-center gap-1 text-[10px] text-[var(--ds-ink-subtle)]">
+            <Eye className="h-3 w-3" />
+            <span>{slotGranted ? (isZh ? '加载中…' : 'Loading…') : (isZh ? '悬停预览' : 'Hover live')}</span>
+          </span>
+        </div>
+
+        <span className="line-clamp-2 max-w-[24ch] text-[15px] font-semibold leading-snug tracking-tight text-[var(--ds-ink)]">
+          {title}
+        </span>
+
+        <div className="flex flex-wrap items-center gap-1.5 text-[10px] text-[var(--ds-ink-muted)]">
+          {tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-canvas)]/80 px-1.5 py-0.5"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
       </div>
-      {near && scale > 0 && (
+
+      {/* On-demand hover live region preview (max 2 globally across the hub) */}
+      {slotGranted && scale > 0 && (
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 overflow-hidden bg-[var(--ds-canvas)] transition-opacity duration-300 ${
+          className={`pointer-events-none absolute inset-0 overflow-hidden bg-[var(--ds-canvas)] transition-opacity duration-250 ${
             loaded ? 'opacity-100' : 'opacity-0'
           }`}
         >
           <iframe
+            ref={iframeRef}
             title={`${title} region preview`}
             src={dp.demoPath}
             tabIndex={-1}
-            loading="lazy"
             scrolling="no"
             onLoad={() => setLoaded(true)}
             className="h-[750px] w-[1200px] origin-top-left border-0"
@@ -99,6 +146,8 @@ const DesignPointThumbnail: React.FC<{dp: DesignPointEntry; title: string}> = ({
     </div>
   );
 };
+
+const DesignPointThumbnail = React.memo(DesignPointThumbnailInner);
 
 export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
   designPoints,
@@ -212,8 +261,6 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
       const hay = [
         cleanUxUiTitle(dp.titleZh, true),
         cleanUxUiTitle(dp.titleEn, false),
-        cleanUxUiText(dp.summaryZh, true),
-        cleanUxUiText(dp.summaryEn, false),
         ...(__SHOW_REFERENCE_SOURCES__ ? [dp.sourceSiteName] : []),
         ...cleanUxUiTags(dp.grammarTagsZh, true),
         ...cleanUxUiTags(dp.grammarTagsEn, false),
@@ -223,7 +270,7 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
       return hay.includes(q);
     });
 
-    const compareNewest = (a: DesignPointEntry, b: DesignPointEntry) => {
+    const compareNewest = (a: DesignPointLiteEntry, b: DesignPointLiteEntry) => {
       const dateCmp = (b.analyzedAt || '').localeCompare(a.analyzedAt || '');
       if (dateCmp !== 0) return dateCmp;
       return (dpOrderMap.get(b.id) ?? 0) - (dpOrderMap.get(a.id) ?? 0);
@@ -280,17 +327,45 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
     (__SHOW_REFERENCE_SOURCES__ && sourceFilter !== 'all') ||
     query.trim() !== '';
 
-  const combinedPrompt = useMemo(() => {
-    if (bundledPoints.length === 0) return '';
-    return buildCombinedPrompt(bundledPoints, {
-      isZh,
-      mode: bundleMode,
-      targetProduct: bundleTarget,
-    });
-  }, [bundledPoints, isZh, bundleMode, bundleTarget]);
+  const [combinedPrompt, setCombinedPrompt] = useState('');
+  const [bundleLoading, setBundleLoading] = useState(false);
 
-  const handleCopySinglePrompt = async (dp: DesignPointEntry) => {
-    const text = buildDesignPointPrompt(dp, {
+  // Lazy-load detail payloads strictly for bundled items when modal opens or options change
+  useEffect(() => {
+    if (!bundleModalOpen || bundledPoints.length === 0) {
+      setCombinedPrompt('');
+      setBundleLoading(false);
+      return;
+    }
+    let cancelled = false;
+    setBundleLoading(true);
+    loadDesignPointDetailsBatch(bundledPoints.map((p) => p.id))
+      .then((detailMap) => {
+        if (cancelled) return;
+        const hydrated = bundledPoints.map((p) =>
+          hydrateDesignPointEntry(p, detailMap.get(p.id))
+        );
+        setCombinedPrompt(
+          buildCombinedPrompt(hydrated, {
+            isZh,
+            mode: bundleMode,
+            targetProduct: bundleTarget,
+          })
+        );
+        setBundleLoading(false);
+      })
+      .catch(() => {
+        if (!cancelled) setBundleLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [bundleModalOpen, bundledPoints, isZh, bundleMode, bundleTarget]);
+
+  const handleCopySinglePrompt = async (dp: DesignPointLiteEntry) => {
+    const detail = await loadDesignPointDetail(dp.id);
+    const fullDp = hydrateDesignPointEntry(dp, detail);
+    const text = buildDesignPointPrompt(fullDp, {
       isZh,
       mode: 'extended',
     });
@@ -303,8 +378,20 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
   };
 
   const handleCopyBundle = async () => {
-    if (!combinedPrompt) return;
-    const ok = await copyTextToClipboard(combinedPrompt);
+    if (bundledPoints.length === 0) return;
+    let text = combinedPrompt;
+    if (!text) {
+      const detailMap = await loadDesignPointDetailsBatch(bundledPoints.map((p) => p.id));
+      const hydrated = bundledPoints.map((p) =>
+        hydrateDesignPointEntry(p, detailMap.get(p.id))
+      );
+      text = buildCombinedPrompt(hydrated, {
+        isZh,
+        mode: bundleMode,
+        targetProduct: bundleTarget,
+      });
+    }
+    const ok = await copyTextToClipboard(text);
     if (!ok) return;
     setBundleCopied(true);
     window.setTimeout(() => setBundleCopied(false), 1800);
@@ -507,7 +594,7 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
                       aria-label={isZh ? `预览 ${title}` : `Preview ${title}`}
                       className="block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ds-accent)]"
                     >
-                      <DesignPointThumbnail dp={dp} title={title} />
+                      <DesignPointThumbnail dp={dp} title={title} isZh={isZh} />
                     </button>
 
                     {/* Persistent subtle saved indicator only when bundled */}
@@ -769,7 +856,7 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
               </div>
 
               <pre className="max-h-[42vh] overflow-y-auto whitespace-pre-wrap break-words rounded-[var(--ds-radius-panel)] border border-[var(--ds-border)] bg-[var(--ds-surface)] p-5 text-[12px] leading-[1.8] text-[var(--ds-ink)]">
-                {combinedPrompt}
+                {bundleLoading ? (isZh ? '正在按需生成组合提示词…' : 'Generating combined prompt…') : combinedPrompt}
               </pre>
             </div>
 

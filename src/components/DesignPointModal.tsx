@@ -16,6 +16,13 @@ import {
 } from 'lucide-react';
 import {MarkdownReader} from './MarkdownReader';
 import {copyTextToClipboard, downloadTextFile, loadSiteTokensCss} from '../utils/designSpec';
+import {disposeIframe} from '../utils/iframeLifecycle';
+import {
+  hydrateDesignPointEntry,
+  loadDesignPointDetail,
+  type DesignPointDetailPayload,
+  type DesignPointLiteEntry,
+} from '../utils/catalogLoader';
 import {
   buildDesignPointPrompt,
   cleanUxUiTags,
@@ -63,10 +70,10 @@ export function getDesignPointRoleLabel(role: DesignPointRole, isZh: boolean): s
 }
 
 interface DesignPointModalProps {
-  designPoint: DesignPointEntry | null;
+  designPoint: DesignPointLiteEntry | null;
   isZh: boolean;
   isBundled?: boolean;
-  onToggleBundle?: (dp: DesignPointEntry) => void;
+  onToggleBundle?: (dp: DesignPointLiteEntry) => void;
   onClose: () => void;
   onOpenSourceSite?: (siteSlug: string) => void;
 }
@@ -85,13 +92,48 @@ export const DesignPointModal: React.FC<DesignPointModalProps> = ({
   const [promptView, setPromptView] = useState<'raw' | 'preview'>('raw');
   const [targetProduct, setTargetProduct] = useState('');
   const [copyState, setCopyState] = useState<'idle' | 'prompt' | 'token' | 'error'>('idle');
+  const [detail, setDetail] = useState<DesignPointDetailPayload | null>(null);
+  const [detailLoading, setDetailLoading] = useState(false);
+  const iframeRef = React.useRef<HTMLIFrameElement | null>(null);
 
   useEffect(() => {
     setActiveTab('stage');
     setViewportMode('desktop');
     setPromptView('raw');
     setCopyState('idle');
+    setDetail(null);
+
+    if (!designPoint) {
+      setDetailLoading(false);
+      return;
+    }
+
+    let cancelled = false;
+    setDetailLoading(true);
+    loadDesignPointDetail(designPoint.id)
+      .then((payload) => {
+        if (!cancelled) {
+          setDetail(payload);
+          setDetailLoading(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setDetailLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+      setDetail(null);
+    };
   }, [designPoint?.id]);
+
+  // Immediately tear down child iframe browsing context when switching tabs or closing modal
+  useEffect(() => {
+    const node = iframeRef.current;
+    return () => {
+      disposeIframe(node);
+    };
+  }, [activeTab, designPoint?.id]);
 
   // Lock underlying document scroll while full-viewport overlay is open
   useEffect(() => {
@@ -103,33 +145,41 @@ export const DesignPointModal: React.FC<DesignPointModalProps> = ({
     };
   }, [designPoint]);
 
+  const fullDesignPoint: DesignPointEntry | null = useMemo(
+    () => (designPoint ? hydrateDesignPointEntry(designPoint, detail) : null),
+    [designPoint, detail]
+  );
+
   const promptText = useMemo(() => {
-    if (!designPoint) return '';
-    return buildDesignPointPrompt(designPoint, {
+    if (!fullDesignPoint || detailLoading) return '';
+    return buildDesignPointPrompt(fullDesignPoint, {
       isZh,
       mode: promptMode,
       targetProduct,
     });
-  }, [designPoint, isZh, promptMode, targetProduct]);
+  }, [fullDesignPoint, detailLoading, isZh, promptMode, targetProduct]);
 
-  if (!designPoint) return null;
+  if (!designPoint || !fullDesignPoint) return null;
 
-  const title = cleanUxUiTitle(isZh ? designPoint.titleZh : designPoint.titleEn, isZh);
-  const summary = cleanUxUiText(isZh ? designPoint.summaryZh : designPoint.summaryEn, isZh);
+  const title = cleanUxUiTitle(isZh ? fullDesignPoint.titleZh : fullDesignPoint.titleEn, isZh);
+  const summary = cleanUxUiText(
+    isZh ? fullDesignPoint.summaryZh : fullDesignPoint.summaryEn,
+    isZh
+  );
   const tags = cleanUxUiTags(
-    isZh ? designPoint.grammarTagsZh : designPoint.grammarTagsEn,
+    isZh ? fullDesignPoint.grammarTagsZh : fullDesignPoint.grammarTagsEn,
     isZh
   );
   const spatialSpec = cleanUxUiText(
-    isZh ? designPoint.spatialSpecZh : designPoint.spatialSpecEn,
+    isZh ? fullDesignPoint.spatialSpecZh : fullDesignPoint.spatialSpecEn,
     isZh
   );
   const interactionSpec = cleanUxUiText(
-    isZh ? designPoint.interactionSpecZh : designPoint.interactionSpecEn,
+    isZh ? fullDesignPoint.interactionSpecZh : fullDesignPoint.interactionSpecEn,
     isZh
   );
   const antiRegression = cleanUxUiText(
-    isZh ? designPoint.antiRegressionZh : designPoint.antiRegressionEn,
+    isZh ? fullDesignPoint.antiRegressionZh : fullDesignPoint.antiRegressionEn,
     isZh
   );
 
@@ -313,6 +363,7 @@ export const DesignPointModal: React.FC<DesignPointModalProps> = ({
       {activeTab === 'stage' ? (
         <main className="relative flex flex-1 min-h-0 items-center justify-center overflow-hidden bg-[var(--ds-surface)]">
           <iframe
+            ref={iframeRef}
             key={designPoint.id}
             title={title}
             src={designPoint.demoPath}

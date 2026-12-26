@@ -18,10 +18,16 @@ import {
   Monitor,
   Plus,
 } from 'lucide-react';
-import type {SiteEntry} from './SiteDetailPage';
 import {SitePreviewThumbnail} from './SitePreviewThumbnail';
-import {getDesignPointRoleLabel, type DesignPointEntry} from './DesignPointModal';
+import {getDesignPointRoleLabel} from './DesignPointModal';
 import {copyTextToClipboard} from '../utils/designSpec';
+import {disposeIframe, useLiveIframeSlot} from '../utils/iframeLifecycle';
+import {
+  hydrateDesignPointEntry,
+  loadDesignPointDetail,
+  type DesignPointLiteEntry,
+  type SiteLiteEntry,
+} from '../utils/catalogLoader';
 import {
   buildDesignPointPrompt,
   cleanUxUiText,
@@ -39,18 +45,18 @@ export interface HomeCategoryItem {
 }
 
 interface HomeViewProps {
-  sites: SiteEntry[];
-  designPoints: DesignPointEntry[];
+  sites: SiteLiteEntry[];
+  designPoints: DesignPointLiteEntry[];
   categories: HomeCategoryItem[];
   isZh: boolean;
   bundledIds: string[];
   getSiteCategoryLabel: (slug: string) => string;
   onNavigateWorks: (categoryId?: string) => void;
   onNavigateDesignPoints: (role?: 'all' | NormalizedDesignPointRole) => void;
-  onOpenSiteDetail: (site: SiteEntry) => void;
-  onOpenPreview: (site: SiteEntry) => void;
-  onOpenDesignPoint: (dp: DesignPointEntry) => void;
-  onToggleBundle: (dp: DesignPointEntry) => void;
+  onOpenSiteDetail: (site: SiteLiteEntry) => void;
+  onOpenPreview: (site: SiteLiteEntry) => void;
+  onOpenDesignPoint: (dp: DesignPointLiteEntry) => void;
+  onToggleBundle: (dp: DesignPointLiteEntry) => void;
 }
 
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -63,34 +69,41 @@ const DECK_AUTOPLAY_MS = 4800;
  * iframe mounted at a time for crisp visual comprehension with minimal overhead.
  */
 const HomeDesignPointStage: React.FC<{
-  dp: DesignPointEntry;
+  dp: DesignPointLiteEntry;
   title: string;
   isZh: boolean;
   onOpen: () => void;
 }> = ({dp, title, isZh, onOpen}) => {
   const containerRef = useRef<HTMLButtonElement | null>(null);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
   const [inRange, setInRange] = useState(false);
   const [scale, setScale] = useState(0);
   const [loaded, setLoaded] = useState(false);
 
+  const slotGranted = useLiveIframeSlot(`home-stage:${dp.id}`, inRange, 5);
+
   useEffect(() => {
     setLoaded(false);
-  }, [dp.id]);
+  }, [dp.id, slotGranted]);
 
+  // Mount when near viewport and UNMOUNT cleanly when scrolled far away
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) setInRange(true);
+        const entry = entries[0];
+        if (!entry) return;
+        setInRange(entry.isIntersecting);
       },
-      {rootMargin: '280px 0px', threshold: 0}
+      {rootMargin: '220px 0px', threshold: 0}
     );
     io.observe(el);
     return () => io.disconnect();
   }, []);
 
   useEffect(() => {
+    if (!slotGranted) return;
     const el = containerRef.current;
     if (!el) return;
     const update = () => {
@@ -100,7 +113,15 @@ const HomeDesignPointStage: React.FC<{
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [slotGranted]);
+
+  // Immediately terminate browsing context before React removes iframe
+  useEffect(() => {
+    const node = iframeRef.current;
+    return () => {
+      disposeIframe(node);
+    };
+  }, [slotGranted, dp.id]);
 
   return (
     <button
@@ -119,7 +140,7 @@ const HomeDesignPointStage: React.FC<{
       </div>
 
       <AnimatePresence mode="wait">
-        {inRange && scale > 0 && (
+        {slotGranted && scale > 0 && (
           <motion.div
             key={dp.id}
             initial={{opacity: 0}}
@@ -130,6 +151,7 @@ const HomeDesignPointStage: React.FC<{
             className="pointer-events-none absolute inset-0 overflow-hidden bg-white"
           >
             <iframe
+              ref={iframeRef}
               title={`${title} live preview`}
               src={dp.demoPath}
               tabIndex={-1}
@@ -209,7 +231,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const featuredDps = useMemo(() => {
     const curated = designPoints.filter((dp) => dp.featured).sort(byFeaturedOrder);
     if (curated.length > 0) return curated.slice(0, 6);
-    const picked: DesignPointEntry[] = [];
+    const picked: DesignPointLiteEntry[] = [];
     const seenRoles = new Set<NormalizedDesignPointRole>();
     const seenIds = new Set<string>();
     for (const dp of designPoints) {
@@ -280,8 +302,12 @@ export const HomeView: React.FC<HomeViewProps> = ({
     return () => window.clearInterval(id);
   }, [deckAutoPaused, deckIndex, stepDeck]);
 
-  const handleCopyPrompt = async (dp: DesignPointEntry) => {
-    const text = buildDesignPointPrompt(dp, {isZh, mode: 'extended'});
+  const [activeDpSummary, setActiveDpSummary] = useState<{id: string; zh: string; en: string} | null>(null);
+
+  const handleCopyPrompt = async (dp: DesignPointLiteEntry) => {
+    const dpDetail = await loadDesignPointDetail(dp.id);
+    const fullDp = hydrateDesignPointEntry(dp, dpDetail);
+    const text = buildDesignPointPrompt(fullDp, {isZh, mode: 'extended'});
     const ok = await copyTextToClipboard(text);
     if (!ok) return;
     setCopiedId(dp.id);
@@ -292,6 +318,28 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
   const activeDeckSite = deckSites[deckIndex];
   const activeDp = featuredDps[activeDpIndex] ?? featuredDps[0];
+
+  useEffect(() => {
+    if (!activeDp) return;
+    let cancelled = false;
+    loadDesignPointDetail(activeDp.id)
+      .then((detail) => {
+        if (!cancelled) {
+          setActiveDpSummary({
+            id: activeDp.id,
+            zh: detail.summaryZh,
+            en: detail.summaryEn,
+          });
+        }
+      })
+      .catch(() => {
+        // Ignore transient load error
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeDp?.id]);
+
   const leadWork = featuredWorks[0];
   const companionWorks = featuredWorks.slice(1, 3);
   const lowerWorks = featuredWorks.slice(3, 6);
@@ -549,6 +597,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
                       <img
                         src={site.coverImage}
                         alt={title}
+                        loading={idx === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
                         draggable={false}
                         onDragStart={(e) => e.preventDefault()}
                         referrerPolicy="no-referrer"
@@ -709,6 +759,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                     src={leadWork.coverImage}
                     alt={isZh ? leadWork.productNameZh : leadWork.productName}
                     loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
                   />
@@ -790,6 +841,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
                           src={site.coverImage}
                           alt={title}
                           loading="lazy"
+                          decoding="async"
                           referrerPolicy="no-referrer"
                           className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]"
                         />
@@ -1009,10 +1061,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
                   isZh ? activeDp.titleZh : activeDp.titleEn,
                   isZh
                 );
-                const activeSummary = cleanUxUiText(
-                  isZh ? activeDp.summaryZh : activeDp.summaryEn,
-                  isZh
-                );
+                const activeSummary =
+                  activeDpSummary && activeDpSummary.id === activeDp.id
+                    ? cleanUxUiText(isZh ? activeDpSummary.zh : activeDpSummary.en, isZh)
+                    : '';
                 const isCopied = copiedId === activeDp.id;
                 const isBundled = bundledSet.has(activeDp.id);
 

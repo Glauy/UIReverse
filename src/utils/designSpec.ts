@@ -32,13 +32,43 @@ const rawTokensModules = import.meta.glob('/sites/*/tokens.css', {
   import: 'default',
 }) as Record<string, () => Promise<string>>;
 
+const MAX_CSS_CACHE = 6;
 const cssCache = new Map<string, string>();
+
+function getCachedCss(slug: string): string | undefined {
+  const value = cssCache.get(slug);
+  if (value === undefined) return undefined;
+  // Refresh LRU recency
+  cssCache.delete(slug);
+  cssCache.set(slug, value);
+  return value;
+}
+
+function setCachedCss(slug: string, css: string): void {
+  if (cssCache.has(slug)) {
+    cssCache.delete(slug);
+  }
+  cssCache.set(slug, css);
+  while (cssCache.size > MAX_CSS_CACHE) {
+    const oldest = cssCache.keys().next().value;
+    if (oldest === undefined) break;
+    cssCache.delete(oldest);
+  }
+}
+
+export function evictSiteTokensCache(slug?: string): void {
+  if (slug) {
+    cssCache.delete(slug);
+  } else {
+    cssCache.clear();
+  }
+}
 
 export async function loadSiteTokensCss(slug: string): Promise<string> {
   if (!slug) {
     throw new Error('Missing site slug');
   }
-  const cached = cssCache.get(slug);
+  const cached = getCachedCss(slug);
   if (cached !== undefined) return cached;
 
   const key = `/sites/${slug}/tokens.css`;
@@ -46,7 +76,7 @@ export async function loadSiteTokensCss(slug: string): Promise<string> {
   if (loader) {
     const raw = await loader();
     if (typeof raw === 'string' && raw.includes('--')) {
-      cssCache.set(slug, raw);
+      setCachedCss(slug, raw);
       return raw;
     }
   }
@@ -60,7 +90,7 @@ export async function loadSiteTokensCss(slug: string): Promise<string> {
   if (text.trimStart().startsWith('import ') || text.includes('__vite__css')) {
     throw new Error('Received Vite JS wrapper instead of raw CSS');
   }
-  cssCache.set(slug, text);
+  setCachedCss(slug, text);
   return text;
 }
 

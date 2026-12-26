@@ -14,6 +14,7 @@
 | [`04-site-catalog-index.md`](./04-site-catalog-index.md) | 当前已收录的 23 个独立作品台账、四大设计谱系分布与同源发散映射记录 | 快速检索现有作品与参考源站对应关系 |
 | [`05-design-system-tokens.md`](./05-design-system-tokens.md) | 首页设计系统规范：`styles/ + themes/` 架构、3 级背景 × 4 角色品牌色阶与 3 套主题 × 日/夜间对照表 | 规范扩展新主题或维护首页组件语义 Token |
 | [`06-image-art-direction-sop.md`](./06-image-art-direction-sop.md) | **全站去 AI 感摄影美术指导规范 + 资产提示词清单**：5 项实拍光学标准与 [`image-manifest.json`](../src/data/image-manifest.json) 分批替换 SOP | 优化全站配图质感、重制封面图、生成新站实拍级配图提示词 |
+| [`07-performance-and-lifecycle-sop.md`](./07-performance-and-lifecycle-sop.md) | **性能优化与资源生命周期规范（SOP）**：数据虚拟分片按需加载、`iframe` 全局并发池与 `about:blank` 即时销毁、有界 LRU 缓存及验收命令 | 新增列表/预览/数据加载逻辑时防卡顿与防内存泄漏 |
 
 ---
 

@@ -1,4 +1,4 @@
-import {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
+import {lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import {
   AnimatePresence,
   MotionConfig,
@@ -20,15 +20,26 @@ import {
   Sun,
   X,
 } from 'lucide-react';
-import sitesData from './data/sites.json';
-import designPointsData from './data/design-points.json';
-import {SiteDetailPage, type SiteEntry} from './components/SiteDetailPage';
+import sitesLiteData from 'virtual:sites-lite';
+import dpLiteData from 'virtual:dp-lite';
 import {SitePreviewThumbnail} from './components/SitePreviewThumbnail';
-import {DesignPointsView} from './components/DesignPointsView';
-import {DesignPointModal, type DesignPointEntry} from './components/DesignPointModal';
-import {HomeView} from './components/HomeView';
 import {Pagination} from './components/Pagination';
+import {disposeIframe} from './utils/iframeLifecycle';
+import type {DesignPointLiteEntry, SiteLiteEntry} from './utils/catalogLoader';
 import type {NormalizedDesignPointRole} from './utils/designPointPrompt';
+
+const SiteDetailPage = lazy(() =>
+  import('./components/SiteDetailPage').then((m) => ({default: m.SiteDetailPage}))
+);
+const DesignPointsView = lazy(() =>
+  import('./components/DesignPointsView').then((m) => ({default: m.DesignPointsView}))
+);
+const DesignPointModal = lazy(() =>
+  import('./components/DesignPointModal').then((m) => ({default: m.DesignPointModal}))
+);
+const HomeView = lazy(() =>
+  import('./components/HomeView').then((m) => ({default: m.HomeView}))
+);
 
 type CategoryId =
   | 'all'
@@ -55,8 +66,14 @@ function readInitialPageFromHash(): PageId {
   return 'home';
 }
 
-const SITES = sitesData as SiteEntry[];
-const DESIGN_POINTS = designPointsData as DesignPointEntry[];
+const SITES: SiteLiteEntry[] = sitesLiteData;
+const DESIGN_POINTS: DesignPointLiteEntry[] = dpLiteData;
+
+const LazyFallback: React.FC = () => (
+  <div className="flex min-h-[240px] items-center justify-center py-16 text-xs text-[var(--ds-ink-subtle)]">
+    Loading…
+  </div>
+);
 
 const THEMES: {id: ThemeId; zh: string; en: string}[] = [
   {id: 'atelier', zh: '手札', en: 'Atelier'},
@@ -212,16 +229,17 @@ export default function App() {
   const [worksDisplay, setWorksDisplay] = useState<'gallery' | 'index'>('gallery');
   const worksTopRef = useRef<HTMLElement | null>(null);
   const [dpInitialRole, setDpInitialRole] = useState<'all' | NormalizedDesignPointRole>('all');
-  const [thumbMode, setThumbMode] = useState<'hero' | 'cover'>('hero');
-  const [activeDetailSite, setActiveDetailSite] = useState<SiteEntry | null>(() => {
+  const [thumbMode, setThumbMode] = useState<'hero' | 'cover'>('cover');
+  const [activeDetailSite, setActiveDetailSite] = useState<SiteLiteEntry | null>(() => {
     if (typeof window === 'undefined') return null;
     const match = window.location.hash.match(/^#site-(.+)$/);
     if (!match) return null;
     const slug = decodeURIComponent(match[1]);
     return SITES.find((s) => s.slug === slug) ?? null;
   });
-  const [activePreview, setActivePreview] = useState<SiteEntry | null>(null);
-  const [activeDesignPoint, setActiveDesignPoint] = useState<DesignPointEntry | null>(null);
+  const [activePreview, setActivePreview] = useState<SiteLiteEntry | null>(null);
+  const previewIframeRef = useRef<HTMLIFrameElement | null>(null);
+  const [activeDesignPoint, setActiveDesignPoint] = useState<DesignPointLiteEntry | null>(null);
   const [bundledDesignPointIds, setBundledDesignPointIds] = useState<string[]>(() => {
     if (typeof window === 'undefined') return [];
     try {
@@ -281,11 +299,19 @@ export default function App() {
     }
   }, [worksPageSize]);
 
-  const toggleBundleDesignPoint = (dp: DesignPointEntry) => {
+  const toggleBundleDesignPoint = (dp: DesignPointLiteEntry) => {
     setBundledDesignPointIds((prev) =>
       prev.includes(dp.id) ? prev.filter((id) => id !== dp.id) : [...prev, dp.id]
     );
   };
+
+  // Tear down full-screen preview iframe immediately before unmounting
+  useEffect(() => {
+    const node = previewIframeRef.current;
+    return () => {
+      disposeIframe(node);
+    };
+  }, [activePreview?.slug]);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<CategoryId, number> = {
@@ -311,7 +337,7 @@ export default function App() {
   }, []);
 
   const siblingsMap = useMemo(() => {
-    const map = new Map<string, SiteEntry[]>();
+    const map = new Map<string, SiteLiteEntry[]>();
     SITES.forEach((s) => {
       const key = __SHOW_REFERENCE_SOURCES__
         ? normalizeRefUrl(s.referenceUrl)
@@ -324,7 +350,7 @@ export default function App() {
   }, []);
 
   const designPointsBySite = useMemo(() => {
-    const map = new Map<string, DesignPointEntry[]>();
+    const map = new Map<string, DesignPointLiteEntry[]>();
     DESIGN_POINTS.forEach((dp) => {
       const list = map.get(dp.sourceSiteSlug) ?? [];
       list.push(dp);
@@ -364,7 +390,7 @@ export default function App() {
       return haystack.includes(rawQ) || (normalizedQ.length > 0 && haystack.includes(normalizedQ));
     });
 
-    const compareNewest = (a: SiteEntry, b: SiteEntry) => {
+    const compareNewest = (a: SiteLiteEntry, b: SiteLiteEntry) => {
       const dateCmp = (b.analyzedAt || '').localeCompare(a.analyzedAt || '');
       if (dateCmp !== 0) return dateCmp;
       return (siteOrderMap.get(b.slug) ?? 0) - (siteOrderMap.get(a.slug) ?? 0);
@@ -425,12 +451,12 @@ export default function App() {
     category !== 'all' || worksFeaturedOnly || query.trim() !== '';
 
   const siteBySlug = useMemo(() => {
-    const map = new Map<string, SiteEntry>();
+    const map = new Map<string, SiteLiteEntry>();
     SITES.forEach((s) => map.set(s.slug, s));
     return map;
   }, []);
 
-  const openSiteDetail = (site: SiteEntry) => {
+  const openSiteDetail = (site: SiteLiteEntry) => {
     if (!activeDetailSite) {
       savedScrollYRef.current = window.scrollY;
     }
@@ -774,37 +800,39 @@ export default function App() {
               exit={{opacity: 0, y: -8}}
               transition={{duration: 0.25, ease: [0.16, 1, 0.3, 1]}}
             >
-              <SiteDetailPage
-                site={activeDetailSite}
-                siteIndex={siteOrderMap.get(activeDetailSite.slug) ?? 0}
-                categoryLabel={getCategoryLabel(getSiteCategory(activeDetailSite.slug), isZh)}
-                isZh={isZh}
-                siblings={
-                  siblingsMap.get(
+              <Suspense fallback={<LazyFallback />}>
+                <SiteDetailPage
+                  site={activeDetailSite}
+                  siteIndex={siteOrderMap.get(activeDetailSite.slug) ?? 0}
+                  categoryLabel={getCategoryLabel(getSiteCategory(activeDetailSite.slug), isZh)}
+                  isZh={isZh}
+                  siblings={
+                    siblingsMap.get(
+                      __SHOW_REFERENCE_SOURCES__
+                        ? normalizeRefUrl(activeDetailSite.referenceUrl)
+                        : activeDetailSite.seriesKey || activeDetailSite.slug
+                    ) ?? []
+                  }
+                  designPoints={designPointsBySite.get(activeDetailSite.slug) ?? []}
+                  onBack={() => closeSiteDetail(true)}
+                  onOpenPreview={(site) => {
+                    setViewportMode('desktop');
+                    setActivePreview(site);
+                  }}
+                  onSelectSite={(site) => openSiteDetail(site)}
+                  onFilterByReference={
                     __SHOW_REFERENCE_SOURCES__
-                      ? normalizeRefUrl(activeDetailSite.referenceUrl)
-                      : activeDetailSite.seriesKey || activeDetailSite.slug
-                  ) ?? []
-                }
-                designPoints={designPointsBySite.get(activeDetailSite.slug) ?? []}
-                onBack={() => closeSiteDetail(true)}
-                onOpenPreview={(site) => {
-                  setViewportMode('desktop');
-                  setActivePreview(site);
-                }}
-                onSelectSite={(site) => openSiteDetail(site)}
-                onFilterByReference={
-                  __SHOW_REFERENCE_SOURCES__
-                    ? (refUrl) => {
-                        setWorksDisplay('gallery');
-                        setCategory('all');
-                        setQuery(normalizeRefUrl(refUrl));
-                        navigateToPage('works', {category: 'all'});
-                      }
-                    : undefined
-                }
-                onOpenDesignPoint={(dp) => setActiveDesignPoint(dp)}
-              />
+                      ? (refUrl) => {
+                          setWorksDisplay('gallery');
+                          setCategory('all');
+                          setQuery(normalizeRefUrl(refUrl));
+                          navigateToPage('works', {category: 'all'});
+                        }
+                      : undefined
+                  }
+                  onOpenDesignPoint={(dp) => setActiveDesignPoint(dp)}
+                />
+              </Suspense>
             </motion.div>
           ) : activePage === 'home' ? (
             <motion.div
@@ -814,27 +842,29 @@ export default function App() {
               exit={{opacity: 0, y: -8}}
               transition={{duration: 0.28, ease: [0.16, 1, 0.3, 1]}}
             >
-              <HomeView
-                sites={SITES}
-                designPoints={DESIGN_POINTS}
-                categories={homeCategories}
-                isZh={isZh}
-                bundledIds={bundledDesignPointIds}
-                getSiteCategoryLabel={(slug) => getCategoryLabel(getSiteCategory(slug), isZh)}
-                onNavigateWorks={(catId) =>
-                  navigateToPage('works', {category: (catId as CategoryId) ?? 'all'})
-                }
-                onNavigateDesignPoints={(role) =>
-                  navigateToPage('design-points', {dpRole: role ?? 'all'})
-                }
-                onOpenSiteDetail={(site) => openSiteDetail(site)}
-                onOpenPreview={(site) => {
-                  setViewportMode('desktop');
-                  setActivePreview(site);
-                }}
-                onOpenDesignPoint={(dp) => setActiveDesignPoint(dp)}
-                onToggleBundle={toggleBundleDesignPoint}
-              />
+              <Suspense fallback={<LazyFallback />}>
+                <HomeView
+                  sites={SITES}
+                  designPoints={DESIGN_POINTS}
+                  categories={homeCategories}
+                  isZh={isZh}
+                  bundledIds={bundledDesignPointIds}
+                  getSiteCategoryLabel={(slug) => getCategoryLabel(getSiteCategory(slug), isZh)}
+                  onNavigateWorks={(catId) =>
+                    navigateToPage('works', {category: (catId as CategoryId) ?? 'all'})
+                  }
+                  onNavigateDesignPoints={(role) =>
+                    navigateToPage('design-points', {dpRole: role ?? 'all'})
+                  }
+                  onOpenSiteDetail={(site) => openSiteDetail(site)}
+                  onOpenPreview={(site) => {
+                    setViewportMode('desktop');
+                    setActivePreview(site);
+                  }}
+                  onOpenDesignPoint={(dp) => setActiveDesignPoint(dp)}
+                  onToggleBundle={toggleBundleDesignPoint}
+                />
+              </Suspense>
             </motion.div>
           ) : activePage === 'design-points' ? (
             <motion.div
@@ -844,15 +874,17 @@ export default function App() {
               exit={{opacity: 0, y: -8}}
               transition={{duration: 0.26, ease: [0.16, 1, 0.3, 1]}}
             >
-              <DesignPointsView
-                designPoints={DESIGN_POINTS}
-                isZh={isZh}
-                initialRole={dpInitialRole}
-                bundledIds={bundledDesignPointIds}
-                onToggleBundle={toggleBundleDesignPoint}
-                onClearBundle={() => setBundledDesignPointIds([])}
-                onSelectDesignPoint={(dp) => setActiveDesignPoint(dp)}
-              />
+              <Suspense fallback={<LazyFallback />}>
+                <DesignPointsView
+                  designPoints={DESIGN_POINTS}
+                  isZh={isZh}
+                  initialRole={dpInitialRole}
+                  bundledIds={bundledDesignPointIds}
+                  onToggleBundle={toggleBundleDesignPoint}
+                  onClearBundle={() => setBundledDesignPointIds([])}
+                  onSelectDesignPoint={(dp) => setActiveDesignPoint(dp)}
+                />
+              </Suspense>
             </motion.div>
           ) : (
             <motion.div
@@ -1123,7 +1155,7 @@ export default function App() {
                           aria-label={isZh ? `查看 ${title} 详情` : `Open ${title} details`}
                           className="block w-full cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ds-accent)]"
                         >
-                          <SitePreviewThumbnail site={site} title={title} mode={thumbMode} />
+                          <SitePreviewThumbnail site={site} title={title} mode={thumbMode} isZh={isZh} />
                         </button>
 
                         {/* Hover-only bottom action scrim (zero vertical footprint at rest) */}
@@ -1356,18 +1388,22 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Interactive Design Point Region Modal */}
-      <DesignPointModal
-        designPoint={activeDesignPoint}
-        isZh={isZh}
-        isBundled={activeDesignPoint ? bundledDesignPointIds.includes(activeDesignPoint.id) : false}
-        onToggleBundle={toggleBundleDesignPoint}
-        onClose={() => setActiveDesignPoint(null)}
-        onOpenSourceSite={(slug) => {
-          const target = siteBySlug.get(slug);
-          if (target) openSiteDetail(target);
-        }}
-      />
+      {/* Interactive Design Point Region Modal (Lazy Chunk) */}
+      {activeDesignPoint && (
+        <Suspense fallback={null}>
+          <DesignPointModal
+            designPoint={activeDesignPoint}
+            isZh={isZh}
+            isBundled={bundledDesignPointIds.includes(activeDesignPoint.id)}
+            onToggleBundle={toggleBundleDesignPoint}
+            onClose={() => setActiveDesignPoint(null)}
+            onOpenSourceSite={(slug) => {
+              const target = siteBySlug.get(slug);
+              if (target) openSiteDetail(target);
+            }}
+          />
+        </Suspense>
+      )}
 
       {/* Directory Architecture Modal */}
       {showGuide && (
@@ -1498,6 +1534,7 @@ export default function App() {
 
           <div className="flex flex-1 items-center justify-center overflow-hidden">
             <iframe
+              ref={previewIframeRef}
               title={activePreview.productName}
               src={activePreview.previewPath}
               className={`h-full bg-white shadow-2xl transition-all duration-300 ${
