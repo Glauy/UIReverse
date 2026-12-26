@@ -2,10 +2,10 @@
   "version": "1.0.0",
   "generatedAt": "2026-12-18",
   "assetDirectory": "/src/assets/images/",
-  "totalAssets": 263,
+  "totalAssets": 269,
   "countsByPriority": {
-    "P0-cover": 73,
-    "P1-primary": 183,
+    "P0-cover": 74,
+    "P1-primary": 188,
     "P2-demo-or-unused": 7
   },
   "countsByFlag": {
@@ -7863,34 +7863,171 @@
       ],
       "aiAuditFlags": [],
       "status": "verified_editorial"
+    },
+    {
+      "filename": "yinjian_mist_ridge_1798318504299.jpg",
+      "path": "/src/assets/images/yinjian_mist_ridge_1798318504299.jpg",
+      "priority": "P0-cover",
+      "format": "JPG",
+      "dimensions": "896x1200",
+      "aspectRatio": "3:4",
+      "genre": "photo",
+      "artDirectionProfile": "美术馆级风光微喷档案（冷灰银盐 / 克制自然光）",
+      "isCover": true,
+      "coverForSites": [
+        {
+          "slug": "filip-yinjian",
+          "name": "印鉴 YINJIAN · 收藏级风光摄影印样库与限量微喷发行平台",
+          "ref": "Filip Zrnzević"
+        }
+      ],
+      "usedInSites": [
+        "filip-yinjian"
+      ],
+      "usedInDesignPoints": [
+        "filip-yinjian-proof-sheet-matrix",
+        "filip-yinjian-filmstrip-inspector"
+      ],
+      "subjectZh": "晨雾山脊淡蓝灰风光微喷原片（印鉴 YINJIAN 封面）",
+      "observedAlts": [
+        "晨雾山脊淡蓝灰风光微喷原片（印鉴 YINJIAN 封面）"
+      ],
+      "aiAuditFlags": [],
+      "status": "verified_editorial",
+      "generatedAt": "2026-12-26"
+    },
+    {
+      "filename": "yinjian_coastal_dusk_1798318506608.jpg",
+      "path": "/src/assets/images/yinjian_coastal_dusk_1798318506608.jpg",
+      "priority": "P1-primary",
+      "format": "JPG",
+      "dimensions": "1200x896",
+      "aspectRatio": "4:3",
+      "genre": "photo",
+      "artDirectionProfile": "美术馆级风光微喷档案（冷灰银盐 / 克制自然光）",
+      "isCover": false,
+      "coverForSites": [],
+      "usedInSites": [
+        "filip-yinjian"
+      ],
+      "usedInDesignPoints": [
+        "filip-yinjian-proof-sheet-matrix"
+      ],
+      "subjectZh": "暮色海岸冷岩与低饱和潮汐风光原片",
+      "observedAlts": [
+        "暮色海岸冷岩与低饱和潮汐风光原片"
+      ],
+      "aiAuditFlags": [],
+      "status": "verified_editorial",
+      "generatedAt": "2026-12-26"
+    },
+    {
+      "filename": "yinjian_pine_fog_1798318506439.jpg",
+      "path": "/src/assets/images/yinjian_pine_fog_1798318506439.jpg",
+      "priority": "P1-primary",
+      "format": "JPG",
+      "dimensions": "896x1200",
+      "aspectRatio": "3:4",
+      "genre": "photo",
+      "artDirectionProfile": "美术馆级风光微喷档案（冷灰银盐 / 克制自然光）",
+      "isCover": false,
+      "coverForSites": [],
+      "usedInSites": [
+        "filip-yinjian"
+      ],
+      "usedInDesignPoints": [
+        "filip-yinjian-proof-sheet-matrix"
+      ],
+      "subjectZh": "松林浓雾静谧竖幅胶片风光原片",
+      "observedAlts": [
+        "松林浓雾静谧竖幅胶片风光原片"
+      ],
+      "aiAuditFlags": [],
+      "status": "verified_editorial",
+      "generatedAt": "2026-12-26"
+    },
+    {
+      "filename": "yinjian_alpine_road_1798318507447.jpg",
+      "path": "/src/assets/images/yinjian_alpine_road_1798318507447.jpg",
+      "priority": "P1-primary",
+      "format": "JPG",
+      "dimensions": "1376x768",
+      "aspectRatio": "16:9",
+      "genre": "photo",
+      "artDirectionProfile": "美术馆级风光微喷档案（冷灰银盐 / 克制自然光）",
+      "isCover": false,
+      "coverForSites": [],
+      "usedInSites": [
+        "filip-yinjian"
+      ],
+      "usedInDesignPoints": [
+        "filip-yinjian-proof-sheet-matrix"
+      ],
+      "subjectZh": "高海拔山脊盘山公路宽幅风光原片",
+      "observedAlts": [
+        "高海拔山脊盘山公路宽幅风光原片"
+      ],
+      "aiAuditFlags": [],
+      "status": "verified_editorial",
+      "generatedAt": "2026-12-26"
+    },
+    {
+      "filename": "yinjian_stone_cabin_1798318509208.jpg",
+      "path": "/src/assets/images/yinjian_stone_cabin_1798318509208.jpg",
+      "priority": "P1-primary",
+      "format": "JPG",
+      "dimensions": "1200x896",
+      "aspectRatio": "4:3",
+      "genre": "photo",
+      "artDirectionProfile": "美术馆级风光微喷档案（冷灰银盐 / 克制自然光）",
+      "isCover": false,
+      "coverForSites": [],
+      "usedInSites": [
+        "filip-yinjian"
+      ],
+      "usedInDesignPoints": [
+        "filip-yinjian-proof-sheet-matrix"
+      ],
+      "subjectZh": "冷雾山谷石屋静物风光原片",
+      "observedAlts": [
+        "冷雾山谷石屋静物风光原片"
+      ],
+      "aiAuditFlags": [],
+      "status": "verified_editorial",
+      "generatedAt": "2026-12-26"
+    },
+    {
+      "filename": "yinjian_snow_hush_1798318509427.jpg",
+      "path": "/src/assets/images/yinjian_snow_hush_1798318509427.jpg",
+      "priority": "P1-primary",
+      "format": "JPG",
+      "dimensions": "896x1200",
+      "aspectRatio": "3:4",
+      "genre": "photo",
+      "artDirectionProfile": "美术馆级风光微喷档案（冷灰银盐 / 克制自然光）",
+      "isCover": false,
+      "coverForSites": [],
+      "usedInSites": [
+        "filip-yinjian"
+      ],
+      "usedInDesignPoints": [
+        "filip-yinjian-proof-sheet-matrix"
+      ],
+      "subjectZh": "雪境微光低饱和极简风光原片",
+      "observedAlts": [
+        "雪境微光低饱和极简风光原片"
+      ],
+      "aiAuditFlags": [],
+      "status": "verified_editorial",
+      "generatedAt": "2026-12-26"
     }
   ],
   "backupDirectory": "/backups/original-images/",
   "countsByStatus": {
-    "keep_as_is": 217,
-    "verified_editorial": 18,
-    "deferred_optional": 24,
+    "keep_as_is": 227,
+    "verified_editorial": 40,
     "vector_exempt": 1,
-    "missing_on_disk": 3
+    "deferred_optional": 1
   },
-  "verifiedEditorialAssets": [
-    "calce_trowel_hands_1796785750525.jpg",
-    "chuyin_press_hero_1797547373902.jpg",
-    "cineboard_film_crew_set_1796931444877.jpg",
-    "echogrid_foley_bench_1796929643399.jpg",
-    "gritwork_hero_gravel_1796783046689.jpg",
-    "keygrid_console_hero_1797614020012.jpg",
-    "keygrid_fader_studio_1797614021135.jpg",
-    "keygrid_founder_profile_1797614019895.jpg",
-    "meridian_kyoto_timber_1796816354176.jpg",
-    "mozhi_timber_dougong_1796929643553.jpg",
-    "mudline_compass_brass_1797614023082.jpg",
-    "mudline_monograph_hero_1797614022054.jpg",
-    "mudline_trail_dispatch_1797614022088.jpg",
-    "pulsepath_medtech_lab_1796816353739.jpg",
-    "suyou_hero_conservator_1797176014538.jpg",
-    "yingjie_projection_reel_1797549807760.jpg",
-    "zhengshi_hero_bench_1797263511377.jpg",
-    "zhuoyi_cnc_bench_1797427340671.jpg"
-  ]
+  "verifiedEditorialAssets": 40
 }

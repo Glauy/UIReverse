@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-polarity="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>极性纸面切换 × 印样筛选与密度条</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #E9EBED; --card: #DFE2E5; --ink: #141619; --muted: #525860;
+      --line: rgba(20,22,25,0.14); --line-s: rgba(20,22,25,0.3);
+      --sans: 'Inter','Noto Sans SC',sans-serif; --mono: 'JetBrains Mono',monospace;
+    }
+    [data-polarity='dark'] {
+      --bg: #141619; --card: #1A1C20; --ink: #ECEDF0; --muted: #9BA2AC;
+      --line: rgba(236,237,240,0.14); --line-s: rgba(236,237,240,0.32);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink);
+      font-family: var(--sans); padding: clamp(24px, 5vw, 52px) clamp(18px, 4vw, 48px);
+      transition: background .3s cubic-bezier(.22,1,.36,1), color .3s cubic-bezier(.22,1,.36,1);
+    }
+    .bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px 24px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .tabs { display: flex; gap: 18px; overflow-x: auto; }
+    .tab {
+      position: relative; border: 0; background: none; color: var(--muted);
+      font-size: 13px; padding: 4px 0; cursor: pointer; white-space: nowrap;
+      display: inline-flex; gap: 4px; align-items: baseline;
+    }
+    .tab span.n { font-family: var(--mono); font-size: 10px; opacity: .7; }
+    .tab[aria-pressed='true'] { color: var(--ink); font-weight: 500; }
+    .tab[aria-pressed='true']::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -13px; height: 1.5px; background: var(--ink);
+    }
+    .ctrls { display: flex; align-items: center; gap: 10px; }
+    .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+    .seg button {
+      border: 0; background: none; color: var(--muted); font-size: 12px;
+      padding: 5px 10px; cursor: pointer;
+    }
+    .seg button + button { border-left: 1px solid var(--line); }
+    .seg button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+    .pol {
+      border: 1px solid var(--line-s); border-radius: 4px; background: none;
+      color: var(--ink); font-size: 12px; padding: 5px 10px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+    .grid {
+      margin-top: 28px; display: grid; gap: 14px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .grid[data-density='compact'] { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .grid[data-view='list'] { grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--line); }
+    .cell { background: var(--card); border: 1px solid var(--line); overflow: hidden; }
+    .cell img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .cell p { margin: 0; padding: 8px 10px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .grid[data-view='list'] .cell {
+      display: flex; align-items: center; gap: 14px; background: none; border: 0;
+      border-bottom: 1px solid var(--line); padding: 10px 4px;
+    }
+    .grid[data-view='list'] .cell img { width: 52px; height: 36px; flex-shrink: 0; }
+    @media (max-width: 640px) { .grid, .grid[data-density='compact'] { grid-template-columns: repeat(2, 1fr); } }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <div class="tabs" id="tabs"></div>
+    <div class="ctrls">
+      <div class="seg" id="viewSeg">
+        <button type="button" data-v="grid" aria-pressed="true">网格</button>
+        <button type="button" data-v="list" aria-pressed="false">账本</button>
+      </div>
+      <div class="seg" id="denSeg">
+        <button type="button" data-d="wide" aria-pressed="true">4 列</button>
+        <button type="button" data-d="compact" aria-pressed="false">6 列</button>
+      </div>
+      <button type="button" class="pol" id="polBtn"><span class="dot"></span><span id="polLbl">档案纸</span></button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <script>
+    const ITEMS = [
+      { n:'01', c:'ridge', t:'云海断脊', img:'/src/assets/images/yinjian_mist_ridge_1798318504299.jpg' },
+      { n:'02', c:'coast', t:'潮退玄石', img:'/src/assets/images/yinjian_coastal_dusk_1798318506608.jpg' },
+      { n:'03', c:'forest', t:'杉雾沉声', img:'/src/assets/images/yinjian_pine_fog_1798318506439.jpg' },
+      { n:'04', c:'ridge', t:'暮秋山口道', img:'/src/assets/images/yinjian_alpine_road_1798318507447.jpg' },
+      { n:'05', c:'forest', t:'荒原石屋', img:'/src/assets/images/yinjian_stone_cabin_1798318509208.jpg' },
+      { n:'06', c:'ridge', t:'白坡寂林', img:'/src/assets/images/yinjian_snow_hush_1798318509427.jpg' },
+    ];
+    const CATS = [['all','全部'],['ridge','雾霭'],['coast','海岸'],['forest','林野']];
+    let cat='all', view='grid', density='wide';
+    function render() {
+      document.getElementById('tabs').innerHTML = CATS.map(([id,lbl]) => {
+        const cnt = id==='all'?ITEMS.length:ITEMS.filter(x=>x.c===id).length;
+        return `<button class="tab" data-c="${id}" aria-pressed="${cat===id}">${lbl}<span class="n">${cnt}</span></button>`;
+      }).join('');
+      document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;render();});
+      const g = document.getElementById('grid');
+      g.dataset.view = view; g.dataset.density = density;
+      document.getElementById('denSeg').style.display = view==='grid'?'inline-flex':'none';
+      const list = cat==='all'?ITEMS:ITEMS.filter(x=>x.c===cat);
+      g.innerHTML = list.map(it=>`<div class="cell"><img src="${it.img}" alt="${it.t}" referrerpolicy="no-referrer"/><p>No.${it.n} · ${it.t}</p></div>`).join('');
+    }
+    document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{
+      view=b.dataset.v; document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b)); render();
+    });
+    document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{
+      density=b.dataset.d; document.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x===b)); render();
+    });
+    document.getElementById('polBtn').onclick=()=>{
+      const next = document.documentElement.dataset.polarity==='dark'?'light':'dark';
+      document.documentElement.dataset.polarity = next;
+      document.getElementById('polLbl').textContent = next==='dark'?'暗房':'档案纸';
+    };
+    render();
+  </script>
+</body>
+</html>

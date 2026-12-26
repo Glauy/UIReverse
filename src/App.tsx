@@ -7,6 +7,7 @@ import {
   useSpring,
 } from 'motion/react';
 import {
+  ArrowUpDown,
   ArrowUpRight,
   ExternalLink,
   LayoutGrid,
@@ -15,6 +16,7 @@ import {
   Moon,
   Search,
   Smartphone,
+  Star,
   Sun,
   X,
 } from 'lucide-react';
@@ -25,6 +27,7 @@ import {SitePreviewThumbnail} from './components/SitePreviewThumbnail';
 import {DesignPointsView} from './components/DesignPointsView';
 import {DesignPointModal, type DesignPointEntry} from './components/DesignPointModal';
 import {HomeView} from './components/HomeView';
+import {Pagination} from './components/Pagination';
 import type {NormalizedDesignPointRole} from './utils/designPointPrompt';
 
 type CategoryId =
@@ -39,6 +42,10 @@ type CategoryId =
 type ThemeId = 'atelier' | 'swiss' | 'botanical';
 type ColorMode = 'light' | 'dark';
 type PageId = 'home' | 'works' | 'design-points';
+type WorksSortId = 'newest' | 'featured' | 'oldest' | 'name' | 'points';
+
+const WORKS_PAGE_SIZE_OPTIONS = [12, 24, 48];
+const WORKS_SORT_OPTIONS: WorksSortId[] = ['newest', 'featured', 'oldest', 'name', 'points'];
 
 function readInitialPageFromHash(): PageId {
   if (typeof window === 'undefined') return 'home';
@@ -142,6 +149,7 @@ const CATEGORY_MAP: Record<string, Exclude<CategoryId, 'all'>> = {
   'heron-banchi': 'ecommerce',
   'heron-gongdu': 'service',
   'lxl-nightbreeze': 'spatial',
+  'filip-yinjian': 'photo',
 };
 
 const CATEGORIES: {id: CategoryId; zh: string; en: string}[] = [
@@ -188,10 +196,21 @@ export default function App() {
 
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryId>('all');
+  const [worksFeaturedOnly, setWorksFeaturedOnly] = useState(false);
+  const [worksSort, setWorksSort] = useState<WorksSortId>(() => {
+    if (typeof window === 'undefined') return 'newest';
+    const saved = window.localStorage.getItem('ui-reverse-works-sort') as WorksSortId | null;
+    return saved && WORKS_SORT_OPTIONS.includes(saved) ? saved : 'newest';
+  });
+  const [worksPageSize, setWorksPageSize] = useState<number>(() => {
+    if (typeof window === 'undefined') return 12;
+    const saved = Number(window.localStorage.getItem('ui-reverse-works-page-size'));
+    return WORKS_PAGE_SIZE_OPTIONS.includes(saved) ? saved : 12;
+  });
+  const [worksPage, setWorksPage] = useState(1);
   const [activePage, setActivePage] = useState<PageId>(() => readInitialPageFromHash());
   const [worksDisplay, setWorksDisplay] = useState<'gallery' | 'index'>('gallery');
-  const [visibleWorksCount, setVisibleWorksCount] = useState(18);
-  const worksSentinelRef = useRef<HTMLDivElement | null>(null);
+  const worksTopRef = useRef<HTMLElement | null>(null);
   const [dpInitialRole, setDpInitialRole] = useState<'all' | NormalizedDesignPointRole>('all');
   const [thumbMode, setThumbMode] = useState<'hero' | 'cover'>('hero');
   const [activeDetailSite, setActiveDetailSite] = useState<SiteEntry | null>(() => {
@@ -246,6 +265,22 @@ export default function App() {
     }
   }, [bundledDesignPointIds]);
 
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('ui-reverse-works-sort', worksSort);
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [worksSort]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('ui-reverse-works-page-size', String(worksPageSize));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [worksPageSize]);
+
   const toggleBundleDesignPoint = (dp: DesignPointEntry) => {
     setBundledDesignPointIds((prev) =>
       prev.includes(dp.id) ? prev.filter((id) => id !== dp.id) : [...prev, dp.id]
@@ -288,12 +323,28 @@ export default function App() {
     return map;
   }, []);
 
+  const designPointsBySite = useMemo(() => {
+    const map = new Map<string, DesignPointEntry[]>();
+    DESIGN_POINTS.forEach((dp) => {
+      const list = map.get(dp.sourceSiteSlug) ?? [];
+      list.push(dp);
+      map.set(dp.sourceSiteSlug, list);
+    });
+    return map;
+  }, []);
+
+  const featuredWorksCount = useMemo(
+    () => SITES.filter((s) => Boolean(s.featured)).length,
+    []
+  );
+
   const filteredSites = useMemo(() => {
     const rawQ = query.trim().toLowerCase();
     const normalizedQ = normalizeRefUrl(rawQ);
-    return SITES.filter((site) => {
+    const matched = SITES.filter((site) => {
       const catMatch = category === 'all' || getSiteCategory(site.slug) === category;
       if (!catMatch) return false;
+      if (worksFeaturedOnly && !site.featured) return false;
       if (!rawQ) return true;
       const haystack = [
         site.slug,
@@ -312,45 +363,66 @@ export default function App() {
         .toLowerCase();
       return haystack.includes(rawQ) || (normalizedQ.length > 0 && haystack.includes(normalizedQ));
     });
-  }, [query, category]);
 
-  const worksBatchSize = worksDisplay === 'index' ? 24 : 18;
+    const compareNewest = (a: SiteEntry, b: SiteEntry) => {
+      const dateCmp = (b.analyzedAt || '').localeCompare(a.analyzedAt || '');
+      if (dateCmp !== 0) return dateCmp;
+      return (siteOrderMap.get(b.slug) ?? 0) - (siteOrderMap.get(a.slug) ?? 0);
+    };
 
-  useEffect(() => {
-    setVisibleWorksCount(worksDisplay === 'index' ? 24 : 18);
-  }, [category, query, worksDisplay]);
-
-  const visibleSites = useMemo(
-    () => filteredSites.slice(0, visibleWorksCount),
-    [filteredSites, visibleWorksCount]
-  );
-  const hasMoreWorks = visibleWorksCount < filteredSites.length;
-  const remainingWorksCount = Math.max(0, filteredSites.length - visibleWorksCount);
-
-  useEffect(() => {
-    const el = worksSentinelRef.current;
-    if (!el || !hasMoreWorks || activePage !== 'works' || activeDetailSite !== null) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisibleWorksCount((prev) => Math.min(filteredSites.length, prev + worksBatchSize));
+    return [...matched].sort((a, b) => {
+      if (worksSort === 'newest') return compareNewest(a, b);
+      if (worksSort === 'oldest') {
+        return (siteOrderMap.get(a.slug) ?? 0) - (siteOrderMap.get(b.slug) ?? 0);
+      }
+      if (worksSort === 'featured') {
+        const fa = a.featured ? 0 : 1;
+        const fb = b.featured ? 0 : 1;
+        if (fa !== fb) return fa - fb;
+        if (fa === 0) {
+          const oa = a.featuredOrder ?? 999;
+          const ob = b.featuredOrder ?? 999;
+          if (oa !== ob) return oa - ob;
         }
-      },
-      {rootMargin: '320px 0px', threshold: 0}
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [hasMoreWorks, filteredSites.length, worksBatchSize, activePage, activeDetailSite]);
-
-  const designPointsBySite = useMemo(() => {
-    const map = new Map<string, DesignPointEntry[]>();
-    DESIGN_POINTS.forEach((dp) => {
-      const list = map.get(dp.sourceSiteSlug) ?? [];
-      list.push(dp);
-      map.set(dp.sourceSiteSlug, list);
+        return compareNewest(a, b);
+      }
+      if (worksSort === 'points') {
+        const pa = designPointsBySite.get(a.slug)?.length ?? 0;
+        const pb = designPointsBySite.get(b.slug)?.length ?? 0;
+        if (pa !== pb) return pb - pa;
+        return compareNewest(a, b);
+      }
+      // name
+      const titleA = isZh ? a.productNameZh : a.productName;
+      const titleB = isZh ? b.productNameZh : b.productName;
+      return titleA.localeCompare(titleB, isZh ? 'zh-Hans-CN' : 'en');
     });
-    return map;
-  }, []);
+  }, [query, category, worksFeaturedOnly, worksSort, siteOrderMap, designPointsBySite, isZh]);
+
+  const totalWorksPages = Math.max(1, Math.ceil(filteredSites.length / worksPageSize));
+  const safeWorksPage = Math.min(worksPage, totalWorksPages);
+
+  useEffect(() => {
+    setWorksPage(1);
+  }, [category, query, worksFeaturedOnly, worksSort, worksPageSize]);
+
+  const paginatedSites = useMemo(() => {
+    const start = (safeWorksPage - 1) * worksPageSize;
+    return filteredSites.slice(start, start + worksPageSize);
+  }, [filteredSites, safeWorksPage, worksPageSize]);
+
+  const handleWorksPageChange = (nextPage: number) => {
+    setWorksPage(nextPage);
+    if (worksTopRef.current) {
+      const top = worksTopRef.current.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({top: Math.max(0, top), behavior: 'smooth'});
+    } else {
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+  };
+
+  const hasActiveWorksFilter =
+    category !== 'all' || worksFeaturedOnly || query.trim() !== '';
 
   const siteBySlug = useMemo(() => {
     const map = new Map<string, SiteEntry>();
@@ -378,8 +450,8 @@ export default function App() {
     if (restoreScroll) {
       if (slug) {
         const targetPos = filteredSites.findIndex((s) => s.slug === slug);
-        if (targetPos >= 0 && targetPos >= visibleWorksCount) {
-          setVisibleWorksCount(Math.min(filteredSites.length, targetPos + 6));
+        if (targetPos >= 0) {
+          setWorksPage(Math.floor(targetPos / worksPageSize) + 1);
         }
       }
       pendingRestoreRef.current = {
@@ -819,7 +891,7 @@ export default function App() {
               </section>
 
               {/* Scalable Two-Tier Discovery & View Controls */}
-              <section id="archive" className="pt-2">
+              <section id="archive" ref={worksTopRef} className="pt-2 scroll-mt-20">
                 {/* Tier 1: Dedicated Full-Width Category Tab Rail with Shared-Element Indicator */}
                 <div className="border-b border-[var(--ds-border)]">
                   <div
@@ -865,10 +937,10 @@ export default function App() {
             </div>
           </div>
 
-          {/* Tier 2: Uncrowded Search, Active Count & Display Controls */}
-          <div className="flex flex-col gap-3 border-b border-[var(--ds-border)] py-3.5 md:flex-row md:items-center md:justify-between">
-            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
-              <label className="relative flex w-full items-center rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3 py-1.5 transition-colors focus-within:border-[var(--ds-border-strong)] sm:max-w-[360px]">
+          {/* Tier 2: Uncrowded Search, Featured Filter, Active Count, Sort & Display Controls */}
+          <div className="flex flex-col gap-3 border-b border-[var(--ds-border)] py-3.5 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2.5 sm:gap-3">
+              <label className="relative flex w-full items-center rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3 py-1.5 transition-colors focus-within:border-[var(--ds-border-strong)] sm:max-w-[300px]">
                 <Search className="mr-2 h-3.5 w-3.5 shrink-0 text-[var(--ds-ink-subtle)]" />
                 <input
                   type="text"
@@ -897,9 +969,26 @@ export default function App() {
                 )}
               </label>
 
+              {featuredWorksCount > 0 && (
+                <button
+                  type="button"
+                  aria-pressed={worksFeaturedOnly}
+                  onClick={() => setWorksFeaturedOnly((v) => !v)}
+                  className={`inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-[var(--ds-radius-control)] border px-2.5 text-xs transition-colors whitespace-nowrap tabular-nums ${
+                    worksFeaturedOnly
+                      ? 'border-[var(--ds-accent)] bg-[var(--ds-accent)] font-semibold text-[var(--ds-accent-ink)]'
+                      : 'border-[var(--ds-border)] bg-[var(--ds-surface)]/55 font-medium text-[var(--ds-ink-muted)] hover:border-[var(--ds-border-strong)] hover:text-[var(--ds-ink)]'
+                  }`}
+                >
+                  <Star className={`h-3 w-3 ${worksFeaturedOnly ? 'fill-current' : ''}`} />
+                  <span>{isZh ? '精选' : 'Featured'}</span>
+                  <span className="font-code text-[11px] opacity-80">{featuredWorksCount}</span>
+                </button>
+              )}
+
               <div className="flex items-center gap-2.5 text-xs text-[var(--ds-ink-muted)] tabular-nums whitespace-nowrap">
                 <span>
-                  {category !== 'all' || query.trim() !== ''
+                  {hasActiveWorksFilter
                     ? isZh
                       ? `匹配 ${filteredSites.length} / ${SITES.length} 项`
                       : `${filteredSites.length} of ${SITES.length} shown`
@@ -907,11 +996,12 @@ export default function App() {
                       ? `共 ${SITES.length} 个作品`
                       : `${SITES.length} works`}
                 </span>
-                {(category !== 'all' || query.trim() !== '') && (
+                {hasActiveWorksFilter && (
                   <button
                     type="button"
                     onClick={() => {
                       setCategory('all');
+                      setWorksFeaturedOnly(false);
                       setQuery('');
                     }}
                     className="cursor-pointer font-medium text-[var(--ds-accent)] hover:underline underline-offset-4"
@@ -923,6 +1013,24 @@ export default function App() {
             </div>
 
             <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+              {/* Standard Sort Selector */}
+              <label className="inline-flex h-[30px] items-center gap-1.5 rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)]/55 px-2.5 text-xs transition-colors hover:border-[var(--ds-border-strong)] focus-within:border-[var(--ds-border-strong)]">
+                <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-[var(--ds-ink-subtle)]" />
+                <span className="sr-only">{isZh ? '排序方式' : 'Sort by'}</span>
+                <select
+                  aria-label={isZh ? '排序方式' : 'Sort works'}
+                  value={worksSort}
+                  onChange={(e) => setWorksSort(e.target.value as WorksSortId)}
+                  className="cursor-pointer bg-transparent pr-1 text-xs font-medium text-[var(--ds-ink)] outline-none"
+                >
+                  <option value="newest">{isZh ? '最新收录' : 'Newest first'}</option>
+                  <option value="featured">{isZh ? '精选优先' : 'Featured first'}</option>
+                  <option value="oldest">{isZh ? '最早收录' : 'Oldest first'}</option>
+                  <option value="points">{isZh ? '设计点最多' : 'Most patterns'}</option>
+                  <option value="name">{isZh ? '名称 A–Z' : 'Name A–Z'}</option>
+                </select>
+              </label>
+
               {worksDisplay === 'gallery' && (
                 <div
                   className="inline-flex rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)]/55 p-0.5 shrink-0"
@@ -991,10 +1099,10 @@ export default function App() {
               {isZh ? '当前筛选条件下暂无匹配的站点档案。' : 'No matching site records found.'}
             </div>
           ) : worksDisplay === 'gallery' ? (
-            /* Visual-First Gallery Grid (Progressive Disclosure — 18/batch) */
+            /* Visual-First Gallery Grid (Standard Paginated) */
             <>
               <div className="mt-8 grid grid-cols-1 gap-x-7 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-                {visibleSites.map((site) => {
+                {paginatedSites.map((site) => {
                   const title = isZh ? site.productNameZh : site.productName;
 
                   return (
@@ -1055,6 +1163,7 @@ export default function App() {
                             type="button"
                             onClick={() => {
                               setCategory('all');
+                              setWorksFeaturedOnly(false);
                               setQuery(normalizeRefUrl(site.referenceUrl));
                             }}
                             title={site.referenceUrl}
@@ -1073,46 +1182,19 @@ export default function App() {
                 })}
               </div>
 
-              {/* Progressive Scroll Sentinel + Thin Progress Bar + Explicit Load More */}
-              <div
-                ref={worksSentinelRef}
-                className="mt-14 flex flex-col items-center gap-4 border-t border-[var(--ds-border)] pt-8"
-              >
-                <div className="flex w-full max-w-[320px] flex-col items-center gap-2">
-                  <div className="h-[2px] w-full overflow-hidden rounded-full bg-[var(--ds-border)]">
-                    <div
-                      className="h-full bg-[var(--ds-accent)] transition-all duration-300"
-                      style={{
-                        width: `${Math.min(100, (visibleSites.length / filteredSites.length) * 100)}%`,
-                      }}
-                    />
-                  </div>
-                  <span className="font-code text-[11px] text-[var(--ds-ink-subtle)] tabular-nums">
-                    {isZh
-                      ? `已展示 ${visibleSites.length} / ${filteredSites.length} 项`
-                      : `Showing ${visibleSites.length} of ${filteredSites.length}`}
-                  </span>
-                </div>
-
-                {hasMoreWorks && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setVisibleWorksCount((prev) =>
-                        Math.min(filteredSites.length, prev + worksBatchSize)
-                      )
-                    }
-                    className="cursor-pointer rounded-[var(--ds-radius-control)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)]/70 px-5 py-2 text-xs font-medium text-[var(--ds-ink)] transition-colors hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent)]"
-                  >
-                    {isZh
-                      ? `加载更多（剩余 ${remainingWorksCount} 项）`
-                      : `Load more (${remainingWorksCount} remaining)`}
-                  </button>
-                )}
-              </div>
+              <Pagination
+                currentPage={safeWorksPage}
+                totalItems={filteredSites.length}
+                pageSize={worksPageSize}
+                pageSizeOptions={WORKS_PAGE_SIZE_OPTIONS}
+                isZh={isZh}
+                onPageChange={handleWorksPageChange}
+                onPageSizeChange={setWorksPageSize}
+                className="mt-14"
+              />
             </>
           ) : (
-            /* High-Density Editorial Index Ledger (24/batch) */
+            /* High-Density Editorial Index Ledger (Standard Paginated) */
             <>
               <div className="mt-8 overflow-x-auto border-t border-[var(--ds-border-strong)]">
                 <table className="w-full border-collapse text-left text-sm">
@@ -1124,11 +1206,12 @@ export default function App() {
                         <th className="py-3 pr-6">{isZh ? '参考源站' : 'Reference'}</th>
                       )}
                       <th className="hidden py-3 pr-6 md:table-cell">{isZh ? '设计谱系' : 'Category'}</th>
+                      <th className="hidden py-3 pr-6 lg:table-cell">{isZh ? '收录日期' : 'Date'}</th>
                       <th className="py-3 text-right">{isZh ? '操作' : 'Actions'}</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[var(--ds-border)]">
-                    {visibleSites.map((site) => {
+                    {paginatedSites.map((site) => {
                       const idx = siteOrderMap.get(site.slug) ?? 0;
                       const title = isZh ? site.productNameZh : site.productName;
                       const cat = getCategoryLabel(getSiteCategory(site.slug), isZh);
@@ -1169,6 +1252,9 @@ export default function App() {
                           <td className="hidden py-3.5 pr-6 text-xs text-[var(--ds-ink-subtle)] md:table-cell">
                             {cat}
                           </td>
+                          <td className="hidden py-3.5 pr-6 font-code text-xs text-[var(--ds-ink-subtle)] tabular-nums lg:table-cell">
+                            {site.analyzedAt}
+                          </td>
                           <td className="py-3.5 text-right whitespace-nowrap">
                             <div className="inline-flex items-center gap-4 text-xs">
                               <button
@@ -1206,42 +1292,16 @@ export default function App() {
                 </table>
               </div>
 
-              <div
-                ref={worksSentinelRef}
-                className="mt-10 flex flex-col items-center gap-4 pt-6"
-              >
-                <div className="flex w-full max-w-[320px] flex-col items-center gap-2">
-                  <div className="h-[2px] w-full overflow-hidden rounded-full bg-[var(--ds-border)]">
-                    <div
-                      className="h-full bg-[var(--ds-accent)] transition-all duration-300"
-                      style={{
-                        width: `${Math.min(100, (visibleSites.length / filteredSites.length) * 100)}%`,
-                      }}
-                    />
-                  </div>
-                  <span className="font-code text-[11px] text-[var(--ds-ink-subtle)] tabular-nums">
-                    {isZh
-                      ? `已展示 ${visibleSites.length} / ${filteredSites.length} 项`
-                      : `Showing ${visibleSites.length} of ${filteredSites.length}`}
-                  </span>
-                </div>
-
-                {hasMoreWorks && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setVisibleWorksCount((prev) =>
-                        Math.min(filteredSites.length, prev + worksBatchSize)
-                      )
-                    }
-                    className="cursor-pointer rounded-[var(--ds-radius-control)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)]/70 px-5 py-2 text-xs font-medium text-[var(--ds-ink)] transition-colors hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent)]"
-                  >
-                    {isZh
-                      ? `加载更多（剩余 ${remainingWorksCount} 项）`
-                      : `Load more (${remainingWorksCount} remaining)`}
-                  </button>
-                )}
-              </div>
+              <Pagination
+                currentPage={safeWorksPage}
+                totalItems={filteredSites.length}
+                pageSize={worksPageSize}
+                pageSizeOptions={WORKS_PAGE_SIZE_OPTIONS}
+                isZh={isZh}
+                onPageChange={handleWorksPageChange}
+                onPageSizeChange={setWorksPageSize}
+                className="mt-10"
+              />
             </>
           )}
         </section>

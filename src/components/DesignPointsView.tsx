@@ -1,11 +1,12 @@
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import {motion} from 'motion/react';
-import {Check, Copy, Download, Plus, Search, Sparkles, X} from 'lucide-react';
+import {ArrowUpDown, Check, Copy, Download, Plus, Search, Sparkles, Star, X} from 'lucide-react';
 import {
   DESIGN_POINT_ROLES,
   getDesignPointRoleLabel,
   type DesignPointEntry,
 } from './DesignPointModal';
+import {Pagination} from './Pagination';
 import {copyTextToClipboard, downloadTextFile} from '../utils/designSpec';
 import {
   buildCombinedPrompt,
@@ -27,8 +28,11 @@ interface DesignPointsViewProps {
   onSelectDesignPoint: (dp: DesignPointEntry) => void;
 }
 
+type DpSortId = 'newest' | 'featured' | 'oldest' | 'name';
+
 const VIRTUAL_WIDTH = 1200;
-const DP_PAGE_SIZE = 18;
+const DP_PAGE_SIZE_OPTIONS = [12, 24, 48];
+const DP_SORT_OPTIONS: DpSortId[] = ['newest', 'featured', 'oldest', 'name'];
 
 const DesignPointThumbnail: React.FC<{dp: DesignPointEntry; title: string}> = ({dp, title}) => {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -110,14 +114,41 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
     setRoleFilter(initialRole);
   }, [initialRole]);
   const [sourceFilter, setSourceFilter] = useState<string>('all');
+  const [featuredOnly, setFeaturedOnly] = useState(false);
+  const [sortBy, setSortBy] = useState<DpSortId>(() => {
+    if (typeof window === 'undefined') return 'newest';
+    const saved = window.localStorage.getItem('ui-reverse-dp-sort') as DpSortId | null;
+    return saved && DP_SORT_OPTIONS.includes(saved) ? saved : 'newest';
+  });
+  const [pageSize, setPageSize] = useState<number>(() => {
+    if (typeof window === 'undefined') return 12;
+    const saved = Number(window.localStorage.getItem('ui-reverse-dp-page-size'));
+    return DP_PAGE_SIZE_OPTIONS.includes(saved) ? saved : 12;
+  });
+  const [currentPage, setCurrentPage] = useState(1);
   const [query, setQuery] = useState('');
-  const [visibleCount, setVisibleCount] = useState(DP_PAGE_SIZE);
-  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const listTopRef = useRef<HTMLDivElement | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [bundleModalOpen, setBundleModalOpen] = useState(false);
   const [bundleMode, setBundleMode] = useState<'compact' | 'extended'>('extended');
   const [bundleTarget, setBundleTarget] = useState('');
   const [bundleCopied, setBundleCopied] = useState(false);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('ui-reverse-dp-sort', sortBy);
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [sortBy]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('ui-reverse-dp-page-size', String(pageSize));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [pageSize]);
 
   const bundledSet = useMemo(() => new Set(bundledIds), [bundledIds]);
   const bundledPoints = useMemo(
@@ -157,11 +188,23 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
     return Array.from(map.values()).sort((a, b) => a.label.localeCompare(b.label));
   }, [designPoints]);
 
+  const dpOrderMap = useMemo(() => {
+    const map = new Map<string, number>();
+    designPoints.forEach((dp, i) => map.set(dp.id, i));
+    return map;
+  }, [designPoints]);
+
+  const featuredCount = useMemo(
+    () => designPoints.filter((dp) => Boolean(dp.featured)).length,
+    [designPoints]
+  );
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return designPoints.filter((dp) => {
+    const matched = designPoints.filter((dp) => {
       const normRole = normalizeDesignPointRole(dp.regionRole);
       if (roleFilter !== 'all' && normRole !== roleFilter) return false;
+      if (featuredOnly && !dp.featured) return false;
       if (__SHOW_REFERENCE_SOURCES__ && sourceFilter !== 'all' && dp.sourceSiteSlug !== sourceFilter) {
         return false;
       }
@@ -179,35 +222,63 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
         .toLowerCase();
       return hay.includes(q);
     });
-  }, [designPoints, roleFilter, sourceFilter, query]);
 
-  // Reset pagination when filters change
-  useEffect(() => {
-    setVisibleCount(DP_PAGE_SIZE);
-  }, [roleFilter, sourceFilter, query]);
+    const compareNewest = (a: DesignPointEntry, b: DesignPointEntry) => {
+      const dateCmp = (b.analyzedAt || '').localeCompare(a.analyzedAt || '');
+      if (dateCmp !== 0) return dateCmp;
+      return (dpOrderMap.get(b.id) ?? 0) - (dpOrderMap.get(a.id) ?? 0);
+    };
 
-  const visibleItems = useMemo(
-    () => filtered.slice(0, visibleCount),
-    [filtered, visibleCount]
-  );
-  const hasMore = visibleCount < filtered.length;
-  const remainingCount = Math.max(0, filtered.length - visibleCount);
-
-  // Smooth auto-load on scroll (paired with explicit fallback button)
-  useEffect(() => {
-    const el = sentinelRef.current;
-    if (!el || !hasMore) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          setVisibleCount((prev) => Math.min(filtered.length, prev + DP_PAGE_SIZE));
+    return [...matched].sort((a, b) => {
+      if (sortBy === 'newest') return compareNewest(a, b);
+      if (sortBy === 'oldest') {
+        return (dpOrderMap.get(a.id) ?? 0) - (dpOrderMap.get(b.id) ?? 0);
+      }
+      if (sortBy === 'featured') {
+        const fa = a.featured ? 0 : 1;
+        const fb = b.featured ? 0 : 1;
+        if (fa !== fb) return fa - fb;
+        if (fa === 0) {
+          const oa = a.featuredOrder ?? 999;
+          const ob = b.featuredOrder ?? 999;
+          if (oa !== ob) return oa - ob;
         }
-      },
-      {rootMargin: '320px 0px', threshold: 0}
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [hasMore, filtered.length]);
+        return compareNewest(a, b);
+      }
+      const titleA = cleanUxUiTitle(isZh ? a.titleZh : a.titleEn, isZh);
+      const titleB = cleanUxUiTitle(isZh ? b.titleZh : b.titleEn, isZh);
+      return titleA.localeCompare(titleB, isZh ? 'zh-Hans-CN' : 'en');
+    });
+  }, [designPoints, roleFilter, featuredOnly, sourceFilter, query, sortBy, dpOrderMap, isZh]);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+
+  // Reset pagination when filters, sort, or page size change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [roleFilter, featuredOnly, sourceFilter, query, sortBy, pageSize]);
+
+  const paginatedItems = useMemo(() => {
+    const start = (safePage - 1) * pageSize;
+    return filtered.slice(start, start + pageSize);
+  }, [filtered, safePage, pageSize]);
+
+  const handlePageChange = (nextPage: number) => {
+    setCurrentPage(nextPage);
+    if (listTopRef.current) {
+      const top = listTopRef.current.getBoundingClientRect().top + window.scrollY - 76;
+      window.scrollTo({top: Math.max(0, top), behavior: 'smooth'});
+    } else {
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+  };
+
+  const hasActiveFilter =
+    roleFilter !== 'all' ||
+    featuredOnly ||
+    (__SHOW_REFERENCE_SOURCES__ && sourceFilter !== 'all') ||
+    query.trim() !== '';
 
   const combinedPrompt = useMemo(() => {
     if (bundledPoints.length === 0) return '';
@@ -266,7 +337,7 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
       </div>
 
       {/* Tier 1: Unified 6-Dimension Tab Rail with Shared-Element Indicator */}
-      <div className="border-b border-[var(--ds-border)] pt-2">
+      <div ref={listTopRef} className="border-b border-[var(--ds-border)] pt-2 scroll-mt-20">
         <div
           className="-mb-px flex items-center gap-1 overflow-x-auto sm:gap-2"
           role="tablist"
@@ -310,10 +381,10 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
         </div>
       </div>
 
-      {/* Tier 2: Uncrowded Search & Optional Source Filter */}
-      <div className="flex flex-col gap-3 border-b border-[var(--ds-border)] py-3.5 md:flex-row md:items-center md:justify-between">
-        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-3">
-          <label className="relative flex w-full items-center rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3 py-1.5 transition-colors focus-within:border-[var(--ds-border-strong)] sm:max-w-[360px]">
+      {/* Tier 2: Uncrowded Search, Featured Filter, Sort & Optional Source Filter */}
+      <div className="flex flex-col gap-3 border-b border-[var(--ds-border)] py-3.5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2.5 sm:gap-3">
+          <label className="relative flex w-full items-center rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3 py-1.5 transition-colors focus-within:border-[var(--ds-border-strong)] sm:max-w-[300px]">
             <Search className="mr-2 h-3.5 w-3.5 shrink-0 text-[var(--ds-ink-subtle)]" />
             <input
               type="text"
@@ -326,35 +397,91 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
               <button
                 type="button"
                 onClick={() => setQuery('')}
-                className="ml-2 cursor-pointer text-[11px] text-[var(--ds-ink-muted)] hover:text-[var(--ds-ink)]"
+                aria-label={isZh ? '清除搜索词' : 'Clear search'}
+                className="ml-2 flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full text-[var(--ds-ink-muted)] hover:bg-[var(--ds-canvas)] hover:text-[var(--ds-ink)]"
               >
-                {isZh ? '清除' : 'Clear'}
+                <X className="h-3 w-3" />
               </button>
             )}
           </label>
 
-          <span className="text-xs text-[var(--ds-ink-muted)] tabular-nums whitespace-nowrap">
-            {isZh
-              ? `显示 ${filtered.length} / ${designPoints.length} 项`
-              : `${filtered.length} of ${designPoints.length} shown`}
-          </span>
+          {featuredCount > 0 && (
+            <button
+              type="button"
+              aria-pressed={featuredOnly}
+              onClick={() => setFeaturedOnly((v) => !v)}
+              className={`inline-flex h-[30px] cursor-pointer items-center gap-1.5 rounded-[var(--ds-radius-control)] border px-2.5 text-xs transition-colors whitespace-nowrap tabular-nums ${
+                featuredOnly
+                  ? 'border-[var(--ds-accent)] bg-[var(--ds-accent)] font-semibold text-[var(--ds-accent-ink)]'
+                  : 'border-[var(--ds-border)] bg-[var(--ds-surface)]/55 font-medium text-[var(--ds-ink-muted)] hover:border-[var(--ds-border-strong)] hover:text-[var(--ds-ink)]'
+              }`}
+            >
+              <Star className={`h-3 w-3 ${featuredOnly ? 'fill-current' : ''}`} />
+              <span>{isZh ? '精选' : 'Featured'}</span>
+              <span className="font-code text-[11px] opacity-80">{featuredCount}</span>
+            </button>
+          )}
+
+          <div className="flex items-center gap-2.5 text-xs text-[var(--ds-ink-muted)] tabular-nums whitespace-nowrap">
+            <span>
+              {hasActiveFilter
+                ? isZh
+                  ? `匹配 ${filtered.length} / ${designPoints.length} 项`
+                  : `${filtered.length} of ${designPoints.length} shown`
+                : isZh
+                  ? `共 ${designPoints.length} 项设计点`
+                  : `${designPoints.length} patterns`}
+            </span>
+            {hasActiveFilter && (
+              <button
+                type="button"
+                onClick={() => {
+                  setRoleFilter('all');
+                  setFeaturedOnly(false);
+                  setSourceFilter('all');
+                  setQuery('');
+                }}
+                className="cursor-pointer font-medium text-[var(--ds-accent)] hover:underline underline-offset-4"
+              >
+                {isZh ? '重置筛选' : 'Reset'}
+              </button>
+            )}
+          </div>
         </div>
 
-        {__SHOW_REFERENCE_SOURCES__ && sources.length > 0 && (
-          <select
-            aria-label={isZh ? '按灵感来源筛选' : 'Filter by origin reference'}
-            value={sourceFilter}
-            onChange={(e) => setSourceFilter(e.target.value)}
-            className="w-full rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)] px-3 py-1.5 text-xs text-[var(--ds-ink)] sm:w-auto sm:max-w-[240px]"
-          >
-            <option value="all">{isZh ? '全部灵感来源' : 'All Origin References'}</option>
-            {sources.map((s) => (
-              <option key={s.slug} value={s.slug}>
-                {s.label}
-              </option>
-            ))}
-          </select>
-        )}
+        <div className="flex shrink-0 flex-wrap items-center gap-2.5">
+          <label className="inline-flex h-[30px] items-center gap-1.5 rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)]/55 px-2.5 text-xs transition-colors hover:border-[var(--ds-border-strong)] focus-within:border-[var(--ds-border-strong)]">
+            <ArrowUpDown className="h-3.5 w-3.5 shrink-0 text-[var(--ds-ink-subtle)]" />
+            <span className="sr-only">{isZh ? '排序方式' : 'Sort by'}</span>
+            <select
+              aria-label={isZh ? '排序方式' : 'Sort design points'}
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as DpSortId)}
+              className="cursor-pointer bg-transparent pr-1 text-xs font-medium text-[var(--ds-ink)] outline-none"
+            >
+              <option value="newest">{isZh ? '最新收录' : 'Newest first'}</option>
+              <option value="featured">{isZh ? '精选优先' : 'Featured first'}</option>
+              <option value="oldest">{isZh ? '最早收录' : 'Oldest first'}</option>
+              <option value="name">{isZh ? '名称 A–Z' : 'Name A–Z'}</option>
+            </select>
+          </label>
+
+          {__SHOW_REFERENCE_SOURCES__ && sources.length > 0 && (
+            <select
+              aria-label={isZh ? '按灵感来源筛选' : 'Filter by origin reference'}
+              value={sourceFilter}
+              onChange={(e) => setSourceFilter(e.target.value)}
+              className="h-[30px] w-full cursor-pointer rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-surface)]/55 px-2.5 text-xs text-[var(--ds-ink)] outline-none transition-colors hover:border-[var(--ds-border-strong)] sm:w-auto sm:max-w-[200px]"
+            >
+              <option value="all">{isZh ? '全部灵感来源' : 'All Origin References'}</option>
+              {sources.map((s) => (
+                <option key={s.slug} value={s.slug}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+          )}
+        </div>
       </div>
 
       {/* Visual-First Grid (Progressive Disclosure — details & prompt live inside modal) */}
@@ -365,7 +492,7 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
       ) : (
         <>
           <div className="mt-8 grid grid-cols-1 gap-x-7 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
-            {visibleItems.map((dp) => {
+            {paginatedItems.map((dp) => {
               const title = cleanUxUiTitle(isZh ? dp.titleZh : dp.titleEn, isZh);
               const isCopied = copiedId === dp.id;
               const isBundled = bundledSet.has(dp.id);
@@ -471,36 +598,16 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
             })}
           </div>
 
-          {/* Progressive Scroll Sentinel + Thin Progress Bar + Explicit Fallback Button */}
-          <div ref={sentinelRef} className="mt-14 flex flex-col items-center gap-4 border-t border-[var(--ds-border)] pt-8">
-            <div className="flex w-full max-w-[320px] flex-col items-center gap-2">
-              <div className="h-[2px] w-full overflow-hidden rounded-full bg-[var(--ds-border)]">
-                <div
-                  className="h-full bg-[var(--ds-accent)] transition-all duration-300"
-                  style={{width: `${Math.min(100, (visibleItems.length / filtered.length) * 100)}%`}}
-                />
-              </div>
-              <span className="font-code text-[11px] text-[var(--ds-ink-subtle)] tabular-nums">
-                {isZh
-                  ? `已展示 ${visibleItems.length} / ${filtered.length} 项`
-                  : `Showing ${visibleItems.length} of ${filtered.length}`}
-              </span>
-            </div>
-
-            {hasMore && (
-              <button
-                type="button"
-                onClick={() =>
-                  setVisibleCount((prev) => Math.min(filtered.length, prev + DP_PAGE_SIZE))
-                }
-                className="cursor-pointer rounded-[var(--ds-radius-control)] border border-[var(--ds-border-strong)] bg-[var(--ds-surface)]/70 px-5 py-2 text-xs font-medium text-[var(--ds-ink)] transition-colors hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent)]"
-              >
-                {isZh
-                  ? `加载更多（剩余 ${remainingCount} 项）`
-                  : `Load more (${remainingCount} remaining)`}
-              </button>
-            )}
-          </div>
+          <Pagination
+            currentPage={safePage}
+            totalItems={filtered.length}
+            pageSize={pageSize}
+            pageSizeOptions={DP_PAGE_SIZE_OPTIONS}
+            isZh={isZh}
+            onPageChange={handlePageChange}
+            onPageSizeChange={setPageSize}
+            className="mt-14"
+          />
         </>
       )}
 

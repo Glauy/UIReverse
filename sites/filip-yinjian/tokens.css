@@ -1,0 +1,92 @@
+/* ==========================================================================
+   印鉴 YINJIAN · Design Tokens (Derived from archival proof-sheet polarity)
+   Export-ready semantic custom properties for DESIGN.md / Tailwind / W3C JSON
+   ========================================================================== */
+
+:root {
+  /* Palette — Archival Paper (Light Polarity) */
+  --paper: #E9EBED;
+  --paper-subtle: #DFE2E5;
+  --paper-elevated: #F4F5F6;
+  --void: #0B0C0E;
+  --ink: #141619;
+  --ink-muted: #4B5158;
+  --ink-subtle: #666E77;
+  --hairline: rgba(20, 22, 25, 0.14);
+  --hairline-strong: rgba(20, 22, 25, 0.28);
+  --scrim: rgba(20, 22, 25, 0.72);
+  --scribble: #D4F03C;
+  --scribble-ink: #1A1E08;
+  --accent: #141619;
+  --accent-contrast: #F4F5F6;
+  --accent-warm: #8A4B34;
+
+  /* Surfaces & Shadows */
+  --surface-canvas: var(--paper);
+  --surface-card: var(--paper-subtle);
+  --surface-drawer: var(--paper-elevated);
+  --shadow-float: 0 22px 54px -22px rgba(20, 22, 25, 0.24);
+  --shadow-frame: 0 12px 30px -18px rgba(20, 22, 25, 0.28);
+
+  /* Typography */
+  --font-display: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Noto Serif SC', Georgia, serif;
+  --font-sans: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: clamp(1.125rem, 1.4vw, 1.375rem);
+  --text-xl: clamp(1.75rem, 3.2vw, 2.75rem);
+  --text-display: clamp(2.125rem, 4.4vw, 3.75rem);
+
+  /* Layout & Spacing Rhythm */
+  --gutter-page: clamp(16px, 3vw, 40px);
+  --max-width: 1480px;
+  --topbar-h: 58px;
+  --sheet-gap: clamp(18px, 2.1vw, 30px);
+  --sheet-gap-compact: clamp(10px, 1vw, 14px);
+  --radius-none: 0px;
+  --radius-hair: 2px;
+  --radius-control: 4px;
+  --radius-pill: 999px;
+
+  /* Motion & Kinetic Curves */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.625, 0.05, 0, 1);
+  --dur-micro: 120ms;
+  --dur-fast: 200ms;
+  --dur-base: 320ms;
+  --dur-slow: 480ms;
+}
+
+/* Darkroom Polarity (Night Gallery Inspection Mode) */
+[data-polarity='dark'] {
+  --paper: #141619;
+  --paper-subtle: #1A1C20;
+  --paper-elevated: #1E2126;
+  --void: #000000;
+  --ink: #ECEDF0;
+  --ink-muted: #A4AAB3;
+  --ink-subtle: #7C848F;
+  --hairline: rgba(236, 237, 240, 0.14);
+  --hairline-strong: rgba(236, 237, 240, 0.28);
+  --scrim: rgba(6, 7, 9, 0.84);
+  --scribble: #D4F03C;
+  --scribble-ink: #141619;
+  --accent: #ECEDF0;
+  --accent-contrast: #141619;
+  --accent-warm: #D29478;
+  --shadow-float: 0 28px 64px -20px rgba(0, 0, 0, 0.72);
+  --shadow-frame: 0 18px 40px -18px rgba(0, 0, 0, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-micro: 0ms;
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

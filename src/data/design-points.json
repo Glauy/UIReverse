@@ -5851,5 +5851,137 @@
     "antiRegressionEn": "Do not turn the testimonial switcher into 3 boxed cards or mute the electric cobalt statement panel.",
     "demoPath": "/design-points/lxl-nightbreeze-seal-club/index.html",
     "analyzedAt": "2026-12-21"
+  },
+  {
+    "id": "filip-yinjian-polarity-sheet-toolbar",
+    "slug": "filip-yinjian-polarity-sheet-toolbar",
+    "sourceSiteSlug": "filip-yinjian",
+    "sourceSiteName": "Filip Zrnzević",
+    "sourceProductNameZh": "印鉴 YINJIAN",
+    "sourceUrl": "https://filip.fyi/sheet",
+    "regionRole": "nav",
+    "titleZh": "极性纸面切换 × 印样筛选与密度条",
+    "titleEn": "Paper/Darkroom Polarity × Hairline Sheet Toolbar",
+    "summaryZh": "单行极简顶栏配合吸顶 1px 上下发丝线工具栏：将「档案纸 / 暗房」明暗光线极性、分类下划线筛选、印样/账本视图与列数密度无缝收拢在 58px 轻量结构中，零臃肿胶囊堆砌。",
+    "summaryEn": "Pairs a minimalist header polarity switch (archival paper ↔ darkroom) with a sticky 1px hairline toolbar uniting category underlines, view mode (sheet vs. ledger), and column density controls.",
+    "grammarTagsZh": [
+      "双极性画布",
+      "发丝线工具栏",
+      "视图密度切换",
+      "去胶囊化导航"
+    ],
+    "grammarTagsEn": [
+      "Polarity Toggle",
+      "Hairline Toolbar",
+      "Density Switch",
+      "Pill-Free Nav"
+    ],
+    "spatialSpecZh": "顶栏高 58px 毛玻璃吸顶，控制栏上下各 1px 极细边线；分类激活仅用 1.5px 底线标识，数字计数采用等宽字体。",
+    "spatialSpecEn": "58px frosted header plus sticky 1px top/bottom hairline bar with underline active tabs and tabular-num counters.",
+    "interactionSpecZh": "切换光线极性即刻翻转全局明暗变量并记住偏好；点击分类、印样/账本或 4/6 列实时刷新下方画廊布局与计数。",
+    "interactionSpecEn": "Polarity toggle flips root color tokens immediately; switching filters, sheet/ledger mode, or 4/6 columns updates the matrix live.",
+    "antiRegressionZh": "切勿为每个筛选词套上圆角实心底色胶囊，也不要在控制栏上方堆叠厚重搜索大框。",
+    "antiRegressionEn": "Avoid wrapping every filter chip in heavy rounded filled pills or adding bulky search banners above the toolbar.",
+    "demoPath": "/design-points/filip-yinjian-polarity-sheet-toolbar/index.html",
+    "analyzedAt": "2026-12-26"
+  },
+  {
+    "id": "filip-yinjian-proof-sheet-matrix",
+    "slug": "filip-yinjian-proof-sheet-matrix",
+    "sourceSiteSlug": "filip-yinjian",
+    "sourceSiteName": "Filip Zrnzević",
+    "sourceProductNameZh": "印鉴 YINJIAN",
+    "sourceUrl": "https://filip.fyi/sheet",
+    "regionRole": "showcase",
+    "titleZh": "编号印样矩阵 × 悬停压暗聚焦与主色值复制",
+    "titleEn": "Numbered Contact Sheet · Dim-Focus & Swatch Copy",
+    "summaryZh": "剥离白底阴影卡片外壳，让多幅摄影按原比例直接铺陈于档案纸面：顶部辅以 N°.01 上标等宽编号，悬停时自动压暗非焦点作品并浮现 4 枚主色芯片，点击即复制 #HEX。",
+    "summaryEn": "Removes card shadows so photographs rest directly on archival paper with N°.01 superscript indices. Hovering dims non-focused siblings and reveals 4 real color swatches for one-click #HEX copy.",
+    "grammarTagsZh": [
+      "接触印样网格",
+      "悬停聚光压暗",
+      "色值一键复制",
+      "上标等宽编号"
+    ],
+    "grammarTagsEn": [
+      "Contact Sheet",
+      "Hover Dim-Focus",
+      "Hex Swatch Copy",
+      "Superscript Index"
+    ],
+    "spatialSpecZh": "4 列与 6 列无缝切换，图片保持真实横竖原比例零裁切；单元格仅留极简底部图注与色条，零冗余边框。",
+    "spatialSpecEn": "Switches cleanly between 4 and 6 columns while keeping natural aspect ratios uncropped with minimal index captions.",
+    "interactionSpecZh": "鼠标移入任意印样，其余项目平滑降至低透明度突出主角；点击色块立即写入剪贴板并在芯片/轻提示处给出已复制反馈。",
+    "interactionSpecEn": "Hovering one plate smoothly dims siblings to highlight the active shot; clicking any color swatch copies its #HEX code with instant feedback.",
+    "antiRegressionZh": "切勿给每张照片强制裁成统一 16:9 或套上圆角白底投影卡片，否则瞬间失去接触印样的馆藏感。",
+    "antiRegressionEn": "Do not force uniform cropped ratios or wrap every photo in white drop-shadowed cards.",
+    "demoPath": "/design-points/filip-yinjian-proof-sheet-matrix/index.html",
+    "analyzedAt": "2026-12-26"
+  },
+  {
+    "id": "filip-yinjian-filmstrip-inspector",
+    "slug": "filip-yinjian-filmstrip-inspector",
+    "sourceSiteSlug": "filip-yinjian",
+    "sourceSiteName": "Filip Zrnzević",
+    "sourceProductNameZh": "印鉴 YINJIAN",
+    "sourceUrl": "https://filip.fyi/sheet",
+    "regionRole": "interactive",
+    "titleZh": "单幅检视器 × 底部胶片缩略尺与实时装裱预览",
+    "titleEn": "Plate Inspector · Filmstrip Scrubber & Live Framing",
+    "summaryZh": "双栏全屏看图舞台：左侧实时切换无框、胡桃木与黑铝框装裱并同步明暗墙面背景，右侧展示 EXIF、版号余量、色值与尺寸计价，底部挂载胶片缩略尺支持键盘左右切帧。",
+    "summaryEn": "Dual-pane inspection stage pairing a live wall/frame preview (unframed, walnut, black aluminum) with metadata, edition scarcity, color swatches, and size pricing above a keyboard-driven filmstrip scrubber.",
+    "grammarTagsZh": [
+      "胶片缩略尺",
+      "键盘切帧导航",
+      "实时装裱模拟",
+      "价格联动计算"
+    ],
+    "grammarTagsEn": [
+      "Mini Filmstrip",
+      "Keyboard Nav",
+      "Live Framing",
+      "Dynamic Pricing"
+    ],
+    "spatialSpecZh": "左侧大图占 62%–68% 视觉重心，右侧参数栏宽 320–360px 竖向分层；底部缩略尺独立固定，活动帧带 outline-offset: 2px 外框。",
+    "spatialSpecEn": "Asymmetric stage with large preview pane, fixed-width specification rail, and bottom thumbnail filmstrip highlighting the active frame via offset outline.",
+    "interactionSpecZh": "支持键盘 ←/→ 切帧、D 键切换明暗墙面、Esc 关闭；切换纸幅尺寸与画框材质时，边框厚度阴影与总价瞬时重算。",
+    "interactionSpecEn": "Supports ←/→ frame stepping, D polarity toggle, and Esc dismiss; changing print size or frame style updates visual border and price instantly.",
+    "antiRegressionZh": "切勿把底部缩略图做成占满半屏的大轮播，也不要把报价隐藏在二级弹窗之外。",
+    "antiRegressionEn": "Avoid oversized bottom carousels or hiding live pricing behind extra modal steps.",
+    "demoPath": "/design-points/filip-yinjian-filmstrip-inspector/index.html",
+    "analyzedAt": "2026-12-26"
+  },
+  {
+    "id": "filip-yinjian-scribble-colophon",
+    "slug": "filip-yinjian-scribble-colophon",
+    "sourceSiteSlug": "filip-yinjian",
+    "sourceSiteName": "Filip Zrnzević",
+    "sourceProductNameZh": "印鉴 YINJIAN",
+    "sourceUrl": "https://filip.fyi/sheet",
+    "regionRole": "narrative",
+    "titleZh": "极简陈述 × 手绘 SVG 墨线标注微注",
+    "titleEn": "Minimal Statement · Hand-Drawn SVG Scribble Notes",
+    "summaryZh": "在克制宽敞的档案陈述句中，精准嵌入手绘 SVG 圆圈、波浪线、双下划线与荧光底色（#D4F03C）划重点，悬停或点击即可浮现纸基、墨水与签号工艺微注。",
+    "summaryEn": "Embeds lightweight hand-drawn SVG circles, underlines, wave strokes, and acid-lime (#D4F03C) highlights inside calm editorial statements, revealing archival craft notes on hover or click.",
+    "grammarTagsZh": [
+      "手绘 SVG 标注",
+      "编辑部排印",
+      "渐进式微注",
+      "荧光笔重点"
+    ],
+    "grammarTagsEn": [
+      "SVG Scribbles",
+      "Editorial Copy",
+      "Progressive Note",
+      "Lime Highlight"
+    ],
+    "spatialSpecZh": "单栏正文限宽 680–780px 保证舒适行长，行高 1.85 以上留出 SVG 笔触呼吸空间；搭配底部分隔发丝线与三列轻量工艺参数。",
+    "spatialSpecEn": "Single editorial column constrained to 680–780px with generous 1.85 line-height accommodating SVG ink strokes above a 3-column hairline colophon.",
+    "interactionSpecZh": "鼠标悬停或点击被圈注关键词，高亮墨迹微动并展开下方/旁侧纸基克重、颜料耐光年份等技术批注。",
+    "interactionSpecEn": "Hovering or clicking annotated terms subtly animates the ink stroke and displays craft specifications inline.",
+    "antiRegressionZh": "切勿在一句话里堆砌超过 2–3 处涂鸦标记，以免破坏档案纸面的冷静克制气质。",
+    "antiRegressionEn": "Limit scribbles to 2–3 focal phrases per paragraph so the page keeps its calm archival restraint.",
+    "demoPath": "/design-points/filip-yinjian-scribble-colophon/index.html",
+    "analyzedAt": "2026-12-26"
   }
 ]

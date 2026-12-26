@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>单幅检视器 × 底部胶片缩略尺与实时装裱预览</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; height: 100vh; display: grid; grid-template-rows: 1fr auto;
+      background: #141619; color: #ECEDF0; font-family: 'Inter','Noto Sans SC',sans-serif;
+    }
+    .stage {
+      display: grid; grid-template-columns: minmax(0,1.5fr) 290px; min-height: 0;
+    }
+    .canvas {
+      position: relative; display: flex; align-items: center; justify-content: center; padding: 28px 56px; min-height: 0;
+    }
+    .wrap { transition: all .28s cubic-bezier(.22,1,.36,1); display: flex; max-height: 100%; }
+    .wrap[data-f='walnut'] { padding: 12px; background: #F4F2ED; box-shadow: 0 0 0 9px #4B3629, 0 24px 50px rgba(0,0,0,.5); }
+    .wrap[data-f='alum'] { padding: 12px; background: #F5F6F7; box-shadow: 0 0 0 6px #8F959C, 0 24px 50px rgba(0,0,0,.45); }
+    .wrap img { max-height: calc(100vh - 150px); max-width: 100%; object-fit: contain; display: block; }
+    .nav {
+      position: absolute; top: 50%; transform: translateY(-50%); width: 34px; height: 34px;
+      border-radius: 50%; border: 1px solid rgba(255,255,255,.22); background: rgba(20,22,25,.7);
+      color: #fff; cursor: pointer;
+    }
+    .nav.p { left: 14px; } .nav.n { right: 14px; }
+    .panel { border-left: 1px solid rgba(255,255,255,.12); padding: 24px 20px; display: flex; flex-direction: column; gap: 18px; }
+    .k { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #8A929C; }
+    h2 { margin: 4px 0 0; font-size: 20px; font-weight: 500; }
+    .opts { display: grid; grid-template-columns: repeat(3,1fr); gap: 6px; }
+    .opts button {
+      border: 1px solid rgba(255,255,255,.18); background: none; color: #B4BBC4;
+      padding: 7px 4px; font-size: 11px; border-radius: 4px; cursor: pointer;
+    }
+    .opts button[aria-pressed='true'] { background: #ECEDF0; color: #141619; border-color: #ECEDF0; font-weight: 500; }
+    .price { margin-top: auto; font-family: 'JetBrains Mono', monospace; font-size: 22px; }
+    .strip {
+      border-top: 1px solid rgba(255,255,255,.12); padding: 10px 20px;
+      display: flex; align-items: center; gap: 10px; justify-content: space-between;
+    }
+    .thumbs { display: flex; gap: 8px; }
+    .th { width: 46px; height: 32px; padding: 0; border: 0; opacity: .5; cursor: pointer; overflow: hidden; background: #222; }
+    .th img { width: 100%; height: 100%; object-fit: cover; }
+    .th[data-on='true'] { opacity: 1; outline: 1.5px solid #ECEDF0; outline-offset: 2px; }
+    @media (max-width: 720px) { .stage { grid-template-columns: 1fr; grid-template-rows: 1fr auto; } .panel { border-left: 0; border-top: 1px solid rgba(255,255,255,.12); } .wrap img { max-height: 46vh; } }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="canvas">
+      <button class="nav p" id="prev" aria-label="上一幅">←</button>
+      <div class="wrap" id="wrap" data-f="walnut"><img id="im" src="" alt="" referrerpolicy="no-referrer"/></div>
+      <button class="nav n" id="next" aria-label="下一幅">→</button>
+    </div>
+    <aside class="panel">
+      <div><span class="k" id="meta"></span><h2 id="title"></h2></div>
+      <div>
+        <div class="k" style="margin-bottom:8px;">实时装裱预览</div>
+        <div class="opts" id="fOpts">
+          <button data-f="none" aria-pressed="false">无框</button>
+          <button data-f="walnut" aria-pressed="true">胡桃木</button>
+          <button data-f="alum" aria-pressed="false">铝框</button>
+        </div>
+      </div>
+      <div class="price" id="price"></div>
+    </aside>
+  </div>
+  <div class="strip">
+    <div class="thumbs" id="thumbs"></div>
+    <span class="k">← / → 键盘切换</span>
+  </div>
+  <script>
+    const D = [
+      { n:'01', t:'云海断脊', m:'多洛米蒂 · 2026', p:1880, img:'/src/assets/images/yinjian_mist_ridge_1798318504299.jpg' },
+      { n:'02', t:'潮退玄石', m:'康沃尔 · 2026', p:1680, img:'/src/assets/images/yinjian_coastal_dusk_1798318506608.jpg' },
+      { n:'04', t:'暮秋山口道', m:'苏格兰高地 · 2026', p:1780, img:'/src/assets/images/yinjian_alpine_road_1798318507447.jpg' },
+      { n:'05', t:'荒原石屋', m:'挪威 · 2025', p:2150, img:'/src/assets/images/yinjian_stone_cabin_1798318509208.jpg' },
+      { n:'06', t:'白坡寂林', m:'北海道美瑛 · 2026', p:1880, img:'/src/assets/images/yinjian_snow_hush_1798318509427.jpg' },
+    ];
+    const ADD = { none:0, walnut:680, alum:520 };
+    let idx = 0, fr = 'walnut';
+    function render() {
+      const it = D[idx];
+      document.getElementById('im').src = it.img;
+      document.getElementById('meta').textContent = `No.${it.n} · ${it.m}`;
+      document.getElementById('title').textContent = it.t;
+      document.getElementById('wrap').dataset.f = fr;
+      document.getElementById('price').textContent = '¥' + (it.p + ADD[fr]).toLocaleString('zh-CN');
+      document.getElementById('thumbs').innerHTML = D.map((x,i)=>`<button class="th" data-i="${i}" data-on="${i===idx}"><img src="${x.img}" referrerpolicy="no-referrer"/></button>`).join('');
+      document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{idx=+b.dataset.i;render();});
+    }
+    document.querySelectorAll('#fOpts button').forEach(b=>b.onclick=()=>{
+      fr=b.dataset.f; document.querySelectorAll('#fOpts button').forEach(x=>x.setAttribute('aria-pressed',x===b)); render();
+    });
+    document.getElementById('prev').onclick=()=>{idx=(idx-1+D.length)%D.length;render();};
+    document.getElementById('next').onclick=()=>{idx=(idx+1)%D.length;render();};
+    addEventListener('keydown', e=>{
+      if(e.key==='ArrowLeft'){idx=(idx-1+D.length)%D.length;render();}
+      if(e.key==='ArrowRight'){idx=(idx+1)%D.length;render();}
+    });
+    render();
+  </script>
+</body>
+</html>

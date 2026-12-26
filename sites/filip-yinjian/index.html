@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-polarity="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>印鉴 YINJIAN · 收藏级风光摄影印样库与限量微喷发行</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./tokens.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#sheet-main" data-i18n="skip">跳至印样总表</a>
+
+    <!-- Minimal Single-Row Header -->
+    <header class="topbar" role="banner">
+      <button type="button" class="brand" id="btnHome" aria-label="印鉴首页">
+        <span class="brand-zh">印鉴</span>
+        <span class="brand-en">YINJIAN</span>
+      </button>
+
+      <nav class="topbar-nav" aria-label="主导航">
+        <a href="#sheet-main" class="topbar-link" aria-current="true" data-i18n="navSheet">印样总表</a>
+        <a href="#statement" class="topbar-link" data-i18n="navCraft">印制规范</a>
+        <a href="#standards" class="topbar-link" data-i18n="navEdition">收藏保障</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button
+          type="button"
+          class="polarity-btn"
+          id="btnPolarity"
+          aria-pressed="false"
+          title="切换墙面光线极性"
+        >
+          <span class="polarity-dot" aria-hidden="true"></span>
+          <span class="polarity-text" id="polarityLabel">档案纸</span>
+        </button>
+
+        <button type="button" class="lang-btn" id="btnLang" aria-label="切换语言">EN</button>
+
+        <button type="button" class="folio-btn" id="btnOpenFolio" aria-haspopup="dialog">
+          <span class="folio-label" data-i18n="folio">藏单</span>
+          <span class="folio-count" id="folioCount">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="sheet-main">
+      <div class="sheet-container">
+        <!-- Sparse Archival Masthead -->
+        <section class="masthead" aria-labelledby="page-title">
+          <div>
+            <p class="masthead-eyebrow" data-i18n="eyebrow">
+              2024–2026 雾霭、晨昏与高地影像档案 · 限量签名微喷
+            </p>
+            <h1 class="masthead-title" id="page-title" data-i18n="headline">
+              把安静的自然光线，印成可以挂在墙上的编号原作。
+            </h1>
+          </div>
+
+          <div class="masthead-side">
+            <p class="masthead-lead" data-i18n="lead">
+              面向室内设计师与私人藏家的收藏级摄影印样总表。一键切换浅灰墙面与暗房光线，提取画面主色值，在线核验剩余版数与装裱方案。
+            </p>
+            <div class="masthead-facts">
+              <span><strong id="statTotal">12</strong> <span data-i18n="factPlates">幅在册印样</span></span>
+              <span class="fact-sep" aria-hidden="true"></span>
+              <span data-i18n="factPaper">哈内姆勒纯棉纸 310gsm</span>
+              <span class="fact-sep" aria-hidden="true"></span>
+              <span data-i18n="factCap">单幅限印 15 版</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sticky Hairline Filter, Sort & Density Toolbar -->
+        <div class="sheet-toolbar" role="region" aria-label="印样筛选与视图控制">
+          <div class="filter-tabs" id="filterTabs" role="group" aria-label="地貌光线分类"></div>
+
+          <div class="toolbar-controls">
+            <label class="sort-wrap">
+              <span data-i18n="sortLabel">排序</span>
+              <select class="sort-select" id="sortSelect" aria-label="排序方式">
+                <option value="index" data-i18n="sortIndex">档案编号</option>
+                <option value="year" data-i18n="sortYear">拍摄年份</option>
+                <option value="remaining" data-i18n="sortRemain">剩余版数</option>
+                <option value="price" data-i18n="sortPrice">起始售价</option>
+              </select>
+            </label>
+
+            <div class="seg-group" role="group" aria-label="视图密度">
+              <button type="button" class="seg-btn" data-view="sheet" aria-pressed="true" data-i18n="viewSheet">印样</button>
+              <button type="button" class="seg-btn" data-view="ledger" aria-pressed="false" data-i18n="viewLedger">账本</button>
+            </div>
+
+            <div class="seg-group" id="densityGroup" role="group" aria-label="缩略图密度">
+              <button type="button" class="seg-btn" data-density="gallery" aria-pressed="true" title="宽松画廊">4 列</button>
+              <button type="button" class="seg-btn" data-density="compact" aria-pressed="false" title="紧凑接触印样">6 列</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Proof-Sheet / Ledger Stage -->
+        <section class="sheet-stage" aria-live="polite">
+          <div id="proofContainer"></div>
+        </section>
+
+        <!-- Curatorial Statement with Interactive SVG Scribble Highlights -->
+        <section class="statement" id="statement" aria-labelledby="statement-label">
+          <div class="statement-label" id="statement-label" data-i18n="stmtLabel">
+            印制手记 · Edition Notes
+          </div>
+
+          <div>
+            <p class="statement-copy" id="statementCopy">
+              每一幅印样都在
+              <button type="button" class="scribble-term" data-note="paper" aria-expanded="false">
+                哈内姆勒纯棉纸
+                <svg viewBox="0 0 180 42" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="scribble-fill" d="M6 25 C50 22, 130 23, 174 24" />
+                  <path class="scribble-path" d="M4 35 C46 39, 132 32, 176 36" />
+                </svg>
+              </button>
+              上完成打样与暗部校色，采用十色
+              <button type="button" class="scribble-term" data-note="ink" aria-expanded="false">
+                矿物颜料墨水
+                <svg viewBox="0 0 156 42" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="scribble-fill" d="M6 24 C45 21, 112 24, 150 22" />
+                  <path class="scribble-path" d="M4 21 C6 6, 150 4, 152 21 C154 38, 8 39, 5 22" />
+                </svg>
+              </button>
+              微喷输出。你可以先通过右上角的
+              <button type="button" class="scribble-term" data-note="polarity" aria-expanded="false">
+                墙面光线极性
+                <svg viewBox="0 0 156 42" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="scribble-fill" d="M6 24 C50 22, 110 25, 150 23" />
+                  <path class="scribble-path" d="M4 34 Q24 38 44 34 T84 34 T124 34 T152 34" />
+                </svg>
+              </button>
+              判断明暗调性，再点击作品底边色块提取搭配软装的
+              <button type="button" class="scribble-term" data-note="palette" aria-expanded="false">
+                主色值档案
+                <svg viewBox="0 0 132 42" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="scribble-fill" d="M6 24 C40 21, 90 24, 126 22" />
+                  <path class="scribble-path" d="M5 10 L127 8 L128 34 L4 35 Z" />
+                </svg>
+              </button>
+              。
+            </p>
+
+            <div class="scribble-note-box" id="scribbleNoteBox">
+              <span class="scribble-note-tag" id="scribbleTag">提示 · Hover</span>
+              <span id="scribbleText">悬停或点击上方划重点词条，查看纸基、墨水与装裱工艺说明。</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Borderless 3-Column Edition Standards -->
+        <section class="standards" id="standards" aria-label="收藏与交付保障">
+          <article class="standard-item">
+            <span class="standard-idx">01 / CERTIFICATE</span>
+            <h3 data-i18n="std1Title">亲笔编号与干印证书</h3>
+            <p data-i18n="std1Body">
+              每幅原作严格限量 15 版（含 2 幅艺术家留版），随箱附压花钢印纸本收藏证书与原版底片档案号。
+            </p>
+          </article>
+          <article class="standard-item">
+            <span class="standard-idx">02 / FRAMING</span>
+            <h3 data-i18n="std2Title">空间级低反光装裱</h3>
+            <p data-i18n="std2Body">
+              提供原纸平铺、北美哑光黑胡桃木及拉丝阳极铝框三种方式，搭配博物馆级防紫外线亚克力面板。
+            </p>
+          </article>
+          <article class="standard-item">
+            <span class="standard-idx">03 / LOGISTICS</span>
+            <h3 data-i18n="std3Title">双层气柱木箱直发</h3>
+            <p data-i18n="std3Body">
+              下单后 7 个工作日内于上海恒温装裱室印制质检并顺丰保价发出，支持开票与空间项目批量询价。
+            </p>
+          </article>
+        </section>
+
+        <!-- Calm Colophon Footer -->
+        <footer class="colophon" role="contentinfo">
+          <div>
+            <span class="colophon-brand">印鉴 YINJIAN</span>
+            <span data-i18n="footerCopy">收藏级风光摄影印样档案与限量艺术微喷发行</span>
+          </div>
+          <div class="colophon-meta">
+            <span>SHANGHAI · 31.23°N</span>
+            <span>ARCHIVAL PIGMENT EDITIONS</span>
+            <span>© 2026</span>
+          </div>
+        </footer>
+      </div>
+    </main>
+
+    <!-- Fullscreen Single-Frame Inspector + Mini-Filmstrip Ruler -->
+    <div
+      class="inspector"
+      id="inspector"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      data-open="false"
+      aria-label="单幅印样检视器"
+    >
+      <div class="inspector-top">
+        <div class="inspector-id">
+          <span class="numero" id="inspNum"></span>
+          <span class="inspector-id-title" id="inspTopTitle"></span>
+        </div>
+
+        <div class="inspector-top-actions">
+          <button type="button" class="icon-btn" id="inspPolarity" aria-label="切换检视光线极性">
+            <span class="polarity-dot" aria-hidden="true"></span>
+            <span id="inspPolarityLabel">暗房</span>
+          </button>
+          <button type="button" class="icon-btn" id="inspClose" aria-label="关闭检视器">
+            <span data-i18n="close">关闭</span> Esc
+          </button>
+        </div>
+      </div>
+
+      <div class="inspector-body">
+        <div class="inspector-stage" id="inspStage">
+          <button type="button" class="stage-nav prev" id="btnPrev" aria-label="上一幅">←</button>
+          <div class="inspector-frame-wrap" id="inspFrameWrap" data-frame="unframed">
+            <img class="inspector-img" id="inspImg" src="" alt="" referrerpolicy="no-referrer" />
+          </div>
+          <button type="button" class="stage-nav next" id="btnNext" aria-label="下一幅">→</button>
+        </div>
+
+        <aside class="inspector-panel">
+          <div class="panel-heading">
+            <span class="numero proof-num" id="inspSubMeta"></span>
+            <h2 id="inspTitle"></h2>
+            <p id="inspDesc"></p>
+          </div>
+
+          <div>
+            <p class="panel-section-label" data-i18n="paletteLabel">画面主色值 · 点击复制 HEX</p>
+            <div class="palette-strip" id="inspPalette"></div>
+          </div>
+
+          <div>
+            <p class="panel-section-label" data-i18n="specLabel">档案参数</p>
+            <dl class="meta-rows" id="inspMeta"></dl>
+          </div>
+
+          <div>
+            <p class="panel-section-label" data-i18n="sizeLabel">输出尺寸</p>
+            <div class="option-grid" id="sizeOptions" role="group" aria-label="输出尺寸"></div>
+          </div>
+
+          <div>
+            <p class="panel-section-label" data-i18n="frameLabel">装裱方式</p>
+            <div class="option-grid" id="frameOptions" role="group" aria-label="装裱方式"></div>
+          </div>
+
+          <div class="panel-cta-wrap">
+            <div class="price-row">
+              <span class="price-note" id="inspEditionNote"></span>
+              <span class="price-amount" id="inspPrice"></span>
+            </div>
+            <button type="button" class="primary-cta" id="btnAddFolio" data-i18n="addFolio">
+              加入藏单预留
+            </button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="filmstrip-bar">
+        <div class="filmstrip" id="filmstrip" role="tablist" aria-label="胶片缩略尺"></div>
+        <div class="key-hints" aria-hidden="true">
+          <span><span class="key-cap">←</span> <span class="key-cap">→</span> <span data-i18n="hintSwitch">切换</span></span>
+          <span><span class="key-cap">D</span> <span data-i18n="hintDark">光线</span></span>
+          <span><span class="key-cap">Esc</span> <span data-i18n="hintClose">返回</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reservation Folio Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop" data-open="false"></div>
+    <aside
+      class="drawer"
+      id="folioDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      data-open="false"
+      aria-labelledby="drawerTitle"
+    >
+      <div class="drawer-head">
+        <h2 id="drawerTitle" data-i18n="drawerTitle">我的藏单与预留登记</h2>
+        <button type="button" class="icon-btn" id="btnCloseFolio" data-i18n="close">关闭</button>
+      </div>
+      <div class="drawer-body" id="drawerBody"></div>
+    </aside>
+
+    <!-- Subtle Inline Feedback Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" data-show="false"></div>
+
+    <script src="./main.js"></script>
+  </body>
+</html>

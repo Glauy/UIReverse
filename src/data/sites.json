@@ -3250,5 +3250,44 @@
     "featured": true,
     "featuredSlot": "hero",
     "featuredOrder": 1
+  },
+  {
+    "slug": "filip-yinjian",
+    "referenceName": "Filip Zrnzević",
+    "referenceUrl": "https://filip.fyi/sheet",
+    "referenceGenre": "Silver-Paper / Darkroom Contact Sheet Photography Archive & Swatch Lab",
+    "analyzedAt": "2026-12-26",
+    "variantLabel": "发散 01 · 印鉴 YINJIAN（收藏级风光微喷印样库）",
+    "variantLabelEn": "Variant 01 · YINJIAN Collector Print Archive",
+    "productName": "YINJIAN Fine-Art Landscape Proof Sheet & Limited Pigment Print Platform",
+    "productNameZh": "印鉴 YINJIAN · 收藏级风光摄影印样库与限量微喷发行平台",
+    "vertical": "Fine-Art Landscape Print Archive, Interior Spec Tool & Limited Edition Storefront",
+    "verticalZh": "面向室内设计师、酒店策展人与空间藏家的收藏级风光摄影印样库与限量微喷发行平台",
+    "summary": "深度拆解 filip.fyi/sheet 的浅银灰档案纸 (#E9EBED) ↔ 暗房冷炭黑 (#141619) 双极性画布、接触印样索引与胶片缩略尺交互，将其转译为面向中文设计提案与私人收藏的限量微喷发行平台『印鉴 YINJIAN』。核心把参考站的个人实验机制全部转化为真实商业任务：双极性切换对应「白墙 / 暗房挂画光线试看」，卡片悬停主色芯片一键复制 #HEX 服务于软装配色提案，4/6 列原比例印样与高密度账本视图自由切换，全屏检视器集成键盘切帧、底部胶片尺、实木/铝框实时装裱计价与藏单预留闭环；并剔除阻塞首屏的 GPU 预加载遮罩与过低对比度灰字。",
+    "summaryEn": "Reverse-engineers filip.fyi/sheet’s silver archival paper (#E9EBED) ↔ darkroom slate (#141619) polarity, borderless contact-sheet index, hex swatch strips, and mini filmstrip scrubber into YINJIAN — a limited-edition fine-art landscape pigment print storefront for Chinese interior designers and collectors. Polarity switching previews daylight white-wall vs. evening darkroom hanging, one-click #HEX swatches feed moodboard pairing, 4/6-col contact sheet and tabular ledger toggle smoothly, and the full-screen inspector pairs keyboard/filmstrip navigation with live framing calculator and folio reservation drawer.",
+    "coverImage": "/src/assets/images/yinjian_mist_ridge_1798318504299.jpg",
+    "previewPath": "/sites/filip-yinjian/index.html",
+    "reportPath": "/sites/filip-yinjian/analysis-report.md",
+    "files": [
+      "index.html",
+      "tokens.css",
+      "styles.css",
+      "main.js",
+      "analysis-report.md"
+    ],
+    "signatureMoments": [
+      "浅银灰档案纸 #E9EBED ↔ 冷炭黑暗房 #141619 全局光线极性瞬切（持久化保存）",
+      "吸顶 1px 发丝线印样控制栏：分类下划线、排序与 4 列 / 6 列 / 账本视图切换",
+      "去边框原比例接触印样总表：上标等宽编号 N°.01、悬停压暗聚焦与主色 #HEX 一键复制",
+      "全屏双栏单幅检视器：底部 12 帧胶片缩略尺、键盘 ←/→/Esc/D 与实时装裱计价",
+      "手绘 SVG 墨线标注（圆圈/下划线/荧光笔）为印制工艺手记注入人文触感"
+    ],
+    "signatureMomentsEn": [
+      "Instant archival paper (#E9EBED) ↔ darkroom (#141619) polarity switch with localStorage persistence",
+      "Sticky hairline toolbar combining category underlines, sorting, and 4-col / 6-col / ledger views",
+      "Borderless native-aspect contact sheet with superscript N°.01 index, hover dim-focus & #HEX swatch copy",
+      "Dual-pane full-screen inspector with 12-frame filmstrip ruler, ←/→/Esc/D keys & live frame pricing",
+      "Hand-drawn SVG ink scribbles (circle, underline, highlighter) annotating archival printmaker notes"
+    ]
   }
 ]

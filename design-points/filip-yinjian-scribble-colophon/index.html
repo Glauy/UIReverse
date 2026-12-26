@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>极简陈述 × 手绘 SVG 墨线标注微注</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: #E9EBED; color: #141619; font-family: 'Inter','Noto Sans SC',sans-serif; padding: 36px 24px;
+    }
+    .box { max-width: 760px; width: 100%; border-top: 1px solid rgba(20,22,25,.28); padding-top: 28px; }
+    .lbl { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5E6670; letter-spacing: .08em; margin-bottom: 18px; }
+    p.copy { margin: 0; font-size: clamp(1.3rem, 2.5vw, 2rem); line-height: 1.65; letter-spacing: -.018em; }
+    .term {
+      position: relative; display: inline-block; border: 0; background: none; padding: 0 3px;
+      font: inherit; color: #141619; cursor: pointer; z-index: 1; line-height: 1.25;
+    }
+    .term svg {
+      position: absolute; inset: -4px -4px -4px -4px; width: calc(100% + 8px); height: calc(100% + 8px);
+      overflow: visible; pointer-events: none; z-index: -1;
+    }
+    .p { fill: none; stroke: #141619; stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 280; stroke-dashoffset: 280; transition: stroke-dashoffset .45s cubic-bezier(.22,1,.36,1); }
+    .f { fill: none; stroke: #D4F03C; stroke-width: 12; stroke-linecap: round; opacity: 0; transition: opacity .25s ease; }
+    .term:hover .p, .term[aria-expanded='true'] .p { stroke-dashoffset: 0; }
+    .term:hover .f, .term[aria-expanded='true'] .f { opacity: .92; }
+    .note {
+      margin-top: 26px; padding-top: 14px; border-top: 1px solid rgba(20,22,25,.14);
+      display: flex; gap: 14px; align-items: baseline; font-size: 13.5px; color: #4B5158;
+    }
+    .tag { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #141619; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="lbl">EDITION NOTES · 悬停或点击划重点词条</div>
+    <p class="copy">
+      每一幅作品均印制于
+      <button class="term" data-k="paper" aria-expanded="true">哈内姆勒纯棉纸
+        <svg viewBox="0 0 180 42" preserveAspectRatio="none"><path class="f" d="M6 25 C50 22, 130 23, 174 24"/><path class="p" d="M4 35 C46 39, 132 32, 176 36"/></svg>
+      </button>
+      ，采用十色
+      <button class="term" data-k="ink" aria-expanded="false">矿物颜料墨水
+        <svg viewBox="0 0 156 42" preserveAspectRatio="none"><path class="f" d="M6 24 C45 21, 112 24, 150 22"/><path class="p" d="M4 21 C6 6, 150 4, 152 21 C154 38, 8 39, 5 22"/></svg>
+      </button>
+      输出，并可一键切换
+      <button class="term" data-k="pol" aria-expanded="false">墙面光线极性
+        <svg viewBox="0 0 156 42" preserveAspectRatio="none"><path class="f" d="M6 24 C50 22, 110 25, 150 23"/><path class="p" d="M4 34 Q24 38 44 34 T84 34 T124 34 T152 34"/></svg>
+      </button>
+      比对昼夜陈列效果。
+    </p>
+    <div class="note"><span class="tag" id="tag">纸基 · Paper</span><span id="txt">德国 310gsm 100% 纯棉无酸蚀刻纸，零荧光增白剂，呈现克制哑光雾面质感。</span></div>
+  </div>
+  <script>
+    const M = {
+      paper: ['纸基 · Paper', '德国 310gsm 100% 纯棉无酸蚀刻纸，零荧光增白剂，呈现克制哑光雾面质感。'],
+      ink: ['墨水 · Ink', '十色颜料墨水搭配独立中性灰通道，室内正常光照保存寿命超过 120 年。'],
+      pol: ['光线 · Polarity', '浅色模拟日间石灰白墙，深色暗房模式模拟低照度酒廊与深色木饰面。']
+    };
+    const ts = document.querySelectorAll('.term');
+    ts.forEach(t=>{
+      const fn = ()=>{ ts.forEach(x=>x.setAttribute('aria-expanded', x===t)); document.getElementById('tag').textContent=M[t.dataset.k][0]; document.getElementById('txt').textContent=M[t.dataset.k][1]; };
+      t.addEventListener('mouseenter', fn); t.addEventListener('click', fn); t.addEventListener('focus', fn);
+    });
+  </script>
+</body>
+</html>

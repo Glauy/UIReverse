@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>编号印样矩阵 × 悬停压暗聚焦与主色值复制</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: #E9EBED; color: #141619;
+      font-family: 'Inter','Noto Sans SC',sans-serif; padding: clamp(24px,5vw,56px) clamp(18px,4vw,48px);
+    }
+    .grid {
+      max-width: 1200px; margin: 0 auto; display: grid; gap: 28px;
+      grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start;
+    }
+    .card { margin: 0; transition: opacity .22s ease; }
+    .grid:has(.card:hover) .card:not(:hover) { opacity: 0.56; }
+    .frame {
+      position: relative; overflow: hidden; background: #DFE2E5;
+      box-shadow: 0 0 0 1px rgba(20,22,25,0.14);
+    }
+    .frame img { width: 100%; display: block; object-fit: cover; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+    .card:hover .frame img { transform: scale(1.03); }
+    .bar {
+      position: absolute; inset: auto 0 0 0; padding: 28px 10px 10px;
+      background: linear-gradient(to top, rgba(10,11,14,.74), transparent);
+      display: flex; align-items: center; justify-content: space-between;
+      opacity: 0; transition: opacity .2s ease;
+    }
+    .card:hover .bar, .card:focus-within .bar { opacity: 1; }
+    .swatches { display: flex; gap: 5px; }
+    .sw {
+      width: 16px; height: 16px; border: 1px solid rgba(255,255,255,.5);
+      border-radius: 2px; padding: 0; cursor: pointer; transition: transform .12s ease;
+    }
+    .sw:hover { transform: scale(1.2); }
+    .hint { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #fff; }
+    figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-top: 9px; font-size: 13px; }
+    .num { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #5C646D; margin-right: 6px; }
+    .num sup { font-size: .7em; border-bottom: 1px solid currentColor; }
+    .cap-r { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5C646D; }
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #141619; color: #F4F5F6; padding: 7px 14px; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: 0; transition: opacity .2s ease;
+    }
+    .toast.on { opacity: 1; }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="grid" id="g"></div>
+  <div class="toast" id="t"></div>
+  <script>
+    const PLATES = [
+      { n:'01', t:'云海断脊', ed:'余 4/15', ar:'3/4', img:'/src/assets/images/yinjian_mist_ridge_1798318504299.jpg', sw:['#C8CCD2','#8B8D92','#5B5950','#2E302F'] },
+      { n:'02', t:'潮退玄石', ed:'余 6/15', ar:'4/3', img:'/src/assets/images/yinjian_coastal_dusk_1798318506608.jpg', sw:['#D2D5DB','#8A98A4','#2A343E','#13181C'] },
+      { n:'03', t:'白坡寂林', ed:'余 5/15', ar:'3/4', img:'/src/assets/images/yinjian_snow_hush_1798318509427.jpg', sw:['#ECEFF2','#D4D8DD','#9CA1A6','#464C4F'] },
+    ];
+    let tm;
+    const toast = (m) => { const el=document.getElementById('t'); el.textContent=m; el.classList.add('on'); clearTimeout(tm); tm=setTimeout(()=>el.classList.remove('on'),1600); };
+    document.getElementById('g').innerHTML = PLATES.map(p=>`
+      <figure class="card">
+        <div class="frame">
+          <img src="${p.img}" alt="${p.t}" style="aspect-ratio:${p.ar}" referrerpolicy="no-referrer"/>
+          <div class="bar">
+            <div class="swatches">${p.sw.map(h=>`<button class="sw" data-h="${h}" style="background:${h}" title="复制 ${h}"></button>`).join('')}</div>
+            <span class="hint">点击色块复制</span>
+          </div>
+        </div>
+        <figcaption><span><span class="num">N<sup>o</sup>.${p.n}</span>${p.t}</span><span class="cap-r">${p.ed}</span></figcaption>
+      </figure>
+    `).join('');
+    document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{
+      const h=b.dataset.h; navigator.clipboard?.writeText(h).catch(()=>{}); toast('已复制 ' + h);
+    });
+  </script>
+</body>
+</html>
