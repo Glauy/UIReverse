@@ -11,8 +11,10 @@ import {
   ArrowRight,
   ArrowUpRight,
   Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   Copy,
   Maximize2,
   Monitor,
@@ -62,6 +64,14 @@ interface HomeViewProps {
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const DP_VIRTUAL_WIDTH = 1200;
 const DECK_AUTOPLAY_MS = 4800;
+
+const HOME_CHAPTERS = [
+  {id: 'home-chapter-hero', zh: '序幕', en: 'Intro'},
+  {id: 'home-chapter-works', zh: '精选作品', en: 'Works'},
+  {id: 'home-chapter-patterns', zh: '通用设计点', en: 'Patterns'},
+  {id: 'home-chapter-categories', zh: '行业门类', en: 'Categories'},
+  {id: 'home-chapter-manifesto', zh: '复用范式', en: 'Loop'},
+] as const;
 
 /**
  * Single lazy-mounted live preview stage for the Home featured Design Points showcase.
@@ -344,12 +354,215 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const companionWorks = featuredWorks.slice(1, 3);
   const lowerWorks = featuredWorks.slice(3, 6);
 
+  // Full-viewport chapter snap storytelling state
+  const [activeChapter, setActiveChapter] = useState(0);
+  const [snapEnabled, setSnapEnabled] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    return window.localStorage.getItem('ui-reverse-home-snap') !== 'off';
+  });
+  const snapLockUntilRef = useRef(0);
+  const chapterRefs = useRef<(HTMLElement | null)[]>([]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem('ui-reverse-home-snap', snapEnabled ? 'on' : 'off');
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [snapEnabled]);
+
+  const jumpToChapter = useCallback(
+    (index: number) => {
+      const clamped = Math.max(0, Math.min(HOME_CHAPTERS.length - 1, index));
+      const el = chapterRefs.current[clamped];
+      if (!el) return;
+      snapLockUntilRef.current = Date.now() + 680;
+      setActiveChapter(clamped);
+      const headerOffset = clamped === 0 ? 0 : 72;
+      const targetTop = Math.max(0, el.getBoundingClientRect().top + window.scrollY - headerOffset);
+      window.scrollTo({
+        top: targetTop,
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
+    },
+    [prefersReducedMotion]
+  );
+
+  // Track currently centered chapter cleanly via scroll-position check
+  useEffect(() => {
+    let rafId = 0;
+    const syncActive = () => {
+      rafId = 0;
+      const probeY = window.scrollY + window.innerHeight * 0.38;
+      let nextIdx = 0;
+      for (let i = 0; i < chapterRefs.current.length; i += 1) {
+        const el = chapterRefs.current[i];
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (probeY >= top) nextIdx = i;
+      }
+      setActiveChapter(nextIdx);
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(syncActive);
+    };
+    syncActive();
+    window.addEventListener('scroll', onScroll, {passive: true});
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  // Edge-aware wheel stepping (short chapters snap immediately; tall chapters scroll freely inside)
+  useEffect(() => {
+    if (!snapEnabled || prefersReducedMotion) return;
+
+    const onWheel = (e: WheelEvent) => {
+      if (window.innerWidth < 1024) return;
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (Math.abs(e.deltaY) < 26 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      if (document.querySelector('[role="dialog"]')) return;
+
+      const target = e.target as HTMLElement | null;
+      if (target?.closest('input, textarea, select, [contenteditable="true"], iframe')) return;
+
+      const now = Date.now();
+      if (now < snapLockUntilRef.current) {
+        e.preventDefault();
+        return;
+      }
+
+      const currentEl = chapterRefs.current[activeChapter];
+      if (!currentEl) return;
+
+      const rect = currentEl.getBoundingClientRect();
+      const dir = e.deltaY > 0 ? 1 : -1;
+      const tolerance = 36;
+
+      // Allow natural scrolling inside chapters taller than the viewport
+      if (dir > 0 && rect.bottom > window.innerHeight + tolerance) return;
+      if (dir < 0 && rect.top < 72 - tolerance) return;
+
+      const next = activeChapter + dir;
+      if (next >= 0 && next < HOME_CHAPTERS.length) {
+        e.preventDefault();
+        jumpToChapter(next);
+      }
+    };
+
+    window.addEventListener('wheel', onWheel, {passive: false});
+    return () => window.removeEventListener('wheel', onWheel);
+  }, [snapEnabled, prefersReducedMotion, activeChapter, jumpToChapter]);
+
+  // Keyboard chapter jump (PageUp/PageDown + Alt+ArrowUp/Down)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (document.querySelector('[role="dialog"]')) return;
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (e.key === 'PageDown' || (e.altKey && e.key === 'ArrowDown')) {
+        if (activeChapter < HOME_CHAPTERS.length - 1) {
+          e.preventDefault();
+          jumpToChapter(activeChapter + 1);
+        }
+      } else if (e.key === 'PageUp' || (e.altKey && e.key === 'ArrowUp')) {
+        if (activeChapter > 0) {
+          e.preventDefault();
+          jumpToChapter(activeChapter - 1);
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeChapter, jumpToChapter]);
+
   return (
-    <div className="space-y-24 pb-16 lg:space-y-32">
+    <div className="relative space-y-20 pb-16 lg:space-y-12">
+      {/* Right-Edge Minimal Chapter Navigation Rail (Desktop xl+) */}
+      <nav
+        aria-label={isZh ? '首页分镜导轨' : 'Homepage chapter rail'}
+        className="fixed right-5 top-1/2 z-20 hidden -translate-y-1/2 flex-col items-center gap-2 xl:flex"
+      >
+        <button
+          type="button"
+          onClick={() => jumpToChapter(activeChapter - 1)}
+          disabled={activeChapter <= 0}
+          aria-label={isZh ? '上一屏' : 'Previous chapter'}
+          className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[var(--ds-border)] bg-[var(--ds-canvas)]/85 text-[var(--ds-ink-muted)] transition-colors hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent)] disabled:cursor-not-allowed disabled:opacity-30"
+        >
+          <ChevronUp className="h-3.5 w-3.5" />
+        </button>
+
+        <div className="flex flex-col items-center gap-2 py-1.5">
+          {HOME_CHAPTERS.map((ch, idx) => {
+            const active = idx === activeChapter;
+            return (
+              <button
+                key={ch.id}
+                type="button"
+                onClick={() => jumpToChapter(idx)}
+                aria-current={active ? 'location' : undefined}
+                aria-label={`${String(idx + 1).padStart(2, '0')} · ${isZh ? ch.zh : ch.en}`}
+                className="group relative flex h-5 w-6 cursor-pointer items-center justify-center"
+              >
+                <span
+                  className={`block rounded-full transition-all duration-250 ${
+                    active
+                      ? 'h-5 w-[3px] bg-[var(--ds-accent)]'
+                      : 'h-1.5 w-1.5 bg-[var(--ds-border-strong)] group-hover:bg-[var(--ds-ink)]'
+                  }`}
+                />
+                <span className="pointer-events-none absolute right-7 whitespace-nowrap rounded-[var(--ds-radius-control)] bg-[var(--ds-ink)] px-2 py-1 text-[11px] font-medium text-[var(--ds-canvas)] opacity-0 transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100 translate-x-1">
+                  <span className="mr-1.5 font-code opacity-65">0{idx + 1}</span>
+                  {isZh ? ch.zh : ch.en}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => jumpToChapter(activeChapter + 1)}
+          disabled={activeChapter >= HOME_CHAPTERS.length - 1}
+          aria-label={isZh ? '下一屏' : 'Next chapter'}
+          className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border border-[var(--ds-border)] bg-[var(--ds-canvas)]/85 text-[var(--ds-ink-muted)] transition-colors hover:border-[var(--ds-accent)] hover:text-[var(--ds-accent)] disabled:cursor-not-allowed disabled:opacity-30"
+        >
+          <ChevronDown className="h-3.5 w-3.5" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setSnapEnabled((v) => !v)}
+          title={
+            snapEnabled
+              ? isZh
+                ? '当前：智能切屏（点击切换自由滚动）'
+                : 'Smart chapter snap ON (click for free scroll)'
+              : isZh
+                ? '当前：自由滚动（点击开启智能切屏）'
+                : 'Free scroll ON (click to enable chapter snap)'
+          }
+          className={`mt-1 cursor-pointer rounded-[var(--ds-radius-control)] border px-1.5 py-0.5 text-[10px] font-medium transition-colors whitespace-nowrap ${
+            snapEnabled
+              ? 'border-[var(--ds-accent)]/45 bg-[var(--ds-accent)]/10 text-[var(--ds-accent)]'
+              : 'border-[var(--ds-border)] bg-[var(--ds-canvas)]/85 text-[var(--ds-ink-subtle)] hover:text-[var(--ds-ink)]'
+          }`}
+        >
+          {snapEnabled ? (isZh ? '分镜' : 'Snap') : (isZh ? '自由' : 'Free')}
+        </button>
+      </nav>
+
       {/* 1. Asymmetric Art-Directed Curatorial Hero */}
       <section
-        ref={heroRef}
-        className="grid grid-cols-1 items-center gap-12 pt-6 lg:grid-cols-12 lg:gap-12 lg:pt-12"
+        id={HOME_CHAPTERS[0].id}
+        ref={(el) => {
+          heroRef.current = el;
+          chapterRefs.current[0] = el;
+        }}
+        className="grid scroll-mt-20 grid-cols-1 items-center gap-12 pt-6 lg:min-h-[calc(100svh-5.5rem)] lg:grid-cols-12 lg:gap-12 lg:pt-4"
       >
         {/* Left: Calm Editorial Declaration (reusing longeva-hengdu + hand-drawn SVG underline + inline hairline index) */}
         <motion.div style={{y: copyParallaxY}} className="flex flex-col lg:col-span-6">
@@ -714,7 +927,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 2. Featured Works — Asymmetric Magazine Showcase */}
-      <section aria-labelledby="home-works-heading">
+      <section
+        id={HOME_CHAPTERS[1].id}
+        ref={(el) => {
+          chapterRefs.current[1] = el;
+        }}
+        aria-labelledby="home-works-heading"
+        className="scroll-mt-20 py-4 lg:flex lg:min-h-[calc(100svh-5.5rem)] lg:flex-col lg:justify-center lg:py-10"
+      >
         <div className="flex flex-col justify-between gap-4 border-b border-[var(--ds-border)] pb-5 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-semibold tracking-[0.12em] text-[var(--ds-accent)]">
@@ -953,7 +1173,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
           - goodgarms-borderless-value-matrix (borderless hairline rules + hover focus dimming)
           - goodgarms-typographic-cloud (interactive index driving a live visual preview stage)
           - pluto-jiwei-staggered-works-services (01..06 numbered hairline rows) */}
-      <section aria-labelledby="home-dp-heading">
+      <section
+        id={HOME_CHAPTERS[2].id}
+        ref={(el) => {
+          chapterRefs.current[2] = el;
+        }}
+        aria-labelledby="home-dp-heading"
+        className="scroll-mt-20 py-4 lg:flex lg:min-h-[calc(100svh-5.5rem)] lg:flex-col lg:justify-center lg:py-10"
+      >
         <div className="flex flex-col justify-between gap-4 border-b border-[var(--ds-border)] pb-5 sm:flex-row sm:items-end">
           <div>
             <p className="font-code text-[11px] font-medium tracking-[0.12em] text-[var(--ds-accent)]">
@@ -1158,7 +1385,14 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 4. Editorial Category Index Ledger */}
-      <section id="home-categories" aria-labelledby="home-cat-heading">
+      <section
+        id={HOME_CHAPTERS[3].id}
+        ref={(el) => {
+          chapterRefs.current[3] = el;
+        }}
+        aria-labelledby="home-cat-heading"
+        className="scroll-mt-20 py-4 lg:flex lg:min-h-[calc(100svh-5.5rem)] lg:flex-col lg:justify-center lg:py-10"
+      >
         <div className="flex flex-col justify-between gap-4 border-b border-[var(--ds-border-strong)] pb-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-semibold tracking-[0.12em] text-[var(--ds-accent)]">
@@ -1211,6 +1445,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
       </section>
 
       {/* 5. High-Contrast Inverted Manifesto — AI-Era Prompt Reuse Loop */}
+      <div
+        id={HOME_CHAPTERS[4].id}
+        ref={(el) => {
+          chapterRefs.current[4] = el;
+        }}
+        className="scroll-mt-20 py-6 lg:flex lg:min-h-[calc(100svh-9rem)] lg:flex-col lg:justify-center"
+      >
       <motion.section
         initial={{opacity: 0, y: 20}}
         whileInView={{opacity: 1, y: 0}}
@@ -1261,6 +1502,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
         </div>
       </motion.section>
+      </div>
     </div>
   );
 };

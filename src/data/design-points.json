@@ -5983,5 +5983,39 @@
     "antiRegressionEn": "Limit scribbles to 2–3 focal phrases per paragraph so the page keeps its calm archival restraint.",
     "demoPath": "/design-points/filip-yinjian-scribble-colophon/index.html",
     "analyzedAt": "2026-12-26"
+  },
+  {
+    "id": "standalone-chapter-snap-deck",
+    "slug": "standalone-chapter-snap-deck",
+    "originType": "standalone",
+    "sourceSiteSlug": "",
+    "sourceSiteName": "",
+    "sourceProductNameZh": "独立通用模式",
+    "sourceUrl": "",
+    "regionRole": "interactive",
+    "titleZh": "整屏分镜吸附切换 × 右缘章节导轨",
+    "titleEn": "Paged Scroll Snap Storytelling · Edge-Aware Chapter Rail",
+    "summaryZh": "把长页面编排为节奏鲜明的独立分镜章节：单次滚轮即可干净落入下一屏，右缘挂载极简进度导轨（活动点拉伸为竖条 + 悬浮标签 + 上下切屏按钮）与键盘 ↑/↓ 导航；遇到超过一屏的章节时自动保留内部自由阅读，抵达边缘后再触发切换，彻底规避传统硬劫持滚动的卡死感。",
+    "summaryEn": "Structures long-form pages into composed full-viewport chapters where a single wheel flick steps cleanly to the next screen. Pairs a minimal right-edge chapter rail (elongated active bar, hover tooltips, quick ↑/↓ steppers) and keyboard navigation with edge-aware scrolling so tall sections stay readable without scroll-jacking traps.",
+    "grammarTagsZh": [
+      "整屏分镜切换",
+      "边缘感知吸附",
+      "章节进度导轨",
+      "零劫持体验"
+    ],
+    "grammarTagsEn": [
+      "Scroll Snap",
+      "Edge-Aware",
+      "Chapter Rail",
+      "Non-Trap"
+    ],
+    "spatialSpecZh": "桌面端每章 min-h: calc(100svh - 顶栏高度) 居中构图，支持超高章节自然撑开；右缘导轨距视口右侧 18–24px 垂直居中，窄屏隐藏文字提示仅留轻点。",
+    "spatialSpecEn": "Each desktop chapter sets min-h: calc(100svh - header) with centered composition while allowing tall sections to expand naturally; the right-edge rail floats centered 18–24px from the viewport edge.",
+    "interactionSpecZh": "短章节单次滚轮直接切换，长章节内部自由滚动、抵达上下边缘才切屏；支持 ↑/↓/PageUp/PageDown、导轨直达与「智能分镜 / 原生吸附 / 自由滚动」即时切换；检测到弹窗打开、输入框聚焦或减少动效偏好时自动静默。",
+    "interactionSpecEn": "Short chapters advance on a single wheel gesture; tall chapters scroll naturally inside and hand off cleanly at top/bottom edges. Supports arrow/Page keys, rail jump, snap-mode toggle, and auto-pauses inside modals, inputs, or reduced-motion mode.",
+    "antiRegressionZh": "切勿对所有滚轮事件无条件 preventDefault 锁死长内容；切勿在移动端强行开启强制吸附；导轨禁止遮挡正文或叠加厚重背景框。",
+    "antiRegressionEn": "Never unconditionally preventDefault wheel events across tall sections; never force mandatory snap on mobile; keep the chapter rail frameless and clear of body copy.",
+    "demoPath": "/design-points/standalone-chapter-snap-deck/index.html",
+    "analyzedAt": "2026-12-26"
   }
 ]

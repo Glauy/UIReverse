@@ -98,10 +98,17 @@ const DesignPointThumbnailInner: React.FC<{
         }}
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="font-code text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-accent)]">
-            {roleLabel}
-          </span>
-          <span className="inline-flex items-center gap-1 text-[10px] text-[var(--ds-ink-subtle)]">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="font-code text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--ds-accent)] whitespace-nowrap">
+              {roleLabel}
+            </span>
+            {dp.originType === 'standalone' && (
+              <span className="rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] bg-[var(--ds-canvas)]/70 px-1.5 py-0.5 text-[9px] font-medium text-[var(--ds-ink-subtle)] whitespace-nowrap">
+                {isZh ? '独立' : 'Original'}
+              </span>
+            )}
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1 text-[10px] text-[var(--ds-ink-subtle)]">
             <Eye className="h-3 w-3" />
             <span>{slotGranted ? (isZh ? '加载中…' : 'Loading…') : (isZh ? '悬停预览' : 'Hover live')}</span>
           </span>
@@ -226,7 +233,7 @@ export const DesignPointsView: React.FC<DesignPointsViewProps> = ({
     if (!__SHOW_REFERENCE_SOURCES__) return [];
     const map = new Map<string, {slug: string; label: string}>();
     designPoints.forEach((dp) => {
-      if (!dp.sourceSiteName) return;
+      if (!dp.sourceSiteName || !dp.sourceSiteSlug) return;
       if (!map.has(dp.sourceSiteSlug)) {
         map.set(dp.sourceSiteSlug, {
           slug: dp.sourceSiteSlug,

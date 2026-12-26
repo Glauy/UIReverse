@@ -52,3 +52,17 @@ node --check sites/<slug>/main.js
 npm run lint
 npm run build
 ```
+
+---
+
+## 4. Context Budget & On-Demand Loading Rules
+
+To keep chat turns fast, responsive, and free from unnecessary context bloat:
+
+1. **Strict Targeted Reads (No Blanket Scans)**: NEVER call `list_dir`, `view_file`, or broad `grep` across all of `sites/`, `design-points/`, `backups/`, `dist/`, or `node_modules/`. Only read the exact `sites/<slug>/` or `design-points/<slug>/` directory and files explicitly named or requested by the user.
+2. **Never Load Full Data JSONs into Context**: NEVER call `view_file` on large catalog files (`src/data/sites.json`, `src/data/design-points.json`, `src/data/image-manifest.json`). Query, validate, append, or update them strictly via concise `node -e` commands that print only counts, matching slugs, or the single target record.
+3. **Read Docs On Demand**: Consult `/docs/README.md` only when architecture or SOP context is actually needed, then open only the single relevant doc (e.g., `docs/07-performance-and-lifecycle-sop.md` or `docs/08-standalone-design-points-sop.md`).
+4. **Exclude Heavy Folders from Searches**: Always exclude `node_modules`, `dist`, `backups`, and `src/assets` when running `grep` or directory checks.
+5. **Clean Up & Keep Outputs Small**: Remove temporary directories/files (`/tmp/*`, `.tmp_audit/`) right after finishing a task, and avoid dumping full file contents or verbose build logs back into the conversation.
+6. **Fresh Session Hygiene**: Because project rules (`AGENTS.md`), docs (`docs/`), and all code live on disk, starting a new chat session for unrelated tasks keeps conversation history lean while preserving 100% of project context.
+

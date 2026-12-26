@@ -352,6 +352,7 @@ export default function App() {
   const designPointsBySite = useMemo(() => {
     const map = new Map<string, DesignPointLiteEntry[]>();
     DESIGN_POINTS.forEach((dp) => {
+      if (!dp.sourceSiteSlug) return;
       const list = map.get(dp.sourceSiteSlug) ?? [];
       list.push(dp);
       map.set(dp.sourceSiteSlug, list);

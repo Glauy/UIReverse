@@ -46,6 +46,7 @@ export interface DesignPointLiteEntry {
   grammarTagsEn: string[];
   demoPath: string;
   analyzedAt: string;
+  originType?: 'extracted' | 'standalone';
   featured?: boolean;
   featuredOrder?: number;
 }

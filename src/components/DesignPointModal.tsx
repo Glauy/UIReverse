@@ -59,6 +59,7 @@ export interface DesignPointEntry {
   promptEn?: string;
   demoPath: string;
   analyzedAt: string;
+  originType?: 'extracted' | 'standalone';
   featured?: boolean;
   featuredOrder?: number;
 }
@@ -221,11 +222,16 @@ export const DesignPointModal: React.FC<DesignPointModalProps> = ({
       {/* Modern 3-Zone Editorial Header Bar */}
       <header className="shrink-0 border-b border-[var(--ds-border)] bg-[var(--ds-header-bg)] backdrop-blur-xl">
         <div className="flex h-14 items-center justify-between gap-4 px-4 lg:gap-8 lg:px-8">
-          {/* Zone 1: Quiet Identity (role kicker + single-line title) */}
+          {/* Zone 1: Quiet Identity (role kicker + optional standalone label + single-line title) */}
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <span className="hidden sm:inline-block shrink-0 text-[11px] font-semibold tracking-[0.06em] text-[var(--ds-accent)] whitespace-nowrap">
               {roleLabel}
             </span>
+            {designPoint.originType === 'standalone' && (
+              <span className="hidden md:inline-block shrink-0 rounded-[var(--ds-radius-control)] border border-[var(--ds-border)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--ds-ink-subtle)] whitespace-nowrap">
+                {isZh ? '独立通用' : 'Standalone'}
+              </span>
+            )}
             <span
               className="hidden sm:block h-3.5 w-px shrink-0 bg-[var(--ds-border-strong)]"
               aria-hidden="true"
@@ -576,7 +582,7 @@ export const DesignPointModal: React.FC<DesignPointModalProps> = ({
                     </a>
                   </span>
                 )}
-                {onOpenSourceSite && (
+                {onOpenSourceSite && designPoint.sourceSiteSlug && (
                   <>
                     {__SHOW_REFERENCE_SOURCES__ && designPoint.sourceUrl && (
                       <span aria-hidden="true">·</span>
@@ -594,25 +600,32 @@ export const DesignPointModal: React.FC<DesignPointModalProps> = ({
                     </button>
                   </>
                 )}
+                {!designPoint.sourceSiteSlug && (
+                  <span className="text-[var(--ds-ink-subtle)]">
+                    {isZh ? '独立通用设计模式 · 无需依赖特定参考站' : 'Standalone universal pattern · No reference site required'}
+                  </span>
+                )}
               </div>
 
-              <button
-                type="button"
-                onClick={handleCopyTokens}
-                className="cursor-pointer font-code text-[11px] text-[var(--ds-ink-subtle)] hover:text-[var(--ds-accent)]"
-              >
-                {copyState === 'token'
-                  ? isZh
-                    ? '已复制参考配色变量'
-                    : 'Tokens copied'
-                  : copyState === 'error'
+              {designPoint.sourceSiteSlug && (
+                <button
+                  type="button"
+                  onClick={handleCopyTokens}
+                  className="cursor-pointer font-code text-[11px] text-[var(--ds-ink-subtle)] hover:text-[var(--ds-accent)]"
+                >
+                  {copyState === 'token'
                     ? isZh
-                      ? '读取变量失败'
-                      : 'Token load failed'
-                    : isZh
-                      ? '附：复制参考配色变量'
-                      : 'Optional: Copy reference tokens'}
-              </button>
+                      ? '已复制参考配色变量'
+                      : 'Tokens copied'
+                    : copyState === 'error'
+                      ? isZh
+                        ? '读取变量失败'
+                        : 'Token load failed'
+                      : isZh
+                        ? '附：复制参考配色变量'
+                        : 'Optional: Copy reference tokens'}
+                </button>
+              )}
             </div>
           </div>
         </main>

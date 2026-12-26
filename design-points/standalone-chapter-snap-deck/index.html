@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>整屏分镜吸附切换 · Paged Scroll Snap Storytelling</title>
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --surface: #ece7df;
+      --ink: #1b1815;
+      --muted: #665f57;
+      --accent: #c43d25;
+      --line: rgba(27, 24, 21, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    /* Top Control Strip */
+    .bar {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: 48px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 20px;
+      background: rgba(246, 243, 238, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .bar-title { font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 8px; }
+    .bar-title span { color: var(--accent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+    .modes {
+      display: inline-flex;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 2px;
+      background: rgba(255,255,255,0.45);
+    }
+    .modes button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .modes button.active {
+      background: var(--ink);
+      color: var(--bg);
+      font-weight: 600;
+    }
+
+    /* Scroll Viewport */
+    .deck {
+      height: 100%;
+      padding-top: 48px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+    .deck.mode-proximity {
+      scroll-snap-type: y proximity;
+    }
+    .chapter {
+      min-height: calc(100vh - 48px);
+      padding: 56px clamp(24px, 7vw, 96px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-bottom: 1px solid var(--line);
+      scroll-snap-align: start;
+      scroll-margin-top: 48px;
+      position: relative;
+    }
+    .chapter.tall {
+      min-height: calc(135vh);
+      justify-content: flex-start;
+      padding-top: 72px;
+    }
+    .chapter.dark {
+      background: #171412;
+      color: #f6f3ee;
+      --muted: #b0a89f;
+      --line: rgba(246, 243, 238, 0.14);
+    }
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    h1, h2 {
+      font-size: clamp(28px, 4.6vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+      margin-bottom: 18px;
+    }
+    p.lead {
+      max-width: 54ch;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--muted);
+    }
+    .hint {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .cards {
+      margin-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 820px;
+    }
+    .card {
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+    }
+    .card h3 { font-size: 15px; margin-bottom: 8px; }
+    .card p { font-size: 13px; line-height: 1.65; color: var(--muted); }
+
+    /* Tall filler demonstration block */
+    .tall-strip {
+      margin-top: 40px;
+      display: grid;
+      gap: 18px;
+      max-width: 680px;
+    }
+    .tall-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .tall-row span:first-child { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); font-size: 12px; }
+    .tall-row span:last-child { color: var(--muted); font-size: 12px; }
+
+    /* Right-Edge Chapter Rail */
+    .rail {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 30;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .rail-dot {
+      position: relative;
+      border: 0;
+      background: transparent;
+      width: 24px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .rail-dot::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(120, 110, 100, 0.4);
+      transition: all 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .rail-dot.active::before {
+      width: 4px;
+      height: 20px;
+      background: var(--accent);
+    }
+    .rail-label {
+      position: absolute;
+      right: 26px;
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 3px 8px;
+      border-radius: 4px;
+      opacity: 0;
+      transform: translateX(4px);
+      pointer-events: none;
+      transition: all 0.18s ease;
+    }
+    .rail-dot:hover .rail-label {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .rail-step {
+      width: 26px;
+      height: 26px;
+      border-radius: 99px;
+      border: 1px solid var(--line);
+      background: rgba(246, 243, 238, 0.85);
+      color: var(--ink);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+    .rail-step:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .rail-step:disabled { opacity: 0.3; cursor: not-allowed; }
+    .status {
+      position: fixed;
+      left: 20px;
+      bottom: 16px;
+      z-index: 30;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(246, 243, 238, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+    }
+    @media (max-width: 640px) {
+      .rail { right: 8px; }
+      .rail-label { display: none; }
+      .chapter { padding: 40px 20px 64px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-title">
+      <span>STANDALONE</span>
+      整屏分镜吸附切换
+    </div>
+    <div class="modes" role="group" aria-label="滚动模式">
+      <button type="button" data-mode="smart" class="active">智能分镜</button>
+      <button type="button" data-mode="proximity">原生吸附</button>
+      <button type="button" data-mode="free">自由滚动</button>
+    </div>
+  </header>
+
+  <main class="deck" id="deck">
+    <section class="chapter" data-label="序幕">
+      <p class="kicker">01 / 04 · HERO CHAPTER</p>
+      <h1>一拨滚轮，干净落入下一屏</h1>
+      <p class="lead">
+        每块独立内容区都拥有接近 100svh 的完整构图视野。在「智能分镜」模式下，单次滚轮即可平滑切换章节；同时保留右缘分镜导轨与键盘 ↑/↓ 直达。
+      </p>
+      <div class="hint">↓ 向下滚动 / 按 ↓ 键 / 点击右侧进度条体验</div>
+    </section>
+
+    <section class="chapter tall" data-label="长内容放行">
+      <p class="kicker">02 / 04 · EDGE-AWARE TALL CHAPTER</p>
+      <h2>遇到超高章节？先读完，绝不强行锁死</h2>
+      <p class="lead">
+        传统硬劫持滚动（scroll-jacking）最容易让人烦躁的地方，就是把超过一屏的内容直接跳过去。这里故意把第 02 屏拉高：在章节内部可以自由阅读，只有滚到顶部或底部边缘时，才会干净切换到上一屏或下一屏。
+      </p>
+      <div class="tall-strip">
+        <div class="tall-row"><span>RULE 01</span><span>短章节（≤ 1 屏）单次滚轮直接切换</span></div>
+        <div class="tall-row"><span>RULE 02</span><span>长章节（&gt; 1 屏）内部保留自然滚动阅读</span></div>
+        <div class="tall-row"><span>RULE 03</span><span>抵达章节边界再触发顺滑吸附切换</span></div>
+        <div class="tall-row"><span>RULE 04</span><span>弹窗打开 / 输入框聚焦 / 减少动效偏好时自动静默</span></div>
+        <div class="tall-row"><span>RULE 05</span><span>移动端自动降级为舒适原生滚动</span></div>
+      </div>
+    </section>
+
+    <section class="chapter" data-label="核心原则">
+      <p class="kicker">03 / 04 · DESIGN GRAMMAR</p>
+      <h2>三种模式，按产品气质选择</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>智能分镜（Smart Paged）</h3>
+          <p>适合品牌首页、发布页与精选导览，既有整屏节奏感，又尊重超高章节边缘。</p>
+        </div>
+        <div class="card">
+          <h3>原生吸附（CSS Proximity）</h3>
+          <p>零 JS 劫持，靠近章节起点时柔和吸附，是最轻盈稳妥的现代默认方案。</p>
+        </div>
+        <div class="card">
+          <h3>自由滚动（Free Scroll）</h3>
+          <p>适合工具台、文档站与重检索目录，随时提供开关把控制权交还用户。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter dark" data-label="结语">
+      <p class="kicker">04 / 04 · CLOSING ACT</p>
+      <h2>好的分镜节奏，让信息像翻画册一样从容</h2>
+      <p class="lead">
+        右上角随时可切换三种滚动手感做横向对比；点击右侧导轨任意节点即可瞬间跨屏回看。
+      </p>
+    </section>
+  </main>
+
+  <nav class="rail" aria-label="章节导轨" id="rail">
+    <button type="button" class="rail-step" id="btnPrev" aria-label="上一屏">↑</button>
+    <div id="dots" style="display:flex;flex-direction:column;gap:8px;align-items:center;"></div>
+    <button type="button" class="rail-step" id="btnNext" aria-label="下一屏">↓</button>
+  </nav>
+
+  <div class="status" id="status">01 / 04 · 智能分镜</div>
+
+  <script>
+    const deck = document.getElementById('deck');
+    const chapters = Array.from(deck.querySelectorAll('.chapter'));
+    const dotsWrap = document.getElementById('dots');
+    const status = document.getElementById('status');
+    const btnPrev = document.getElementById('btnPrev');
+    const btnNext = document.getElementById('btnNext');
+    const modeBtns = Array.from(document.querySelectorAll('.modes button'));
+
+    let mode = 'smart';
+    let activeIdx = 0;
+    let lockUntil = 0;
+
+    chapters.forEach((ch, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rail-dot' + (idx === 0 ? ' active' : '');
+      btn.setAttribute('aria-label', ch.dataset.label || `第 ${idx + 1} 屏`);
+      const tip = document.createElement('span');
+      tip.className = 'rail-label';
+      tip.textContent = `${String(idx + 1).padStart(2, '0')} · ${ch.dataset.label}`;
+      btn.appendChild(tip);
+      btn.addEventListener('click', () => goTo(idx));
+      dotsWrap.appendChild(btn);
+    });
+
+    const dots = Array.from(dotsWrap.querySelectorAll('.rail-dot'));
+
+    function updateUi(idx) {
+      activeIdx = idx;
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      btnPrev.disabled = idx <= 0;
+      btnNext.disabled = idx >= chapters.length - 1;
+      const modeLabel = mode === 'smart' ? '智能分镜' : mode === 'proximity' ? '原生吸附' : '自由滚动';
+      status.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(chapters.length).padStart(2, '0')} · ${modeLabel}`;
+    }
+
+    function goTo(idx) {
+      const clamped = Math.max(0, Math.min(chapters.length - 1, idx));
+      const target = chapters[clamped];
+      lockUntil = Date.now() + 620;
+      deck.scrollTo({ top: target.offsetTop - 48, behavior: 'smooth' });
+      updateUi(clamped);
+    }
+
+    btnPrev.addEventListener('click', () => goTo(activeIdx - 1));
+    btnNext.addEventListener('click', () => goTo(activeIdx + 1));
+
+    modeBtns.forEach((b) => {
+      b.addEventListener('click', () => {
+        mode = b.dataset.mode;
+        modeBtns.forEach((x) => x.classList.toggle('active', x === b));
+        deck.classList.toggle('mode-proximity', mode === 'proximity');
+        updateUi(activeIdx);
+      });
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      let best = { idx: activeIdx, ratio: 0 };
+      entries.forEach((e) => {
+        const i = chapters.indexOf(e.target);
+        if (i >= 0 && e.intersectionRatio >= best.ratio) {
+          best = { idx: i, ratio: e.intersectionRatio };
+        }
+      });
+      if (best.ratio > 0) updateUi(best.idx);
+    }, { root: deck, threshold: [0.25, 0.5, 0.75] });
+    chapters.forEach((ch) => io.observe(ch));
+
+    deck.addEventListener('wheel', (e) => {
+      if (mode !== 'smart' || Math.abs(e.deltaY) < 18) return;
+      if (window.innerWidth < 900) return;
+      const now = Date.now();
+      if (now < lockUntil) { e.preventDefault(); return; }
+
+      const ch = chapters[activeIdx];
+      const top = ch.offsetTop - 48;
+      const bottom = top + ch.offsetHeight;
+      const viewTop = deck.scrollTop;
+      const viewBottom = viewTop + deck.clientHeight;
+      const dir = e.deltaY > 0 ? 1 : -1;
+
+      if (dir > 0 && viewBottom < bottom - 8) return;
+      if (dir < 0 && viewTop > top + 8) return;
+
+      const next = activeIdx + dir;
+      if (next >= 0 && next < chapters.length) {
+        e.preventDefault();
+        goTo(next);
+      }
+    }, { passive: false });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        e.preventDefault(); goTo(activeIdx + 1);
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault(); goTo(activeIdx - 1);
+      }
+    });
+
+    updateUi(0);
+  </script>
+</body>
+</html>

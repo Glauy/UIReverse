@@ -499,6 +499,7 @@ function splitCatalogDataPlugin(rootDir: string, isDev: boolean): Plugin {
             grammarTagsEn: d.grammarTagsEn ?? [],
             demoPath: d.demoPath,
             analyzedAt: d.analyzedAt,
+            ...(d.originType !== undefined ? {originType: d.originType} : {}),
             ...(d.featured !== undefined ? {featured: d.featured} : {}),
             ...(d.featuredOrder !== undefined ? {featuredOrder: d.featuredOrder} : {}),
           };
